@@ -39,9 +39,10 @@ func _physics_process(delta: float) -> void:
 			direction = -1 if position.x > home_x else 1
 		if target_in_range(78,false) and is_on_floor():
 			direction = 1 if world.player.global_position.x > global_position.x else -1
-			phase = &"windup"
-			phase_remaining = windup_duration
-			strike_hit = false
+			if target_in_range(64,false):
+				phase = &"windup"
+				phase_remaining = windup_duration
+				strike_hit = false
 	else:
 		phase_remaining = maxf(0,phase_remaining - delta)
 		if phase_remaining <= 0:

@@ -10,6 +10,9 @@ func run() -> void:
 	await test_enemy_escape_and_interrupt()
 	await test_enemy_obstruction()
 	await test_enemy_ledge()
+	await test_enemy_approach()
+	await test_held_key_events()
+	await test_active_strike_cancellation()
 	print("COMBAT CHECKS PASSED (%d)" % checks if failures.is_empty() else "COMBAT CHECKS FAILED %d/%d" % [failures.size(),checks])
 	quit(0 if failures.is_empty() else 1)
 
@@ -178,3 +181,59 @@ func test_real_combo() -> void:
 		await frames(15)
 	check(unit.health == 0,"real attack taps chain into combat victory")
 	check(world.player.health == 5,"well-timed player strikes interrupt enemy retaliation")
+
+func test_enemy_approach() -> void:
+	for distance in [70,78]:
+		await encounter(distance)
+		await frames(55)
+		check(world.player.health == 4,"enemy approaches target at %d px before committing to attack" % distance)
+
+func test_held_key_events() -> void:
+	await reset_world()
+	var press := InputEventKey.new()
+	press.keycode = KEY_J
+	press.physical_keycode = KEY_J
+	press.pressed = true
+	Input.parse_input_event(press)
+	Input.flush_buffered_events()
+	await frames(3)
+	check(world.player.combo_step == 1,"held event starts exactly one strike")
+	var repeat := press.duplicate() as InputEventKey
+	repeat.echo = true
+	Input.parse_input_event(repeat)
+	Input.flush_buffered_events()
+	await frames(30)
+	check(world.player.combo_step == 0,"held event and key repeat do not auto-chain")
+	Input.parse_input_event(repeat)
+	Input.flush_buffered_events()
+	await frames(3)
+	check(world.player.combo_step == 0,"key repeat cannot restart a completed attack")
+	press.pressed = false
+	Input.parse_input_event(press)
+	Input.flush_buffered_events()
+
+func test_active_strike_cancellation() -> void:
+	await encounter()
+	var unit = world.units[0]
+	var budget := 40
+	while unit.phase != &"strike" and budget > 0:
+		await physics_frame
+		budget -= 1
+	check(unit.phase == &"strike","fixture reaches active enemy strike")
+	var health_before: int = world.player.health
+	world.player.invulnerability = 0
+	unit.take_damage(1)
+	await frames(8)
+	check(unit.phase == &"recovery" and world.player.health == health_before,"hit during active strike cancels remaining attack")
+	await encounter()
+	unit = world.units[0]
+	budget = 40
+	while unit.phase != &"strike" and budget > 0:
+		await physics_frame
+		budget -= 1
+	world.anchor_acquired = true
+	health_before = world.player.health
+	world.player.invulnerability = 0
+	check(world.try_switch_layer(),"switch during active strike accepted")
+	await frames(3)
+	check(unit.phase == &"patrol" and world.player.health == health_before,"switch cancels remaining active strike")
