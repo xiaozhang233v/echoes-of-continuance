@@ -30,12 +30,31 @@ func interact() -> void:
 	await frames(2)
 	Input.action_release("interact")
 	await frames(2)
+func tap_key(key: Key) -> void:
+	for pressed in [true,false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		event.keycode = key
+		event.pressed = pressed
+		Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
 func run() -> void:
 	world = get_parent()
 	get_tree().create_timer(45.0).timeout.connect(func():
 		printerr("PLAYTHROUGH TIMEOUT")
 		get_tree().quit(1))
 	await frames(12)
+	tap_key(KEY_K)
+	await frames(3)
+	check(world.player.action_state() == &"push","exported K binding starts defensive push")
+	await frames(24)
+	var dodge_start: float = world.player.position.x
+	tap_key(KEY_SHIFT)
+	await frames(3)
+	check(world.player.action_state() == &"dodge","exported Shift binding starts dodge")
+	await frames(18)
+	check(world.player.position.x > dodge_start + 60 and world.player.dodge_cooldown_remaining > 0,"exported dodge moves body and retains cooldown")
 	await walk_to(525)
 	await interact()
 	check(world.anchor_acquired,"anchor picked up through actual input")

@@ -14,6 +14,9 @@ func run() -> void:
 		await test_push_obstruction()
 		await test_push_interruption()
 		await test_defense_edges()
+		await test_dodge_unit_collision()
+		await test_real_enemy_dodge()
+		await test_push_pause()
 	print("DEFENSE CHECKS PASSED (%d)" % checks if failures.is_empty() else "DEFENSE CHECKS FAILED %d/%d" % [failures.size(),checks])
 	quit(0 if failures.is_empty() else 1)
 
@@ -122,7 +125,9 @@ func test_defense_transitions() -> void:
 	var momentum: Vector2 = p.velocity
 	var remaining: float = p.dodge_remaining
 	var cooldown: float = p.dodge_cooldown_remaining
+	var protection: float = p.dodge_guard_remaining
 	check(world.try_switch_layer() and p.velocity == momentum and p.dodge_remaining == remaining and p.dodge_cooldown_remaining == cooldown,"switch preserves dodge motion duration and cooldown")
+	check(p.dodge_guard_remaining == protection,"switch preserves remaining dodge protection")
 	world.pause_game()
 	await frames(25)
 	check(p.dodge_remaining == remaining and p.dodge_cooldown_remaining == cooldown,"pause freezes dodge and cooldown")
@@ -239,3 +244,66 @@ func test_defense_edges() -> void:
 	check(unit.health == 0 and unit.collision_layer == 0,"enemy pushed off ledge is removed at fall boundary")
 	world.restore_checkpoint()
 	check(unit.health == 5 and unit.action_state() == &"patrol","checkpoint restores fallen enemy")
+
+func test_dodge_unit_collision() -> void:
+	await reset_world()
+	var p = world.player
+	p.position = Vector2(1845,585)
+	var unit = world.units[0]
+	unit.set_physics_process(false)
+	unit.position = Vector2(1900,586)
+	await frames(3)
+	tap(KEY_SHIFT)
+	await frames(7)
+	check(p.position.x <= unit.position.x - 30.9,"solid maintenance unit blocks dodge displacement")
+	check(p.dodge_remaining == 0 and p.dodge_guard_remaining == 0 and p.dodge_cooldown_remaining > 0,"unit collision stops dodge and protection without refunding cooldown")
+
+func test_real_enemy_dodge() -> void:
+	await encounter(40)
+	var p = world.player
+	var unit = world.units[0]
+	p.set_physics_process(true)
+	var budget := 45
+	while (unit.phase != &"windup" or unit.phase_remaining > 0.025) and budget > 0:
+		await physics_frame
+		budget -= 1
+	p.facing = -1
+	tap(KEY_SHIFT)
+	await frames(5)
+	check(budget > 0 and unit.strike_hit and p.health == 5,"timed dodge protects against a real enemy strike within reach")
+	await encounter(50)
+	p = world.player
+	p.set_physics_process(true)
+	p.facing = 1
+	tap(KEY_SHIFT)
+	await frames(32)
+	check(p.health == 4,"dodging into solid enemy stops protection and allows its warned strike")
+
+func test_push_pause() -> void:
+	await reset_world()
+	var p = world.player
+	p.position = Vector2(1845,585)
+	var unit = world.units[0]
+	unit.set_physics_process(false)
+	unit.position = Vector2(1900,586)
+	unit.velocity = Vector2.ZERO
+	await frames(3)
+	tap(KEY_K)
+	await frames(5)
+	world.pause_game()
+	var remaining: float = p.push_remaining
+	var cooldown: float = p.push_cooldown_remaining
+	await frames(20)
+	check(p.push_remaining == remaining and p.push_cooldown_remaining == cooldown and unit.hurt_time == 0,"pause before push hit freezes window and cooldown")
+	world.resume_game()
+	await frames(4)
+	check(unit.hurt_time > 0 and p.hit_targets.has(unit.get_instance_id()),"resumed push hits once when its window arrives")
+	# Frozen target has no physics; clearing its impulse exposes a duplicate hit.
+	unit.velocity = Vector2.ZERO
+	world.pause_game()
+	remaining = p.push_remaining
+	await frames(20)
+	check(p.push_remaining == remaining,"pause after push hit freezes remaining action")
+	world.resume_game()
+	await frames(3)
+	check(unit.velocity == Vector2.ZERO,"resuming an active push does not apply a second impulse")
