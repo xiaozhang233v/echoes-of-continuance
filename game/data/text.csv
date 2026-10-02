@@ -1,0 +1,57 @@
+keys,en
+TITLE,Echoes of Continuance
+TITLE_BODY,"The Patient Who Woke\n\nA ruined research facility. A device that should not work. Two realities occupying the same space. Find a way outside."
+MODAL_EYEBROW,CONTINUANCE / OUTER RESEARCH FACILITY
+NEW_GAME,Begin / New game
+CONTINUE,Continue from checkpoint
+QUIT,Quit
+PAUSED,Paused
+PAUSE_BODY,"Take your time. The world and all cooldowns are paused. Progress is saved at checkpoints."
+RESUME,Resume
+RETURN_TITLE,Return to title
+CLOSE,Continue [ E / Esc ]
+PLAY_AGAIN,Play again
+HUD_BRAND,E C H O E S   O F   C O N T I N U A N C E
+HUD_CHAPTER,00 / The Patient Who Woke
+HUD_VITALS,VITAL SIGNS
+LAYER_PRESENT,PRESENT / PHYSICAL WORLD
+LAYER_MEMORY,MEMORY LAYER / ARCHIVE
+CONTROL_HINT,A / D   MOVE       SPACE   JUMP       E   INTERACT       Q   SWITCH LAYER       J   ATTACK / COMBO       ESC   PAUSE
+OBJECTIVE_ANCHOR,Find a way through the damaged research wing.
+OBJECTIVE_CIRCUIT,Use the two layers to reach the local power cabinet.
+OBJECTIVE_EXIT,Power restored. Reach the observation exit.
+READ_RECORD,Read the medical record
+TAKE_ANCHOR,Take the abandoned prototype
+RESTORE_CIRCUIT,Restore the local exit circuit
+LEAVE_FACILITY,Leave the research facility
+RECORD_TITLE,An interrupted recovery
+RECORD_TEXT,"LOCAL MEDICAL RECORD / PATIENT FILE DAMAGED\n\nEmergency wake triggered by reserve power loss. Long-term treatment complete only in part. Severe autobiographical memory impairment persists.\n\nDust covers the console. The door has not been opened in years."
+ANCHOR_TITLE,The Echo Anchor
+ANCHOR_TEXT,"DISCARDED PROTOTYPE / FUNCTION NOT DOCUMENTED\n\nThe ring responds to your touch. Another version of the room comes into focus. You enter it with your entire body.\n\nPress Q to switch layers. Your position, movement and injuries remain. A blocked destination will refuse the transition. This is an active environment, not a path into the past."
+CIRCUIT_TITLE,Local circuit restored
+CIRCUIT_TEXT,"The exit mechanism draws power again. This cabinet operates only the physical maintenance circuit.\n\nBeyond the glass, a few distant lights are still burning. Someone has survived outside."
+ENDING_TITLE,A world already gone
+ENDING_BODY,"The research wing falls silent behind you. Beyond the ruins, small lights mark a living settlement. No footprints lead back toward the core.\n\nYour search can begin.\n\nEND OF CURRENT PLAYABLE BUILD\nNext: the medical, technical and infrastructure investigations."
+SWITCH_UNAVAILABLE,Transition unavailable right now.
+ANCHOR_REQUIRED,Find the abandoned prototype first.
+NO_MEMORY_DATA,No Memory Layer data is available here.
+ACCESS_DENIED,This region does not permit a transition.
+ANCHOR_COOLING,The Anchor is stabilizing.
+DESTINATION_BLOCKED,Destination obstructed. Move to a clear position.
+ENTER_MEMORY,Memory Layer / same coordinates. A different environment.
+ENTER_PRESENT,Present / physical world.
+RESTORE_POWER_FIRST,The exit needs power. Find the local circuit cabinet.
+CHECKPOINT_SAVED,Checkpoint saved.
+CHECKPOINT_RESTORED,Returned to the last safe checkpoint.
+SAVE_FAILED,Could not save progress. You can continue playing.
+AWAKENING,Reserve power depleted. Emergency wake procedure complete.
+POD_LABEL,ISOLATED CARE / 01
+BAY_LABEL,PROTOTYPE BENCH
+SECTOR_01,01 / RECOVERY WING
+SECTOR_02,02 / SERVICE CONCOURSE
+SECTOR_03,03 / OBSERVATION EXIT
+COLLAPSE_SIGN,STRUCTURAL COLLAPSE
+MEMORY_SIGN,RESEARCH / TRANSIT ACCESS
+CIRCUIT_LABEL,LOCAL EXIT CIRCUIT
+EXIT_SIGN,OBSERVATION DECK >
+HORIZON_LABEL,LIGHTS BEYOND THE RUINS

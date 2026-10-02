@@ -1,0 +1,86 @@
+# Echoes of Continuance playable opening
+
+A native Godot 4.7.2 / GDScript prototype of the opening research facility. This build includes a complete short route, paired Present/Memory geometry, a three-hit combo, one damaged maintenance unit, a local-power puzzle, checkpoint persistence, title/pause/record/end screens, and native vector artwork.
+
+This is a first playable core, not the planned 30–45-minute chapter. The original world design remains in `../docs/superpowers/specs/`. The delivery calendar is advisory per the user's 2026-10-02 instruction.
+
+## Play
+
+Open `EchoesOfContinuance.exe` from the Windows build folder. Godot does not need to be installed to run that executable. Choose **Begin / New game**, or **Continue from checkpoint** if a valid save exists. Beginning a new game replaces the current checkpoint.
+
+| Input | Action |
+|---|---|
+| A / D or Left / Right | Move |
+| Space | Jump |
+| E | Interact; close a record |
+| Q | Switch Present / Memory |
+| J | Attack; press again late in a strike to chain up to three hits |
+| Esc | Pause / resume; close a record |
+| Mouse or keyboard arrows + Enter | Menu buttons |
+
+The attack input window begins 0.18 seconds after a strike starts. Each strike lasts 0.4 seconds and hits once per target between 0.09 and 0.20 seconds. Damage is 1, 1, 2. These values and movement tuning are prototype values, not progression upgrades.
+
+## Route
+
+1. Wake in the isolated medical pod; optionally read the medical console.
+2. Take the abandoned ring on the prototype bench.
+3. Use Q to enter Memory and pass the collapsed wall; jump onto the small raised platform.
+4. Use the intact Memory bridge to cross the first floor gap. Return to Present near the circuit cabinet.
+5. Operate the cabinet in Present. The damaged maintenance unit can be fought or evaded via Memory.
+6. Stay in Present across the missing Memory floor, then jump/switch to Memory for the following physical gap.
+7. Return to Present beyond the second gap and leave through the now-powered exit.
+
+Switching preserves position, velocity, facing and health. A one-second cooldown prevents repeated transitions. Walls, low ceilings and living units block an occupied target; contact with the floor is allowed within a 0.02-pixel tolerance. Switching cancels an active attack. No objects or switches change historical events.
+
+Checkpoints restore full health, zero velocity, Present layer and a safe predefined location, while preserving acquired device/evidence/circuit progress. Enemies reset on checkpoint recovery. Checkpoint recovery is distinct from ordinary layer switching, which never heals the player.
+
+## Development
+
+Verified engine: **4.7.2.stable.official.ed1daf0bf**, Compatibility renderer, Windows x86-64. Open `project.godot` in that Godot version and press F6 on `opening/opening.tscn`, or F5 for the project.
+
+From the repository root in PowerShell, set `$godotExe` to the console executable of Godot 4.7.2, then run:
+
+```powershell
+& $godotExe --headless --path game --editor --import --quit
+& $godotExe --headless --path game --fixed-fps 60 --script res://tests/run_checks.gd
+& $godotExe --headless --path game --fixed-fps 60 --script res://tests/playthrough.gd
+```
+
+The checks exercise actual Godot physics and real implementation state; failures return exit code 1. The playthrough uses keyboard actions from the pod to the exit without teleporting or granting progress. Automated tests use separate temporary save names or suppress gameplay autosaves; they do not modify the player's real checkpoint.
+
+`tests/capture.gd` renders the build's own viewport for visual review using a graphical engine process. Create the repository-root `builds/` folder before running it. It requires an available graphics driver; headless dummy rendering does not produce these images.
+
+## Export
+
+The `Windows Desktop` preset uses native official Godot export templates. This checkout stores only the Windows templates in ignored `.tools/templates/`; they are not source dependencies committed to Git. On another machine, install matching official export templates and clear the preset's custom template fields, or place the matching `windows_debug_x86_64.exe` and `windows_release_x86_64.exe` under `.tools/templates/`.
+
+```powershell
+New-Item -ItemType Directory -Path builds/EchoesOfContinuance -Force
+& $godotExe --headless --path game --export-release 'Windows Desktop'
+```
+
+The release embeds its data pack into one executable. Tests and this README are excluded. Keep the Godot license with any distributed executable.
+
+## Files
+
+- `player/`: single shared character and procedural idle/run/jump/attack animation.
+- `opening/opening.gd`: layer contract, map colliders, interactions, encounter state, checkpoint orchestration.
+- `opening/scenery.gd`: native vector environment drawing; no imported artwork.
+- `opening/maintenance_unit.gd`: fixed-stat patrol and damage.
+- `ui/`: title, HUD, records, pause and ending.
+- `data/text.csv`: English text and localization keys.
+- `save_game.gd`: bounded, versioned JSON checkpoint validation and temporary-file replacement.
+
+Save location is Godot's `user://checkpoint.json`, normally under `%APPDATA%/Godot/app_userdata/Echoes of Continuance/`. No remote service or telemetry is used.
+
+## Current limits and next work
+
+- One short opening route, not yet a measured 30–45-minute chapter.
+- Procedural placeholder art/animation; no music, sound effects, controller support, settings menu or key-remapping UI yet.
+- No full behavior-observation puzzle, three investigation areas, or final ARGUS encounter yet.
+- Godot scenes are editable, but this first map is generated from GDScript for fast iteration.
+- First-time human playtesting is still needed for combat timing, puzzle clarity and pacing. Automated completion is not a substitute for it.
+
+## Credits
+
+Game concept and narrative: the existing Echoes of Continuance design. This implementation, temporary vector art and automated checks were created with Codex assistance. Team members listed in the proposal are Jiahui (Xavier) Lyu, Xingjian (Peter) Zhang, Kai (Ken) Chen and Maoyuan (Thomas) Xu; individual contributions have not been assigned or claimed here. Godot Engine is used under its MIT license; see [Godot license and third-party notices](https://godotengine.org/license/).

@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	move_and_slide()
+	advance_attack(delta)
 	queue_redraw()
 
 func take_damage(amount: int) -> void:
@@ -58,6 +59,7 @@ func take_damage(amount: int) -> void:
 	hurt_flash = 0.2
 	health_changed.emit(health)
 	if health == 0:
+		cancel_attack()
 		died.emit()
 
 func _draw() -> void:
@@ -78,3 +80,40 @@ func _draw() -> void:
 	draw_line(Vector2(facing * 3,-18 + breath),Vector2(facing * 8,-18 + breath),cyan,2)
 	draw_rect(Rect2(-3,-8,6,4),cyan)
 	draw_circle(Vector2(facing * 12,6),3,cyan)
+	if combo_step > 0:
+		var swing := clampf(attack_time / 0.24,0,1)
+		var center := Vector2(facing * 18,-4)
+		var start_angle := -1.6 + swing * 1.5 if facing == 1 else PI - 1.6 + swing * 1.5
+		var reach := 48.0 if combo_step < 3 else 62.0
+		draw_arc(center,reach,start_angle,start_angle + 1.6,14,Color(cyan,0.7 if attack_active() else 0.22),3.0 + combo_step)
+		draw_line(Vector2(facing * 10,-6),center + Vector2.from_angle(start_angle + 0.5) * 36,cyan,4)
+
+func request_attack() -> void:
+	if health <= 0 or not controls_enabled: return
+	if combo_step == 0:
+		combo_step = 1
+		attack_time = 0
+		hit_targets.clear()
+	elif attack_time >= 0.18 and combo_step < 3:
+		attack_queued = true
+
+func advance_attack(delta: float) -> void:
+	if combo_step == 0: return
+	attack_time += delta
+	if attack_time >= 0.4:
+		if attack_queued and combo_step < 3:
+			combo_step += 1
+			attack_time = 0
+			attack_queued = false
+			hit_targets.clear()
+		else:
+			cancel_attack()
+
+func attack_active() -> bool:
+	return combo_step > 0 and attack_time >= 0.09 and attack_time < 0.20
+
+func cancel_attack() -> void:
+	combo_step = 0
+	attack_time = 0
+	attack_queued = false
+	hit_targets.clear()

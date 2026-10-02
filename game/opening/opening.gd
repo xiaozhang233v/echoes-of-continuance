@@ -1,40 +1,110 @@
 class_name Opening
 extends Node2D
+signal layer_changed(layer: int)
+signal switch_rejected(reason: StringName)
+enum Layer { PRESENT, MEMORY }
 var testing := false
 var player: CharacterBody2D
 var bodies: Array[StaticBody2D] = []
+var units: Array[CharacterBody2D] = []
+var interactables: Array[Area2D] = []
+var progress := {"anchor_acquired":false,"log_read":false,"local_power_restored":false,"exit_opened":false}
+var anchor_acquired: bool:
+	get: return progress.anchor_acquired
+	set(value): progress.anchor_acquired = value
+var current_layer: Layer = Layer.PRESENT
+var data_available := true
+var access_allowed := true
+var cooldown_remaining := 0.0
+var transition_flash := 0.0
+var denied_flash := 0.0
+var blocked_rect := Rect2()
+var checkpoint_id := "pod"
+var save_path := "user://checkpoint.json"
+var gate: StaticBody2D
+var hud: CanvasLayer
+var scenery: Node2D
+var camera: Camera2D
+var death_timer := -1.0
+var elapsed := 0.0
+var finished := false
+var last_interaction := false
+var last_switch := false
+var last_attack := false
+const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575)}
 
 func _ready() -> void:
 	configure_input()
-	create_floor(Rect2(0,610,3800,90),1)
-	create_floor(Rect2(-40,0,40,720),3)
+	build_world()
 	player = load("res://player/player.tscn").instantiate()
-	player.position = Vector2(160,575)
+	player.position = CHECKPOINTS.pod
 	add_child(player)
-	var camera := Camera2D.new()
-	camera.position = Vector2(0,-160)
+	player.died.connect(func(): death_timer = 0.65)
+	camera = Camera2D.new()
+	camera.position = Vector2(0,-175)
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = 3800
 	camera.limit_bottom = 720
 	camera.position_smoothing_enabled = not testing
+	camera.position_smoothing_speed = 6.0
 	player.add_child(camera)
+	scenery = load("res://opening/scenery.gd").new()
+	scenery.world = self
+	scenery.z_index = -10
+	add_child(scenery)
+	add_interactable("log",Vector2(270,580),0,"READ_RECORD")
+	add_interactable("anchor",Vector2(535,580),0,"TAKE_ANCHOR")
+	add_interactable("circuit",Vector2(2180,580),0,"RESTORE_CIRCUIT")
+	add_interactable("exit",Vector2(3590,580),0,"LEAVE_FACILITY")
+	var unit = load("res://opening/maintenance_unit.tscn").instantiate()
+	unit.position = Vector2(1910,586)
+	unit.home_x = 1910
+	unit.world = self
+	add_child(unit)
+	units.append(unit)
+	hud = load("res://ui/hud.tscn").instantiate()
+	add_child(hud)
+	hud.new_game_requested.connect(new_game)
+	hud.continue_requested.connect(continue_game)
+	hud.resume_requested.connect(resume_game)
+	hud.quit_requested.connect(func(): get_tree().quit())
+	if not testing:
+		hud.show_title(not load("res://save_game.gd").read_checkpoint(save_path).is_empty())
+		get_tree().paused = true
 
 func configure_input() -> void:
-	var bindings := {"move_left": [KEY_A,KEY_LEFT], "move_right": [KEY_D,KEY_RIGHT], "jump": [KEY_SPACE], "interact": [KEY_E], "switch_layer": [KEY_Q], "attack": [KEY_J], "pause": [KEY_ESCAPE]}
+	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"pause":[KEY_ESCAPE]}
 	for action in bindings:
-		if not InputMap.has_action(action):
-			InputMap.add_action(action)
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action)
 		for key in bindings[action]:
 			var event := InputEventKey.new()
 			event.physical_keycode = key
 			InputMap.action_add_event(action,event)
+
+func build_world() -> void:
+	for rect in [Rect2(0,610,1450,110),Rect2(1720,610,880,110),Rect2(2780,610,1020,110),Rect2(900,385,180,225)]:
+		create_floor(rect,1)
+	for rect in [Rect2(0,610,2420,110),Rect2(2610,610,1190,110),Rect2(1090,565,160,45)]:
+		create_floor(rect,2)
+	create_floor(Rect2(-40,0,40,900),3)
+	create_floor(Rect2(3800,0,40,900),3)
+	# A Present platform covers the gap in Memory; switch on it to progress.
+	create_floor(Rect2(2420,610,180,110),1)
+	gate = create_floor(Rect2(3050,320,28,290),1)
+	gate.set_meta("gate",true)
+	var memory_gate := create_floor(Rect2(3050,320,28,290),2)
+	memory_gate.set_meta("gate",true)
 
 func create_floor(rect: Rect2, layer: int) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.position = rect.position
 	body.collision_layer = layer
 	body.collision_mask = 4
+	body.set_meta("layer",layer)
+	body.set_meta("size",rect.size)
 	var shape := CollisionShape2D.new()
 	var box := RectangleShape2D.new()
 	box.size = rect.size
@@ -45,6 +115,242 @@ func create_floor(rect: Rect2, layer: int) -> StaticBody2D:
 	bodies.append(body)
 	return body
 
+func add_interactable(id: StringName, at: Vector2, layer: int, prompt: StringName) -> void:
+	var item = load("res://opening/interactable.gd").new()
+	item.interaction_id = id
+	item.layer_id = layer
+	item.prompt_key = prompt
+	item.position = at
+	item.world = self
+	add_child(item)
+	interactables.append(item)
+
+func _physics_process(delta: float) -> void:
+	elapsed += delta
+	cooldown_remaining = maxf(0, cooldown_remaining - delta)
+	transition_flash = maxf(0, transition_flash - delta)
+	denied_flash = maxf(0, denied_flash - delta)
+	if death_timer >= 0:
+		death_timer -= delta
+		if death_timer <= 0:
+			restore_checkpoint()
+	elif player.position.y > 820:
+		player.invulnerability = 0
+		player.take_damage(player.health)
+	var switch_down := Input.is_action_pressed("switch_layer")
+	var interact_down := Input.is_action_pressed("interact")
+	var attack_down := Input.is_action_pressed("attack")
+	if switch_down and not last_switch:
+		try_switch_layer()
+	if interact_down and not last_interaction:
+		interact()
+	if attack_down and not last_attack:
+		player.request_attack()
+	last_switch = switch_down
+	last_interaction = interact_down
+	last_attack = attack_down
+	resolve_player_attack()
+	if progress.anchor_acquired and checkpoint_id == "pod" and player.position.x > 630 and player.position.x < 850 and player.is_on_floor():
+		checkpoint_id = "anchor"
+		persist()
+	if progress.local_power_restored and player.position.x > 2800 and checkpoint_id != "exit" and player.is_on_floor():
+		checkpoint_id = "exit"
+		persist()
+	if is_instance_valid(hud):
+		hud.set_status(player.health,current_layer,cooldown_remaining)
+		var target := nearest_interactable()
+		hud.set_prompt(tr(target.prompt_key) if target else "")
+		hud.set_objective(objective_key())
+		hud.set_transition(transition_flash / 0.2, denied_flash / 0.4)
+	queue_redraw()
+	if is_instance_valid(scenery):
+		scenery.queue_redraw()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		hud.show_pause()
+		get_tree().paused = true
+		get_viewport().set_input_as_handled()
+
+func try_switch_layer() -> bool:
+	var reason: StringName = &""
+	if player.health <= 0 or death_timer >= 0 or finished or get_tree().paused:
+		reason = &"SWITCH_UNAVAILABLE"
+	elif not anchor_acquired:
+		reason = &"ANCHOR_REQUIRED"
+	elif not data_available:
+		reason = &"NO_MEMORY_DATA"
+	elif not access_allowed:
+		reason = &"ACCESS_DENIED"
+	elif cooldown_remaining > 0:
+		reason = &"ANCHOR_COOLING"
+	if reason != &"":
+		reject_switch(reason)
+		return false
+	var target := 1 - current_layer
+	var collider: CollisionShape2D = player.get_node("BodyShape")
+	var query := PhysicsShapeQueryParameters2D.new()
+	# Use a subpixel contact tolerance: touching a floor is not penetration.
+	var probe := collider.shape.duplicate() as RectangleShape2D
+	probe.size -= Vector2(0.04,0.04)
+	query.shape = probe
+	query.transform = collider.global_transform
+	query.collision_mask = 1 << target
+	query.exclude = [player.get_rid()]
+	query.margin = 0.0
+	var hits := get_world_2d().direct_space_state.intersect_shape(query,4)
+	if not hits.is_empty():
+		blocked_rect = Rect2(player.position - Vector2(18,28),Vector2(36,56))
+		reject_switch(&"DESTINATION_BLOCKED")
+		return false
+	current_layer = target as Layer
+	player.collision_mask = 1 << target
+	player.current_layer = target
+	player.cancel_attack()
+	cooldown_remaining = 1.0
+	transition_flash = 0.2
+	layer_changed.emit(current_layer)
+	if not testing:
+		hud.show_message(&"ENTER_MEMORY" if target == 1 else &"ENTER_PRESENT")
+	return true
+
+func reject_switch(reason: StringName) -> void:
+	switch_rejected.emit(reason)
+	if reason == &"DESTINATION_BLOCKED":
+		denied_flash = 0.4
+	if is_instance_valid(hud) and not testing:
+		hud.show_message(reason)
+
+func nearest_interactable() -> Area2D:
+	var nearest: Area2D = null
+	var distance := INF
+	for item in interactables:
+		if not item.available():
+			continue
+		var d: float = item.position.distance_squared_to(player.position)
+		if d <= 72 * 72 and (d < distance or (is_equal_approx(d,distance) and (nearest == null or str(item.interaction_id) < str(nearest.interaction_id)))):
+			nearest = item
+			distance = d
+	return nearest
+
+func interact() -> bool:
+	if player.health <= 0 or finished or get_tree().paused:
+		return false
+	var item := nearest_interactable()
+	return item.interact(player) if item else false
+
+func activate_item(id: StringName) -> bool:
+	match id:
+		&"anchor":
+			anchor_acquired = true
+			checkpoint_id = "anchor"
+			show_log("ANCHOR_TITLE","ANCHOR_TEXT")
+		&"log":
+			progress.log_read = true
+			show_log("RECORD_TITLE","RECORD_TEXT")
+		&"circuit":
+			progress.local_power_restored = true
+			gate.collision_layer = 0
+			show_log("CIRCUIT_TITLE","CIRCUIT_TEXT")
+		&"exit":
+			if not progress.local_power_restored:
+				hud.show_message(&"RESTORE_POWER_FIRST")
+				return false
+			progress.exit_opened = true
+			finished = true
+			if not testing:
+				hud.show_ending()
+				get_tree().paused = true
+		_:
+			return false
+	persist()
+	return true
+
+func show_log(title: String, body: String) -> void:
+	if not testing:
+		hud.show_log(tr(title),tr(body))
+		get_tree().paused = true
+
+func objective_key() -> String:
+	if not anchor_acquired: return "OBJECTIVE_ANCHOR"
+	if not progress.local_power_restored: return "OBJECTIVE_CIRCUIT"
+	return "OBJECTIVE_EXIT"
+
+func resolve_player_attack() -> void:
+	if not player.attack_active() or player.health <= 0:
+		return
+	for unit in units:
+		if unit.health <= 0 or unit.layer_id != current_layer:
+			continue
+		var offset: Vector2 = unit.position - player.position
+		if offset.x * player.facing >= -10 and offset.x * player.facing <= 82 and absf(offset.y) < 48 and not player.hit_targets.has(unit.get_instance_id()):
+			player.hit_targets.append(unit.get_instance_id())
+			unit.take_damage(2 if player.combo_step == 3 else 1)
+
+func persist() -> void:
+	if testing:
+		return
+	var error: int = load("res://save_game.gd").write_checkpoint({"version":1,"checkpoint_id":checkpoint_id,"flags":progress},save_path)
+	hud.show_message(&"CHECKPOINT_SAVED" if error == OK else &"SAVE_FAILED")
+
+func new_game() -> void:
+	progress = {"anchor_acquired":false,"log_read":false,"local_power_restored":false,"exit_opened":false}
+	checkpoint_id = "pod"
+	restore_checkpoint()
+	resume_game()
+	persist()
+	hud.show_message(&"AWAKENING")
+
+func continue_game() -> void:
+	var data: Dictionary = load("res://save_game.gd").read_checkpoint(save_path)
+	if data.is_empty():
+		new_game()
+		return
+	progress = data.flags.duplicate()
+	checkpoint_id = data.checkpoint_id
+	restore_checkpoint()
+	resume_game()
+	if progress.exit_opened:
+		finished = true
+		if not testing:
+			hud.show_ending()
+			get_tree().paused = true
+
+func restore_checkpoint() -> void:
+	death_timer = -1
+	finished = false
+	current_layer = Layer.PRESENT
+	gate.collision_layer = 0 if progress.local_power_restored else 1
+	player.position = CHECKPOINTS[checkpoint_id]
+	player.velocity = Vector2.ZERO
+	player.health = player.MAX_HEALTH
+	player.current_layer = 0
+	player.collision_mask = 1
+	player.invulnerability = 1.0
+	player.cancel_attack()
+	cooldown_remaining = 0
+	camera.reset_smoothing()
+	for unit in units:
+		unit.reset_unit()
+	if not testing:
+		hud.show_message(&"CHECKPOINT_RESTORED")
+
+func resume_game() -> void:
+	hud.close_modal()
+	# Held keys at resume must be released before a new interaction fires.
+	last_interaction = Input.is_action_pressed("interact")
+	last_switch = Input.is_action_pressed("switch_layer")
+	last_attack = Input.is_action_pressed("attack")
+	player.previous_jump = Input.is_action_pressed("jump")
+	get_tree().paused = false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not testing and is_instance_valid(hud) and not get_tree().paused:
+		hud.show_pause()
+		get_tree().paused = true
+
 func _draw() -> void:
-	draw_rect(Rect2(0,610,3800,110),Color("263c45"))
-	draw_line(Vector2(0,610),Vector2(3800,610),Color("82dfdb"),2)
+	if denied_flash > 0:
+		draw_rect(blocked_rect,Color(1,0.5,0.35,denied_flash / 0.4),false,2)
+
+
