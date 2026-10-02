@@ -26,6 +26,10 @@ Nonlethal damage cancels the current attack and gives a 0.18-second hurt reactio
 
 Interactions require range, the correct layer, an unobstructed path and an available character. Medical records can be reread. A successful interaction has priority over switching and attacking in the same frame; switching has priority over attacking. Pausing/focus loss clears buffered inputs, and held keys do not fire fresh actions when reading ends or a checkpoint restores the player.
 
+The maintenance unit now patrols safely at ledges and uses a readable attack: 0.35s windup, 0.12s strike, 0.65s recovery. The warning marker and extending arm show the timing without sound. The unit commits to a direction; retreating, moving behind it, switching layers or interrupting it with a hit avoids the strike. Mere contact does not cause damage, and terrain blocks attacks. Each strike can hit once. Leaving its layer cancels a pending strike, so returning always starts a fresh warning. `MaintenanceUnit.action_state()` exposes patrol/windup/strike/recovery/hurt/dead for animation integration.
+
+Very short attack, jump, interaction and switch taps are retained until the next physics frame. Multiple taps within that frame collapse into one action; they do not queue a full combo. Modal, pause and checkpoint transitions discard unconsumed taps. Event capture follows UI input handling so menu keys are not replayed as game actions.
+
 `EchoPlayer.action_state()` reports `idle`, `running`, `rising`, `falling`, `attack_1`, `attack_2`, `attack_3`, `hurt` or `dead` for future animation integration. Artwork and music are intentionally unchanged.
 
 ## Route
@@ -52,6 +56,7 @@ From the repository root in PowerShell, set `$godotExe` to the console executabl
 & $godotExe --headless --path game --editor --import --quit
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/run_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/action_checks.gd
+& $godotExe --headless --path game --fixed-fps 60 --script res://tests/combat_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/playthrough.gd
 ```
 

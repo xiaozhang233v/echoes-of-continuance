@@ -75,6 +75,11 @@ func _physics_process(delta: float) -> void:
 	advance_attack(delta)
 	queue_redraw()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump") and can_act():
+		jump_buffer_remaining = jump_buffer_time
+		get_viewport().set_input_as_handled()
+
 func can_act() -> bool:
 	return controls_enabled and health > 0 and hurt_remaining <= 0 and not get_tree().paused
 

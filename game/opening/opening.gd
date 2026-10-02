@@ -31,6 +31,7 @@ var finished := false
 var last_interaction := false
 var last_switch := false
 var last_attack := false
+var pending_actions: Array[StringName] = []
 const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575)}
 
 func _ready() -> void:
@@ -145,9 +146,10 @@ func _physics_process(delta: float) -> void:
 	var switch_down := Input.is_action_pressed("switch_layer")
 	var interact_down := Input.is_action_pressed("interact")
 	var attack_down := Input.is_action_pressed("attack")
-	var interact_pressed := interact_down and not last_interaction
-	var switch_pressed := switch_down and not last_switch
-	var attack_pressed := attack_down and not last_attack
+	var interact_pressed := interact_down and not last_interaction or pending_actions.has(&"interact")
+	var switch_pressed := switch_down and not last_switch or pending_actions.has(&"switch_layer")
+	var attack_pressed := attack_down and not last_attack or pending_actions.has(&"attack")
+	pending_actions.clear()
 	last_switch = switch_down
 	last_interaction = interact_down
 	last_attack = attack_down
@@ -181,6 +183,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		pause_game()
 		get_viewport().set_input_as_handled()
+	elif not get_tree().paused and not finished and player.health > 0:
+		for action in [&"interact",&"switch_layer",&"attack"]:
+			if event.is_action_pressed(action):
+				if not pending_actions.has(action): pending_actions.append(action)
+				get_viewport().set_input_as_handled()
 
 func try_switch_layer() -> bool:
 	var reason: StringName = &""
@@ -289,6 +296,8 @@ func activate_item(id: StringName) -> bool:
 
 func show_log(title: String, body: String) -> void:
 	if not testing:
+		pending_actions.clear()
+		player.synchronize_input()
 		hud.show_log(tr(title),tr(body))
 		get_tree().paused = true
 
@@ -339,6 +348,7 @@ func continue_game() -> void:
 			get_tree().paused = true
 
 func restore_checkpoint() -> void:
+	pending_actions.clear()
 	death_timer = -1
 	finished = false
 	current_layer = Layer.PRESENT
@@ -365,6 +375,7 @@ func restore_checkpoint() -> void:
 		hud.show_message(&"CHECKPOINT_RESTORED")
 
 func resume_game() -> void:
+	pending_actions.clear()
 	hud.close_modal()
 	# Held keys at resume must be released before a new interaction fires.
 	last_interaction = Input.is_action_pressed("interact")
@@ -374,6 +385,7 @@ func resume_game() -> void:
 	get_tree().paused = false
 
 func pause_game() -> void:
+	pending_actions.clear()
 	player.synchronize_input()
 	hud.show_pause()
 	get_tree().paused = true
