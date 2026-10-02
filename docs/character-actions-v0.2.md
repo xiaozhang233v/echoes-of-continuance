@@ -15,11 +15,15 @@
 
 ## Verification
 
-`tests/action_checks.gd` first reported 18 failures out of 32 checks on v0.1; after implementation all 34 checks pass (two additional checks execute once the new action-state API exists). Existing `tests/run_checks.gd` passes 88 checks. The real-input route still completes without teleports/progression grants.
+`tests/action_checks.gd` first reported 18 failures out of 32 checks on v0.1; after implementation and review fixes all 38 checks pass (two checks exercise the new action-state API, and four cover review regressions). Existing `tests/run_checks.gd` passes 88 checks. The real-input route still completes without teleports/progression grants.
 
 New checks cover variable-height jump, actual edge departure and grace expiry, pre-landing jump and stale-buffer expiry, attack-facing lock, forgiving combo buffer without auto-chain, hurt interruption/recovery, hurt preservation during switching, two enemies per swing, terrain-blocked attacks and interactions, reread, simultaneous input arbitration, focus-loss pause, held keys at modal resume and actual death-timer recovery.
 
 All tuning values are initial defaults. Human playtesting is needed for preferred responsiveness; automated checks establish the rules, not a subjective claim that the final combat feel is settled.
+
+## Independent review fixes
+
+The reviewer found that a first strike could use stale facing when direction and attack started in the same frame, and that releasing jump while paused failed to shorten ascent on resume. Added four checks, reproduced three failures, then fixed initial strike direction sampling and jump-release reconciliation. Final source verification: 38 action checks, 88 baseline checks, and the real-input route pass.
 
 ## Development state
 

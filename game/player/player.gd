@@ -86,7 +86,11 @@ func action_state() -> StringName:
 	return &"running" if absf(velocity.x) > 10 else &"idle"
 
 func synchronize_input() -> void:
-	previous_jump = Input.is_action_pressed("jump")
+	var jumping := Input.is_action_pressed("jump")
+	# Reconcile a release during pause without replaying a buffered press.
+	if previous_jump and not jumping and velocity.y < -jump_speed * jump_release_factor:
+		velocity.y = -jump_speed * jump_release_factor
+	previous_jump = jumping
 	jump_buffer_remaining = 0
 	attack_queued = false
 
@@ -136,6 +140,8 @@ func _draw() -> void:
 func request_attack() -> void:
 	if not can_act(): return
 	if combo_step == 0:
+		var axis := Input.get_axis("move_left","move_right")
+		if axis != 0: facing = 1 if axis > 0 else -1
 		combo_step = 1
 		attack_time = 0
 		hit_targets.clear()

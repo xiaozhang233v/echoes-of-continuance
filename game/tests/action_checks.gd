@@ -37,6 +37,8 @@ func run() -> void:
 	await test_input_priority()
 	await test_pause_inputs()
 	await test_death_recovery()
+	await test_direction_attack_edge()
+	await test_paused_jump_release()
 	print("ACTION CHECKS PASSED (%d)" % checks if failures.is_empty() else "ACTION CHECKS FAILED %d/%d" % [failures.size(),checks])
 	quit(0 if failures.is_empty() else 1)
 
@@ -248,3 +250,28 @@ func test_death_recovery() -> void:
 	await frames(45)
 	check(p.health == 5 and p.is_on_floor(),"actual death timer restores safe grounded character without held-key jump")
 	check(p.combo_step == 0,"held attack during death does not fire after recovery")
+
+
+func test_direction_attack_edge() -> void:
+	await reset_world()
+	world.player.facing = 1
+	Input.action_press("move_left")
+	Input.action_press("attack")
+	await frames(2)
+	check(world.player.combo_step == 1 and world.player.facing == -1,"first strike samples same-frame directional input")
+	Input.action_release("move_left")
+	Input.action_press("move_right")
+	await frames(2)
+	check(world.player.facing == -1,"strike direction remains locked after initial input is sampled")
+
+func test_paused_jump_release() -> void:
+	await reset_world()
+	Input.action_press("jump")
+	await frames(4)
+	var before: float = world.player.velocity.y
+	check(before < -300,"pause-release fixture is still rising at full jump speed")
+	world.pause_game()
+	Input.action_release("jump")
+	world.resume_game()
+	await frames(2)
+	check(world.player.velocity.y >= -world.player.jump_speed * world.player.jump_release_factor,"release during pause cuts upward momentum on resume")
