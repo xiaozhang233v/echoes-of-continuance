@@ -6,7 +6,7 @@ NEW_GAME,Begin / New game
 CONTINUE,Continue from checkpoint
 QUIT,Quit
 PAUSED,Paused
-PAUSE_BODY,"Take your time. The world and all cooldowns are paused. Progress is saved at checkpoints."
+PAUSE_BODY,"The world and all cooldowns are paused. Progress is saved at checkpoints.\n\nShift: a short ground dodge with brief protection; solid obstacles stop it.\nK: push enemies away and interrupt attacks, without dealing damage.\nWatch the cooldowns at the top right."
 RESUME,Resume
 RETURN_TITLE,Return to title
 CLOSE,Continue [ E / Esc ]
@@ -16,7 +16,7 @@ HUD_CHAPTER,00 / The Patient Who Woke
 HUD_VITALS,VITAL SIGNS
 LAYER_PRESENT,PRESENT / PHYSICAL WORLD
 LAYER_MEMORY,MEMORY LAYER / ARCHIVE
-CONTROL_HINT,A / D   MOVE       SPACE   JUMP       E   INTERACT       Q   SWITCH LAYER       J   ATTACK / COMBO       ESC   PAUSE
+CONTROL_HINT,A/D MOVE    SPACE JUMP    E INTERACT    Q LAYER    J COMBO    K PUSH    SHIFT DODGE    ESC PAUSE
 OBJECTIVE_ANCHOR,Find a way through the damaged research wing.
 OBJECTIVE_CIRCUIT,Use the two layers to reach the local power cabinet.
 OBJECTIVE_EXIT,Power restored. Reach the observation exit.
@@ -55,3 +55,5 @@ MEMORY_SIGN,RESEARCH / TRANSIT ACCESS
 CIRCUIT_LABEL,LOCAL EXIT CIRCUIT
 EXIT_SIGN,OBSERVATION DECK >
 HORIZON_LABEL,LIGHTS BEYOND THE RUINS
+READY,Ready
+DEFENSE_STATUS,SHIFT / DODGE  %s     K / PUSH  %s

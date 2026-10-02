@@ -27,6 +27,9 @@ func _physics_process(delta: float) -> void:
 	pulse += delta
 	hurt_time = maxf(0,hurt_time - delta)
 	visible = world.current_layer == layer_id
+	if position.y > 820:
+		health = 0
+		collision_layer = 0
 	if health <= 0 or not visible:
 		phase = &"patrol"
 		phase_remaining = 0
@@ -60,7 +63,10 @@ func _physics_process(delta: float) -> void:
 		world.player.take_damage(1,global_position)
 	if phase == &"patrol" and is_on_floor() and not floor_ahead():
 		direction *= -1
-	velocity.x = direction * 50 if phase == &"patrol" and hurt_time <= 0 else 0.0
+	if hurt_time > 0:
+		velocity.x = move_toward(velocity.x,0,600 * delta)
+	else:
+		velocity.x = direction * 50 if phase == &"patrol" else 0.0
 	velocity.y += delta * 1350
 	move_and_slide()
 	if is_on_wall() and phase == &"patrol": direction *= -1
@@ -88,11 +94,22 @@ func take_damage(amount: int) -> void:
 	if amount <= 0 or health <= 0: return
 	health = maxi(0,health - amount)
 	if health == 0: collision_layer = 0
-	hurt_time = 0.15
+	interrupt_attack(0.15)
+	queue_redraw()
+
+func interrupt_attack(duration: float) -> void:
+	hurt_time = duration
 	phase = &"recovery"
 	phase_remaining = recovery_duration
 	strike_hit = false
 	queue_redraw()
+
+func stagger(hit_from: Vector2) -> void:
+	if health <= 0: return
+	interrupt_attack(0.3)
+	var away := signf(global_position.x - hit_from.x)
+	velocity.x = (away if away != 0 else direction) * 240.0
+	velocity.y = minf(velocity.y,-65.0)
 
 func reset_unit() -> void:
 	health = 5

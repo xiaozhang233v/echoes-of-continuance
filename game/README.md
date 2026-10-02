@@ -15,6 +15,8 @@ Open `EchoesOfContinuance.exe` from the Windows build folder. Godot does not nee
 | E | Interact; close a record |
 | Q | Switch Present / Memory |
 | J | Attack; press again late in a strike to chain up to three hits |
+| Shift | Ground dodge; direction held at start, otherwise facing |
+| K | Defensive push; interrupt and displace enemies |
 | Esc | Pause / resume; close a record |
 | Mouse or keyboard arrows + Enter | Menu buttons |
 
@@ -22,15 +24,19 @@ The attack input window begins 0.10 seconds after a strike starts. Each strike l
 
 Jumping now supports a 0.10-second grace period after leaving an edge and a 0.12-second pre-landing input buffer. Releasing jump early reduces rise speed to 45% of the full jump impulse. Holding jump does not automatically repeat it. These are exported player tuning values.
 
-Nonlethal damage cancels the current attack and gives a 0.18-second hurt reaction plus the existing 0.8-second damage immunity. Contact damage applies physical knockback. Attacks and object interactions are blocked during the hurt reaction, but a valid layer switch is still allowed and preserves the reaction and motion state.
+Nonlethal damage cancels the current attack and gives a 0.18-second hurt reaction plus the existing 0.8-second damage immunity. Enemy strikes apply physical knockback. Attacks and object interactions are blocked during the hurt reaction, but a valid layer switch is still allowed and preserves the reaction and motion state.
 
-Interactions require range, the correct layer, an unobstructed path and an available character. Medical records can be reread. A successful interaction has priority over switching and attacking in the same frame; switching has priority over attacking. Pausing/focus loss clears buffered inputs, and held keys do not fire fresh actions when reading ends or a checkpoint restores the player.
+Interactions require range, the correct layer, an unobstructed path and an available character. Medical records can be reread. A successful interaction has priority over switching and attacking in the same frame; switching has priority over dodge, then push, then attacking. Pausing/focus loss clears buffered inputs, and held keys do not fire fresh actions when reading ends or a checkpoint restores the player.
 
 The maintenance unit now patrols safely at ledges and uses a readable attack: 0.35s windup, 0.12s strike, 0.65s recovery. The warning marker and extending arm show the timing without sound. The unit commits to a direction; retreating, moving behind it, switching layers or interrupting it with a hit avoids the strike. Mere contact does not cause damage, and terrain blocks attacks. Each strike can hit once. Leaving its layer cancels a pending strike, so returning always starts a fresh warning. `MaintenanceUnit.action_state()` exposes patrol/windup/strike/recovery/hurt/dead for animation integration.
 
 Very short attack, jump, interaction and switch taps are retained until the next physics frame. Multiple taps within that frame collapse into one action; they do not queue a full combo. Modal, pause and checkpoint transitions discard unconsumed taps. Event capture follows UI input handling so menu keys are not replayed as game actions.
 
-`EchoPlayer.action_state()` reports `idle`, `running`, `rising`, `falling`, `attack_1`, `attack_2`, `attack_3`, `hurt` or `dead` for future animation integration. Artwork and music are intentionally unchanged.
+Shift dodges along the ground for 0.22s at 520px/s with 0.12s initial damage protection and a 0.8s cooldown. Direction locks at the start. Gravity and normal collision remain active; solid obstacles stop the dodge. It can cancel an attack only after its hit window (0.20s onward). There is no air dash, automatic repeat, or immunity to falling out of the level. A valid layer switch preserves dodge motion and its remaining timers.
+
+K is a 0.32s defensive push, active from 0.10s to 0.18s, with 0.9s cooldown and the same line-of-sight and 82px reach rules as melee. It deals no direct damage, staggers for 0.3s and pushes an enemy using normal collision. A pushed enemy can fall off a ledge. Push cannot overlap other combat actions; damage or switching cancels it without refunding its cooldown. Pause freezes all timers; checkpoints clear defensive states and cooldowns. Both actions are available from the start and their cooldowns appear at the top right.
+
+`EchoPlayer.action_state()` reports `idle`, `running`, `rising`, `falling`, `attack_1`, `attack_2`, `attack_3`, `dodge`, `push`, `hurt` or `dead` for future animation integration. Artwork and music are intentionally unchanged.
 
 ## Route
 
@@ -57,6 +63,7 @@ From the repository root in PowerShell, set `$godotExe` to the console executabl
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/run_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/action_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/combat_checks.gd
+& $godotExe --headless --path game --fixed-fps 60 --script res://tests/defense_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/playthrough.gd
 ```
 

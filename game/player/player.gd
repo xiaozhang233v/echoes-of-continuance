@@ -9,6 +9,17 @@ signal died
 @export var jump_buffer_time := 0.12
 @export var jump_release_factor := 0.45
 @export var hurt_duration := 0.18
+@export var dodge_speed := 520.0
+@export var dodge_duration := 0.22
+@export var dodge_protection := 0.12
+@export var dodge_cooldown := 0.8
+@export var push_duration := 0.32
+@export var push_cooldown := 0.9
+var dodge_remaining := 0.0
+var dodge_guard_remaining := 0.0
+var dodge_cooldown_remaining := 0.0
+var push_remaining := 0.0
+var push_cooldown_remaining := 0.0
 var coyote_remaining := 0.0
 var jump_buffer_remaining := 0.0
 var hurt_remaining := 0.0
@@ -39,6 +50,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	animation_time += delta
+	dodge_cooldown_remaining = maxf(0,dodge_cooldown_remaining - delta)
+	push_cooldown_remaining = maxf(0,push_cooldown_remaining - delta)
+	push_remaining = maxf(0,push_remaining - delta)
+	dodge_guard_remaining = maxf(0,dodge_guard_remaining - delta)
+	if dodge_remaining > 0:
+		dodge_remaining = maxf(0,dodge_remaining - delta)
+		if dodge_remaining == 0: cancel_dodge()
 	invulnerability = maxf(0, invulnerability - delta)
 	hurt_flash = maxf(0, hurt_flash - delta)
 	hurt_remaining = maxf(0, hurt_remaining - delta)
@@ -53,7 +71,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		coyote_remaining = maxf(0,coyote_remaining - delta)
 	var axis := Input.get_axis("move_left", "move_right") if can_act() else 0.0
-	if hurt_remaining > 0:
+	if dodge_remaining > 0:
+		velocity.x = facing * dodge_speed
+		coyote_remaining = 0
+	elif hurt_remaining > 0:
 		velocity.x = move_toward(velocity.x,0,delta * 450)
 	else:
 		var attack_scale := 0.65 if combo_step > 0 and is_on_floor() else 1.0
@@ -72,6 +93,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	move_and_slide()
+	if dodge_remaining > 0 and is_on_wall(): cancel_dodge()
 	advance_attack(delta)
 	queue_redraw()
 
@@ -81,11 +103,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func can_act() -> bool:
-	return controls_enabled and health > 0 and hurt_remaining <= 0 and not get_tree().paused
+	return controls_enabled and health > 0 and hurt_remaining <= 0 and dodge_remaining <= 0 and push_remaining <= 0 and not get_tree().paused
 
 func action_state() -> StringName:
 	if health <= 0: return &"dead"
 	if hurt_remaining > 0: return &"hurt"
+	if dodge_remaining > 0: return &"dodge"
+	if push_remaining > 0: return &"push"
 	if combo_step > 0: return StringName("attack_%d" % combo_step)
 	if not is_on_floor(): return &"rising" if velocity.y < 0 else &"falling"
 	return &"running" if absf(velocity.x) > 10 else &"idle"
@@ -100,13 +124,15 @@ func synchronize_input() -> void:
 	attack_queued = false
 
 func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
-	if amount <= 0 or health <= 0 or invulnerability > 0:
+	if amount <= 0 or health <= 0 or invulnerability > 0 or dodge_guard_remaining > 0:
 		return
 	health = maxi(0, health - amount)
 	invulnerability = 0.8
 	hurt_flash = 0.2
 	hurt_remaining = hurt_duration
 	jump_buffer_remaining = 0
+	cancel_dodge()
+	cancel_push()
 	cancel_attack()
 	if hit_from.is_finite():
 		var away := signf(global_position.x - hit_from.x)
@@ -134,6 +160,14 @@ func _draw() -> void:
 	draw_line(Vector2(facing * 3,-18 + breath),Vector2(facing * 8,-18 + breath),cyan,2)
 	draw_rect(Rect2(-3,-8,6,4),cyan)
 	draw_circle(Vector2(facing * 12,6),3,cyan)
+	if dodge_remaining > 0:
+		for i in 3:
+			draw_line(Vector2(-facing * (18 + i * 7),-9 + i * 8),Vector2(-facing * (42 + i * 7),-9 + i * 8),Color(cyan,0.6),2)
+	if push_remaining > 0:
+		var reach := 24.0 + 42.0 * clampf((push_duration - push_remaining) / 0.12,0,1)
+		var start_angle := -PI / 2 if facing == 1 else PI / 2
+		draw_line(Vector2(facing * 8,-6),Vector2(facing * reach,-6),cyan,5)
+		draw_arc(Vector2(facing * reach,-6),16,start_angle,start_angle + PI,10,Color(cyan,0.9 if push_active() else 0.35),3)
 	if combo_step > 0:
 		var swing := clampf(attack_time / 0.24,0,1)
 		var center := Vector2(facing * 18,-4)
@@ -174,4 +208,38 @@ func cancel_attack() -> void:
 	combo_step = 0
 	attack_time = 0
 	attack_queued = false
+	hit_targets.clear()
+
+func request_dodge() -> void:
+	if not can_act() or not is_on_floor() or dodge_cooldown_remaining > 0: return
+	if combo_step > 0 and attack_time < 0.20: return
+	var axis := Input.get_axis("move_left","move_right")
+	if axis != 0: facing = 1 if axis > 0 else -1
+	cancel_attack()
+	jump_buffer_remaining = 0
+	dodge_remaining = dodge_duration
+	dodge_guard_remaining = minf(dodge_protection,dodge_duration)
+	dodge_cooldown_remaining = dodge_cooldown
+	velocity.x = facing * dodge_speed
+
+func cancel_dodge() -> void:
+	dodge_remaining = 0
+	dodge_guard_remaining = 0
+	velocity.x = clampf(velocity.x,-speed,speed)
+
+func request_push() -> void:
+	if not can_act() or combo_step > 0 or push_cooldown_remaining > 0: return
+	var axis := Input.get_axis("move_left","move_right")
+	if axis != 0: facing = 1 if axis > 0 else -1
+	push_remaining = push_duration
+	push_cooldown_remaining = push_cooldown
+	jump_buffer_remaining = 0
+	hit_targets.clear()
+
+func push_active() -> bool:
+	var elapsed := push_duration - push_remaining
+	return push_remaining > 0 and elapsed >= 0.10 and elapsed < 0.18
+
+func cancel_push() -> void:
+	push_remaining = 0
 	hit_targets.clear()

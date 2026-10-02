@@ -7,6 +7,7 @@ var root: Control
 var status_label: Label
 var layer_label: Label
 var objective_label: Label
+var defense_label: Label
 var prompt_label: Label
 var message_label: Label
 var section_label: Label
@@ -73,6 +74,8 @@ func _ready() -> void:
 	bg.bg_color = Color("203c42")
 	cooldown_bar.add_theme_stylebox_override("background",bg)
 	objective_label = label_at(root,"",Vector2(35,108),Vector2(720,25),15,PAPER)
+	defense_label = label_at(root,"",Vector2(820,108),Vector2(424,25),13,MUTED)
+	defense_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	prompt_label = label_at(root,"",Vector2(290,561),Vector2(700,40),19,PAPER)
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message_label = label_at(root,"",Vector2(210,616),Vector2(860,35),15,AMBER)
@@ -212,3 +215,8 @@ func set_transition(amount: float, denied: float) -> void:
 	transition.color = Color(0.25,0.65,0.65,amount * 0.12)
 	if denied > 0:
 		transition.color = Color(0.8,0.3,0.15,denied * 0.025)
+
+func set_defense_status(dodge_cooldown: float, push_cooldown: float) -> void:
+	var dodge := tr("READY") if dodge_cooldown <= 0 else "%.1fs" % dodge_cooldown
+	var push := tr("READY") if push_cooldown <= 0 else "%.1fs" % push_cooldown
+	defense_label.text = tr("DEFENSE_STATUS") % [dodge,push]

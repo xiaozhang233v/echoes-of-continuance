@@ -31,6 +31,8 @@ var finished := false
 var last_interaction := false
 var last_switch := false
 var last_attack := false
+var last_dodge := false
+var last_push := false
 var pending_actions: Array[StringName] = []
 const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575)}
 
@@ -80,7 +82,7 @@ func _ready() -> void:
 		add_child(load("res://verification.gd").new())
 
 func configure_input() -> void:
-	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"pause":[KEY_ESCAPE]}
+	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"dodge":[KEY_SHIFT],"push":[KEY_K],"pause":[KEY_ESCAPE]}
 	for action in bindings:
 		if InputMap.has_action(action):
 			continue
@@ -142,22 +144,33 @@ func _physics_process(delta: float) -> void:
 			restore_checkpoint()
 	elif player.position.y > 820:
 		player.invulnerability = 0
+		player.cancel_dodge()
 		player.take_damage(player.health)
 	var switch_down := Input.is_action_pressed("switch_layer")
 	var interact_down := Input.is_action_pressed("interact")
 	var attack_down := Input.is_action_pressed("attack")
+	var dodge_down := Input.is_action_pressed("dodge")
+	var push_down := Input.is_action_pressed("push")
 	var interact_pressed := interact_down and not last_interaction or pending_actions.has(&"interact")
 	var switch_pressed := switch_down and not last_switch or pending_actions.has(&"switch_layer")
 	var attack_pressed := attack_down and not last_attack or pending_actions.has(&"attack")
+	var dodge_pressed := dodge_down and not last_dodge or pending_actions.has(&"dodge")
+	var push_pressed := push_down and not last_push or pending_actions.has(&"push")
 	pending_actions.clear()
+	last_dodge = dodge_down
+	last_push = push_down
 	last_switch = switch_down
 	last_interaction = interact_down
 	last_attack = attack_down
-	# Resolve one discrete action per frame: successful interaction, switch, attack.
+	# Resolve one discrete action per frame: successful interaction, switch, dodge, push, attack.
 	if interact_pressed and interact():
 		pass
 	elif switch_pressed:
 		try_switch_layer()
+	elif dodge_pressed:
+		player.request_dodge()
+	elif push_pressed:
+		player.request_push()
 	elif attack_pressed:
 		player.request_attack()
 	if get_tree().paused:
@@ -171,6 +184,7 @@ func _physics_process(delta: float) -> void:
 		persist()
 	if is_instance_valid(hud):
 		hud.set_status(player.health,current_layer,cooldown_remaining)
+		hud.set_defense_status(player.dodge_cooldown_remaining,player.push_cooldown_remaining)
 		var target := nearest_interactable()
 		hud.set_prompt(tr(target.prompt_key) if target else "")
 		hud.set_objective(objective_key())
@@ -184,7 +198,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		pause_game()
 		get_viewport().set_input_as_handled()
 	elif not get_tree().paused and not finished and player.health > 0:
-		for action in [&"interact",&"switch_layer",&"attack"]:
+		for action in [&"interact",&"switch_layer",&"dodge",&"push",&"attack"]:
 			if event.is_action_pressed(action):
 				if not pending_actions.has(action): pending_actions.append(action)
 				get_viewport().set_input_as_handled()
@@ -224,6 +238,7 @@ func try_switch_layer() -> bool:
 	player.collision_mask = 1 << target
 	player.current_layer = target
 	player.cancel_attack()
+	player.cancel_push()
 	cooldown_remaining = 1.0
 	transition_flash = 0.2
 	layer_changed.emit(current_layer)
@@ -307,7 +322,7 @@ func objective_key() -> String:
 	return "OBJECTIVE_EXIT"
 
 func resolve_player_attack() -> void:
-	if not player.attack_active() or player.health <= 0:
+	if (not player.attack_active() and not player.push_active()) or player.health <= 0:
 		return
 	for unit in units:
 		if unit.health <= 0 or unit.layer_id != current_layer:
@@ -315,7 +330,10 @@ func resolve_player_attack() -> void:
 		var offset: Vector2 = unit.position - player.position
 		if offset.x * player.facing >= -10 and offset.x * player.facing <= 82 and absf(offset.y) < 48 and not player.hit_targets.has(unit.get_instance_id()) and has_line_of_sight(unit.global_position):
 			player.hit_targets.append(unit.get_instance_id())
-			unit.take_damage(2 if player.combo_step == 3 else 1)
+			if player.push_active():
+				unit.stagger(player.global_position)
+			else:
+				unit.take_damage(2 if player.combo_step == 3 else 1)
 
 func persist() -> Error:
 	if testing:
@@ -360,6 +378,10 @@ func restore_checkpoint() -> void:
 	player.collision_mask = 1
 	player.invulnerability = 1.0
 	player.cancel_attack()
+	player.cancel_dodge()
+	player.cancel_push()
+	player.dodge_cooldown_remaining = 0
+	player.push_cooldown_remaining = 0
 	player.hurt_remaining = 0
 	player.coyote_remaining = 0
 	player.controls_enabled = true
@@ -367,6 +389,8 @@ func restore_checkpoint() -> void:
 	last_interaction = Input.is_action_pressed("interact")
 	last_switch = Input.is_action_pressed("switch_layer")
 	last_attack = Input.is_action_pressed("attack")
+	last_dodge = Input.is_action_pressed("dodge")
+	last_push = Input.is_action_pressed("push")
 	cooldown_remaining = 0
 	camera.reset_smoothing()
 	for unit in units:
@@ -381,6 +405,8 @@ func resume_game() -> void:
 	last_interaction = Input.is_action_pressed("interact")
 	last_switch = Input.is_action_pressed("switch_layer")
 	last_attack = Input.is_action_pressed("attack")
+	last_dodge = Input.is_action_pressed("dodge")
+	last_push = Input.is_action_pressed("push")
 	player.synchronize_input()
 	get_tree().paused = false
 

@@ -17,7 +17,7 @@ func frames(count: int) -> void:
 
 func reset_world() -> void:
 	paused = false
-	for action in ["move_left","move_right","jump","attack","interact","switch_layer"]:
+	for action in ["move_left","move_right","jump","attack","interact","switch_layer","dodge","push"]:
 		if InputMap.has_action(action): Input.action_release(action)
 	if is_instance_valid(world):
 		world.queue_free()
