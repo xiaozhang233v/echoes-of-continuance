@@ -59,7 +59,7 @@ New-Item -ItemType Directory -Path builds/EchoesOfContinuance -Force
 & $godotExe --headless --path game --export-release 'Windows Desktop'
 ```
 
-The release embeds its data pack into one executable. Tests and this README are excluded. Keep the Godot license with any distributed executable.
+The release embeds its data pack into one executable. To verify the actual release, run `EchoesOfContinuance.exe --headless --fixed-fps 60 -- --verify-route`; this executes the same real-input route without touching the player save and exits nonzero on failure. The native release template does not support the editor-only `--script` switch. Tests and this README are excluded. Keep the Godot license with any distributed executable.
 
 ## Files
 
@@ -79,6 +79,7 @@ Save location is Godot's `user://checkpoint.json`, normally under `%APPDATA%/God
 - Procedural placeholder art/animation; no music, sound effects, controller support, settings menu or key-remapping UI yet.
 - No full behavior-observation puzzle, three investigation areas, or final ARGUS encounter yet.
 - Godot scenes are editable, but this first map is generated from GDScript for fast iteration.
+- Blocked-transition feedback currently marks the target body footprint; an outline of the local obstructing geometry remains a visual refinement.
 - First-time human playtesting is still needed for combat timing, puzzle clarity and pacing. Automated completion is not a substitute for it.
 
 ## Credits

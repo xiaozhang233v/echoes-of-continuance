@@ -1,64 +1,8 @@
 extends SceneTree
-var world: Node
-var failed := false
 func _initialize() -> void:
 	call_deferred("run")
-func frames(count: int) -> void:
-	for i in count: await physics_frame
-func check(ok: bool, message: String) -> void:
-	if not ok:
-		failed = true
-		print("FAIL: " + message)
-func walk_to(x: float) -> void:
-	Input.action_press("move_right")
-	var budget := 900
-	while world.player.position.x < x and budget > 0:
-		await physics_frame
-		budget -= 1
-	Input.action_release("move_right")
-	check(budget > 0,"walk reached %.0f, actual %s" % [x,str(world.player.position)])
-func switch_layer() -> void:
-	var previous: int = world.current_layer
-	while world.cooldown_remaining > 0: await physics_frame
-	Input.action_press("switch_layer")
-	await frames(2)
-	Input.action_release("switch_layer")
-	await frames(2)
-	check(world.current_layer != previous,"input switches active layer")
-func interact() -> void:
-	Input.action_press("interact")
-	await frames(2)
-	Input.action_release("interact")
-	await frames(2)
 func run() -> void:
-	world = load("res://opening/opening.tscn").instantiate()
+	var world = load("res://opening/opening.tscn").instantiate()
 	world.testing = true
 	root.add_child(world)
-	await frames(12)
-	await walk_to(525)
-	await interact()
-	check(world.anchor_acquired,"anchor picked up through actual input")
-	await walk_to(810)
-	await switch_layer()
-	await walk_to(1035)
-	Input.action_press("jump")
-	await walk_to(1265)
-	Input.action_release("jump")
-	await walk_to(2145)
-	await frames(10)
-	await switch_layer()
-	await interact()
-	check(world.progress.local_power_restored,"Present power cabinet operated")
-	await walk_to(2530)
-	Input.action_press("jump")
-	await walk_to(2590)
-	await switch_layer()
-	Input.action_release("jump")
-	await walk_to(2890)
-	await frames(12)
-	await switch_layer()
-	await walk_to(3560)
-	await interact()
-	check(world.finished and world.progress.exit_opened,"exit reached without teleporting or modifying progress")
-	print("PLAYTHROUGH " + ("FAILED" if failed else "PASSED") + " | position=" + str(world.player.position) + " | health=" + str(world.player.health))
-	quit(1 if failed else 0)
+	world.add_child(load("res://verification.gd").new())

@@ -27,3 +27,17 @@ The final independent code review and the packaged executable runs are recorded 
 ## Suggested human playtest
 
 Start a new game, find the device without instructions, deliberately try returning inside the collapsed wall, notice the unchanged injury after a layer switch, try all three attacks against the maintenance unit, fall into a gap, reload a checkpoint, reach the exit, and select Continue after completion. Record time, unclear prompts and any point requiring outside help.
+
+## Final verification and review
+
+Final source suite: `ALL CHECKS PASSED (88)`, exit 0. Source real-input route: `PLAYTHROUGH PASSED`, exit 0. Official release EXE route via `--headless --fixed-fps 60 -- --verify-route`: `PLAYTHROUGH PASSED`, exit 0, ending position (3573.379, 585.9252), health 5. Export/import and release stderr have no reported script errors. The release route uses the compiled packaged scenes and scripts, not the editor's source resources.
+
+A separate read-only code reviewer inspected b401186..409bc61. The important finding (New Game overwrites SAVE_FAILED) was reproduced by a failing integration test and fixed; the 88-check suite includes that regression. No critical gameplay blocker was found. The reviewer did not independently run Godot; execution evidence is from the implementer's runs.
+
+Deferred visual refinement: rejected-transition feedback currently outlines the target body footprint rather than tracing the obstructing geometry. It correctly refuses the transition without revealing hidden rooms. Human first-playtest clarity, exact 30–45-minute pacing, M3 content and full-game accessibility remain future work. Specific untested edges include two simultaneous attack targets and every combination of focus loss/held keys/low ceilings; no passing claim is made for those combinations.
+
+Verification method correction: Windows release templates ignore the editor-only `--script` option. Two early attempts using that option remained at the title screen and were stopped; they do not count as passes. The subsequent explicit `--verify-route` run completed and exited 0, and is the release evidence above.
+
+## Implementation decisions
+
+The native worktree and a PowerShell-maintained progress ledger replace Bash-only bookkeeping on this Windows host. Procedural native drawing supplies temporary art and animation, and the first map is generated in GDScript; both can be replaced by authored scene assets after playtesting. Only the required official Windows templates were fetched, not the full cross-platform archive. Dates are advisory, and expansion length is not claimed from automated runs. Source remains on `codex/opening-demo`; no remote publishing was performed.

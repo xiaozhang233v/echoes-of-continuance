@@ -33,6 +33,7 @@ func run() -> void:
 	await test_recovery()
 	await test_enemy_destination()
 	await test_pause()
+	test_save_failure_feedback()
 	finish()
 
 func test_player_movement() -> void:
@@ -298,3 +299,12 @@ func test_pause() -> void:
 	world.resume_game()
 	await frames(8)
 	check(world.cooldown_remaining < cooldown and not world.hud.overlay.visible, "resume restores world and hides overlay")
+
+
+func test_save_failure_feedback() -> void:
+	world.testing = false
+	world.save_path = "user://nonexistent_dir_927/checkpoint.json"
+	world.new_game()
+	check(world.hud.message_label.text == tr("SAVE_FAILED"), "new game retains save failure instead of overwriting with awakening")
+	world.testing = true
+	world.save_path = "user://checkpoint.json"

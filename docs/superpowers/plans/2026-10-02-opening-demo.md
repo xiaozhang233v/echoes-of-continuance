@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Execution update 2026-10-02:** User approved implementation and explicitly made the calendar flexible. M1/M2 implementation is now in `game/`; see `docs/demo-playtest.md` for verified results. Original dated rows below are historical planning estimates, not commitments. M3 requires playtest feedback.
+
 **Goal:** 先交付可独立启动、从苏醒到离开研究设施的开场 Demo，再在验证玩法后扩展为 30–45 分钟的开场试玩章节。
 
 **Architecture:** 一个 Godot 2D 工程、一张开场地图、一个跨层共用的玩家节点。Present 与 Memory 使用相同坐标，分别保存地形和交互对象；切换管理器负责目标碰撞检测和原子切换，玩家节点持有生命、朝向和速度。检查点只保存可恢复的稳定进度，不保存战斗中间帧。
@@ -10,7 +12,7 @@
 
 **Spec:** [英文设计基线](../specs/2026-09-21-echoes-of-continuance-design.md)，重点为第 5、7.1、7.2、15、19.7 节；课程交付范围见根目录 `Echoes_of_Continuance_Proposal.docx`。2026-10-02 用户确认先交付可运行的开场 Demo，再扩展到 30–45 分钟。
 
-**Status:** 待用户审阅的制作计划；目前只有设计与提案，尚无游戏工程、可玩构建或已通过的游戏测试。用户给出的周期为两个月，按 2026-12-02 首次交付倒排；以下时间安排是制作目标，需要依据实际试玩调整。执行建议：在当前会话由主代理直接实现，逐项演示与验证。
+**Status:** Approved for execution on 2026-10-02. M1/M2 short playable implementation and Windows package are available; see game/README.md and docs/demo-playtest.md. The user explicitly made the calendar flexible. M3 expansion and first-player evaluation remain pending.
 
 ## Global Constraints
 

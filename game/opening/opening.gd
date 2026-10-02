@@ -34,6 +34,8 @@ var last_attack := false
 const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575)}
 
 func _ready() -> void:
+	var verify_route := OS.get_cmdline_user_args().has("--verify-route")
+	if verify_route: testing = true
 	configure_input()
 	build_world()
 	player = load("res://player/player.tscn").instantiate()
@@ -72,6 +74,9 @@ func _ready() -> void:
 	if not testing:
 		hud.show_title(not load("res://save_game.gd").read_checkpoint(save_path).is_empty())
 		get_tree().paused = true
+
+	if verify_route:
+		add_child(load("res://verification.gd").new())
 
 func configure_input() -> void:
 	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"pause":[KEY_ESCAPE]}
@@ -287,19 +292,20 @@ func resolve_player_attack() -> void:
 			player.hit_targets.append(unit.get_instance_id())
 			unit.take_damage(2 if player.combo_step == 3 else 1)
 
-func persist() -> void:
+func persist() -> Error:
 	if testing:
-		return
+		return OK
 	var error: int = load("res://save_game.gd").write_checkpoint({"version":1,"checkpoint_id":checkpoint_id,"flags":progress},save_path)
 	hud.show_message(&"CHECKPOINT_SAVED" if error == OK else &"SAVE_FAILED")
+	return error
 
 func new_game() -> void:
 	progress = {"anchor_acquired":false,"log_read":false,"local_power_restored":false,"exit_opened":false}
 	checkpoint_id = "pod"
 	restore_checkpoint()
 	resume_game()
-	persist()
-	hud.show_message(&"AWAKENING")
+	if persist() == OK:
+		hud.show_message(&"AWAKENING")
 
 func continue_game() -> void:
 	var data: Dictionary = load("res://save_game.gd").read_checkpoint(save_path)
