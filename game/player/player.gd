@@ -5,6 +5,13 @@ signal died
 @export var speed := 250.0
 @export var jump_speed := 470.0
 @export var gravity := 1350.0
+@export var coyote_time := 0.10
+@export var jump_buffer_time := 0.12
+@export var jump_release_factor := 0.45
+@export var hurt_duration := 0.18
+var coyote_remaining := 0.0
+var jump_buffer_remaining := 0.0
+var hurt_remaining := 0.0
 var health := 5
 var facing := 1
 var controls_enabled := true
@@ -34,16 +41,33 @@ func _physics_process(delta: float) -> void:
 	animation_time += delta
 	invulnerability = maxf(0, invulnerability - delta)
 	hurt_flash = maxf(0, hurt_flash - delta)
+	hurt_remaining = maxf(0, hurt_remaining - delta)
+	jump_buffer_remaining = maxf(0, jump_buffer_remaining - delta)
+	var jumping := Input.is_action_pressed("jump")
 	if health <= 0:
+		previous_jump = jumping
 		queue_redraw()
 		return
-	var axis := Input.get_axis("move_left", "move_right") if controls_enabled else 0.0
-	velocity.x = move_toward(velocity.x, axis * speed, delta * 1900)
-	if axis != 0:
+	if is_on_floor() and velocity.y >= 0:
+		coyote_remaining = coyote_time
+	else:
+		coyote_remaining = maxf(0,coyote_remaining - delta)
+	var axis := Input.get_axis("move_left", "move_right") if can_act() else 0.0
+	if hurt_remaining > 0:
+		velocity.x = move_toward(velocity.x,0,delta * 450)
+	else:
+		var attack_scale := 0.65 if combo_step > 0 and is_on_floor() else 1.0
+		velocity.x = move_toward(velocity.x,axis * speed * attack_scale,delta * 1900)
+	if axis != 0 and combo_step == 0:
 		facing = 1 if axis > 0 else -1
-	var jumping := Input.is_action_pressed("jump")
-	if controls_enabled and jumping and not previous_jump and is_on_floor():
-		velocity.y = -jump_speed
+	if can_act() and jumping and not previous_jump:
+		jump_buffer_remaining = jump_buffer_time
+	if can_act() and jump_buffer_remaining > 0 and coyote_remaining > 0:
+		velocity.y = -jump_speed * (1.0 if jumping else jump_release_factor)
+		jump_buffer_remaining = 0
+		coyote_remaining = 0
+	if previous_jump and not jumping and velocity.y < -jump_speed * jump_release_factor:
+		velocity.y = -jump_speed * jump_release_factor
 	previous_jump = jumping
 	if not is_on_floor():
 		velocity.y += gravity * delta
@@ -51,15 +75,36 @@ func _physics_process(delta: float) -> void:
 	advance_attack(delta)
 	queue_redraw()
 
-func take_damage(amount: int) -> void:
+func can_act() -> bool:
+	return controls_enabled and health > 0 and hurt_remaining <= 0 and not get_tree().paused
+
+func action_state() -> StringName:
+	if health <= 0: return &"dead"
+	if hurt_remaining > 0: return &"hurt"
+	if combo_step > 0: return StringName("attack_%d" % combo_step)
+	if not is_on_floor(): return &"rising" if velocity.y < 0 else &"falling"
+	return &"running" if absf(velocity.x) > 10 else &"idle"
+
+func synchronize_input() -> void:
+	previous_jump = Input.is_action_pressed("jump")
+	jump_buffer_remaining = 0
+	attack_queued = false
+
+func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 	if amount <= 0 or health <= 0 or invulnerability > 0:
 		return
 	health = maxi(0, health - amount)
 	invulnerability = 0.8
 	hurt_flash = 0.2
+	hurt_remaining = hurt_duration
+	jump_buffer_remaining = 0
+	cancel_attack()
+	if hit_from.is_finite():
+		var away := signf(global_position.x - hit_from.x)
+		velocity.x = (away if away != 0 else -facing) * 180.0
+		velocity.y = minf(velocity.y,-100.0)
 	health_changed.emit(health)
 	if health == 0:
-		cancel_attack()
 		died.emit()
 
 func _draw() -> void:
@@ -89,12 +134,12 @@ func _draw() -> void:
 		draw_line(Vector2(facing * 10,-6),center + Vector2.from_angle(start_angle + 0.5) * 36,cyan,4)
 
 func request_attack() -> void:
-	if health <= 0 or not controls_enabled: return
+	if not can_act(): return
 	if combo_step == 0:
 		combo_step = 1
 		attack_time = 0
 		hit_targets.clear()
-	elif attack_time >= 0.18 and combo_step < 3:
+	elif attack_time >= 0.10 and combo_step < 3:
 		attack_queued = true
 
 func advance_attack(delta: float) -> void:
@@ -103,6 +148,8 @@ func advance_attack(delta: float) -> void:
 	if attack_time >= 0.4:
 		if attack_queued and combo_step < 3:
 			combo_step += 1
+			var axis := Input.get_axis("move_left","move_right")
+			if axis != 0: facing = 1 if axis > 0 else -1
 			attack_time = 0
 			attack_queued = false
 			hit_targets.clear()

@@ -18,7 +18,15 @@ Open `EchoesOfContinuance.exe` from the Windows build folder. Godot does not nee
 | Esc | Pause / resume; close a record |
 | Mouse or keyboard arrows + Enter | Menu buttons |
 
-The attack input window begins 0.18 seconds after a strike starts. Each strike lasts 0.4 seconds and hits once per target between 0.09 and 0.20 seconds. Damage is 1, 1, 2. These values and movement tuning are prototype values, not progression upgrades.
+The attack input window begins 0.10 seconds after a strike starts. Each strike lasts 0.4 seconds and hits once per target between 0.09 and 0.20 seconds. Damage is 1, 1, 2. The facing direction is locked for each strike and may change at the next buffered strike. Melee hits require a clear path through the active layer. These values and movement tuning are prototype values, not progression upgrades.
+
+Jumping now supports a 0.10-second grace period after leaving an edge and a 0.12-second pre-landing input buffer. Releasing jump early reduces rise speed to 45% of the full jump impulse. Holding jump does not automatically repeat it. These are exported player tuning values.
+
+Nonlethal damage cancels the current attack and gives a 0.18-second hurt reaction plus the existing 0.8-second damage immunity. Contact damage applies physical knockback. Attacks and object interactions are blocked during the hurt reaction, but a valid layer switch is still allowed and preserves the reaction and motion state.
+
+Interactions require range, the correct layer, an unobstructed path and an available character. Medical records can be reread. A successful interaction has priority over switching and attacking in the same frame; switching has priority over attacking. Pausing/focus loss clears buffered inputs, and held keys do not fire fresh actions when reading ends or a checkpoint restores the player.
+
+`EchoPlayer.action_state()` reports `idle`, `running`, `rising`, `falling`, `attack_1`, `attack_2`, `attack_3`, `hurt` or `dead` for future animation integration. Artwork and music are intentionally unchanged.
 
 ## Route
 
@@ -43,6 +51,7 @@ From the repository root in PowerShell, set `$godotExe` to the console executabl
 ```powershell
 & $godotExe --headless --path game --editor --import --quit
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/run_checks.gd
+& $godotExe --headless --path game --fixed-fps 60 --script res://tests/action_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/playthrough.gd
 ```
 

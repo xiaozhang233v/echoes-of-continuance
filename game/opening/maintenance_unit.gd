@@ -26,12 +26,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if absf(position.x - home_x) > 110:
 		direction = -1 if position.x > home_x else 1
-	velocity.x = direction * 50
+	velocity.x = direction * 50 if hurt_time <= 0 else 0.0
 	velocity.y += delta * 1350
 	move_and_slide()
 	if is_on_wall(): direction *= -1
 	if world.player.position.distance_to(position) < 38:
-		world.player.take_damage(1)
+		world.player.take_damage(1,global_position)
 	queue_redraw()
 
 func take_damage(amount: int) -> void:

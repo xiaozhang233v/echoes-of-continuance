@@ -145,15 +145,21 @@ func _physics_process(delta: float) -> void:
 	var switch_down := Input.is_action_pressed("switch_layer")
 	var interact_down := Input.is_action_pressed("interact")
 	var attack_down := Input.is_action_pressed("attack")
-	if switch_down and not last_switch:
-		try_switch_layer()
-	if interact_down and not last_interaction:
-		interact()
-	if attack_down and not last_attack:
-		player.request_attack()
+	var interact_pressed := interact_down and not last_interaction
+	var switch_pressed := switch_down and not last_switch
+	var attack_pressed := attack_down and not last_attack
 	last_switch = switch_down
 	last_interaction = interact_down
 	last_attack = attack_down
+	# Resolve one discrete action per frame: successful interaction, switch, attack.
+	if interact_pressed and interact():
+		pass
+	elif switch_pressed:
+		try_switch_layer()
+	elif attack_pressed:
+		player.request_attack()
+	if get_tree().paused:
+		return
 	resolve_player_attack()
 	if progress.anchor_acquired and checkpoint_id == "pod" and player.position.x > 630 and player.position.x < 850 and player.is_on_floor():
 		checkpoint_id = "anchor"
@@ -173,8 +179,7 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		hud.show_pause()
-		get_tree().paused = true
+		pause_game()
 		get_viewport().set_input_as_handled()
 
 func try_switch_layer() -> bool:
@@ -230,7 +235,7 @@ func nearest_interactable() -> Area2D:
 	var nearest: Area2D = null
 	var distance := INF
 	for item in interactables:
-		if not item.available():
+		if not can_interact_with(item):
 			continue
 		var d: float = item.position.distance_squared_to(player.position)
 		if d <= 72 * 72 and (d < distance or (is_equal_approx(d,distance) and (nearest == null or str(item.interaction_id) < str(nearest.interaction_id)))):
@@ -238,8 +243,19 @@ func nearest_interactable() -> Area2D:
 			distance = d
 	return nearest
 
+func has_line_of_sight(destination: Vector2) -> bool:
+	var ray := PhysicsRayQueryParameters2D.create(player.global_position,destination,1 << current_layer)
+	var ignored: Array[RID] = [player.get_rid()]
+	for unit in units:
+		if is_instance_valid(unit): ignored.append(unit.get_rid())
+	ray.exclude = ignored
+	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
+
+func can_interact_with(item: Area2D) -> bool:
+	return player.can_act() and player.combo_step == 0 and not finished and item.available() and player.global_position.distance_squared_to(item.global_position) <= 72 * 72 and has_line_of_sight(item.global_position)
+
 func interact() -> bool:
-	if player.health <= 0 or finished or get_tree().paused:
+	if not player.can_act() or player.combo_step > 0 or finished:
 		return false
 	var item := nearest_interactable()
 	return item.interact(player) if item else false
@@ -288,7 +304,7 @@ func resolve_player_attack() -> void:
 		if unit.health <= 0 or unit.layer_id != current_layer:
 			continue
 		var offset: Vector2 = unit.position - player.position
-		if offset.x * player.facing >= -10 and offset.x * player.facing <= 82 and absf(offset.y) < 48 and not player.hit_targets.has(unit.get_instance_id()):
+		if offset.x * player.facing >= -10 and offset.x * player.facing <= 82 and absf(offset.y) < 48 and not player.hit_targets.has(unit.get_instance_id()) and has_line_of_sight(unit.global_position):
 			player.hit_targets.append(unit.get_instance_id())
 			unit.take_damage(2 if player.combo_step == 3 else 1)
 
@@ -334,6 +350,13 @@ func restore_checkpoint() -> void:
 	player.collision_mask = 1
 	player.invulnerability = 1.0
 	player.cancel_attack()
+	player.hurt_remaining = 0
+	player.coyote_remaining = 0
+	player.controls_enabled = true
+	player.synchronize_input()
+	last_interaction = Input.is_action_pressed("interact")
+	last_switch = Input.is_action_pressed("switch_layer")
+	last_attack = Input.is_action_pressed("attack")
 	cooldown_remaining = 0
 	camera.reset_smoothing()
 	for unit in units:
@@ -347,13 +370,17 @@ func resume_game() -> void:
 	last_interaction = Input.is_action_pressed("interact")
 	last_switch = Input.is_action_pressed("switch_layer")
 	last_attack = Input.is_action_pressed("attack")
-	player.previous_jump = Input.is_action_pressed("jump")
+	player.synchronize_input()
 	get_tree().paused = false
+
+func pause_game() -> void:
+	player.synchronize_input()
+	hud.show_pause()
+	get_tree().paused = true
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not testing and is_instance_valid(hud) and not get_tree().paused:
-		hud.show_pause()
-		get_tree().paused = true
+		pause_game()
 
 func _draw() -> void:
 	if denied_flash > 0:

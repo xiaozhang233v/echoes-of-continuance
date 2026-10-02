@@ -10,12 +10,12 @@ func available() -> bool:
 		return false
 	match interaction_id:
 		&"anchor": return not world.progress.anchor_acquired
-		&"log": return not world.progress.log_read
+		&"log": return true
 		&"circuit": return not world.progress.local_power_restored
 		&"exit": return not world.progress.exit_opened
 	return false
 
 func interact(player: CharacterBody2D) -> bool:
-	if not available() or position.distance_squared_to(player.position) > 72 * 72:
+	if player != world.player or not world.can_interact_with(self):
 		return false
 	return world.activate_item(interaction_id)
