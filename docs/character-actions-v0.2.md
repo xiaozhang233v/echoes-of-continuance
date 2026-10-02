@@ -27,4 +27,4 @@ The reviewer found that a first strike could use stale facing when direction and
 
 ## Development state
 
-Continue the attached worktree on `codex/opening-demo`. The v0.1 package is preserved; publish a separate local v0.2 package after review and executable verification. No GitHub publishing is part of this change.
+Continue the attached worktree on `codex/opening-demo`. The v0.1 package is preserved; A separate local v0.2 Windows package was exported after review; its compiled real-input route passed with exit code 0 and no stderr. Package ZIP integrity and copied executable SHA256 match were verified. No GitHub publishing is part of this change.
