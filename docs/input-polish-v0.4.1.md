@@ -10,4 +10,4 @@ The existing pending-action collection now retains press-time direction (or curr
 
 ## Verification
 
-45 combat/input + 38 movement/action + 51 defense + 88 baseline checks pass (222 total). Updated the actual release route to exercise brief directional input for push, dodge and attack before completing the opening. Independent audit of enemy collision/layer and HUD/pause/recovery paths found no confirmed additional defect. Final review/export verification follows below.
+45 combat/input + 38 movement/action + 51 defense + 88 baseline checks pass (222 total). Updated the actual release route to exercise brief directional input for push, dodge and attack before completing the opening. Independent audit of enemy collision/layer and HUD/pause/recovery paths found no confirmed additional defect. Final read-only review found no confirmed defects in direction capture, action priority, state gates or cache clearing. Exported Windows EXE passed the directional-input route with full health, exit code 0 and empty stderr. Separate v0.4.1 folder and ZIP delivered; ZIP CRC and copied executable SHA256 match verified.
