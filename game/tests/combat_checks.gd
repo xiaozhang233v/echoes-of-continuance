@@ -2,6 +2,7 @@ extends "res://tests/action_checks.gd"
 
 func run() -> void:
 	await test_quick_taps()
+	await test_quick_directional_actions()
 	await test_queued_pause()
 	await test_event_priority()
 	await test_combat_pause()
@@ -237,3 +238,22 @@ func test_active_strike_cancellation() -> void:
 	check(world.try_switch_layer(),"switch during active strike accepted")
 	await frames(3)
 	check(unit.phase == &"patrol" and world.player.health == health_before,"switch cancels remaining active strike")
+
+func physical_key(key: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	event.keycode = key
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func test_quick_directional_actions() -> void:
+	for pair in [[KEY_J,&"attack_1"],[KEY_K,&"push"],[KEY_SHIFT,&"dodge"]]:
+		await reset_world()
+		world.player.facing = 1
+		physical_key(KEY_A,true)
+		tap(pair[0])
+		physical_key(KEY_A,false)
+		await frames(2)
+		check(world.player.action_state() == pair[1],"short directional tap starts %s" % pair[1])
+		check(world.player.facing == -1,"%s retains direction held when action was pressed" % pair[1])

@@ -30,14 +30,18 @@ func interact() -> void:
 	await frames(2)
 	Input.action_release("interact")
 	await frames(2)
-func tap_key(key: Key) -> void:
-	for pressed in [true,false]:
+func tap_key(key: Key, direction: Key = KEY_NONE) -> void:
+	var events := [[key,true],[key,false]]
+	if direction != KEY_NONE:
+		events.push_front([direction,true])
+		events.append([direction,false])
+	for pair in events:
 		var event := InputEventKey.new()
-		event.physical_keycode = key
-		event.keycode = key
-		event.pressed = pressed
+		event.physical_keycode = pair[0]
+		event.keycode = pair[0]
+		event.pressed = pair[1]
 		Input.parse_input_event(event)
-	Input.flush_buffered_events()
+		Input.flush_buffered_events()
 
 func run() -> void:
 	world = get_parent()
@@ -45,16 +49,20 @@ func run() -> void:
 		printerr("PLAYTHROUGH TIMEOUT")
 		get_tree().quit(1))
 	await frames(12)
-	tap_key(KEY_K)
+	tap_key(KEY_K,KEY_A)
 	await frames(3)
-	check(world.player.action_state() == &"push","exported K binding starts defensive push")
+	check(world.player.action_state() == &"push" and world.player.facing == -1,"exported push retains brief directional input")
 	await frames(24)
 	var dodge_start: float = world.player.position.x
-	tap_key(KEY_SHIFT)
+	tap_key(KEY_SHIFT,KEY_D)
 	await frames(3)
-	check(world.player.action_state() == &"dodge","exported Shift binding starts dodge")
+	check(world.player.action_state() == &"dodge" and world.player.facing == 1,"exported dodge retains brief directional input")
 	await frames(18)
 	check(world.player.position.x > dodge_start + 60 and world.player.dodge_cooldown_remaining > 0,"exported dodge moves body and retains cooldown")
+	tap_key(KEY_J,KEY_A)
+	await frames(3)
+	check(world.player.combo_step == 1 and world.player.facing == -1,"exported attack retains brief directional input")
+	await frames(24)
 	await walk_to(525)
 	await interact()
 	check(world.anchor_acquired,"anchor picked up through actual input")

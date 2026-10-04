@@ -176,10 +176,10 @@ func _draw() -> void:
 		draw_arc(center,reach,start_angle,start_angle + 1.6,14,Color(cyan,0.7 if attack_active() else 0.22),3.0 + combo_step)
 		draw_line(Vector2(facing * 10,-6),center + Vector2.from_angle(start_angle + 0.5) * 36,cyan,4)
 
-func request_attack() -> void:
+func request_attack(input_direction: float = 0.0) -> void:
 	if not can_act(): return
 	if combo_step == 0:
-		var axis := Input.get_axis("move_left","move_right")
+		var axis := input_direction if input_direction != 0 else Input.get_axis("move_left","move_right")
 		if axis != 0: facing = 1 if axis > 0 else -1
 		combo_step = 1
 		attack_time = 0
@@ -210,10 +210,10 @@ func cancel_attack() -> void:
 	attack_queued = false
 	hit_targets.clear()
 
-func request_dodge() -> void:
+func request_dodge(input_direction: float = 0.0) -> void:
 	if not can_act() or not is_on_floor() or dodge_cooldown_remaining > 0: return
 	if combo_step > 0 and attack_time < 0.20: return
-	var axis := Input.get_axis("move_left","move_right")
+	var axis := input_direction if input_direction != 0 else Input.get_axis("move_left","move_right")
 	if axis != 0: facing = 1 if axis > 0 else -1
 	cancel_attack()
 	jump_buffer_remaining = 0
@@ -227,9 +227,9 @@ func cancel_dodge() -> void:
 	dodge_guard_remaining = 0
 	velocity.x = clampf(velocity.x,-speed,speed)
 
-func request_push() -> void:
+func request_push(input_direction: float = 0.0) -> void:
 	if not can_act() or combo_step > 0 or push_cooldown_remaining > 0: return
-	var axis := Input.get_axis("move_left","move_right")
+	var axis := input_direction if input_direction != 0 else Input.get_axis("move_left","move_right")
 	if axis != 0: facing = 1 if axis > 0 else -1
 	push_remaining = push_duration
 	push_cooldown_remaining = push_cooldown

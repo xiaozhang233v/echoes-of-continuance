@@ -33,7 +33,7 @@ var last_switch := false
 var last_attack := false
 var last_dodge := false
 var last_push := false
-var pending_actions: Array[StringName] = []
+var pending_actions: Dictionary[StringName,float] = {}
 const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575)}
 
 func _ready() -> void:
@@ -156,6 +156,9 @@ func _physics_process(delta: float) -> void:
 	var attack_pressed := attack_down and not last_attack or pending_actions.has(&"attack")
 	var dodge_pressed := dodge_down and not last_dodge or pending_actions.has(&"dodge")
 	var push_pressed := push_down and not last_push or pending_actions.has(&"push")
+	var attack_direction: float = pending_actions.get(&"attack",0.0)
+	var dodge_direction: float = pending_actions.get(&"dodge",0.0)
+	var push_direction: float = pending_actions.get(&"push",0.0)
 	pending_actions.clear()
 	last_dodge = dodge_down
 	last_push = push_down
@@ -168,11 +171,11 @@ func _physics_process(delta: float) -> void:
 	elif switch_pressed:
 		try_switch_layer()
 	elif dodge_pressed:
-		player.request_dodge()
+		player.request_dodge(dodge_direction)
 	elif push_pressed:
-		player.request_push()
+		player.request_push(push_direction)
 	elif attack_pressed:
-		player.request_attack()
+		player.request_attack(attack_direction)
 	if get_tree().paused:
 		return
 	resolve_player_attack()
@@ -200,7 +203,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif not get_tree().paused and not finished and player.health > 0:
 		for action in [&"interact",&"switch_layer",&"dodge",&"push",&"attack"]:
 			if event.is_action_pressed(action):
-				if not pending_actions.has(action): pending_actions.append(action)
+				if not pending_actions.has(action):
+					var axis := Input.get_axis("move_left","move_right")
+					# Keep the direction at the press, even if released before physics.
+					pending_actions[action] = axis if axis != 0 else float(player.facing)
 				get_viewport().set_input_as_handled()
 
 func try_switch_layer() -> bool:
