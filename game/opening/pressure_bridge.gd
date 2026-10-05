@@ -10,8 +10,10 @@ const CONTROLS := {
 	&"pin":Vector2(4830,220)
 }
 var world: Node2D
-var bridge: StaticBody2D
-var door: StaticBody2D
+var bridge: AnimatableBody2D
+var door: AnimatableBody2D
+var bridge_next_y := DOWN_Y
+var door_next_y := 0.0
 var a_open := true
 var b_open := false
 var pump_on := false
@@ -72,12 +74,15 @@ func operate(id: StringName) -> StringName:
 	return &"PB_SUPPLY_BRIDGE" if to_bridge else &"PB_SUPPLY_GATE"
 
 func advance(delta: float) -> void:
-	bridge.position.y = move_toward(bridge.position.y,UP_Y if bridge_supported() else DOWN_Y,400 * delta)
+	bridge_next_y = move_toward(bridge.position.y,UP_Y if bridge_supported() else DOWN_Y,400 * delta)
+	bridge.position.y = bridge_next_y
 	var next_y := move_toward(door.position.y,-GATE_RECT.size.y if gate_supplied() else 0.0,600 * delta)
 	var next_rect := Rect2(Vector2(GATE_RECT.position.x,next_y),GATE_RECT.size)
 	# A closing gate waits for the body to clear; it never embeds or crushes Elias.
+	door_next_y = door.position.y
 	if not (world.current_layer == 0 and next_y > door.position.y and next_rect.intersects(player_rect())):
-		door.position.y = next_y
+		door_next_y = next_y
+		door.position.y = door_next_y
 	queue_redraw()
 
 func player_rect() -> Rect2:
@@ -85,7 +90,12 @@ func player_rect() -> Rect2:
 
 func blocks_switch(rect: Rect2, target: int) -> bool:
 	if target != 0: return false
-	return rect.intersects(Rect2(bridge.position,BRIDGE_RECT.size)) or rect.intersects(Rect2(door.position,GATE_RECT.size))
+	# Synced bodies publish their new transform on the physics step. Reserve both poses for Q.
+	for y in [bridge.position.y,bridge_next_y]:
+		if rect.intersects(Rect2(Vector2(BRIDGE_RECT.position.x,y),BRIDGE_RECT.size)): return true
+	for y in [door.position.y,door_next_y]:
+		if rect.intersects(Rect2(Vector2(GATE_RECT.position.x,y),GATE_RECT.size)): return true
+	return false
 
 func snapshot() -> Dictionary:
 	return {"a_open":a_open,"b_open":b_open,"to_bridge":to_bridge,"latched":latched}
@@ -96,9 +106,18 @@ func restore_state(saved: Dictionary) -> void:
 	to_bridge = saved.get("to_bridge",false)
 	latched = saved.get("latched",false)
 	pump_on = false
-	bridge.position.y = UP_Y if latched else DOWN_Y
-	door.position.y = 0
+	bridge_next_y = UP_Y if latched else DOWN_Y
+	door_next_y = 0.0
+	snap_mover(bridge,bridge_next_y)
+	snap_mover(door,door_next_y)
 	queue_redraw()
+
+func snap_mover(body: AnimatableBody2D, y: float) -> void:
+	body.sync_to_physics = false
+	body.position.y = y
+	# Cancel an already queued transform even when the node is visually at this same position.
+	PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM,body.global_transform)
+	body.sync_to_physics = true
 
 func prompt(id: StringName) -> String:
 	match id:
@@ -134,7 +153,7 @@ func _draw() -> void:
 	word("PB_WEST_STAIRS" if memory else "PB_BROKEN_STAIRS",Vector2(3625,465))
 	word("PB_CENTRAL_BARRIER",Vector2(4110,305),12)
 	word("PB_SERVICE_UP" if memory else "PB_BROKEN_EAST",Vector2(4450,462),14,accent)
-	word("PB_SERVICE",Vector2(4765,170),15,accent)
+	word("PB_SERVICE",Vector2(4710,170),15,accent)
 	word("PB_EXIT_LABEL",Vector2(4970,340),16,accent)
 	# Intact Memory routes and the visible Present rupture share the same coordinates.
 	for id in [&"valve_a",&"valve_b",&"pump"]:
@@ -180,7 +199,7 @@ func _draw() -> void:
 	draw_rect(Rect2(4815,194,30,42),Color("466069"))
 	draw_arc(Vector2(4830,bridge_y - 220),8,0,TAU,20,Color("e1e6cd"),2)
 	draw_line(Vector2(4855,210),Vector2(4815 if latched or memory else 4840,210),Color("e1e6cd"),6)
-	word("PB_PIN_LOCKED" if latched or memory else "PB_TOP_STOP",Vector2(4765,280),13,accent)
+	word("PB_PIN_LOCKED" if latched or memory else "PB_TOP_STOP",Vector2(4710,280),13,accent)
 	if memory:
 		word("PB_LOAD_NOTE",Vector2(4590,195),12)
 		word("PB_NO_ACCESS",Vector2(4840,370),12)

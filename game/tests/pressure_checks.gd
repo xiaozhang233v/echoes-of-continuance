@@ -12,6 +12,7 @@ func run() -> void:
 		await test_gate_contract()
 		test_pressure_saves()
 		await test_motion_and_pause()
+		await test_rising_bridge_rider()
 		await test_boundary_switches()
 		await test_moving_destination()
 		await test_open_gate_fall_recovery()
@@ -340,3 +341,34 @@ func test_open_gate_fall_recovery() -> void:
 	world.player.position = Vector2(5090,830)
 	await frames(48)
 	check(world.player.health == 5 and world.player.position.x == 3160 and p.latched and not p.pump_on and p.door.position.y == 0,"fall with open gate restores safe W0, stopped pump and retained pin")
+
+func test_rising_bridge_rider() -> void:
+	for start_x in [3990,4060]:
+		await reset_world()
+		world.anchor_acquired = true
+		world.progress.local_power_restored = true
+		world.checkpoint_id = "pressure"
+		var p = world.pressure
+		p.restore_state({"a_open":false,"b_open":true,"to_bridge":false,"latched":false})
+		p.pump_on = true
+		await frames(50)
+		world.player.position = Vector2(start_x,406)
+		await frames(5)
+		tap(KEY_E)
+		await frames(2)
+		Input.action_press("move_right")
+		tap(KEY_SHIFT)
+		var riding_frames := 0
+		var penetrated := false
+		for tick in 65:
+			if tick == 20: Input.action_release("move_right")
+			await physics_frame
+			# Sample after bodies update, as rendered; physics_frame itself precedes node updates.
+			await process_frame
+			if world.player.is_on_floor() and p.bridge.position.y > 430.1 and world.player.position.x > 4112:
+				riding_frames += 1
+			var body := Rect2(world.player.position - Vector2(11.8,23.8),Vector2(23.6,47.6))
+			penetrated = penetrated or body.intersects(Rect2(p.bridge.position,p.BRIDGE_RECT.size))
+		check(riding_frames >= 4,"real dodge reaches the bridge while it is still rising from " + str(start_x))
+		check(not penetrated,"rising bridge carries the player without sinking feet into its surface from " + str(start_x))
+		check(world.player.is_on_floor() and world.player.position.y < 406.1 and world.player.health == 5,"rider reaches the upper stop safely")

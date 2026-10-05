@@ -114,7 +114,6 @@ func create_floor(rect: Rect2, layer: int, movable: bool = false) -> StaticBody2
 	var body: StaticBody2D
 	if movable:
 		var moving := AnimatableBody2D.new()
-		moving.sync_to_physics = false
 		body = moving
 	else:
 		body = StaticBody2D.new()

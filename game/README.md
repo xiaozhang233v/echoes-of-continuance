@@ -55,7 +55,7 @@ K is a 0.32s defensive push, active from 0.10s to 0.18s, with 0.9s cooldown and 
 
 The pressure room uses only existing movement, jumping, Q and E. A running pump supplies useful pressure only with A closed and B open. The distributor can change while unpowered; its selected route and actual supply are shown separately. The pin works only at the bridge upper stop and remains locked. Controls are separated to avoid overlapping E targets; the Memory partition and exit gate remain physical boundaries.
 
-Moving mechanisms freeze with pause. A closing gate waits if the player occupies its path. Recovery returns to the fixed W0 pump-room landing, retains valve/distributor/pin positions and safely stops the pump. The room's wide follow-camera framing reveals bridge and gate together at the west valve.
+Moving bridges keep their displayed surface synchronized with physics, including boarding them while they rise. Moving mechanisms freeze with pause. A closing gate waits if the player occupies its path. Recovery returns to the fixed W0 pump-room landing, retains valve/distributor/pin positions and safely stops the pump. The room's wide follow-camera framing reveals bridge and gate together at the west valve.
 
 Switching preserves position, velocity, facing and health. A one-second cooldown prevents repeated transitions. Walls, low ceilings and living units block an occupied target; contact with the floor is allowed within a 0.02-pixel tolerance. Switching cancels an active attack. No objects or switches change historical events.
 
@@ -95,7 +95,7 @@ The playthrough uses keyboard actions from the pod to the exit without teleporti
 The `Windows Desktop` preset uses native official Godot export templates. This checkout stores only the Windows templates in ignored `.tools/templates/`; they are not source dependencies committed to Git. On another machine, install matching official export templates and clear the preset's custom template fields, or place the matching `windows_debug_x86_64.exe` and `windows_release_x86_64.exe` under `.tools/templates/`.
 
 ```powershell
-New-Item -ItemType Directory -Path builds/EchoesOfContinuance-v0.5.0 -Force
+New-Item -ItemType Directory -Path builds/EchoesOfContinuance-v0.5.1 -Force
 & $godotExe --headless --path game --export-release 'Windows Desktop'
 ```
 
