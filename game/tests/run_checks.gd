@@ -220,7 +220,7 @@ func test_saves() -> void:
 		return
 	var save = load("res://save_game.gd")
 	var path := "user://automated_checks.json"
-	var data := {"version":1,"checkpoint_id":"anchor","flags":{"anchor_acquired":true,"log_read":true,"local_power_restored":false,"exit_opened":false}}
+	var data := {"version":2,"checkpoint_id":"anchor","flags":{"anchor_acquired":true,"log_read":true,"local_power_restored":false,"exit_opened":false},"pressure":{"a_open":true,"b_open":false,"to_bridge":false,"latched":false}}
 	check(save.write_checkpoint(data,path) == OK, "checkpoint writes successfully")
 	check(save.read_checkpoint(path) == data, "checkpoint roundtrip preserves flags")
 	check(save.write_checkpoint(data,path) == OK, "existing checkpoint can be atomically replaced")
@@ -252,7 +252,7 @@ func test_recovery() -> void:
 			check(world.gate.collision_layer == (0 if checkpoint == "exit" else 1), "door restored before player")
 	world.save_path = "user://recovery_integration_test.json"
 	var save = load("res://save_game.gd")
-	var completed := {"version":1,"checkpoint_id":"exit","flags":{"anchor_acquired":true,"log_read":true,"local_power_restored":true,"exit_opened":true}}
+	var completed := {"version":2,"checkpoint_id":"pressure","flags":{"anchor_acquired":true,"log_read":true,"local_power_restored":true,"exit_opened":true},"pressure":{"a_open":false,"b_open":true,"to_bridge":false,"latched":true}}
 	check(save.write_checkpoint(completed,world.save_path) == OK, "completed checkpoint writes")
 	world.continue_game()
 	check(world.finished, "continuing completed save returns to ending instead of softlocking exit")

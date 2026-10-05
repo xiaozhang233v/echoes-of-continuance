@@ -10,13 +10,28 @@ func check(ok: bool, message: String) -> void:
 		failed = true
 		print("FAIL: " + message)
 func walk_to(x: float) -> void:
-	Input.action_press("move_right")
+	var direction := 1 if x > world.player.position.x else -1
+	var action := "move_right" if direction == 1 else "move_left"
+	Input.action_press(action)
 	var budget := 900
-	while world.player.position.x < x and budget > 0:
+	while (x - world.player.position.x) * direction > 0 and budget > 0:
 		await get_tree().physics_frame
 		budget -= 1
-	Input.action_release("move_right")
+	Input.action_release(action)
 	check(budget > 0,"walk reached %.0f, actual %s" % [x,str(world.player.position)])
+	await frames(6)
+
+func jump_to(x: float) -> void:
+	var budget := 100
+	while not world.player.is_on_floor() and budget > 0:
+		await get_tree().physics_frame
+		budget -= 1
+	check(budget > 0,"jump begins from a real landing")
+	Input.action_press("jump")
+	await walk_to(x)
+	Input.action_release("jump")
+	await frames(30)
+
 func switch_layer() -> void:
 	var previous: int = world.current_layer
 	while world.cooldown_remaining > 0: await get_tree().physics_frame
@@ -45,7 +60,7 @@ func tap_key(key: Key, direction: Key = KEY_NONE) -> void:
 
 func run() -> void:
 	world = get_parent()
-	get_tree().create_timer(45.0).timeout.connect(func():
+	get_tree().create_timer(120.0).timeout.connect(func():
 		printerr("PLAYTHROUGH TIMEOUT")
 		get_tree().quit(1))
 	await frames(12)
@@ -85,8 +100,41 @@ func run() -> void:
 	await walk_to(2890)
 	await frames(12)
 	await switch_layer()
-	await walk_to(3560)
+	await walk_to(3260)
 	await interact()
-	check(world.finished and world.progress.exit_opened,"exit reached without teleporting or modifying progress")
+	await walk_to(3440)
+	await interact()
+	await walk_to(3620)
+	await interact()
+	check(world.pressure.has_pressure() and world.pressure.gate_supplied(),"real E inputs isolate leak and establish gate supply")
+	await frames(45)
+	await switch_layer()
+	await walk_to(3680)
+	for step_x in [3760,3840,3920,4010]:
+		await jump_to(step_x)
+	await walk_to(3990)
+	await switch_layer()
+	check(world.player.position.y < 435,"west Memory stairs reach W1")
+	await interact()
+	await frames(45)
+	check(world.pressure.bridge_supported() and not world.pressure.gate_supplied(),"distributor exchanges gate supply for bridge")
+	await walk_to(4460)
+	await switch_layer()
+	for step_x in [4560,4640,4720,4820]:
+		await jump_to(step_x)
+	await switch_layer()
+	check(world.player.position.y < 255,"east Memory stairs reach E2")
+	await interact()
+	check(world.pressure.latched,"real interaction inserts aligned pin")
+	# Drop from the west edge of the upper landing onto the fixed east bank.
+	await walk_to(4450)
+	await frames(35)
+	await walk_to(3990)
+	await interact()
+	await frames(50)
+	check(world.pressure.latched and world.pressure.gate_supplied(),"returning to V opens gate while pin retains bridge")
+	await walk_to(5070)
+	await interact()
+	check(world.finished and world.progress.exit_opened,"exit reached through the puzzle without teleporting or granting progress")
 	print("PLAYTHROUGH " + ("FAILED" if failed else "PASSED") + " | position=" + str(world.player.position) + " | health=" + str(world.player.health))
 	get_tree().quit(1 if failed else 0)

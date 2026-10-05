@@ -1,6 +1,6 @@
 # Echoes of Continuance playable opening
 
-A native Godot 4.7.2 / GDScript prototype of the opening research facility. This build includes a complete short route, paired Present/Memory geometry, a three-hit combo, one damaged maintenance unit, a local-power puzzle, checkpoint persistence, title/pause/record/end screens, and native vector artwork.
+A native Godot 4.7.2 / GDScript prototype of the opening research facility. This build includes a complete short route, paired Present/Memory geometry, a three-hit combo, one damaged maintenance unit, a local-power puzzle and the three-floor Pressure Bridge puzzle, checkpoint persistence, title/pause/record/end screens, and native vector artwork.
 
 This is a first playable core, not the planned 30–45-minute chapter. The original world design remains in `../docs/superpowers/specs/`. The delivery calendar is advisory per the user's 2026-10-02 instruction.
 
@@ -46,7 +46,16 @@ K is a 0.32s defensive push, active from 0.10s to 0.18s, with 0.9s cooldown and 
 4. Use the intact Memory bridge to cross the first floor gap. Return to Present near the circuit cabinet.
 5. Operate the cabinet in Present. The damaged maintenance unit can be fought or evaded via Memory.
 6. Stay in Present across the missing Memory floor, then jump/switch to Memory for the following physical gap.
-7. Return to Present beyond the second gap and leave through the now-powered exit.
+7. Return to Present beyond the second gap and pass the powered gate into the maintenance shaft.
+8. At the pump room, compare the intact Memory lines with the ruptured Present main branch. Close A, open B, start P.
+9. Use the Memory west stairs to reach the shared valve platform; return to Present and redirect supply to the bridge.
+10. Cross in Present. Use the Memory east stairs to reach the upper platform, return to Present and insert the aligned captive load pin.
+11. Drop back onto the east landing, return over the bridge and redirect supply to the gate. The mechanical pin keeps the bridge raised.
+12. Cross again and leave through the outer exit.
+
+The pressure room uses only existing movement, jumping, Q and E. A running pump supplies useful pressure only with A closed and B open. The distributor can change while unpowered; its selected route and actual supply are shown separately. The pin works only at the bridge upper stop and remains locked. Controls are separated to avoid overlapping E targets; the Memory partition and exit gate remain physical boundaries.
+
+Moving mechanisms freeze with pause. A closing gate waits if the player occupies its path. Recovery returns to the fixed W0 pump-room landing, retains valve/distributor/pin positions and safely stops the pump. The room's wide follow-camera framing reveals bridge and gate together at the west valve.
 
 Switching preserves position, velocity, facing and health. A one-second cooldown prevents repeated transitions. Walls, low ceilings and living units block an occupied target; contact with the floor is allowed within a 0.02-pixel tolerance. Switching cancels an active attack. No objects or switches change historical events.
 
@@ -64,6 +73,7 @@ From the repository root in PowerShell, set `$godotExe` to the console executabl
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/action_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/combat_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/defense_checks.gd
+& $godotExe --headless --path game --fixed-fps 60 --script res://tests/pressure_checks.gd
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/playthrough.gd
 ```
 
@@ -76,7 +86,7 @@ The checks exercise actual Godot physics and real implementation state; failures
 The `Windows Desktop` preset uses native official Godot export templates. This checkout stores only the Windows templates in ignored `.tools/templates/`; they are not source dependencies committed to Git. On another machine, install matching official export templates and clear the preset's custom template fields, or place the matching `windows_debug_x86_64.exe` and `windows_release_x86_64.exe` under `.tools/templates/`.
 
 ```powershell
-New-Item -ItemType Directory -Path builds/EchoesOfContinuance -Force
+New-Item -ItemType Directory -Path builds/EchoesOfContinuance-v0.5.0 -Force
 & $godotExe --headless --path game --export-release 'Windows Desktop'
 ```
 
@@ -86,13 +96,14 @@ The release embeds its data pack into one executable. To verify the actual relea
 
 - `player/`: single shared character and procedural idle/run/jump/attack animation.
 - `opening/opening.gd`: layer contract, map colliders, interactions, encounter state, checkpoint orchestration.
+- `opening/pressure_bridge.gd`: hydraulic rules, moving bridge/gate, three-floor geometry and explanatory placeholders.
 - `opening/scenery.gd`: native vector environment drawing; no imported artwork.
 - `opening/maintenance_unit.gd`: fixed-stat patrol and damage.
 - `ui/`: title, HUD, records, pause and ending.
 - `data/text.csv`: English text and localization keys.
 - `save_game.gd`: bounded, versioned JSON checkpoint validation and temporary-file replacement.
 
-Save location is Godot's `user://checkpoint.json`, normally under `%APPDATA%/Godot/app_userdata/Echoes of Continuance/`. No remote service or telemetry is used.
+Save location is Godot's `user://checkpoint.json`, normally under `%APPDATA%/Godot/app_userdata/Echoes of Continuance/`. Save schema v2 retains four mechanical fields and always restores the pump stopped. v1 saves migrate without losing the Anchor, record or earlier circuit progress; an old completed opening resumes before the new room. No remote service or telemetry is used.
 
 ## Current limits and next work
 

@@ -8,6 +8,7 @@ var world: Node2D
 func available() -> bool:
 	if world.current_layer != layer_id:
 		return false
+	if world.pressure.CONTROLS.has(interaction_id): return not world.finished
 	match interaction_id:
 		&"anchor": return not world.progress.anchor_acquired
 		&"log": return true

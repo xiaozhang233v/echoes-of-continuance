@@ -21,6 +21,7 @@ var denied_flash := 0.0
 var blocked_rect := Rect2()
 var checkpoint_id := "pod"
 var save_path := "user://checkpoint.json"
+var pressure: Node2D
 var gate: StaticBody2D
 var hud: CanvasLayer
 var scenery: Node2D
@@ -34,13 +35,16 @@ var last_attack := false
 var last_dodge := false
 var last_push := false
 var pending_actions: Dictionary[StringName,float] = {}
-const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575)}
+const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575),"pressure":Vector2(3160,575)}
 
 func _ready() -> void:
 	var verify_route := OS.get_cmdline_user_args().has("--verify-route")
 	if verify_route: testing = true
 	configure_input()
 	build_world()
+	pressure = load("res://opening/pressure_bridge.gd").new()
+	add_child(pressure)
+	pressure.setup(self)
 	player = load("res://player/player.tscn").instantiate()
 	player.position = CHECKPOINTS.pod
 	add_child(player)
@@ -49,7 +53,7 @@ func _ready() -> void:
 	camera.position = Vector2(0,-175)
 	camera.limit_left = 0
 	camera.limit_top = 0
-	camera.limit_right = 3800
+	camera.limit_right = 5200
 	camera.limit_bottom = 720
 	camera.position_smoothing_enabled = not testing
 	camera.position_smoothing_speed = 6.0
@@ -61,7 +65,7 @@ func _ready() -> void:
 	add_interactable("log",Vector2(270,580),0,"READ_RECORD")
 	add_interactable("anchor",Vector2(535,580),0,"TAKE_ANCHOR")
 	add_interactable("circuit",Vector2(2180,580),0,"RESTORE_CIRCUIT")
-	add_interactable("exit",Vector2(3590,580),0,"LEAVE_FACILITY")
+	add_interactable("exit",Vector2(5090,400),0,"LEAVE_FACILITY")
 	var unit = load("res://opening/maintenance_unit.tscn").instantiate()
 	unit.position = Vector2(1910,586)
 	unit.home_x = 1910
@@ -98,7 +102,7 @@ func build_world() -> void:
 	for rect in [Rect2(0,610,2420,110),Rect2(2610,610,1190,110),Rect2(1090,565,160,45)]:
 		create_floor(rect,2)
 	create_floor(Rect2(-40,0,40,900),3)
-	create_floor(Rect2(3800,0,40,900),3)
+	create_floor(Rect2(5200,-200,40,1100),3)
 	# A Present platform covers the gap in Memory; switch on it to progress.
 	create_floor(Rect2(2420,610,180,110),1)
 	gate = create_floor(Rect2(3050,320,28,290),1)
@@ -106,8 +110,14 @@ func build_world() -> void:
 	var memory_gate := create_floor(Rect2(3050,320,28,290),2)
 	memory_gate.set_meta("gate",true)
 
-func create_floor(rect: Rect2, layer: int) -> StaticBody2D:
-	var body := StaticBody2D.new()
+func create_floor(rect: Rect2, layer: int, movable: bool = false) -> StaticBody2D:
+	var body: StaticBody2D
+	if movable:
+		var moving := AnimatableBody2D.new()
+		moving.sync_to_physics = false
+		body = moving
+	else:
+		body = StaticBody2D.new()
 	body.position = rect.position
 	body.collision_layer = layer
 	body.collision_mask = 4
@@ -135,6 +145,8 @@ func add_interactable(id: StringName, at: Vector2, layer: int, prompt: StringNam
 
 func _physics_process(delta: float) -> void:
 	elapsed += delta
+	pressure.advance(delta)
+	camera.position.x = move_toward(camera.position.x,320.0 if player.position.x >= 3120 else 0.0,600 * delta)
 	cooldown_remaining = maxf(0, cooldown_remaining - delta)
 	transition_flash = maxf(0, transition_flash - delta)
 	denied_flash = maxf(0, denied_flash - delta)
@@ -182,14 +194,17 @@ func _physics_process(delta: float) -> void:
 	if progress.anchor_acquired and checkpoint_id == "pod" and player.position.x > 630 and player.position.x < 850 and player.is_on_floor():
 		checkpoint_id = "anchor"
 		persist()
-	if progress.local_power_restored and player.position.x > 2800 and checkpoint_id != "exit" and player.is_on_floor():
+	if progress.local_power_restored and player.position.x > 2800 and checkpoint_id in ["pod","anchor"] and player.is_on_floor():
 		checkpoint_id = "exit"
+		persist()
+	if progress.local_power_restored and player.position.x >= 3120 and checkpoint_id != "pressure" and player.is_on_floor():
+		checkpoint_id = "pressure"
 		persist()
 	if is_instance_valid(hud):
 		hud.set_status(player.health,current_layer,cooldown_remaining)
 		hud.set_defense_status(player.dodge_cooldown_remaining,player.push_cooldown_remaining)
 		var target := nearest_interactable()
-		hud.set_prompt(tr(target.prompt_key) if target else "")
+		hud.set_prompt(pressure.prompt(target.interaction_id) if target and pressure.CONTROLS.has(target.interaction_id) else (tr(target.prompt_key) if target else ""))
 		hud.set_objective(objective_key())
 		hud.set_transition(transition_flash / 0.2, denied_flash / 0.4)
 	queue_redraw()
@@ -236,7 +251,8 @@ func try_switch_layer() -> bool:
 	query.exclude = [player.get_rid()]
 	query.margin = 0.0
 	var hits := get_world_2d().direct_space_state.intersect_shape(query,4)
-	if not hits.is_empty():
+	var target_rect := Rect2(player.position - Vector2(11.98,23.98),Vector2(23.96,47.96))
+	if not hits.is_empty() or pressure.blocks_switch(target_rect,target):
 		blocked_rect = Rect2(player.position - Vector2(18,28),Vector2(36,56))
 		reject_switch(&"DESTINATION_BLOCKED")
 		return false
@@ -289,6 +305,10 @@ func interact() -> bool:
 	return item.interact(player) if item else false
 
 func activate_item(id: StringName) -> bool:
+	if pressure.CONTROLS.has(id):
+		var message: StringName = pressure.operate(id)
+		if persist(false) == OK: hud.show_message(message)
+		return true
 	match id:
 		&"anchor":
 			anchor_acquired = true
@@ -302,6 +322,9 @@ func activate_item(id: StringName) -> bool:
 			gate.collision_layer = 0
 			show_log("CIRCUIT_TITLE","CIRCUIT_TEXT")
 		&"exit":
+			if not pressure.gate_supplied():
+				hud.show_message(&"PB_EXIT_NEEDS_PRESSURE")
+				return false
 			if not progress.local_power_restored:
 				hud.show_message(&"RESTORE_POWER_FIRST")
 				return false
@@ -325,7 +348,7 @@ func show_log(title: String, body: String) -> void:
 func objective_key() -> String:
 	if not anchor_acquired: return "OBJECTIVE_ANCHOR"
 	if not progress.local_power_restored: return "OBJECTIVE_CIRCUIT"
-	return "OBJECTIVE_EXIT"
+	return "OBJECTIVE_PRESSURE" if checkpoint_id == "pressure" else "OBJECTIVE_EXIT"
 
 func resolve_player_attack() -> void:
 	if (not player.attack_active() and not player.push_active()) or player.health <= 0:
@@ -341,16 +364,18 @@ func resolve_player_attack() -> void:
 			else:
 				unit.take_damage(2 if player.combo_step == 3 else 1)
 
-func persist() -> Error:
+func persist(notify: bool = true) -> Error:
 	if testing:
 		return OK
-	var error: int = load("res://save_game.gd").write_checkpoint({"version":1,"checkpoint_id":checkpoint_id,"flags":progress},save_path)
-	hud.show_message(&"CHECKPOINT_SAVED" if error == OK else &"SAVE_FAILED")
+	var error: int = load("res://save_game.gd").write_checkpoint({"version":2,"checkpoint_id":checkpoint_id,"flags":progress,"pressure":pressure.snapshot()},save_path)
+	if notify or error != OK:
+		hud.show_message(&"CHECKPOINT_SAVED" if error == OK else &"SAVE_FAILED")
 	return error
 
 func new_game() -> void:
 	progress = {"anchor_acquired":false,"log_read":false,"local_power_restored":false,"exit_opened":false}
 	checkpoint_id = "pod"
+	pressure.restore_state({})
 	restore_checkpoint()
 	resume_game()
 	if persist() == OK:
@@ -363,6 +388,7 @@ func continue_game() -> void:
 		return
 	progress = data.flags.duplicate()
 	checkpoint_id = data.checkpoint_id
+	pressure.restore_state(data.pressure)
 	restore_checkpoint()
 	resume_game()
 	if progress.exit_opened:
@@ -378,6 +404,8 @@ func restore_checkpoint() -> void:
 	current_layer = Layer.PRESENT
 	gate.collision_layer = 0 if progress.local_power_restored else 1
 	player.position = CHECKPOINTS[checkpoint_id]
+	pressure.restore_state(pressure.snapshot())
+	camera.position.x = 320.0 if checkpoint_id == "pressure" else 0.0
 	player.velocity = Vector2.ZERO
 	player.health = player.MAX_HEALTH
 	player.current_layer = 0
@@ -402,7 +430,7 @@ func restore_checkpoint() -> void:
 	for unit in units:
 		unit.reset_unit()
 	if not testing:
-		hud.show_message(&"CHECKPOINT_RESTORED")
+		hud.show_message(&"PB_RECOVERED" if checkpoint_id == "pressure" else &"CHECKPOINT_RESTORED")
 
 func resume_game() -> void:
 	pending_actions.clear()
