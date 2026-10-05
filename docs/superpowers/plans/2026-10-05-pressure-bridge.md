@@ -8,7 +8,7 @@
 
 **Tech Stack:** Existing Godot 4.7.2 / GDScript / native 2D physics, no new dependencies.
 
-**Spec:** ../specs/2026-10-03-pressure-bridge-design.zh-CN.md (v0.3, with physical-layout clarifications recorded below).
+**Spec:** ../specs/2026-10-03-pressure-bridge-design.zh-CN.md (v0.4 after implementation, with physical-layout clarifications recorded below).
 
 ## Global Constraints
 
@@ -84,7 +84,7 @@
 **Files:** README, export version, `docs/pressure-bridge-v0.5.md`; ignored build output.
 **Interfaces:** Windows release v0.5.0 with embedded pack, same controls.
 
-- [ ] Full final suite, import and whitespace checks; no script/runtime errors.
-- [ ] Commit verified work; fresh whole-change reviewer against base 8f79ed3. Reproduce/fix Important findings with regression tests.
-- [ ] Export a separate v0.5.0 Windows build; run its --verify-route and inspect screenshots.
-- [ ] Record real results and remaining human-playtest limits; keep branch/worktree for continued work.
+- [x] Full final suite, import and whitespace checks; no script/runtime errors.
+- [x] Commit verified work; fresh whole-change reviewer against base 8f79ed3. Reproduce/fix Important findings with regression tests.
+- [x] Export a separate v0.5.0 Windows build; run its --verify-route and inspect screenshots.
+- [x] Record real results and remaining human-playtest limits; keep branch/worktree for continued work.

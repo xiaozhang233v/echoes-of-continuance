@@ -5,7 +5,10 @@ const CHECKPOINTS := ["pod","anchor","exit","pressure"]
 const PRESSURE_DEFAULT := {"a_open":true,"b_open":false,"to_bridge":false,"latched":false}
 
 static func valid(data: Variant) -> bool:
-	if not data is Dictionary or (data.get("version") != 1 and data.get("version") != 2) or not CHECKPOINTS.has(data.get("checkpoint_id")):
+	if not data is Dictionary: return false
+	var version: Variant = data.get("version")
+	if not (version is int or version is float): return false
+	if (version != 1 and version != 2) or not CHECKPOINTS.has(data.get("checkpoint_id")):
 		return false
 	var flags: Variant = data.get("flags")
 	if not flags is Dictionary or flags.size() != FLAGS.size(): return false

@@ -77,7 +77,16 @@ From the repository root in PowerShell, set `$godotExe` to the console executabl
 & $godotExe --headless --path game --fixed-fps 60 --script res://tests/playthrough.gd
 ```
 
-The checks exercise actual Godot physics and real implementation state; failures return exit code 1. The playthrough uses keyboard actions from the pod to the exit without teleporting or granting progress. Automated tests use separate temporary save names or suppress gameplay autosaves; they do not modify the player's real checkpoint.
+The checks exercise actual Godot physics and real implementation state; failed assertions return exit code 1. Also reject any `SCRIPT ERROR` or `ERROR:` in engine output: an engine error can abort a function while leaving later return-value assertions green. For example, validate the save-type regression with:
+
+```powershell
+$checkOutput = & $godotExe --headless --path game --fixed-fps 60 --script res://tests/pressure_checks.gd 2>&1
+$engineExit = $LASTEXITCODE
+$checkOutput
+if ($engineExit -ne 0 -or (($checkOutput | Out-String) -match 'SCRIPT ERROR|ERROR:')) { throw 'Godot checks failed' }
+```
+
+The playthrough uses keyboard actions from the pod to the exit without teleporting or granting progress. Automated tests use separate temporary save names or suppress gameplay autosaves; they do not modify the player's real checkpoint.
 
 `tests/capture.gd` renders the build's own viewport for visual review using a graphical engine process. Create the repository-root `builds/` folder before running it. It requires an available graphics driver; headless dummy rendering does not produce these images.
 

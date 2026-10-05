@@ -152,6 +152,17 @@ func test_pressure_saves() -> void:
 		bad.pressure = invalid
 		check(save.write_checkpoint(bad,path) != OK,"malformed pressure data is rejected")
 		check(save.read_checkpoint(path) == data,"invalid write leaves prior valid checkpoint intact")
+	# Invalid version types must also produce no runtime diagnostics in the engine log.
+	for version in [true,false,"2",[],{},null,2.5]:
+		save.write_checkpoint(data,path)
+		var bad := data.duplicate(true)
+		bad.version = version
+		check(save.write_checkpoint(bad,path) == ERR_INVALID_DATA,"invalid version rejected: " + str(version))
+		check(save.read_checkpoint(path) == data,"invalid version write preserves previous checkpoint")
+		var corrupt := FileAccess.open(path,FileAccess.WRITE)
+		corrupt.store_string(JSON.stringify(bad))
+		corrupt.close()
+		check(save.read_checkpoint(path).is_empty(),"invalid version read fails safely: " + str(version))
 	var legacy := {"version":1,"checkpoint_id":"exit","flags":{"anchor_acquired":true,"log_read":true,"local_power_restored":true,"exit_opened":true}}
 	var file := FileAccess.open(path,FileAccess.WRITE)
 	file.store_string(JSON.stringify(legacy))
