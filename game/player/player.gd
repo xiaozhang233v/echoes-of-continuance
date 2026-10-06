@@ -34,11 +34,14 @@ var attack_queued := false
 var hit_targets: Array[int] = []
 var current_layer := 0
 var previous_jump := false
+var discard_platform_motion := false
 var hurt_flash := 0.0
 const MAX_HEALTH := 5
 const BODY_SIZE := Vector2(24, 48)
 
 func _ready() -> void:
+	floor_snap_length = 8.0
+	floor_constant_speed = true
 	collision_layer = 4
 	collision_mask = 1
 	var shape := CollisionShape2D.new()
@@ -92,7 +95,13 @@ func _physics_process(delta: float) -> void:
 	previous_jump = jumping
 	if not is_on_floor():
 		velocity.y += gravity * delta
+	# A checkpoint teleports to fixed ground; discard only the previous platform's cached motion.
+	# Ordinary jumps and Q transitions keep their normal platform inertia.
+	var previous_platform_layers := platform_floor_layers
+	if discard_platform_motion: platform_floor_layers = 0
 	move_and_slide()
+	platform_floor_layers = previous_platform_layers
+	discard_platform_motion = false
 	if dodge_remaining > 0 and is_on_wall(): cancel_dodge()
 	advance_attack(delta)
 	queue_redraw()

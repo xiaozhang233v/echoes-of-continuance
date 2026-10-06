@@ -115,6 +115,7 @@ func reset_unit() -> void:
 	health = 5
 	collision_layer = 1 << layer_id
 	position = Vector2(home_x,586)
+	reset_physics_interpolation()
 	velocity = Vector2.ZERO
 	direction = -1
 	hurt_time = 0

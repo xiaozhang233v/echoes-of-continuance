@@ -32,6 +32,37 @@ func jump_to(x: float) -> void:
 	Input.action_release("jump")
 	await frames(30)
 
+func ride_carrier() -> void:
+	# Board from the approach ramp through the same inputs as a player, then ride a moving deck.
+	var budget := 800
+	while not (world.carrier.deck.position.x < 1300 and world.carrier.dwell > 0.3 and world.carrier.direction == 1) and budget > 0:
+		await get_tree().physics_frame
+		budget -= 1
+	check(budget > 0,"carrier returns to its boarding dock")
+	Input.action_press("jump")
+	Input.action_press("move_right")
+	var boarded := false
+	for i in 100:
+		await get_tree().physics_frame
+		if world.player.position.x > world.carrier.deck.position.x + 38: Input.action_release("move_right")
+		if i > 5 and world.player.is_on_floor() and absf(world.player.position.y - 496) < 2:
+			boarded = true
+			break
+	Input.action_release("move_right")
+	Input.action_release("jump")
+	check(boarded,"real jump input boards the Memory carrier")
+	await get_tree().process_frame
+	tap_key(KEY_ESCAPE)
+	check(get_tree().paused,"Escape pauses while riding the carrier")
+	var paused_position: Vector2 = world.player.position
+	await frames(12)
+	check(world.player.position == paused_position,"paused carrier rider remains fixed")
+	tap_key(KEY_ESCAPE)
+	check(not get_tree().paused,"Escape resumes the carrier without losing input")
+	var start_x: float = world.player.position.x
+	await frames(120)
+	check(world.player.position.x > start_x + 50 and world.player.is_on_floor(),"animated carrier physically transports the player")
+
 func switch_layer() -> void:
 	var previous: int = world.current_layer
 	while world.cooldown_remaining > 0: await get_tree().physics_frame
@@ -84,19 +115,23 @@ func run() -> void:
 	await walk_to(810)
 	await switch_layer()
 	await walk_to(1035)
-	Input.action_press("jump")
-	await walk_to(1265)
-	Input.action_release("jump")
-	await walk_to(2145)
-	await frames(10)
+	await walk_to(1230)
+	check(world.player.is_on_floor() and world.player.position.y < 545,"transfer ramp ascended without jumping")
+	await ride_carrier()
+	var dock_budget := 500
+	while not (world.carrier.direction == -1 and world.carrier.dwell > 0.5) and dock_budget > 0:
+		await get_tree().physics_frame
+		dock_budget -= 1
+	check(dock_budget > 0,"carrier reaches the raised electrical service bay")
+	await jump_to(1795)
+	check(world.player.is_on_floor() and absf(world.player.position.y - 441) < 2,"carrier is used to reach the raised circuit landing")
 	await switch_layer()
 	await interact()
 	check(world.progress.local_power_restored,"Present power cabinet operated")
-	await walk_to(2530)
-	Input.action_press("jump")
-	await walk_to(2590)
 	await switch_layer()
-	Input.action_release("jump")
+	await walk_to(2350)
+	await walk_to(2700)
+	check(world.player.is_on_floor(),"same service hatch has an intact Memory cover at its original position")
 	await walk_to(2890)
 	await frames(12)
 	await switch_layer()
@@ -110,11 +145,10 @@ func run() -> void:
 	await frames(45)
 	await switch_layer()
 	await walk_to(3680)
-	for step_x in [3760,3840,3920,4010]:
-		await jump_to(step_x)
+	await walk_to(4010)
 	await walk_to(3990)
 	await switch_layer()
-	check(world.player.position.y < 435,"west Memory stairs reach W1")
+	check(world.player.position.y < 435,"west Memory ramp reaches W1 without jumping")
 	await interact()
 	await frames(45)
 	check(world.pressure.bridge_supported() and not world.pressure.gate_supplied(),"distributor exchanges gate supply for bridge")

@@ -143,7 +143,7 @@ func test_interactions() -> void:
 	check(world.anchor_acquired, "anchor acquired state retained")
 	check(not world.interact(), "anchor cannot be awarded twice")
 	world.current_layer = 1
-	p.position = Vector2(2180,586)
+	p.position = world.Layout.CIRCUIT_POSITION + Vector2(-25,6)
 	check(not world.interact(), "wrong-layer circuit cannot be operated")
 	world.current_layer = 0
 	check(world.interact(), "Present circuit can be restored")

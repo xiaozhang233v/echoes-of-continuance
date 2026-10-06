@@ -36,11 +36,12 @@ func test_dodge_input() -> void:
 
 func test_dodge_collision_and_air() -> void:
 	await reset_world()
-	world.player.position = Vector2(850,585)
+	world.create_floor(Rect2(330,430,30,180),1)
+	world.player.position = Vector2(286,585)
 	await frames(3)
 	tap(KEY_SHIFT)
 	await frames(20)
-	check(world.player.position.x <= 888.1,"dodge cannot cross solid wall")
+	check(world.player.position.x <= 318.1,"dodge cannot cross solid wall")
 	await reset_world()
 	world.player.position = Vector2(600,450)
 	await frames(3)

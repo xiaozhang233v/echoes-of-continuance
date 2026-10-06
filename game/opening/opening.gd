@@ -3,6 +3,7 @@ extends Node2D
 signal layer_changed(layer: int)
 signal switch_rejected(reason: StringName)
 enum Layer { PRESENT, MEMORY }
+const Layout = preload("res://opening/facility_layout.gd")
 var testing := false
 var player: CharacterBody2D
 var bodies: Array[StaticBody2D] = []
@@ -21,6 +22,7 @@ var denied_flash := 0.0
 var blocked_rect := Rect2()
 var checkpoint_id := "pod"
 var save_path := "user://checkpoint.json"
+var carrier: Node2D
 var pressure: Node2D
 var gate: StaticBody2D
 var hud: CanvasLayer
@@ -45,11 +47,15 @@ func _ready() -> void:
 	pressure = load("res://opening/pressure_bridge.gd").new()
 	add_child(pressure)
 	pressure.setup(self)
+	carrier = load("res://opening/moving_carrier.gd").new()
+	add_child(carrier)
+	carrier.setup(self)
 	player = load("res://player/player.tscn").instantiate()
 	player.position = CHECKPOINTS.pod
 	add_child(player)
 	player.died.connect(func(): death_timer = 0.65)
 	camera = Camera2D.new()
+	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	camera.position = Vector2(0,-175)
 	camera.limit_left = 0
 	camera.limit_top = 0
@@ -58,13 +64,13 @@ func _ready() -> void:
 	camera.position_smoothing_enabled = not testing
 	camera.position_smoothing_speed = 6.0
 	player.add_child(camera)
-	scenery = load("res://opening/scenery.gd").new()
+	scenery = load("res://opening/scenery.tscn").instantiate()
 	scenery.world = self
 	scenery.z_index = -10
 	add_child(scenery)
 	add_interactable("log",Vector2(270,580),0,"READ_RECORD")
 	add_interactable("anchor",Vector2(535,580),0,"TAKE_ANCHOR")
-	add_interactable("circuit",Vector2(2180,580),0,"RESTORE_CIRCUIT")
+	add_interactable("circuit",Layout.CIRCUIT_POSITION,0,"RESTORE_CIRCUIT")
 	add_interactable("exit",Vector2(5090,400),0,"LEAVE_FACILITY")
 	var unit = load("res://opening/maintenance_unit.tscn").instantiate()
 	unit.position = Vector2(1910,586)
@@ -74,6 +80,7 @@ func _ready() -> void:
 	units.append(unit)
 	hud = load("res://ui/hud.tscn").instantiate()
 	add_child(hud)
+	layer_changed.connect(hud.pulse_layer_switch)
 	hud.new_game_requested.connect(new_game)
 	hud.continue_requested.connect(continue_game)
 	hud.resume_requested.connect(resume_game)
@@ -86,7 +93,7 @@ func _ready() -> void:
 		add_child(load("res://verification.gd").new())
 
 func configure_input() -> void:
-	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"dodge":[KEY_SHIFT],"push":[KEY_K],"pause":[KEY_ESCAPE]}
+	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"dodge":[KEY_SHIFT],"push":[KEY_K],"pause":[KEY_ESCAPE],"toggle_objectives":[KEY_T]}
 	for action in bindings:
 		if InputMap.has_action(action):
 			continue
@@ -97,14 +104,28 @@ func configure_input() -> void:
 			InputMap.action_add_event(action,event)
 
 func build_world() -> void:
-	for rect in [Rect2(0,610,1450,110),Rect2(1720,610,880,110),Rect2(2780,610,1020,110),Rect2(900,385,180,225)]:
-		create_floor(rect,1)
-	for rect in [Rect2(0,610,2420,110),Rect2(2610,610,1190,110),Rect2(1090,565,160,45)]:
-		create_floor(rect,2)
+	# One structural floor plan, with missing covers only in the damaged Present.
+	var left := 0.0
+	for bay in Layout.FLOOR_BAYS:
+		var opening: Rect2 = bay.rect
+		create_floor(Rect2(left,610,opening.position.x - left,110),3)
+		var cover := create_floor(Rect2(opening.position,Vector2(opening.size.x,18)),2)
+		cover.set_meta("structure_id",bay.id)
+		cover.set_meta("floor_cover",true)
+		left = opening.end.x
+	create_floor(Rect2(left,610,3800 - left,110),3)
+	create_slab(Layout.BEAM_FALL,1,&"CL-05")
+	# R-01 is the same surviving loading approach in both eras.
+	create_ramp(Layout.TRANSFER_RAMP,3,40).set_meta("structure_id",&"R-01")
+	create_slab(Layout.CEILING_FALL,1,&"CL-04")
+	create_slab(Layout.CARRIER_FALL,1,&"TR-02")
+	# Shared raised electrical service bay: the operational shuttle is its access route.
+	create_floor(Layout.ELECTRICAL_LANDING,3).set_meta("structure_id",&"E-01")
+	create_slab(Layout.WEST_FALL,1,&"R-02")
+	create_slab(Layout.EAST_FALL,1,&"S-03")
+	create_slab(Layout.HATCH_FALL,1,&"H-01")
 	create_floor(Rect2(-40,0,40,900),3)
 	create_floor(Rect2(5200,-200,40,1100),3)
-	# A Present platform covers the gap in Memory; switch on it to progress.
-	create_floor(Rect2(2420,610,180,110),1)
 	gate = create_floor(Rect2(3050,320,28,290),1)
 	gate.set_meta("gate",true)
 	var memory_gate := create_floor(Rect2(3050,320,28,290),2)
@@ -132,6 +153,34 @@ func create_floor(rect: Rect2, layer: int, movable: bool = false) -> StaticBody2
 	bodies.append(body)
 	return body
 
+func create_ramp(rect: Rect2, layer: int, landing: float = 0) -> StaticBody2D:
+	var body := create_floor(rect,layer)
+	var points := PackedVector2Array([Vector2(0,rect.size.y),Vector2(rect.size.x - landing,0)])
+	if landing > 0: points.append(Vector2(rect.size.x,0))
+	points.append(rect.size)
+	var shape := ConvexPolygonShape2D.new()
+	shape.points = points
+	var collider: CollisionShape2D = body.get_child(0)
+	collider.shape = shape
+	collider.position = Vector2.ZERO
+	body.set_meta("ramp",points)
+	return body
+
+func create_slab(vertices: Array, layer: int, identity: StringName) -> StaticBody2D:
+	var bounds := Rect2(vertices[0],Vector2.ZERO)
+	for point: Vector2 in vertices: bounds = bounds.expand(point)
+	var body := create_floor(bounds,layer)
+	var points := PackedVector2Array()
+	for point: Vector2 in vertices: points.append(point - bounds.position)
+	var collision := ConvexPolygonShape2D.new()
+	collision.points = points
+	var collider: CollisionShape2D = body.get_child(0)
+	collider.shape = collision
+	collider.position = Vector2.ZERO
+	body.set_meta("slab",points)
+	body.set_meta("structure_id",identity)
+	return body
+
 func add_interactable(id: StringName, at: Vector2, layer: int, prompt: StringName) -> void:
 	var item = load("res://opening/interactable.gd").new()
 	item.interaction_id = id
@@ -145,6 +194,7 @@ func add_interactable(id: StringName, at: Vector2, layer: int, prompt: StringNam
 func _physics_process(delta: float) -> void:
 	elapsed += delta
 	pressure.advance(delta)
+	carrier.advance(delta)
 	camera.position.x = move_toward(camera.position.x,320.0 if player.position.x >= 3120 else 0.0,600 * delta)
 	cooldown_remaining = maxf(0, cooldown_remaining - delta)
 	transition_flash = maxf(0, transition_flash - delta)
@@ -201,10 +251,9 @@ func _physics_process(delta: float) -> void:
 		persist()
 	if is_instance_valid(hud):
 		hud.set_status(player.health,current_layer,cooldown_remaining)
-		hud.set_defense_status(player.dodge_cooldown_remaining,player.push_cooldown_remaining)
 		var target := nearest_interactable()
 		hud.set_prompt(pressure.prompt(target.interaction_id) if target and pressure.CONTROLS.has(target.interaction_id) else (tr(target.prompt_key) if target else ""))
-		hud.set_objective(objective_key())
+		hud.set_task_state(objective_state())
 		hud.set_transition(transition_flash / 0.2, denied_flash / 0.4)
 	queue_redraw()
 	if is_instance_valid(scenery):
@@ -251,7 +300,7 @@ func try_switch_layer() -> bool:
 	query.margin = 0.0
 	var hits := get_world_2d().direct_space_state.intersect_shape(query,4)
 	var target_rect := Rect2(player.position - Vector2(11.98,23.98),Vector2(23.96,47.96))
-	if not hits.is_empty() or pressure.blocks_switch(target_rect,target):
+	if not hits.is_empty() or pressure.blocks_switch(target_rect,target) or carrier.blocks_switch(target_rect,target):
 		blocked_rect = Rect2(player.position - Vector2(18,28),Vector2(36,56))
 		reject_switch(&"DESTINATION_BLOCKED")
 		return false
@@ -349,6 +398,29 @@ func objective_key() -> String:
 	if not progress.local_power_restored: return "OBJECTIVE_CIRCUIT"
 	return "OBJECTIVE_PRESSURE" if checkpoint_id == "pressure" else "OBJECTIVE_EXIT"
 
+func objective_state() -> Dictionary:
+	if not anchor_acquired:
+		return task_stage("anchor",0,[["anchor","OBJECTIVE_ANCHOR",false]])
+	if not progress.local_power_restored:
+		return task_stage("circuit",1,[["circuit","OBJECTIVE_CIRCUIT",false]])
+	if checkpoint_id != "pressure":
+		return task_stage("shaft",2,[["shaft","OBJECTIVE_EXIT",false]])
+	if not pressure.has_pressure():
+		return task_stage("pressure_supply",3,[
+			["isolate","TASK_ISOLATE",not pressure.a_open],
+			["bypass","TASK_BYPASS",pressure.b_open],
+			["pump","TASK_PUMP",pressure.pump_on]])
+	if not pressure.latched:
+		return task_stage("bridge",4,[["pin","TASK_BRIDGE",false]])
+	if not pressure.gate_supplied():
+		return task_stage("gate",5,[["gate","TASK_GATE",false]])
+	return task_stage("leave",6,[["leave","TASK_LEAVE",progress.exit_opened]])
+
+func task_stage(id: String, rank: int, entries: Array) -> Dictionary:
+	var tasks: Array[Dictionary] = []
+	for entry in entries: tasks.append({"id":entry[0],"text":tr(entry[1]),"done":entry[2]})
+	return {"id":id,"rank":rank,"tasks":tasks}
+
 func resolve_player_attack() -> void:
 	if (not player.attack_active() and not player.push_active()) or player.health <= 0:
 		return
@@ -403,9 +475,12 @@ func restore_checkpoint() -> void:
 	current_layer = Layer.PRESENT
 	gate.collision_layer = 0 if progress.local_power_restored else 1
 	player.position = CHECKPOINTS[checkpoint_id]
+	player.reset_physics_interpolation()
 	pressure.restore_state(pressure.snapshot())
+	carrier.reset()
 	camera.position.x = 320.0 if checkpoint_id == "pressure" else 0.0
 	player.velocity = Vector2.ZERO
+	player.discard_platform_motion = true
 	player.health = player.MAX_HEALTH
 	player.current_layer = 0
 	player.collision_mask = 1
@@ -425,6 +500,8 @@ func restore_checkpoint() -> void:
 	last_dodge = Input.is_action_pressed("dodge")
 	last_push = Input.is_action_pressed("push")
 	cooldown_remaining = 0
+	hud.reset_layer_switch_feedback()
+	hud.set_task_state(objective_state(),true)
 	camera.reset_smoothing()
 	for unit in units:
 		unit.reset_unit()
@@ -441,6 +518,13 @@ func resume_game() -> void:
 	last_dodge = Input.is_action_pressed("dodge")
 	last_push = Input.is_action_pressed("push")
 	player.synchronize_input()
+	if get_tree().paused and Engine.is_in_physics_frame():
+		# Pausing after physics integration can leave a synced mover's callback queued.
+		# Reattach the same bodies before unpausing to clear that queue without moving them.
+		for body in bodies:
+			if is_instance_valid(body) and not body.is_queued_for_deletion() and body is AnimatableBody2D:
+				PhysicsServer2D.body_set_space(body.get_rid(),RID())
+				PhysicsServer2D.body_set_space(body.get_rid(),get_world_2d().space)
 	get_tree().paused = false
 
 func pause_game() -> void:

@@ -19,3 +19,6 @@ environment/defaults/default_clear_color=Color(0.025, 0.035, 0.05, 1)
 locale/translations=PackedStringArray("res://data/text.en.translation")
 locale/fallback="en"
 
+
+[physics]
+common/physics_interpolation=true

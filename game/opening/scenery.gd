@@ -1,4 +1,5 @@
 extends Node2D
+const Layout = preload("res://opening/facility_layout.gd")
 var world: Node2D
 var font := ThemeDB.fallback_font
 
@@ -7,140 +8,174 @@ func word(text: String, at: Vector2, size: int, color: Color) -> void:
 
 func _draw() -> void:
 	var memory: bool = world.current_layer == 1
-	var accent := Color("79dbd2") if memory else Color("dba575")
-	var ink := Color("243f4b") if memory else Color("243437")
-	var panel := Color("162c3b") if memory else Color("17292f")
-	var pale := Color("adc3c4")
+	var accent := Color("80e9ee") if memory else Color("e0b47a")
 	var time: float = world.elapsed
-	# Atmospheric background and recessed architectural bays.
-	for i in 14:
-		draw_rect(Rect2(0,i * 52,3800,53),Color(0.027 + i * 0.001,0.057 + i * 0.002,0.079 + i * 0.003))
-	for bay in 9:
-		var x := 55.0 + bay * 425
-		draw_rect(Rect2(x,180,350,334),panel)
-		draw_rect(Rect2(x + 12,193,326,304),Color("0c1d28"))
-		for bar in 4:
-			draw_line(Vector2(x + 12 + bar * 109,193),Vector2(x + 12 + bar * 109,497),ink,3)
-		draw_line(Vector2(x,329),Vector2(x + 350,329),ink,3)
-		draw_rect(Rect2(x + 35,155,215,3),Color(accent,0.8 if memory else 0.28))
-		draw_colored_polygon(PackedVector2Array([Vector2(x + 35,160),Vector2(x + 250,160),Vector2(x + 338,610),Vector2(x - 50,610)]),Color(accent,0.027))
-		for tower in 5:
-			var tx := x + 15 + tower * 63
-			var top := 245 + (tower * 73 + bay * 31) % 120
-			draw_rect(Rect2(tx,top,45,250),Color("102632") if memory else Color("132932"))
-			if memory:
-				for window in 5:
-					draw_rect(Rect2(tx + 7,top + 14 + window * 29,5,9),Color(accent,0.3))
-		if not memory:
-			draw_line(Vector2(x + 88,193),Vector2(x + 164,303),Color("405253"),1)
-			draw_line(Vector2(x + 164,303),Vector2(x + 138,370),Color("405253"),1)
-			draw_line(Vector2(x + 164,303),Vector2(x + 241,321),Color("405253"),1)
-	# Overhead conduit and repeated support columns.
-	draw_rect(Rect2(0,132,3800,10),ink)
-	draw_line(Vector2(0,147),Vector2(3800,147),Color(accent,0.2),2)
-	for column in 10:
-		var x := column * 425.0 + 25
-		draw_rect(Rect2(x,135,13,475),ink)
-		draw_rect(Rect2(x + 4,165,3,270),Color(accent,0.12))
-		draw_rect(Rect2(x - 8,589,29,21),Color("33464a"))
+	structural_bays(memory)
+	electrical_landing(memory)
 	for body in world.bodies:
-		if not is_instance_valid(body) or body.is_queued_for_deletion() or body.has_meta("gate"):
+		if not is_instance_valid(body) or body.is_queued_for_deletion() or body.has_meta("gate") or body.has_meta("pressure_mover") or body.has_meta("carrier"):
 			continue
 		if int(body.get_meta("layer")) & (1 << world.current_layer) == 0:
 			continue
 		var rect := Rect2(body.position,body.get_meta("size"))
-		draw_rect(rect,Color("2b444c") if memory else Color("354047"))
-		draw_rect(Rect2(rect.position,Vector2(rect.size.x,6)),Color("79949a") if memory else Color("797b6c"))
-		draw_line(rect.position + Vector2(0,10),rect.position + Vector2(rect.size.x,10),Color(accent,0.35),1)
-		for tile in int(rect.size.x / 75):
-			draw_line(rect.position + Vector2(tile * 75,18),rect.position + Vector2(tile * 75,rect.size.y),Color("1b2d36"),2)
-	# Medical pod, chair, and local archive terminal.
-	draw_rect(Rect2(102,491,66,118),Color("4a5d5e"))
-	draw_rect(Rect2(110,504,48,88),Color("183b42"))
-	draw_rect(Rect2(118,510,31,66),Color(accent,0.2))
-	draw_line(Vector2(163,493),Vector2(190,580),Color("708584"),5)
-	draw_rect(Rect2(89,601,98,9),Color("708584"))
-	word("POD_LABEL",Vector2(92,473),12,pale)
-	draw_rect(Rect2(250,546,30,64),Color("405558"))
-	draw_rect(Rect2(245,526,44,30),Color("567171"))
-	draw_rect(Rect2(250,531,33,19),Color("0b252d"))
-	for i in 3:
-		draw_line(Vector2(255,536 + i * 5),Vector2(274 - i * 3,536 + i * 5),accent,1)
-	# Anchor bench and abandoned instrument.
-	draw_rect(Rect2(489,582,105,8),Color("617777"))
-	draw_line(Vector2(497,590),Vector2(497,610),ink,5)
-	draw_line(Vector2(584,590),Vector2(584,610),ink,5)
-	if not world.anchor_acquired and not memory:
-		draw_circle(Vector2(535,568),22 + sin(time * 3) * 2,Color(accent,0.06))
-		draw_arc(Vector2(535,568),11,0,TAU,24,accent,3)
-		draw_circle(Vector2(535,568),4,Color("d9ebd9"))
-	word("BAY_LABEL",Vector2(470,485),12,pale)
-	word("SECTOR_01",Vector2(55,220),16,Color(accent,0.8))
-	word("SECTOR_02",Vector2(1290,220),16,Color(accent,0.8))
-	word("SECTOR_03",Vector2(2580,220),16,Color(accent,0.8))
-	# The obstruction has a readable broken silhouette in Present.
+		if body.has_meta("floor_cover"):
+			continue
+		if body.get_meta("structure_id",&"") == &"E-01":
+			continue
+		if body.has_meta("slab"):
+			slab(body.position,body.get_meta("slab"),memory,body.get_meta("structure_id"))
+		elif body.has_meta("ramp"):
+			ramp(rect,body.get_meta("ramp"),memory)
+		else:
+			solid(rect,memory)
+	word("SECTOR_02",Vector2(1290,210),16,Color(accent,0.8))
+	word("SECTOR_03",Vector2(2580,210),16,Color(accent,0.8))
+	word("MEMORY_SIGN" if memory else "COLLAPSE_SIGN",Vector2(865,311),13,accent)
 	if not memory:
-		draw_colored_polygon(PackedVector2Array([Vector2(900,385),Vector2(927,352),Vector2(957,384),Vector2(1001,333),Vector2(1050,370),Vector2(1080,385)]),Color("53605c"))
-		for i in 5:
-			draw_line(Vector2(911,405 + i * 37),Vector2(1071,430 + i * 32),Color("263238"),3)
-		word("COLLAPSE_SIGN",Vector2(854,312),13,accent)
-	else:
-		word("MEMORY_SIGN",Vector2(854,312),13,accent)
-	# Gaps: water or missing archive floor. No invisible support.
-	var gap_list := [Vector2(1450,270),Vector2(2600,180)] if not memory else [Vector2(2420,190)]
-	for gap in gap_list:
-		draw_rect(Rect2(gap.x,690,gap.y,30),Color("0c3946"))
-		for i in 5:
-			draw_line(Vector2(gap.x + 8,695 + i * 4),Vector2(gap.x + gap.y - 8,695 + i * 4),Color(accent,0.15 + sin(time + i) * 0.06),1)
-		for stripe in 3:
-			draw_line(Vector2(gap.x - 30 + stripe * 10,598),Vector2(gap.x - 23 + stripe * 10,606),accent,3)
-	# Switch cabinet and exit gate.
-	draw_rect(Rect2(2150,504,64,106),Color("354e53"))
-	draw_rect(Rect2(2158,514,48,45),Color("10262e"))
-	var powered: bool = world.progress.local_power_restored
-	var lamp := Color("85dfb8") if powered else Color("dfa478")
-	draw_circle(Vector2(2182,532),6,lamp)
-	draw_line(Vector2(2172,577),Vector2(2192,561 if powered else 587),lamp,5)
-	word("CIRCUIT_LABEL",Vector2(2095,480),12,pale)
-	draw_line(Vector2(2216,521),Vector2(3057,521),Color(lamp,0.5 if powered else 0.13),2)
-	draw_rect(Rect2(3027,305,78,20),ink)
-	draw_rect(Rect2(3033,325,11,285),ink)
-	draw_rect(Rect2(3084,325,11,285),ink)
-	if memory or not powered:
-		draw_rect(Rect2(3050,320,28,290),Color("617578"))
-		for i in 10:
-			draw_line(Vector2(3052,331 + i * 27),Vector2(3076,345 + i * 27),Color("273b41"),3)
-	word("EXIT_SIGN",Vector2(3095,313),16,accent)
-	# Settlement lights beyond the final observation window.
-	for i in 6:
-		var x := 3210 + i * 63.0
-		draw_rect(Rect2(x,422 - i % 3 * 22,40,86 + i % 3 * 22),Color("1a3039"))
-		if not memory:
-			draw_rect(Rect2(x + 11,451,4,5),Color("e7b67d"))
-	word("HORIZON_LABEL",Vector2(3300,366),13,pale)
-	draw_rect(Rect2(3570,514,46,96),Color("2f5055"))
-	draw_line(Vector2(3595,534),Vector2(3595,585),accent,2)
-	# Quiet routine figures in Memory do not react to the player.
-	if memory:
-		for i in 3:
-			var x := 1290 + i * 850 + sin(time * 0.45 + i) * 40
-			draw_circle(Vector2(x,555),7,Color(accent,0.23))
-			draw_line(Vector2(x,564),Vector2(x,590),Color(accent,0.18),12)
-			draw_line(Vector2(x - 4,589),Vector2(x - 7,610),Color(accent,0.18),4)
-			draw_line(Vector2(x + 4,589),Vector2(x + 7,610),Color(accent,0.18),4)
-	else:
-		for i in 42:
-			var x := i * 89.0 + sin(time * 0.25 + i) * 9
-			var y := 260 + (i * 79) % 325 + sin(time * 0.5 + i * 0.2) * 5
-			draw_circle(Vector2(x,y),1,Color("7b9694"))
-		for i in 27:
-			var x := 300 + i * 131.0
-			if (x > 1450 and x < 1720) or (x > 2600 and x < 2780): continue
-			draw_line(Vector2(x,609),Vector2(x - 7,587 - i % 4 * 5),Color("466957"),2)
-			draw_line(Vector2(x - 4,601),Vector2(x - 15,596),Color("466957"),2)
-	for item in world.interactables:
-		if item.available():
-			var bob := sin(time * 2.4) * 3
-			var at: Vector2 = item.position + Vector2(0,-63 + bob)
-			draw_colored_polygon(PackedVector2Array([at + Vector2(0,-4),at + Vector2(4,0),at + Vector2(0,4),at + Vector2(-4,0)]),accent)
+		for i in  20:
+			var x := 720 + i * 142.0 + sin(time * 0.2 + i) * 5
+			var y := 295 + i * 67 % 250
+			draw_rect(Rect2(x,y,1,1),Color(0.6,0.59,0.48,0.24))
+		# A small leak darkens the pump-room floor, without vegetation across sealed rooms.
+		draw_rect(Rect2(3327,608,87,2),Color("45534a"))
 
+func routine_positions(time: float) -> Array[Vector2]:
+	return [Vector2(1458 + sin(time * 0.22) * 7,454),Vector2(1600 + sin(time * 0.19 + 1.0) * 7,454)]
+
+func solid(rect: Rect2, memory: bool) -> void:
+	var face := Color("28414f") if memory else Color("605345")
+	var top := Color("789aa4") if memory else Color("a59374")
+	draw_rect(rect,face)
+	# Bevels are kept inside the collider footprint: its top is the exact landing edge.
+	draw_rect(Rect2(rect.position,Vector2(rect.size.x,minf(6,rect.size.y))),top)
+	if rect.size.y < 12: return
+	draw_rect(Rect2(rect.position + Vector2(0,6),Vector2(rect.size.x,4)),face.darkened(0.48))
+	draw_rect(Rect2(rect.end - Vector2(minf(10,rect.size.x),rect.size.y - 10),Vector2(minf(10,rect.size.x),rect.size.y - 10)),face.darkened(0.35))
+	if rect.size.y < 24: return
+	for tile in int(rect.size.x / 68):
+		var x := rect.position.x + tile * 68
+		draw_line(Vector2(x,rect.position.y + 13),Vector2(x,rect.end.y),face.darkened(0.4),2)
+		draw_rect(Rect2(x + 7,rect.position.y + 16,4,3),top.darkened(0.15))
+		if memory:
+			draw_rect(Rect2(x + 12,rect.position.y + 29,44,2),Color("385c6a"))
+		else:
+			for chip in (1 if x < 820 else 4):
+				var y := rect.position.y + 19 + (tile * 29 + chip * 19) % maxi(1,int(rect.size.y - 21))
+				draw_rect(Rect2(x + 15 + chip * 11,y,4 + chip * 3,3),Color("796344") if chip % 2 else Color("403e33"))
+			if rect.size.y > 80 and x >= 820:
+				draw_polyline(PackedVector2Array([Vector2(x + 26,rect.position.y + 9),Vector2(x + 31,rect.position.y + 31),Vector2(x + 22,rect.position.y + 40)]),Color("342f2b"),2)
+
+func ramp(rect: Rect2, points: PackedVector2Array, memory: bool) -> void:
+	# R-01 is original construction, not an unrelated heap added to the second timeline.
+	draw_set_transform(rect.position)
+	var face := Color("365466") if memory else Color("615e4f")
+	var edge := Color("92c6cc") if memory else Color("aa997b")
+	draw_colored_polygon(points,face)
+	draw_line(points[0] + Vector2(2,1),points[1] + Vector2(0,2),edge,4)
+	draw_line(points[1] + Vector2(0,2),points[2] + Vector2(0,2),edge,4)
+	for i in range(1,8):
+		var at := points[0].lerp(points[1],float(i) / 8)
+		draw_line(at + Vector2(0,6),at + Vector2(9,6),face.darkened(0.45),2)
+		if not memory: draw_line(at + Vector2(3,10),at + Vector2(13,16),face.darkened(0.3),2)
+	draw_set_transform(Vector2.ZERO)
+	word("R-01 / LOADING APPROACH",rect.position + Vector2(5,-14),10,edge)
+
+func slab(at: Vector2, points: PackedVector2Array, memory: bool, identity: StringName) -> void:
+	# A thick plate, with a broken underside and separate supports: never a filled triangle.
+	draw_set_transform(at)
+	var steel: bool = identity in [&"TR-02",&"H-01",&"R-02"]
+	var face := Color("486975") if memory else Color("757565" if steel else "827c67")
+	var edge := Color("a2d2d3") if memory else Color("c0b294")
+	draw_colored_polygon(points,face.darkened(0.15))
+	var a := points[0]
+	var b := points[1]
+	var direction := (b - a).normalized()
+	var inside := Vector2(-direction.y,direction.x)
+	draw_colored_polygon(PackedVector2Array([a,b,b + inside * 6,a + inside * 6]),edge)
+	for i in range(1,int(a.distance_to(b) / 21)):
+		var p := a + direction * i * 21
+		draw_line(p + inside * 6,p + inside * 13,face.darkened(0.5),3)
+		if steel:
+			draw_rect(Rect2(p + inside * 8,Vector2(3,3)),edge.darkened(0.2))
+		else:
+			draw_line(p + inside * 8,p + direction * 10 + inside * 12,face.lightened(0.25),2)
+	if identity == &"CL-05":
+		# The 230 px overhead beam has rotated down; the lower end is buried at the floor.
+		var normal := inside
+		draw_colored_polygon(PackedVector2Array([a + normal * 12,b + normal * 12,points[2] - normal * 8,points[3] - normal * 7]),face)
+		draw_polyline(PackedVector2Array([a + normal * 37,a + direction * 76 + normal * 43,a + direction * 128 + normal * 26,b + normal * 36]),face.darkened(0.55),3)
+		for i in 12:
+			var chip := a + direction * (18 + i * 16) + normal * (15 + i * 13 % 37)
+			draw_line(chip,chip + normal * (4 + i % 3),edge.darkened(0.15),2)
+		draw_line(b,points[2],edge,4)
+		draw_set_transform(Vector2.ZERO)
+		return
+	if not memory:
+		for i in 3:
+			var p := b - direction * (8 + i * 14) + inside * 14
+			draw_polyline(PackedVector2Array([p,p + Vector2(-4,10),p + Vector2(8,16)]),Color("554b3e"),2)
+		if identity != &"H-01":
+			var ground := 430.0 if identity == &"S-03" else 610.0
+			var support_x := b.x - 22
+			var support_top := b.y + 18
+			var bottom := ground - at.y
+			if bottom > support_top:
+				draw_colored_polygon(PackedVector2Array([Vector2(support_x - 12,bottom),Vector2(support_x,support_top),Vector2(support_x + 19,support_top + 6),Vector2(support_x + 28,bottom)]),Color("535348"))
+				for j in 3: draw_line(Vector2(support_x - 2,support_top + 9 + j * 8),Vector2(support_x + 19,support_top + 12 + j * 8),Color("95907a"),2)
+	draw_set_transform(Vector2.ZERO)
+
+func structural_bays(memory: bool) -> void:
+	for bay in Layout.FLOOR_BAYS:
+		var r: Rect2 = bay.rect
+		var color := Color("719aa5") if memory else Color("a79372")
+		draw_rect(r,Color("10272e") if memory else Color("182721"))
+		# The same shaft wall and pipe run remain visible below the cover in both eras.
+		for x in [r.position.x + 12,r.end.x - 17]:
+			draw_rect(Rect2(x,632,5,88),Color("33515a") if memory else Color("465144"))
+			for y in [645,687]: draw_rect(Rect2(x - 3,y,11,4),color.darkened(0.3))
+		draw_line(Vector2(r.position.x,683),Vector2(r.end.x,683),color.darkened(0.5),6)
+		for x in [r.position.x - 12,r.end.x]:
+			draw_rect(Rect2(x,610,12,110),Color("38545e") if memory else Color("676353"))
+			draw_rect(Rect2(x,610,12,5),color)
+		if memory:
+			draw_rect(Rect2(r.position,Vector2(r.size.x,18)),Color("365465"))
+			draw_rect(Rect2(r.position,Vector2(r.size.x,4)),color)
+			for x in range(int(r.position.x + 10),int(r.end.x - 3),24):
+				draw_rect(Rect2(x,617,3,3),color)
+				draw_line(Vector2(x + 7,615),Vector2(x + 12,623),Color("1c3442"),2)
+			if bay.kind == &"service_hatch":
+				draw_line(Vector2(r.get_center().x,610),Vector2(r.get_center().x,627),Color("152a34"),3)
+		else:
+			for side in [-1,1]:
+				var x: float = r.position.x if side == 1 else r.end.x
+				for rod in 3:
+					draw_polyline(PackedVector2Array([Vector2(x,617 + rod * 7),Vector2(x + side * (20 + rod * 7),622 + rod * 8),Vector2(x + side * (30 + rod * 7),635 + rod * 8)]),color.darkened(0.22),2)
+		if bay.kind == &"service_hatch" and not memory:
+			# Both halves retain the hinge positions of the same H-01 cover.
+			draw_colored_polygon(PackedVector2Array([Vector2(r.end.x,611),Vector2(r.end.x - 16,693),Vector2(r.end.x - 29,691),Vector2(r.end.x - 13,611)]),Color("646656"))
+		for x in [r.position.x - 28,r.end.x + 12]:
+			for stripe in 2: draw_line(Vector2(x + stripe * 8,600),Vector2(x + stripe * 8 + 5,606),color,2)
+		var status := " / COVER SECURED" if memory else " / COVER COLLAPSED"
+		if bay.kind == &"floor_span": status = " / TRANSFER DECK" if memory else " / DECK COLLAPSED"
+		word(String(bay.id) + status,Vector2(r.position.x + 8,587),11,color)
+
+func electrical_landing(memory: bool) -> void:
+	var r: Rect2 = Layout.ELECTRICAL_LANDING
+	var face := Color("355463") if memory else Color("625e4c")
+	var edge := Color("9ccbd0") if memory else Color("b9a17b")
+	# Wall-mounted steel brackets support the same surviving electrical platform in both eras.
+	for x in [r.position.x + 16,r.end.x - 24]:
+		draw_rect(Rect2(x,r.position.y + 18,8,87),face.darkened(0.3))
+		draw_line(Vector2(x + 4,r.position.y + 94),Vector2(x + 42,r.position.y + 18),face,7)
+		for y in [r.position.y + 28,r.position.y + 89]:
+			draw_rect(Rect2(x - 4,y,16,8),face)
+			draw_rect(Rect2(x + 2,y + 2,3,3),edge.darkened(0.25))
+	solid(r,memory)
+	for x in range(int(r.position.x + 6),int(r.end.x - 4),16):
+		draw_line(Vector2(x,r.position.y + 9),Vector2(x + 6,r.position.y + 15),edge,2)
+	# A rear guardrail leaves the approach and the drop back to the corridor unobstructed.
+	for x in [r.position.x + 8,r.end.x - 8]:
+		draw_line(Vector2(x,r.position.y - 35),Vector2(x,r.position.y),face,4)
+	draw_line(Vector2(r.position.x + 8,r.position.y - 35),Vector2(r.end.x - 8,r.position.y - 35),face,3)
+	word("E-01 / ELECTRICAL SERVICE",r.position + Vector2(-2,43),10,edge)
+	word("BOARD / SPACE >" if memory else "SHUTTLE OUT OF SERVICE",Vector2(1100,511),10,edge)
