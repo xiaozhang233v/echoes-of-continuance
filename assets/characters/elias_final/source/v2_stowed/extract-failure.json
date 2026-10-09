@@ -1,0 +1,1014 @@
+{
+  "ok": false,
+  "engine": "component-row",
+  "engine_revision": "472a5b08401d",
+  "extract_args": {},
+  "run_dir": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\63c1197d-4118-4fad-adfd-81b1580be46c\\scratchpad\\sg\\rows\\v2_stowed",
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "magenta",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ],
+    "selection": "manual"
+  },
+  "rows": [
+    {
+      "state": "run_b",
+      "frames": 8,
+      "method": "components",
+      "files": [
+        "frames/run_b/frame-0.png",
+        "frames/run_b/frame-1.png",
+        "frames/run_b/frame-2.png",
+        "frames/run_b/frame-3.png",
+        "frames/run_b/frame-4.png",
+        "frames/run_b/frame-5.png",
+        "frames/run_b/frame-6.png",
+        "frames/run_b/frame-7.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 45237,
+          "bbox": [
+            297,
+            344,
+            560,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 41491,
+          "bbox": [
+            447,
+            366,
+            690,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 43720,
+          "bbox": [
+            382,
+            349,
+            644,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 44885,
+          "bbox": [
+            431,
+            345,
+            729,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 4,
+          "nontransparent_pixels": 44924,
+          "bbox": [
+            245,
+            346,
+            571,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 5,
+          "nontransparent_pixels": 42332,
+          "bbox": [
+            361,
+            363,
+            606,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 6,
+          "nontransparent_pixels": 43558,
+          "bbox": [
+            414,
+            353,
+            704,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 7,
+          "nontransparent_pixels": 43785,
+          "bbox": [
+            311,
+            369,
+            604,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "run_start",
+      "frames": 3,
+      "method": "components",
+      "files": [
+        "frames/run_start/frame-0.png",
+        "frames/run_start/frame-1.png",
+        "frames/run_start/frame-2.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 145789,
+          "bbox": [
+            247,
+            179,
+            895,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 143465,
+          "bbox": [
+            310,
+            115,
+            873,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 152677,
+          "bbox": [
+            0,
+            106,
+            704,
+            725
+          ],
+          "edge_pixels": 39,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "run_stop",
+      "frames": 4,
+      "method": "components",
+      "files": [
+        "frames/run_stop/frame-0.png",
+        "frames/run_stop/frame-1.png",
+        "frames/run_stop/frame-2.png",
+        "frames/run_stop/frame-3.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 115937,
+          "bbox": [
+            184,
+            153,
+            760,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 113169,
+          "bbox": [
+            181,
+            159,
+            697,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 106777,
+          "bbox": [
+            311,
+            94,
+            706,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 100905,
+          "bbox": [
+            351,
+            79,
+            644,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "turn",
+      "frames": 2,
+      "method": "components",
+      "files": [
+        "frames/turn/frame-0.png",
+        "frames/turn/frame-1.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 179543,
+          "bbox": [
+            42,
+            75,
+            802,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 195420,
+          "bbox": [
+            196,
+            154,
+            876,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "crouch",
+      "frames": 2,
+      "method": "components",
+      "files": [
+        "frames/crouch/frame-0.png",
+        "frames/crouch/frame-1.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 177262,
+          "bbox": [
+            313,
+            75,
+            841,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 168716,
+          "bbox": [
+            315,
+            170,
+            791,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "slide",
+      "frames": 5,
+      "method": "components",
+      "files": [
+        "frames/slide/frame-0.png",
+        "frames/slide/frame-1.png",
+        "frames/slide/frame-2.png",
+        "frames/slide/frame-3.png",
+        "frames/slide/frame-4.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 91889,
+          "bbox": [
+            271,
+            294,
+            706,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 83867,
+          "bbox": [
+            214,
+            382,
+            745,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 86300,
+          "bbox": [
+            187,
+            385,
+            756,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 86645,
+          "bbox": [
+            245,
+            323,
+            676,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 4,
+          "nontransparent_pixels": 88621,
+          "bbox": [
+            334,
+            272,
+            701,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "jump",
+      "frames": 5,
+      "method": "components",
+      "files": [
+        "frames/jump/frame-0.png",
+        "frames/jump/frame-1.png",
+        "frames/jump/frame-2.png",
+        "frames/jump/frame-3.png",
+        "frames/jump/frame-4.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 77495,
+          "bbox": [
+            318,
+            292,
+            713,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 78183,
+          "bbox": [
+            417,
+            152,
+            783,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 65964,
+          "bbox": [
+            319,
+            346,
+            727,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 72422,
+          "bbox": [
+            249,
+            203,
+            592,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 4,
+          "nontransparent_pixels": 73120,
+          "bbox": [
+            357,
+            337,
+            690,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "double_jump",
+      "frames": 4,
+      "method": "components",
+      "files": [
+        "frames/double_jump/frame-0.png",
+        "frames/double_jump/frame-1.png",
+        "frames/double_jump/frame-2.png",
+        "frames/double_jump/frame-3.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 94780,
+          "bbox": [
+            422,
+            75,
+            791,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 79198,
+          "bbox": [
+            319,
+            281,
+            669,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 98415,
+          "bbox": [
+            353,
+            109,
+            759,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 101141,
+          "bbox": [
+            176,
+            92,
+            605,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "heavy_land",
+      "frames": 3,
+      "method": "components",
+      "files": [
+        "frames/heavy_land/frame-0.png",
+        "frames/heavy_land/frame-1.png",
+        "frames/heavy_land/frame-2.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 166921,
+          "bbox": [
+            213,
+            215,
+            842,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 164999,
+          "bbox": [
+            273,
+            156,
+            828,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 156993,
+          "bbox": [
+            291,
+            124,
+            908,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "push",
+      "frames": 4,
+      "method": "components",
+      "files": [
+        "frames/push/frame-0.png",
+        "frames/push/frame-1.png",
+        "frames/push/frame-2.png",
+        "frames/push/frame-3.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 103873,
+          "bbox": [
+            318,
+            120,
+            705,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 123120,
+          "bbox": [
+            274,
+            126,
+            843,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 113618,
+          "bbox": [
+            266,
+            141,
+            836,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 102044,
+          "bbox": [
+            333,
+            119,
+            690,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "pulse",
+      "frames": 5,
+      "method": "components",
+      "files": [
+        "frames/pulse/frame-0.png",
+        "frames/pulse/frame-1.png",
+        "frames/pulse/frame-2.png",
+        "frames/pulse/frame-3.png",
+        "frames/pulse/frame-4.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 95967,
+          "bbox": [
+            350,
+            135,
+            674,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 104148,
+          "bbox": [
+            301,
+            148,
+            765,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 102782,
+          "bbox": [
+            324,
+            140,
+            706,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 104782,
+          "bbox": [
+            306,
+            141,
+            753,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 4,
+          "nontransparent_pixels": 87148,
+          "bbox": [
+            369,
+            134,
+            638,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "hurt",
+      "frames": 3,
+      "method": "components",
+      "files": [
+        "frames/hurt/frame-0.png",
+        "frames/hurt/frame-1.png",
+        "frames/hurt/frame-2.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 134147,
+          "bbox": [
+            203,
+            83,
+            767,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 131509,
+          "bbox": [
+            302,
+            125,
+            714,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 128028,
+          "bbox": [
+            295,
+            124,
+            756,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "death",
+      "frames": 6,
+      "method": "components",
+      "files": [
+        "frames/death/frame-0.png",
+        "frames/death/frame-1.png",
+        "frames/death/frame-2.png",
+        "frames/death/frame-3.png",
+        "frames/death/frame-4.png",
+        "frames/death/frame-5.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 63132,
+          "bbox": [
+            317,
+            272,
+            631,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 57767,
+          "bbox": [
+            388,
+            337,
+            648,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 50214,
+          "bbox": [
+            360,
+            413,
+            692,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 43243,
+          "bbox": [
+            360,
+            486,
+            763,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 4,
+          "nontransparent_pixels": 27829,
+          "bbox": [
+            296,
+            608,
+            686,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 5,
+          "nontransparent_pixels": 26701,
+          "bbox": [
+            305,
+            608,
+            681,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "interact",
+      "frames": 3,
+      "method": "components",
+      "files": [
+        "frames/interact/frame-0.png",
+        "frames/interact/frame-1.png",
+        "frames/interact/frame-2.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 106225,
+          "bbox": [
+            332,
+            75,
+            752,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 98856,
+          "bbox": [
+            377,
+            75,
+            726,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 101490,
+          "bbox": [
+            371,
+            75,
+            717,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "draw_slash",
+      "frames": 6,
+      "method": "components",
+      "files": [
+        "frames/draw_slash/frame-0.png",
+        "frames/draw_slash/frame-1.png",
+        "frames/draw_slash/frame-2.png",
+        "frames/draw_slash/frame-3.png",
+        "frames/draw_slash/frame-4.png",
+        "frames/draw_slash/frame-5.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 61858,
+          "bbox": [
+            357,
+            327,
+            685,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 61174,
+          "bbox": [
+            357,
+            319,
+            690,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 64036,
+          "bbox": [
+            300,
+            336,
+            705,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 65220,
+          "bbox": [
+            302,
+            342,
+            812,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 4,
+          "nontransparent_pixels": 64978,
+          "bbox": [
+            320,
+            209,
+            800,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 5,
+          "nontransparent_pixels": 59871,
+          "bbox": [
+            333,
+            330,
+            720,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    }
+  ],
+  "errors": [
+    "run: takes require fit.pixel_unfake"
+  ],
+  "warnings": []
+}

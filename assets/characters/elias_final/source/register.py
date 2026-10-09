@@ -1,0 +1,84 @@
+"""Body registration for locomotion drawings: torso-centred horizontally, smooth periodic bob vertically.
+
+Feet-anchored frames make a run lurch (the foot centroid swings ~30 art px per step) and pin flight frames
+to the floor. Here every drawing is placed by its torso centroid, and a run cycle's drawings are lifted
+onto the smallest smooth periodic curve that never pushes a foot below the floor.
+"""
+import json, os, numpy as np
+from pathlib import Path
+from PIL import Image
+HERE = Path(__file__).parent; SET = os.environ.get('ELIAS_SET', 'v6')
+F = HERE / ('out' if SET == 'v6' else f'out_{SET}') / 'frames'
+
+def torso(key):
+    a = np.asarray(Image.open(F / f'{key}.png'))[..., 3] > 0; h = a.shape[0]
+    band = a[int(h * 0.15):int(h * 0.5)]; ys, xs = np.nonzero(band)
+    return float(xs.mean()), float(h - (ys.mean() + int(h * 0.15)))   # x in sprite, height above the feet line
+
+def smooth_envelope(c, iters=200):
+    C = c.copy()
+    for _ in range(iters):
+        s = (np.roll(C, 1) + 2 * C + np.roll(C, -1)) / 4
+        C = np.maximum(c, s)
+    return C
+
+def face_x(key):
+    a = np.asarray(Image.open(F / f'{key}.png').convert('RGBA')).astype(int); al = a[..., 3] > 0; ys, xs = np.nonzero(al)
+    top, h = ys.min(), ys.max() - ys.min(); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    sk = al & (r > 150) & (r - b > 40) & (g > 90) & (r > g); sk[top + int(0.28 * h):] = False
+    return float(np.nonzero(sk)[1].mean())
+
+def rear_foot(key):
+    a = np.asarray(Image.open(F / f'{key}.png'))[..., 3] > 0
+    ys, xs = np.nonzero(a[-3:]); return float(xs.min()) + 3.0          # the heel of the rear (left) boot
+
+TORSO = ('run16_', 'run_start_', 'run_stop_', 'turn_', 'jump_0', 'jump_1', 'jump_2', 'jump_3', 'double_jump_',
+         'air_slash_', 'plunge_0', 'plunge_1', 'slide_', 'hurt_', 'death_', 'run24_', 'run48_')
+_IDX = HERE / 'tweens_v7' / 'index.json'
+if SET in ('v7', 'v8', 'v9', 'v10') and _IDX.exists():                      # cross-row in-betweens declare their own anchor
+    TORSO = TORSO + tuple(f'{n}_' for n, e in json.load(open(_IDX)).items() if e['anchor'] == 'torso')
+
+def lift_cycle(out, cyc, flights):
+    """Stance drawings stay on the floor; flight drawings ride a ballistic arc of the torso between the toe-off and the next contact."""
+    n = {'run16': 16, 'run24': 24, 'run48': 48}[cyc]
+    keys16 = [f'{cyc}_{i}' for i in range(n)]
+    c = np.array([torso(k)[1] for k in keys16]); lift = np.zeros(n)
+    for a, b in flights:
+        h0, h1 = c[a % n], c[b % n]; top = max(h0, h1) + 1.0
+        for i in range(a + 1, b):
+            u = (i - a) / (b - a)
+            arc = (1 - u) * h0 + u * h1 + 4 * u * (1 - u) * (top - (h0 + h1) / 2)
+            lift[i % n] = max(0.0, arc - c[i % n])
+    for k, l in zip(keys16, lift): out[k]['lift'] = round(float(l), 1)
+    if cyc == 'run24':                                  # horizontal steadying: the face drifts back and forth with the drawn
+        fx = np.array([face_x(k) - out[k]['ax'] for k in keys16])   # lean; shift each drawing by 60% of its face's offset from a smooth
+        t = np.arange(n) * 2 * np.pi / n                             # periodic path, so head and torso share the remaining error
+        M = np.stack([np.ones(n), np.cos(t), np.sin(t), np.cos(2 * t), np.sin(2 * t)], 1)
+        c, *_ = np.linalg.lstsq(M, fx, rcond=None); r = fx - M @ c
+        for k, v in zip(keys16, r): out[k]['ax'] = round(out[k]['ax'] + float(np.clip(0.6 * v, -1.5, 1.5)), 1)
+    if cyc == 'run24' and SET in ('v8', 'v9', 'v10'):                 # whole pixels: rounding at draw time would add its own 1-px wobble
+        for k in keys16: out[k]['ax'] = float(round(out[k]['ax'])); out[k]['lift'] = float(round(out[k]['lift']))
+
+
+if __name__ == '__main__':
+    meta = json.load(open(F / 'meta.json'))['frames']
+    keys = [f'{s}_{i}' for s, fr in meta.items() for i in range(len(fr))]
+    keys += [p.stem for p in F.glob('idle_b*.png')] + [p.stem for p in F.glob('armed_b*.png')]
+    # grounded drawings stand on the rear heel; airborne / travelling ones are placed by the torso, shifted so the
+    # torso sits where the idle's torso sits over its rear heel (no jump when one kind hands over to the other)
+    D = torso('idle_0')[0] - rear_foot('idle_0')
+    out = {}
+    for k in keys:
+        if k.startswith(TORSO):
+            out[k] = {'ax': round(torso(k)[0] - D, 1), 'lift': 0.0}
+        else:
+            out[k] = {'ax': round(rear_foot(k), 1), 'lift': 0.0}
+    for cyc, flights in (('run16', ((4, 8), (12, 16))), ('run24', ((6, 12), (18, 24))), ('run48', ((12, 24), (36, 48)))):
+        if f'{cyc}_0' not in out: continue
+        lift_cycle(out, cyc, flights)
+    out['_D'] = round(float(D), 2)
+    if SET == 'final':                                   # in-between drawings carry their own anchors
+        out.update(json.load(open(HERE / 'final_tweens' / 'anchors.json')))
+    json.dump(out, open(F / 'anchors.json', 'w'), indent=1)
+    print('anchors', len(out), 'idle torso-heel offset', round(D, 1), 'run lift', [out[f'run16_{i}']['lift'] for i in range(16)] if 'run16_0' in out else '',
+          'run24 lift', [out[f'run24_{i}']['lift'] for i in range(24)] if 'run24_0' in out else '')

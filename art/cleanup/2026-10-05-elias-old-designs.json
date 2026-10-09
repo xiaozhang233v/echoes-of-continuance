@@ -1,0 +1,106 @@
+{
+  "date": "2026-10-05",
+  "status": "moved to the Windows Recycle Bin (restorable)",
+  "scope": "all old Elias character designs: painterly frames, puppet rig clips, walk, old idle, model sheet, pose references, old VFX, old exports and the Godot code bound to them",
+  "decided_by": "lead, 2026-10-05: delete old character art and the old Godot code; keep output/meshy, prototypes/combat_review, tools/asset-pipeline and the design docs",
+  "targets": [
+    {
+      "path": "art/character_2d/elias/frames_v3",
+      "files": 539,
+      "mb": 241.9,
+      "reason": "old painterly key/in-between frames and their HTML player (superseded by the pixel set)"
+    },
+    {
+      "path": "art/character_2d/elias/keyframes_v2",
+      "files": 13,
+      "mb": 16.4,
+      "reason": "old painterly keyframe atlases"
+    },
+    {
+      "path": "art/character_2d/elias/clips",
+      "files": 106,
+      "mb": 29.6,
+      "reason": "puppet-rig idle and walk clips (walk removed, puppet route dropped)"
+    },
+    {
+      "path": "art/character_2d/elias/puppet",
+      "files": 4,
+      "mb": 1.1,
+      "reason": "puppet rig source; key A cut moved to design/identity/key_A_cut.png first"
+    },
+    {
+      "path": "art/character_2d/elias/model_sheet",
+      "files": 6,
+      "mb": 2.2,
+      "reason": "old 2026-10-02 model sheet and candidates"
+    },
+    {
+      "path": "art/character_2d/elias/keys_v3",
+      "files": 9,
+      "mb": 1.0,
+      "reason": "moved: the 9 ChatGPT key sheets now live in design/keys (byte-identical copies checked)"
+    },
+    {
+      "path": "art/character_2d/elias/preview.html",
+      "files": 1,
+      "mb": 0.0,
+      "reason": "pointer to the old frames_v3 player"
+    },
+    {
+      "path": "art/animation/2d_pose_reference_v1",
+      "files": 7,
+      "mb": 8.7,
+      "reason": "old pose study sheets"
+    },
+    {
+      "path": "art/vfx/elias",
+      "files": 35,
+      "mb": 0.1,
+      "reason": "old painterly VFX sprites (replaced by the pixel VFX overlays)"
+    },
+    {
+      "path": "assets/characters/elias/frames",
+      "files": 35,
+      "mb": 1.0,
+      "reason": "old exported painterly idle/walk frames"
+    },
+    {
+      "path": "assets/characters/elias/vfx",
+      "files": 34,
+      "mb": 0.0,
+      "reason": "old exported VFX frames"
+    },
+    {
+      "path": "assets/characters/elias/manifest.json",
+      "files": 1,
+      "mb": 0.0,
+      "reason": "old manifest (replaced by the pixel manifest)"
+    },
+    {
+      "path": "src/characters/elias",
+      "files": 8,
+      "mb": 0.0,
+      "reason": "old Godot code bound to the old assets (EliasSprite, VFX, clip review scene); lead chose to delete it, rewrite at integration"
+    },
+    {
+      "path": "tests/integration/elias_sprite",
+      "files": 12,
+      "mb": 0.0,
+      "reason": "integration check for the old assets"
+    }
+  ],
+  "file_count": 810,
+  "total_mb": 302.0,
+  "replaced_by": [
+    "assets/characters/elias (Godot-ready pixel export: sprites, vfx, manifest.json)",
+    "art/character_2d/elias/design (identity, keys, concepts, run pose guide, palette, motion board, clip previews)",
+    "art/character_2d/elias/source (sprite-gen rows, build and export scripts)"
+  ],
+  "retained": [
+    "output/meshy/elias-v2",
+    "prototypes/combat_review (main scene, own assets)",
+    "tools/asset-pipeline (elias_puppet, elias_sprites.py, elias_vfx.py; now point at deleted paths)",
+    "design/art/elias-motion-design.md, design/assets/specs/elias-assets.md, design/assets/asset-manifest.md (to be updated at Godot integration)",
+    "444b4a8e1d547752b0cec11dc03934ac.jpg (environment mood reference)"
+  ]
+}

@@ -1,0 +1,335 @@
+"""Export Elias for Godot 4 (files only: no scene, resource or script).
+
+Every preview action in actions.py is split into the clips the game switches between (run_start, run, run_stop,
+jump_takeoff, jump_rise, ...). For each clip this writes:
+  sprites/char_elias_<clip>.png     character frames, one horizontal strip on one shared canvas, facing right,
+                                    pivot = body centre line on the ground (flipping around it does not move him)
+  vfx/vfx_elias_<clip>_back.png     effects drawn behind him / in front of him, node-relative, same frame timing;
+  vfx/vfx_elias_<clip>_front.png    a strip may run longer than its clip while the effect fades ("tail" frames)
+  vfx/vfx_elias_pulse_bolt.png      the pulse bolt as a projectile
+  manifest.json                     ticks (60 Hz), root motion, phases, events, canvas sizes and pivots
+Run from this folder after build_all.py --pixel and register.py:  python export_godot.py <out dir>
+"""
+import json, os, sys
+from pathlib import Path
+import numpy as np
+from PIL import Image
+HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
+import build_all as B, actions as AC0
+SET = B.SET                                  # ELIAS_SET=v7: 24-drawing run + cross-row in-betweens (actions_v7.py)
+if SET in ('v7', 'v8', 'v9', 'v10'):
+    import actions_v7 as AC
+elif SET == 'final':                           # v6 look, 48-drawing run + in-betweens (actions_final.py)
+    import actions_final as AC
+else:
+    AC = AC0
+from build_all import WHITE, CYAN, GROUND
+
+STAGE_W, X0 = 2400, 600                       # wide stage, fixed camera: effects stay in world space
+TAIL_CAP = 40                                 # ticks a fading effect may outlive its clip
+PHASE = {'prep': 'startup', 'act': 'active', 'rec': 'recovery', 'hold': 'hold', 'move': 'move', '': 'move'}
+
+
+def muzzle():
+    """The muzzle flash of muzzle_and_bolt without the bolt (the bolt is exported as a projectile)."""
+    state = {}
+
+    def f(ctx, age, layer):
+        if not state:
+            P = B.tip_of(ctx['im'], 'right'); state.update(P=(P[0] + ctx['left'] + ctx['cam'], P[1] + ctx['top']), t0=ctx['tick'])
+        k = ctx['tick'] - state['t0']
+        if k >= 4: return False
+        x0, y = state['P'][0] - ctx['cam'], state['P'][1]
+        for i in range(-4 + k, 5 - k):
+            B.put(layer, x0 + 3 + i, y, WHITE); B.put(layer, x0 + 3, y + i, CYAN if abs(i) > 1 else WHITE)
+    f.persist = True
+    return f
+
+
+def bolt_frame():
+    """One frame of the pulse bolt (head + dashed trail), pivot at the head centre."""
+    layer = Image.new('RGBA', (32, 8)); bx, y = 26, 3
+    for i in range(1, 9): B.put(layer, bx - 4 - i * 2, y + (i % 2), AC0.CYAN_D)
+    for dx in range(-4, 5):
+        for dy in (-2, -1, 0, 1, 2):
+            if abs(dy) == 2 and abs(dx) > 2: continue
+            B.put(layer, bx + dx, y + dy, WHITE if (abs(dx) < 3 and abs(dy) < 1) else CYAN)
+    return layer, (bx, y)
+
+
+def simulate(action):
+    """Per step: root x (art px), y (art px above ground, reference), start tick, smoothing correction (as render())."""
+    import register as RG
+    steps = action['steps']; xs, tors, x, out, tick = [], [], 0.0, [], 0
+    for st in steps:
+        im0, ax0, _ = B.sprite(st['key'])
+        v0, v1 = st.get('vx', (0, 0)); x_start = x
+        for k in range(st['t']): x += (v0 + (v1 - v0) * (k + 1) / st['t']) / 2 / 60
+        a0 = np.asarray(im0)[..., 3] > 0; h0 = a0.shape[0]; band = a0[int(h0 * 0.15):int(h0 * 0.5)]
+        xs.append(x); tors.append(x + float(np.nonzero(band)[1].mean()) - ax0)
+        yv = st.get('y', 0); y = yv(st['t']) if callable(yv) else yv
+        out.append(dict(x=x, dx=x - x_start, y=float(y), tick=tick)); tick += st['t']
+    seg = np.array(tors) - np.array(xs); sm = seg.copy()
+    if len(tors) >= 3:
+        for _ in range(4): sm[1:-1] = (sm[:-2] + 2 * sm[1:-1] + sm[2:]) / 4
+    for o, c in zip(out, B.keep_cycles(steps, [float(v) for v in sm - seg])): o['corr'] = c
+    return out
+
+
+def render_action(action):
+    """Character drawing per step (pivot-relative) and every effect instance's drawing per step (stage, cropped)."""
+    sim = simulate(action); D = B.ANCHORS['_D']; hist, live, chars, fx_draws = [], [], [], []
+    cam = -X0
+    for i, (st, s) in enumerate(zip(action['steps'], sim)):
+        im, ax, lift = B.sprite(st['key']); ax -= s['corr']
+        if st.get('flash'):
+            w = np.asarray(im).copy(); w[w[..., 3] > 0, :3] = 255; im = Image.fromarray(w)
+        left = int(round(s['x'] - cam - ax)); top = int(round(GROUND - im.height - s['y'] - lift))
+        ctx = {'im': im, 'left': left, 'top': top, 'x': s['x'] - cam, 'y': s['y'] + lift, 'cam': cam, 'tick': s['tick'], 'hist': hist, 'step': st}
+        chars.append(dict(im=im, left=-ax - D, top=-(im.height + lift)))          # relative to the pivot (body line, ground)
+        draws = []
+        for inst in list(live):
+            layer = Image.new('RGBA', (STAGE_W, B.SH))
+            if inst['f'](ctx, s['tick'] - inst['spawn'], layer) is False: live.remove(inst); continue
+            draws.append((inst, layer))
+        for f in st.get('fx', []):
+            inst = dict(f=f, spawn=s['tick'], step=i, layer=getattr(f, 'layer', 'front'), id=len(fx_draws) * 100 + len(draws))
+            layer = Image.new('RGBA', (STAGE_W, B.SH)); f(ctx, 0, layer); draws.append((inst, layer))
+            if getattr(f, 'persist', False): live.append(inst)
+        pivot = (s['x'] - cam + D, GROUND - s['y'])
+        fx_draws.append([(inst, lay.crop(lay.getbbox()) if lay.getbbox() else None, lay.getbbox(), pivot) for inst, lay in draws])
+        hist.append(ctx)
+    return sim, chars, fx_draws
+
+
+def clip_spec():
+    """(clip, preview action, first key, occurrence, number of steps, loop, next, notes)."""
+    return [
+        ('idle', 'idle', 'idle_b00', 0, 12, True, None, '待机（收刀），12 张呼吸循环'),
+        ('idle_armed', 'armed_idle', 'armed_b00', 0, 12, True, 'stow', '持武待机；攻击后最多停 90 tick 再收刀'),
+        ('run_start', 'run', 'run_start_0', 0, 3, False, 'run', '起跑'),
+        ('run', 'run', 'run16_0', 1, 16, True, None, '奔跑循环 16 张，540 px/s'),
+        ('run_stop', 'run', 'run_stop_0', 0, 4, False, 'idle', '刹停'),
+        ('turn', 'turn', 'turn_0', 0, 2, False, 'run', '转身：播完后把角色翻转朝向，再播 run'),
+        ('crouch_enter', 'crouch', 'crouch_0', 0, 1, False, 'crouch', '下蹲'),
+        ('crouch', 'crouch', 'crouch_1', 0, 1, True, None, '蹲住'),
+        ('crouch_exit', 'crouch', 'crouch_0', 1, 1, False, 'idle', '起身'),
+        ('slide', 'slide', 'slide_0', 0, 6, False, 'idle', '滑铲（闪避），active 段无敌'),
+        ('jump_takeoff', 'jump', 'jump_0', 0, 1, False, 'jump_rise', '起跳'),
+        ('jump_rise', 'jump', 'jump_1', 0, 1, True, None, '上升（物理决定时长）'),
+        ('jump_apex', 'jump', 'jump_2', 0, 1, False, 'jump_fall', '顶点'),
+        ('jump_fall', 'jump', 'jump_3', 0, 1, True, None, '下落（物理决定时长）'),
+        ('jump_land', 'jump', 'jump_4', 0, 1, False, 'idle', '落地'),
+        ('double_jump', 'double_jump', 'double_jump_0', 0, 1, False, 'double_jump_rise', '二段跳蹬空（骨白气锥）'),
+        ('double_jump_rise', 'double_jump', 'double_jump_1', 0, 1, True, None, '二段跳上升'),
+        ('double_jump_apex', 'double_jump', 'double_jump_2', 0, 1, False, 'jump_fall', '二段跳顶点'),
+        ('heavy_land', 'heavy_land', 'heavy_land_0', 0, 5, False, 'idle', '重落地（下落 ≥ 3 身高）'),
+        ('attack_1', 'combo', 'draw_slash_0', 0, 6, False, 'idle_armed', '第 1 击：拔刀斩'),
+        ('attack_2', 'combo', 'slash2a_0', 0, 7, False, 'idle_armed', '第 2 击：横斩'),
+        ('attack_3', 'combo', 'thrust3_0', 0, 6, False, 'idle_armed', '第 3 击：突刺'),
+        ('stow', 'combo', 'stow_0', 0, 5, False, 'idle', '收刀'),
+        ('air_slash', 'air_slash', 'air_slash_0', 0, 4, False, 'jump_fall', '空中斩'),
+        ('plunge_start', 'plunge', 'plunge_0', 0, 1, False, 'plunge_fall', '下砸起势'),
+        ('plunge_fall', 'plunge', 'plunge_1', 0, 1, True, None, '下砸直落，1500 px/s'),
+        ('plunge_land', 'plunge', 'plunge_2', 0, 4, False, 'idle', '下砸冲击与起身'),
+        ('push', 'push', 'push_0', 0, 4, False, 'idle', '护腕推'),
+        ('pulse', 'pulse', 'pulse_0', 0, 5, False, 'idle', '护腕脉冲；fire 事件生成光弹'),
+        ('hurt', 'hurt', 'hurt_0', 0, 4, False, 'idle', '受击（首帧闪白）'),
+        ('death', 'death', 'hurt_0', 0, 7, False, None, '死亡，最后一帧停住'),
+        ('interact_enter', 'interact', 'interact_0', 0, 1, False, 'interact', '抬起护腕'),
+        ('interact', 'interact', 'interact_1', 0, 2, True, None, '读取终端循环'),
+        ('interact_exit', 'interact', 'interact_0', 1, 1, False, 'idle', '放下护腕'),
+    ]
+
+
+V7_SPANS = {  # clip -> (action, first key, its occurrence, last key); in-betweens fall inside the span that owns them
+    'run_start': ('run', 'x_idle_run_0', 0, 'x_rs_2r_0'), 'run': ('run', 'run24_0', 1, 'run24_23'),
+    'run_stop': ('run', 'x_stop_in_0', 0, 'run_stop_3'), 'turn': ('turn', 'x_turn_in_0', 0, 'x_turn_out_0'),
+    'slide': ('slide', 'x_slide_in_0', 0, 'x_slide_out_0'), 'jump_apex': ('jump', 'x_jump_12_0', 0, 'x_jump_23_0'),
+    'jump_land': ('jump', 'jump_4', 0, 'x_land_out_0'), 'double_jump': ('double_jump', 'double_jump_0', 0, 'x_dj_01_0'),
+    'double_jump_apex': ('double_jump', 'x_dj_12_0', 0, 'double_jump_2'), 'heavy_land': ('heavy_land', 'heavy_land_0', 0, 'x_heavy_out_0'),
+    'attack_1': ('combo', 'draw_slash_0', 0, 'draw_slash_5'), 'attack_2': ('combo', 'slash2a_0', 0, 'slash2b_2'),
+    'attack_3': ('combo', 'thrust3_0', 0, 'x_th_5a_0'), 'stow': ('combo', 'stow_0', 0, 'stow_4'),
+    'plunge_land': ('plunge', 'plunge_2', 0, 'x_plunge_out_0'), 'push': ('push', 'x_push_in_0', 0, 'x_push_out_0'),
+    'pulse': ('pulse', 'pulse_0', 0, 'pulse_4'), 'hurt': ('hurt', 'hurt_0', 0, 'x_hurt_out_0'), 'death': ('death', 'hurt_0', 0, 'death_5')}
+V7_NEXT = {'plunge_land': 'idle_armed'}
+
+
+def v7_spec(acts):
+    """The v6 clip list with each span re-measured on the v7 timelines (more drawings, same clips)."""
+    out = []
+    for name, act, key, occ, n, loop, nxt, note in clip_spec():
+        if name in V7_SPANS:
+            act, key, occ, last = V7_SPANS[name]; steps = acts[act]['steps']; i0 = find(steps, key, occ)
+            n = next(i for i in range(i0, len(steps)) if steps[i]['key'] == last) - i0 + 1
+        if name == 'run': note = '奔跑循环 24 张（每张 2 tick），540 px/s'
+        out.append((name, act, key, occ, n, loop, V7_NEXT.get(name, nxt), note))
+    return out
+
+
+def final_spec(acts):
+    """The v6 clip list re-measured on the final timelines. Totals and tick positions are the v6 ones, so every v6
+    drawing keeps its clip. Each run of in-between drawings goes to one clip: the non-looping clip it leads into, else
+    the non-looping clip it leads out of; a looping clip keeps only the in-betweens that close its own loop."""
+    v6 = AC0.ACTIONS(); spec = clip_spec(); res = {}
+    pose = lambda k: k[3:].rsplit('_', 1)[0].split('__') if k.startswith('tw_') else None   # tw_<A>__<B>_<k> -> [A, B]
+    acts_used = {}
+    for c in spec: acts_used.setdefault(c[1], []).append(c)
+    for act, clips in acts_used.items():
+        s6 = v6[act]['steps']; st = acts[act]['steps']; tick = [0]
+        for x in st: tick.append(tick[-1] + x['t'])
+        spans = []
+        for name, _, key, occ, n, loop, nxt, note in clips:
+            i0 = find(s6, key, occ); t0 = sum(x['t'] for x in s6[:i0]); t1 = t0 + sum(x['t'] for x in s6[i0:i0 + n])
+            spans.append(dict(name=name, t0=t0, t1=t1, loop=loop, first=AC.norm(key), last=AC.norm(s6[i0 + n - 1]['key'])))
+        by_name = {sp['name']: sp for sp in spans}; owner = {}
+        for j, x in enumerate(st):                        # v6 drawings keep the clip of their tick
+            if not x['key'].startswith('tw_'):
+                sp = next((sp for sp in spans if sp['t0'] <= tick[j] < sp['t1']), None)
+                if sp: owner[j] = sp['name']
+        for sp in spans:                                  # a clip whose only step became in-betweens: the rest of that pose
+            if sp['name'] not in owner.values():
+                j = next(j for j, x in enumerate(st) if tick[j] >= sp['t0'] and not x['key'].startswith('tw_') and AC.norm(x['key']) == sp['first'])
+                owner[j] = sp['name']
+        clip_of = lambda j: by_name.get(owner.get(j)) if 0 <= j < len(st) else None
+        j = 0
+        while j < len(st):
+            if not st[j]['key'].startswith('tw_'): j += 1; continue
+            k = j
+            while k < len(st) and st[k]['key'].startswith('tw_'): k += 1          # in-betweens j .. k-1
+            a, b = pose(st[j]['key'])
+            P = clip_of(j - 1); N = clip_of(k)
+            if P and N and P is N: who = P                    # inside one clip
+            elif N and not N['loop'] and b == N['first']: who = N
+            elif P and not P['loop']: who = P
+            elif P and P['loop'] and a == P['last'] and b == P['first']: who = P
+            elif N and not N['loop']: who = N
+            else: who = None
+            for x in range(j, k):
+                if who: owner[x] = who['name']
+            j = k
+        for sp in spans:
+            idx = sorted(x for x, o in owner.items() if o == sp['name'])
+            assert idx == list(range(idx[0], idx[-1] + 1)), (act, sp['name'], idx)
+            res[sp['name']] = (idx[0], len(idx))
+    out = []
+    for name, act, key, occ, n, loop, nxt, note in spec:
+        j0, n2 = res[name]; st = acts[act]['steps']; k0 = st[j0]['key']; occ2 = sum(1 for x in st[:j0] if x['key'] == k0)
+        if name == 'run': note = '奔跑循环 48 张（每张 1 tick），540 px/s'
+        out.append((name, act, k0, occ2, n2, loop, nxt, note))
+    return out
+
+
+def find(steps, key, occ):
+    hits = [i for i, s in enumerate(steps) if s['key'] == key]
+    return hits[occ]
+
+
+def strip(frames, size):
+    sheet = Image.new('RGBA', (size[0] * len(frames), size[1]))
+    for i, f in enumerate(frames): sheet.paste(f, (i * size[0], 0))
+    return sheet
+
+
+def main(out):
+    out = Path(out); (out / 'sprites').mkdir(parents=True, exist_ok=True); (out / 'vfx').mkdir(exist_ok=True)
+    B.SW = STAGE_W                                         # crescent() sizes its masks from the stage width
+    B.sprite('idle_b00')                                   # loads anchors
+    acts = AC.ACTIONS()
+    for st in acts['pulse']['steps']:                      # the bolt leaves as a projectile; keep only the muzzle flash
+        if st['key'] == 'pulse_2': st['fx'] = [muzzle()]
+    rendered = {}
+    clips = []
+    spec = v7_spec(acts) if SET in ('v7', 'v8', 'v9', 'v10') else final_spec(acts) if SET == 'final' else clip_spec()
+    for name, act, key, occ, n, loop, nxt, note in spec:
+        if act not in rendered: rendered[act] = render_action(acts[act])
+        sim, chars, fxd = rendered[act]; steps = acts[act]['steps']; i0 = find(steps, key, occ); idx = list(range(i0, i0 + n))
+        clips.append((name, act, idx, loop, nxt, note))
+    # ---- one character canvas for every clip, symmetric about the pivot
+    boxes = [(c['left'], c['top'], c['left'] + c['im'].width, c['top']) for _, a, idx, *_ in clips for c in (rendered[a][1][i] for i in idx)]
+    half = int(np.ceil(max(max(-b[0], b[2]) for b in boxes))) + 2
+    up = int(np.ceil(max(-b[1] for b in boxes))) + 2; down = 2
+    CW, CH = 2 * half, up + down; PIV = (half, up)
+    manifest = dict(
+        character='elias', exported=__import__('datetime').date.today().isoformat(), set=SET, source='assets/characters/elias_final/source (sprite-gen rows -> build_all.py -> export_godot.py)',
+        art_height_px=B.BH, display_scale=2, texture_filter='nearest', tick_rate=60, facing='right',
+        units={'ticks': '1/60 s', 'vx': 'screen px/s at display_scale 2 (art px/s x 2)', 'dx': 'art px moved during the frame',
+               'y_ref': 'art px above the ground in the preview (jumps are physics-driven in game)', 'points': 'art px from the pivot, +x forward, +y down'},
+        character_canvas=dict(size=[CW, CH], pivot=list(PIV), note='pivot = body centre line on the ground; flip around it to face left'),
+        physics_reference=dict(run_speed=AC0.RUN_V, jump_apex_art_px=AC0.G_RISE, double_jump_extra_art_px=53, fall_gravity_screen_px_s2=AC0.G_FALL,
+                               plunge_fall_speed=1500, pulse_bolt_speed=1200, armed_idle_max_ticks=90),
+        clips={}, projectiles={})
+    report = []
+    for name, act, idx, loop, nxt, note in clips:
+        sim, chars, fxd = rendered[act]; steps = acts[act]['steps']
+        frames, meta = [], []
+        t0 = sim[idx[0]]['tick']
+        for i in idx:
+            c = chars[i]; canvas = Image.new('RGBA', (CW, CH))
+            canvas.alpha_composite(c['im'], (int(round(PIV[0] + c['left'])), int(round(PIV[1] + c['top']))))
+            frames.append(canvas)
+            st = steps[i]; s = sim[i]
+            meta.append(dict(ticks=st['t'], phase=PHASE.get(st.get('label', ''), 'move'), vx=list(st.get('vx', (0, 0))),
+                             dx=round(s['dx'], 2), y_ref=round(s['y'], 1), drawing=st['key']))
+        sheet = f'sprites/char_elias_{name}.png'; strip(frames, (CW, CH)).save(out / sheet, optimize=True)
+        events = []
+        for j, i in enumerate(idx):
+            st = steps[i]; tick = sim[i]['tick'] - t0; c = chars[i]
+            names = [getattr(f, '__qualname__', '') for f in st.get('fx', [])]
+            if st.get('label') == 'act' and any(n.startswith(('swing', 'thrust_streak', 'shove')) for n in names):
+                tx, ty = B.tip_of(c['im'], 'right')
+                events.append(dict(type='hit', tick=tick, ticks=st['t'], point=[round(c['left'] + tx, 1), round(c['top'] + ty, 1)]))
+            if any(n.startswith('impact') for n in names):
+                events.append(dict(type='hit' if act == 'plunge' else 'land_impact', tick=tick, ticks=st['t'], point=[0, 0]))
+            if any(n.startswith('muzzle') for n in names):
+                tx, ty = B.tip_of(c['im'], 'right')
+                events.append(dict(type='fire', tick=tick, projectile='pulse_bolt', point=[round(c['left'] + tx + 6, 1), round(c['top'] + ty, 1)]))
+            if st.get('shake'): events.append(dict(type='camera_shake', tick=tick, amount=st['shake']))
+            if st.get('flash'): events.append(dict(type='flash_white', tick=tick, ticks=st['t']))
+            if name == 'slide' and st.get('label') == 'act': events.append(dict(type='iframes', tick=tick, ticks=st['t']))
+            if name == 'run' and st['key'] in ('run16_0', 'run16_8', 'run24_0', 'run24_12', 'run48_0', 'run48_24'): events.append(dict(type='footstep', tick=tick))
+        clip = dict(sheet=sheet, frame_size=[CW, CH], frames=meta, ticks=int(sum(m['ticks'] for m in meta)), loop=loop, next=nxt, note=note,
+                    hold_last=(name == 'death'), events=events)
+        # ---- effects spawned inside this clip, node-relative, until they fade (capped)
+        inside = set(idx)
+        vsteps = list(idx) if loop else []
+        if not loop:
+            j = idx[0]
+            while j < len(steps) and (j <= idx[-1] or any(inst['step'] in inside for inst, *_ in fxd[j])):
+                if j > idx[-1] and sim[j]['tick'] - t0 - clip['ticks'] > TAIL_CAP: break
+                vsteps.append(j); j += 1
+        has_fx = any(inst['step'] in inside for j in vsteps for inst, *_ in fxd[j])
+        if has_fx:
+            layers = {'back': [], 'front': []}; ext = []
+            for j in vsteps:
+                for which in ('back', 'front'):
+                    parts = [(im, bb, piv) for inst, im, bb, piv in fxd[j] if inst['step'] in inside and inst['layer'] == which and im is not None]
+                    layers[which].append(parts)
+                    for im, bb, piv in parts: ext.append((bb[0] - piv[0], bb[1] - piv[1], bb[2] - piv[0], bb[3] - piv[1]))
+            vx0 = int(np.floor(min(e[0] for e in ext))) - 1; vy0 = int(np.floor(min(e[1] for e in ext))) - 1
+            vx1 = int(np.ceil(max(e[2] for e in ext))) + 1; vy1 = int(np.ceil(max(e[3] for e in ext))) + 1
+            VW, VH = vx1 - vx0, vy1 - vy0; VP = (-vx0, -vy0)
+            vticks = [steps[j]['t'] for j in vsteps]
+            clip['vfx'] = dict(frame_size=[VW, VH], pivot=list(VP), frame_ticks=vticks, ticks=int(sum(vticks)),
+                               tail_frames=len([j for j in vsteps if j not in inside]))
+            for which, per in layers.items():
+                if not any(per): continue
+                fr = []
+                for parts in per:
+                    canvas = Image.new('RGBA', (VW, VH))
+                    for im, bb, piv in parts:
+                        canvas.alpha_composite(im, (int(round(bb[0] - piv[0] + VP[0])), int(round(bb[1] - piv[1] + VP[1]))))
+                    fr.append(canvas)
+                path = f'vfx/vfx_elias_{name}_{which}.png'; strip(fr, (VW, VH)).save(out / path, optimize=True)
+                clip['vfx'][which] = path
+        manifest['clips'][name] = clip
+        report.append(f"{name:17s} {len(meta):2d} frames {clip['ticks']:4d} ticks  vfx {clip.get('vfx', {}).get('frame_size', '-')}")
+    bolt, piv = bolt_frame(); bolt.save(out / 'vfx' / 'vfx_elias_pulse_bolt.png')
+    manifest['projectiles']['pulse_bolt'] = dict(sheet='vfx/vfx_elias_pulse_bolt.png', frame_size=list(bolt.size), pivot=list(piv),
+                                                 speed=1200, lifetime_ticks=30, note='screen px/s; spawned by the pulse clip fire event')
+    (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding='utf-8')
+    print('character canvas', (CW, CH), 'pivot', PIV); print('\n'.join(report))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else HERE / 'export')

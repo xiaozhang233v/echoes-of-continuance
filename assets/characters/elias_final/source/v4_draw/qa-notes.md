@@ -1,0 +1,2 @@
+- draw_slash: extra references idle_keyA_fixed.png (correct grip), S2_arc_cutter.png, concept_B_agile.png (attached after the identity ref and layout guide; otherwise the gen-set call)
+- draw_slash: two takes generated (draw_slash_a / _b); take a chosen for the clearer arc and grip and copied to raw/draw_slash.png

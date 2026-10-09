@@ -1,0 +1,13 @@
+# === Claude Code Game Studios (local/runtime state) ===
+.claude/settings.local.json
+CLAUDE.local.md
+project.local.yaml
+production/session-logs/
+production/session-state/
+.scratch/
+.claude/agent-memory/
+docs/consistency-failures.md
+
+# === Godot ===
+**/.godot/*
+!**/.godot/global_script_class_cache.cfg

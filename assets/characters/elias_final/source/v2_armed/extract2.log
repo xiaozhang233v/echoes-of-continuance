@@ -1,0 +1,30 @@
+[segment] slash2: projection split at columns [280, 582, 836, 1144, 1556, 1864] (natural poses=5, DP-forced)
+[segment] stow: projection split at columns [434, 928, 1336, 1797] (natural poses=5)
+{
+  "ok": true,
+  "engine": "component-row",
+  "engine_revision": "472a5b08401d",
+  "extract_args": {
+    "segmentation": "projection"
+  },
+  "run_dir": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\63c1197d-4118-4fad-adfd-81b1580be46c\\scratchpad\\sg\\rows\\v2_armed",
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "magenta",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ],
+    "selection": "manual"
+  },
+  "errors": [],
+  "warnings": []
+}
