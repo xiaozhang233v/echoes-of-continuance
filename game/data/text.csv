@@ -1,0 +1,135 @@
+keys,en
+TITLE,Echoes of Continuance
+TITLE_BODY,"The Patient Who Woke\n\nA ruined research facility. A device that should not work. Two realities occupying the same space. Find a way outside."
+MODAL_EYEBROW,CONTINUANCE / OUTER RESEARCH FACILITY
+NEW_GAME,Begin / New game
+CONTINUE,Continue from checkpoint
+QUIT,Quit
+PAUSED,Paused
+PAUSE_BODY,"The world and all cooldowns are paused. Progress is saved at checkpoints.\n\nA / D or Arrow keys: move    Space: jump\nQ: switch layer    E: interact / close record\nJ: attack; press again to chain hits\nShift: short ground dodge    K: push enemies away\nT: show / hide objectives    Esc: pause / resume"
+RESUME,Resume
+RETURN_TITLE,Return to title
+CLOSE,Continue [ E / Esc ]
+PLAY_AGAIN,Play again
+HUD_BRAND,E C H O E S   O F   C O N T I N U A N C E
+HUD_CHAPTER,00 / The Patient Who Woke
+HUD_VITALS,VITAL SIGNS
+LAYER_PRESENT,PRESENT / PHYSICAL WORLD
+LAYER_MEMORY,MEMORY / LIVE RECONSTRUCTION
+CONTROL_HINT,A/D MOVE    SPACE JUMP    E INTERACT    Q LAYER    J COMBO    K PUSH    SHIFT DODGE    ESC PAUSE
+OBJECTIVE_ANCHOR,Find a way through the damaged research wing.
+OBJECTIVE_CIRCUIT,Ride the Memory shuttle to E-01. Restore its cabinet in Present.
+OBJECTIVE_EXIT,Power restored. Reach the maintenance shaft.
+READ_RECORD,Read the medical record
+TAKE_ANCHOR,Take the abandoned prototype
+RESTORE_CIRCUIT,Restore the local exit circuit
+LEAVE_FACILITY,Leave the research facility
+RECORD_TITLE,An interrupted recovery
+RECORD_TEXT,"LOCAL MEDICAL RECORD / PATIENT FILE DAMAGED\n\nEmergency wake triggered by reserve power loss. Long-term treatment complete only in part. Severe autobiographical memory impairment persists.\n\nDust fills the service seals. There are no signs of recent entry."
+ANCHOR_TITLE,The Echo Anchor
+ANCHOR_TEXT,"DISCARDED PROTOTYPE / FUNCTION NOT DOCUMENTED\n\nThe ring responds to your touch. An undocumented layer interface comes online. No identity or access credentials are recognized.\n\nPress Q to enter the other layer with your entire body. Your position, movement and injuries remain. A blocked destination will refuse the transition. This is an active environment, not a path into the past."
+CIRCUIT_TITLE,Local circuit restored
+CIRCUIT_TEXT,"The exit mechanism draws power again. The raised service bay kept this cabinet clear of floor damage. It operates only the physical maintenance circuit.\n\nMaintenance lights lead deeper into the building. The outer observation shutter shares the exit gate supply."
+ENDING_TITLE,A world already gone
+ENDING_BODY,"The research wing falls silent behind you. Beyond the ruins, small lights mark a living settlement. No footprints lead back toward the core.\n\nYour search can begin.\n\nEND OF CURRENT PLAYABLE BUILD\nNext: the medical, energy and security investigations."
+SWITCH_UNAVAILABLE,Transition unavailable right now.
+ANCHOR_REQUIRED,Find the abandoned prototype first.
+NO_MEMORY_DATA,No Memory Layer data is available here.
+ACCESS_DENIED,This region does not permit a transition.
+ANCHOR_COOLING,The Anchor is stabilizing.
+DESTINATION_BLOCKED,Destination obstructed. Move to a clear position.
+ENTER_MEMORY,Memory Layer / same coordinates. A different environment.
+ENTER_PRESENT,Present / physical world.
+RESTORE_POWER_FIRST,The exit needs power. Find the local circuit cabinet.
+CHECKPOINT_SAVED,Checkpoint saved.
+CHECKPOINT_RESTORED,Returned to the last safe checkpoint.
+SAVE_FAILED,Could not save progress. You can continue playing.
+AWAKENING,Reserve power depleted. Emergency wake procedure complete.
+POD_LABEL,CARE / 01
+BAY_LABEL,PROTOTYPE BENCH
+SECTOR_01,01 / RECOVERY WING
+SECTOR_02,02 / SERVICE CONCOURSE
+SECTOR_03,03 / SERVICE TRANSFER
+COLLAPSE_SIGN,STRUCTURAL COLLAPSE
+MEMORY_SIGN,RESEARCH / TRANSIT ACCESS
+CIRCUIT_LABEL,LOCAL EXIT CIRCUIT
+EXIT_SIGN,MAINTENANCE SHAFT >
+HORIZON_LABEL,LIGHTS BEYOND THE RUINS
+READY,Ready
+DEFENSE_STATUS,SHIFT / DODGE  %s     K / PUSH  %s
+OBJECTIVE_PRESSURE,Cross the maintenance shaft to reach the outer exit.
+PB_ROOM,04 / RESIDUAL PRESSURE
+PB_WEST_STAIRS,MAINTENANCE RAMP / WEST
+PB_CENTRAL_BARRIER,SERVICE PARTITION
+PB_SERVICE_UP,LOAD SUPPORT / UPSTAIRS >
+PB_SERVICE,LOAD SUPPORT / PIN
+PB_EXIT_LABEL,OUTER EXIT >
+PB_A,A / MAIN BRANCH
+PB_B,B / BYPASS
+PB_PUMP,P / PUMP
+PB_OPEN,OPEN
+PB_CLOSED,CLOSED
+PB_CLOSE_ACTION,Close valve
+PB_OPEN_ACTION,Open valve
+PB_START_PUMP,Pump stopped / Start
+PB_STOP_PUMP,Pump running / Stop
+PB_ROUTE_PROMPT,Selected %s / Change to %s / %s
+PB_BRIDGE,BRIDGE
+PB_GATE,GATE
+PB_PRESSURE,PRESSURE AVAILABLE
+PB_NO_PRESSURE,NO SUPPLY
+PB_SINGLE,SINGLE SUPPLY
+PB_RUPTURE,BROKEN MAIN LINE
+PB_OLD_ROUTES,INTACT MAIN LINE / MAINTENANCE BYPASS
+PB_NO_ACCESS,FIXED ACCESS BOUNDARY
+PB_LOCKED,BRIDGE MECHANICALLY LOCKED
+PB_TOP_STOP,ALIGN AT UPPER STOP
+PB_INSERT_PIN,Insert the captive load pin
+PB_NOT_ALIGNED,Pin hole not aligned. The bridge must reach the upper stop.
+PB_PIN_INSERTED,Load pin inserted. Mechanical support secured.
+PB_PUMP_OFF,Pump stopped.
+PB_LEAK,Pressure lost through the broken main branch.
+PB_RECIRCULATING,Both branches isolated. Protective recirculation.
+PB_SUPPLY_BRIDGE,Pressure directed to the bridge.
+PB_SUPPLY_GATE,Pressure directed to the exit gate.
+PB_SELECT_BRIDGE,Bridge selected. No effective supply.
+PB_SELECT_GATE,Gate selected. No effective supply.
+PB_EXIT_NEEDS_PRESSURE,The gate needs effective hydraulic supply.
+PB_RECOVERED,Returned to the pump room. Pump safely stopped; valve and pin positions retained.
+PB_LOAD_NOTE,MECHANICAL SUPPORT BEFORE REROUTING
+PB_RUNNING,RUNNING
+PB_STOPPED,STOPPED
+PB_REFERENCE,REFERENCE STATE
+PB_BROKEN_STAIRS,WEST RAMP / COLLAPSED
+PB_BROKEN_EAST,LOAD SUPPORT ABOVE / STAIRS COLLAPSED
+PB_EXIT_DIRECTION,OUTER EXIT / THROUGH MAINTENANCE SHAFT >
+PB_PIN_LOCKED,PIN ENGAGED
+ART_RECORD,LOCAL MEDICAL RECORD
+ART_REFERENCE,REFERENCE STATE
+ART_ONLINE,ONLINE
+ART_ISOLATED,ISOLATED
+ROOM_WARD,01 / ISOLATED TREATMENT
+ROOM_LAB,PROTOTYPE LAB / QA HOLD
+ROOM_TRANSFER,INTERNAL TRANSFER
+ROOM_INTERNAL,RESEARCH CONCOURSE
+ROOM_SERVICE,SERVICE ACCESS
+ROOM_HYDRAULIC,HYDRAULIC SERVICE SHAFT
+ROOM_OUTER,OUTER OBSERVATION
+RESERVE_NORMAL,MEDICAL RESERVE / ONLINE
+RESERVE_LOW,RESERVE LOW / POD RELEASED
+LOCAL_ISOLATION,ISOLATED MEDICAL SUPPLY
+INSPECTION_WELL,UTILITY INSPECTION WELL
+WELL_OPEN,H-01 / SEALED SERVICE COVER
+FALLEN_PANEL,H-01 / HINGES TORN - COVER COLLAPSED
+SHUTTER_SUPPLY,SHUTTER / GATE SUPPLY
+OUTER_WINDOW,OUTER OBSERVATION
+PROTOTYPE_HOLD,QA HOLD / UNRELEASED
+TASK_TRACKER_TITLE,OBJECTIVES
+TASK_SHOW,Show objectives [T]
+TASK_HIDE,Hide objectives [T]
+TASK_ISOLATE,Isolate the damaged main line.
+TASK_BYPASS,Open a working bypass.
+TASK_PUMP,Bring the pump online.
+TASK_BRIDGE,Raise the bridge and secure its load pin.
+TASK_GATE,Redirect pressure to the outer gate.
+TASK_LEAVE,Leave the research facility.
