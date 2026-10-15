@@ -1,0 +1,97 @@
+{
+  "schema": "echoes-enemy-sprites/2",
+  "family": "hound variants",
+  "base": "hound",
+  "status": "idle frames confirmed by the lead 2026-10-15; no animation yet",
+  "display_scale": 2,
+  "texture_filter": "nearest",
+  "facing": "left (mirror for right)",
+  "base_art_height_px": 47,
+  "variants": {
+    "scout": {
+      "idle": "sprites/enemy_hound_scout_idle.png",
+      "frame_size": [
+        74,
+        50
+      ],
+      "pivot": [
+        40,
+        49
+      ],
+      "art_height_px": 47,
+      "height_vs_base": 1.0,
+      "colours": 29,
+      "role": "skirmisher",
+      "attack": "fast melee harassment; drops a smoke canister that blocks sight",
+      "weak_point": "everything: no shell, one hit breaks it",
+      "rules": [
+        "fastest of the pack",
+        "fragile: any hit destroys it"
+      ]
+    },
+    "bulwark": {
+      "idle": "sprites/enemy_hound_bulwark_idle.png",
+      "frame_size": [
+        93,
+        67
+      ],
+      "pivot": [
+        43,
+        66
+      ],
+      "art_height_px": 64,
+      "height_vs_base": 1.36,
+      "colours": 38,
+      "role": "armoured blocker",
+      "attack": "shield bash that knocks back",
+      "weak_point": "rear heat-vent box, the only damageable part",
+      "rules": [
+        "every attack from the front does nothing: melee, push and pulse alike, and the push does not stagger or move it",
+        "it turns slowly, so there is a window to get behind it",
+        "ways behind it: jump over where the room allows, platforms above it, or a layer switch past it (it exists only in the Present)",
+        "later levels may kill it with a puzzle-driven level trap instead of combat"
+      ]
+    },
+    "arc": {
+      "idle": "sprites/enemy_hound_arc_idle.png",
+      "frame_size": [
+        92,
+        53
+      ],
+      "pivot": [
+        46,
+        52
+      ],
+      "art_height_px": 50,
+      "height_vs_base": 1.06,
+      "colours": 37,
+      "role": "disruptor",
+      "attack": "hits stun; leaves a 5 s arc field where it dies",
+      "weak_point": "not set",
+      "rules": [
+        "do not finish it in melee range"
+      ]
+    },
+    "gun": {
+      "idle": "sprites/enemy_hound_gun_idle.png",
+      "frame_size": [
+        92,
+        50
+      ],
+      "pivot": [
+        46,
+        49
+      ],
+      "art_height_px": 47,
+      "height_vs_base": 1.0,
+      "colours": 29,
+      "role": "ranged",
+      "attack": "plants its feet and fires bursts from the back launcher",
+      "weak_point": "the reload gap after each burst",
+      "rules": [
+        "ranged only: it never lunges, pounces or makes a contact attack",
+        "it keeps its distance: when Elias closes in it backs away to firing range instead of charging"
+      ]
+    }
+  }
+}

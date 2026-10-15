@@ -1,0 +1,2 @@
+- run: take a (raw/run_a.png) came from the plain gen-set call and read as hopping (frames 4-6 upright). Takes b1/b2 add an extra motion reference references/gallop_pose_guide.png (stick-figure rotary gallop, ../gallop_guide.py) through a hand `gen` call with prompts/run_pose.txt.
+- run: chosen take b1 (copied to raw/run.png): native pitch matched the hound scale (no resample); b2 needed x1.25 and came out softer. Take a kept as raw/run_a.png.

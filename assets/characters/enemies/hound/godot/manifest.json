@@ -1,0 +1,464 @@
+{
+  "schema": "echoes-enemy-sprites/2",
+  "enemy": "hound",
+  "tick_rate": 60,
+  "art_height_px": 47,
+  "display_scale": 2,
+  "texture_filter": "nearest",
+  "facing": "left (mirror for right)",
+  "frame_size": [
+    113,
+    64
+  ],
+  "pivot": [
+    49,
+    63
+  ],
+  "timing_status": {
+    "locked_2026-10-15": [
+      "idle",
+      "windup",
+      "pounce",
+      "whiff",
+      "recover",
+      "run",
+      "hurt",
+      "death"
+    ]
+  },
+  "clips": {
+    "idle": {
+      "strip": "sprites/enemy_hound_idle.png",
+      "frames": [
+        {
+          "drawing": "idle",
+          "ticks": 32,
+          "phase": "hold"
+        },
+        {
+          "drawing": "idle_sink",
+          "ticks": 32,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 64,
+      "loop": true,
+      "events": []
+    },
+    "windup": {
+      "strip": "sprites/enemy_hound_windup.png",
+      "frames": [
+        {
+          "drawing": "tw_idle_windup",
+          "ticks": 4,
+          "phase": "startup"
+        },
+        {
+          "drawing": "windup",
+          "ticks": 14,
+          "phase": "startup"
+        },
+        {
+          "drawing": "windup_flare",
+          "ticks": 6,
+          "phase": "startup"
+        },
+        {
+          "drawing": "windup",
+          "ticks": 4,
+          "phase": "startup"
+        }
+      ],
+      "ticks": 28,
+      "loop": false,
+      "events": [
+        {
+          "type": "tell",
+          "tick": 0,
+          "ticks": 28
+        },
+        {
+          "type": "flash_amber",
+          "tick": 18,
+          "ticks": 6
+        }
+      ],
+      "next": "pounce"
+    },
+    "pounce": {
+      "strip": "sprites/enemy_hound_pounce.png",
+      "frames": [
+        {
+          "drawing": "tw_launch",
+          "ticks": 3,
+          "phase": "active"
+        },
+        {
+          "drawing": "pounce",
+          "ticks": 1,
+          "phase": "active"
+        }
+      ],
+      "ticks": 4,
+      "loop": false,
+      "events": [
+        {
+          "type": "leave_ground",
+          "tick": 3
+        },
+        {
+          "type": "hit",
+          "tick": 3,
+          "until": "landed",
+          "on_hit": "pin"
+        }
+      ],
+      "hold_last": true
+    },
+    "whiff": {
+      "strip": "sprites/enemy_hound_whiff.png",
+      "frames": [
+        {
+          "drawing": "tw_touchdown",
+          "ticks": 4,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "whiff",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "whiff_sputter",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "whiff",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "whiff_sputter",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "whiff",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "whiff_sputter",
+          "ticks": 6,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 40,
+      "loop": false,
+      "events": [
+        {
+          "type": "land_impact",
+          "tick": 0
+        },
+        {
+          "type": "weak_point",
+          "tick": 4,
+          "ticks": 36,
+          "part": "flank_battery"
+        }
+      ],
+      "next": "recover"
+    },
+    "recover": {
+      "strip": "sprites/enemy_hound_recover.png",
+      "frames": [
+        {
+          "drawing": "tw_rise1",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "tw_rise2",
+          "ticks": 6,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 12,
+      "loop": false,
+      "events": [],
+      "next": "idle"
+    },
+    "run": {
+      "strip": "sprites/enemy_hound_run.png",
+      "frames": [
+        {
+          "drawing": "run_1",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_2",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_3",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_4",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_5",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_6",
+          "ticks": 4,
+          "phase": "move"
+        }
+      ],
+      "ticks": 24,
+      "loop": true,
+      "events": [
+        {
+          "type": "footstep",
+          "tick": 0,
+          "feet": "hind"
+        },
+        {
+          "type": "footstep",
+          "tick": 12,
+          "feet": "front"
+        }
+      ]
+    },
+    "hurt": {
+      "strip": "sprites/enemy_hound_hurt.png",
+      "frames": [
+        {
+          "drawing": "hurt_1",
+          "ticks": 4,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "hurt_2",
+          "ticks": 8,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 12,
+      "loop": false,
+      "events": [
+        {
+          "type": "flash_white",
+          "tick": 0,
+          "ticks": 4
+        },
+        {
+          "type": "knockback",
+          "tick": 0
+        }
+      ],
+      "next": "idle"
+    },
+    "death": {
+      "strip": "sprites/enemy_hound_death.png",
+      "frames": [
+        {
+          "drawing": "death_1",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "death_2",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 24,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 20,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 16,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 12,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 10,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 8,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 5,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 5,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_3",
+          "ticks": 2,
+          "phase": "hold"
+        },
+        {
+          "drawing": "death_overload",
+          "ticks": 2,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 192,
+      "loop": false,
+      "events": [
+        {
+          "type": "death",
+          "tick": 0
+        },
+        {
+          "type": "overload",
+          "tick": 12,
+          "ticks": 180
+        },
+        {
+          "type": "explode",
+          "tick": 192,
+          "vfx": "explode",
+          "damage_radius_art_px": null,
+          "note": "radius and damage belong to the combat design and are not set yet"
+        },
+        {
+          "type": "despawn",
+          "tick": 192
+        }
+      ]
+    }
+  },
+  "source": "assets/characters/enemies/hound/source (see readme_zh_cn.md)",
+  "palette_colours": 31,
+  "vfx": {
+    "explode": {
+      "strip": "vfx/vfx_hound_explode.png",
+      "frame_size": [
+        68,
+        57
+      ],
+      "pivot": [
+        34,
+        56
+      ],
+      "frame_ticks": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "loop": false,
+      "spawn": "at the hound pivot when the death clip fires its explode event"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Game: "Echoes of Continuance", a 2D side-scrolling action-puzzle game set years after civilisation collapsed.
+Setting: abandoned Continuance research and infrastructure facilities - rust, sand-dust, damp concrete, invasive moss, failing sodium-amber lamps.
+Enemies are leftover site-security and maintenance robots still running stale orders: malfunction, not malice.
+STRICT colour rules: bodies in faded gunmetal-olive and charcoal paint with worn edges, rust stains and dust; a small muted orchid-purple brand stripe (never glowing). The ONLY glowing colour on any enemy is sodium amber (#E8A23A, white-hot core). No red, no green, no blue or cyan lights, no magenta.
+STRICT faces: no eyes, no lips, no facial layout. Heads read as tools, with one horizontal visor slit that glows amber.
+Shape language: once-symmetric industrial machines that read clearly as a flat black silhouette; each unit has one damaged element (dented plate, hanging cable, cracked panel).
+

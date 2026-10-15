@@ -1,0 +1,15 @@
+Game: "Echoes of Continuance", a 2D side-scrolling action-puzzle game set years after civilisation collapsed.
+Setting: abandoned Continuance research and infrastructure facilities - rust, sand-dust, damp concrete, invasive moss, failing sodium-amber lamps.
+Enemies are leftover site-security and maintenance robots still running stale orders: malfunction, not malice.
+STRICT colour rules: bodies in faded gunmetal-olive and charcoal paint with worn edges, rust stains and dust; a small muted orchid-purple brand stripe (never glowing). The ONLY glowing colour on any enemy is sodium amber (#E8A23A, white-hot core). No red, no green, no blue or cyan lights, no magenta.
+STRICT faces: no eyes, no lips, no facial layout. Heads read as tools, with one horizontal visor slit that glows amber.
+Shape language: once-symmetric industrial machines that read clearly as a flat black silhouette; each unit has one damaged element (dented plate, hanging cable, cracked panel).
+
+Base chassis, the "Patrol Hound": a Doberman-sized robot guard dog (shoulder height about 0.45 of an adult human), lean, digitigrade hind legs, segmented armour plates over a charcoal frame, cable tail with an amber tip, sharp sensor-fin ears, long wedge muzzle with mechanical jaw plates (no lips, no tongue), one amber visor slit, an exposed battery pack on the flank.
+Draw four variants of this chassis side by side, all full body, side view facing left, same scale, with a plain grey human silhouette (1.8 m) for scale:
+1. Scout Hound - lighter, no shell, exposed skeletal frame and actuators, very thin legs, a small smoke canister with hazard stripes on its back.
+2. Bulwark Hound - one size bigger, a heavy front shield plate over chest and head with amber-and-black hazard stripes, a shoulder pauldron, and a rear heat-vent box glowing amber (weak point at the rear).
+3. Arc Hound - two copper Tesla coils on its back with white-amber electric arcs between them (not blue), insulated cables along the spine.
+4. Gun Hound - a compact back-mounted launcher with a drum magazine and a short barrel pointing forward, braced legs, recoil pads.
+Keep the same head, visor slit, paint and proportions so all four read as one family.
+Painterly semi-realistic concept art, clean dark outlines, neutral light-grey background, no text. Wide landscape 3:2 sheet.

@@ -1,0 +1,78 @@
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 is our robot hound game sprite, 48 px tall in its idle stance, shown enlarged 18x on grey. Image 2 is its concept sheet; the small pose thumbnails along its bottom row show the action.\nDraw the same hound in a new pose as one game sprite at exactly image 1's resolution: every pixel is one 18x18 block, the same body size, head size, leg thickness, colours and design as image 1 (wedge muzzle, ear fins, one horizontal visor slit with no eyes, olive-gunmetal plates over a charcoal frame, flank battery strip, cable tail with amber tip, small muted purple neck stripe). Only the pose changes.\nRendering: a 1-pixel dark outline (#181615), image 1's colours only, crisp square blocks, no anti-aliasing, no gradients, no motion blur, no speed lines, no shadow, no floor line, no text. One sprite, centred.\nPose - missed pounce, off-balance landing (its vulnerable moment): skidding to a stop on the ground, front legs braced and splayed wide, chest low, head dipped down, hind quarters slewed sideways so the flank battery pack faces the viewer clearly, the armour plate over the battery knocked open and a few amber sparks at the battery. The visor slit is dim (dark amber, not glowing). Paws on one flat ground line.\n\nSeen from the exact side, facing left.\n\nThe subject must be facing left (toward the left edge of the image), regardless of the reference image's orientation. Preserve the subject's design.\n\nThe entire background is one perfectly flat, uniform pure green chroma-key fill (#00FF00) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_whiff_2.png",
+  "raw": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_whiff_2.png.raw.png",
+  "raw_bytes": 1375008,
+  "elapsed_seconds": 70.422,
+  "model": null,
+  "session_id": "01a13ffe-7203-7ea3-9aac-b675345a9006",
+  "refs": [
+    "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\ref_j48_x18.png",
+    "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\concepts\\A_2.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "green"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_whiff_2.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1582x994",
+    "key": "green",
+    "keyed_pixels": 1111574,
+    "fringe_pixels": 0,
+    "cleaned_transparent_rgb_pixels": 6505,
+    "alpha_zero_pct": 70.69,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_whiff_2.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1582x994",
+    "key": "green",
+    "keyed_pixels": 1111574,
+    "fringe_pixels": 0,
+    "cleaned_transparent_rgb_pixels": 6505,
+    "alpha_zero_pct": 70.69,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false,
+    "facing": {
+      "transport": "codex-exec",
+      "auth_source": "codex-login",
+      "direction": "left",
+      "confidence": 0.99,
+      "confidence_source": "model-self-report",
+      "model": null,
+      "requested": "left",
+      "fix": "none",
+      "action": "none",
+      "final_direction": "left",
+      "final_direction_source": "observation",
+      "reason": "already-matched"
+    },
+    "view": {
+      "direction": "side",
+      "facing": "left",
+      "handed": []
+    }
+  },
+  "provider_resolved_from": "explicit"
+}
