@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.14 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070 Laptop GPU
+
+PROP log state image difference=0.00224181620138
+PROP anchor state image difference=0.01780689479683
+PROP circuit state image difference=0.00419261440381
+PROP valve_a state image difference=0.00603419089837
+PROP valve_b state image difference=0.01127826389573
+PROP pump state image difference=0.00273797186601
+PROP distributor state image difference=0.01942557738393
+PROP pin state image difference=0.02636824307027
+PROP exit state image difference=0.04604917109108
+INTERACTIVE RENDER CHECKS PASSED (64)

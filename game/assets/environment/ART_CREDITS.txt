@@ -1,0 +1,23 @@
+Echoes of Continuance - environment artwork credits (v0.8.0)
+
+Industrial Parallax Background
+Artist: Luis Zuno (@ansimuz)
+Source: https://opengameart.org/content/industrial-parallax-background
+License: CC0 1.0. Original notice: industrial-license.txt
+Used: buildings and far-buildings PNG layers.
+
+Warped City
+Artist: Luis Zuno (@ansimuz)
+Source: https://opengameart.org/content/warped-city
+License: CC0/public domain artwork. Original notice: warped-license.txt
+Used: buildings-bg and near-buildings-bg facade crops at the exit window.
+Retained from the previous pass but not drawn now: control-box-1 and antenna PNGs.
+No audio from the pack is included; its music has a separate license.
+
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+These are the original downloaded PNGs, with runtime tint, scaling, facade
+cropping and nearest filtering. Both eras use the same building sites.
+Geometry, paired interactive machinery, facade models, foreground and effects were
+created for this prototype in native Godot drawing code.
+Verified source pages and archive notices on 2026-10-05.
+Per-file origins and SHA-256 hashes are recorded in sources.json.

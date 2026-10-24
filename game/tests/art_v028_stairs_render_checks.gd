@@ -1,0 +1,5 @@
+extends "res://tests/service_stairs_render_checks.gd"
+
+func _initialize() -> void:
+    folder = ProjectSettings.globalize_path("res://../production/qa/evidence/art-v028/stairs")
+    call_deferred("run")

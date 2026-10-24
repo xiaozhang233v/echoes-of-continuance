@@ -1,0 +1,17 @@
+Use case: style-transfer
+Production environment asset extraction from the supplied approved concept. Produce ONE opaque 1536 by 1024 landscape TEXTURE ATLAS, divided into an EXACT 2 by 2 grid of four edge-to-edge rectangular interior views. Each cell is exactly one quarter of the image, no margins, gutters, labels, borders, vignettes or divider lines. The four cell images are NOT a continuous room. These will be clipped separately behind actual observation windows in a 2D game.
+
+TOP LEFT: MEMORY medical treatment backroom.
+TOP RIGHT: PRESENT version of that identical medical backroom.
+BOTTOM LEFT: MEMORY prototype laboratory backroom.
+BOTTOM RIGHT: PRESENT version of that identical laboratory backroom.
+
+These are ONLY the rooms seen BEYOND the concept's observation glass, NOT the main playable foreground room. No window frames, no glass reflections, no front wall, no foreground props. Side-on cross-section / restrained near-orthographic elevation with subtle top and side planes, no dramatic one-point corridor perspective.
+Medical backroom: closed gray-blue metal rear wall, cabinets of varied widths with recessed doors and small ventilation grilles, one low empty examination bed at left-center, a discreet monitor on a rigid service arm, ceiling utility conduit and wall-mounted storage. A thin strip of interior floor at the bottom, all equipment grounded. Side walls not visible, the scene continues beyond the cell edges.
+Laboratory backroom: a different closed metal rear wall, two tall instrument racks, a bolted articulated TESTING ARM with mechanically plausible joints over a low test station, tool storage, a small blank display, grouped piping and ceiling ducts. No magical ring, no collectible, no prominent hero object.
+
+MEMORY cells: crisp premium sci-fi game environment art, dark slate and cold steel blue panels, clean maintained seams, cyan-white practical light strips, quiet small instrument lights. Keep the palette from the TOP panel of the reference. Rich hard-surface details and layered materials, not flat rectangles, not bright white luxury. Soft cool illumination produces readable forms but these are a background, so moderate contrast and detail density.
+PRESENT cells: exact corresponding equipment positions, with missing covers, oxidation around joints, old dust, aged seals and dead screens. Very dark desaturated charcoal, dusty brown-gray and almost-black recesses. All overhead and monitor lights OFF, only minimal dim neutral reflected fill. No cyan or warm lamps in these backrooms. Pale worn enamel may remain on a few small panels but is very subdued. The physical versions should be dramatically dimmer and more deteriorated than Memory, not a brown filter on a lit room.
+
+Retain the reference's tactile painted metal, practical engineering and slightly pixel-influenced crisp concept art. Carefully formed bevels, contact shadows and surface wear. No people, no mannequins, no bodies, no main medical clamshell pod or foreground laboratory bench, no open sky, no outdoors, no plants, no floor debris spilling out of cells, no letters or signage, no gridlines, no watermark.
+The four edge-to-edge cells fill all pixels of the atlas.

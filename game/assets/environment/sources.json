@@ -1,0 +1,74 @@
+[
+  {
+    "file": "industrial-buildings.png",
+    "original_file": "parallax-industrial-pack/layers/skill-desc_0001_buildings.png",
+    "author": "Luis Zuno (@ansimuz)",
+    "source_page": "https://opengameart.org/content/industrial-parallax-background",
+    "download_url": "https://opengameart.org/sites/default/files/parallax-industrial-pack_0.zip",
+    "license": "CC0-1.0 (artwork)",
+    "license_file": "industrial-license.txt",
+    "retrieved": "2026-10-05",
+    "sha256": "335e5b31d2c74348c80c45623f6298fff7382d0259bda9f89e286de9199f600e",
+    "use": "Original PNG retained; runtime facade crops within shared building footprints, scaling, nearest filtering and color modulation. No music included."
+  },
+  {
+    "file": "industrial-far.png",
+    "original_file": "parallax-industrial-pack/layers/skill-desc_0002_far-buildings.png",
+    "author": "Luis Zuno (@ansimuz)",
+    "source_page": "https://opengameart.org/content/industrial-parallax-background",
+    "download_url": "https://opengameart.org/sites/default/files/parallax-industrial-pack_0.zip",
+    "license": "CC0-1.0 (artwork)",
+    "license_file": "industrial-license.txt",
+    "retrieved": "2026-10-05",
+    "sha256": "cd1ecb998416d598a461081a96572a41e3b25425ec8341d40fc226a3f06861c3",
+    "use": "Original PNG retained; runtime facade crops within shared building footprints, scaling, nearest filtering and color modulation. No music included."
+  },
+  {
+    "file": "memory-buildings.png",
+    "original_file": "warped city files/ENVIRONMENT/background/buildings-bg.png",
+    "author": "Luis Zuno (@ansimuz)",
+    "source_page": "https://opengameart.org/content/warped-city",
+    "download_url": "https://opengameart.org/sites/default/files/warped_city_files.zip",
+    "license": "CC0-1.0 (artwork)",
+    "license_file": "warped-license.txt",
+    "retrieved": "2026-10-05",
+    "sha256": "2bcf93444924a333a340920ad773421137bc2d59d629017d5eb886239e70e7df",
+    "use": "Original PNG retained; runtime facade crops within shared building footprints, scaling, nearest filtering and color modulation. No music included."
+  },
+  {
+    "file": "memory-city.png",
+    "original_file": "warped city files/ENVIRONMENT/background/near-buildings-bg.png",
+    "author": "Luis Zuno (@ansimuz)",
+    "source_page": "https://opengameart.org/content/warped-city",
+    "download_url": "https://opengameart.org/sites/default/files/warped_city_files.zip",
+    "license": "CC0-1.0 (artwork)",
+    "license_file": "warped-license.txt",
+    "retrieved": "2026-10-05",
+    "sha256": "70eca49ce42f7c57135ade657d669ee9c7850f1bd02ba3eeece5f3f33c731205",
+    "use": "Original PNG retained; runtime facade crops within shared building footprints, scaling, nearest filtering and color modulation. No music included."
+  },
+  {
+    "file": "control-box.png",
+    "original_file": "warped city files/ENVIRONMENT/props/control-box-1.png",
+    "author": "Luis Zuno (@ansimuz)",
+    "source_page": "https://opengameart.org/content/warped-city",
+    "download_url": "https://opengameart.org/sites/default/files/warped_city_files.zip",
+    "license": "CC0-1.0 (artwork)",
+    "license_file": "warped-license.txt",
+    "retrieved": "2026-10-05",
+    "sha256": "033df177c1ea6048b91b7c448aae48dea8cfc159b06277ed60ada99134983948",
+    "use": "Original PNG retained from v0.6; not drawn in the v0.8 room design. Native geometry now models the interior equipment."
+  },
+  {
+    "file": "antenna.png",
+    "original_file": "warped city files/ENVIRONMENT/props/antenna.png",
+    "author": "Luis Zuno (@ansimuz)",
+    "source_page": "https://opengameart.org/content/warped-city",
+    "download_url": "https://opengameart.org/sites/default/files/warped_city_files.zip",
+    "license": "CC0-1.0 (artwork)",
+    "license_file": "warped-license.txt",
+    "retrieved": "2026-10-05",
+    "sha256": "d6fc0acd73b1158a1c8b2b1e8cf692946e57fc0b6f6acf6cb0347262444d34d8",
+    "use": "Original PNG retained from v0.6; not drawn in the v0.8 room design. Native geometry now models the interior equipment."
+  }
+]

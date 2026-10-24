@@ -1,0 +1,23 @@
+Medical wing paired assets, 2026-10-08
+Generated with built-in image_gen from the user-approved Echoes of Continuance concept v4.
+paired-props.png: transparent 2x2 atlas, Memory/Present pod and workbench.
+paired-recesses.png: opaque 2x2 atlas, Memory/Present enclosed medical and laboratory backrooms.
+Prompts: generation-prompt.txt and recess-generation-prompt.txt.
+No character asset is produced or modified. The protagonist reference applies only to Present materials.
+These generated assets are separate from the CC0 source packs credited in the parent folder.
+
+v0.18.0 full-room revision, 2026-10-08:
+ward-room-v018.png: full treatment-room plate, Memory above and Present below.
+lab-room-v018.png: paired laboratory adaptation of the ward plate, same architecture scale.
+Both produced by built-in image_gen; final prompts in room-prompts-v018.txt.
+The legacy paired-recesses.png is retained as prior artwork, no longer used in these two rooms.
+
+
+v0.19.0 shared-silhouette revision, 2026-10-08:
+clinical-props-v019.png: built-in image_gen, transparent 1536x1024 2x2 atlas.
+Cells: open recovery pod; closed recovery pod; prototype workbench; trolley and IV pole.
+Prompt: clinical-props-v019-prompt.txt. No protagonist image was used or modified.
+These sprites are AI-generated with a deliberately simple pixel-style direction; not claimed as human-painted art.
+A single source rectangle and destination geometry are shared between eras. Color and native damage overlays vary.
+The continuous room shell, corridor, lights, cabinets, curtains and wall damage use native Godot drawing.
+paired-props.png, paired-recesses.png, ward-room-v018.png and lab-room-v018.png remain historical source assets and are excluded from the v0.19 release.

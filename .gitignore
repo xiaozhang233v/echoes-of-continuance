@@ -1,0 +1,6 @@
+.tools/
+.superpowers/
+builds/
+.proposal-preview/
+game/.godot/
+.release-staging/

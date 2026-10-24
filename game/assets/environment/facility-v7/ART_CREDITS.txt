@@ -1,0 +1,27 @@
+Original project concept and raster assets generated using built-in image_gen, 2026-10-10.
+Approved art direction: environment-level4-concept-v7.png (user-approved).
+Props and material atlas generated for Echoes of Continuance, no third-party asset pack pixels used in this version.
+Runtime samples source regions directly from the original RGBA atlases. Structural coordinates are authored in facility_layout.gd; images never define collision positions.
+
+Supplemental details-v023.png generated with built-in image_gen on 2026-10-11. Prompt and source provenance: details-v023-provenance.md.
+
+interactive-v024.png: original nine-prop atlas generated with the built-in image generation tool, 2026-10-11. Actual dimensions 1254x1254 RGBA. Supporting references: approved concept v7 and props-v020.png. Original image preserved; runtime state marks and era tinting only. Full prompt: interactive-v024-prompt.txt. No third-party asset pixels introduced.
+
+V0.25 wall and structural finish: walls-v025.png and structure-v025.png, generated using the built-in image generation tool. Original 1536x1024 PNG files retained; engine source-region mapping only. Style reference: approved environment-concept-v7.png. Full prompts: walls-v025-prompt.txt and structure-v025-prompt.txt. No new third-party asset pack.
+
+v0.27 material repaint
+Six sibling atlases: walls-v027.png, structure-v027.png, props-v027.png,
+interactive-v027.png, details-v027.png and materials-v027.png.
+Created with the built-in imagegen edit tool using this project's existing
+atlases as the edit targets. The repainted wall atlas supplied the shared
+palette reference for the other five. Full prompts are saved beside each PNG.
+Images copied without raster post-processing; original atlases retained.
+Runtime pixelation / tone-quantization shader from v0.26 is no longer assigned.
+Source crop adjustments retain the original world-space fixture dimensions.
+Style reference: Dead Cells official screenshots, https://motiontwin.com/presskit/81 .
+No game assets from Dead Cells were imported.
+
+v0.28 foundation companion atlas: foundation-v028.png.
+Generated with built-in imagegen from materials-v027.png and a v0.27 game screenshot.
+Six paired concrete swatches; original generated PNG copied unchanged.
+Full prompt: foundation-v028-prompt.txt. Earlier six v0.27 atlases retained unchanged.
