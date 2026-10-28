@@ -1,0 +1,61 @@
+[gen] 2 reference image(s) attached — using chroma keying instead of codex's native alpha (native output with refs is unstable, 2026-09-08); added a magenta key background line to the prompt; a result that already has a transparent background keeps its own alpha. Pass --alpha-mode native to force it.
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 is our player character, a semi-realistic pixel-art game sprite 120 px tall, shown enlarged 3x on grey (every pixel is a 3x3 block). Image 2 is the approved look of the location: two crops of finished game frames at the same pixel size (every pixel a 3x3 block), with the same character standing in them - a real, believable research laboratory on an ordinary working day, rebuilt by a perfect simulation.\nDraw one image: on the LEFT an exact, unchanged copy of image 1 as a size reference, then a clear empty gap, then on the RIGHT the new pieces described below, at exactly image 1's pixel size (every pixel one 3x3 block) and at the correct real-world scale next to the character, strict side view.\nStyle: exactly the same pixel-art rendering as image 2 and the character in image 1: semi-realistic shading with 3-5 value steps per material, the same texture density and detail, hand-placed pixel clusters, crisp square pixels, no anti-aliasing, no smooth gradients, no blur, not flat or cartoon. Real materials - painted concrete, galvanised and painted steel, glass with crisp reflection lines; contact shadows under ledges and in recesses; intact and clean.\nColour: mostly neutral as in image 2 - off-white and light grey paint, mid-grey steel, dark charcoal shadows with only a slight cool cast; the only glowing colour is small thin cyan lines on hardware the character can operate. No blue wash, no amber, no orange, no yellow, no red, no pink, no rust, no dirt, no plants. No fog, haze or glow. No logos, no emblems, no rings or circles painted on anything, no people, no text, no letters, no numbers, no frame or border.\nPieces - a row of two separate platforms the character can stand on (the playable plane), each standing alone with a clear empty gap between them, each with a 1-pixel dark outline (#181615) and a perfectly straight flat top edge with a 2-3 pixel lighter top lip: (1) a slim painted steel side platform about 2.5 times the character's height long with a railing, held by two diagonal wall brackets; (2) a short wall-mounted maintenance balcony about 1.5 times the character's height long with a railing.\n\nThe entire background is one perfectly flat, uniform pure magenta chroma-key fill (#FF00FF) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_only_platforms_1.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_only_platforms_1.png.raw.png",
+  "raw_bytes": 1367557,
+  "elapsed_seconds": 67.361,
+  "model": null,
+  "session_id": "01a17fdf-7bad-7910-8471-a762e386b224",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\ref_elias120_x3.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\style_memb_board.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "magenta"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_only_platforms_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "2120x742",
+    "key": "magenta",
+    "keyed_pixels": 1292375,
+    "fringe_pixels": 5078,
+    "cleaned_transparent_rgb_pixels": 6116,
+    "alpha_zero_pct": 82.16,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_only_platforms_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "2120x742",
+    "key": "magenta",
+    "keyed_pixels": 1292375,
+    "fringe_pixels": 5078,
+    "cleaned_transparent_rgb_pixels": 6116,
+    "alpha_zero_pct": 82.16,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false
+  },
+  "provider_resolved_from": "explicit",
+  "report": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_only_platforms_1.report.json"
+}

@@ -1,0 +1,61 @@
+[gen] 2 reference image(s) attached — using chroma keying instead of codex's native alpha (native output with refs is unstable, 2026-09-08); added a magenta key background line to the prompt; a result that already has a transparent background keeps its own alpha. Pass --alpha-mode native to force it.
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 is our player character, a pixel-art game sprite 120 px tall, shown enlarged 3x on grey (every pixel is a 3x3 block). Image 2 is an approved sample of this location's art style: match its materials, palette, pixel size, shading and level of detail exactly, but do not copy its layout.\nGame: a 2D side-scrolling action-puzzle game set years after civilisation collapsed. This location is an abandoned research facility at the edge of a ruined city, left untouched for years: decayed industry being reclaimed by nature, failing emergency lights in a sealed space, the scale of what was lost.\nDraw one image: on the LEFT an exact, unchanged copy of image 1 as a size reference, then a clear empty gap, then on the RIGHT the environment piece described below, at exactly image 1's pixel size (every pixel one 3x3 block) and at the correct real-world scale next to the character, strict side view (flat 2D side-scroller elevation, no perspective floor, no visible top or side faces).\nPixel-art rules: crisp square blocks, deliberate pixel clusters, hand-placed shading with 3-4 value steps per material, no anti-aliasing, no gradients, no noise texture, no blur.\nColour rules: desaturated earth tones - rust brown, dust and sand, damp grey concrete, charcoal, muted moss green for overgrowth. Light is warm and failing: the only glowing colour is sodium amber from broken emergency lamps. No cyan, no blue light, no magenta, no pink, no red, no bright white. Shadows are warm brown-black, never blue.\nDecay shapes show years, not one explosion: sagging slabs, long vertical water stains, rust streaks, moss and vines growing through cracks, standing water. No blast craters, no fire, no people, no text, no letters, no numbers, no logos, no frame or border.\nPiece - one wall bay of the corridor's back wall (a background plane, a modular tile that is placed side by side with other bays): a perfect upright rectangle about 2.4 times the character's height tall and about 2 times the character's height wide. Its left and right edges are straight vertical lines, each running down the middle of a full-height square concrete pilaster; its bottom edge is a straight horizontal line where it meets the floor, above a low concrete skirting band; its top edge is a straight horizontal line under a concrete ceiling beam. The rectangle is completely filled edge to edge: no ragged outer edge, no missing corner, no holes, no gaps, nothing sticking out beyond the rectangle.\nBecause it is a background plane: no dark outline, lower contrast and slightly darker than a foreground piece.\nImage 2 shows two finished bays of this same wall next to the same character, at the same pixel size: the new piece must match them exactly - the same height relative to the character, the same pilasters at both edges, the same ceiling beam on top, the same skirting band at the bottom, the same materials, palette and pixel size - with only the content changed as described.\nInside the bay: the middle of the wall has collapsed into a large ragged hole, about as tall as the character and 1.5 times his height wide, open right through to the outside, with broken concrete edges, bent rusty rebar poking into the hole, a few roots and vines hanging across it. The hole itself is completely empty: fill it with the same flat background colour as the rest of the image, so the sky can show through it in the game. The pilasters, the ceiling beam and the skirting band around the hole are still intact, so the bay's outer rectangle is complete.\n\nThe entire background is one perfectly flat, uniform pure magenta chroma-key fill (#FF00FF) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_wall_bay_breach_1.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_wall_bay_breach_1.png.raw.png",
+  "raw_bytes": 1747664,
+  "elapsed_seconds": 63.041,
+  "model": null,
+  "session_id": "01a17979-1304-79d1-aab3-8a36af233d00",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\ref_elias120_x3.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\family_pre_bays.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "magenta"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_wall_bay_breach_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1619x971",
+    "key": "magenta",
+    "keyed_pixels": 765500,
+    "fringe_pixels": 5146,
+    "cleaned_transparent_rgb_pixels": 5190,
+    "alpha_zero_pct": 48.69,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_wall_bay_breach_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1619x971",
+    "key": "magenta",
+    "keyed_pixels": 765500,
+    "fringe_pixels": 5146,
+    "cleaned_transparent_rgb_pixels": 5190,
+    "alpha_zero_pct": 48.69,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false
+  },
+  "provider_resolved_from": "explicit",
+  "report": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_wall_bay_breach_1.report.json"
+}

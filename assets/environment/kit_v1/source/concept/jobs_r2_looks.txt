@@ -1,0 +1,4 @@
+# R2 same spot, three looks (lead 2026-10-27: concept first, then the Memory kit)
+mem_r2_a|0_common.txt,room_r2.txt,look_a_steel.txt|concept/refs/r2_present.png
+mem_r2_b|0_common.txt,room_r2.txt,look_b_neutral.txt|concept/refs/r2_present.png
+mem_r2_c|0_common.txt,room_r2.txt,look_c_shift.txt|concept/refs/r2_present.png
