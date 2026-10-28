@@ -19,3 +19,8 @@
 # .gitattributes governs the INDEX. It does not retro-fix a working tree that
 # predates the rule -- run `git add --renormalize .` for that.
 .claude/**/*.md text eol=lf
+
+# The environment kit's raw codex generations (~680 MB of PNGs) are the source the
+# kit rebuilds from byte for byte, but nobody diffs them. Git LFS keeps them out of
+# the normal history so cloning and fetching stay fast.
+assets/environment/kit_v1/source/raw/**/*.png filter=lfs diff=lfs merge=lfs -text
