@@ -12,6 +12,9 @@ Colours, in order:
 3. everything else takes the hound palette (minus the glows) plus at most EXTRA new colours, which
    must be copper/rust/amber/ochre (hue <= 60, strong ones <= 48) or near-grey;
 4. near-white non-glow colours are capped below Bone value: in this game only Elias wears Bone whites.
+ELIAS_BH (../../hound/source/enemy_scale.py): Elias's height is measured on the ELIAS_GODOT export at that
+height; a light may be LIGHT_MAX_PX x scale^2 pixels; the EXTRA colours are still picked on the elite snapped
+against the 2026-10-15 Elias (PALETTE_ELIAS_H), so only the pixel density changes.
 Run with the sprite-gen venv python (imports sprite_gen and ../../hound/source/process_keys.py).
 """
 import colorsys
@@ -24,10 +27,10 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOUND = os.path.join(HERE, '..', '..', 'hound')
-ELIAS = os.path.join(HERE, '..', '..', '..', 'elias_final', 'godot', 'sprites', 'char_elias_idle_armed.png')
 sys.path.insert(0, os.path.join(HOUND, 'source'))
 from sprite_gen.frames import extract as X  # noqa: E402
 from process_keys import regrid, apply, kmeans  # noqa: E402
+import enemy_scale as ES  # noqa: E402
 
 EXTRA = 12
 NEW_COLOUR_DIST = 30
@@ -35,9 +38,12 @@ GLOWS = [(0xb0, 0x46, 0x03), (0xdc, 0x6a, 0x07), (0xe6, 0xaf, 0x0e), (0xf0, 0xd2
 LIGHT_MAX_PX = 14            # an amber patch this small is a light (visor slit, beacon, pilot light)
 PAINT_MAX_S = 0.55           # bright paint is faded: in the Present only lights are fully saturated
 MAX_V_NEUTRAL = 0.78          # cap for pale non-glow colours, s < 0.35 (Bone #E4DCCB is v 0.89)
+PALETTE_ELIAS_H = 87          # Elias's idle height in the 2026-10-15 set, where the extra colours were picked
 
 
 def hound_palette():
+    if ES.SC != 1:                       # the 2026-10-15 colours, whatever subset the re-sampled hound uses
+        return ES.hound_palette_2026_10_15()
     cols = set()
     for f in glob.glob(os.path.join(HOUND, 'godot', 'sprites', 'enemy_hound_*.png')):
         a = np.array(Image.open(f).convert('RGBA'))
@@ -47,8 +53,7 @@ def hound_palette():
 
 
 def elias_height():
-    im = Image.open(ELIAS).convert('RGBA').crop((0, 0, 170, 99))
-    b = im.getbbox()
+    b = ES.elias_idle().getbbox()
     return b[3] - b[1]
 
 
@@ -78,18 +83,9 @@ def hsv(c):
     return h * 360, s, v
 
 
-if __name__ == '__main__':
-    raw, out = sys.argv[1:3]
-    want = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
-    target_h = elias_height()
-    left, right, gap = split(Image.open(raw).convert('RGBA'))
-    ref = left.crop(X.solid_alpha_bbox(left))
-    el = right.crop(X.solid_alpha_bbox(right))
-    p = ref.height / target_h
-    drawn = el.height / p / target_h                   # elite height in Elias heights, as drawn
-    if want:
-        p = el.height / (want * target_h)
-    snap = regrid(el, (p, p))
+def colours(snap, light_max_px):
+    """Steps 1-2 on a snapped elite: green spill back to paint, lights to the amber glows.
+    Returns (a, f, m, glow, green, painted); f holds the new glow and paint colours."""
     a = np.array(snap)
     m = a[..., 3] >= 128
     f = a[..., :3].astype(np.float32)
@@ -122,11 +118,10 @@ if __name__ == '__main__':
                     stack.append((ny, nx))
         ys, xs = zip(*comp)
         touches_core = core[np.clip(np.array(ys) + 1, 0, amber.shape[0] - 1), xs].any() or core[ys, xs].any()             or core[np.clip(np.array(ys) - 1, 0, amber.shape[0] - 1), xs].any()
-        if len(comp) <= LIGHT_MAX_PX or touches_core:
+        if len(comp) <= light_max_px or touches_core:
             keep_light[ys, xs] = True
     painted = amber & ~keep_light
     glow = keep_light | core | green
-    base = [c for c in hound_palette() if c not in GLOWS]
     # glowing pixels: amber glow colours only (by brightness for green spill, by colour otherwise)
     # green-key spill on the elites sits on paint edges, not in lights: turn it back into ochre paint
     if green.any():
@@ -137,9 +132,12 @@ if __name__ == '__main__':
     sel = glow
     if sel.any():
         f[sel] = nearest(f[sel], GLOWS)
-    # the rest: hound colours + allowed new materials
-    rest = m & ~glow
-    rgb = f[rest]
+    return a, f, m, glow, green, painted
+
+
+def extra_colours(rgb, base):
+    """Step 3: at most EXTRA new colours for the pixels far from every hound colour, faded and capped
+    (step 4). Returns (kept, dropped)."""
     B = np.array(base, np.float32)
     dist = np.sqrt(((rgb[:, None, :] - B[None]) ** 2).sum(-1)).min(1)
     new = rgb[dist > NEW_COLOUR_DIST]
@@ -154,6 +152,32 @@ if __name__ == '__main__':
             k = MAX_V_NEUTRAL / v
             c = tuple(int(round(x * k)) for x in c)
         (kept if ok else dropped).append(tuple(c))
+    return kept, dropped
+
+
+if __name__ == '__main__':
+    raw, out = sys.argv[1:3]
+    want = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+    target_h = elias_height()
+    left, right, gap = split(Image.open(raw).convert('RGBA'))
+    ref = left.crop(X.solid_alpha_bbox(left))
+    el = right.crop(X.solid_alpha_bbox(right))
+    p = ref.height / target_h
+    drawn = el.height / p / target_h                   # elite height in Elias heights, as drawn
+    if want:
+        p = el.height / (want * target_h)
+    snap = regrid(el, (p, p))
+    a, f, m, glow, green, painted = colours(snap, LIGHT_MAX_PX if ES.SC == 1 else int(round(LIGHT_MAX_PX * ES.SC ** 2)))
+    base = [c for c in hound_palette() if c not in GLOWS]
+    # the rest: hound colours + allowed new materials
+    rest = m & ~glow
+    rgb = f[rest]
+    if ES.SC == 1:
+        kept, dropped = extra_colours(rgb, base)
+    else:                                              # the 2026-10-15 colours: picked at the 2026-10-15 pitch
+        q = el.height / (want * PALETTE_ELIAS_H) if want else ref.height / PALETTE_ELIAS_H
+        _, f0, m0, glow0, _, _ = colours(regrid(el, (q, q)), LIGHT_MAX_PX)
+        kept, dropped = extra_colours(f0[m0 & ~glow0], base)
     f[rest] = nearest(rgb, base + kept)
     a[..., :3] = np.clip(f, 0, 255).astype(np.uint8)
     final = apply(Image.fromarray(a, 'RGBA').copy(), sorted({tuple(c) for c in a[m][:, :3].tolist()}))

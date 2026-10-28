@@ -1,15 +1,19 @@
 # 巡犬变体 · 侦查犬、重装犬、电弧犬、炮犬
 
+**2026-10-26 起是跟 Elias 120 像素配套的版本**：巡犬 65 像素，放在 1280×720 世界画布上，节点缩放 1。外观和颜色与 10-15 确认的一样，只是像素更细。
+
 和巡犬同一副骨架，只换挂载和外壳，四个变体都基于概念图 B2（`../design/concepts/concept_hound_variants_b2.png`）。**目前每个变体只有一张待机帧，2026-10-15 主程已确认，还没有动画。**
 
 ## 待机帧
 
 | 变体 | 文件 | 身高 | 设计要点 | 弱点 |
 |---|---|---|---|---|
-| 侦查犬 scout | `godot/sprites/enemy_hound_scout_idle.png` | 47 px（1.0× 巡犬） | 没有装甲，骨架外露，腿很细；背着烟雾罐；最快 | 全身，一击就碎 |
-| 重装犬 bulwark | `godot/sprites/enemy_hound_bulwark_idle.png` | 64 px（1.36×） | 装甲挡路型：正面盾板带琥珀黑警示条纹，肩甲厚；攻击是带击退的盾撞。**从正面打它完全无效** | 屁股上的散热箱，有三道琥珀散热缝，全身只有这里打得动 |
-| 电弧犬 arc | `godot/sprites/enemy_hound_arc_idle.png` | 50 px（1.06×，线圈高出耳朵） | 背上两个铜线圈，中间是白到琥珀的电弧，不用蓝色；打中会麻痹，死后留下 5 s 电弧区 | 未定 |
-| 炮犬 gun | `godot/sprites/enemy_hound_gun_idle.png` | 47 px（1.0×） | **纯远程**：背上发射器，单管朝前，后面是带条纹的弹鼓；站定后连射 | 每轮连射后的装填间隙 |
+| 侦查犬 scout | `godot/sprites/enemy_hound_scout_idle.png` | 65 px（1.0× 巡犬） | 没有装甲，骨架外露，腿很细；背着烟雾罐；最快 | 全身，一击就碎 |
+| 重装犬 bulwark | `godot/sprites/enemy_hound_bulwark_idle.png` | 89 px（1.37×） | 装甲挡路型：正面盾板带琥珀黑警示条纹，肩甲厚；攻击是带击退的盾撞。**从正面打它完全无效** | 屁股上的散热箱，有三道琥珀散热缝，全身只有这里打得动 |
+| 电弧犬 arc | `godot/sprites/enemy_hound_arc_idle.png` | 68 px（1.05×，线圈高出耳朵） | 背上两个铜线圈，中间是白到琥珀的电弧，不用蓝色；打中会麻痹，死后留下 5 s 电弧区 | 未定 |
+| 炮犬 gun | `godot/sprites/enemy_hound_gun_idle.png` | 65 px（1.0×） | **纯远程**：背上发射器，单管朝前，后面是带条纹的弹鼓；站定后连射 | 每轮连射后的装填间隙 |
+
+**四个变体的动画（2026-10-27）分别在 [`../scout/`](../scout/readme_zh_cn.md)、[`../bulwark/`](../bulwark/readme_zh_cn.md)、[`../arc/`](../arc/readme_zh_cn.md)、[`../gun/`](../gun/readme_zh_cn.md)**，这里的待机帧仍是它们的来源（每个动画文件夹的 `rebuild_*.sh` 都读 `source/out_cands/`）。
 
 ## 战斗规则
 
@@ -31,7 +35,7 @@
 
 `godot/manifest.json` 里每个变体都有 `role`、`attack`、`weak_point`、`rules` 四个字段，内容就是上面这些规则。
 
-`godot/manifest.json` 还记了每个变体的帧尺寸、轴心（爪子中线和地面的交点）、身高比例、色数和弱点。这些图和巡犬一样朝左，按 ×2 显示，纹理过滤用 Nearest。
+`godot/manifest.json` 还记了每个变体的帧尺寸、轴心（爪子中线和地面的交点）、身高比例、色数和弱点。这些图和巡犬一样朝左，放在 1280×720 世界画布上（节点缩放 1），纹理过滤用 Nearest。
 
 ## 预览
 

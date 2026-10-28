@@ -3,24 +3,38 @@
   "family": "hound variants",
   "base": "hound",
   "status": "idle frames confirmed by the lead 2026-10-15; no animation yet",
-  "display_scale": 2,
+  "display_scale": 1,
+  "world_canvas": {
+    "size": [
+      1280,
+      720
+    ],
+    "art_px_per_canvas_px": 1,
+    "note": "node scale 1; the lead's 2026-10-26 look-dev pass"
+  },
+  "scaled_from": {
+    "elias_art_height_px": 88,
+    "elias_art_height_px_now": 120,
+    "factor": 1.3636,
+    "note": "the 2026-10-15 set re-sampled from the same generations at this factor, same colours and ticks; ELIAS_BH unset rebuilds the 2026-10-15 set"
+  },
   "texture_filter": "nearest",
   "facing": "left (mirror for right)",
-  "base_art_height_px": 47,
+  "base_art_height_px": 65,
   "variants": {
     "scout": {
       "idle": "sprites/enemy_hound_scout_idle.png",
       "frame_size": [
-        74,
-        50
+        99,
+        68
       ],
       "pivot": [
-        40,
-        49
+        53,
+        67
       ],
-      "art_height_px": 47,
+      "art_height_px": 65,
       "height_vs_base": 1.0,
-      "colours": 29,
+      "colours": 30,
       "role": "skirmisher",
       "attack": "fast melee harassment; drops a smoke canister that blocks sight",
       "weak_point": "everything: no shell, one hit breaks it",
@@ -32,15 +46,15 @@
     "bulwark": {
       "idle": "sprites/enemy_hound_bulwark_idle.png",
       "frame_size": [
-        93,
-        67
+        126,
+        92
       ],
       "pivot": [
-        43,
-        66
+        58,
+        91
       ],
-      "art_height_px": 64,
-      "height_vs_base": 1.36,
+      "art_height_px": 89,
+      "height_vs_base": 1.37,
       "colours": 38,
       "role": "armoured blocker",
       "attack": "shield bash that knocks back",
@@ -55,15 +69,15 @@
     "arc": {
       "idle": "sprites/enemy_hound_arc_idle.png",
       "frame_size": [
-        92,
-        53
+        124,
+        71
       ],
       "pivot": [
-        46,
-        52
+        64,
+        70
       ],
-      "art_height_px": 50,
-      "height_vs_base": 1.06,
+      "art_height_px": 68,
+      "height_vs_base": 1.05,
       "colours": 37,
       "role": "disruptor",
       "attack": "hits stun; leaves a 5 s arc field where it dies",
@@ -75,14 +89,14 @@
     "gun": {
       "idle": "sprites/enemy_hound_gun_idle.png",
       "frame_size": [
-        92,
-        50
+        124,
+        68
       ],
       "pivot": [
-        46,
-        49
+        63,
+        67
       ],
-      "art_height_px": 47,
+      "art_height_px": 65,
       "height_vs_base": 1.0,
       "colours": 29,
       "role": "ranged",

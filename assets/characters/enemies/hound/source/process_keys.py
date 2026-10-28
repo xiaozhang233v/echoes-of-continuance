@@ -3,6 +3,9 @@ lock one shared palette, unify the outline, and build a key strip next to Elias.
 
 usage: TARGET=48 python process_keys.py IDLE.png WINDUP.png POUNCE.png WHIFF.png OUT_DIR
 (run with the sprite-gen venv python: it imports sprite_gen.frames.extract)
+PALETTE_TARGET=48 with another TARGET (65 for the 120 px Elias): the 30 colours are picked on the set snapped at
+PALETTE_TARGET and then put on the TARGET set, so the colours stay the 2026-10-15 ones and palette_fix.json, which
+maps those exact colours, still applies.
 """
 import os
 import sys
@@ -119,22 +122,33 @@ if __name__ == '__main__':
             note = f'-> regridded at pitch {newp[0]:.2f} to match idle body area, now {frames[i][2].size}, area ratio {(area(frames[i][2]) / a0) ** 0.5:.2f}'
         print(f'{name:7s} {fn:22s} pitch {pitch} ({src}) native {size} body-scale vs idle {ratio:.2f} {note}')
     target = int(os.environ.get('TARGET', '0'))
+    pal_target = int(os.environ.get('PALETTE_TARGET', '0')) or target
+    pal_snaps = None
+    if pal_target and pal_target != target:
+        k = frames[0][2].height / pal_target
+        pal_snaps = [regrid(f[0], (f[1][0] * k, f[1][1] * k)) for f in frames]
+        print('palette picked at idle', pal_snaps[0].size)
     if target:
         k = frames[0][2].height / target
         for f in frames:
             f[2] = regrid(f[0], (f[1][0] * k, f[1][1] * k))
         print('scaled set by', round(1 / k, 3), '-> idle', frames[0][2].size, [f[2].size for f in frames[1:]])
     snaps = [f[2] for f in frames]
-    pal = shared_palette(snaps, 30)
+    pal = shared_palette(pal_snaps or snaps, 30)
     finals = [apply(s, pal) for s in snaps]
     for name, f in zip(NAMES, finals):
         f.save(os.path.join(out_dir, f'enemy_hound_{name}.png'))
     print('palette', len(pal) + 1, 'colours incl. outline')
 
     # key strip next to Elias, Present-ish ground, x3
-    el = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'elias_final', 'godot', 'sprites', 'char_elias_idle_armed.png')).convert('RGBA').crop((0, 0, 170, 99))
+    import enemy_scale as ES
+    try:
+        el = ES.elias_idle()
+    except (SystemExit, OSError) as e:                 # no Elias export at this scale: skip this out/ preview
+        print('no strip next to Elias:', e)
+        sys.exit(0)
     el = el.crop(el.getbbox())
-    lifts = {'pounce': 22}
+    lifts = {'pounce': ES.sci(22)}
     gap = 16
     W = gap + el.width + sum(f.width + gap for f in finals) + gap
     H = max(el.height, max(f.height + lifts.get(n, 0) for n, f in zip(NAMES, finals))) + 16

@@ -7,3 +7,5 @@ fx_rows/frames/
 *.log
 .sprite-gen.lock
 .frames.sg-staging/
+rows_extra/frames/
+.*.sg-rwlock

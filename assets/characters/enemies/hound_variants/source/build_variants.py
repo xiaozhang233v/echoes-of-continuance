@@ -13,7 +13,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOUND = os.path.join(HERE, '..', '..', 'hound')
-ELIAS = os.path.join(HERE, '..', '..', '..', 'elias_final', 'godot', 'sprites', 'char_elias_idle_armed.png')
+sys.path.insert(0, os.path.join(HOUND, 'source'))
+import enemy_scale as ES  # noqa: E402  ELIAS_BH / ELIAS_GODOT: the scale and the Elias export to measure against
 NAMES = {'scout': '侦查犬', 'bulwark': '重装犬', 'arc': '电弧犬', 'gun': '炮犬'}
 
 
@@ -37,6 +38,8 @@ if __name__ == '__main__':
     man = {'schema': 'echoes-enemy-sprites/2', 'family': 'hound variants', 'base': 'hound',
            'status': 'idle frames confirmed by the lead 2026-10-15; no animation yet', 'display_scale': 2, 'texture_filter': 'nearest',
            'facing': 'left (mirror for right)', 'base_art_height_px': hm['art_height_px'], 'variants': {}}
+    if ES.SC != 1:
+        man = ES.for_world_canvas(man)
     sprites = {}
     for v, p in picks.items():
         im = crop(Image.open(os.path.join(cands, f"{v}_{p['candidate']}.png")).convert('RGBA'))
@@ -59,7 +62,7 @@ if __name__ == '__main__':
         f.write('\n')
 
     # lineup at game scale: Elias, base hound, the four variants, Present-ish ground, x3
-    el = crop(Image.open(ELIAS).convert('RGBA').crop((0, 0, 170, 99)))
+    el = crop(ES.elias_idle())
     W0, H0 = hm['frame_size']
     base = crop(Image.open(os.path.join(HOUND, 'godot', 'sprites', 'enemy_hound_idle.png')).convert('RGBA').crop((0, 0, W0, H0)))
     row = [('Elias', el), ('巡犬', base)] + [(NAMES[v], sprites[v]) for v in picks]

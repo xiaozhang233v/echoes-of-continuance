@@ -1,11 +1,13 @@
 """Assemble the hound clips: key poses + in-betweens + small procedural variants, timing, Godot strips,
 manifest and preview GIFs.
 
-usage: python build_clips.py KEYS_DIR TWEENS_DIR GODOT_DIR PREVIEW_DIR [ROWS_DIR FX_DIR]
+usage: python build_clips.py KEYS_DIR TWEENS_DIR GODOT_DIR PREVIEW_DIR [ROWS_DIR FX_DIR [EXTRA_DIR]]
 KEYS_DIR   colour-fixed key poses (out_fixed/enemy_hound_<pose>.png)
 TWEENS_DIR processed in-betweens (out_tweens/tw_<name>.png)
 ROWS_DIR   processed row frames (out_rows/run_N.png, hurt_N.png, death_N.png)
 FX_DIR     processed explosion frames (out_fx/explode_N.png)
+EXTRA_DIR  processed 2026-10-27 rows (out_rows_extra/prowl_N.png, pin_N.png): prowl, pin, dormant, wake,
+           stagger and shocked, timing locked by the lead on 2026-10-27 (only drawn for the 120 px Elias scale)
 
 Timing is in ticks at 60 per second, the same clock as Elias's manifest. The attack set (idle, windup,
 pounce, whiff, recover) and run, hurt and death were all locked by the lead on 2026-10-15.
@@ -16,6 +18,8 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+import enemy_scale as ES   # ELIAS_BH: art-px lengths below are at the 2026-10-15 scale (Elias 88) and scale with it
 
 OUTLINE = (0x18, 0x16, 0x15)
 GLOW_UP = {(0xe6, 0xaf, 0x0e): (0xf0, 0xd2, 0x7b), (0xf0, 0xd2, 0x7b): (0xfd, 0xfb, 0xf7),
@@ -57,9 +61,27 @@ ROW_CLIPS = {
                            'note': 'radius and damage belong to the combat design and are not set yet'},
                           {'type': 'despawn', 'tick': 192}]),
 }
+# 2026-10-27 batch 1 (clip list, ticks and previews approved by the lead): the hound's side of the interactions
+EXTRA_CLIPS = {
+    'prowl': dict(loop=True, frames=[(f'prowl_{i}', 6, 'move') for i in range(1, 7)],
+                  events=[{'type': 'footstep', 'tick': 0, 'feet': 'hind'}, {'type': 'footstep', 'tick': 18, 'feet': 'front'}]),
+    'pin': dict(loop=True, frames=[('pin_press', 36, 'hold'), ('pin_bite', 12, 'active'), ('pin_press', 12, 'hold')],
+                events=[{'type': 'pin_bite', 'tick': 36, 'note': 'the engine deals pin damage once a second; this is the bite to sync it to'}],
+                elias_offset_art_px=[37, 0],
+                note='plays over Elias\'s pinned clip: hound pivot 37 art px in front of his pivot (Elias facing right, hound left)'),
+    'stagger': dict(next='idle', frames=[('hurt_1', 6, 'recovery'), ('hurt_2', 12, 'recovery')], events=[]),
+    'dormant': dict(loop=True, frames=[('dormant', 60, 'hold')], events=[]),
+    'wake': dict(next='idle', frames=[('dormant', 8, 'hold'), ('dormant_lit', 8, 'startup'), ('tw_rise1', 10, 'recovery'),
+                                      ('tw_rise2', 10, 'recovery')],
+                 events=[{'type': 'flash_amber', 'tick': 8, 'ticks': 8}]),
+    'shocked': dict(next='recover', frames=[(f'shock_{i % 6 + 1}', 3, 'recovery') for i in range(30)],
+                    events=[{'type': 'weak_point', 'tick': 0, 'ticks': 90, 'part': 'flank_battery'}]),
+}
+WAKE = {(0x5e, 0x3a, 0x12): (0xdc, 0x6a, 0x07), (0x8a, 0x54, 0x18): (0xe6, 0xaf, 0x0e)}   # dimmed visor steps back to lit
 VERT_FROM = {'run_3': ('run_2', 'run_4')}
 GROUNDED = {'idle', 'idle_sink', 'tw_idle_windup', 'windup', 'windup_flare', 'whiff', 'whiff_sputter',
-            'tw_rise1', 'tw_rise2', 'hurt_2', 'death_1'}
+            'tw_rise1', 'tw_rise2', 'hurt_2', 'death_1',
+            'pin_press', 'pin_bite', 'dormant', 'dormant_lit'} | {f'shock_{i}' for i in range(1, 7)}
 
 
 def load(path):
@@ -76,7 +98,7 @@ def recolour(a, table, mask=None):
     return out
 
 
-def sink(a, rows=1, cut_frac=0.55):
+def sink(a, rows=ES.sci(1), cut_frac=0.55):
     """Body sinks `rows` px onto the legs: everything above the belly line moves down."""
     ys = np.nonzero(a[..., 3] > 0)[0]
     top, bot = ys.min(), ys.max()
@@ -97,7 +119,25 @@ def left_glow_component(a):
     if not glow.any():
         return glow
     xs = np.nonzero(glow)[1]
-    return glow & (np.arange(a.shape[1])[None, :] < xs.min() + 8)
+    return glow & (np.arange(a.shape[1])[None, :] < xs.min() + ES.sci(8))
+
+
+def shock(a, seed, jolt):
+    """The whiff pose with amber-white electric arcs crawling over the body (no blue: amber is the only glow), drawn
+    inside its own box. Arcs are 1 px jagged paths between two body pixels, a white-hot core with amber ends."""
+    rng = np.random.default_rng(seed)
+    out = a.copy()
+    ys, xs = np.nonzero(a[..., 3] > 0)
+    for _ in range(3):
+        i, j = rng.integers(len(xs), size=2)
+        (x0, y0), (x1, y1) = (xs[i], ys[i]), (xs[j], ys[j])
+        n = max(abs(x1 - x0), abs(y1 - y0), 1)
+        for k in range(n + 1):
+            x = int(round(x0 + (x1 - x0) * k / n)); y = int(round(y0 + (y1 - y0) * k / n + rng.integers(-2, 3)))
+            if 0 <= y < a.shape[0] and 0 <= x < a.shape[1]:
+                core = 0.2 < k / n < 0.8
+                out[y, x] = (0xfd, 0xfb, 0xf7, 255) if core else (0xf0, 0xd2, 0x7b, 255)
+    return out
 
 
 def body_anchor(a, name):
@@ -135,13 +175,25 @@ if __name__ == '__main__':
         while os.path.exists(os.path.join(fx_dir, f'explode_{i}.png')):
             fx.append(load(os.path.join(fx_dir, f'explode_{i}.png')))
             i += 1
+    jolt = {}
+    if len(sys.argv) > 7:
+        extra_dir = sys.argv[7]
+        for i in range(1, 7):
+            d[f'prowl_{i}'] = load(os.path.join(extra_dir, f'prowl_{i}.png'))
+        for i, n in enumerate(('pin_press', 'pin_bite', 'dormant'), 1):
+            d[n] = load(os.path.join(extra_dir, f'pin_{i}.png'))
+        d['dormant_lit'] = recolour(recolour(d['dormant'], WAKE), GLOW_UP)
+        for i in range(6):                          # electrified water: the battery-exposed pose, arcs, a 1 px jolt
+            d[f'shock_{i + 1}'] = shock(d['whiff_sputter' if i % 2 else 'whiff'], 27 + i, i % 2)
+            jolt[f'shock_{i + 1}'] = i % 2
+        clips.update(EXTRA_CLIPS)
     # crop, anchor, shared canvas
     crops, anchors = {}, {}
     for n, a in d.items():
         ys, xs = np.nonzero(a[..., 3] > 0)
         c = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
         crops[n] = c
-        anchors[n] = body_anchor(c, n)[0]
+        anchors[n] = body_anchor(c, n)[0] - jolt.get(n, 0)
     left = max(anchors[n] for n in crops)
     right = max(crops[n].shape[1] - anchors[n] for n in crops)
     H = max(c.shape[0] for c in crops.values()) + 3
@@ -159,7 +211,7 @@ if __name__ == '__main__':
     # mean torso height of the grounded frames either side of them
     for n, (a, b) in VERT_FROM.items():
         if n in crops:
-            want = (tops[a] + torso_y(crops[a]) + tops[b] + torso_y(crops[b])) / 2 - 1
+            want = (tops[a] + torso_y(crops[a]) + tops[b] + torso_y(crops[b])) / 2 - ES.sci(1)
             tops[n] = int(round(want - torso_y(crops[n])))
     for n, c in crops.items():
         cv = np.zeros((H, W, 4), np.uint8)
@@ -179,10 +231,13 @@ if __name__ == '__main__':
         'facing': 'left (mirror for right)',
         'frame_size': [W, H],
         'pivot': [px, py],
-        'timing_status': {'locked_2026-10-15': [c for c in LOCKED if c in clips]},
+        'timing_status': {'locked_2026-10-15': [c for c in LOCKED if c in clips],
+                          **({'locked_2026-10-27': [c for c in EXTRA_CLIPS if c in clips]} if 'prowl' in clips else {})},
         'clips': {},
         'source': 'assets/characters/enemies/hound/source (see readme_zh_cn.md)',
     }
+    if ES.SC != 1:
+        manifest = ES.for_world_canvas(manifest)
     colours = set()
     for clip, spec in clips.items():
         strip = np.concatenate([canvases[f] for f, _, _ in spec['frames']], axis=1)
@@ -200,6 +255,9 @@ if __name__ == '__main__':
             entry['next'] = spec['next']
         if spec.get('hold_last'):
             entry['hold_last'] = True
+        for k in ('note', 'elias_offset_art_px'):
+            if k in spec:
+                entry[k] = spec[k]
         manifest['clips'][clip] = entry
     manifest['palette_colours'] = len(colours)
     fx_canvases = []
@@ -249,10 +307,10 @@ if __name__ == '__main__':
     for f, t, _ in CLIPS['windup']['frames']:
         seq.append((f, t, 0, 0))
     seq.append(('tw_launch', 3, 0, 0))
-    air, speed = 26, 300 / 60
+    air, speed = 26, ES.sc(300) / 60
     for i in range(1, air + 1, 2):
         x = -speed * i
-        y = -4 * 22 * (i / air) * (1 - i / air)
+        y = -4 * ES.sc(22) * (i / air) * (1 - i / air)
         seq.append(('pounce', 2, x, y))
     land_x = -speed * air
     for f, t, _ in CLIPS['whiff']['frames'] + CLIPS['recover']['frames']:

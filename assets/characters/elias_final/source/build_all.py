@@ -1,4 +1,5 @@
 """Elias v2: every motion as 88-art-px pixel art on one palette, timed (60 Hz), with root motion and VFX.
+ELIAS_BH=120 (pix_rows.py): the same at 120 art px, written to out_<set>_bh120/.
 
 Inputs: sprite-gen extracted rows (v2_stowed, v2_armed, run_attacks), the S1 / key A stills.
 Outputs (out/): <action>.gif (x3, game speed), <action>_sheet.png + actions.json (for the board),
@@ -17,12 +18,12 @@ SET = os.environ.get('ELIAS_SET', 'v6')                # v6 = exported set; v7 =
                                                         # v9 = v8 pixels + designed upper-body bob and a head riding it (runbody.py);
                                                         # v10 = v9 + shoulder and upper-arm pass (armfix.py)
                                                         # final = v6 look, run in-betweened to 48 drawings (inbetween_final.py)
-OUT = HERE / ('out' if SET == 'v6' else f'out_{SET}'); (OUT / 'frames').mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(HERE))
-import pix_rows as PR                                   # head_scale, down, pixel, cyan_mask
+import pix_rows as PR                                   # head_scale, down, pixel, cyan_mask; ELIAS_BH (BH, SC, sc, sci)
+OUT = HERE / (('out' if SET == 'v6' else f'out_{SET}') + PR.SUFFIX); (OUT / 'frames').mkdir(parents=True, exist_ok=True)
 
-K = 1306 / 86
-BH = 88
+K = PR.K
+BH = PR.BH
 ROWS = {  # state -> run dir
     'run16': 'v6_run', 'run': 'v6_run', 'run_start': 'v2_stowed', 'run_stop': 'v2_stowed', 'turn': 'v2_stowed',
     'crouch': 'v2_stowed', 'slide': 'v2_stowed', 'jump': 'v2_stowed', 'double_jump': 'v2_stowed',
@@ -32,6 +33,7 @@ ROWS = {  # state -> run dir
     'thrust3': 'run_attacks', 'air_slash': 'run_attacks', 'plunge': 'run_attacks'}
 if SET in ('v7', 'v8', 'v9', 'v10'): ROWS['run24'] = 'v7_run'
 if SET == 'final': ROWS['run48'] = 'final_run'
+if SET == 'final' and PR.SC != 1: ROWS['pinned'] = 'final_pin/rows'   # 2026-10-27 reactions row, 120 px set only
 STILLS = {'idle': (DESIGN / 'identity' / 'S1_idle_cut.png', 0.99), 'armed': (None, 1.0)}
 
 # ---------------------------------------------------------------- pixel drawings
@@ -79,9 +81,12 @@ def pixelate_all():
     for k, (fr, sc) in still_frames().items():
         frames[k], scales[k] = fr, sc
     downs = {s: [PR.down(f, 1 / (scales[s] * K)) for f in frames[s]] for s in frames}
-    pal_rows = [v for s, v in downs.items() if not (SET == 'final' and s == 'run48')]   # final keeps the v6 palette exactly
-    stack = np.concatenate([np.clip(d[1], 0, 255)[d[0] > .5] for v in pal_rows for d in v])[None].astype(np.uint8)
-    pal = Image.fromarray(stack).quantize(colors=29, method=Image.Quantize.MEDIANCUT)
+    if PR.SC == 1:
+        pal_rows = [v for s, v in downs.items() if not (SET == 'final' and s in ('run48', 'pinned'))]   # final keeps the v6 palette exactly
+        stack = np.concatenate([np.clip(d[1], 0, 255)[d[0] > .5] for v in pal_rows for d in v])[None].astype(np.uint8)
+        pal = Image.fromarray(stack).quantize(colors=29, method=Image.Quantize.MEDIANCUT)
+    else:                                                # other heights: the same 29 colours (the 88 median cut, saved)
+        pal = Image.open(HERE / 'final_air' / 'pal_v6.png')
     meta = {}
     for s, v in downs.items():
         meta[s] = []
@@ -97,10 +102,22 @@ def pixelate_all():
             Image.fromarray(crop).save(OUT / 'frames' / f'{s}_{i}.png')
             meta[s].append({'w': int(x1 - x0), 'h': int(y1 - y0), 'ax': round(ax, 1)})
     json.dump({'scales': scales, 'frames': meta}, open(OUT / 'frames' / 'meta.json', 'w'), indent=1)
-    if SET == 'final':                                   # the in-between drawings, pixelated once from final_tweens/hires
+    if SET == 'final' and PR.SC == 1:                    # the in-between drawings, pixelated once from final_tweens/hires
         import shutil
         for f in (HERE / 'final_tweens' / 'px').glob('tw_*.png'): shutil.copy(f, OUT / 'frames' / f.name)
+    elif SET == 'final':
+        pixelate_tweens(pal)
     return meta
+
+
+def pixelate_tweens(pal):
+    """final_tweens/px/ at another body height: each high-res in-between back on its working canvas (hires/crops.json),
+    then the same pixelation at its pair's scale. At 88 this reproduces final_tweens/px/ exactly (checked 2026-10-26)."""
+    hi = HERE / 'final_tweens' / 'hires'
+    for k, c in json.load(open(hi / 'crops.json')).items():
+        cv = Image.new('RGBA', tuple(c['canvas'])); cv.paste(Image.open(hi / f'{k}.png').convert('RGBA'), (c['x'], c['y']))
+        p = PR.pixel(*PR.down(np.asarray(cv), 1 / (c['scale'] * K)), pal); ys, xs = np.nonzero(p[..., 3])
+        Image.fromarray(p[ys.min():ys.max() + 1, xs.min():xs.max() + 1]).save(OUT / 'frames' / f'{k}.png')
 
 
 def breathe(state, n, cfg):
@@ -108,7 +125,7 @@ def breathe(state, n, cfg):
     code = (
         "import sys, json; from PIL import Image; from sprite_gen.effects.breathe import bake_breathe_sequence\n"
         f"src = Image.open(r'{OUT / 'frames' / (state + '_0.png')}').convert('RGBA')\n"
-        f"pad = Image.new('RGBA', (src.width + 8, src.height + 8)); pad.paste(src, (4, 8))\n"
+        f"pad = Image.new('RGBA', (src.width + {PR.sci(8)}, src.height + {PR.sci(8)})); pad.paste(src, ({PR.sci(4)}, {PR.sci(8)}))\n"
         f"out, ph = bake_breathe_sequence([pad] * {n}, json.loads('{json.dumps(cfg)}'))\n"
         f"[im.save(r'{OUT / 'frames'}' + '/' + '{state}_b%02d.png' % i) for i, im in enumerate(out)]\n"
         "print(len(out), [round(p, 3) for p in ph])\n")
@@ -120,7 +137,8 @@ def breathe(state, n, cfg):
 # ---------------------------------------------------------------- VFX (art px, stage coords)
 WHITE, MINT, TEAL = (255, 255, 255, 255), (191, 243, 234, 255), (95, 201, 192, 255)
 BONE, DUST, CYAN, CYAN_D = (234, 227, 210, 255), (176, 166, 148, 255), (120, 236, 255, 255), (46, 170, 200, 255)
-SW, SH, GROUND = 256, 236, 220
+SW, SH, GROUND = PR.sci(256), PR.sci(236), PR.sci(220)   # lengths below are art px at 88, scaled by PR.sc / PR.sci;
+                                                           # 1-px rims, outlines and dither patterns stay 1 px
 
 
 def put(img, x, y, c):
@@ -157,8 +175,8 @@ def crescent(layer, C, r0, r1, a0, a1, thick, level, ry_k=1.0):
 def sparks(layer, P, k, n=6, seed=0):
     for i in range(n):
         a = (i / n) * 2 * np.pi + seed
-        for j in range(2 + (i % 2)):
-            r = 3 + k * 3 + j
+        for j in range(PR.sci(2 + (i % 2))):
+            r = PR.sc(3 + k * 3) + j
             put(layer, P[0] + np.cos(a) * r, P[1] - np.sin(a) * r, WHITE if j == 0 else MINT)
 
 
@@ -176,9 +194,9 @@ def puff(layer, x, y, k, life=12, spread=1.0, n=3, up=True):
     if k >= life: return
     for s in (-1, 1):
         for p in range(n):
-            cx = x + s * (3 + p * 5 + k * (1.0 + 0.5 * p) * spread)
-            cy = y - 1 - p * 0.8 - (k * 0.3 * (p + 1) if up else 0)
-            r = (2.6 - p * 0.4) * (1 - k / life) + 0.6
+            cx = x + s * PR.sc(3 + p * 5 + k * (1.0 + 0.5 * p) * spread)
+            cy = y - PR.sc(1) - PR.sc(p * 0.8) - PR.sc(k * 0.3 * (p + 1) if up else 0)
+            r = PR.sc((2.6 - p * 0.4) * (1 - k / life) + 0.6)
             disc(layer, cx, cy, r, BONE if k < life * 0.6 else DUST, DUST)
 
 
@@ -266,7 +284,7 @@ def render(action):
             v = v0 + (v1 - v0) * (k + 1) / T
             x += v / 2 / 60
         yv = st.get('y', 0); y = (yv(T) if callable(yv) else yv) + lift
-        cam = x - action.get('cam_x', 96) if action.get('follow') else -action.get('cam_x', 96)
+        cam = x - action.get('cam_x', PR.sci(96)) if action.get('follow') else -action.get('cam_x', PR.sci(96))
         left = int(round(x - cam - ax)); top = int(round(GROUND - im.height - y))
         if st.get('shake'): top += st['shake']
         ctx = {'im': im, 'left': left, 'top': top, 'x': x - cam, 'y': y, 'cam': cam, 'tick': ticks_total, 'hist': hist, 'step': st}
@@ -323,7 +341,7 @@ def render_ticks(action):
         for k in range(T): x += (v0 + (v1 - v0) * (k + 1) / T) / 2 / 60; xs.append(x)
         yv = st.get('y', 0); y_end = (yv(T) if callable(yv) else yv)
         y0 = y_end if y_prev is None else y_prev
-        cam_of = (lambda xx: xx - action.get('cam_x', 96)) if action.get('follow') else (lambda xx: -action.get('cam_x', 96))
+        cam_of = (lambda xx: xx - action.get('cam_x', PR.sci(96))) if action.get('follow') else (lambda xx: -action.get('cam_x', PR.sci(96)))
         cam = cam_of(x)
         ctx = {'im': im, 'left': int(round(x - cam - ax)), 'top': int(round(GROUND - im.height - y_end - lift)) + (st.get('shake') or 0),
                'x': x - cam, 'y': y_end + lift, 'cam': cam, 'tick': ticks_total, 'hist': hist, 'step': st}
@@ -378,3 +396,6 @@ if __name__ == '__main__':
         pixelate_all()
         breathe('idle', 12, {'depth': 0.035, 'breaths': 2, 'lag': 0.1})
         breathe('armed', 12, {'depth': 0.035, 'breaths': 2, 'lag': 0.1})
+        if SET == 'final' and PR.SC != 1:                # the 2026-10-14 air drawings at this height (88: final_air/px/)
+            subprocess.run([sys.executable, str(HERE / 'final_air' / 'air.py'), 'jump_1b', 'jump_3b', 'fall_long_0', 'fall_long_1'],
+                           check=True, cwd=HERE)

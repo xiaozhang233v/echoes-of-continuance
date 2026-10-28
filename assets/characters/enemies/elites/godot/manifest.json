@@ -3,24 +3,38 @@
   "family": "humanoid elites",
   "scale_reference": "Elias",
   "status": "idle frames, heights and combat rules confirmed by the lead 2026-10-15; no animation yet",
-  "display_scale": 2,
+  "display_scale": 1,
+  "world_canvas": {
+    "size": [
+      1280,
+      720
+    ],
+    "art_px_per_canvas_px": 1,
+    "note": "node scale 1; the lead's 2026-10-26 look-dev pass"
+  },
+  "scaled_from": {
+    "elias_art_height_px": 88,
+    "elias_art_height_px_now": 120,
+    "factor": 1.3636,
+    "note": "the 2026-10-15 set re-sampled from the same generations at this factor, same colours and ticks; ELIAS_BH unset rebuilds the 2026-10-15 set"
+  },
   "texture_filter": "nearest",
   "facing": "left (mirror for right)",
-  "elias_art_height_px": 87,
+  "elias_art_height_px": 119,
   "elites": {
     "handler": {
       "idle": "sprites/enemy_handler_idle.png",
       "frame_size": [
-        58,
-        101
+        76,
+        136
       ],
       "pivot": [
-        36,
-        100
+        47,
+        135
       ],
       "thread": "security",
-      "art_height_px": 98,
-      "height_vs_elias": 1.13,
+      "art_height_px": 133,
+      "height_vs_elias": 1.12,
       "colours": 40,
       "role": "pack commander",
       "attack": "short baton strike with a clear wind-up",
@@ -36,17 +50,17 @@
     "lineman": {
       "idle": "sprites/enemy_lineman_idle.png",
       "frame_size": [
-        101,
-        97
+        135,
+        132
       ],
       "pivot": [
-        49,
-        96
+        66,
+        131
       ],
       "thread": "energy",
-      "art_height_px": 94,
+      "art_height_px": 129,
       "height_vs_elias": 1.08,
-      "colours": 35,
+      "colours": 36,
       "role": "heavy bruiser",
       "attack": "hydraulic clamp grab; ground slam that sends a shockwave along the floor",
       "weak_point": "the cable spool on its back",
@@ -60,17 +74,17 @@
     "orderly": {
       "idle": "sprites/enemy_orderly_idle.png",
       "frame_size": [
-        52,
-        99
+        68,
+        134
       ],
       "pivot": [
-        32,
-        98
+        41,
+        133
       ],
       "thread": "medical",
-      "art_height_px": 96,
+      "art_height_px": 131,
       "height_vs_elias": 1.1,
-      "colours": 36,
+      "colours": 38,
       "role": "area denial",
       "attack": "decontamination mist that lingers a few seconds, drains health inside it and closes off routes",
       "weak_point": "its back tank, exposed only during a gap in its routine (for example while it swaps tanks)",
