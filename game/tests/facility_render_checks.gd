@@ -17,6 +17,7 @@ func inspect(at: Vector2, layer: int, outside_expected: bool) -> void:
 	world.current_layer = layer
 	world.player.current_layer = layer
 	world.camera.position.x = 320 if at.x >= 3120 else 0
+	world.update_camera_framing()
 	world.camera.force_update_scroll()
 	world.scenery.queue_redraw()
 	world.pressure.queue_redraw()
@@ -51,7 +52,7 @@ func run() -> void:
 	far.set_script(ExteriorProbe)
 	far.world = world
 	far.scroll_scale = Vector2(0.18,0.12)
-	for at in [Vector2(160,586),Vector2(820,586),Vector2(1990,586),Vector2(2350,586),Vector2(3340,586),Vector2(3990,406)]:
+	for at in [Vector2(world.CHECKPOINTS.pod.x,586),Vector2(world.Layout.WARD_END,586),Vector2(world.Layout.ANCHOR_POSITION.x,586),Vector2(160,586),Vector2(820,586),Vector2(1990,586),Vector2(2350,586),Vector2(3340,586),Vector2(3990,406)]:
 		for layer in 2: await inspect(at,layer,false)
 	await inspect(Vector2(5050,406),0,false)
 	await inspect(Vector2(5050,406),1,true)

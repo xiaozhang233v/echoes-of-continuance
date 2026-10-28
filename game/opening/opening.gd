@@ -24,6 +24,7 @@ var checkpoint_id := "pod"
 var save_path := "user://checkpoint.json"
 var carrier: Node2D
 var pressure: Node2D
+var stairs: Node2D
 var gate: StaticBody2D
 var hud: CanvasLayer
 var scenery: Node2D
@@ -37,7 +38,7 @@ var last_attack := false
 var last_dodge := false
 var last_push := false
 var pending_actions: Dictionary[StringName,float] = {}
-const CHECKPOINTS := {"pod":Vector2(160,575),"anchor":Vector2(720,575),"exit":Vector2(2860,575),"pressure":Vector2(3160,575)}
+const CHECKPOINTS := {"pod":Vector2(-2070,575),"anchor":Vector2(180,575),"exit":Vector2(2860,575),"pressure":Vector2(3160,575)}
 
 func _ready() -> void:
 	var verify_route := OS.get_cmdline_user_args().has("--verify-route")
@@ -54,22 +55,27 @@ func _ready() -> void:
 	player.position = CHECKPOINTS.pod
 	add_child(player)
 	player.died.connect(func(): death_timer = 0.65)
+	stairs = load("res://opening/service_stairs.gd").new()
+	stairs.name = "ServiceStairs"
+	add_child(stairs)
+	stairs.setup(self)
 	camera = Camera2D.new()
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	camera.position = Vector2(0,-175)
-	camera.limit_left = 0
+	camera.limit_left = int(Layout.START_X)
 	camera.limit_top = 0
 	camera.limit_right = 5200
 	camera.limit_bottom = 720
 	camera.position_smoothing_enabled = not testing
 	camera.position_smoothing_speed = 6.0
 	player.add_child(camera)
+	update_camera_framing()
 	scenery = load("res://opening/scenery.tscn").instantiate()
 	scenery.world = self
 	scenery.z_index = -10
 	add_child(scenery)
-	add_interactable("log",Vector2(270,580),0,"READ_RECORD")
-	add_interactable("anchor",Vector2(535,580),0,"TAKE_ANCHOR")
+	add_interactable("log",Layout.LOG_POSITION,0,"READ_RECORD")
+	add_interactable("anchor",Layout.ANCHOR_POSITION,0,"TAKE_ANCHOR")
 	add_interactable("circuit",Layout.CIRCUIT_POSITION,0,"RESTORE_CIRCUIT")
 	add_interactable("exit",Vector2(5090,400),0,"LEAVE_FACILITY")
 	var unit = load("res://opening/maintenance_unit.tscn").instantiate()
@@ -92,8 +98,13 @@ func _ready() -> void:
 	if verify_route:
 		add_child(load("res://verification.gd").new())
 
+func update_camera_framing() -> void:
+	var wide := smoothstep(-600,1100,player.position.x)
+	camera.zoom = Vector2.ONE * lerpf(2.0,1.0,wide)
+	camera.position.y = lerpf(-44,-140,wide)
+
 func configure_input() -> void:
-	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"dodge":[KEY_SHIFT],"push":[KEY_K],"pause":[KEY_ESCAPE],"toggle_objectives":[KEY_T]}
+	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"dodge":[KEY_SHIFT],"push":[KEY_K],"pause":[KEY_ESCAPE],"toggle_objectives":[KEY_T],"stairs_down":[KEY_S,KEY_DOWN]}
 	for action in bindings:
 		if InputMap.has_action(action):
 			continue
@@ -105,7 +116,7 @@ func configure_input() -> void:
 
 func build_world() -> void:
 	# One structural floor plan, with missing covers only in the damaged Present.
-	var left := 0.0
+	var left := Layout.START_X
 	for bay in Layout.FLOOR_BAYS:
 		var opening: Rect2 = bay.rect
 		create_floor(Rect2(left,610,opening.position.x - left,110),3)
@@ -124,7 +135,7 @@ func build_world() -> void:
 	create_slab(Layout.WEST_FALL,1,&"R-02")
 	create_slab(Layout.EAST_FALL,1,&"S-03")
 	create_slab(Layout.HATCH_FALL,1,&"H-01")
-	create_floor(Rect2(-40,0,40,900),3)
+	create_floor(Rect2(Layout.START_X - 40,0,40,900),3)
 	create_floor(Rect2(5200,-200,40,1100),3)
 	gate = create_floor(Rect2(3050,320,28,290),1)
 	gate.set_meta("gate",true)
@@ -193,9 +204,11 @@ func add_interactable(id: StringName, at: Vector2, layer: int, prompt: StringNam
 
 func _physics_process(delta: float) -> void:
 	elapsed += delta
+	stairs.advance()
+	update_camera_framing()
 	pressure.advance(delta)
 	carrier.advance(delta)
-	camera.position.x = move_toward(camera.position.x,320.0 if player.position.x >= 3120 else 0.0,600 * delta)
+	camera.position.x = move_toward(camera.position.x,320.0 if player.position.x >= 3120 and stairs.route == 0 else 0.0,600 * delta)
 	cooldown_remaining = maxf(0, cooldown_remaining - delta)
 	transition_flash = maxf(0, transition_flash - delta)
 	denied_flash = maxf(0, denied_flash - delta)
@@ -240,7 +253,7 @@ func _physics_process(delta: float) -> void:
 	if get_tree().paused:
 		return
 	resolve_player_attack()
-	if progress.anchor_acquired and checkpoint_id == "pod" and player.position.x > 630 and player.position.x < 850 and player.is_on_floor():
+	if progress.anchor_acquired and checkpoint_id == "pod" and player.position.x > Layout.ANCHOR_POSITION.x + 90 and player.position.x < Layout.WING_END and player.is_on_floor():
 		checkpoint_id = "anchor"
 		persist()
 	if progress.local_power_restored and player.position.x > 2800 and checkpoint_id in ["pod","anchor"] and player.is_on_floor():
@@ -252,7 +265,8 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(hud):
 		hud.set_status(player.health,current_layer,cooldown_remaining)
 		var target := nearest_interactable()
-		hud.set_prompt(pressure.prompt(target.interaction_id) if target and pressure.CONTROLS.has(target.interaction_id) else (tr(target.prompt_key) if target else ""))
+		var route_hint: String = stairs.prompt()
+		hud.set_prompt(route_hint if not route_hint.is_empty() else (pressure.prompt(target.interaction_id) if target and pressure.CONTROLS.has(target.interaction_id) else (tr(target.prompt_key) if target else "")),route_hint.is_empty())
 		hud.set_task_state(objective_state())
 		hud.set_transition(transition_flash / 0.2, denied_flash / 0.4)
 	queue_redraw()
@@ -264,7 +278,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		pause_game()
 		get_viewport().set_input_as_handled()
 	elif not get_tree().paused and not finished and player.health > 0:
-		for action in [&"interact",&"switch_layer",&"dodge",&"push",&"attack"]:
+		for action in [&"interact",&"switch_layer",&"dodge",&"push",&"attack",&"stairs_down"]:
 			if event.is_action_pressed(action):
 				if not pending_actions.has(action):
 					var axis := Input.get_axis("move_left","move_right")
@@ -296,7 +310,11 @@ func try_switch_layer() -> bool:
 	query.shape = probe
 	query.transform = collider.global_transform
 	query.collision_mask = 1 << target
-	query.exclude = [player.get_rid()]
+	# Shared one-way stairs permit head/body overlap from below in either era.
+	# They cannot become a new target-era obstruction when Q leaves them unchanged.
+	var excluded: Array[RID] = [player.get_rid()]
+	for body in stairs.solids: excluded.append(body.get_rid())
+	query.exclude = excluded
 	query.margin = 0.0
 	var hits := get_world_2d().direct_space_state.intersect_shape(query,4)
 	var target_rect := Rect2(player.position - Vector2(11.98,23.98),Vector2(23.96,47.96))
@@ -338,6 +356,8 @@ func nearest_interactable() -> Area2D:
 func has_line_of_sight(destination: Vector2) -> bool:
 	var ray := PhysicsRayQueryParameters2D.create(player.global_position,destination,1 << current_layer)
 	var ignored: Array[RID] = [player.get_rid()]
+	for body in player.get_collision_exceptions():
+		ignored.append(body.get_rid())
 	for unit in units:
 		if is_instance_valid(unit): ignored.append(unit.get_rid())
 	ray.exclude = ignored
@@ -390,6 +410,7 @@ func show_log(title: String, body: String) -> void:
 	if not testing:
 		pending_actions.clear()
 		player.synchronize_input()
+		stairs.synchronize_input()
 		hud.show_log(tr(title),tr(body))
 		get_tree().paused = true
 
@@ -478,6 +499,7 @@ func restore_checkpoint() -> void:
 	player.reset_physics_interpolation()
 	pressure.restore_state(pressure.snapshot())
 	carrier.reset()
+	stairs.reset()
 	camera.position.x = 320.0 if checkpoint_id == "pressure" else 0.0
 	player.velocity = Vector2.ZERO
 	player.discard_platform_motion = true
@@ -494,6 +516,7 @@ func restore_checkpoint() -> void:
 	player.coyote_remaining = 0
 	player.controls_enabled = true
 	player.synchronize_input()
+	stairs.synchronize_input()
 	last_interaction = Input.is_action_pressed("interact")
 	last_switch = Input.is_action_pressed("switch_layer")
 	last_attack = Input.is_action_pressed("attack")
@@ -502,6 +525,7 @@ func restore_checkpoint() -> void:
 	cooldown_remaining = 0
 	hud.reset_layer_switch_feedback()
 	hud.set_task_state(objective_state(),true)
+	update_camera_framing()
 	camera.reset_smoothing()
 	for unit in units:
 		unit.reset_unit()
@@ -518,6 +542,7 @@ func resume_game() -> void:
 	last_dodge = Input.is_action_pressed("dodge")
 	last_push = Input.is_action_pressed("push")
 	player.synchronize_input()
+	stairs.synchronize_input()
 	if get_tree().paused and Engine.is_in_physics_frame():
 		# Pausing after physics integration can leave a synced mover's callback queued.
 		# Reattach the same bodies before unpausing to clear that queue without moving them.
@@ -530,6 +555,7 @@ func resume_game() -> void:
 func pause_game() -> void:
 	pending_actions.clear()
 	player.synchronize_input()
+	stairs.synchronize_input()
 	hud.show_pause()
 	get_tree().paused = true
 

@@ -58,12 +58,12 @@ func test_player_movement() -> void:
 	check(p.velocity.y > before, "air input cannot double jump")
 	await frames(70)
 	check(p.is_on_floor(), "landing resolves on floor")
-	p.position = Vector2(40, 575)
+	p.position = Vector2(world.Layout.START_X + 40,575)
 	p.velocity = Vector2.ZERO
 	Input.action_press("move_left")
 	await frames(25)
 	Input.action_release("move_left")
-	print("Wall contact x=", p.position.x, "; player half-width=12"); check(p.position.x >= 11.9, "wall prevents leaving room")
+	print("Wall contact x=", p.position.x, "; player half-width=12"); check(p.position.x >= world.Layout.START_X + 11.9, "wall prevents leaving room")
 
 func finish() -> void:
 	if failures.is_empty():
@@ -138,7 +138,7 @@ func test_interactions() -> void:
 	p.collision_mask = 1
 	p.position = Vector2(350,586)
 	check(not world.interact(), "out-of-range interaction rejected")
-	p.position = Vector2(535,586)
+	p.position = Vector2(world.Layout.ANCHOR_POSITION.x,586)
 	check(world.interact(), "nearby anchor can be collected")
 	check(world.anchor_acquired, "anchor acquired state retained")
 	check(not world.interact(), "anchor cannot be awarded twice")

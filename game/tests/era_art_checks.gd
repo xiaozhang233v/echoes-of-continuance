@@ -37,12 +37,16 @@ func run() -> void:
 		world.camera.position_smoothing_enabled = false
 		for at in [Vector2(390,586),Vector2(1990,586),Vector2(3990,406)]:
 			world.player.position = at
+			world.player.reset_physics_interpolation()
 			world.camera.position.x = 320 if at.x > 3120 else 0
+			world.update_camera_framing()
 			world.camera.force_update_scroll()
+			for i in 2: await physics_frame
 			for i in 4: await process_frame
 			world.current_layer = 0
 			var projected: Vector2 = far.get_global_transform_with_canvas() * present[12].base
 			world.current_layer = 1
+			for i in 2: await physics_frame
 			for i in 4: await process_frame
 			check(projected.is_equal_approx(far.get_global_transform_with_canvas() * memory[12].base),"Q keeps building base on the same screen point at x=%d" % at.x)
 	world.current_layer = 0

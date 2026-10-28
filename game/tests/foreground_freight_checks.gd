@@ -40,7 +40,7 @@ func run() -> void:
 				continuous = continuous and absf(step + freight.SPEED / 60.0) < 0.02
 		previous = positions
 	check(continuous,"foreground cargo moves left at constant speed without dwell or reversal")
-	check(resets >= 3 and hidden_reset,"all cargo resets occur inside the opaque entry and exit housings")
+	check(resets >= 3 and hidden_reset,"all cargo resets occur beyond the visible observation frontage")
 	var before: float = freight.travel
 	paused = true
 	for i in 20: await process_frame

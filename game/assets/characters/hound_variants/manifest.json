@@ -1,0 +1,111 @@
+{
+  "schema": "echoes-enemy-sprites/2",
+  "family": "hound variants",
+  "base": "hound",
+  "status": "idle frames confirmed by the lead 2026-10-15; no animation yet",
+  "display_scale": 1,
+  "world_canvas": {
+    "size": [
+      1280,
+      720
+    ],
+    "art_px_per_canvas_px": 1,
+    "note": "node scale 1; the lead's 2026-10-26 look-dev pass"
+  },
+  "scaled_from": {
+    "elias_art_height_px": 88,
+    "elias_art_height_px_now": 120,
+    "factor": 1.3636,
+    "note": "the 2026-10-15 set re-sampled from the same generations at this factor, same colours and ticks; ELIAS_BH unset rebuilds the 2026-10-15 set"
+  },
+  "texture_filter": "nearest",
+  "facing": "left (mirror for right)",
+  "base_art_height_px": 65,
+  "variants": {
+    "scout": {
+      "idle": "sprites/enemy_hound_scout_idle.png",
+      "frame_size": [
+        99,
+        68
+      ],
+      "pivot": [
+        53,
+        67
+      ],
+      "art_height_px": 65,
+      "height_vs_base": 1.0,
+      "colours": 30,
+      "role": "skirmisher",
+      "attack": "fast melee harassment; drops a smoke canister that blocks sight",
+      "weak_point": "everything: no shell, one hit breaks it",
+      "rules": [
+        "fastest of the pack",
+        "fragile: any hit destroys it"
+      ]
+    },
+    "bulwark": {
+      "idle": "sprites/enemy_hound_bulwark_idle.png",
+      "frame_size": [
+        126,
+        92
+      ],
+      "pivot": [
+        58,
+        91
+      ],
+      "art_height_px": 89,
+      "height_vs_base": 1.37,
+      "colours": 38,
+      "role": "armoured blocker",
+      "attack": "shield bash that knocks back",
+      "weak_point": "rear heat-vent box, the only damageable part",
+      "rules": [
+        "every attack from the front does nothing: melee, push and pulse alike, and the push does not stagger or move it",
+        "it turns slowly, so there is a window to get behind it",
+        "ways behind it: jump over where the room allows, platforms above it, or a layer switch past it (it exists only in the Present)",
+        "later levels may kill it with a puzzle-driven level trap instead of combat"
+      ]
+    },
+    "arc": {
+      "idle": "sprites/enemy_hound_arc_idle.png",
+      "frame_size": [
+        124,
+        71
+      ],
+      "pivot": [
+        64,
+        70
+      ],
+      "art_height_px": 68,
+      "height_vs_base": 1.05,
+      "colours": 37,
+      "role": "disruptor",
+      "attack": "hits stun; leaves a 5 s arc field where it dies",
+      "weak_point": "not set",
+      "rules": [
+        "do not finish it in melee range"
+      ]
+    },
+    "gun": {
+      "idle": "sprites/enemy_hound_gun_idle.png",
+      "frame_size": [
+        124,
+        68
+      ],
+      "pivot": [
+        63,
+        67
+      ],
+      "art_height_px": 65,
+      "height_vs_base": 1.0,
+      "colours": 29,
+      "role": "ranged",
+      "attack": "plants its feet and fires bursts from the back launcher",
+      "weak_point": "the reload gap after each burst",
+      "rules": [
+        "ranged only: it never lunges, pounces or makes a contact attack",
+        "it keeps its distance: when Elias closes in it backs away to firing range instead of charging"
+      ]
+    }
+  }
+}

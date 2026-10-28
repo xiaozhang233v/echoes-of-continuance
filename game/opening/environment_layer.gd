@@ -1,4 +1,5 @@
 extends Node2D
+const MedicalWing = preload("res://opening/medical_wing_art.gd")
 ## Three decorative depth planes; collision and interactive props stay in world space.
 @export_enum("Deep interiors / distant city", "Fixed room shell", "Foreground") var plane := 0
 @export var scroll_scale := Vector2(0.18,0.12)
@@ -58,8 +59,8 @@ func glow_line(a: Vector2, b: Vector2, color: Color, width: float = 2) -> void:
 	draw_line(a,b,color,width)
 
 func skyline(memory: bool) -> void:
-	var high := Color("0b122d") if memory else Color("282a30")
-	var low := Color("25536a") if memory else Color("ae7857")
+	var high := Color("283d4a") if memory else Color("303a40")
+	var low := Color("6d858e") if memory else Color("887d70")
 	for stripe in 80:
 		var y := -220 + stripe * 16
 		draw_rect(Rect2(-1800,y,10000,16),high.lerp(low,clampf((y + 100.0) / 850.0,0,1)))
@@ -78,6 +79,9 @@ func skyline(memory: bool) -> void:
 			for window in 2: draw_rect(Rect2(hx + 5 + window * 9,333,4,6),Color("e0bb76"))
 		draw_line(Vector2(1840,319),Vector2(1909,319),Color("413b35"),2)
 		for bulb in 5: draw_rect(Rect2(1840 + bulb * 17,320,2,3),Color("cba868"))
+	# Light aerial haze softens distant detail; the existing wall mask still owns visibility.
+	var haze := Color("b4c0c0") if memory else Color("a39b8d")
+	draw_polygon(PackedVector2Array([Vector2(-1800,150),Vector2(8200,150),Vector2(8200,500),Vector2(-1800,500)]),PackedColorArray([Color(haze,0.015),Color(haze,0.015),Color(haze,0.16),Color(haze,0.16)]))
 	# Atmospheric bands separate the silhouettes from the building interior.
 	for band in 6:
 		draw_rect(Rect2(-1800,448 + band * 30,10000,31),Color(0.10,0.32,0.40,0.045) if memory else Color(0.66,0.46,0.30,0.075))
@@ -128,8 +132,9 @@ func city_building(lot: Dictionary, memory: bool) -> void:
 	var h: float = lot.height
 	var y := base - h
 	var distant: bool = lot.distant
-	var face := Color("25465a") if distant else Color("172f45")
-	if not memory: face = Color("6c5b4d") if distant else Color("49473b")
+	var face := Color("576d79") if distant else Color("354953")
+	if not memory: face = Color("666967") if distant else Color("454e51")
+	var materials: Texture2D = preload("res://assets/environment/facility-v7/materials-v027.png")
 	if h == 0:
 		# Keep the plot empty except for its original footing and a few reinforcing rods.
 		draw_rect(Rect2(x,base - 6,w,6),face)
@@ -142,13 +147,11 @@ func city_building(lot: Dictionary, memory: bool) -> void:
 		draw_rect(Rect2(x + 6,y + 10,w - 12,5),face.lightened(0.18))
 		for row in int((h - 34) / 22):
 			for col in int((w - 14) / 13):
-				var color := Color("467480") if distant else Color("57b6c4")
-				if (row + col * 3) % 5 == 0: color = Color("6f6295")
-				draw_rect(Rect2(x + 9 + col * 13,y + 26 + row * 22,5,8),Color(color,0.42 if distant else 0.68))
-		# Use the source as facade detail *inside* one shared building footprint.
-		var tex: Texture2D = CITY_FAR if distant else CITY
-		var sample := Rect2(40,78,70,46) if distant else Rect2(76,78,80,108)
-		draw_texture_rect_region(tex,Rect2(x + 8,base - minf(h - 30,156),w - 16,minf(h - 36,148)),sample,Color(0.7,0.9,1,0.32 if distant else 0.52))
+				if (row+col*3)%4 == 0: continue
+				var color := Color("82989f") if distant else Color("93b6bc")
+				draw_rect(Rect2(x + 9 + col * 13,y + 26 + row * 22,5,8),Color(color,0.20 if distant else 0.37))
+		# Muted material replaces the old pixel facade within its unchanged footprint.
+		draw_texture_rect_region(materials,Rect2(x + 8,base - minf(h - 30,156),w - 16,minf(h - 36,148)),Rect2(2,2,764,506),Color(0.64,0.74,0.78,0.12 if distant else 0.21))
 		if lot.kind == 2:
 			var center := Vector2(x + w / 2,y + 52)
 			draw_line(center + Vector2(-19,0),center + Vector2(19,0),Color("4b829e"),4)
@@ -169,9 +172,8 @@ func city_building(lot: Dictionary, memory: bool) -> void:
 			var dy := y + 43 + deck * 38
 			draw_rect(Rect2(x + 4,dy,w - 15,5),face.lightened(0.16))
 			for hole in int((w - 13) / 21):
-				draw_rect(Rect2(x + 7 + hole * 21,dy + 10,11,17),face.darkened(0.43))
-		var tex: Texture2D = INDUSTRIAL_FAR if distant else INDUSTRIAL
-		draw_texture_rect_region(tex,Rect2(x + 10,base - minf(h - 44,98),w - 24,minf(h - 48,90)),Rect2(60,70,60,60),Color(0.78,0.70,0.53,0.20))
+				draw_rect(Rect2(x + 7 + hole * 21,dy + 10,11,17),face.darkened(0.29))
+		draw_texture_rect_region(materials,Rect2(x + 10,base - minf(h - 44,98),w - 24,minf(h - 48,90)),Rect2(770,2,764,506),Color(0.57,0.61,0.62,0.14 if distant else 0.27))
 		for rod in (0 if h == lot.intact_height else 3):
 			var rx := x + 9 + rod * (w - 20) / 3
 			draw_line(Vector2(rx,y + 32),Vector2(rx + 5,y - 14 + rod % 2 * 8),face.darkened(0.2),2)
@@ -266,8 +268,8 @@ func plaque(text: String, at: Vector2, color: Color, size: int = 12) -> void:
 func architecture(memory: bool) -> void:
 	# The structural shell is fixed to floors, fixtures and doorways; depth lives inside recesses.
 	draw_set_transform(-position)
-	var steel := Color("385660") if memory else Color("49483e")
-	var wall_color := Color("293e45") if memory else Color("343a35")
+	var steel := Color("385660") if memory else Color("353a2d")
+	var wall_color := Color("293e45") if memory else Color("1c201b")
 	var light := Color("85d3d4") if memory else Color("b3a483")
 	var apertures: Array = [Layout.OUTSIDE]
 	for recess in Layout.RECESSES: apertures.append(recess.rect)
@@ -307,10 +309,8 @@ func architecture(memory: bool) -> void:
 			quad(r.position + Vector2(20,4),r.position + Vector2(39,4),r.position + Vector2(95,r.size.y - 5),r.position + Vector2(76,r.size.y - 5),Color(0.6,0.8,0.8,0.045))
 		if not memory:
 			draw_polyline(PackedVector2Array([r.position + Vector2(37,2),r.position + Vector2(62, 30),r.position + Vector2(49,58)]),Color("697469"),1)
-	structure_origins(memory)
 	room_details(memory)
 	# One independent medical reserve. Downstream facility lighting stays off until its cabinet is restored.
-	medical_reserve(memory)
 	for x in [680,1370,2020,2870,3280,3690,4530,5020]:
 		var powered: bool = memory or (world.progress.local_power_restored and x >= 1260)
 		draw_rect(Rect2(x,182,78,9),Color("182727"))
@@ -330,20 +330,11 @@ func architecture(memory: bool) -> void:
 			draw_polyline(PackedVector2Array([Vector2(x,184),Vector2(x + 14,236),Vector2(x - 8,264),Vector2(x + 16,307)]),Color("242b27"),2)
 	service_well(memory)
 	exit_window(memory,steel,light)
+	MedicalWing.architecture(self,memory)
+	MedicalWing.downstream_ruins(self,memory)
+	# Shared collapse origins must remain visible over room-specific cladding.
+	structure_origins(memory)
 	draw_set_transform(Vector2.ZERO)
-
-func medical_reserve(memory: bool) -> void:
-	var body := Color("3e5e65") if memory else Color("555749")
-	block(Rect2( 40,476,41,105),Vector2(7,-5),body)
-	for cell in 4:
-		draw_rect(Rect2(48,489 + cell * 20,24,12),Color("6ccece") if memory else Color("373b31"))
-		if not memory and cell == 3: draw_rect(Rect2(48,549,4,12),Color("c98f55"))
-	draw_polyline(PackedVector2Array([Vector2(62,580),Vector2(62,596),Vector2(195,596),Vector2(195,567),Vector2(246,567)]),body.lightened(0.14),4)
-	plaque("RESERVE_NORMAL" if memory else "RESERVE_LOW",Vector2( 30,456),Color("89cece") if memory else Color("c6a074"),10)
-	plaque("LOCAL_ISOLATION",Vector2( 40,235),Color("789798") if memory else Color("a7a18a"),10)
-	# The short ward light belongs to the reserve rather than the restored maintenance circuit.
-	draw_rect(Rect2(121,184,83,5),Color("91dada") if memory else Color("ae8a52"))
-	quad(Vector2(135,193),Vector2(190,193),Vector2(240,580),Vector2(76,580),Color(0.68,0.65,0.42,0.028) if not memory else Color(0.35,0.75,0.8,0.025))
 
 func service_well(memory: bool) -> void:
 	var r: Rect2 = Layout.FLOOR_BAYS[1].rect
@@ -416,18 +407,28 @@ func structure_origins(memory: bool) -> void:
 
 func exit_window(memory: bool, steel: Color, light: Color) -> void:
 	var r: Rect2 = Layout.OUTSIDE
-	block(Rect2(r.position - Vector2(9,9),Vector2(r.size.x + 18,9)),Vector2(0,-6),steel)
-	block(Rect2(r.position - Vector2(9,0),Vector2(9,r.size.y)),Vector2(3,-3),steel)
-	draw_rect(Rect2(r.end.x,r.position.y,8,r.size.y),steel.darkened(0.4))
-	block(Rect2(r.position.x - 9,r.end.y,r.size.x + 18,12),Vector2(4,-4),steel)
+	var frame := Color("8a989e") if memory else Color("424e56")
+	block(Rect2(r.position - Vector2(9,9),Vector2(r.size.x + 18,9)),Vector2(0,-6),frame)
+	block(Rect2(r.position - Vector2(9,0),Vector2(9,r.size.y)),Vector2(3,-3),frame)
+	draw_rect(Rect2(r.end.x,r.position.y,8,r.size.y),frame.darkened(0.4))
+	block(Rect2(r.position.x - 9,r.end.y,r.size.x + 18,12),Vector2(4,-4),frame)
 	if not memory and not world.pressure.gate_supplied():
-		draw_rect(r,steel.darkened(0.25))
+		var materials: Texture2D = preload("res://assets/environment/facility-v7/materials-v027.png")
+		var shutter := Color("3b464d")
+		draw_rect(r,shutter)
+		draw_texture_rect_region(materials,r,Rect2(770,2,764,506),Color(0.40,0.45,0.48,0.20))
 		for y in range(int(r.position.y) + 8,int(r.end.y),17):
-			draw_line(Vector2(r.position.x + 2,y),Vector2(r.end.x - 2,y),steel.lightened(0.08),3)
+			draw_line(Vector2(r.position.x + 2,y),Vector2(r.end.x - 2,y),shutter.darkened(0.30),3,true)
+			draw_line(Vector2(r.position.x + 2,y-1),Vector2(r.end.x - 2,y-1),frame.lightened(0.06),0.8,true)
+		for x in [r.position.x+3,r.end.x-7]:
+			draw_rect(Rect2(x,r.position.y+3,4,r.size.y-6),frame.darkened(0.2))
+			for y in [r.position.y+12,r.end.y-12]: draw_circle(Vector2(x+2,y),1.2,frame.lightened(0.22))
+		draw_rect(Rect2(r.get_center().x-13,r.end.y-19,26,8),shutter.darkened(0.35))
+		draw_line(r.get_center()+Vector2(-9,r.size.y/2-17),r.get_center()+Vector2(9,r.size.y/2-17),frame,2,true)
 		plaque("SHUTTER_SUPPLY",r.position + Vector2(13,96),light,10)
 	else:
 		draw_rect(r,Color(0.5,0.65,0.67,0.05))
-		draw_line(Vector2(r.position.x + 148,r.position.y),Vector2(r.position.x + 148,r.end.y),steel,5)
+		draw_line(Vector2(r.position.x + 148,r.position.y),Vector2(r.position.x + 148,r.end.y),frame,5)
 		if not memory:
 			# Old grime stays on the inside sill: this route has not recently been scavenged.
 			for i in 10: draw_rect(Rect2(r.position.x + 8 + i * 18,r.end.y - 3,7,2),Color("958b71"))
@@ -461,7 +462,9 @@ func supported(x: float, width: float, base_y: float = 660) -> bool:
 	return false
 
 func foreground(memory: bool) -> void:
-	for x: float in [-50,806,1250,2860,3110,4460,5210]:
+	MedicalWing.corridor_columns(self,memory)
+	for x: float in [1250,2860,3110,4460,5210]:
+		if x >= Layout.LAB_FRONTAGE.position.x and x <= Layout.LAB_FRONTAGE.end.x: continue
 		if to_global(Vector2(x,0)).x >= 3095: continue
 		if not in_view(x - 18,100): continue
 		var alpha := foreground_alpha(Vector2(x,590))
@@ -477,13 +480,13 @@ func foreground(memory: bool) -> void:
 		elif to_global(Vector2(x,0)).x > 800:
 			draw_polyline(PackedVector2Array([Vector2(x +  30,151),Vector2(x + 46,198),Vector2(x +  30,238)]),Color(0.08,0.10,0.08,alpha),3)
 	# Low objects sit on the near face of the floor. Unlike tall columns they do not hide prompts.
-	var sites := [Vector3(85,660,0),Vector3(324,660,1),Vector3(650,660,2),Vector3(805,660,3),
+	var sites := [
 		Vector3(1100,660,0),Vector3(1280,660,2),Vector3(1820,660,3),Vector3(2150,660,1),
 		Vector3(2355,660,2),Vector3(2820,660,0),Vector3(3070,660,3),Vector3(3370,660,1),
 		Vector3(3665,660,2),Vector3(4610,480,0),Vector3(4830,480,3),Vector3(5130,480,2),Vector3(5430,480,1)]
 	for site in sites:
 		# The dedicated freight lane occupies this near-side strip in both eras.
-		if site.x >= 1080 and site.x <= 3036: continue
+		if site.x >= Layout.LAB_FRONTAGE.position.x and site.x <= Layout.LAB_FRONTAGE.end.x: continue
 		var width := 132.0 if int(site.z) != 3 else 180.0
 		if not in_view(site.x,width) or not supported(site.x,width,site.y): continue
 		var at := Vector2(site.x,site.y)
@@ -496,75 +499,44 @@ func foreground(memory: bool) -> void:
 		foreground_prop(at,int(site.z),memory,alpha)
 
 func foreground_prop(at: Vector2, kind: int, memory: bool, alpha: float) -> void:
+	var props: Texture2D = preload("res://assets/environment/facility-v7/props-v027.png")
+	var materials: Texture2D = preload("res://assets/environment/facility-v7/materials-v027.png")
+	var cargo := Rect2(1046,744,460,169)
+	var rubble := Rect2(772,654,754,252)
 	draw_set_transform(at)
-	var metal := Color("315060") if memory else Color("5d5948")
-	var edge := Color("6e9fa9") if memory else Color("b6a384")
-	var shadow := Color("13292f") if memory else Color("302f27")
-	metal.a = alpha
-	edge.a = alpha
-	shadow.a = alpha
-	# A contact shadow binds every silhouette to the near floor, then a top face exposes its thickness.
-	draw_rect(Rect2(-8,18,154 if kind != 3 else 193,9),Color(0.035,0.055,0.05,alpha * 0.7))
-	if memory:
-		match kind:
-			0, 2:
-				block(Rect2(3,-15,116,35),Vector2(12,-9),metal)
-				draw_rect(Rect2(11,-9,98,21),shadow)
-				for rib in 8: draw_rect(Rect2(16 + rib * 11,-6,4,15),metal.lightened(0.12))
-				for x in [10,103]: draw_rect(Rect2(x,14,4,3),edge)
-				draw_line(Vector2(14,-16),Vector2(107,-16),edge,2)
-			1:
-				for i in 3:
-					block(Rect2(i * 29,-8 - i * 5,27,26 + i * 5),Vector2(9,-6),metal)
-					draw_rect(Rect2(i * 29 + 4,-3 - i * 5,18,3),edge)
-					draw_rect(Rect2(i * 29 + 8,8,9,4),shadow)
-			3:
-				block(Rect2(0,-1,174,18),Vector2(10,-8),metal)
-				for x in [8,155]:
-					draw_rect(Rect2(x,-31,6,32),metal)
-					draw_rect(Rect2(x + 2,-29,2,27),edge)
-				draw_rect(Rect2(7,-31,158,5),metal)
-				draw_line(Vector2(8,-31),Vector2(164,-31),edge,2)
+	var width := 180.0 if kind == 3 else 132.0
+	var tint := Color(0.68,0.74,0.77,alpha) if memory else Color(0.31,0.35,0.38,alpha)
+	# The elevated bank has shallow storage pockets in its near face, not floating cargo.
+	if at.y < 600:
+		var frame := Color(0.32,0.39,0.42,alpha) if memory else Color(0.14,0.18,0.21,alpha)
+		draw_rect(Rect2(-5,-29,width+10,57),Color(0.045,0.065,0.075,alpha*0.78))
+		draw_rect(Rect2(-7,-31,width+14,4),frame)
+		for x in [-6.0,width+3]:
+			draw_rect(Rect2(x,-27,3,56),frame)
+			draw_circle(Vector2(x+1,-23),1.1,frame.lightened(0.2))
+		draw_rect(Rect2(-6,23,width+12,7),frame.darkened(0.2))
+		draw_line(Vector2(-5,23),Vector2(width+5,23),frame.lightened(0.15),1,true)
 	else:
-		match kind:
-			0:
-				# Broken concrete slab, pale aggregate, and exposed bent reinforcement.
-				var slab := PackedVector2Array([Vector2(0,17),Vector2(15,-13),Vector2(56,-30),Vector2(92,-17),Vector2(122,8),Vector2(114,23)])
-				draw_colored_polygon(slab,metal)
-				quad(Vector2(15,-13),Vector2(56,-30),Vector2(92,-17),Vector2(47,-4),edge.darkened(0.14))
-				quad(Vector2(47,-4),Vector2(92,-17),Vector2(122,8),Vector2(111,16),metal.darkened(0.24))
-				draw_polyline(PackedVector2Array([Vector2(24,-7),Vector2(49,4),Vector2(47,17)]),shadow,3)
-				for i in 3:
-					draw_polyline(PackedVector2Array([Vector2(48 + i * 13,-20),Vector2(41 + i * 16,-37),Vector2(49 + i * 17,-43)]),edge.darkened(0.37),2)
-				for i in 11: draw_rect(Rect2(18 + i * 8,3 + (i * 7) % 13,3 + i % 3,2),edge.darkened(0.24))
-			1:
-				# Dropped casing, buckled service pipe and cable spool.
-				quad(Vector2(0,10),Vector2(34,-14),Vector2(74,-4),Vector2(49,23),metal)
-				draw_line(Vector2(0,10),Vector2(34,-14),edge,3)
-				for i in 5: draw_line(Vector2(14 + i * 7,5 - i * 3),Vector2(27 + i * 7,9 - i * 3),shadow,2)
-				draw_arc(Vector2(92,6),15,0,TAU,16,shadow,7)
-				draw_arc(Vector2(92,6),15,0.5,4.8,12,edge.darkened(0.25),3)
-				draw_polyline(PackedVector2Array([Vector2(103,13),Vector2(121,19),Vector2(132,9),Vector2(125,2)]),shadow,3)
-			2:
-				# An air duct with a torn rectangular mouth and peeled sheet metal.
-				quad(Vector2(0,6),Vector2(68,-27),Vector2(120,-16),Vector2(52,18),metal)
-				quad(Vector2(52,18),Vector2(120,-16),Vector2(128,1),Vector2(58,31),metal.darkened(0.3))
-				quad(Vector2(4,9),Vector2(48,19),Vector2(56,29),Vector2(5,20),shadow)
-				draw_polyline(PackedVector2Array([Vector2(0,6),Vector2(68,-27),Vector2(120,-16)]),edge,3)
-				for i in 4: draw_line(Vector2(18 + i * 17,-2 - i * 8),Vector2(63 + i * 15,7 - i * 8),edge.darkened(0.32),2)
-				quad(Vector2(110,-19),Vector2(123,-35),Vector2(135,-23),Vector2(120,-16),edge.darkened(0.2))
-			3:
-				# Fallen balustrade: the same end brackets survive beside a twisted I-beam.
-				quad(Vector2(0,5),Vector2(168,-20),Vector2(179,-5),Vector2(10,21),metal)
-				quad(Vector2(0,5),Vector2(168,-20),Vector2(174,-15),Vector2(6,10),edge)
-				quad(Vector2(13,15),Vector2(173,-9),Vector2(179,-5),Vector2(10,21),shadow)
-				for i in 6: draw_rect(Rect2(18 + i * 26,6 - i * 4,4,4),edge.darkened(0.16))
-				draw_polyline(PackedVector2Array([Vector2(27,8),Vector2(19,-22),Vector2(4,-27)]),metal.lightened(0.2),5)
-				draw_polyline(PackedVector2Array([Vector2(140,-10),Vector2(132,-38),Vector2(112,-40)]),metal.lightened(0.2),5)
-		for chip in 6:
-			var x := -6 + chip * 25
-			var y := 29 + chip % 3 * 5
-			draw_colored_polygon(PackedVector2Array([Vector2(x,y),Vector2(x + 5,y - 6),Vector2(x + 11,y - 3),Vector2(x + 8,y + 3)]),edge.darkened(0.32 + chip % 2 * 0.12))
+		draw_line(Vector2(1,23),Vector2(width-5,23),Color(0.035,0.05,0.055,alpha*0.5),5,true)
+	if memory:
+		if kind == 1:
+			for x in [0.0,48.0]:
+				var size := Vector2(44,44*cargo.size.y/cargo.size.x)
+				draw_texture_rect_region(props,Rect2(Vector2(x,20-size.y),size),cargo,tint)
+		else:
+			var size := Vector2(141 if kind == 3 else 116,0)
+			size.y = size.x*cargo.size.y/cargo.size.x
+			draw_texture_rect_region(props,Rect2(Vector2((width-size.x)/2,20-size.y),size),cargo,tint)
+	else:
+		if kind in [1,3]:
+			var size := Vector2(122 if kind == 3 else 83,0)
+			size.y = size.x*cargo.size.y/cargo.size.x
+			var rect := Rect2(Vector2(5,20-size.y),size)
+			draw_texture_rect_region(props,rect,cargo,tint)
+			# A narrow split and dust at the foot age the same casing without a new silhouette.
+			draw_polyline(PackedVector2Array([rect.position+Vector2(size.x*0.62,4),rect.position+Vector2(size.x*0.59,size.y*0.47),rect.position+Vector2(size.x*0.65,size.y*0.75)]),Color(0.07,0.1,0.12,alpha*0.65),1.2,true)
+		var debris_height := width*rubble.size.y/rubble.size.x*(0.48 if kind in [1,3] else 0.76)
+		draw_texture_rect_region(materials,Rect2(0,24-debris_height,width,debris_height),rubble,Color(0.40,0.43,0.44,alpha))
 	draw_set_transform(Vector2.ZERO)
 
 func room_details(memory: bool) -> void:

@@ -41,7 +41,7 @@ func test_quick_taps() -> void:
 	await frames(2)
 	check(world.current_layer == 1,"quick layer tap is retained")
 	await reset_world()
-	world.player.position = Vector2(270,580)
+	world.player.position = Vector2(world.Layout.LOG_POSITION.x,580)
 	await frames(4)
 	tap(KEY_E)
 	await frames(2)
@@ -129,7 +129,7 @@ func test_enemy_ledge() -> void:
 
 func test_event_priority() -> void:
 	await reset_world()
-	world.player.position = Vector2(535,580)
+	world.player.position = Vector2(world.Layout.ANCHOR_POSITION.x,580)
 	await frames(4)
 	tap(KEY_J)
 	tap(KEY_Q)
@@ -144,7 +144,7 @@ func test_event_priority() -> void:
 	await frames(2)
 	check(world.current_layer == 0,"pause discards unconsumed layer switch")
 	await reset_world()
-	world.player.position = Vector2(270,580)
+	world.player.position = Vector2(world.Layout.LOG_POSITION.x,580)
 	await frames(4)
 	world.testing = false
 	world.save_path = "user://combat_modal_test.json"

@@ -17,7 +17,7 @@ func frames(count: int) -> void:
 
 func reset_world() -> void:
 	paused = false
-	for action in ["move_left","move_right","jump","attack","interact","switch_layer","dodge","push"]:
+	for action in ["move_left","move_right","jump","attack","interact","switch_layer","dodge","push","stairs_down"]:
 		if InputMap.has_action(action): Input.action_release(action)
 	if is_instance_valid(world):
 		world.queue_free()
@@ -170,15 +170,15 @@ func test_interaction_rules() -> void:
 	await reset_world()
 	var p = world.player
 	p.set_physics_process(false)
-	p.position = Vector2(235,586)
-	var wall = world.create_floor(Rect2(249,535,8,70),1)
+	p.position = world.Layout.LOG_POSITION + Vector2(-35,6)
+	var wall = world.create_floor(Rect2(world.Layout.LOG_POSITION.x - 21,535,8,70),1)
 	await frames(2)
 	check(not world.interact() and not world.progress.log_read,"interacting through a wall is refused")
 	wall.queue_free()
 	await frames(2)
 	check(world.interact(),"unblocked record can be read")
 	check(world.interact() and world.progress.log_read,"records remain readable after first interaction")
-	p.position = Vector2(535,586)
+	p.position = Vector2(world.Layout.ANCHOR_POSITION.x,586)
 	p.request_attack()
 	check(not world.interact() and not world.anchor_acquired,"attack cannot simultaneously collect an object")
 	p.cancel_attack()
@@ -188,7 +188,7 @@ func test_interaction_rules() -> void:
 
 func test_input_priority() -> void:
 	await reset_world()
-	world.player.position = Vector2(535,575)
+	world.player.position = Vector2(world.Layout.ANCHOR_POSITION.x,575)
 	await frames(8)
 	Input.action_press("interact")
 	Input.action_press("attack")
@@ -220,7 +220,7 @@ func test_pause_inputs() -> void:
 	await frames(40)
 	check(p.is_on_floor() and p.combo_step == 0,"keys held during pause do not replay on resume")
 	await reset_world()
-	world.player.position = Vector2(270,575)
+	world.player.position = Vector2(world.Layout.LOG_POSITION.x,575)
 	await frames(8)
 	world.testing = false
 	world.save_path = "user://action_modal_test.json"

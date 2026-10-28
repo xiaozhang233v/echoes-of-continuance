@@ -1,9 +1,13 @@
 extends Node2D
+const Fixtures = preload("res://opening/fixture_art.gd")
+const MATERIALS = preload("res://assets/environment/facility-v7/materials-v027.png")
+const MedicalWing = preload("res://opening/medical_wing_art.gd")
 ## Paired fixture artwork, attached to the real interaction coordinates (no parallax).
 const Layout = preload("res://opening/facility_layout.gd")
 var world: Node2D
 var font := ThemeDB.fallback_font
 var memory := false
+var show_labels := false
 var metal := Color.WHITE
 var trim := Color.WHITE
 var dark := Color.BLACK
@@ -46,16 +50,18 @@ func display_state(id: StringName, in_memory: bool) -> Dictionary:
 func _draw() -> void:
 	if not is_instance_valid(world) or not is_instance_valid(world.player): return
 	memory = world.current_layer == 1
-	metal = Color("36596d") if memory else Color("69553e")
-	trim = Color("a0cbd5") if memory else Color("c1a073")
-	dark = Color("0b2639") if memory else Color("242824")
-	accent = Color("69eced") if memory else Color("ecb662")
-	paper = Color("d8edf0") if memory else Color("e0c79f")
+	metal = Color("72818b") if memory else Color("414a51")
+	trim = Color("c1cdd2") if memory else Color("849098")
+	dark = Color("203038") if memory else Color("141d22")
+	accent = Color("a7c4c6") if memory else Color("a3bdbb")
+	paper = Color("c4c9c4") if memory else Color("beb79f")
 	medical_pod()
+	show_labels = false
 	pipework()
 	mechanisms()
 	for item in world.interactables:
 		var state := display_state(item.interaction_id,memory)
+		show_labels = world.player.position.distance_to(state.at) < 140
 		draw_set_transform(state.at)
 		match item.interaction_id:
 			&"log": record_terminal(state)
@@ -67,25 +73,43 @@ func _draw() -> void:
 			&"pin": load_pin(state)
 			&"exit": exit_terminal(state)
 		if item.available():
-			var at := Vector2(48,-42 + sin(world.elapsed * 2.4) * 3)
+			var marker := Vector2(0,-64)
+			if item.interaction_id == &"anchor": marker = MedicalWing.ANCHOR_SEAT + Vector2(0,-34)
+			elif item.interaction_id == &"log": marker = Vector2(0,-51)
+			elif item.interaction_id == &"pin": marker = Vector2(0,-32)
+			elif item.interaction_id == &"exit": marker = Vector2(0,-53)
+			var at := marker + Vector2(0,sin(world.elapsed * 2.4) * 3)
 			draw_colored_polygon(PackedVector2Array([at + Vector2(0,-4),at + Vector2(4,0),at + Vector2(0,4),at + Vector2(-4,0)]),accent)
 		draw_set_transform(Vector2.ZERO)
 
 func plate(rect: Rect2, color: Color, depth: Vector2 = Vector2(7,-5)) -> void:
 	draw_rect(rect,color)
+	draw_texture_rect_region(MATERIALS,rect,Rect2(2,2,764,506),Color(color,0.4))
 	draw_colored_polygon(PackedVector2Array([rect.position,rect.position + depth,Vector2(rect.end.x,rect.position.y) + depth,Vector2(rect.end.x,rect.position.y)]),color.lightened(0.20))
 	draw_colored_polygon(PackedVector2Array([Vector2(rect.end.x,rect.position.y),Vector2(rect.end.x,rect.position.y) + depth,rect.end + depth,rect.end]),color.darkened(0.38))
 
 func label(key: String, at: Vector2, size: int = 12, color: Color = Color("d8e2d8")) -> void:
+	if not show_labels: return
 	var text := tr(key)
 	var width := font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
-	draw_rect(Rect2(at - Vector2(4,size),Vector2(width + 8,size + 5)),Color(dark,0.90))
+	draw_rect(Rect2(at - Vector2(4,size),Vector2(width + 8,size + 5)),Color(dark,0.78))
 	draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
 
 func light(at: Vector2, on: bool) -> void:
-	var color := (accent if memory else Color("9bdfad")) if on else Color("c77b52")
-	if on: draw_circle(at,9,Color(color,0.08))
-	draw_rect(Rect2(at - Vector2(3,3),Vector2(6,6)),color)
+	var color := (Color("b6d6d4") if memory else Color("a0c6bf")) if on else Color("96764d")
+	draw_circle(at,2.6,Color("273137"))
+	draw_circle(at,1.7,color)
+	if on: draw_circle(at,4.4,Color(color,0.075))
+
+func gauge(at: Vector2, radius: float, high: bool) -> void:
+	draw_circle(at,radius+0.8,Color("595448"))
+	draw_circle(at,radius,Color("b7b7a8") if memory else Color("777c74"))
+	for i in 5:
+		var a := -2.6+i*0.54
+		draw_line(at+Vector2.from_angle(a)*(radius-1.0),at+Vector2.from_angle(a)*(radius-2.3),Color("3a4244"),0.65,true)
+	var angle := -0.38 if high else -2.6
+	draw_line(at,at+Vector2.from_angle(angle)*(radius-1.7),Color("243439"),1.0,true)
+	draw_circle(at,1.1,Color("454d4b"))
 
 func weathering(rect: Rect2) -> void:
 	if memory: return
@@ -94,198 +118,127 @@ func weathering(rect: Rect2) -> void:
 		draw_rect(Rect2(at,Vector2(4 + i % 3 * 2,2)),Color("9f7045") if i % 2 else Color("39392e"))
 
 func screen(rect: Rect2, on: bool = true) -> void:
-	draw_rect(rect,dark)
-	if memory:
-		draw_rect(rect,Color(accent,0.58),false,1)
-		for y in range(int(rect.position.y) + 5,int(rect.end.y) - 2,6):
-			draw_line(Vector2(rect.position.x + 4,y),Vector2(rect.end.x - 4,y),Color(accent,0.11),1)
+	draw_rect(rect,Color("16252b"))
+	draw_line(rect.position,Vector2(rect.end.x,rect.position.y),Color("51646a"),0.7,true)
 	if on:
 		for row in 3:
-			draw_rect(Rect2(rect.position + Vector2(5,6 + row * 6),Vector2(maxf(3,rect.size.x - 12 - row * 4),2)),Color(accent,0.85))
-	if not memory:
-		draw_polyline(PackedVector2Array([rect.position + Vector2(8,0),rect.position + Vector2(15,rect.size.y * 0.42),rect.position + Vector2(10,rect.size.y * 0.72)]),Color("506454"),1)
+			draw_line(rect.position+Vector2(2,3+row*3),rect.position+Vector2(maxf(4,rect.size.x-3-row*2),3+row*3),Color(accent,0.80),0.8,true)
+	elif not memory:
+		draw_polyline(PackedVector2Array([rect.position+Vector2(3,0),rect.get_center(),rect.end-Vector2(3,0)]),Color("48595f"),0.65,true)
 
 func medical_pod() -> void:
-	draw_set_transform(Vector2(135,610))
-	plate(Rect2(-43,-8,88,8),metal)
-	plate(Rect2(-34,-126,68,116),metal,Vector2(11,-7))
-	if memory:
-		draw_colored_polygon(PackedVector2Array([Vector2(-21,-119),Vector2(17,-119),Vector2(27,-104),Vector2(27,-27),Vector2(16,-15),Vector2(-21,-15),Vector2(-27,-27),Vector2(-27,-103)]),Color("174c60"))
-		draw_line(Vector2(-26,-107),Vector2(-26,-27),accent,3)
-		draw_line(Vector2(26,-107),Vector2(26,-27),Color(accent,0.60),2)
-		draw_rect(Rect2(-17,-109,10,80),Color(accent,0.13))
-		draw_rect(Rect2(-10,-72,21,4),Color("bef8eb"))
-		draw_rect(Rect2(-2,-80,5,21),Color("bef8eb"))
-	else:
-		# The emergency cover is retracted; the empty cradle explains the physical awakening.
-		draw_rect(Rect2(-24,-113,46,88),dark)
-		draw_rect(Rect2(-17,-103, 30,23),Color("49554d"))
-		draw_rect(Rect2(-14,- 70, 24, 39),Color("626959"))
-		plate(Rect2( 34,-119, 19,96),metal,Vector2(12,-4))
-		draw_line(Vector2( 40,-105),Vector2( 40,-35),Color("596f64"),5)
-		draw_polyline(PackedVector2Array([Vector2(37,-110),Vector2(47,-87),Vector2(38,-66),Vector2(49,-38)]),Color("88a18c"),2)
-		draw_line(Vector2(47,-87),Vector2(52,-94),Color("88a18c"),1)
-		draw_polyline(PackedVector2Array([Vector2(40,-110),Vector2(52,-70),Vector2(45,-46),Vector2(53,-17)]),dark,6)
-		weathering(Rect2(-32,-122,62,108))
-	light(Vector2(1,-20),memory)
-	label("POD_LABEL",Vector2(- 24,-130),12,paper)
-	draw_set_transform(Vector2.ZERO)
+	MedicalWing.pod(self,memory)
 
 func record_terminal(state: Dictionary) -> void:
-	plate(Rect2(-14,-17,28,45),metal)
-	plate(Rect2(-30,-65,60,43),metal)
-	screen(Rect2(-24,-58,47,29))
-	if memory:
-		draw_rect(Rect2(-24,-102,48,27),Color(accent,0.055))
-		draw_rect(Rect2(-24,-102,48,27),Color(accent,0.6),false,1)
-		draw_line(Vector2(-17,-91),Vector2(13,-91),accent,2)
-		draw_line(Vector2(-17,-85),Vector2(6,-85),accent,1)
-	else:
-		weathering(Rect2(-29,-64,58,40))
-		draw_polyline(PackedVector2Array([Vector2(26,-37),Vector2(35,-13),Vector2(23,20)]),Color("413a2c"),3)
-	light(Vector2(-3,-8),memory)
-	label("ART_RECORD",Vector2(-45,-114 if memory else -82),12,paper)
-	if state.read: draw_line(Vector2(11,-49),Vector2(18,-45),Color("b0d4a4"),2)
+	var r: Rect2 = Fixtures.sprite(self,0,Rect2(-19,-42,38,72),memory,true)
+	var at := Fixtures.point(r,0.27,0.10)
+	for row in 3:
+		draw_line(at+Vector2(0,row*3),at+Vector2(11-row*2,row*3),Color("afc5c8"),0.8,true)
+	light(Fixtures.point(r,0.58,0.34),state.read or memory)
+	label("RECORD",Vector2(-22,-48),9,paper)
 
 func anchor_bench(state: Dictionary) -> void:
-	plate(Rect2(-54,3,108,9),metal,Vector2(8,-5))
-	draw_line(Vector2(-44,12),Vector2(-44,30),trim,5)
-	draw_line(Vector2(45,12),Vector2(45 if memory else 51,30),trim,5)
-	plate(Rect2(-29,-8,58,10),dark)
-	if memory:
-		draw_rect(Rect2(-28,-48,56,40),Color(accent,0.07))
-		draw_rect(Rect2(-28,-48,56,40),Color(accent,0.58),false,1)
-		draw_arc(Vector2(0,-29),13,-PI,PI,24,Color(accent,0.55),2)
-		draw_line(Vector2(-20,-16),Vector2(20,-16),Color(accent,0.4),1)
-		label("PROTOTYPE_HOLD",Vector2(-28,-56),10,accent)
-	else:
-		plate(Rect2(-32,-32,14,24),metal.darkened(0.15),Vector2(-7,-5))
-		weathering(Rect2(-50,3,94,9))
-		if state.available:
-			draw_circle(Vector2(0,-24),23,Color(accent,0.09))
-			draw_arc(Vector2(0,-24),13,0,TAU,24,trim,4)
-			draw_arc(Vector2(0,-24),10,0.2,2.7,16,accent,2)
-			draw_rect(Rect2(-3,-27,6,6),Color("d9e3c7"))
-		else:
-			draw_arc(Vector2(0,-9),11,0,TAU,20,Color("514832"),2)
-	label("BAY_LABEL",Vector2(-65,-86),12,paper)
+	MedicalWing.bench(self,memory,state.available)
+	label("ANCHOR / PROTOTYPE",Vector2(-48,-39),9,paper)
 
 func circuit_cabinet(state: Dictionary) -> void:
-	plate(Rect2(-34,-97,68,127),metal,Vector2(9,-7))
-	if memory:
-		draw_rect(Rect2(-27,-89,54,98),Color("193e50"))
-		draw_line(Vector2(-29,-88),Vector2(-29,20),accent,2)
-		draw_line(Vector2(27,-88),Vector2(27,20),Color(accent,0.6),2)
-	else:
-		plate(Rect2(-51,-89,15,93),metal.darkened(0.18),Vector2(-10,-3))
-		draw_rect(Rect2(-25,-48,48,63),dark)
-		for wire in 4:
-			draw_polyline(PackedVector2Array([Vector2(-16 + wire * 10,-45),Vector2(-19 + wire * 11,-24),Vector2(-10 + wire * 8,-3)]),Color("b17e48") if wire % 2 else Color("817754"),2)
-		weathering(Rect2(-33,-96,66,124))
-	screen(Rect2(-23,-83,44,29),state.powered)
-	for fuse in 3:
-		plate(Rect2(-21 + fuse * 16,-34,9,21),Color("8a9a94") if memory else Color("af9161"),Vector2(2,-2))
-	draw_line(Vector2(3,10),Vector2(17,-4 if state.powered else 21),trim,5)
-	light(Vector2(-15,16),state.powered)
-	label("CIRCUIT_LABEL",Vector2(-79,-115),12,paper)
-	label("ART_ONLINE" if state.powered else "ART_ISOLATED",Vector2(-25,-43),10,accent)
+	var r: Rect2 = Fixtures.sprite(self,1,Rect2(-30,-59,60,89),memory)
+	var panel := Rect2(Fixtures.point(r,0.17,0.15),r.size*Vector2(0.28,0.25))
+	screen(panel,state.powered)
+	var lever := Fixtures.point(r,0.735,0.37 if state.powered else 0.51)
+	draw_line(lever-Vector2(2.5,0),lever+Vector2(2.5,0),Color("b9a574"),3,true)
+	light(Fixtures.point(r,0.76,0.67),state.powered)
+	label("CIRCUIT_LABEL",Vector2(-49,-68),10,paper)
+	label("ART_ONLINE" if state.powered else "ART_ISOLATED",Vector2(-24,43),9,accent)
 
 func valve(state: Dictionary, id: StringName) -> void:
-	plate(Rect2(-29,-54,58,83),metal)
-	pipe(PackedVector2Array([Vector2(-39,-15),Vector2(39,-15)]),false)
-	draw_circle(Vector2(0,-15),25,dark)
-	draw_arc(Vector2(0,-15),22,0,TAU,24,accent if memory else trim,4)
-	var angle := 0.0 if state.open else PI / 2
-	for spoke in 4:
-		var tip := Vector2.from_angle(angle + spoke * PI / 2) * 19
-		draw_line(Vector2(0,-15),Vector2(0,-15) + tip,trim,3)
-	draw_circle(Vector2(0,-15),6,metal.lightened(0.3))
-	var direction := Vector2.from_angle(angle) * 29
-	draw_line(Vector2(0,-15),Vector2(0,-15) + direction,accent,4)
-	weathering(Rect2(-27,-51,54,76))
-	light(Vector2(-19,19),state.open)
-	label("PB_OPEN" if state.open else "PB_CLOSED",Vector2(-10,23),10,paper)
-	label("PB_A" if id == &"valve_a" else "PB_B",Vector2(-61,-73),12,paper)
+	var r: Rect2 = Fixtures.sprite(self,2,Rect2(-40,-45,80,75),memory)
+	var hub := Fixtures.point(r,0.50,0.465)
+	var angle := -0.50 if state.open else -2.6
+	# A brass position pointer and the gauge show state on the sculpted handwheel.
+	var pointer := hub+Vector2.from_angle(angle)*18
+	draw_line(hub,pointer,Color("b6a078") if memory else Color("9b8b69"),2.4,true)
+	draw_circle(hub,2.5,Color("3c4444"))
+	draw_circle(pointer,2.0,Color("d2c09b") if memory else Color("aa9976"))
+	gauge(Fixtures.point(r,0.742,0.12),6.0,state.open)
+	light(Fixtures.point(r,0.24,0.88),state.open)
+	label("PB_A" if id == &"valve_a" else "PB_B",Vector2(-48,-56),10,paper)
+	label("PB_OPEN" if state.open else "PB_CLOSED",Vector2(-22,42),9,paper)
 
 func pump(state: Dictionary) -> void:
-	plate(Rect2(-45,22,94,8),metal)
-	plate(Rect2(-34,-39,68,58),metal,Vector2(13,-7))
-	if memory:
-		draw_rect(Rect2(-29,-34,58,44),Color("174b60"))
-		draw_line(Vector2(-27,-32),Vector2(27,-32),accent,2)
-	else:
-		for fin in 5: draw_rect(Rect2(19 + fin * 5,-28,3,39),trim.darkened(0.27))
-		weathering(Rect2(-33,-38,66,55))
-	draw_circle(Vector2(-8,-8),25,dark)
-	draw_arc(Vector2(-8,-8),23,0,TAU,24,trim,3)
-	var rotation := floorf(world.elapsed * 8) * 0.20 if state.running else 0.4
-	for blade in 6:
-		var a := rotation + blade * TAU / 6
-		draw_line(Vector2(-8,-8) + Vector2.from_angle(a) * 7,Vector2(-8,-8) + Vector2.from_angle(a + 0.34) * 18,accent if memory else trim,5)
-	draw_circle(Vector2(-8,-8),5,trim)
-	draw_circle(Vector2(21,-54),15,dark)
-	draw_arc(Vector2(21,-54),13,-PI * 0.9,PI * 0.1,18,trim,2)
-	var needle := -0.3 if state.pressure else -2.55
-	draw_line(Vector2(21,-54),Vector2(21,-54) + Vector2.from_angle(needle) * 11,accent,2)
-	light(Vector2(35,5),state.running)
-	label("PB_PUMP",Vector2(-42,-79),12,paper)
-	label("PB_RUNNING" if state.running else "PB_STOPPED",Vector2(-27,19),10,paper)
+	var r: Rect2 = Fixtures.sprite(self,3,Rect2(-50,-54,100,84),memory)
+	var hub := Fixtures.point(r,0.285,0.545)
+	var rotation: float = world.elapsed*5.0 if state.running else 0.4
+	for i in 3:
+		var a := rotation+i*TAU/3
+		draw_line(hub+Vector2.from_angle(a)*3,hub+Vector2.from_angle(a+0.16)*10,Color(trim,0.45),1.2,true)
+	draw_circle(hub,2.4,metal)
+	gauge(Fixtures.point(r,0.57,0.102),6.5,state.pressure)
+	light(Fixtures.point(r,0.76,0.76),state.running)
+	label("PB_PUMP",Vector2(-31,-65),10,paper)
+	label("PB_RUNNING" if state.running else "PB_STOPPED",Vector2(-29,42),9,paper)
 
 func distributor(state: Dictionary) -> void:
-	plate(Rect2(-35,-31,70,60),metal,Vector2(8,-6))
-	pipe(PackedVector2Array([Vector2(-44,2),Vector2(0,2),Vector2(29,-17),Vector2(46,-17)]),state.pressure and state.to_bridge)
-	pipe(PackedVector2Array([Vector2(0,2),Vector2(29,18),Vector2(46,18)]),state.pressure and not state.to_bridge)
-	draw_circle(Vector2(0,1),13,dark)
-	draw_arc(Vector2(0,1),11,0,TAU,20,trim,2)
-	draw_line(Vector2(0,1),Vector2(23,-16 if state.to_bridge else 18),accent,5)
-	light(Vector2(-23,19),state.pressure)
-	weathering(Rect2(-34,-30,67,58))
-	label("PB_SINGLE",Vector2(-65,-55),12,paper)
-	label("PB_BRIDGE" if state.to_bridge else "PB_GATE",Vector2(-24,-37),10,accent)
-	label("PB_REFERENCE" if memory else ("PB_PRESSURE" if state.pressure else "PB_NO_PRESSURE"),Vector2(-76,51),12,paper)
+	feed(PackedVector2Array([Vector2(0,-44),Vector2(0,-51),Vector2(46,-51),Vector2(46,-17)]),state.pressure and state.to_bridge)
+	feed(PackedVector2Array([Vector2(39,-8),Vector2(42,-8),Vector2(42,18),Vector2(46,18)]),state.pressure and not state.to_bridge)
+	var r: Rect2 = Fixtures.sprite(self,4,Rect2(-39,-44,78,74),memory)
+	var hub := Fixtures.point(r,0.50,0.505)
+	var tip := hub+Vector2(14,-11 if state.to_bridge else 11)
+	draw_line(hub+Vector2(1,1),tip+Vector2(1,1),dark,5,true)
+	draw_line(hub,tip,Color("b1a180") if memory else Color("9b8d70"),3.0,true)
+	draw_circle(hub,3.8,metal)
+	draw_circle(hub,1.4,trim)
+	draw_circle(tip,3.0,Color("a99b78"))
+	gauge(Fixtures.point(r,0.828,0.171),6.6,state.pressure)
+	light(Fixtures.point(r,0.31,0.87),state.pressure)
+	label("PB_SINGLE",Vector2(-43,-53),9,paper)
+	label("PB_BRIDGE" if state.to_bridge else "PB_GATE",Vector2(-24,44),9,accent)
 
 func load_pin(state: Dictionary) -> void:
-	plate(Rect2(-21,-35,42,54),metal,Vector2(8,-5))
-	draw_rect(Rect2(-14,-27,27,29),dark)
-	for notch in 4: draw_rect(Rect2(-15 + notch * 9,-32,4,7),accent)
-	draw_line(Vector2(-20,-10),Vector2(34,-10),dark,10)
-	draw_line(Vector2(33,-10),Vector2(-15 if state.locked else 9,-10),trim,6)
-	draw_rect(Rect2(29,-20,7,20),accent)
-	light(Vector2(0,11),state.locked)
-	weathering(Rect2(-20,-34,39,51))
-	# The linkage eye remains visible over its housing at the physical bridge height.
+	var r: Rect2 = Fixtures.sprite(self,5,Rect2(-31,-24,62,40),memory)
+	var y := -10.0
+	var left := -17.0 if state.locked else 4.0
+	draw_line(Vector2(left,y+1),Vector2(24,y+1),dark,7,true)
+	draw_line(Vector2(left,y),Vector2(24,y),Color("a6a699"),4.4,true)
+	draw_line(Vector2(left,y-1),Vector2(24,y-1),Color("d0cab7"),0.9,true)
+	draw_line(Vector2(24,y-6),Vector2(24,y+6),Color("ab9870"),3,true)
+	draw_rect(Rect2(-20,16,40,8),metal.darkened(0.2))
+	for x in [-18,14]: draw_rect(Rect2(x,24,4,6),metal)
+	light(Fixtures.point(r,0.50,0.72),state.locked)
 	var bridge_y: float = world.pressure.UP_Y if memory else world.pressure.visual_heights().x
-	draw_arc(Vector2(0,bridge_y - 220 - state.at.y),8,0,TAU,20,paper,2)
-	label("PB_PIN_LOCKED" if state.locked else "PB_TOP_STOP",Vector2(-111,60),12,paper)
+	draw_arc(Vector2(0,bridge_y-220-state.at.y),7,0,TAU,24,Color("af9d76"),1.5,true)
+	label("PB_PIN_LOCKED" if state.locked else "PB_TOP_STOP",Vector2(-88,47),10,paper)
 
 func exit_terminal(state: Dictionary) -> void:
-	plate(Rect2(-12,-5,24,35),metal)
-	plate(Rect2(-28,-41,56,40),metal)
-	screen(Rect2(-21,-34,41,25),state.powered)
+	var r: Rect2 = Fixtures.sprite(self,7,Rect2(-21,-43,42,73),memory)
+	var panel := Rect2(Fixtures.point(r,0.20,0.09),r.size*Vector2(0.59,0.19))
+	draw_rect(panel,Color("19272d"))
 	if state.powered:
-		draw_polyline(PackedVector2Array([Vector2(-8,-23),Vector2(8,-23),Vector2(1,-30)]),accent,3)
-		draw_line(Vector2(8,-23),Vector2(1,-16),accent,3)
-	light(Vector2(0,13),state.powered)
-	weathering(Rect2(-27,-40,54,38))
-	label("ART_REFERENCE" if memory else ("ART_ONLINE" if state.powered else "ART_ISOLATED"),Vector2(-25,-53),10,paper)
+		var at := panel.get_center()
+		draw_line(at-Vector2(5,0),at+Vector2(5,0),accent,1.4,true)
+		draw_polyline(PackedVector2Array([at+Vector2(1,-4),at+Vector2(5,0),at+Vector2(1,4)]),accent,1.4,true)
+	light(Fixtures.point(r,0.67,0.39),state.powered)
+	label("ART_REFERENCE" if memory else ("ART_ONLINE" if state.powered else "ART_ISOLATED"),Vector2(-26,-51),9,paper)
 
 func pipe(points: PackedVector2Array, powered: bool) -> void:
-	draw_polyline(points,dark,12)
-	draw_polyline(points,metal.lightened(0.12),8)
-	draw_polyline(points,accent if powered else trim.darkened(0.36),2)
+	draw_polyline(points,dark,9,true)
+	draw_polyline(points,metal,6.2,true)
+	draw_polyline(points,Color("809b9f") if powered else trim.darkened(0.43),1.0,true)
 	for at in points:
-		draw_rect(Rect2(at - Vector2(5,5),Vector2(10,10)),metal)
-		draw_rect(Rect2(at - Vector2(3,3),Vector2(6,6)),accent if powered else trim.darkened(0.32))
+		draw_circle(at,4.5,Color("675f50") if memory else Color("43443f"))
+		draw_circle(at,2.8,metal)
+		draw_line(at-Vector2(3,0),at+Vector2(3,0),trim.darkened(0.3),0.7,true)
 
 func pipework() -> void:
 	var p = world.pressure
 	var running: bool = memory or p.pump_on
 	var bypass: bool = not memory and p.has_pressure()
-	pipe(PackedVector2Array([Vector2(3620,540),Vector2(3620,498),Vector2(3260,498),Vector2(3260,540)]),running)
-	pipe(PackedVector2Array([Vector2(3440,540),Vector2(3440,480),Vector2(3900,480),Vector2(3900,450)]),bypass)
-	pipe(PackedVector2Array([Vector2(3260,498),Vector2(3260,450),Vector2(3350,450)]),running and (memory or p.a_open))
+	pipe(PackedVector2Array([Vector2(3664,570),Vector2(3678,570),Vector2(3678,498),Vector2(3220,498),Vector2(3220,570)]),running)
+	pipe(PackedVector2Array([Vector2(3400,570),Vector2(3390,570),Vector2(3390,498)]),running)
+	pipe(PackedVector2Array([Vector2(3480,570),Vector2(3494,570),Vector2(3494,480),Vector2(3900,480),Vector2(3900,450)]),bypass)
+	pipe(PackedVector2Array([Vector2(3300,570),Vector2(3311,570),Vector2(3311,450),Vector2(3350,450)]),running and (memory or p.a_open))
 	pipe(PackedVector2Array([Vector2(3350 if memory else 3372,450),Vector2(3900,450)]),memory)
-	pipe(PackedVector2Array([Vector2(3900,450),Vector2(3980,450),Vector2(3980,405)]),memory or p.has_pressure())
+	pipe(PackedVector2Array([Vector2(3900,450),Vector2(3935,450),Vector2(3935,392),Vector2(3951,392)]),memory or p.has_pressure())
 	if memory:
 		label("PB_OLD_ROUTES",Vector2(3145,390),14,accent)
 	else:
@@ -302,7 +255,7 @@ func pipework() -> void:
 	feed(PackedVector2Array([Vector2(4036,418),Vector2(4062,418),Vector2(4062,264),Vector2(4860,264),Vector2(4860,116),Vector2(4905,116)]),gate_supply)
 	# Local physical power and reconstructed power are separate visual states.
 	var cabinet: Vector2 = Layout.CIRCUIT_POSITION
-	pipe(PackedVector2Array([cabinet + Vector2(36,-97),cabinet + Vector2(67,-97),Vector2(cabinet.x + 67,242),Vector2(3017,242),Vector2(3017,330),Vector2(3037,330)]),memory or world.progress.local_power_restored)
+	pipe(PackedVector2Array([cabinet + Vector2(27,-31),cabinet + Vector2(67,-31),Vector2(cabinet.x + 67,242),Vector2(3017,242),Vector2(3017,330),Vector2(3037,330)]),memory or world.progress.local_power_restored)
 
 func feed(points: PackedVector2Array, supplied: bool) -> void:
 	draw_polyline(points,dark,7)
@@ -310,13 +263,16 @@ func feed(points: PackedVector2Array, supplied: bool) -> void:
 	draw_polyline(points,accent if supplied else trim.darkened(0.5),1)
 
 func gate_panel(rect: Rect2) -> void:
-	# Every face stays inside the real gate footprint, including while it moves.
-	draw_rect(rect,metal)
-	draw_rect(Rect2(rect.position,Vector2(4,rect.size.y)),trim)
-	draw_rect(Rect2(rect.end - Vector2(5,rect.size.y),Vector2(5,rect.size.y)),dark)
-	for y in range(int(rect.position.y) + 8,int(rect.end.y) - 12,25):
-		draw_line(Vector2(rect.position.x + 6,y),Vector2(rect.end.x - 6,y + 12),accent if memory else trim,2)
-		if not memory: draw_rect(Rect2(rect.position.x + 8,y + 5,5,3),Color("9b6e43"))
+	# Cladding and narrow runners remain inside the moving collision footprint.
+	draw_rect(rect,metal.darkened(0.22))
+	draw_texture_rect_region(MATERIALS,rect,Rect2(2,2,764,506),Color(metal,0.65))
+	draw_rect(Rect2(rect.position,Vector2(3,rect.size.y)),trim.darkened(0.3))
+	draw_rect(Rect2(rect.end-Vector2(4,rect.size.y),Vector2(4,rect.size.y)),dark)
+	for y in range(int(rect.position.y)+10,int(rect.end.y)-20,46):
+		draw_rect(Rect2(rect.position.x+7,y,rect.size.x-14,28),metal.darkened(0.19))
+		draw_line(Vector2(rect.position.x+8,y),Vector2(rect.end.x-8,y),trim.darkened(0.30),0.8,true)
+		for x in [rect.position.x+8,rect.end.x-8]:
+			draw_circle(Vector2(x,y+23),1.0,trim.darkened(0.15))
 
 func mechanisms() -> void:
 	var p = world.pressure
@@ -329,6 +285,7 @@ func mechanisms() -> void:
 	if not memory:
 		# The lift deck exists in Present. Memory's solid service compartment must read as blocked.
 		draw_rect(Rect2(4100,by,320,20),metal)
+		draw_texture_rect_region(MATERIALS,Rect2(4100,by+4,320,12),Rect2(2,2,764,506),Color(metal,0.7))
 		draw_rect(Rect2(4100,by,320,4),trim)
 		draw_rect(Rect2(4100,by + 16,320,4),dark)
 		for i in range(0,302,32):

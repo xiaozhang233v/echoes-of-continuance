@@ -19,7 +19,7 @@ var artwork: Node2D
 func setup(owner_world: Node2D) -> void:
 	world = owner_world
 	z_index = -6
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	deck = world.create_floor(Rect2(DOCK,SIZE),2,true)
 	deck.set_meta("carrier",true)
 	deck.set_meta("structure_id",&"TR-02")
@@ -77,26 +77,26 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if not is_instance_valid(world): return
 	var memory: bool = world.current_layer == 1
-	var steel := Color("517987") if memory else Color("696650")
-	var edge := Color("a0e4e1") if memory else Color("aa9171")
+	var steel := Color("6e7f88") if memory else Color("465761")
+	var edge := Color("c4d0d6") if memory else Color("788d9b")
 	# Rail, stops and wall brackets retain identical anchors across eras.
 	for x in [1272,1390,1510,1632,1714]:
-		draw_rect(Rect2(x,466,8,39),steel.darkened(0.4))
-		draw_rect(Rect2(x - 4,468,16,6),steel)
-		for y in [472,498]: draw_rect(Rect2(x + 2,y,3,3),edge)
+		draw_rect(Rect2(x,356,8,39),steel.darkened(0.4))
+		draw_rect(Rect2(x - 4,358,16,6),steel)
+		for y in [362,388]: draw_rect(Rect2(x + 2,y,3,3),edge)
 	var spans := [Vector2(1264,476)] if memory else [Vector2(1264,46),Vector2(1416,324)]
 	for span in spans:
-		draw_rect(Rect2(span.x,480,span.y,9),steel.darkened(0.55))
-		draw_rect(Rect2(span.x,480,span.y,3),steel)
-		for x in range(int(span.x + 6),int(span.x + span.y),12): draw_rect(Rect2(x,487,3,3),steel)
+		draw_rect(Rect2(span.x,370,span.y,9),steel.darkened(0.55))
+		draw_rect(Rect2(span.x,370,span.y,3),steel)
+		for x in range(int(span.x + 6),int(span.x + span.y),12): draw_rect(Rect2(x,377,3,3),steel)
 	for x in [1264,1732]:
-		draw_rect(Rect2(x,476,7,23),steel)
-		draw_rect(Rect2(x + 1,480,3,7),edge if memory else edge.darkened(0.6))
+		draw_rect(Rect2(x,366,7,23),steel)
+		draw_rect(Rect2(x + 1,370,3,7),edge if memory else edge.darkened(0.6))
 	var caption := "TR-02 / TO ELECTRICAL BAY >" if memory else "TR-02 / CARRIER COLLAPSED"
-	draw_string(ThemeDB.fallback_font,Vector2(1270,452),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,10,edge)
+	draw_string(ThemeDB.fallback_font,Vector2(1270,342),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,10,edge)
 	if not memory:
 		# The missing central rail and the deck at x1300 below tell one collapse story.
-		draw_polyline(PackedVector2Array([Vector2(1308,484),Vector2(1324,503),Vector2(1356,509)]),steel,5)
-		draw_polyline(PackedVector2Array([Vector2(1418,485),Vector2(1400,500),Vector2(1407,530)]),steel.darkened(0.3),3)
+		draw_polyline(PackedVector2Array([Vector2(1308,374),Vector2(1324,393),Vector2(1356,399)]),steel,5)
+		draw_polyline(PackedVector2Array([Vector2(1418,375),Vector2(1400,390),Vector2(1407,420)]),steel.darkened(0.3),3)
 		var sway: float = sin(world.elapsed * 0.9) * 3
-		draw_polyline(PackedVector2Array([Vector2(1330,507),Vector2(1328 + sway,535),Vector2(1340 + sway,550)]),Color("3b3730"),2)
+		draw_polyline(PackedVector2Array([Vector2(1330,397),Vector2(1328 + sway,425),Vector2(1340 + sway,440)]),Color("3b3730"),2)

@@ -205,4 +205,4 @@ func test_carrier_departure() -> void:
 			await physics_frame
 		world.restore_checkpoint()
 		await frames(8)
-		check(absf(world.player.position.x - 160) < 1,"checkpoint from carrier does not carry old platform displacement to the pod: %s" % world.player.position)
+		check(absf(world.player.position.x - world.CHECKPOINTS.pod.x) < 1,"checkpoint from carrier does not carry old platform displacement to the pod: %s" % world.player.position)

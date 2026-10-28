@@ -1,0 +1,496 @@
+{
+  "schema": "echoes-enemy-sprites/2",
+  "enemy": "bulwark",
+  "tick_rate": 60,
+  "art_height_px": 89,
+  "display_scale": 1,
+  "world_canvas": {
+    "size": [
+      1280,
+      720
+    ],
+    "art_px_per_canvas_px": 1,
+    "note": "node scale 1; the lead's 2026-10-26 look-dev pass"
+  },
+  "scaled_from": {
+    "elias_art_height_px": 88,
+    "elias_art_height_px_now": 120,
+    "factor": 1.3636,
+    "note": "the 2026-10-15 set re-sampled from the same generations at this factor, same colours and ticks; ELIAS_BH unset rebuilds the 2026-10-15 set"
+  },
+  "texture_filter": "nearest",
+  "facing": "left (mirror for right)",
+  "frame_size": [
+    158,
+    136
+  ],
+  "pivot": [
+    73,
+    135
+  ],
+  "timing_status": {
+    "locked_2026-10-27": [
+      "idle",
+      "walk",
+      "turn",
+      "tell",
+      "bash",
+      "recover",
+      "block",
+      "vent_hurt",
+      "death",
+      "fall"
+    ]
+  },
+  "immune_from_front": true,
+  "weak_point": "rear_vent",
+  "clips": {
+    "idle": {
+      "strip": "sprites/enemy_bulwark_idle.png",
+      "frames": [
+        {
+          "drawing": "idle",
+          "ticks": 32,
+          "phase": "hold"
+        },
+        {
+          "drawing": "idle_sink",
+          "ticks": 32,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 64,
+      "loop": true,
+      "events": []
+    },
+    "walk": {
+      "strip": "sprites/enemy_bulwark_walk.png",
+      "frames": [
+        {
+          "drawing": "walk_1",
+          "ticks": 8,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_2",
+          "ticks": 8,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_3",
+          "ticks": 8,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_4",
+          "ticks": 8,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_5",
+          "ticks": 8,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_6",
+          "ticks": 8,
+          "phase": "move"
+        }
+      ],
+      "ticks": 48,
+      "loop": true,
+      "events": [
+        {
+          "type": "footstep",
+          "tick": 0
+        },
+        {
+          "type": "footstep",
+          "tick": 24
+        }
+      ],
+      "note": "shield always toward Elias"
+    },
+    "turn": {
+      "strip": "sprites/enemy_bulwark_turn.png",
+      "frames": [
+        {
+          "drawing": "idle",
+          "ticks": 21,
+          "phase": "startup"
+        },
+        {
+          "drawing": "turn_1",
+          "ticks": 22,
+          "phase": "move"
+        },
+        {
+          "drawing": "turn_2",
+          "ticks": 22,
+          "phase": "move"
+        },
+        {
+          "drawing": "turn_3",
+          "ticks": 22,
+          "phase": "move"
+        }
+      ],
+      "ticks": 87,
+      "loop": false,
+      "events": [
+        {
+          "type": "weak_point",
+          "tick": 0,
+          "ticks": 87,
+          "part": "rear_vent"
+        }
+      ],
+      "next": "walk",
+      "note": "flip the node to the new facing when it ends; the rear vent can be hit all through it"
+    },
+    "tell": {
+      "strip": "sprites/enemy_bulwark_tell.png",
+      "frames": [
+        {
+          "drawing": "shield_up",
+          "ticks": 22,
+          "phase": "startup"
+        },
+        {
+          "drawing": "shield_up_flare",
+          "ticks": 6,
+          "phase": "startup"
+        },
+        {
+          "drawing": "shield_up",
+          "ticks": 6,
+          "phase": "startup"
+        }
+      ],
+      "ticks": 34,
+      "loop": false,
+      "events": [
+        {
+          "type": "tell",
+          "tick": 0,
+          "ticks": 34
+        },
+        {
+          "type": "flash_amber",
+          "tick": 22,
+          "ticks": 6
+        }
+      ],
+      "next": "bash"
+    },
+    "bash": {
+      "strip": "sprites/enemy_bulwark_bash.png",
+      "frames": [
+        {
+          "drawing": "bash_launch",
+          "ticks": 4,
+          "phase": "active"
+        },
+        {
+          "drawing": "bash_impact",
+          "ticks": 10,
+          "phase": "active"
+        }
+      ],
+      "ticks": 14,
+      "loop": false,
+      "events": [
+        {
+          "type": "hit",
+          "tick": 2,
+          "ticks": 12,
+          "on_hit": "knockback"
+        }
+      ],
+      "next": "recover"
+    },
+    "recover": {
+      "strip": "sprites/enemy_bulwark_recover.png",
+      "frames": [
+        {
+          "drawing": "settle",
+          "ticks": 20,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "idle",
+          "ticks": 26,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 46,
+      "loop": false,
+      "events": [],
+      "next": "walk",
+      "note": "still immune from the front"
+    },
+    "block": {
+      "strip": "sprites/enemy_bulwark_block.png",
+      "frames": [
+        {
+          "drawing": "block",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "idle",
+          "ticks": 7,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 10,
+      "loop": false,
+      "events": [
+        {
+          "type": "deflect",
+          "tick": 0,
+          "note": "a strike or push from the front bounces off: Elias plays deflect"
+        }
+      ],
+      "next": "walk"
+    },
+    "vent_hurt": {
+      "strip": "sprites/enemy_bulwark_vent_hurt.png",
+      "frames": [
+        {
+          "drawing": "vent_hit",
+          "ticks": 4,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "vent_stagger",
+          "ticks": 8,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 12,
+      "loop": false,
+      "events": [
+        {
+          "type": "flash_white",
+          "tick": 0,
+          "ticks": 4
+        }
+      ],
+      "next": "turn"
+    },
+    "death": {
+      "strip": "sprites/enemy_bulwark_death.png",
+      "frames": [
+        {
+          "drawing": "collapse",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "down",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "down",
+          "ticks": 24,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 20,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 16,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 12,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 10,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 8,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 6,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 5,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 5,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 4,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 3,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down",
+          "ticks": 2,
+          "phase": "hold"
+        },
+        {
+          "drawing": "down_overload",
+          "ticks": 2,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 192,
+      "loop": false,
+      "events": [
+        {
+          "type": "death",
+          "tick": 0
+        },
+        {
+          "type": "overload",
+          "tick": 12,
+          "ticks": 180
+        },
+        {
+          "type": "explode",
+          "tick": 192,
+          "vfx": "explode",
+          "damage_radius_art_px": null,
+          "note": "radius and damage belong to the combat design (bulwark.gd explosion_radius)"
+        },
+        {
+          "type": "despawn",
+          "tick": 192
+        }
+      ]
+    },
+    "fall": {
+      "strip": "sprites/enemy_bulwark_fall.png",
+      "frames": [
+        {
+          "drawing": "fall",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "fall_jolt",
+          "ticks": 4,
+          "phase": "move"
+        }
+      ],
+      "ticks": 8,
+      "loop": true,
+      "events": [],
+      "note": "dropping through the floor hatch; physics decides how long"
+    }
+  },
+  "source": "assets/characters/enemies/bulwark/source (see readme_zh_cn.md)",
+  "palette_colours": 39,
+  "vfx": {
+    "explode": {
+      "strip": "vfx/vfx_bulwark_explode.png",
+      "frame_size": [
+        92,
+        77
+      ],
+      "pivot": [
+        46,
+        76
+      ],
+      "frame_ticks": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "loop": false,
+      "spawn": "at the hound pivot when the death clip fires its explode event",
+      "note": "the hound's overload explosion, same art"
+    }
+  }
+}

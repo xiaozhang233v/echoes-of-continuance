@@ -14,7 +14,11 @@ func check(value: bool, label: String) -> void:
 		print("FAIL: ",label)
 
 func settle() -> void:
+	# Teleports must flush interpolation and allow the physics-driven camera to tick.
+	world.player.reset_physics_interpolation()
+	world.update_camera_framing()
 	world.camera.force_update_scroll()
+	for i in 2: await physics_frame
 	for i in 4: await process_frame
 
 func run() -> void:
@@ -48,12 +52,13 @@ func run() -> void:
 		world.anchor_acquired = true
 		await settle()
 		var old_position: Vector2 = world.player.position
+		var initial_scenery: Array[Node] = world.scenery.get_children()
 		for layer in 6:
 			world.cooldown_remaining = 0
 			check(world.try_switch_layer(),"scene permits repeated valid era switches")
 			await settle()
 			check(world.player.position == old_position,"era artwork keeps player position")
-		check(world.scenery.get_child_count() == 3,"era changes reuse three scenery bands")
+		check(world.scenery.get_children() == initial_scenery,"era switches reuse the existing scenery nodes")
 		var front = bands[2]
 		check(front.foreground_alpha(front.to_local(world.player.global_position)) < 0.3,"foreground fades around Elias")
 		check(front.has_method("supported"),"foreground rubble checks actual terrain after parallax")
