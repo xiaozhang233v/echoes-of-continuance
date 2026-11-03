@@ -85,6 +85,21 @@
 - **时间轴：** 在 `actions.py` 的 `pin`、`deflect`、`knockdown` 三个预览动作里；`actions_final.py` 照常插入已有的中间帧。
 - **锚点：** 躺着的画按身体中心对齐（`register.py`）。
 
+## 2026-10-28 中弹反应
+
+依据 [中弹反应 spec](../../../../design/quick-specs/elias-shot-reaction-2026-10-28.md)，画面经主程确认。和 10-27 那批一样，只做在 120 版里：不设 `ELIAS_BH` 时脚本不会加入，88 版逐字节不变（2026-10-28 用 HEAD 脚本对比过：424 张帧和 35 个片段的导出完全相同）。
+
+| 片段 | 画 | 说明 |
+|---|---|---|
+| `shot_hit` | `shot_hit_0` → `shot_hit_1` → `shot_hit_2` | 炮犬导弹打中（地面）：后折、踉跄、稳住；根运动后退约 38 像素 |
+| `shot_hit_air` | `shot_hit_air_0` → `shot_hit_air_1` → `shot_hit_air_2` | 空中被打中：后仰、后翻、回正，接 `jump_fall` |
+
+- **新画：** 放在 `final_shot/rows/`，是一个 sprite-gen 行。用 `final_shot/run_shot.sh <状态> <候选号…>` 生成，附加参考是原有受击行 `v2_stowed/raw/hurt.png`，空中行另加 `jump.png`。地面、空中各生成 2 个候选，主程都选了第 2 个。选版理由记在 `final_shot/rows/qa-notes.md`，样张在 `final_shot/sample/`。
+- **比例：** 地面行用受击的 0.68，空中行用 0.63，记在 `scale_final_v3.json`。空中行按头部匹配，再用和受击行相同的目测修正，结果和待机比过，头部大小一致。
+- **时间轴：** 写在 `actions.py` 的 `shot`、`shot_air` 两个预览动作里，`cancel_from` 写在 `retime_final.py`（16 / 14）。
+- **锚点：** 和受击一样，按躯干对齐（`register.py` 的 `TORSO` 加了 `shot_hit_`）。
+- **冲击爆点：** 由 `shot_fx.py` 程序生成两条特效：发光的 `vfx_elias_shot_impact`（星芒、碎片、余烬）和受光的 `vfx_elias_shot_impact_smoke`（灰烟）。`export_godot.py` 把它们写进 `../godot/vfx/`，并写入 manifest 顶层的 `vfx`。游戏由 `FeelFx.shot_burst()` 在接触点播放。
+
 ## 重建 Godot 素材
 
 在本目录运行（Git Bash）。需要 numpy、Pillow、scipy、scikit-image；sprite-gen 自带的 venv 没有 scipy，用系统 Python。

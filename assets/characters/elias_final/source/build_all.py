@@ -34,6 +34,10 @@ ROWS = {  # state -> run dir
 if SET in ('v7', 'v8', 'v9', 'v10'): ROWS['run24'] = 'v7_run'
 if SET == 'final': ROWS['run48'] = 'final_run'
 if SET == 'final' and PR.SC != 1: ROWS['pinned'] = 'final_pin/rows'   # 2026-10-27 reactions row, 120 px set only
+if SET == 'final' and PR.SC != 1:                       # 2026-10-28 shot reaction rows (final_shot/), 120 px set only
+    ROWS.update({s: 'final_shot/rows' for s in ('shot_hit', 'shot_hit_air') if (HERE / 'final_shot/rows/frames' / s).exists()})
+if SET == 'final' and PR.SC != 1 and (HERE / 'final_shock/rows/frames/shocked').exists():
+    ROWS['shocked'] = 'final_shock/rows'                # 2026-10-28 Arc paralysis row (final_shock/), 120 px set only
 STILLS = {'idle': (DESIGN / 'identity' / 'S1_idle_cut.png', 0.99), 'armed': (None, 1.0)}
 
 # ---------------------------------------------------------------- pixel drawings
@@ -101,6 +105,9 @@ def pixelate_all():
             ax = float(np.nonzero(low)[1].mean()) if low.any() else a.shape[1] / 2
             Image.fromarray(crop).save(OUT / 'frames' / f'{s}_{i}.png')
             meta[s].append({'w': int(x1 - x0), 'h': int(y1 - y0), 'ax': round(ax, 1)})
+    if len(meta.get('shocked', [])) > 2:                 # 2026-10-28: feet planted through the shocked tremble
+        sys.path.insert(0, str(HERE / 'final_shock')); import lock_legs
+        meta['shocked'][2] = lock_legs.lock(OUT / 'frames' / 'shocked_1.png', OUT / 'frames' / 'shocked_2.png')
     json.dump({'scales': scales, 'frames': meta}, open(OUT / 'frames' / 'meta.json', 'w'), indent=1)
     if SET == 'final' and PR.SC == 1:                    # the in-between drawings, pixelated once from final_tweens/hires
         import shutil
@@ -231,10 +238,12 @@ def sprite(key):
 
 
 def keep_cycles(steps, corr):
-    """No smoothing inside a v7 run cycle: register.py already steadied those drawings (smoothing would undo it)."""
+    """No smoothing inside a v7 run cycle: register.py already steadied those drawings (smoothing would undo it).
+    Nor on the shocked tremble: its two drawings share their legs (final_shock/lock_legs.py), so placed by their own
+    anchors the feet stay on the same pixels."""
     ks = [st['key'] for st in steps]
     return [0.0 if (k.startswith('run24_') and 0 < i < len(ks) - 1 and ks[i - 1].startswith('run24_') and ks[i + 1].startswith('run24_'))
-            else c for i, (k, c) in enumerate(zip(ks, corr))]
+            or k in ('shocked_1', 'shocked_2') else c for i, (k, c) in enumerate(zip(ks, corr))]
 
 
 def flip_ax(key, w, ax):

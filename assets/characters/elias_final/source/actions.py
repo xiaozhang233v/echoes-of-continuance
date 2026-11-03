@@ -372,7 +372,28 @@ def ACTIONS():
         idle(1, 4)[:3] + [S('hurt_0', 2, (0, -240), flash=True, label='act'), S('death_0', 8, (-300, -60), label='act'),
                           S('death_1', 8, (-60, 0), label='rec'), S('death_2', 14, label='rec'), S('heavy_land_1', 8, label='rec'),
                           S('heavy_land_2', 8, label='rec')] + idle(1, 4)[:4]))
-    if SC != 1:                                          # another body height: speeds and heights in art px scale with it
+    # 2026-10-28 shot reaction (design/quick-specs/elias-shot-reaction-2026-10-28.md; final_shot/ rows, 120 px set only).
+    # Ground: 300 -> 200 -> 0 canvas px/s over ticks 0-14 (vx here in the 88 unit: canvas px/s at 120 = sc(vx) / 2).
+    rows = HERE / 'final_shot' / 'rows' / 'frames'
+    if SC != 1 and (rows / 'shot_hit').exists():
+        A['shot'] = dict(name='中弹（地面）', steps=(
+            idle(1, 4)[:3] + [S('shot_hit_0', 2, (-440, -400), flash=True, label='act'), S('shot_hit_0', 4, (-400, -293), label='act'),
+                              S('shot_hit_1', 8, (-293, 0), label='rec'), S('shot_hit_2', 8, label='rec')] + idle(1, 4)[:4]))
+    if SC != 1 and (rows / 'shot_hit_air').exists():   # in the game the air knockback is physics; vx/y here are the preview
+        A['shot_air'] = dict(name='中弹（空中）', guides=[(0.9, '')], steps=(
+            idle(1, 4)[:3] + jump_up
+            + [S('shot_hit_air_0', 2, (-381, -360), y=G_RISE, flash=True, label='act'), S('shot_hit_air_0', 4, (-360, -300), y=G_RISE + 3, label='act'),
+               S('shot_hit_air_1', 8, (-300, -200), y=G_RISE + 4, label='rec'), S('shot_hit_air_2', 6, (-200, -150), y=G_RISE + 2, label='rec')]
+            + fall_steps('jump_3', G_RISE + 2, label='move') + [S('jump_4', 6, fx=[dust_at('feet', 12, 0.8)], label='rec')] + idle(1, 4)[:4]))
+    # 2026-10-28 Arc paralysis (design/quick-specs/hound-interaction-pass-2026-10-28.md G1; final_shock/ row, 120 px set only):
+    # the jolt goes back ~20 px (-300 -> -100 canvas px/s over ticks 0-5), the two tremble drawings swap every 3 ticks
+    # for 30 ticks, then the hurt's last drawing for 6. 42 ticks; cancel_from 36 (the 0.6 s paralysis) in retime_final.py.
+    shock = HERE / 'final_shock' / 'rows' / 'frames' / 'shocked'
+    if SC != 1 and shock.exists():
+        A['shock'] = dict(name='触电麻痹', steps=(
+            idle(1, 4)[:3] + [S('shocked_0', 2, (-440, -342), flash=True, label='act'), S('shocked_0', 4, (-342, -147), label='act')]
+            + [S(f'shocked_{1 + i % 2}', 3, label='hold') for i in range(10)] + [S('hurt_2', 6, label='rec')] + idle(1, 4)[:4]))
+    if SC != 1:                                        # another body height: speeds and heights in art px scale with it
         for act in A.values():                           # (new step dicts: one dict can sit in several actions)
             act['steps'] = [dict(st, vx=tuple(sc(v) for v in st['vx']), y=sc(st['y'])) for st in act['steps']]
     return A

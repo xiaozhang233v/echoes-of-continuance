@@ -144,7 +144,17 @@ def clip_spec():
         ('pin_break', 'pin', 'pinned_2', 0, 3, False, 'idle', '护腕把压在身上的敌人推开，然后起身'),
         ('deflect', 'deflect', 'hurt_1', 0, 2, False, 'idle_armed', '砍在重装犬的盾上被弹开：不掉血、不闪白'),
         ('knockdown', 'knockdown', 'hurt_0', 0, 6, False, 'idle', '被重装犬盾撞飞：闪白、后退、跪地、起身，全程无敌'),
-    ])
+    ]) + [c for c in SHOT_CLIPS if PR.SC != 1 and (HERE / 'final_shot' / 'rows' / 'frames' / c[0]).exists()] \
+       + [c for c in SHOCK_CLIPS if PR.SC != 1 and (HERE / 'final_shock' / 'rows' / 'frames' / 'shocked').exists()]
+
+
+SHOT_CLIPS = [                                           # 2026-10-28 shot reaction, 120 px set only (rows in final_shot/)
+    ('shot_hit', 'shot', 'shot_hit_0', 0, 4, False, 'idle', '炮犬子弹打中（地面）：闪白、上身后折、踉跄、稳住；击退来自根运动'),
+    ('shot_hit_air', 'shot_air', 'shot_hit_air_0', 0, 4, False, 'jump_fall', '炮犬子弹打中（空中）：闪白、后仰、回正；击退由物理给出'),
+]
+SHOCK_CLIPS = [                                          # 2026-10-28 Arc paralysis, 120 px set only (row in final_shock/)
+    ('shocked', 'shock', 'shocked_0', 0, 13, False, 'idle', '电弧犬放电或电弧区麻痹：闪白、触电一挺、僵直颤抖、松开；cancel_from 前不能操作'),
+]
 
 
 V7_SPANS = {  # clip -> (action, first key, its occurrence, last key); in-betweens fall inside the span that owns them
@@ -376,6 +386,11 @@ def main(out):
                                                  speed=1200 if PR.SC == 1 else round(PR.sc(1200), 2), lifetime_ticks=30,
                                                  note='screen px/s; spawned by the pulse clip fire event' if PR.SC == 1 else
                                                  'same unit as vx (canvas px/s = speed / 2); spawned by the pulse clip fire event')
+    if any(c[0] == 'shot_hit' for c in clips):           # 2026-10-28: the burst where a Gun shell hits (shot_fx.py), played by the game
+        import shot_fx as SFX
+        SFX.strip(SFX.hot_frames()).save(out / 'vfx' / 'vfx_elias_shot_impact.png', optimize=True)
+        SFX.strip(SFX.smoke_frames()).save(out / 'vfx' / 'vfx_elias_shot_impact_smoke.png', optimize=True)
+        manifest['vfx'] = SFX.entries()
     (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding='utf-8')
     print('character canvas', (CW, CH), 'pivot', PIV); print('\n'.join(report))
 

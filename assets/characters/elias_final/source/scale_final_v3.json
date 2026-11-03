@@ -23,5 +23,8 @@
  "run16": 0.35,
  "_note": "visual calibration 2026-10-05: rows compared next to the idle at candidate scales; the eye picked where head, shoulder pad and boots match the idle; run v6 (2026-10-05): 0.35, eye-checked next to the idle and the v5 run (cal_run_v6.png)",
  "draw_slash": 0.43,
- "pinned": 0.69
+ "pinned": 0.69,
+ "shot_hit": 0.68,
+ "shot_hit_air": 0.63,
+ "shocked": 0.62
 }

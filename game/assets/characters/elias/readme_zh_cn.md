@@ -10,9 +10,10 @@
 
 | 路径 | 内容 |
 |---|---|
-| `sprites/char_elias_<片段>.png` | 39 个片段的人物条图，每张图横向排列该片段的所有帧 |
+| `sprites/char_elias_<片段>.png` | 42 个片段的人物条图，每张图横向排列该片段的所有帧 |
 | `vfx/vfx_elias_<片段>_back.png` / `_front.png` | 特效叠加层，`back` 画在人物后面，`front` 画在人物前面 |
 | `vfx/vfx_elias_pulse_bolt.png` | 脉冲光弹（独立的抛射物） |
+| `vfx/vfx_elias_shot_impact.png`、`_smoke.png` | 炮犬导弹打中时的冲击爆点（2026-10-28），游戏在接触点播放，见 manifest 顶层的 `vfx` |
 | `manifest.json` | 每个片段的帧、时长、速度、事件、特效和下一个片段 |
 
 ## 导入设置
@@ -44,7 +45,7 @@
 - `projectiles.pulse_bolt`：光弹的条图、速度（vx 单位）和存活时间。
 - `world_canvas`、`scaled_from`：画布大小，以及这套是从 88 版按多少倍重新取样的。
 
-## 片段（39 个）
+## 片段（42 个）
 
 | 类别 | 片段 |
 |---|---|
@@ -56,8 +57,14 @@
 | 攻击 | `attack_1` 拔刀斩、`attack_2` 横斩、`attack_3` 突刺，均接 `idle_armed`；`stow` 收刀；`air_slash` 空中斩；`plunge_start` → `plunge_fall`（循环）→ `plunge_land` 下砸 |
 | 其他 | `push` 推、`pulse` 脉冲（`fire` 事件生成光弹）、`hurt` 受击、`death` 死亡（停在最后一帧）、`interact_enter` → `interact`（循环）→ `interact_exit` |
 | 敌人交互（2026-10-27） | `pinned` 被巡犬压住（循环，24 tick，只能按 K 打断）→ `pin_break` 护腕推开再起身（20）；`deflect` 砍在重装犬盾上被弹开（16，不掉血、不闪白，后退约 11 像素）；`knockdown` 被盾撞飞（48，闪白、后退约 22 像素、跪地起身，全程 `iframes`，第 40 tick 起可取消） |
+| 中弹（2026-10-28） | `shot_hit` 地面中弹（22 tick，第 0–1 tick 闪白，根运动后退约 38 像素，第 16 tick 起可取消，接 `idle`）；`shot_hit_air` 空中中弹（20 tick，第 14 tick 起可取消，接 `jump_fall`，空中的击退由物理给出） |
+| 触电（2026-10-28） | `shocked` 被电弧犬放电或电弧区麻痹（42 tick：第 0–1 tick 闪白，触电一挺并后退约 20 像素，两张颤抖画每 3 tick 交替、脚不动，最后用 `hurt` 收尾画接两张补间；第 36 tick 起可取消，接 `idle`） |
 
 敌人交互这 4 个片段的时长 2026-10-27 主程已确认。压住时巡犬的轴心在 Elias 轴心前方 37 像素（见巡犬 manifest 里 `pin` 的 `elias_offset_art_px`）。`deflect` 和 `knockdown` 用的都是原有的画，`pinned` 和 `pin_break` 第一张是新画（`../source/final_pin/`）。
+
+中弹的 2 个片段和冲击爆点 2026-10-28 主程已确认画面，规则见 [中弹反应 spec](../../../../design/quick-specs/elias-shot-reaction-2026-10-28.md)，新画在 `../source/final_shot/`。
+
+`shocked` 2026-10-28 主程选的姿势（c1，用品红底重画为 c3），规则见 [巡犬交互补全 spec](../../../../design/quick-specs/hound-interaction-pass-2026-10-28.md) G1，新画在 `../source/final_shock/`。两张颤抖画的腿是同一份（`final_shock/lock_legs.py`），所以只有上半身在抖。
 
 `jump_fall_long` 的姿势比其他帧高，脚底最多会低于地面线 2 像素。这只在空中出现，落地时会换成别的片段。
 

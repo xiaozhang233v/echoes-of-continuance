@@ -45,7 +45,9 @@ VX = {
 CANCEL = {'run_start': 0, 'run_stop': 6, 'turn': None, 'attack_1': 15, 'attack_2': 14, 'attack_3': 20, 'push': 19,
           'pulse': 14, 'slide': 19, 'hurt': 11, 'heavy_land': 16,
           'death': None, 'plunge_start': None, 'plunge_fall': None,
-          'pinned': None, 'pin_break': 13, 'deflect': 10, 'knockdown': 40}   # 2026-10-27 reactions (pinned: only K breaks it)
+          'pinned': None, 'pin_break': 13, 'deflect': 10, 'knockdown': 40,   # 2026-10-27 reactions (pinned: only K breaks it)
+          'shot_hit': 16, 'shot_hit_air': 14,           # 2026-10-28 shot reaction (design/quick-specs/elias-shot-reaction-2026-10-28.md)
+          'shocked': 36}                                # 2026-10-28 Arc paralysis, 0.6 s (design/quick-specs/hound-interaction-pass-2026-10-28.md G1)
 CHAIN = {'attack_1': 15, 'attack_2': 14}
 CHAIN_INPUT_FROM = 6                            # ticks after an attack starts before the next press is buffered
 HEAVY_LAND_DROP = 3                             # body heights fallen from the apex that make a landing heavy

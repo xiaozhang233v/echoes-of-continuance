@@ -1,6 +1,6 @@
 {
  "character": "elias",
- "exported": "2026-10-27",
+ "exported": "2026-10-28",
  "set": "final",
  "source": "assets/characters/elias_final/source (sprite-gen rows -> build_all.py -> export_godot.py)",
  "art_height_px": 120,
@@ -4840,6 +4840,325 @@
    ],
    "cancel_from": 40
   },
+  "shot_hit": {
+   "sheet": "sprites/char_elias_shot_hit.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      -600.0,
+      -545.45
+     ],
+     "dx": -9.32,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_0"
+    },
+    {
+     "ticks": 4,
+     "phase": "active",
+     "vx": [
+      -545.45,
+      -399.55
+     ],
+     "dx": -15.14,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_0"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      -399.55,
+      0.0
+     ],
+     "dx": -11.65,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_1"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_2"
+    }
+   ],
+   "ticks": 22,
+   "loop": false,
+   "next": "idle",
+   "note": "炮犬子弹打中（地面）：闪白、上身后折、踉跄、稳住；击退来自根运动",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "cancel_from": 16
+  },
+  "shot_hit_air": {
+   "sheet": "sprites/char_elias_shot_hit_air.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      -519.55,
+      -490.91
+     ],
+     "dx": -8.3,
+     "y_ref": 107.7,
+     "drawing": "shot_hit_air_0"
+    },
+    {
+     "ticks": 4,
+     "phase": "active",
+     "vx": [
+      -490.91,
+      -409.09
+     ],
+     "dx": -14.66,
+     "y_ref": 111.8,
+     "drawing": "shot_hit_air_0"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      -409.09,
+      -272.73
+     ],
+     "dx": -22.16,
+     "y_ref": 113.2,
+     "drawing": "shot_hit_air_1"
+    },
+    {
+     "ticks": 6,
+     "phase": "recovery",
+     "vx": [
+      -272.73,
+      -204.55
+     ],
+     "dx": -11.65,
+     "y_ref": 110.5,
+     "drawing": "shot_hit_air_2"
+    }
+   ],
+   "ticks": 20,
+   "loop": false,
+   "next": "jump_fall",
+   "note": "炮犬子弹打中（空中）：闪白、后仰、回正；击退由物理给出",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "cancel_from": 14
+  },
+  "shocked": {
+   "sheet": "sprites/char_elias_shocked.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      -600.0,
+      -466.36
+     ],
+     "dx": -8.33,
+     "y_ref": 0.0,
+     "drawing": "shocked_0"
+    },
+    {
+     "ticks": 4,
+     "phase": "active",
+     "vx": [
+      -466.36,
+      -200.45
+     ],
+     "dx": -10.01,
+     "y_ref": 0.0,
+     "drawing": "shocked_0"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "hurt_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_2__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_2__idle_2"
+    }
+   ],
+   "ticks": 42,
+   "loop": false,
+   "next": "idle",
+   "note": "电弧犬放电或电弧区麻痹：闪白、触电一挺、僵直颤抖、松开；cancel_from 前不能操作",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "cancel_from": 36
+  },
   "jump_fall_long": {
    "sheet": "sprites/char_elias_jump_fall_long.png",
    "frame_size": [
@@ -4896,5 +5215,51 @@
    "note": "same unit as vx (canvas px/s = speed / 2); spawned by the pulse clip fire event"
   }
  },
- "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+ "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md",
+ "vfx": {
+  "shot_impact": {
+   "strip": "vfx/vfx_elias_shot_impact.png",
+   "light": "unshaded",
+   "frame_size": [
+    60,
+    46
+   ],
+   "pivot": [
+    16,
+    24
+   ],
+   "frame_ticks": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "loop": false,
+   "note": "where a Gun shell hits Elias; sprays toward +x (back at the shooter), flip only; pivot = contact"
+  },
+  "shot_impact_smoke": {
+   "strip": "vfx/vfx_elias_shot_impact_smoke.png",
+   "light": "lit",
+   "frame_size": [
+    60,
+    46
+   ],
+   "pivot": [
+    16,
+    24
+   ],
+   "frame_ticks": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "loop": false,
+   "note": "smoke under shot_impact, same timing and pivot"
+  }
+ }
 }

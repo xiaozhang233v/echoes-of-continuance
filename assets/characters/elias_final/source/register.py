@@ -34,7 +34,7 @@ def rear_foot(key):
     ys, xs = np.nonzero(a[-PR.sci(3):]); return float(xs.min()) + PR.sc(3.0)   # the heel of the rear (left) boot
 
 TORSO = ('run16_', 'run_start_', 'run_stop_', 'turn_', 'jump_0', 'jump_1', 'jump_2', 'jump_3', 'double_jump_',
-         'air_slash_', 'plunge_0', 'plunge_1', 'slide_', 'hurt_', 'death_', 'run24_', 'run48_')
+         'air_slash_', 'plunge_0', 'plunge_1', 'slide_', 'hurt_', 'death_', 'run24_', 'run48_', 'shot_hit_', 'shocked_')
 _IDX = HERE / 'tweens_v7' / 'index.json'
 if SET in ('v7', 'v8', 'v9', 'v10') and _IDX.exists():                      # cross-row in-betweens declare their own anchor
     TORSO = TORSO + tuple(f'{n}_' for n, e in json.load(open(_IDX)).items() if e['anchor'] == 'torso')

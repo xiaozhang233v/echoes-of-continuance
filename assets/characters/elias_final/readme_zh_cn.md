@@ -14,7 +14,7 @@
 
 | 目录 | 大小 | 内容 |
 |---|---|---|
-| [`godot/`](godot/readme_zh_cn.md) | 2.1 MB | **直接导入 Godot 4.7.2 用的素材**（120 像素版）：39 张人物条图、21 张特效和光弹、`manifest.json` |
+| [`godot/`](godot/readme_zh_cn.md) | 2.1 MB | **直接导入 Godot 4.7.2 用的素材**（120 像素版）：41 张人物条图、23 张特效和光弹、`manifest.json` |
 | [`design/`](design/readme_zh_cn.md) | 32 MB | 设计资料：基准立绘、关键姿势、攻击概念、调色板、跑步骨架、动作总表，以及最终版的预览 GIF 和对照视频 |
 | [`source/`](source/readme_zh_cn.md) | 约 170 MB | sprite-gen 原画行、48 张奔跑、中间帧、构建和导出脚本，可以从这里重建 `godot/` |
 
