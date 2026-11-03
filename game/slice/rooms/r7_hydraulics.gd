@@ -48,18 +48,26 @@ var arc: HoundVariant
 func build() -> void:
 	var top := F3 - SliceLayout.ROOM_HEIGHT
 	frame_rect = Rect2(x0, top - 40, x1 - x0, F1 + 120 - (top - 40))
-	# Walls: one tall shaft of bays stacked per floor.
+	# Walls: one tall shaft of bays stacked per floor; the band's lower rows
+	# fill each storey up to the next floor, a full band row under the roof.
 	for floor_y in [F1, F2, F3]:
-		b.wall(x0, x1, floor_y, ["wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png", "wall_bay_breach_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], floor_y - 300.0, false, false)
+		b.wall(x0, x1, floor_y, ["wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png", "wall_bay_breach_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], top if floor_y == F3 else floor_y - 300.0, floor_y == F3, false)
 	b.ceiling(x0, x1, top)
+	# The shaft's left edge, from R6's doorway pillar up to the roof.
+	b.pillar(x0, F1, top)
 	# Side walls of the shaft: the R6 door below on the left, R8 above right.
 	world.add_solid(Rect2(x0 - 20, top - 60, 40, (F1 - SliceLayout.DOOR_HEIGHT) - (top - 60)), 3)
 	world.add_solid(Rect2(x1 - 20, F3 + 40, 40, F1 + 240 - (F3 + 40)), 3)
 	world.add_solid(Rect2(GATE.position.x, top - 60, x1 - GATE.position.x, GATE.position.y - (top - 60)), 3)
 	b.floor_run(x0, BRIDGE.x, F1)
 	b.floor_run(BRIDGE.y, x1, F1)
-	b.tile_rect("floor_fill_a.png", Rect2(BRIDGE.x, F1, BRIDGE.y - BRIDGE.x, 240), SliceBuilder.PRESENT, -2)
 	world.add_solid(Rect2(BRIDGE.x, F1 + 40, BRIDGE.y - BRIDGE.x, 200), 3)
+	# The bridge slot in both layers: its floor at the collision height
+	# (lead 2026-10-28), the Present deck rests in it when lowered, and its
+	# back is a dark fill like R4's crack.
+	b.tile_rect("floor_fill_a.png", Rect2(BRIDGE.x, F1, BRIDGE.y - BRIDGE.x, 40), SliceBuilder.BOTH, -9, Color(0.4, 0.38, 0.36))
+	b.tile_x("floor_slab_a.png", BRIDGE.x, BRIDGE.y, F1 + 40, SliceBuilder.BOTH, -2)
+	b.tile_rect("floor_fill_a.png", Rect2(BRIDGE.x, F1 + 113, BRIDGE.y - BRIDGE.x, 127), SliceBuilder.BOTH, -2)
 	# The pressure bridge tower landmark behind the bridge.
 	for i in 3:
 		b.piece("tower_floor_a.png", Vector2((BRIDGE.x + BRIDGE.y) / 2.0, F1 - i * 181.0), "bc", SliceBuilder.BOTH, -7)

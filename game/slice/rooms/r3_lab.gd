@@ -29,11 +29,13 @@ func build() -> void:
 	b.floor_run(x0, x1, ground)
 	# The lab's ceiling steps down into the exit corridor.
 	world.add_solid(Rect2(EXIT_X, ceiling - 60, x1 - EXIT_X, corridor_ceiling - ceiling + 60), 3)
-	b.dark_fill(Rect2(EXIT_X, ceiling - 400, x1 - EXIT_X, corridor_ceiling - ceiling + 400), SliceBuilder.PRESENT, -9)
-	b.dark_fill(Rect2(EXIT_X, ceiling - 400, x1 - EXIT_X, corridor_ceiling - ceiling + 400), SliceBuilder.MEMORY, -9)
-	b.ceiling(EXIT_X, x1, corridor_ceiling)
+	b.dark_fill(Rect2(EXIT_X, ceiling - 400, x1 - EXIT_X, corridor_ceiling - ceiling + 400), SliceBuilder.PRESENT, -10)
+	b.dark_fill(Rect2(EXIT_X, ceiling - 400, x1 - EXIT_X, corridor_ceiling - ceiling + 400), SliceBuilder.MEMORY, -10)
 	# Above the low corridor: the upper storey's wall band, not a black void.
 	b.tile_x("wall_upper_band_b.png", EXIT_X, x1, corridor_ceiling - 252.0, SliceBuilder.BOTH, -9, Color(0.7, 0.68, 0.66))
+	# Both ends of the low corridor are steps in the ceiling: pillars up to that band.
+	b.pillar(EXIT_X, ground, corridor_ceiling - 252.0)
+	b.pillar(x1, ground, corridor_ceiling - 252.0)
 	# Landmark: the prototype bench with the Anchor's cyan standby light.
 	bench = b.piece("prop_anchor_bench_a.png", Vector2(BENCH_X, ground), "bc", SliceBuilder.BOTH, -1)
 	bench_empty = b.piece("prop_anchor_bench_empty_a.png", Vector2(BENCH_X, ground), "bc", SliceBuilder.BOTH, -1)

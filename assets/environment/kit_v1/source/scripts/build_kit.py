@@ -94,6 +94,8 @@ def build_layer(layer, out_dir, jobs):
             extra['states'] = {'off': prefix + name + '_off.png', 'emit': prefix + name + '_emit.png'}
             extra['flicker'] = K.flicker_pattern(prefix + name)
         img = finish(img)
+        if p.get('seal_top'):                    # a floor piece's top row is its standing line (seam audit 2026-10-28)
+            img = K.seal_row(img, 0)
         fn = prefix + name + '.png'
         K.save_png(img, os.path.join(dst, fn))
         entry = {'file': fn, 'size': list(img.size), 'kind': p['kind'], 'role': p.get('role', '')}

@@ -548,6 +548,21 @@ def solid_rect(img, frac=0.985):
     return img.crop((x0, y0, x1, y1))
 
 
+def seal_row(img, y=0):
+    """Close the transparent pixels of one row with the nearest opaque pixel of that row (left first).
+    A floor piece's top row is its standing line: a hole there shows the void under the floor."""
+    a = np.array(img.convert('RGBA'))
+    row = a[y]
+    solid = np.nonzero(row[:, 3] == 255)[0]
+    if len(solid) == 0:
+        return img
+    for x in np.nonzero(row[:, 3] < 255)[0]:
+        left, right = solid[solid < x], solid[solid > x]
+        src = left[-1] if len(left) and (not len(right) or x - left[-1] <= right[0] - x) else right[0]
+        row[x] = row[src]
+    return Image.fromarray(a, 'RGBA')
+
+
 def fill_holes(img, keep_min=0):
     """Fill transparent pixels inside a rectangle module from their nearest opaque neighbours. Holes of
     keep_min pixels or more that do not touch the border stay open (an intended breach)."""

@@ -1,9 +1,11 @@
 class_name KitStrip
 extends Node2D
 ## Lays environment-kit pieces along a run: wall bays in a repeating pattern
-## with a joint pilaster over every seam, or a floor strip tiled to a width.
-## Bays anchor bottom-left on the ground line (node origin); floor strips put
-## their top row on it. Pieces with failing lights become FlickerSprites
+## with a joint pilaster over every seam and over both ends of the run, or a
+## floor strip tiled to a width. Joints draw one z step above the bays, so a
+## joint at a run's end also covers the next run's first bay. Bays anchor
+## bottom-left on the ground line (node origin), sunk by [member sink]; floor
+## strips put their top row on it. Pieces with failing lights become FlickerSprites
 ## (listed in [member lights], left to right) so rooms can run lights-out and
 ## lights-on sequences. File names are full kit names (KitCatalog).
 
@@ -15,6 +17,13 @@ extends Node2D
 @export var tint := Color.WHITE
 ## Flicker phase seed: neighbouring bays start at different points of their rhythm.
 @export var phase_seed := 0
+## Px the bays (and joints) sit below the ground line (kit readme: 4, tucked
+## under the floor's top lip).
+@export var sink := 0
+## Joint over x = 0; off when the run before this one already ends here.
+@export var start_joint := true
+## Joint over x = width, also when the last bay is cut there.
+@export var end_joint := true
 var lights: Array[FlickerSprite] = []
 var _built := false
 
@@ -47,7 +56,7 @@ func bay_height() -> float:
 	return texture.get_height() if texture else 0.0
 
 
-func _add_piece(file: String, at: Vector2, visible_width: float) -> void:
+func _add_piece(file: String, at: Vector2, visible_width: float, z := 0) -> void:
 	if KitCatalog.flickers(file):
 		var lit := FlickerSprite.new()
 		lit.setup(file)
@@ -66,6 +75,7 @@ func _add_piece(file: String, at: Vector2, visible_width: float) -> void:
 	sprite.centered = false
 	sprite.position = at
 	sprite.modulate = tint
+	sprite.z_index = z
 	if visible_width < texture.get_width():
 		sprite.region_enabled = true
 		sprite.region_rect = Rect2(0, 0, visible_width, texture.get_height())
@@ -92,11 +102,15 @@ func build() -> void:
 		var texture := KitCatalog.texture(file)
 		if texture == null:
 			return
-		_add_piece(file, Vector2(x, -texture.get_height()), minf(texture.get_width(), width - x))
+		_add_piece(file, Vector2(x, sink - texture.get_height()), minf(texture.get_width(), width - x))
 		x += texture.get_width()
 		i += 1
 	var joint := KitCatalog.texture(joint_piece) if not joint_piece.is_empty() else null
 	if joint:
-		for seam_x in seams():
-			if seam_x <= width:
-				_add_piece(joint_piece, Vector2(roundf(seam_x - joint.get_width() / 2.0), -joint.get_height()), joint.get_width())
+		var at := Array(seams()).filter(func(s: float) -> bool: return s > 0.0 and s < width)
+		if start_joint:
+			at.push_front(0.0)
+		if end_joint:
+			at.append(width)
+		for seam_x: float in at:
+			_add_piece(joint_piece, Vector2(roundf(seam_x - joint.get_width() / 2.0), sink - joint.get_height()), joint.get_width(), 1)

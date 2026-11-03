@@ -968,6 +968,7 @@
     {
      "name": "floor_hatch_closed_a",
      "outline": "top",
+     "seal_top": true,
      "match_h": "floor_slab_a",
      "role": "R6 地标（记忆层）：检修盖板，关；灰白安全斜纹"
     },

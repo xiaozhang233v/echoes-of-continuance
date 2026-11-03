@@ -13,8 +13,16 @@ const BOTH := &""
 const PRESENT := &"present_only"
 const MEMORY := &"memory_only"
 const FALLBACK_MEMORY_BAY := "wall_bay_plain_a.png"
+## Bays sit this far under the ground line, behind the floor's top lip (kit readme).
+const BAY_SINK := 4
+## Kit columns stacked on each other lap by this much (kit readme: upper rows lap 8 px).
+const COLUMN_LAP := 8.0
 
 var world: SliceWorld
+## Bay rows by "group|ground|x" of their right end: a row starting there needs no joint of its own.
+var _row_ends: Dictionary = {}
+## Pillars by "x|ground": the y their stack reaches.
+var _pillars: Dictionary = {}
 
 
 func _init(owner_world: SliceWorld) -> void:
@@ -99,14 +107,17 @@ func piece(short: String, at: Vector2, anchor := "bl", group := PRESENT, z := -4
 	return holder
 
 
-func _tile(file: String, rect: Rect2, group: StringName, z: int, tint: Color) -> Sprite2D:
+## Tiles start at the texture column of their world x, so runs that meet
+## (room to room, either side of a gap) continue one repeat without a break.
+func _tile(file: String, rect: Rect2, group: StringName, z: int, tint: Color, top_row := 0) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = KitCatalog.texture(file)
 	sprite.centered = false
 	sprite.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	sprite.region_enabled = true
-	sprite.region_rect = Rect2(Vector2.ZERO, rect.size)
 	sprite.position = rect.position.round()
+	var phase := posmod(int(sprite.position.x), sprite.texture.get_width()) if sprite.texture else 0
+	sprite.region_rect = Rect2(Vector2(phase, top_row), rect.size)
 	sprite.modulate = tint
 	_grouped(sprite, group, z)
 	return sprite
@@ -121,16 +132,20 @@ func tile_x(short: String, x0: float, x1: float, top: float, group := PRESENT, z
 
 
 ## A fill tile repeated over [param rect] (per layer as for tile_x).
-func tile_rect(short: String, rect: Rect2, group := PRESENT, z := -4, tint := Color.WHITE) -> Sprite2D:
+## [param top_row]: the texture row drawn at the rect's top (a strip's lower rows).
+func tile_rect(short: String, rect: Rect2, group := PRESENT, z := -4, tint := Color.WHITE, top_row := 0) -> Sprite2D:
 	if group == BOTH:
-		_tile(_file_for(short, MEMORY), rect, MEMORY, z, tint)
-		return _tile(_file_for(short, PRESENT), rect, PRESENT, z, tint)
-	return _tile(_file_for(short, group), rect, group, z, tint)
+		_tile(_file_for(short, MEMORY), rect, MEMORY, z, tint, top_row)
+		return _tile(_file_for(short, PRESENT), rect, PRESENT, z, tint, top_row)
+	return _tile(_file_for(short, group), rect, group, z, tint, top_row)
 
 
 ## Back wall in both layers from the ground line up: kit bays with joints,
-## the upper band row (with optional upper breaches at [param breaches] x),
-## and the ceiling slab (art + collision) at [param ceiling_y].
+## the upper band row (with optional upper breaches at [param breaches] x,
+## a wall_column_upper_a over each side as the kit readme asks), and the
+## ceiling slab (art + collision) at [param ceiling_y]. Without the band row,
+## a ceiling lower than the band leaves a strip over the bays: it shows the
+## band's lowest rows, so the wall reaches the ceiling either way.
 ## Returns the Present strip (its [member KitStrip.lights] drive sequences).
 func wall(x0: float, x1: float, ground: float, pattern: Array, ceiling_y: float, band := true, with_ceiling := true, breaches: Array = []) -> KitStrip:
 	var present := _strip(x0, x1, ground, pattern.map(func(p: String) -> String: return KitCatalog.file(p, &"present")), PRESENT)
@@ -141,14 +156,21 @@ func wall(x0: float, x1: float, ground: float, pattern: Array, ceiling_y: float,
 	var bay_top := ground - 240.0
 	if band and ceiling_y < bay_top:
 		var band_top := bay_top - 192.0
+		var breach_width := float(tex("wall_upper_breach_a.png").get_width())
 		var cursor := x0
 		for bx: float in breaches:
 			if bx > cursor:
 				tile_x("wall_upper_band_a.png", cursor, bx, band_top, BOTH, -9)
 			piece("wall_upper_breach_a.png", Vector2(bx, bay_top + 8.0), "bl", BOTH, -9)
-			cursor = bx + 400.0
+			for edge: float in [bx, bx + breach_width]:
+				piece("wall_column_upper_a.png", Vector2(edge, bay_top + 8.0), "bc", BOTH, -6)
+			cursor = bx + breach_width
 		if cursor < x1:
 			tile_x("wall_upper_band_a.png", cursor, x1, band_top, BOTH, -9)
+	elif ceiling_y < bay_top:
+		var band_h := float(tex("wall_upper_band_a.png").get_height())
+		var rows := minf(bay_top + 8.0 - ceiling_y, band_h)
+		tile_rect("wall_upper_band_a.png", Rect2(x0, bay_top + 8.0 - rows, x1 - x0, rows), BOTH, -9, Color.WHITE, int(band_h - rows))
 	var fill_bottom := (bay_top - 192.0) if band and ceiling_y < bay_top else bay_top
 	var fill := Rect2(x0, ceiling_y - 400.0, x1 - x0, maxf(0.0, fill_bottom - (ceiling_y - 400.0)))
 	dark_fill(fill, PRESENT, -10)
@@ -165,6 +187,10 @@ func _strip(x0: float, x1: float, ground: float, files: Array, group: StringName
 	strip.bay_pattern = PackedStringArray(files)
 	strip.joint_piece = KitCatalog.file("wall_joint_a.png", &"present" if group == PRESENT else &"memory")
 	strip.phase_seed = int(x0) % 13
+	strip.sink = BAY_SINK
+	# A row continuing another on the same ground: the earlier row's end joint covers the join.
+	strip.start_joint = not _row_ends.has("%s|%d|%d" % [group, ground, x0])
+	_row_ends["%s|%d|%d" % [group, ground, x1]] = true
 	_grouped(strip, group, -8)
 	return strip
 
@@ -180,11 +206,18 @@ func ceiling(x0: float, x1: float, y: float) -> void:
 ## Walkable floor: kit slab and fill per layer in [param bits], collision on
 ## the same bits.
 func floor_run(x0: float, x1: float, ground: float, bits := 3, depth := 240.0) -> void:
+	var lip := _height("floor_slab_a.png", 72.0)
 	for layer in [[1, PRESENT], [2, MEMORY]]:
 		if bits & layer[0]:
 			tile_x("floor_slab_a.png", x0, x1, ground, layer[1], -2)
-			tile_rect("floor_fill_a.png", Rect2(x0, ground + 72.0, x1 - x0, depth - 72.0), layer[1], -2)
+			tile_rect("floor_fill_a.png", Rect2(x0, ground + lip, x1 - x0, depth - lip), layer[1], -2)
 	world.add_solid(Rect2(x0, ground, x1 - x0, depth), bits)
+
+
+## Height of a piece (fills start under a slab, not over its last row).
+func _height(short: String, fallback: float) -> float:
+	var texture := tex(short)
+	return float(texture.get_height()) if texture else fallback
 
 
 ## Raised walkable block (platform, ledge) drawn per layer in [param bits].
@@ -197,8 +230,43 @@ func block(rect: Rect2, bits := 3) -> StaticBody2D:
 
 func _block_art(rect: Rect2, group: StringName) -> void:
 	tile_x("floor_slab_b.png", rect.position.x, rect.end.x, rect.position.y, group, -2)
-	if rect.size.y > 46.0:
-		tile_rect("floor_fill_a.png", Rect2(rect.position.x, rect.position.y + 44.0, rect.size.x, rect.size.y - 44.0), group, -2)
+	var lip := _height("floor_slab_b.png", 44.0)
+	if rect.size.y > lip:
+		tile_rect("floor_fill_a.png", Rect2(rect.position.x, rect.position.y + lip, rect.size.x, rect.size.y - lip), group, -2)
+
+
+## A structural pillar centred on [param x] in both layers, from the ground
+## line up to [param top]: wall_column_a, then wall_column_upper_a stacked on
+## it, each lapping the one below by COLUMN_LAP (kit readme), the last one
+## cut to end at [param top]. It dresses room partitions and the steps where
+## a ceiling drops, in front of ceiling slabs and behind props and Elias.
+## A later call at the same spot only adds what is above the first.
+func pillar(x: float, ground: float, top: float, z := -2) -> void:
+	var key := "%d|%d" % [x, ground]
+	var reach: float = _pillars.get(key, INF)
+	if reach == INF:
+		reach = _column("wall_column_a.png", x, ground, _height("wall_column_a.png", 240.0), z)
+	var upper := _height("wall_column_upper_a.png", 200.0)
+	while reach > top:
+		var bottom := reach + COLUMN_LAP
+		reach = _column("wall_column_upper_a.png", x, bottom, minf(upper, bottom - top), z)
+	_pillars[key] = reach
+
+
+## One column piece in both layers, bottom-centred at ([param x], [param bottom]),
+## showing its lowest [param rows] rows. Returns the y of its top.
+func _column(short: String, x: float, bottom: float, rows: float, z: int) -> float:
+	for group: StringName in [PRESENT, MEMORY]:
+		var sprite := Sprite2D.new()
+		sprite.texture = KitCatalog.texture(_file_for(short, group))
+		sprite.centered = false
+		var size := sprite.texture.get_size() if sprite.texture else Vector2(60, rows)
+		if rows < size.y:
+			sprite.region_enabled = true
+			sprite.region_rect = Rect2(0, size.y - rows, size.x, rows)
+		sprite.position = Vector2(x - size.x / 2.0, bottom - rows).round()
+		_grouped(sprite, group, z)
+	return bottom - rows
 
 
 func dark_fill(rect: Rect2, group := PRESENT, z := -10) -> void:

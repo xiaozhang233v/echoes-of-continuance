@@ -47,6 +47,7 @@ func build() -> void:
 	b.tile_rect("floor_fill_a.png", Rect2(CRACK.x, ground, CRACK.y - CRACK.x, 120), SliceBuilder.PRESENT, -9, Color(0.4, 0.38, 0.36))
 	trigger(Rect2(CRACK.x, ground + 60, CRACK.y - CRACK.x, 60), func(_t: SliceTrigger) -> void: world.soft_respawn(), 1, false)
 	b.piece("floor_end_a.png", Vector2(CRACK.x - 360, ground + 108 - 108), "tl", SliceBuilder.PRESENT, -1)
+	b.piece("floor_end_a.png", Vector2(CRACK.y, ground), "tl", SliceBuilder.PRESENT, -1, true)
 	b.piece("floor_end_a.png", Vector2(FAULT.x - 360, ground), "tl", SliceBuilder.PRESENT, -1)
 	b.piece("floor_end_a.png", Vector2(FAULT.y, ground), "tl", SliceBuilder.PRESENT, -1, true)
 	# Memory partition before the fault and the gate after it.

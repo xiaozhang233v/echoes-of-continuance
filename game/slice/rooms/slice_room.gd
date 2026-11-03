@@ -94,10 +94,10 @@ func enemy(scene: PackedScene, at: Vector2, encounter: StringName, extra := {}) 
 	return node
 
 
-## A partition between rooms: wall above a door-height opening.
+## A partition between rooms: wall above a door-height opening, drawn as a
+## kit pillar from the floor to the ceiling (the door piece stands in front).
 func partition(x: float, floor_y: float, ceiling_y: float, door := true, bits := 3) -> void:
 	var opening := SliceLayout.DOOR_HEIGHT if door else 0.0
 	var rect := Rect2(x - SliceLayout.WALL / 2.0, ceiling_y - 60.0, SliceLayout.WALL, (floor_y - opening) - (ceiling_y - 60.0))
 	world.add_solid(rect, bits)
-	b.dark_fill(rect, SliceBuilder.PRESENT, 4)
-	b.memory_block(rect, 4, false)
+	b.pillar(x, floor_y, ceiling_y)

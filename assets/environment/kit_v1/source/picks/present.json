@@ -232,7 +232,7 @@
       {"name": "prop_lever_up_b", "role": "拉闸，未拉（变体）"},
       {"name": "prop_lever_down_b", "role": "拉闸，已拉下（变体）"}]},
     {"name": "hatch_sheet_a", "raw": "pre_floor_hatch_1", "kind": "sheet", "parts": [
-      {"name": "floor_hatch_closed_a", "outline": "top", "h": 72, "rows": [20, 50], "match_h": "floor_slab_a", "role": "R6 地标：检修盖板 H-01，关着；和 floor_slab_a 同高，接在地面条带中间"},
+      {"name": "floor_hatch_closed_a", "outline": "top", "seal_top": true, "h": 72, "rows": [20, 50], "match_h": "floor_slab_a", "role": "R6 地标：检修盖板 H-01，关着；和 floor_slab_a 同高，接在地面条带中间"},
       {"name": "floor_hatch_open_a", "outline": "top", "match_h": "floor_slab_a", "role": "R6 检修盖板，打开（陷阱）；竖井下面接填充色"}]},
     {"name": "hatch_sheet_b", "raw": "pre_floor_hatch_2", "kind": "sheet", "parts": [
       {"name": "floor_hatch_closed_b", "outline": "top", "match_h": "floor_slab_a", "role": "检修盖板，关（变体）"},
