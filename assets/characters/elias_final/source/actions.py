@@ -6,9 +6,12 @@ from PIL import Image
 HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
 import build_all as B
 from build_all import WHITE, MINT, TEAL, BONE, DUST, CYAN, CYAN_D, GROUND, BH
+from pix_rows import SC, sc, sci                 # ELIAS_BH: lengths below are art px at 88 (see pix_rows.py)
 
 RUN_V = 540                      # screen px / s  (3.1 body heights / s)
 G_RISE, G_FALL = 79, 3700       # apex art px (0.9 BH), fall gravity screen px/s^2
+# Speeds and heights stay in 88 units while the timelines are laid out (fall_steps counts ticks from them), and
+# ACTIONS() scales every step's vx and y at the end, so another body height never changes a tick.
 
 
 def S(key, t, vx=(0, 0), y=0, fx=(), label='', **kw):
@@ -33,7 +36,7 @@ def swing(where_prev='left', where_cur='right', direction='ccw', thick=11, band_
             im = ctx['im']
             C = (ctx['left'] + im.width * 0.42, ctx['top'] + im.height * 0.38)
             if flat:
-                C = (C[0], P1[1] - flat); P0 = (2 * C[0] - P1[0], P1[1] - flat)
+                C = (C[0], P1[1] - sc(flat)); P0 = (2 * C[0] - P1[0], P1[1] - sc(flat))
             a0 = np.degrees(np.arctan2(-(P0[1] - C[1]), P0[0] - C[0])); a1 = np.degrees(np.arctan2(-(P1[1] - C[1]), P1[0] - C[0]))
             if direction == 'ccw':
                 while a1 <= a0: a1 += 360
@@ -48,7 +51,7 @@ def swing(where_prev='left', where_cur='right', direction='ccw', thick=11, band_
         if lvl > 2: return False
         dx = st['cam'] - ctx['cam']
         C = (st['C'][0] + dx, st['C'][1])
-        B.crescent(layer, C, st['r0'], st['r1'], st['a0'], st['a1'], thick, lvl, st['ry'])
+        B.crescent(layer, C, st['r0'], st['r1'], st['a0'], st['a1'], sc(thick), lvl, st['ry'])
         if sparks and lvl < 2:
             B.sparks(layer, (st['P1'][0] + dx, st['P1'][1]), lvl)
     f.persist = True
@@ -64,14 +67,14 @@ def thrust_streak(length=70, thick=6):
         lvl = state['n']; state['n'] += 1
         if lvl > 2: return False
         x, y = state['P']; x += state['cam'] - ctx['cam']
-        L = length * (1, .7, .45)[lvl]; T = thick * (1, .6, .4)[lvl]
+        L = sc(length) * (1, .7, .45)[lvl]; T = sc(thick) * (1, .6, .4)[lvl]
         for i in range(int(L)):
             u = i / L; h = max(1, int(round(T * (1 - u) ** 0.8)))
             for j in range(-h // 2, h - h // 2):
                 if lvl == 2 and (i + j) % 3: continue
                 c = WHITE if abs(j) < h / 2 - 1 else MINT
-                B.put(layer, x - 4 - i, y + j, c)
-        if lvl < 2: B.sparks(layer, (x + 2, y), lvl)
+                B.put(layer, x - sc(4) - i, y + j, c)
+        if lvl < 2: B.sparks(layer, (x + sc(2), y), lvl)
     f.persist = True; f.layer = 'back'
     return f
 
@@ -82,9 +85,9 @@ def dust_at(where='feet', life=14, spread=1.0, n=3, dx=0):
 
     def f(ctx, age, layer):
         if not state:
-            im = ctx['im']; a = np.asarray(im)[..., 3] > 0; ys, xs = np.nonzero(a[-3:])
+            im = ctx['im']; a = np.asarray(im)[..., 3] > 0; ys, xs = np.nonzero(a[-sci(3):])
             fx_ = {'feet': xs.mean(), 'front': xs.max(), 'back': xs.min()}[where]
-            state.update(x=fx_ + ctx['left'] + ctx['cam'] + dx, t0=ctx['tick'])
+            state.update(x=fx_ + ctx['left'] + ctx['cam'] + sc(dx), t0=ctx['tick'])
         k = ctx['tick'] - state['t0']
         if k >= life: return False
         B.puff(layer, state['x'] - ctx['cam'], GROUND - 1, k, life, spread, n)
@@ -96,14 +99,14 @@ def trail(life=18):
     """Slide dust: a puff left behind the front heel on every drawing it is attached to."""
     def f(ctx, age, layer):
         if not hasattr(f, 'pts'): f.pts = []
-        im = ctx['im']; a = np.asarray(im)[..., 3] > 0; ys, xs = np.nonzero(a[-3:])
-        if age == 0: f.pts.append((xs.max() + ctx['left'] + ctx['cam'] - 6, ctx['tick']))
+        im = ctx['im']; a = np.asarray(im)[..., 3] > 0; ys, xs = np.nonzero(a[-sci(3):])
+        if age == 0: f.pts.append((xs.max() + ctx['left'] + ctx['cam'] - sc(6), ctx['tick']))
         alive = False
         for x, t0 in f.pts:
             k = ctx['tick'] - t0
             if k < life:
                 alive = True; B.puff(layer, x - ctx['cam'], GROUND - 1, k, life, 0.5, 2)
-                for i in range(10):
+                for i in range(sci(10)):
                     if k < life * 0.5: B.put(layer, x - ctx['cam'] + i, GROUND - 1, BONE if i % 3 else WHITE)
         return None if alive else False
     f.persist = True; f.layer = 'back'
@@ -120,16 +123,16 @@ def cone():
             state.update(x=xs.mean() + ctx['left'] + ctx['cam'], y=ys.max() + ctx['top'] + 1, t0=ctx['tick'])
         k = ctx['tick'] - state['t0']
         if k > 18: return False
-        x = state['x'] - ctx['cam']; y = state['y'] + k * 0.8
-        depth = 8 + k * 1.2; half = 4 + k * 1.4
+        x = state['x'] - ctx['cam']; y = state['y'] + sc(k * 0.8)
+        depth = sc(8 + k * 1.2); half = sc(4 + k * 1.4)
         c = BONE if k < 11 else DUST
         for i in range(int(depth)):                       # two flanks of the cone
             u = i / depth
-            B.put(layer, x - 2 - u * half, y + i * 0.9, c); B.put(layer, x + 2 + u * half, y + i * 0.9, c)
-        B.ring(layer, x, y + depth * 0.9, half + 2, 2 + k * 0.25, c)
-        if k < 12: B.ring(layer, x, y + depth * 0.9, (half + 2) * 0.55, 1 + k * 0.15, MINT)
+            B.put(layer, x - sc(2) - u * half, y + i * 0.9, c); B.put(layer, x + sc(2) + u * half, y + i * 0.9, c)
+        B.ring(layer, x, y + depth * 0.9, half + sc(2), sc(2 + k * 0.25), c)
+        if k < 12: B.ring(layer, x, y + depth * 0.9, (half + sc(2)) * 0.55, sc(1 + k * 0.15), MINT)
         if k < 6:
-            for j in range(-2, 3): B.put(layer, x + j * 2, y + 2 + abs(j), WHITE)
+            for j in range(-2, 3): B.put(layer, x + sc(j * 2), y + sc(2 + abs(j)), WHITE)
     f.persist = True; f.layer = 'back'
     return f
 
@@ -139,14 +142,14 @@ def impact(column=True, ring_w=60, debris=True):
 
     def f(ctx, age, layer):
         if not state:
-            im = ctx['im']; a = np.asarray(im)[..., 3] > 0; ys, xs = np.nonzero(a[-4:])
-            state.update(x=xs.max() + ctx['left'] + ctx['cam'] - 3, t0=ctx['tick'])
+            im = ctx['im']; a = np.asarray(im)[..., 3] > 0; ys, xs = np.nonzero(a[-sci(4):])
+            state.update(x=xs.max() + ctx['left'] + ctx['cam'] - sc(3), t0=ctx['tick'])
         k = ctx['tick'] - state['t0']
         if k > 22: return False
         x = state['x'] - ctx['cam']
-        B.ring(layer, x, GROUND - 1, 6 + k * ring_w / 22, 1.5 + k * 0.18, BONE if k < 12 else DUST); B.ring(layer, x, GROUND - 1, 4 + k * ring_w / 34, 1 + k * 0.1, MINT) if k < 10 else None
+        B.ring(layer, x, GROUND - 1, sc(6 + k * ring_w / 22), sc(1.5 + k * 0.18), BONE if k < 12 else DUST); B.ring(layer, x, GROUND - 1, sc(4 + k * ring_w / 34), sc(1 + k * 0.1), MINT) if k < 10 else None
         if column and k < 12:
-            w = 3 + k // 2; h = min(84, 24 + k * 10)
+            w = sci(3 + k // 2); h = sci(min(84, 24 + k * 10))
             for yy in range(GROUND - h, GROUND):
                 for xx in range(-w - 1, w + 2):
                     c = WHITE if abs(xx) < w - 1 else (MINT if abs(xx) <= w else TEAL)
@@ -155,10 +158,10 @@ def impact(column=True, ring_w=60, debris=True):
         if debris:
             for i in range(9):
                 vx = (i % 2 * 2 - 1) * (0.7 + (i * .37) % 1.3); vy = 2.4 + (i * .53) % 2
-                px, py = x + vx * k * 1.3, GROUND - (vy * k * 1.3 - .23 * (k * 1.3) ** 2)
+                px, py = x + sc(vx * k * 1.3), GROUND - sc(vy * k * 1.3 - .23 * (k * 1.3) ** 2)
                 if py < GROUND:
                     c = (107, 74, 54, 255) if i % 3 else (142, 154, 160, 255)
-                    B.put(layer, px, py, c); B.put(layer, px + 1, py, c)
+                    for d in range(sci(2)): B.put(layer, px + d, py, c)
     f.persist = True; f.layer = 'back'
     return f
 
@@ -166,10 +169,10 @@ def impact(column=True, ring_w=60, debris=True):
 def fall_streak():
     def f(ctx, age, layer):
         im = ctx['im']; x = ctx['left'] + im.width / 2
-        for i in range(22):
+        for i in range(sci(22)):
             for j in (-1, 0, 1):
-                if i > 14 and j: continue
-                B.put(layer, x + j * 2, ctx['top'] - 2 - i, WHITE if j == 0 else MINT)
+                if i > sc(14) and j: continue
+                B.put(layer, x + sc(j * 2), ctx['top'] - sc(2) - i, WHITE if j == 0 else MINT)
     f.layer = 'back'
     return f
 
@@ -182,11 +185,11 @@ def shove():
             P = B.tip_of(ctx['im'], 'right'); state.update(P=(P[0] + ctx['left'] + ctx['cam'], P[1] + ctx['top']), t0=ctx['tick'])
         k = ctx['tick'] - state['t0']
         if k > 12: return False
-        x, y = state['P'][0] - ctx['cam'] + 2, state['P'][1]
-        for j, r in enumerate((7 + k * 2.0, 4 + k * 1.5, 1 + k * 1.0)):
+        x, y = state['P'][0] - ctx['cam'] + sc(2), state['P'][1]
+        for j, r in enumerate((sc(7 + k * 2.0), sc(4 + k * 1.5), sc(1 + k * 1.0))):
             if j and k > 9 - 2 * j: continue
-            for a in np.linspace(-1.05, 1.05, 30):
-                for t in (0, 1):
+            for a in np.linspace(-1.05, 1.05, sci(30)):
+                for t in range(sci(2)):
                     B.put(layer, x + np.cos(a) * (r - t), y + np.sin(a) * (r - t) * 1.4, (BONE, MINT, WHITE)[j])
     f.persist = True
     return f
@@ -200,7 +203,7 @@ def charge(t_len=6):
             P = B.tip_of(ctx['im'], 'right'); state.update(P=(P[0] + ctx['left'], P[1] + ctx['top']), t0=ctx['tick'])
         k = ctx['tick'] - state['t0']
         if k > t_len: return False
-        x, y = state['P']; r = 12 * (1 - k / t_len) + 2
+        x, y = state['P']; r = sc(12 * (1 - k / t_len) + 2)
         for i in range(6):
             a = i / 6 * 2 * np.pi + k * 0.5
             B.put(layer, x + np.cos(a) * r, y + np.sin(a) * r, CYAN)
@@ -219,16 +222,28 @@ def muzzle_and_bolt():
         if k > 30: return False
         x0, y = state['P'][0] - ctx['cam'], state['P'][1]
         if k < 4:                                         # muzzle flash: cross, white core, cyan rim
-            for i in range(-4 + k, 5 - k):
-                B.put(layer, x0 + 3 + i, y, WHITE); B.put(layer, x0 + 3, y + i, CYAN if abs(i) > 1 else WHITE)
-        bx = x0 + 6 + k * 10                              # bolt: 10 art px per tick (1200 px/s on screen)
-        for i in range(1, 9): B.put(layer, bx - 4 - i * 2, y + (i % 2), CYAN_D)
-        for dx in range(-4, 5):
-            for dy in (-2, -1, 0, 1, 2):
-                if abs(dy) == 2 and abs(dx) > 2: continue
-                B.put(layer, bx + dx, y + dy, WHITE if (abs(dx) < 3 and abs(dy) < 1) else CYAN)
+            muzzle_cross(layer, x0, y, k)
+        bx = x0 + sc(6) + sc(k * 10)                      # bolt: 10 art px per tick (1200 px/s on screen)
+        bolt_at(layer, bx, y)
     f.persist = True
     return f
+
+
+def muzzle_cross(layer, x0, y, k):
+    """Muzzle flash k ticks old (0-3): a shrinking cross, white core, cyan rim."""
+    L = sci(4)
+    for i in range(-L + k, L + 1 - k):
+        B.put(layer, x0 + sc(3) + i, y, WHITE); B.put(layer, x0 + sc(3), y + i, CYAN if abs(i) > 1 else WHITE)
+
+
+def bolt_at(layer, bx, y):
+    """The pulse bolt with its head centre at (bx, y): dashed cyan trail, cyan head, white core."""
+    for i in range(1, sci(8) + 1): B.put(layer, bx - sc(4) - sc(i * 2), y + (i % 2), CYAN_D)
+    rx, ry = sci(4), sci(2)
+    for dx in range(-rx, rx + 1):
+        for dy in range(-ry, ry + 1):
+            if abs(dy) == ry and abs(dx) > sci(2): continue
+            B.put(layer, bx + dx, y + dy, WHITE if (abs(dx) < sci(3) and abs(dy) < 1) else CYAN)
 
 
 # ------------------------------------------------------------------ actions
@@ -343,6 +358,44 @@ def ACTIONS():
     A['interact'] = dict(name='互动（终端）', steps=(
         idle(1, 4)[:4] + [S('interact_0', 6, label='prep'), S('interact_1', 20, label='hold'), S('interact_2', 20, label='hold'),
                           S('interact_1', 20, label='hold'), S('interact_0', 6, label='rec')] + idle(1, 4)[:4]))
+    # 2026-10-27 reactions to enemies (design/gdd/enemies.md rule 9, C2 Bulwark): pinned by a hound and the push-off
+    # (pinned_* = the final_pin/ row); a strike bouncing off the Bulwark's shield and its bash knocking him down reuse v6 drawings.
+    A['pin'] = dict(name='被压住 → 推开', steps=(
+        idle(1, 4)[:3] + [S('pinned_0', 12, label='hold'), S('pinned_1', 12, label='hold')] * 2
+        + [S('pinned_2', 6, fx=[shove()], label='act'), S('heavy_land_1', 7, label='rec'), S('heavy_land_2', 7, label='rec')]
+        + idle(1, 4)[:4]))
+    A['deflect'] = dict(name='砍在盾上弹开', steps=(
+        [S(f'armed_b{i:02d}', 4, label='hold') for i in range(3)]
+        + [S('hurt_1', 6, (-180, -60), label='rec'), S('hurt_2', 10, (-60, 0), label='rec')]
+        + [S(f'armed_b{i:02d}', 6, label='hold') for i in range(3, 6)]))
+    A['knockdown'] = dict(name='被盾撞飞', steps=(
+        idle(1, 4)[:3] + [S('hurt_0', 2, (0, -240), flash=True, label='act'), S('death_0', 8, (-300, -60), label='act'),
+                          S('death_1', 8, (-60, 0), label='rec'), S('death_2', 14, label='rec'), S('heavy_land_1', 8, label='rec'),
+                          S('heavy_land_2', 8, label='rec')] + idle(1, 4)[:4]))
+    # 2026-10-28 shot reaction (design/quick-specs/elias-shot-reaction-2026-10-28.md; final_shot/ rows, 120 px set only).
+    # Ground: 300 -> 200 -> 0 canvas px/s over ticks 0-14 (vx here in the 88 unit: canvas px/s at 120 = sc(vx) / 2).
+    rows = HERE / 'final_shot' / 'rows' / 'frames'
+    if SC != 1 and (rows / 'shot_hit').exists():
+        A['shot'] = dict(name='中弹（地面）', steps=(
+            idle(1, 4)[:3] + [S('shot_hit_0', 2, (-440, -400), flash=True, label='act'), S('shot_hit_0', 4, (-400, -293), label='act'),
+                              S('shot_hit_1', 8, (-293, 0), label='rec'), S('shot_hit_2', 8, label='rec')] + idle(1, 4)[:4]))
+    if SC != 1 and (rows / 'shot_hit_air').exists():   # in the game the air knockback is physics; vx/y here are the preview
+        A['shot_air'] = dict(name='中弹（空中）', guides=[(0.9, '')], steps=(
+            idle(1, 4)[:3] + jump_up
+            + [S('shot_hit_air_0', 2, (-381, -360), y=G_RISE, flash=True, label='act'), S('shot_hit_air_0', 4, (-360, -300), y=G_RISE + 3, label='act'),
+               S('shot_hit_air_1', 8, (-300, -200), y=G_RISE + 4, label='rec'), S('shot_hit_air_2', 6, (-200, -150), y=G_RISE + 2, label='rec')]
+            + fall_steps('jump_3', G_RISE + 2, label='move') + [S('jump_4', 6, fx=[dust_at('feet', 12, 0.8)], label='rec')] + idle(1, 4)[:4]))
+    # 2026-10-28 Arc paralysis (design/quick-specs/hound-interaction-pass-2026-10-28.md G1; final_shock/ row, 120 px set only):
+    # the jolt goes back ~20 px (-300 -> -100 canvas px/s over ticks 0-5), the two tremble drawings swap every 3 ticks
+    # for 30 ticks, then the hurt's last drawing for 6. 42 ticks; cancel_from 36 (the 0.6 s paralysis) in retime_final.py.
+    shock = HERE / 'final_shock' / 'rows' / 'frames' / 'shocked'
+    if SC != 1 and shock.exists():
+        A['shock'] = dict(name='触电麻痹', steps=(
+            idle(1, 4)[:3] + [S('shocked_0', 2, (-440, -342), flash=True, label='act'), S('shocked_0', 4, (-342, -147), label='act')]
+            + [S(f'shocked_{1 + i % 2}', 3, label='hold') for i in range(10)] + [S('hurt_2', 6, label='rec')] + idle(1, 4)[:4]))
+    if SC != 1:                                        # another body height: speeds and heights in art px scale with it
+        for act in A.values():                           # (new step dicts: one dict can sit in several actions)
+            act['steps'] = [dict(st, vx=tuple(sc(v) for v in st['vx']), y=sc(st['y'])) for st in act['steps']]
     return A
 
 

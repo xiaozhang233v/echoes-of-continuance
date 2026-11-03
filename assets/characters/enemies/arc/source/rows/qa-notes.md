@@ -1,0 +1,3 @@
+- run: extra motion reference references/gallop_pose_guide.png (the hound's rotary gallop guide), attached by ../run_rows.sh.
+- run: take c1 picked (cleaner legs than c2).
+- actions: take c1 picked (white-hot discharge with arcs down the legs; dim coils when down).

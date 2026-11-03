@@ -1,0 +1,36 @@
+{
+  "note": "Hound palette correction 2026-10-15. Each new colour keeps the old one's luma (within ~3); only hue and saturation move. Plates: tan-brown -> olive-gunmetal. Frame darks: maroon -> neutral charcoal. Brand stripe: pink-magenta (h335, too close to ARGUS magenta h328) -> muted orchid #7C4F7A. Rust stains (#865632, #5e331e) and every amber glow are kept.",
+  "map": {
+    "#7f623e": "#6e6c4c",
+    "#876954": "#74735c",
+    "#af8778": "#959480",
+    "#5c4443": "#4b4a47",
+    "#4f3735": "#403f3d",
+    "#3e2726": "#302f2e",
+    "#35211f": "#282726",
+    "#291917": "#1f1e1d",
+    "#221412": "#1a1918",
+    "#1b100e": "#151413",
+    "#190d0b": "#141312",
+    "#170e0d": "#131211",
+    "#160d0c": "#121110",
+    "#150b0a": "#11100f",
+    "#140d0c": "#100f0e",
+    "#15100f": "#121110",
+    "#100c0c": "#0e0d0d",
+    "#120e0e": "#100f0f",
+    "#a44d71": "#7c4f7a",
+    "#ab4670": "#8a5a88",
+    "#89455e": "#6a4468"
+  },
+  "whiff_visor_dim": {
+    "note": "In the whiff pose the visor goes dark (the hound is stunned); the battery sparks stay bright. Applied to amber pixels in the head's connected glow component only.",
+    "map": {
+      "#fdfbf7": "#8a5418",
+      "#f0d27b": "#8a5418",
+      "#e6af0e": "#8a5418",
+      "#dc6a07": "#5e3a12",
+      "#b04603": "#5e3a12"
+    }
+  }
+}

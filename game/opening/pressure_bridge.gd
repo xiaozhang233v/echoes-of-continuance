@@ -146,15 +146,13 @@ func word(key: String, at: Vector2, size: int = 14, color: Color = Color("c7d4ce
 func _draw() -> void:
 	if not is_instance_valid(world): return
 	var memory: bool = world.current_layer == 1
-	var accent := Color("87d8cf") if memory else Color("f0c386")
-	word("PB_ROOM",Vector2(3145,210),20,accent)
-	word("PB_EXIT_DIRECTION",Vector2(3145,240),14,accent)
-	word("PB_WEST_STAIRS" if memory else "PB_BROKEN_STAIRS",Vector2(3625,465))
-	word("PB_CENTRAL_BARRIER",Vector2(4110,305),12)
-	word("PB_SERVICE_UP" if memory else "PB_BROKEN_EAST",Vector2(4450,462),14,accent)
-	word("PB_SERVICE",Vector2(4690,170),15,accent)
-	word("PB_EXIT_LABEL",Vector2(4970,340),16,accent)
-	if memory:
-		word("PB_NO_ACCESS",Vector2(4085,340),12)
-		word("PB_LOAD_NOTE",Vector2(4510,145),12)
-		word("PB_NO_ACCESS",Vector2(4730,370),12)
+	var ink := Color("7a888b") if memory else Color("6c7777")
+	# Small wall stencils identify the zone; detailed instructions belong to the nearby control.
+	word("PB_ROOM",Vector2(3145,214),14,ink)
+	word("PB_EXIT_DIRECTION",Vector2(3145,235),10,ink.darkened(0.1))
+	word("PB_SERVICE",Vector2(4690,173),10,ink)
+	word("PB_EXIT_LABEL",Vector2(4970,367),10,ink)
+	if absf(world.player.position.x-4090)<260 and memory:
+		word("PB_NO_ACCESS",Vector2(4138,315),9,ink)
+	if absf(world.player.position.x-4560)<220:
+		word("PB_SERVICE_UP" if memory else "PB_BROKEN_EAST",Vector2(4450,454),10,ink)

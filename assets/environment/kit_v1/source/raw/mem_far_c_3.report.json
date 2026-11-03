@@ -1,0 +1,59 @@
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 is our player character, a semi-realistic pixel-art game sprite 120 px tall, shown enlarged 3x on grey (every pixel is a 3x3 block). Image 2 shows a finished environment piece of the same location next to the same character, as it looks today, abandoned and in ruins for years.\nGame: a 2D side-scrolling action-puzzle game. The same research facility also exists as a perfect simulation of an ordinary working morning on its last stable day, rebuilt at exactly the same coordinates. It is a real, believable working facility - not a futuristic or toy-like sci-fi set - and it is not a memory and not nostalgic.\nDraw one image: on the LEFT an exact, unchanged copy of image 1 as a size reference, then a clear empty gap, then on the RIGHT the SAME piece as image 2 - identical outline, identical size relative to the character, every element (pilasters, beams, windows, doors, pipes, cables, furniture) in exactly the same place and size - but as it was in use: intact, clean and maintained.\nStyle: draw it in exactly the same pixel-art rendering as image 2 and the character in image 1, as if the same artist drew all three: the same semi-realistic shading with 3-5 value steps per material, the same texture density and level of detail, the same hand-placed pixel clusters, crisp square pixels at exactly image 1's pixel size (every pixel one 3x3 block), no anti-aliasing, no gradients, no blur. Not flat, not vector-like, not cartoon. Strict side view, no perspective.\nRealism: real materials - painted concrete with faint trowel marks, brushed and painted steel, rubber or vinyl floor, glass with faint reflections, powder-coated conduit; soft ambient shadow in corners, under beams and behind pipes; small signs of everyday use without damage (a scuffed skirting, a sticker-free label holder, a coiled cable tidied with a strap). Straight, true lines and right angles.\nColour: cool, slightly desaturated grey-blue lighting like a well-lit modern lab under steady daylight-white panels; walls in light cool grey and grey-blue, steel in mid grey-blue, dark blue-grey shadows. The only glowing colour is small thin cyan lines and dots on hardware the character can operate (terminals, switches, door panels). No amber, no orange, no yellow, no red, no pink, no rust, no dirt, no moss, no vines, no water stains, no bright white.\nNo logos, no emblems, no rings or circles painted on walls, doors or columns, no people, no text, no letters, no numbers, no frame or border.\nPieces - the same four distant pieces as image 2, in the same order, each separate with a clear empty gap, seen very far away through light haze (background plane, no dark outline, cool grey-blue, low contrast), in use: (1) the elevated overpass intact with a small train on it; (2) instead of the shack settlement, an ordinary low office building on the same hill; (3) the construction crane upright and intact; (4) a neat row of ordinary low buildings. Each the same size as in image 2 with a flat bottom edge.\n\nThe entire background is one perfectly flat, uniform pure magenta chroma-key fill (#FF00FF) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\mem_far_c_3.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\mem_far_c_3.png.raw.png",
+  "raw_bytes": 1615478,
+  "elapsed_seconds": 66.465,
+  "model": null,
+  "session_id": "01a17aec-0e41-77e2-b14c-cfe6fb46fc6e",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\ref_elias120_x3.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\twin_far_c.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "magenta"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\mem_far_c_3.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "2172x724",
+    "key": "magenta",
+    "keyed_pixels": 1251554,
+    "fringe_pixels": 5938,
+    "cleaned_transparent_rgb_pixels": 14958,
+    "alpha_zero_pct": 79.59,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\mem_far_c_3.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "2172x724",
+    "key": "magenta",
+    "keyed_pixels": 1251554,
+    "fringe_pixels": 5938,
+    "cleaned_transparent_rgb_pixels": 14958,
+    "alpha_zero_pct": 79.59,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false
+  },
+  "provider_resolved_from": "explicit"
+}

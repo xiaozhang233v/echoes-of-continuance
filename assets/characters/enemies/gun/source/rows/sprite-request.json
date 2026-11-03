@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "kind": "sprite-gen-request",
+  "engine": "component-row",
+  "character": {
+    "id": "gun",
+    "description": "Gun Hound: a robot guard dog from a ruined facility, the same size as the patrol hound: olive-gunmetal plates over a charcoal frame, a wedge muzzle with two sharp ear fins, one horizontal amber visor slit and no eyes, one small muted orchid-purple stripe on the neck, a horizontal amber battery strip on the flank, a compact launcher turret on its back with a short single barrel pointing forward over the head and a round drum magazine with amber-and-black hazard stripes behind it, legs braced slightly wide with flat recoil pads on the paws, a cable tail with an amber tip. Only the visor slit, the battery strip and the tail tip glow, and only in amber.",
+    "base_image": "base-source.png"
+  },
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "green",
+    "hex": "#00FF00",
+    "rgb": [
+      0,
+      255,
+      0
+    ],
+    "selection": "manual"
+  },
+  "states": {
+    "walk": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "action": "A steady patrol walk in 6 frames, facing left, the turret held level. A four-beat walk: in every frame three paws are on the ground and one leg swings forward, in the order near hind, near front, far hind, far front, so every frame shows a clearly different leg position; the body stays level."
+    },
+    "attack": {
+      "frames": 5,
+      "fps": 6,
+      "loop": false,
+      "action": "Five separate poses, facing left. Frame 1, planting: legs spread wide and braced, recoil pads flat on the ground, body lowered, the barrel levelled forward with a small amber light glowing at its mouth. Frame 2, firing recoil: the turret kicked back and up by the shot, the body rocked back onto its hind legs, the barrel mouth flashing amber. Frame 3, reload one: the drum magazine dropped open and hanging down behind the turret, the hound standing still. Frame 4, reload two: a fresh drum swinging up into place behind the turret. Frame 5, reload three: the drum locked in place, the barrel lifting back to level."
+    },
+    "damage": {
+      "frames": 4,
+      "fps": 6,
+      "loop": false,
+      "action": "Four separate poses, facing left. Frame 1, hit recoil: jolted backward to the right, head snapped up, front paws off the ground, amber-white sparks bursting from a dented plate. Frame 2, stagger: back on all four paws, legs splayed and braced, head low. Frame 3, collapse: legs buckling, falling over onto its side. Frame 4, down: lying on its side on the ground, legs limp, the visor slit dark."
+    }
+  },
+  "style": "pixel art exactly like the reference: crisp square pixels at the reference's pixel size, a 1-pixel dark outline (#181615), only the reference's colours, no anti-aliasing, no gradients, no motion blur, no speed lines; strict side view facing left in every frame unless the action says otherwise; the same body size in every frame; motion shown by the body, legs, head and tail only",
+  "layout": "taxonomy/v1",
+  "fit": {
+    "align_x": "foot-centroid",
+    "align_y": "bottom"
+  },
+  "chroma": {
+    "mode": "rgb",
+    "unmix_reach": 4,
+    "spill_max_fraction": 0.005
+  }
+}

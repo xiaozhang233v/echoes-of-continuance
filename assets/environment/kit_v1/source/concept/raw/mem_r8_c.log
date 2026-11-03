@@ -1,0 +1,24 @@
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 is a screenshot from our 2D side-view pixel-art game. It shows a ruined corridor of a research facility in the present day. The character standing in it, Elias, is 120 game pixels tall, and every game pixel is shown as a 1.5 x 1.5 block.\n\nRepaint image 1 as the SAME corridor on its last ordinary working day, before the disaster. The two images are a before/after pair: the player switches between them while standing on the same spot, so every structure must line up exactly with image 1.\n\nKEEP EXACTLY, at the same position, size and outline as in image 1:\n- the camera, the framing and the floor line;\n- every wall bay, column, joint strip, ceiling beam, upper wall band, vent grille, cable run, pipe, lamp and window frame;\n- the solid near-black areas above the ceiling and below the floor;\n- the character Elias, unchanged, in the same place.\n\nCHANGE ONLY THE STATE (the place is intact, clean and in use):\n- every hole, crack and broken pane becomes the intact wall panel or window that the surrounding frame belongs to;\n- remove every vine, moss patch, root, weed, puddle, dirt streak, stain, rubble pile, hanging loose cable and fallen part;\n- lamps and tube lights are switched on and steady.\n\nRENDERING:\n- the same semi-realistic pixel art as the character and as image 1: hard pixel edges, square 1.5 px pixel blocks, a limited palette with ramps of 3 to 5 tones per material, hand-placed highlights and dark accents;\n- no smooth gradients, no blur, no soft airbrush, no painterly brushwork, no anti-aliasing, no flat vector fills, no glossy 3D render;\n- realistic materials: painted concrete panels with faint scuffs and wear at kick height, brushed-steel columns with bolt heads, rubber-sealed glass with a few crisp diagonal reflection lines, small stencilled serial numbers and small rectangular warning labels;\n- NO logos, NO circles, NO rings, NO round emblems or round lights on doors, walls or columns;\n- real contact shadows and ambient occlusion: darker under ledges, inside recesses, behind pipes and along the line where wall meets floor;\n- each tube light lights a pool on the wall right below it, and the wall falls back to normal room light between lights.\n\nLIGHT MUST NEVER BLUR OR WASH OUT ANYTHING:\n- no fog, no haze, no mist, no light beams, no god rays, no bloom, no glow overlay, no dust in the air;\n- every structure, including the far city seen through the windows, stays sharp and readable with full contrast, the same as the walls next to the character.\n\nDo not add any text, UI, HUD, caption or border. Output one landscape 16:9 image of the whole scene.\n\nTHIS SPOT (R8, observation deck):\n- the three wide observation windows in the lower wall keep their exact frames, size and centre mullions; their glass is intact with square corners (the corners in image 1 are broken glass, not rounded frames);\n- through the windows the city outside is intact and in use: the same towers, cranes and bridge at the same places, crisp, with a clear sky;\n- the broken clerestory windows of the upper band are intact;\n- the security camera on the upper band stays, intact;\n- the plants, the dead tree in a planter and the snow drift on the floor are gone; the planter at the lower right is not there.\n\nPALETTE (look C, end of day shift): neutral grey and white surfaces like a real lab, lit from inside by slightly warm white tube lights (about 3500 K, soft cream, never orange or amber), while cool blue daylight comes in through the windows. Warm light inside and cool light outside meet on the walls, both subtle. Shadows are neutral dark grey. Small cyan indicator lights only on door controls, terminals and junction boxes.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\concept\\raw\\mem_r8_c.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\concept\\raw\\mem_r8_c.png.raw.png",
+  "raw_bytes": 1989036,
+  "elapsed_seconds": 66.903,
+  "model": null,
+  "session_id": "01a17f09-9559-7822-850f-e90e96fa7766",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\concept\\refs\\r8_present.png"
+  ],
+  "transparent": false,
+  "alpha": null,
+  "chroma": null,
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false
+  },
+  "provider_resolved_from": "explicit",
+  "report": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\concept\\raw\\mem_r8_c.report.json"
+}

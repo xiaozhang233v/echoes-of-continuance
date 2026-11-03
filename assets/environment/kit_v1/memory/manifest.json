@@ -1,0 +1,2384 @@
+{
+ "layer": "memory",
+ "canvas": [
+  1280,
+  720
+ ],
+ "texel": "1 art px = 1 canvas px",
+ "elias_px": 120,
+ "pieces": [
+  {
+   "file": "env_outerlab_mem_wall_bay_plain_a.png",
+   "size": [
+    208,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：素墙（对应 pre 同名件）",
+   "raw": "memb_wall_bay_plain_a_1",
+   "pitch": 4.235,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_plain_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_plain_b.png",
+   "size": [
+    208,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：素墙（变体）",
+   "raw": "memb_wall_bay_plain_b_1",
+   "pitch": 4.319,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_plain_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_window_a.png",
+   "size": [
+    304,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：完好的观察窗，窗后是亮着的实验室",
+   "raw": "memb_wall_bay_window_a_1",
+   "pitch": 3.714,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_window_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_door_a.png",
+   "size": [
+    256,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：完好的推拉门，门控面板有青色线",
+   "raw": "memb_wall_bay_door_a_1",
+   "pitch": 3.95,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_door_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_breach_a.png",
+   "size": [
+    272,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：现实层破洞的位置是一扇同样大小的完好窗，窗格透明",
+   "raw": "memb_wall_bay_breach_a_1",
+   "pitch": 3.815,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_breach_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_joint_a.png",
+   "size": [
+    38,
+    240
+   ],
+   "kind": "joint",
+   "role": "记忆层接缝壁柱",
+   "plane": "background",
+   "anchor": "centred on the joint, bottom on the ground line",
+   "twin_of": "env_outerlab_pre_wall_joint_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_band_a.png",
+   "size": [
+    384,
+    200
+   ],
+   "kind": "band",
+   "role": "记忆层上层墙带：干净的高窗，横向重复",
+   "raw": "memb_wall_upper_band_a_1",
+   "pitch": 3.513,
+   "plane": "background",
+   "repeat": "x",
+   "twin_of": "env_outerlab_pre_wall_upper_band_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_band_b.png",
+   "size": [
+    384,
+    200
+   ],
+   "kind": "band",
+   "role": "记忆层上层墙带（变体）",
+   "raw": "memb_wall_upper_band_b_1",
+   "pitch": 3.521,
+   "plane": "background",
+   "repeat": "x",
+   "twin_of": "env_outerlab_pre_wall_upper_band_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_breach_a.png",
+   "size": [
+    400,
+    200
+   ],
+   "kind": "bay",
+   "role": "记忆层：现实层大破口的位置是一整面完好的大窗，窗格透明",
+   "raw": "memb_wall_upper_breach_a_1",
+   "pitch": 3.361,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_upper_breach_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_breach_b.png",
+   "size": [
+    432,
+    200
+   ],
+   "kind": "bay",
+   "role": "记忆层大窗（变体）",
+   "raw": "memb_wall_upper_breach_b_1",
+   "pitch": 3.63,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_upper_breach_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_a.png",
+   "size": [
+    60,
+    240
+   ],
+   "kind": "piece",
+   "role": "记忆层结构立柱（刷漆混凝土，带护角）",
+   "raw": "memb_column_a_1",
+   "pitch": 3.697,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_wall_column_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_upper_a.png",
+   "size": [
+    60,
+    200
+   ],
+   "kind": "derive",
+   "role": "记忆层上层立柱",
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_wall_column_upper_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_ceiling_slab_a.png",
+   "size": [
+    240,
+    53
+   ],
+   "kind": "strip",
+   "role": "记忆层天花板，嵌入式灯板，横向重复",
+   "raw": "memb_ceiling_slab_a_1",
+   "pitch": 4.933,
+   "plane": "playable",
+   "repeat": "x",
+   "collision_bottom_y": 52,
+   "twin_of": "env_outerlab_pre_ceiling_slab_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_broken_a.png",
+   "size": [
+    118,
+    44
+   ],
+   "kind": "sheet",
+   "role": "记忆层：现实层断梁的位置是一根完好的横梁",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_broken_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_beam_a.png",
+   "size": [
+    140,
+    44
+   ],
+   "kind": "sheet",
+   "role": "记忆层工字钢横梁",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_beam_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_truss_a.png",
+   "size": [
+    116,
+    46
+   ],
+   "kind": "sheet",
+   "role": "记忆层桁架",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_truss_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_duct_a.png",
+   "size": [
+    64,
+    42
+   ],
+   "kind": "sheet",
+   "role": "记忆层风管",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_duct_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_slab_a.png",
+   "size": [
+    256,
+    73
+   ],
+   "kind": "strip",
+   "role": "记忆层地面：抛光深色地板，横向重复，站立面 y=0，与 pre 同高",
+   "raw": "memb_floor_slab_a_1",
+   "pitch": 5.303,
+   "plane": "playable",
+   "repeat": "x",
+   "surface_y": 0,
+   "twin_of": "env_outerlab_pre_floor_slab_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_fill_a.png",
+   "size": [
+    16,
+    16
+   ],
+   "kind": "fill",
+   "role": "记忆层地面以下填充色块",
+   "plane": "playable",
+   "repeat": "xy",
+   "twin_of": "env_outerlab_pre_floor_fill_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pod_open_a.png",
+   "size": [
+    194,
+    131
+   ],
+   "kind": "sheet",
+   "role": "R1 地标（记忆层）：干净、能用的治疗舱，青色指示点",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pod_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_console_a.png",
+   "size": [
+    65,
+    97
+   ],
+   "kind": "sheet",
+   "role": "记忆层：工作中的控制台，屏幕有青色线（可操作）",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_console_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_locker_open_a.png",
+   "size": [
+    51,
+    124
+   ],
+   "kind": "sheet",
+   "role": "记忆层：关好的干净储物柜",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_locker_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_a.png",
+   "size": [
+    141,
+    91
+   ],
+   "kind": "sheet",
+   "role": "R3 地标（记忆层）：整洁的工作台，测试架是空的（原型机在 Elias 身上）",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_cage_a.png",
+   "size": [
+    45,
+    64
+   ],
+   "kind": "sheet",
+   "role": "记忆层：完好的壁灯，不亮（记忆层没有应急灯光）",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_cage_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_off_a.png",
+   "size": [
+    40,
+    93
+   ],
+   "kind": "sheet",
+   "role": "记忆层：接线盒，青色指示线（可操作）",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_off_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_terminal_wall_a.png",
+   "size": [
+    53,
+    76
+   ],
+   "kind": "sheet",
+   "role": "记忆层：工作中的壁挂终端，青色线",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_terminal_wall_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_hanging_a.png",
+   "size": [
+    50,
+    92
+   ],
+   "kind": "sheet",
+   "role": "记忆层：完好的吊灯，不亮",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_hanging_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_01.png",
+   "size": [
+    57,
+    113
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_01.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_02.png",
+   "size": [
+    58,
+    160
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_02.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_03.png",
+   "size": [
+    60,
+    81
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_03.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_04.png",
+   "size": [
+    58,
+    128
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_04.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_05.png",
+   "size": [
+    77,
+    102
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_05.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_06.png",
+   "size": [
+    51,
+    126
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_06.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_07.png",
+   "size": [
+    88,
+    176
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_07.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_08.png",
+   "size": [
+    83,
+    130
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_08.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_09.png",
+   "size": [
+    83,
+    219
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_09.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_10.png",
+   "size": [
+    86,
+    166
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_10.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_11.png",
+   "size": [
+    54,
+    163
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_11.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_12.png",
+   "size": [
+    111,
+    166
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_12.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_overpass_a.png",
+   "size": [
+    301,
+    142
+   ],
+   "kind": "sheet",
+   "role": "记忆层远景：完好的高架，上面有自动列车",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_overpass_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_settlement_a.png",
+   "size": [
+    154,
+    125
+   ],
+   "kind": "sheet",
+   "role": "记忆层远景：现实层聚集地的位置是一栋整齐的矮楼",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_settlement_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_crane_a.png",
+   "size": [
+    97,
+    166
+   ],
+   "kind": "sheet",
+   "role": "记忆层远景：立着的塔吊",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_crane_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_rubble_a.png",
+   "size": [
+    181,
+    59
+   ],
+   "kind": "sheet",
+   "role": "记忆层远景：一排完好的矮楼",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_rubble_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_block_a.png",
+   "size": [
+    275,
+    304
+   ],
+   "kind": "sheet",
+   "role": "记忆层中景：完好的办公楼",
+   "raw": "memb_mid_a_1",
+   "pitch": 2.244,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_block_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_works_a.png",
+   "size": [
+    267,
+    243
+   ],
+   "kind": "sheet",
+   "role": "记忆层中景：完好的厂房",
+   "raw": "memb_mid_a_1",
+   "pitch": 2.244,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_works_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_watertower_a.png",
+   "size": [
+    200,
+    224
+   ],
+   "kind": "sheet",
+   "role": "记忆层中景：立着的水塔",
+   "raw": "memb_mid_a_1",
+   "pitch": 2.244,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_watertower_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_block_b.png",
+   "size": [
+    339,
+    338
+   ],
+   "kind": "sheet",
+   "role": "记忆层中景办公楼（变体）",
+   "raw": "memb_mid_b_1",
+   "pitch": 2.151,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_block_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_works_b.png",
+   "size": [
+    279,
+    265
+   ],
+   "kind": "sheet",
+   "role": "记忆层中景厂房（变体）",
+   "raw": "memb_mid_b_1",
+   "pitch": 2.151,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_works_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_watertower_b.png",
+   "size": [
+    213,
+    233
+   ],
+   "kind": "sheet",
+   "role": "记忆层中景水塔（变体）",
+   "raw": "memb_mid_b_1",
+   "pitch": 2.151,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_watertower_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_window_b.png",
+   "size": [
+    240,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：完好观察窗（变体）",
+   "raw": "memb_bay_window_b_1",
+   "pitch": 4.151,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_window_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_door_b.png",
+   "size": [
+    256,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：完好推拉门（变体）",
+   "raw": "memb_bay_door_b_1",
+   "pitch": 4.025,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_door_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_breach_b.png",
+   "size": [
+    240,
+    240
+   ],
+   "kind": "bay",
+   "role": "记忆层墙段：现实层破洞位置的完好窗（变体）",
+   "raw": "memb_bay_breach_b_1",
+   "pitch": 3.899,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_breach_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_overlook_a.png",
+   "size": [
+    288,
+    240
+   ],
+   "kind": "bay",
+   "role": "R8 地标（记忆层）：完好的观景窗，窗格透明",
+   "raw": "memb_bay_overlook_a_1",
+   "pitch": 3.84,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_overlook_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_overlook_b.png",
+   "size": [
+    304,
+    240
+   ],
+   "kind": "bay",
+   "role": "R8 观景窗（记忆层，变体）",
+   "raw": "memb_bay_overlook_b_1",
+   "pitch": 3.815,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_overlook_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_b.png",
+   "size": [
+    44,
+    240
+   ],
+   "kind": "piece",
+   "role": "记忆层立柱（细，变体）",
+   "raw": "memb_column_b_1",
+   "pitch": 6.462,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_wall_column_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_broken_a.png",
+   "size": [
+    60,
+    240
+   ],
+   "kind": "derive",
+   "role": "记忆层：现实层断柱的位置是完好的整根立柱（240 高，比断柱高）",
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_broken_b.png",
+   "size": [
+    44,
+    240
+   ],
+   "kind": "derive",
+   "role": "记忆层：断柱位置的完好立柱（变体）",
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_mem_ceiling_slab_b.png",
+   "size": [
+    304,
+    47
+   ],
+   "kind": "strip",
+   "role": "记忆层天花板（变体），横向重复",
+   "raw": "memb_ceiling_slab_b_1",
+   "pitch": 4.983,
+   "plane": "playable",
+   "repeat": "x",
+   "collision_bottom_y": 46,
+   "twin_of": "env_outerlab_pre_ceiling_slab_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_broken_b.png",
+   "size": [
+    107,
+    42
+   ],
+   "kind": "sheet",
+   "role": "记忆层：断梁位置的完好横梁",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_broken_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_truss_b.png",
+   "size": [
+    106,
+    41
+   ],
+   "kind": "sheet",
+   "role": "记忆层桁架（变体）",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_truss_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_duct_b.png",
+   "size": [
+    90,
+    44
+   ],
+   "kind": "sheet",
+   "role": "记忆层风管（变体）",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_duct_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_fixture_amber_b.png",
+   "size": [
+    82,
+    73
+   ],
+   "kind": "sheet",
+   "role": "记忆层：吊灯架，灯管亮着均匀的白光",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_fixture_amber_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_fixture_dead_a.png",
+   "size": [
+    87,
+    65
+   ],
+   "kind": "sheet",
+   "role": "记忆层：吊灯架，完好不亮",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_fixture_dead_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_slab_b.png",
+   "size": [
+    256,
+    46
+   ],
+   "kind": "strip",
+   "role": "记忆层地面（薄板，变体），横向重复",
+   "raw": "memb_floor_slab_b_1",
+   "pitch": 5.353,
+   "plane": "playable",
+   "repeat": "x",
+   "surface_y": 0,
+   "twin_of": "env_outerlab_pre_floor_slab_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_end_a.png",
+   "size": [
+    416,
+    98
+   ],
+   "kind": "piece",
+   "role": "记忆层：现实层地面断口的位置，地面是完整的（P2）",
+   "raw": "memb_floor_end_a_1",
+   "pitch": 4.193,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_end_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_end_b.png",
+   "size": [
+    486,
+    88
+   ],
+   "kind": "piece",
+   "role": "记忆层：完整地面（变体）",
+   "raw": "memb_floor_end_b_1",
+   "pitch": 3.714,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_end_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_chain_a.png",
+   "size": [
+    193,
+    162
+   ],
+   "kind": "sheet",
+   "role": "记忆层：钢索吊的预制混凝土平台",
+   "raw": "memb_platforms_a_1",
+   "pitch": 3.529,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_chain_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_catwalk_a.png",
+   "size": [
+    182,
+    58
+   ],
+   "kind": "sheet",
+   "role": "记忆层钢走道平台",
+   "raw": "memb_platforms_a_1",
+   "pitch": 3.529,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_catwalk_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_ledge_a.png",
+   "size": [
+    84,
+    112
+   ],
+   "kind": "sheet",
+   "role": "记忆层短台",
+   "raw": "memb_platforms_a_1",
+   "pitch": 3.529,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_ledge_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_chain_b.png",
+   "size": [
+    205,
+    160
+   ],
+   "kind": "sheet",
+   "role": "记忆层吊平台（变体）",
+   "raw": "memb_platforms_b_1",
+   "pitch": 3.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_chain_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_catwalk_b.png",
+   "size": [
+    191,
+    63
+   ],
+   "kind": "sheet",
+   "role": "记忆层钢走道（变体）",
+   "raw": "memb_platforms_b_1",
+   "pitch": 3.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_catwalk_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_ledge_b.png",
+   "size": [
+    88,
+    72
+   ],
+   "kind": "sheet",
+   "role": "记忆层短台（变体）",
+   "raw": "memb_platforms_b_1",
+   "pitch": 3.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_ledge_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_grating_a.png",
+   "size": [
+    259,
+    62
+   ],
+   "kind": "sheet",
+   "role": "记忆层单向台：钢格栅",
+   "raw": "memb_oneway_a_1",
+   "pitch": 3.908,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_grating_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_scaffold_a.png",
+   "size": [
+    174,
+    80
+   ],
+   "kind": "sheet",
+   "role": "记忆层单向台：铝制检修走道",
+   "raw": "memb_oneway_a_1",
+   "pitch": 3.908,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_scaffold_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_grating_b.png",
+   "size": [
+    211,
+    42
+   ],
+   "kind": "sheet",
+   "role": "记忆层单向台：钢格栅（变体）",
+   "raw": "memb_oneway_b_1",
+   "pitch": 4.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_grating_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_scaffold_b.png",
+   "size": [
+    173,
+    56
+   ],
+   "kind": "sheet",
+   "role": "记忆层单向台：检修走道（变体）",
+   "raw": "memb_oneway_b_1",
+   "pitch": 4.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_scaffold_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_concrete_a.png",
+   "size": [
+    174,
+    144
+   ],
+   "kind": "sheet",
+   "role": "记忆层混凝土楼梯",
+   "raw": "memb_stairs_a_1",
+   "pitch": 3.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_concrete_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_steel_a.png",
+   "size": [
+    167,
+    145
+   ],
+   "kind": "sheet",
+   "role": "记忆层钢检修梯",
+   "raw": "memb_stairs_a_1",
+   "pitch": 3.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_steel_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_ramp_slab_a.png",
+   "size": [
+    180,
+    106
+   ],
+   "kind": "sheet",
+   "role": "记忆层：塌板斜坡位置是同坡度的完好坡道",
+   "raw": "memb_stairs_a_1",
+   "pitch": 3.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_ramp_slab_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_concrete_b.png",
+   "size": [
+    170,
+    126
+   ],
+   "kind": "sheet",
+   "role": "记忆层楼梯（变体）",
+   "raw": "memb_stairs_b_1",
+   "pitch": 3.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_concrete_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_steel_b.png",
+   "size": [
+    155,
+    127
+   ],
+   "kind": "sheet",
+   "role": "记忆层钢梯（变体）",
+   "raw": "memb_stairs_b_1",
+   "pitch": 3.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_steel_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_ramp_slab_b.png",
+   "size": [
+    204,
+    75
+   ],
+   "kind": "sheet",
+   "role": "记忆层坡道（变体）",
+   "raw": "memb_stairs_b_1",
+   "pitch": 3.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_ramp_slab_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pod_closed_a.png",
+   "size": [
+    185,
+    94
+   ],
+   "kind": "piece",
+   "role": "R1 地标（记忆层）：关着的治疗舱，干净，青色指示点",
+   "raw": "memb_pod_b_1",
+   "pitch": 6.353,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pod_closed_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_empty_a.png",
+   "size": [
+    149,
+    87
+   ],
+   "kind": "sheet",
+   "role": "记忆层：整洁的工作台，测试架空着",
+   "raw": "memb_anchor_a_1",
+   "pitch": 5.697,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_empty_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_stool_a.png",
+   "size": [
+    56,
+    52
+   ],
+   "kind": "sheet",
+   "role": "记忆层：立着的实验凳",
+   "raw": "memb_anchor_a_1",
+   "pitch": 5.697,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_stool_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_b.png",
+   "size": [
+    125,
+    85
+   ],
+   "kind": "sheet",
+   "role": "R3 地标（记忆层，变体）：工作台，测试架空着",
+   "raw": "memb_anchor_b_1",
+   "pitch": 5.21,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_empty_b.png",
+   "size": [
+    117,
+    82
+   ],
+   "kind": "sheet",
+   "role": "记忆层工作台（变体）",
+   "raw": "memb_anchor_b_1",
+   "pitch": 5.21,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_empty_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_stool_b.png",
+   "size": [
+    49,
+    50
+   ],
+   "kind": "sheet",
+   "role": "记忆层实验凳（变体）",
+   "raw": "memb_anchor_b_1",
+   "pitch": 5.21,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_stool_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_on_a.png",
+   "size": [
+    41,
+    92
+   ],
+   "kind": "sheet",
+   "role": "记忆层接线盒，拉下，青色线",
+   "raw": "memb_terminals_a_1",
+   "pitch": 6.353,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_on_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_broken_a.png",
+   "size": [
+    57,
+    92
+   ],
+   "kind": "sheet",
+   "role": "记忆层：损坏接线盒位置的完好接线盒",
+   "raw": "memb_terminals_a_1",
+   "pitch": 6.353,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_broken_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_console_b.png",
+   "size": [
+    59,
+    91
+   ],
+   "kind": "sheet",
+   "role": "记忆层控制台（变体）",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_console_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_terminal_wall_b.png",
+   "size": [
+    53,
+    82
+   ],
+   "kind": "sheet",
+   "role": "记忆层壁挂终端（变体）",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_terminal_wall_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_off_b.png",
+   "size": [
+    39,
+    90
+   ],
+   "kind": "sheet",
+   "role": "记忆层接线盒（变体）",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_off_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_on_b.png",
+   "size": [
+    44,
+    90
+   ],
+   "kind": "sheet",
+   "role": "记忆层接线盒，拉下（变体）",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_on_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_broken_b.png",
+   "size": [
+    43,
+    90
+   ],
+   "kind": "sheet",
+   "role": "记忆层完好接线盒（变体）",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_broken_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_broken_a.png",
+   "size": [
+    46,
+    100
+   ],
+   "kind": "sheet",
+   "role": "记忆层：坏吊灯位置的完好吊灯，不亮",
+   "raw": "memb_lights_a_1",
+   "pitch": 5.647,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_broken_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_beacon_a.png",
+   "size": [
+    42,
+    55
+   ],
+   "kind": "sheet",
+   "role": "记忆层警示灯，不亮",
+   "raw": "memb_lights_a_1",
+   "pitch": 5.647,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_beacon_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_tube_a.png",
+   "size": [
+    93,
+    42
+   ],
+   "kind": "sheet",
+   "role": "记忆层灯管架，均匀白光",
+   "raw": "memb_lights_a_1",
+   "pitch": 5.647,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_tube_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_cage_b.png",
+   "size": [
+    42,
+    71
+   ],
+   "kind": "sheet",
+   "role": "记忆层壁灯（变体）",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_cage_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_hanging_b.png",
+   "size": [
+    53,
+    82
+   ],
+   "kind": "sheet",
+   "role": "记忆层吊灯（变体）",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_hanging_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_broken_b.png",
+   "size": [
+    45,
+    96
+   ],
+   "kind": "sheet",
+   "role": "记忆层完好吊灯（变体）",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_broken_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_beacon_b.png",
+   "size": [
+    35,
+    52
+   ],
+   "kind": "sheet",
+   "role": "记忆层警示灯（变体）",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_beacon_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_tube_b.png",
+   "size": [
+    94,
+    57
+   ],
+   "kind": "sheet",
+   "role": "记忆层灯管架（变体）",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_tube_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lockers_a.png",
+   "size": [
+    66,
+    124
+   ],
+   "kind": "sheet",
+   "role": "记忆层两只储物柜",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lockers_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cart_a.png",
+   "size": [
+    81,
+    54
+   ],
+   "kind": "sheet",
+   "role": "记忆层：翻倒推车位置的立着的推车",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cart_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_gurney_a.png",
+   "size": [
+    110,
+    60
+   ],
+   "kind": "sheet",
+   "role": "记忆层病床推车，干净床单",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_gurney_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cabinet_a.png",
+   "size": [
+    40,
+    78
+   ],
+   "kind": "sheet",
+   "role": "记忆层文件柜，抽屉都关着",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cabinet_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_locker_open_b.png",
+   "size": [
+    41,
+    124
+   ],
+   "kind": "sheet",
+   "role": "记忆层储物柜，关着（变体）",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_locker_open_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lockers_b.png",
+   "size": [
+    69,
+    124
+   ],
+   "kind": "sheet",
+   "role": "记忆层储物柜（变体）",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lockers_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cart_b.png",
+   "size": [
+    88,
+    58
+   ],
+   "kind": "sheet",
+   "role": "记忆层推车（变体）",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cart_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_gurney_b.png",
+   "size": [
+    129,
+    66
+   ],
+   "kind": "sheet",
+   "role": "记忆层病床（变体）",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_gurney_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cabinet_b.png",
+   "size": [
+    46,
+    91
+   ],
+   "kind": "sheet",
+   "role": "记忆层文件柜（变体）",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cabinet_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_vertical_a.png",
+   "size": [
+    59,
+    166
+   ],
+   "kind": "sheet",
+   "role": "记忆层竖管",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_vertical_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_horizontal_a.png",
+   "size": [
+    115,
+    59
+   ],
+   "kind": "sheet",
+   "role": "记忆层横管",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_horizontal_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cables_floor_a.png",
+   "size": [
+    130,
+    16
+   ],
+   "kind": "sheet",
+   "role": "记忆层：地上电缆位置的线槽盖板",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cables_floor_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_drum_a.png",
+   "size": [
+    45,
+    71
+   ],
+   "kind": "sheet",
+   "role": "记忆层铁桶",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_drum_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_vertical_b.png",
+   "size": [
+    59,
+    153
+   ],
+   "kind": "sheet",
+   "role": "记忆层竖管（变体）",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_vertical_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_horizontal_b.png",
+   "size": [
+    115,
+    57
+   ],
+   "kind": "sheet",
+   "role": "记忆层横管（变体）",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_horizontal_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cables_floor_b.png",
+   "size": [
+    104,
+    19
+   ],
+   "kind": "sheet",
+   "role": "记忆层线槽（变体）",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cables_floor_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_drum_b.png",
+   "size": [
+    41,
+    67
+   ],
+   "kind": "sheet",
+   "role": "记忆层铁桶（变体）",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_drum_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_chair_a.png",
+   "size": [
+    49,
+    68
+   ],
+   "kind": "sheet",
+   "role": "记忆层：立着的实验椅",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_chair_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_chair_b.png",
+   "size": [
+    50,
+    74
+   ],
+   "kind": "sheet",
+   "role": "记忆层椅子（变体）",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_chair_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_locker_toppled_a.png",
+   "size": [
+    97,
+    51
+   ],
+   "kind": "sheet",
+   "role": "记忆层：侧倒柜子位置的矮储物凳",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_locker_toppled_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cabinet_toppled_a.png",
+   "size": [
+    87,
+    56
+   ],
+   "kind": "sheet",
+   "role": "记忆层：仰倒医疗柜位置的矮推车",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cabinet_toppled_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_closed_a.png",
+   "size": [
+    143,
+    228
+   ],
+   "kind": "sheet",
+   "role": "记忆层防爆门，关",
+   "raw": "memb_doors_a_1",
+   "pitch": 3.471,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_closed_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_open_a.png",
+   "size": [
+    143,
+    228
+   ],
+   "kind": "sheet",
+   "role": "记忆层防爆门，开",
+   "raw": "memb_doors_a_1",
+   "pitch": 3.471,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_door_panel_a.png",
+   "size": [
+    48,
+    102
+   ],
+   "kind": "sheet",
+   "role": "记忆层门控面板，青色线",
+   "raw": "memb_doors_a_1",
+   "pitch": 3.471,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_door_panel_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_closed_b.png",
+   "size": [
+    121,
+    190
+   ],
+   "kind": "sheet",
+   "role": "记忆层防爆门，关（变体）",
+   "raw": "memb_doors_b_1",
+   "pitch": 4.277,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_closed_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_open_b.png",
+   "size": [
+    120,
+    190
+   ],
+   "kind": "sheet",
+   "role": "记忆层防爆门，开（变体）",
+   "raw": "memb_doors_b_1",
+   "pitch": 4.277,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_open_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_door_panel_b.png",
+   "size": [
+    25,
+    102
+   ],
+   "kind": "sheet",
+   "role": "记忆层门控面板（变体）",
+   "raw": "memb_doors_b_1",
+   "pitch": 4.277,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_door_panel_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_closed_c.png",
+   "size": [
+    109,
+    200
+   ],
+   "kind": "sheet",
+   "role": "记忆层防爆门，关（第三款）",
+   "raw": "memb_doors_c_2",
+   "pitch": 4.42,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_closed_c.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_open_c.png",
+   "size": [
+    109,
+    200
+   ],
+   "kind": "sheet",
+   "role": "记忆层防爆门，开（第三款）",
+   "raw": "memb_doors_c_2",
+   "pitch": 4.42,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_open_c.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_power_panel_a.png",
+   "size": [
+    143,
+    125
+   ],
+   "kind": "sheet",
+   "role": "R5 地标（记忆层）：完好的配电面板，四个断路器保留同样的形状记号",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_power_panel_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_off_a.png",
+   "size": [
+    31,
+    68
+   ],
+   "kind": "sheet",
+   "role": "记忆层断路器，断开",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_off_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_on_a.png",
+   "size": [
+    31,
+    68
+   ],
+   "kind": "sheet",
+   "role": "记忆层断路器，接通",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_on_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_up_a.png",
+   "size": [
+    33,
+    81
+   ],
+   "kind": "sheet",
+   "role": "记忆层拉闸，未拉",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_up_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_down_a.png",
+   "size": [
+    31,
+    78
+   ],
+   "kind": "sheet",
+   "role": "记忆层拉闸，已拉下",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_down_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_power_panel_b.png",
+   "size": [
+    149,
+    117
+   ],
+   "kind": "sheet",
+   "role": "记忆层配电面板（变体）",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_power_panel_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_off_b.png",
+   "size": [
+    28,
+    78
+   ],
+   "kind": "sheet",
+   "role": "记忆层断路器，断开（变体）",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_off_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_on_b.png",
+   "size": [
+    30,
+    82
+   ],
+   "kind": "sheet",
+   "role": "记忆层断路器，接通（变体）",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_on_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_up_b.png",
+   "size": [
+    41,
+    99
+   ],
+   "kind": "sheet",
+   "role": "记忆层拉闸，未拉（变体）",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_up_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_down_b.png",
+   "size": [
+    41,
+    101
+   ],
+   "kind": "sheet",
+   "role": "记忆层拉闸，已拉下（变体）",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_down_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_closed_a.png",
+   "size": [
+    226,
+    73
+   ],
+   "kind": "sheet",
+   "role": "R6 地标（记忆层）：检修盖板，关；灰白安全斜纹",
+   "raw": "memb_hatch_a_1",
+   "pitch": 3.672,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_closed_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_open_a.png",
+   "size": [
+    226,
+    73
+   ],
+   "kind": "sheet",
+   "role": "记忆层检修盖板，开",
+   "raw": "memb_hatch_a_1",
+   "pitch": 3.672,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_closed_b.png",
+   "size": [
+    247,
+    73
+   ],
+   "kind": "sheet",
+   "role": "记忆层检修盖板，关（变体）",
+   "raw": "memb_hatch_b_1",
+   "pitch": 3.345,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_closed_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_open_b.png",
+   "size": [
+    248,
+    73
+   ],
+   "kind": "sheet",
+   "role": "记忆层检修盖板，开（变体）",
+   "raw": "memb_hatch_b_1",
+   "pitch": 3.345,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_open_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_frame_a.png",
+   "size": [
+    406,
+    341
+   ],
+   "kind": "sheet",
+   "role": "R4 地标（记忆层）：完好的转运吊架",
+   "raw": "memb_gantry_a_1",
+   "pitch": 2.109,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_gantry_frame_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_platform_a.png",
+   "size": [
+    299,
+    144
+   ],
+   "kind": "sheet",
+   "role": "记忆层转运平台，完好（现实层结尾塌落，记忆层的地板是好的）",
+   "raw": "memb_gantry_a_1",
+   "pitch": 2.109,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_gantry_platform_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_landmark_column_a.png",
+   "size": [
+    88,
+    343
+   ],
+   "kind": "sheet",
+   "role": "R4 地标柱（记忆层），同一道色环",
+   "raw": "memb_gantry_a_1",
+   "pitch": 2.109,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_landmark_column_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_frame_b.png",
+   "size": [
+    430,
+    306
+   ],
+   "kind": "sheet",
+   "role": "记忆层转运吊架（变体；左腿仍略弯，R4 主用 a 款）",
+   "raw": "memb_gantry_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_gantry_frame_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_platform_b.png",
+   "size": [
+    204,
+    112
+   ],
+   "kind": "sheet",
+   "role": "记忆层转运平台（变体）",
+   "raw": "memb_gantry_b_1",
+   "pitch": 2.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_gantry_platform_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_landmark_column_b.png",
+   "size": [
+    92,
+    306
+   ],
+   "kind": "sheet",
+   "role": "记忆层地标柱（变体）",
+   "raw": "memb_gantry_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_landmark_column_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_floor_a.png",
+   "size": [
+    132,
+    181
+   ],
+   "kind": "sheet",
+   "role": "R7 地标（记忆层）：压力桥塔的一层，可叠三层",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_floor_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_bridge_deck_a.png",
+   "size": [
+    247,
+    71
+   ],
+   "kind": "sheet",
+   "role": "记忆层液压桥面",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_bridge_deck_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_winch_a.png",
+   "size": [
+    184,
+    88
+   ],
+   "kind": "sheet",
+   "role": "记忆层塔顶绞盘",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_winch_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_pin_a.png",
+   "size": [
+    66,
+    88
+   ],
+   "kind": "sheet",
+   "role": "记忆层销钉机构，青色状态线（工程师演示 P4）",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_tower_pin_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_floor_b.png",
+   "size": [
+    147,
+    218
+   ],
+   "kind": "sheet",
+   "role": "记忆层压力桥塔一层（变体）",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_floor_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_winch_b.png",
+   "size": [
+    200,
+    121
+   ],
+   "kind": "sheet",
+   "role": "记忆层塔顶绞盘（变体）",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_winch_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_bridge_deck_b.png",
+   "size": [
+    327,
+    94
+   ],
+   "kind": "sheet",
+   "role": "记忆层液压桥面（变体）",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_bridge_deck_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_pin_b.png",
+   "size": [
+    83,
+    92
+   ],
+   "kind": "sheet",
+   "role": "记忆层销钉机构（变体）",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_tower_pin_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_side_a.png",
+   "size": [
+    72,
+    49
+   ],
+   "kind": "sheet",
+   "role": "记忆层 ARGUS 摄像头，侧面，镜头不亮",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_side_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_turned_a.png",
+   "size": [
+    53,
+    49
+   ],
+   "kind": "sheet",
+   "role": "记忆层 ARGUS 摄像头，转向",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_turned_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_a.png",
+   "size": [
+    56,
+    55
+   ],
+   "kind": "sheet",
+   "role": "记忆层通风格栅",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_burst_a.png",
+   "size": [
+    57,
+    69
+   ],
+   "kind": "sheet",
+   "role": "记忆层：被撞开通风口的位置是完好的通风口",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_burst_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_ceiling_a.png",
+   "size": [
+    89,
+    41
+   ],
+   "kind": "sheet",
+   "role": "记忆层顶部通风口，关着",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_ceiling_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_side_b.png",
+   "size": [
+    59,
+    38
+   ],
+   "kind": "sheet",
+   "role": "记忆层摄像头，侧面（变体）",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_side_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_turned_b.png",
+   "size": [
+    50,
+    39
+   ],
+   "kind": "sheet",
+   "role": "记忆层摄像头，转向（变体）",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_turned_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_b.png",
+   "size": [
+    55,
+    51
+   ],
+   "kind": "sheet",
+   "role": "记忆层通风格栅（变体）",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_burst_b.png",
+   "size": [
+    59,
+    56
+   ],
+   "kind": "sheet",
+   "role": "记忆层完好通风口（变体）",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_burst_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_ceiling_b.png",
+   "size": [
+    70,
+    39
+   ],
+   "kind": "sheet",
+   "role": "记忆层顶部通风口（变体）",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_ceiling_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_overpass_b.png",
+   "size": [
+    330,
+    143
+   ],
+   "kind": "sheet",
+   "role": "记忆层远景高架（变体）",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_overpass_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_settlement_b.png",
+   "size": [
+    164,
+    133
+   ],
+   "kind": "sheet",
+   "role": "记忆层：聚集地位置的普通矮楼（变体）",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_settlement_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_crane_b.png",
+   "size": [
+    159,
+    151
+   ],
+   "kind": "sheet",
+   "role": "记忆层塔吊（变体）",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_crane_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_rubble_b.png",
+   "size": [
+    247,
+    99
+   ],
+   "kind": "sheet",
+   "role": "记忆层矮楼排（变体）",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_rubble_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_security_gate_closed_a.png",
+   "size": [
+    117,
+    304
+   ],
+   "kind": "sheet",
+   "role": "只在记忆层：R4 安保闸，关着，304 px 高能堵住走廊（被动边界）",
+   "raw": "memb_only_gate_1",
+   "pitch": 4.697,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_prop_security_gate_open_a.png",
+   "size": [
+    117,
+    304
+   ],
+   "kind": "sheet",
+   "role": "只在记忆层：安保闸，打开",
+   "raw": "memb_only_gate_1",
+   "pitch": 4.697,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_platform_side_a.png",
+   "size": [
+    267,
+    86
+   ],
+   "kind": "sheet",
+   "role": "只在记忆层：R7 顶层侧台（二段跳加切层才能上）",
+   "raw": "memb_only_platforms_1",
+   "pitch": 4.151,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_platform_balcony_a.png",
+   "size": [
+    134,
+    83
+   ],
+   "kind": "sheet",
+   "role": "只在记忆层：墙上的检修小平台",
+   "raw": "memb_only_platforms_1",
+   "pitch": 4.151,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_sky_a.png",
+   "size": [
+    1280,
+    720
+   ],
+   "kind": "sky",
+   "role": "记忆层天空：平常的白天，清透的冷灰蓝天光，不加雾，横向重复（同一种子，云的位置和现实层对应）",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.0,
+   "twin_of": "env_outerlab_pre_sky_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_strip_a.png",
+   "size": [
+    1792,
+    360
+   ],
+   "kind": "arrange",
+   "role": "记忆层远景条带：完好的城市，和现实层同样的排布",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.12,
+   "twin_of": "env_outerlab_pre_far_strip_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_strip_a.png",
+   "size": [
+    2304,
+    420
+   ],
+   "kind": "arrange",
+   "role": "记忆层中景条带，和现实层同样的排布",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.35,
+   "twin_of": "env_outerlab_pre_mid_strip_a.png"
+  }
+ ]
+}

@@ -163,3 +163,113 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
+
+## 2026-10-14 — motion feel tweak (quick spec approved, implemented; nothing committed)
+- Bench (artifact 55xSsDW3GkKFXnyKs1JjSF, v2) review → lead: run start/stop and combo too slow, air flat, heavy_land_0 muddy, thrust reads as a punch. Ran /quick-design → `design/quick-specs/elias-motion-feel-tweak-2026-10-14.md` (Tweak; "meet in the middle"; "add, don't change").
+- Implemented at export time: `source/retime_final.py` (ticks per frame, attack forward step + stop root motion, cancel_from / chain_from / chain_input_from, thrust edge glint → new `vfx_elias_attack_3_front.png`, air flutter frames, new clip `jump_fall_long`), hooked in `export_godot.py`; `ELIAS_RETIME=off` reproduces 10-08 byte for byte.
+- `source/final_air/`: 4 codex drawings (jump_1b, jump_3b, fall_long_0, fall_long_1) via sprite-gen gen --ref; `air.py` pixelates with the rebuilt v6 palette (`pal_v6.png`, reproduces jump_0-4 exactly) and swaps only the scarf tail into the reference drawing (0 px changed outside the tail zone).
+- `godot/` re-exported: 35 clips; only jump_rise/jump_fall strips gained a frame; readmes updated. Evidence: `production/qa/evidence/elias-motion-feel-2026-10-14/` (old|new MP4 60fps + quarter, still sheet, README checklist).
+- Open: lead sign-off on feel/new drawings; level-scale decision before Godot (prototype body 24x48 px vs Elias 176 px; run 250 vs 540; jump 82 vs 158 px); player.gd not changed; old design docs still stale.
+
+## 2026-10-15 — Enemies (separate track from Elias)
+- Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
+- Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
+- 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
+- 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
+- 2026-10-15: lead locked run/hurt/death timing too; all 8 hound clips locked. Open: explosion damage radius (combat design), patrol walk, pin move, Godot wiring.
+- 2026-10-15: hound variants idle frames (scout/bulwark/arc/gun from concept B2) in assets/characters/enemies/hound_variants/godot; scale measured against a base-hound copy drawn in the same image; extra colours limited to copper/rust/amber/grey; rebuild_variants.sh byte-identical. No variant animation yet.
+- 2026-10-15: lead corrected variant combat: gun hound ranged only (no lunge/contact, backs off when approached); bulwark immune from the front, kill via rear vent (flank: jump/platform/layer switch) or puzzle level traps. Recorded in hound_variants/source/variant_picks.json -> manifest role/attack/weak_point/rules. Humanoid elites paused until this was settled.
+- 2026-10-15: humanoid elites idle frames (handler 1.39x / lineman 1.32x / orderly 1.29x Elias, concept C2) in assets/characters/enemies/elites/godot; scale ruler = Elias copy drawn in the same image; lights vs paint split by patch size/white core; paint s<=0.55; no Bone whites. Combat rules in elite_picks.json are a proposal. rebuild_elites.sh byte-identical.
+
+## 2026-10-15 — Enemies GDD (/design-system enemies, separate session)
+- File: design/gdd/enemies.md (skeleton created; full 8-section set, Chinese body + English headings).
+- Lead's choices: full sections but NO project.yaml override; systems index NOT created (skill rule, /map-systems owns it).
+- Done: A Overview, B Player Fantasy, C Core Rules, C States. Next: C Interactions, then D Formulas.
+- 2026-10-15: lead rule: elites about Elias's height, slightly taller at most. Re-snapped to handler 1.13x (98 px), lineman 1.08x (94), orderly 1.10x (96) via height_vs_elias in elite_picks.json; rebuild byte-identical.
+- 2026-10-15: lead confirmed elite art + heights (handler 1.13x, lineman 1.08x, orderly 1.10x). Elite combat rules still a proposal.
+- 2026-10-15: lead confirmed elite combat rules (mast = optional tactic; lineman tethered to a power socket, power cut shuts it down; orderly only damageable in its routine gap learned in the Memory layer; each elite only in its own thread). Recorded in elites/source/elite_picks.json -> manifest.
+
+## 2026-10-28 — plan: three slice fixes (lead-decided rules; three sessions started)
+- The coordinating session wrote the plan, and the lead started three parallel sessions. They share this checkout on `jlv` and do not commit; the coordinating session reviews and commits. Order:
+  - seam-sweep and enemy-body-block run now;
+  - shot-reaction does its spec and art first;
+  - shot-reaction edits `player.gd` / `HoundVariant.Slug` only after enemy-body-block is done.
+- **seam-sweep** (`local_7ec79f07-d284-49d3-ab3e-6200990347a7`, "背景衔接全面清洗"):
+  - The audit is headless, in `game/tests/background_seam_checks.gd`. It covers 8 rooms x Present/Memory and reports:
+    - alpha-edge gaps;
+    - sub-pixel positions;
+    - bay height or ground mismatches;
+    - tile repeat seams;
+    - layer footprint mismatches;
+    - room-boundary joins;
+    - z-fights.
+  - The issue list and crop sheet go to the lead before any fix.
+  - Fix order: layout code, then PNG edge cleanup. Regenerate only with the lead's OK.
+  - Evidence goes to `production/qa/evidence/slice-seam-sweep/`.
+  - Owns `slice_builder.gd`, `props/kit_*.gd`, `sky_backdrop.gd`, `flicker_sprite.gd`, the room scripts' art lines, and the kit assets.
+- **enemy-body-block** (`local_4160044a-be53-4878-a862-ad045c8086b3`, "敌人实体碰撞 + 房间内持续追击"):
+  - Process: `/quick-design`, then a proposed edit to `design/gdd/enemies.md` core rules, then implementation.
+  - Tests go in `game/tests/enemy_body_checks.gd`; the route playthrough may need encounter tuning.
+  - Evidence goes to `production/qa/evidence/enemy-body-blocking/`.
+  - Owns `game/enemies/**`, the body/collision parts of `player.gd`, and `slice_world.gd`.
+- **shot-reaction** (`local_3246092f-dc1d-43b7-911d-235f72dd6596`, "炮弹受击动画与交互"):
+  - Process: `/quick-design`, a sprite-gen sample shown to the lead, the look locked, then export and sync, then integration.
+  - Tests go in `game/tests/shot_reaction_checks.gd`; evidence goes to `production/qa/evidence/elias-shot-reaction/`.
+  - Owns `assets/characters/elias_final/**`, `game/assets/characters/elias/**`, `elias_visual.gd` and `core/feel/**`.
+- Findings on 10-28 (code as of adcb120):
+  - The kit gap check (`compose_frame.py` `gaps()`) covers lookdev frames only. The game had no seam audit.
+  - Hounds and variants use `collision_layer = 1 << 4` with a world-only mask, and the player's mask is `1 << current_layer`. So they pass through Elias.
+  - The Bulwark (`collision_layer = 1 << layer_id`) is already solid.
+  - A hound loses Elias at `lose_range` 620 and returns to GUARD.
+  - A `Slug` hit calls only `take_damage` and `queue_free()`, with no FX. During the 0.8 s post-hit i-frames, the rest of the volley vanishes silently.
+  - The generic `hurt` clip is 14 ticks with a 0.18 s lock (`cancel_from` 11) and 180 px/s knockback.
+- **Lead rules, 10-28 (enemy bodies):**
+  - Elias cannot pass through any enemy. He gets past only when it is knocked down or defeated, or by a layer switch.
+  - He can jump over an enemy but cannot stand on its head; landing on top slides him off.
+  - The slide does NOT pass through: its i-frames still protect, but the body stops.
+  - The hound pin keeps its visual overlap, and the two separate at once after `pin_break`.
+  - Enemies don't overlap each other.
+  - Undefeated enemies never give up the chase inside their room. While Elias is in Memory they hold his last position, and they resume when he returns.
+  - Enemies never leave their room. Dormant hounds still need waking, and the Gun's keep-range and the Bulwark's slow turn are unchanged.
+- **Lead rule, 10-28 (shell hit):**
+  - New ground and air hit-reaction clips at 120 px, made with sprite-gen from the hurt drawings.
+  - Impact burst, hit-stop, knockback and shake.
+  - Graze spark for shells that land during i-frames.
+- Open questions for the lead:
+  - Which enemy states count as "knocked down" (passable): stagger, thrown, dormant, or only dead and overload?
+  - Switching back into Present onto an enemy: refuse with the outline, or shove the enemy?
+- Nothing committed. Uncommitted at the start of this session: the session-log files, `active.md` (+27 lines from an earlier session), the untracked `production/qa/`, and `game/tests/_probe_tmp.gd.uid`.
+
+## 2026-10-28 — hound interaction pass (side session; nothing committed)
+- Audit of every hound type x every move, both directions: production/qa/hound-interaction-matrix-2026-10-28.md (page https://claude.ai/artifact/FG4q2ZYz9vmwrqx4uhXP4V). Spec design/quick-specs/hound-interaction-pass-2026-10-28.md; GDD enemies.md C1-3, C2 hound death, C2 Arc updated.
+- Built G1-G12 (lead: P1+P2, P3 as recommended; G13 corpse stays pass-through). New Elias clip `shocked` (final_shock/, c3 = c1 poses on magenta, legs locked, 3 codex gens). Air strike = one air_slash with its own window; dormant hounds bounce strikes; blasts knock down.
+- Tests: hound_interaction_checks 43 (26 failed on pre-change code) + 8 suites green. Evidence: one windowed launch, production/qa/evidence/hound-interactions/ (31). Hand-over: side-session-notes hound-interactions-handover-2026-10-28.md.
+- Open: G14 plunge and pulse are not moves in the game yet (separate task). Body crackle and vent steam read thin in dark rooms (tunable).
+
+## 2026-11-02 — tidy-up, playtest launcher, push to GitHub (lead: "整理好，发送到github，写一个试玩godot文件，bug未修复的先滞留")
+- The 10-28 sessions all finished: seam sweep, enemy bodies + chase, shot reaction, hound interaction pass, and plunge + pulse (that last one was started by the hound session).
+- Commits on `jlv`:
+  - `30d9a6d` fix(env), seam sweep;
+  - `5807f76` feat(art), Elias shot_hit / shot_hit_air / shocked;
+  - `36d6fb9` feat(combat), bodies, chase, shots, interactions, plunge, pulse;
+  - plus a chore commit with the launcher, README, known issues and this state.
+- QA evidence goes to Git LFS (`.gitattributes`):
+  - committed, per the lead: slice-seam-sweep, enemy-body-blocking, hound-interactions, plunge-pulse;
+  - older rounds stay local only, listed in `.git/info/exclude`.
+- Playtest launcher `启动试玩.cmd` (CRLF):
+  - finds Godot via `GODOT`, then the portable `output/tools/godot-4.7.2`, then PATH;
+  - runs `--import` on the first run;
+  - `启动试玩.cmd r3` starts at a room (`--start= --skip-intro`).
+  - Dry-run checked, and a headless boot check passed with 0 script errors. Never launched windowed.
+  - `game/README.md` rewritten as the playtest guide: launch, controls, rooms, rules.
+- Headless suites on 11-02: 27/29 pass. `foreground_freight_checks` (2/9 fail) and `foreground_motion_checks` (hangs) fail the same way on a clean adcb120 copy, so they predate this work.
+- Held bugs: `production/qa/known-issues-2026-11-02.md`:
+  1. hit-stop `time_scale 0` NaN on moving floors;
+  2. R2 hint "slide through the pounce" is stale;
+  3. 7-20 px sprite overlap at contact, `body_ratio` undecided;
+  4. no shot-reaction window evidence yet;
+  5. kit previews show the old hatch;
+  6–7. the two v0.28 foreground suites.
+- `origin/demo` (jlv's tracking branch) is behind; this push goes to `origin/jlv` (PR #1).

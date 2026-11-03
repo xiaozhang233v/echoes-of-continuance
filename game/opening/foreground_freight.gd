@@ -1,88 +1,78 @@
 extends Node2D
-## A near-side logistics lane: artwork only, separate from the boardable TR-02 shuttle.
+## One exterior conveyor in front of the observation glass, separate from TR-02.
+const Structure = preload("res://opening/structural_art.gd")
 const Layout = preload("res://opening/facility_layout.gd")
-const START := 1260.0
-const END := 2860.0
+const PROPS = preload("res://assets/environment/facility-v7/props-v027.png")
+const SOURCE := Rect2(1046,744,460,169)
 const WIDTH := 176.0
-const SPEED := 200.0
+const START := Layout.LAB_FRONTAGE.position.x - WIDTH*2
+const END := Layout.LAB_FRONTAGE.end.x + WIDTH*2
 const PERIOD := END - START + WIDTH
-const BASE_Y := 657.0
+const SPEED := 200.0
+const BASE_Y := 684.0
 var world: Node2D
 var travel := 0.0
 
+func _ready() -> void:
+    z_as_relative = false
+    z_index = 10
+    texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+
 func _process(delta: float) -> void:
-	if world.current_layer == 1: travel += SPEED * delta
-	queue_redraw()
+    # The legacy foreground parent has parallax. Cancel it: this belt belongs to the building.
+    position = -get_parent().position
+    if world.current_layer == 1: travel += SPEED * delta
+    queue_redraw()
 
 func current_positions() -> PackedFloat32Array:
-	var positions := PackedFloat32Array()
-	for i in 3: positions.append(START - WIDTH + fposmod(-travel + i * PERIOD / 3.0,PERIOD))
-	return positions
+    var positions := PackedFloat32Array()
+    for i in 7: positions.append(START-WIDTH+fposmod(-travel+i*PERIOD/7.0,PERIOD))
+    return positions
 
 func _draw() -> void:
-	if not is_instance_valid(world): return
-	var memory: bool = world.current_layer == 1
-	if memory:
-		rail(START,END,true)
-		for x in current_positions(): cargo(Vector2(x,BASE_Y),true)
-	else:
-		# The foreground rails break above the same damaged building bays.
-		var left := START
-		for bay in Layout.FLOOR_BAYS:
-			var gap_start: float = to_local(Vector2(bay.rect.position.x,0)).x
-			var gap_end: float = to_local(Vector2(bay.rect.end.x,0)).x
-			if gap_end <= START or gap_start >= END: continue
-			rail(left,minf(gap_start - 10,END),false)
-			left = maxf(left,gap_end + 10)
-		rail(left,END,false)
-		cargo(Vector2(1950,BASE_Y + 4),false)
-	# These opaque machine housings cover the complete sprite at each recycle position.
-	housing(START - WIDTH,"< OUT",memory)
-	housing(END,"FEED",memory)
+    if not is_instance_valid(world): return
+    var memory: bool = world.current_layer == 1
+    var left := Layout.LAB_FRONTAGE.position.x
+    var right := Layout.LAB_FRONTAGE.end.x
+    draw_rect(Rect2(left,640,right-left,BASE_Y-640),Color("1b252c") if memory else Color("10191f"))
+    rail(left,right,memory)
+    if memory:
+        for x in current_positions(): cargo(Vector2(x,BASE_Y),true)
+    else:
+        cargo(Vector2(1950,BASE_Y),false)
 
 func rail(left: float, right: float, memory: bool) -> void:
-	if right <= left: return
-	var steel := Color("294b56") if memory else Color("534e40")
-	draw_rect(Rect2(left,BASE_Y + 15,right - left,12),steel.darkened(0.35))
-	draw_rect(Rect2(left,BASE_Y + 15,right - left,3),steel.lightened(0.35))
-	for x in range(int(left + 14),int(right - 8),96):
-		draw_rect(Rect2(x,BASE_Y + 19,8,25),steel)
-		draw_rect(Rect2(x - 6,BASE_Y + 39,20,4),steel.darkened(0.1))
+    var steel := Color("394851") if memory else Color("222b31")
+    var edge := Color("788891") if memory else Color("49565e")
+    draw_rect(Rect2(left,BASE_Y,right-left,34),steel.darkened(0.30))
+    draw_rect(Rect2(left,BASE_Y,right-left,9),Color("1c2931") if memory else Color("11191f"))
+    draw_line(Vector2(left,BASE_Y),Vector2(right,BASE_Y),edge,2,true)
+    draw_line(Vector2(left,BASE_Y+12),Vector2(right,BASE_Y+12),steel.lightened(0.18),2,true)
+    var offset := fposmod(travel,188) if memory else 0.0
+    var roller_source := Rect2(1036,705,475,22)
+    for x in range(int(left)-188,int(right)+188,188):
+        var whole := Rect2(float(x)-offset,BASE_Y,188,8)
+        var part := whole.intersection(Rect2(left,BASE_Y,right-left,8))
+        if not part.has_area(): continue
+        var source := Rect2(roller_source.position+(part.position-whole.position)/whole.size*roller_source.size,part.size/whole.size*roller_source.size)
+        draw_texture_rect_region(Structure.ATLAS,part,source,Color(0.85,0.90,0.95) if memory else Color(0.47,0.51,0.55))
+    for x in range(int(left),int(right),188):
+        var full := Rect2(x,BASE_Y+8,188,28)
+        var part := full.intersection(Rect2(left,BASE_Y+8,right-left,28))
+        var face_source := Rect2(1036,730,475,85)
+        var source := Rect2(face_source.position+(part.position-full.position)/full.size*face_source.size,part.size/full.size*face_source.size)
+        draw_texture_rect_region(Structure.ATLAS,part,source,Color(0.68,0.74,0.79) if memory else Color(0.33,0.39,0.43))
+    if not memory:
+        for x in [320,1525,2510,3380]:
+            draw_rect(Rect2(x,BASE_Y,42,10),Color("0b131a"))
+            draw_polyline(PackedVector2Array([Vector2(x,BASE_Y+12),Vector2(x+23,BASE_Y+19),Vector2(x+51,BASE_Y+14)]),edge.darkened(0.3),2,true)
 
 func cargo(at: Vector2, memory: bool) -> void:
-	draw_set_transform(at)
-	var metal := Color("315868") if memory else Color("685b46")
-	var trim := Color("829b95") if memory else Color("a3906c")
-	var accent := Color("ceae65") if memory else Color("826444")
-	var dark := Color("152e37") if memory else Color("302f27")
-	for x in [22,150]:
-		draw_circle(Vector2(x,11),4,dark)
-		draw_circle(Vector2(x,11),2,trim)
-		if memory: draw_line(Vector2(x,11),Vector2(x,11) + Vector2.from_angle(-travel / 4.0) * 3,trim,1)
-	draw_rect(Rect2(0,0,WIDTH,8),metal.darkened(0.3))
-	draw_rect(Rect2(0,0,WIDTH,3),trim)
-	# Loaded, low cargo silhouettes sit below the playable floor edge at y610.
-	draw_colored_polygon(PackedVector2Array([Vector2(20,-39),Vector2(30,-45),Vector2(148,-45),Vector2(138,-39)]),metal.lightened(0.22))
-	draw_rect(Rect2(20,-39,118,39),metal)
-	draw_colored_polygon(PackedVector2Array([Vector2(138,-39),Vector2(148,-45),Vector2(148,-6),Vector2(138,0)]),dark)
-	for x in [30,58,87,117]: draw_rect(Rect2(x,-32,3,24),metal.lightened(0.22))
-	draw_rect(Rect2(24,-9,110,5),accent)
-	draw_rect(Rect2(67,-31,35,16),dark)
-	draw_string(ThemeDB.fallback_font,Vector2(72,-19),"FRT",HORIZONTAL_ALIGNMENT_LEFT,-1,10,trim)
-	if memory:
-		draw_colored_polygon(PackedVector2Array([Vector2(171,3),Vector2(159,3),Vector2(159,1),Vector2(153,4),Vector2(159,7),Vector2(159,5),Vector2(171,5)]),accent)
-	else:
-		draw_polyline(PackedVector2Array([Vector2(41,-38),Vector2(60,-22),Vector2(48,-2)]),dark,3)
-		for x in [30,74,124]: draw_rect(Rect2(x,-22 + int(x) % 14,12,3),trim.darkened(0.3))
-	draw_set_transform(Vector2.ZERO)
-
-func housing(x: float, caption: String, memory: bool) -> void:
-	var face := Color("233d46") if memory else Color("4b493c")
-	var trim := Color("567a83") if memory else Color("8e7d60")
-	draw_rect(Rect2(x,BASE_Y - 53,WIDTH,88),face)
-	draw_rect(Rect2(x,BASE_Y - 53,WIDTH,7),trim)
-	for edge_x in [x,x + WIDTH - 7]: draw_rect(Rect2(edge_x,BASE_Y - 46,7,73),face.lightened(0.18))
-	draw_rect(Rect2(x + 18,BASE_Y - 32,139,25),face.darkened(0.25))
-	draw_string(ThemeDB.fallback_font,Vector2(x + 27,BASE_Y - 15),"FRT-01 / " + caption,HORIZONTAL_ALIGNMENT_LEFT,-1,10,trim.lightened(0.32))
-	for rib in 9: draw_rect(Rect2(x + 15 + rib * 17,BASE_Y + 6,8,17),face.darkened(0.25))
-	draw_rect(Rect2(x + WIDTH - 18,BASE_Y - 44,6,4),Color("7de0c6") if memory else Color("6c5841"))
+    var full := Rect2(at+Vector2(12,-56),Vector2(152,56))
+    var visible := full.intersection(Rect2(Layout.LAB_FRONTAGE.position.x,610,Layout.LAB_FRONTAGE.size.x,120))
+    if not visible.has_area(): return
+    # Source-region clipping makes entry/exit continuous. Wrap positions lie outside the facade.
+    var ratio := SOURCE.size/full.size
+    var source := Rect2(SOURCE.position+(visible.position-full.position)*ratio,visible.size*ratio)
+    draw_texture_rect_region(PROPS,visible,source,Color.WHITE if memory else Color(0.31,0.35,0.38))

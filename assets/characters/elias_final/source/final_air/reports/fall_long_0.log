@@ -1,0 +1,80 @@
+[gen] 2 reference image(s) attached — using chroma keying instead of codex's native alpha (native output with refs is unstable, 2026-09-08); added a magenta key background line to the prompt; a result that already has a transparent background keeps its own alpha. Pass --alpha-mode native to force it.
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Draw this same character (identical design, outfit, colours, proportions and art style as the references) in a new full-body pose: a long fall from a great height.\nBody upright and leaning back slightly. Both arms raised out to the sides and a little upward for balance, hands open. Knees bent and drawn up a little, feet together below the hips, ready to absorb a hard landing. The beige scarf tail is blown straight upward and back by the rushing air; the short hair is pushed up. The Arc Cutter tool stays mounted on his back. Nothing cropped.\n\nSeen from the exact side, facing right.\n\nThe subject must be facing right (toward the right edge of the image), regardless of the reference image's orientation. Preserve the subject's design.\n\nThe entire background is one perfectly flat, uniform pure magenta chroma-key fill (#FF00FF) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\elias_final\\source\\final_air\\raw\\fall_long_0.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\elias_final\\source\\final_air\\raw\\fall_long_0.png.raw.png",
+  "raw_bytes": 1516184,
+  "elapsed_seconds": 68.354,
+  "model": null,
+  "session_id": "01a13b93-8ec4-7a92-b5cc-ad005e0dfc70",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\elias_final\\source\\v2_stowed\\frames\\jump\\frame-3.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\elias_final\\design\\identity\\key_A_cut.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "magenta"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\elias_final\\source\\final_air\\raw\\fall_long_0.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1024x1536",
+    "key": "magenta",
+    "keyed_pixels": 1310115,
+    "fringe_pixels": 129,
+    "cleaned_transparent_rgb_pixels": 3874,
+    "alpha_zero_pct": 83.29,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\elias_final\\source\\final_air\\raw\\fall_long_0.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1024x1536",
+    "key": "magenta",
+    "keyed_pixels": 1310115,
+    "fringe_pixels": 129,
+    "cleaned_transparent_rgb_pixels": 3874,
+    "alpha_zero_pct": 83.29,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false,
+    "facing": {
+      "transport": "codex-exec",
+      "auth_source": "codex-login",
+      "direction": "right",
+      "confidence": 0.99,
+      "confidence_source": "model-self-report",
+      "model": null,
+      "requested": "right",
+      "fix": "none",
+      "action": "none",
+      "final_direction": "right",
+      "final_direction_source": "observation",
+      "reason": "already-matched"
+    },
+    "view": {
+      "direction": "side",
+      "facing": "right",
+      "handed": []
+    }
+  },
+  "provider_resolved_from": "explicit",
+  "report": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\elias_final\\source\\final_air\\reports\\fall_long_0.json"
+}

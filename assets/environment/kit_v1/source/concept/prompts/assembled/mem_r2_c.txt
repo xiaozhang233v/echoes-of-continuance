@@ -1,0 +1,38 @@
+Image 1 is a screenshot from our 2D side-view pixel-art game. It shows a ruined corridor of a research facility in the present day. The character standing in it, Elias, is 120 game pixels tall, and every game pixel is shown as a 1.5 x 1.5 block.
+
+Repaint image 1 as the SAME corridor on its last ordinary working day, before the disaster. The two images are a before/after pair: the player switches between them while standing on the same spot, so every structure must line up exactly with image 1.
+
+KEEP EXACTLY, at the same position, size and outline as in image 1:
+- the camera, the framing and the floor line;
+- every wall bay, column, joint strip, ceiling beam, upper wall band, vent grille, cable run, pipe, lamp and window frame;
+- the solid near-black areas above the ceiling and below the floor;
+- the character Elias, unchanged, in the same place.
+
+CHANGE ONLY THE STATE (the place is intact, clean and in use):
+- every hole, crack and broken pane becomes the intact wall panel or window that the surrounding frame belongs to;
+- remove every vine, moss patch, root, weed, puddle, dirt streak, stain, rubble pile, hanging loose cable and fallen part;
+- lamps and tube lights are switched on and steady.
+
+RENDERING:
+- the same semi-realistic pixel art as the character and as image 1: hard pixel edges, square 1.5 px pixel blocks, a limited palette with ramps of 3 to 5 tones per material, hand-placed highlights and dark accents;
+- no smooth gradients, no blur, no soft airbrush, no painterly brushwork, no anti-aliasing, no flat vector fills, no glossy 3D render;
+- realistic materials: painted concrete panels with faint scuffs and wear at kick height, brushed-steel columns with bolt heads, rubber-sealed glass with a few crisp diagonal reflection lines, small stencilled serial numbers and small rectangular warning labels;
+- NO logos, NO circles, NO rings, NO round emblems or round lights on doors, walls or columns;
+- real contact shadows and ambient occlusion: darker under ledges, inside recesses, behind pipes and along the line where wall meets floor;
+- each tube light lights a pool on the wall right below it, and the wall falls back to normal room light between lights.
+
+LIGHT MUST NEVER BLUR OR WASH OUT ANYTHING:
+- no fog, no haze, no mist, no light beams, no god rays, no bloom, no glow overlay, no dust in the air;
+- every structure, including the far city seen through the windows, stays sharp and readable with full contrast, the same as the walls next to the character.
+
+Do not add any text, UI, HUD, caption or border. Output one landscape 16:9 image of the whole scene.
+
+THIS SPOT (R2, research corridor):
+- the big ragged hole in the upper wall band, left of centre, is a large intact observation window that fills the same rectangular opening between the same two columns, with the same sill line;
+- the round hole in the lower wall behind the character is an intact rectangular window, the same width and height as the hole, set in the same wall bay, looking out at the city;
+- the two shattered windows in the lower wall (far left and right of centre) are intact windows into tidy lab rooms with desks and monitors behind clean glass;
+- the broken windows of the upper band are intact small clerestory windows;
+- the two lockers at the far left stay, closed and undamaged;
+- the hanging black cable, the fallen vent cover on the right and the broken crate at the lower right are gone; the vent there is in its frame.
+
+PALETTE (look C, end of day shift): neutral grey and white surfaces like a real lab, lit from inside by slightly warm white tube lights (about 3500 K, soft cream, never orange or amber), while cool blue daylight comes in through the windows. Warm light inside and cool light outside meet on the walls, both subtle. Shadows are neutral dark grey. Small cyan indicator lights only on door controls, terminals and junction boxes.

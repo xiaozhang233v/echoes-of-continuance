@@ -1,0 +1,1 @@
+Image 2 shows two finished bays of this same wall next to the same character, at the same pixel size: the new piece must match them exactly - the same height relative to the character, the same pilasters at both edges, the same ceiling beam on top, the same skirting band at the bottom, the same materials, palette and pixel size - with only the content changed as described.

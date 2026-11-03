@@ -196,8 +196,8 @@ func set_status(health: int, _layer_id: int, cooldown_ratio: float) -> void:
 		health_pips[i].color = PAPER if i < health else Color("2a4046")
 	cooldown_ring.readiness = 1.0 - clampf(cooldown_ratio,0,1)
 
-func set_prompt(value: String) -> void:
-	prompt_label.text = "[ E ]   " + value if not value.is_empty() else ""
+func set_prompt(value: String, interaction: bool = true) -> void:
+	prompt_label.text = (("[ E ]   " if interaction else "") + value) if not value.is_empty() else ""
 
 func set_objective(key: String) -> void:
 	set_objectives([tr(key)])

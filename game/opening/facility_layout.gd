@@ -1,6 +1,18 @@
 extends RefCounted
 ## Architectural coordinates are shared by both eras and never follow parallax.
-const HULL := Rect2(-100,-400,5500,1600)
+const LAB_FRONTAGE := Rect2(-500,152,4160,478)
+const GLASS_BAY_WIDTH := 520.0
+# Side elevation: lower run, turning landing, return run and upper landing.
+const STAIR_RUNS := [Vector4(3145,610,3523,440),Vector4(3523,440,3145,270)]
+const STAIR_LANDINGS := [Rect2(3523,440,100,11),Rect2(3000,270,145,11)]
+const WARD_POD_CENTRES := [-2150.0,-1800.0,-1450.0,-1100.0]
+const START_X := -2400.0
+const WARD_END := -800.0
+const WING_END := 850.0
+const POD_POSITION := Vector2(-2150,610)
+const LOG_POSITION := Vector2(-1970,580)
+const ANCHOR_POSITION := Vector2(-90,580)
+const HULL := Rect2(-2500,-400,7900,1600)
 const OUTSIDE := Rect2(4970,174,216,182)
 # Permanent structural bays. Damage changes their covers, never moves the opening.
 const FLOOR_BAYS := [
@@ -21,8 +33,8 @@ const EAST_FALL := [Vector2(4520,430),Vector2(4660,398),Vector2(4674,413),Vector
 const CARRIER_FALL := [Vector2(1310,610),Vector2(1406,582),Vector2(1410,595),Vector2(1314,623)]
 const HATCH_FALL := [Vector2(2420,610),Vector2(2486,678),Vector2(2476,688),Vector2(2420,626)]
 const ROOMS := [
-	{"left":0.0,"right":410.0,"name":"ROOM_WARD"},
-	{"left":410.0,"right":850.0,"name":"ROOM_LAB"},
+	{"left":START_X,"right":WARD_END,"name":"ROOM_WARD"},
+	{"left":WARD_END,"right":WING_END,"name":"ROOM_LAB"},
 	{"left":850.0,"right":1260.0,"name":"ROOM_TRANSFER"},
 	{"left":1260.0,"right":2320.0,"name":"ROOM_INTERNAL"},
 	{"left":2320.0,"right":3095.0,"name":"ROOM_SERVICE"},
@@ -30,8 +42,6 @@ const ROOMS := [
 	{"left":4900.0,"right":5200.0,"name":"ROOM_OUTER"}
 ]
 const RECESSES := [
-	{"rect":Rect2(60,245,292,182),"kind":&"medical"},
-	{"rect":Rect2(454,259,322,187),"kind":&"lab"},
 	{"rect":Rect2(1302,248,390,220),"kind":&"staff"},
 	{"rect":Rect2(1740,262,200,191),"kind":&"power"},
 	{"rect":Rect2(2808,259,180,190),"kind":&"duct"},

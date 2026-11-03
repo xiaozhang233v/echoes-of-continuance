@@ -1,0 +1,21 @@
+# Memory twins for the Memory target frame (1 candidate each; approval gate before the rest)
+mem_wall_bay_plain_a_1|0_common_memory.txt,mem_bay_bg.txt,mem_bay_plain.txt|refs/twin_bay_plain_a.png
+mem_wall_bay_plain_b_1|0_common_memory.txt,mem_bay_bg.txt,mem_bay_plain.txt|refs/twin_bay_plain_b.png
+mem_wall_bay_window_a_1|0_common_memory.txt,mem_bay_bg.txt,mem_bay_window.txt|refs/twin_bay_window_a.png
+mem_wall_bay_door_a_1|0_common_memory.txt,mem_bay_bg.txt,mem_bay_door.txt|refs/twin_bay_door_a.png
+mem_wall_bay_breach_a_1|0_common_memory.txt,mem_bay_bg.txt,mem_bay_breach.txt|refs/twin_bay_breach_a.png
+mem_wall_upper_band_a_1|0_common_memory.txt,mem_upper_band.txt|refs/twin_upper_band_a.png
+mem_wall_upper_band_b_1|0_common_memory.txt,mem_upper_band.txt|refs/twin_upper_band_b.png
+mem_wall_upper_breach_a_1|0_common_memory.txt,mem_upper_breach.txt|refs/twin_upper_breach_a.png
+mem_wall_upper_breach_b_1|0_common_memory.txt,mem_upper_breach.txt|refs/twin_upper_breach_b.png
+mem_ceiling_slab_a_1|0_common_memory.txt,mem_ceiling.txt|refs/twin_ceiling_slab_a.png
+mem_floor_slab_a_1|0_common_memory.txt,mem_floor.txt|refs/twin_floor_slab_a.png
+mem_column_a_1|0_common_memory.txt,mem_column.txt|refs/twin_column_a.png
+mem_girders_a_1|0_common_memory.txt,mem_girders.txt|refs/twin_girders_a.png
+mem_props_floor_a_1|0_common_memory.txt,mem_props_floor.txt|refs/twin_props_floor_a.png
+mem_props_wall_a_1|0_common_memory.txt,mem_props_wall.txt|refs/twin_props_wall_a.png
+mem_far_a_1|0_common_memory.txt,mem_far_towers.txt|refs/twin_far_a.png
+mem_far_b_1|0_common_memory.txt,mem_far_towers.txt|refs/twin_far_b.png
+mem_far_c_1|0_common_memory.txt,mem_far_city.txt|refs/twin_far_c.png
+mem_mid_a_1|0_common_memory.txt,mem_mid_ruins.txt|refs/twin_mid_a.png
+mem_mid_b_1|0_common_memory.txt,mem_mid_ruins.txt|refs/twin_mid_b.png

@@ -74,7 +74,7 @@ func test_defense_priority() -> void:
 	await frames(2)
 	check(world.player.action_state() == &"dodge","dodge wins over same-frame push")
 	await reset_world()
-	world.player.position = Vector2(535,585)
+	world.player.position = Vector2(world.Layout.ANCHOR_POSITION.x,585)
 	await frames(3)
 	tap(KEY_SHIFT)
 	tap(KEY_K)

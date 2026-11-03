@@ -9,13 +9,15 @@ jump_takeoff, jump_rise, ...). For each clip this writes:
   vfx/vfx_elias_pulse_bolt.png      the pulse bolt as a projectile
   manifest.json                     ticks (60 Hz), root motion, phases, events, canvas sizes and pivots
 Run from this folder after build_all.py --pixel and register.py:  python export_godot.py <out dir>
+ELIAS_BH=120 (pix_rows.py) exports the same clips at 120 art px for the 1280x720 world canvas (1 art px = 1 canvas px):
+same drawings and ticks, every art-px length, speed and height x 120/88. Unset, it is the 88 set (displayed x2).
 """
 import json, os, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
-import build_all as B, actions as AC0
+import build_all as B, actions as AC0, pix_rows as PR
 SET = B.SET                                  # ELIAS_SET=v7: 24-drawing run + cross-row in-betweens (actions_v7.py)
 if SET in ('v7', 'v8', 'v9', 'v10'):
     import actions_v7 as AC
@@ -23,9 +25,12 @@ elif SET == 'final':                           # v6 look, 48-drawing run + in-be
     import actions_final as AC
 else:
     AC = AC0
+RETIME = SET == 'final' and os.environ.get('ELIAS_RETIME', 'on') != 'off'   # 2026-10-14 timing (retime_final.py)
+if RETIME:
+    import retime_final as RT
 from build_all import WHITE, CYAN, GROUND
 
-STAGE_W, X0 = 2400, 600                       # wide stage, fixed camera: effects stay in world space
+STAGE_W, X0 = PR.sci(2400), PR.sci(600)       # wide stage, fixed camera: effects stay in world space
 TAIL_CAP = 40                                 # ticks a fading effect may outlive its clip
 PHASE = {'prep': 'startup', 'act': 'active', 'rec': 'recovery', 'hold': 'hold', 'move': 'move', '': 'move'}
 
@@ -40,20 +45,15 @@ def muzzle():
         k = ctx['tick'] - state['t0']
         if k >= 4: return False
         x0, y = state['P'][0] - ctx['cam'], state['P'][1]
-        for i in range(-4 + k, 5 - k):
-            B.put(layer, x0 + 3 + i, y, WHITE); B.put(layer, x0 + 3, y + i, CYAN if abs(i) > 1 else WHITE)
+        AC0.muzzle_cross(layer, x0, y, k)
     f.persist = True
     return f
 
 
 def bolt_frame():
     """One frame of the pulse bolt (head + dashed trail), pivot at the head centre."""
-    layer = Image.new('RGBA', (32, 8)); bx, y = 26, 3
-    for i in range(1, 9): B.put(layer, bx - 4 - i * 2, y + (i % 2), AC0.CYAN_D)
-    for dx in range(-4, 5):
-        for dy in (-2, -1, 0, 1, 2):
-            if abs(dy) == 2 and abs(dx) > 2: continue
-            B.put(layer, bx + dx, y + dy, WHITE if (abs(dx) < 3 and abs(dy) < 1) else CYAN)
+    layer = Image.new('RGBA', (PR.sci(32), PR.sci(8))); bx, y = PR.sci(26), PR.sci(3)
+    AC0.bolt_at(layer, bx, y)
     return layer, (bx, y)
 
 
@@ -108,7 +108,7 @@ def clip_spec():
         ('idle', 'idle', 'idle_b00', 0, 12, True, None, '待机（收刀），12 张呼吸循环'),
         ('idle_armed', 'armed_idle', 'armed_b00', 0, 12, True, 'stow', '持武待机；攻击后最多停 90 tick 再收刀'),
         ('run_start', 'run', 'run_start_0', 0, 3, False, 'run', '起跑'),
-        ('run', 'run', 'run16_0', 1, 16, True, None, '奔跑循环 16 张，540 px/s'),
+        ('run', 'run', 'run16_0', 1, 16, True, None, f'奔跑循环 16 张，{speed_note(540)}'),
         ('run_stop', 'run', 'run_stop_0', 0, 4, False, 'idle', '刹停'),
         ('turn', 'turn', 'turn_0', 0, 2, False, 'run', '转身：播完后把角色翻转朝向，再播 run'),
         ('crouch_enter', 'crouch', 'crouch_0', 0, 1, False, 'crouch', '下蹲'),
@@ -130,7 +130,7 @@ def clip_spec():
         ('stow', 'combo', 'stow_0', 0, 5, False, 'idle', '收刀'),
         ('air_slash', 'air_slash', 'air_slash_0', 0, 4, False, 'jump_fall', '空中斩'),
         ('plunge_start', 'plunge', 'plunge_0', 0, 1, False, 'plunge_fall', '下砸起势'),
-        ('plunge_fall', 'plunge', 'plunge_1', 0, 1, True, None, '下砸直落，1500 px/s'),
+        ('plunge_fall', 'plunge', 'plunge_1', 0, 1, True, None, f'下砸直落，{speed_note(1500)}'),
         ('plunge_land', 'plunge', 'plunge_2', 0, 4, False, 'idle', '下砸冲击与起身'),
         ('push', 'push', 'push_0', 0, 4, False, 'idle', '护腕推'),
         ('pulse', 'pulse', 'pulse_0', 0, 5, False, 'idle', '护腕脉冲；fire 事件生成光弹'),
@@ -139,7 +139,22 @@ def clip_spec():
         ('interact_enter', 'interact', 'interact_0', 0, 1, False, 'interact', '抬起护腕'),
         ('interact', 'interact', 'interact_1', 0, 2, True, None, '读取终端循环'),
         ('interact_exit', 'interact', 'interact_0', 1, 1, False, 'idle', '放下护腕'),
-    ]
+    ] + ([] if PR.SC == 1 else [                         # 2026-10-27 reactions, drawn for the 120 px set only
+        ('pinned', 'pin', 'pinned_0', 0, 2, True, None, '被巡犬扑倒压住（循环）；按 K 接 pin_break'),
+        ('pin_break', 'pin', 'pinned_2', 0, 3, False, 'idle', '护腕把压在身上的敌人推开，然后起身'),
+        ('deflect', 'deflect', 'hurt_1', 0, 2, False, 'idle_armed', '砍在重装犬的盾上被弹开：不掉血、不闪白'),
+        ('knockdown', 'knockdown', 'hurt_0', 0, 6, False, 'idle', '被重装犬盾撞飞：闪白、后退、跪地、起身，全程无敌'),
+    ]) + [c for c in SHOT_CLIPS if PR.SC != 1 and (HERE / 'final_shot' / 'rows' / 'frames' / c[0]).exists()] \
+       + [c for c in SHOCK_CLIPS if PR.SC != 1 and (HERE / 'final_shock' / 'rows' / 'frames' / 'shocked').exists()]
+
+
+SHOT_CLIPS = [                                           # 2026-10-28 shot reaction, 120 px set only (rows in final_shot/)
+    ('shot_hit', 'shot', 'shot_hit_0', 0, 4, False, 'idle', '炮犬子弹打中（地面）：闪白、上身后折、踉跄、稳住；击退来自根运动'),
+    ('shot_hit_air', 'shot_air', 'shot_hit_air_0', 0, 4, False, 'jump_fall', '炮犬子弹打中（空中）：闪白、后仰、回正；击退由物理给出'),
+]
+SHOCK_CLIPS = [                                          # 2026-10-28 Arc paralysis, 120 px set only (row in final_shock/)
+    ('shocked', 'shock', 'shocked_0', 0, 13, False, 'idle', '电弧犬放电或电弧区麻痹：闪白、触电一挺、僵直颤抖、松开；cancel_from 前不能操作'),
+]
 
 
 V7_SPANS = {  # clip -> (action, first key, its occurrence, last key); in-betweens fall inside the span that owns them
@@ -215,9 +230,14 @@ def final_spec(acts):
     out = []
     for name, act, key, occ, n, loop, nxt, note in spec:
         j0, n2 = res[name]; st = acts[act]['steps']; k0 = st[j0]['key']; occ2 = sum(1 for x in st[:j0] if x['key'] == k0)
-        if name == 'run': note = '奔跑循环 48 张（每张 1 tick），540 px/s'
+        if name == 'run': note = f'奔跑循环 48 张（每张 1 tick），{speed_note(540)}'
         out.append((name, act, k0, occ2, n2, loop, nxt, note))
     return out
+
+
+def speed_note(v):
+    """A speed in a clip note: v px/s at 88; at another height the scaled vx and its canvas px/s."""
+    return f'{v} px/s' if PR.SC == 1 else f'vx {round(PR.sc(v), 2)}（画布 {round(PR.sc(v) / 2, 1)} px/s）'
 
 
 def find(steps, key, occ):
@@ -229,6 +249,26 @@ def strip(frames, size):
     sheet = Image.new('RGBA', (size[0] * len(frames), size[1]))
     for i, f in enumerate(frames): sheet.paste(f, (i * size[0], 0))
     return sheet
+
+
+def for_world_canvas(m):
+    """Manifest fields of a set exported at another body height (ELIAS_BH) for the 1280x720 world canvas."""
+    r = lambda v: round(PR.sc(v), 2)
+    m['display_scale'] = 1
+    m['units']['vx'] = (f'art px/s x 2: the unit of the 88 set (screen px/s at display_scale 2), scaled by {B.BH}/88; '
+                        'on the world canvas canvas px/s = vx / 2, and a frame moves vx / 120 art px per tick')
+    m['units']['physics_reference'] = 'speeds and gravity in the vx unit (2 x art px/s, 2 x art px/s^2); *_art_px in art px'
+    m['physics_reference'].update(run_speed=r(AC0.RUN_V), jump_apex_art_px=r(AC0.G_RISE), double_jump_extra_art_px=r(53),
+                                  fall_gravity_screen_px_s2=r(AC0.G_FALL), plunge_fall_speed=r(1500), pulse_bolt_speed=r(1200))
+    out = {}
+    for k, v in m.items():
+        out[k] = v
+        if k == 'display_scale':
+            out['world_canvas'] = dict(size=[1280, 720], art_px_per_canvas_px=1, note='node scale 1; the lead\'s 2026-10-26 look-dev pass')
+            out['scaled_from'] = dict(art_height_px=88, factor=round(PR.SC, 4),
+                                      note='the 88 set re-sampled from the same high-res drawings: same drawings, clips and ticks; '
+                                           'every art-px length, height and speed x factor. ELIAS_BH unset rebuilds the 88 set.')
+    return out
 
 
 def main(out):
@@ -249,6 +289,8 @@ def main(out):
     boxes = [(c['left'], c['top'], c['left'] + c['im'].width, c['top']) for _, a, idx, *_ in clips for c in (rendered[a][1][i] for i in idx)]
     half = int(np.ceil(max(max(-b[0], b[2]) for b in boxes))) + 2
     up = int(np.ceil(max(-b[1] for b in boxes))) + 2; down = 2
+    if RETIME:                                             # jump_fall_long stands its tall pose on the canvas bottom (88: it just fits)
+        up = max(up, RT.air_drawing(RT.FALL_LONG[0]).height - down)
     CW, CH = 2 * half, up + down; PIV = (half, up)
     manifest = dict(
         character='elias', exported=__import__('datetime').date.today().isoformat(), set=SET, source='assets/characters/elias_final/source (sprite-gen rows -> build_all.py -> export_godot.py)',
@@ -259,6 +301,8 @@ def main(out):
         physics_reference=dict(run_speed=AC0.RUN_V, jump_apex_art_px=AC0.G_RISE, double_jump_extra_art_px=53, fall_gravity_screen_px_s2=AC0.G_FALL,
                                plunge_fall_speed=1500, pulse_bolt_speed=1200, armed_idle_max_ticks=90),
         clips={}, projectiles={})
+    if PR.SC != 1:
+        manifest = for_world_canvas(manifest)
     report = []
     for name, act, idx, loop, nxt, note in clips:
         sim, chars, fxd = rendered[act]; steps = acts[act]['steps']
@@ -269,8 +313,10 @@ def main(out):
             canvas.alpha_composite(c['im'], (int(round(PIV[0] + c['left'])), int(round(PIV[1] + c['top']))))
             frames.append(canvas)
             st = steps[i]; s = sim[i]
-            meta.append(dict(ticks=st['t'], phase=PHASE.get(st.get('label', ''), 'move'), vx=list(st.get('vx', (0, 0))),
+            vx = list(st.get('vx', (0, 0))) if PR.SC == 1 else [round(v, 2) for v in st.get('vx', (0, 0))]
+            meta.append(dict(ticks=st['t'], phase=PHASE.get(st.get('label', ''), 'move'), vx=vx,
                              dx=round(s['dx'], 2), y_ref=round(s['y'], 1), drawing=st['key']))
+        if RETIME: RT.add_air_frames(name, frames, meta)
         sheet = f'sprites/char_elias_{name}.png'; strip(frames, (CW, CH)).save(out / sheet, optimize=True)
         events = []
         for j, i in enumerate(idx):
@@ -283,11 +329,13 @@ def main(out):
                 events.append(dict(type='hit' if act == 'plunge' else 'land_impact', tick=tick, ticks=st['t'], point=[0, 0]))
             if any(n.startswith('muzzle') for n in names):
                 tx, ty = B.tip_of(c['im'], 'right')
-                events.append(dict(type='fire', tick=tick, projectile='pulse_bolt', point=[round(c['left'] + tx + 6, 1), round(c['top'] + ty, 1)]))
+                events.append(dict(type='fire', tick=tick, projectile='pulse_bolt', point=[round(c['left'] + tx + PR.sc(6), 1), round(c['top'] + ty, 1)]))
             if st.get('shake'): events.append(dict(type='camera_shake', tick=tick, amount=st['shake']))
             if st.get('flash'): events.append(dict(type='flash_white', tick=tick, ticks=st['t']))
             if name == 'slide' and st.get('label') == 'act': events.append(dict(type='iframes', tick=tick, ticks=st['t']))
             if name == 'run' and st['key'] in ('run16_0', 'run16_8', 'run24_0', 'run24_12', 'run48_0', 'run48_24'): events.append(dict(type='footstep', tick=tick))
+        if name == 'knockdown':                                # untouchable while thrown and getting up
+            events.append(dict(type='iframes', tick=0, ticks=int(sum(steps[i]['t'] for i in idx))))
         clip = dict(sheet=sheet, frame_size=[CW, CH], frames=meta, ticks=int(sum(m['ticks'] for m in meta)), loop=loop, next=nxt, note=note,
                     hold_last=(name == 'death'), events=events)
         # ---- effects spawned inside this clip, node-relative, until they fade (capped)
@@ -322,11 +370,27 @@ def main(out):
                     fr.append(canvas)
                 path = f'vfx/vfx_elias_{name}_{which}.png'; strip(fr, (VW, VH)).save(out / path, optimize=True)
                 clip['vfx'][which] = path
+        if RETIME:
+            RT.apply(name, clip); RT.add_glints(out, name, clip, frames, PIV)
         manifest['clips'][name] = clip
         report.append(f"{name:17s} {len(meta):2d} frames {clip['ticks']:4d} ticks  vfx {clip.get('vfx', {}).get('frame_size', '-')}")
+    if RETIME:
+        RT.add_fall_long(out, manifest, (CW, CH), strip)
+        report.append(f"{'jump_fall_long':17s}  2 frames    6 ticks  vfx -")
+        manifest['retime'] = RT.SPEC
+        manifest['physics_reference']['heavy_land_drop_body_heights'] = RT.HEAVY_LAND_DROP
+        manifest['units']['cancel_from'] = 'first tick at which move/jump/dodge may interrupt the clip; null: it cannot be'
+        manifest['units']['chain_from'] = 'attacks: tick at which a buffered next attack starts; input buffered from chain_input_from'
     bolt, piv = bolt_frame(); bolt.save(out / 'vfx' / 'vfx_elias_pulse_bolt.png')
     manifest['projectiles']['pulse_bolt'] = dict(sheet='vfx/vfx_elias_pulse_bolt.png', frame_size=list(bolt.size), pivot=list(piv),
-                                                 speed=1200, lifetime_ticks=30, note='screen px/s; spawned by the pulse clip fire event')
+                                                 speed=1200 if PR.SC == 1 else round(PR.sc(1200), 2), lifetime_ticks=30,
+                                                 note='screen px/s; spawned by the pulse clip fire event' if PR.SC == 1 else
+                                                 'same unit as vx (canvas px/s = speed / 2); spawned by the pulse clip fire event')
+    if any(c[0] == 'shot_hit' for c in clips):           # 2026-10-28: the burst where a Gun shell hits (shot_fx.py), played by the game
+        import shot_fx as SFX
+        SFX.strip(SFX.hot_frames()).save(out / 'vfx' / 'vfx_elias_shot_impact.png', optimize=True)
+        SFX.strip(SFX.smoke_frames()).save(out / 'vfx' / 'vfx_elias_shot_impact_smoke.png', optimize=True)
+        manifest['vfx'] = SFX.entries()
     (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding='utf-8')
     print('character canvas', (CW, CH), 'pivot', PIV); print('\n'.join(report))
 

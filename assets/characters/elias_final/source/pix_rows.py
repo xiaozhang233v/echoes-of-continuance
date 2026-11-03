@@ -1,10 +1,10 @@
-"""Pixelate the sprite-gen attack rows at Elias's 88-art-px scale and lay them out on Dead Cells timing.
+"""Pixelate the sprite-gen attack rows at Elias's 88-art-px scale (ELIAS_BH for another height) and lay them out on Dead Cells timing.
 
 One row scale per state (median of key-A head matches over its frames), area downsample,
 one palette over every attack frame, cyan lock, 1-px outline. Frames stay as sprite-gen
 extracted them (feet on the cell's bottom line, foot-centroid aligned).
 """
-import json, numpy as np
+import json, os, numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -12,7 +12,26 @@ from skimage.feature import match_template
 
 HERE = Path(__file__).parent
 KEY_A = Path(__file__).parent.parent / 'design' / 'identity' / 'key_A_cut.png'
-K = 1306 / 86
+# ELIAS_BH: Elias's body height in art px. 88 is the 2026-10-08 set (displayed x2); the lead chose 120 on 2026-10-26
+# (1280x720 world canvas, 1 art px = 1 canvas px). Only the pixel density changes: the same drawings are sampled more
+# finely, and every length the pipeline draws or measures in art px is scaled by BH / 88. At 88 nothing is touched,
+# so the 88 set rebuilds bit for bit.
+BH = int(os.environ.get('ELIAS_BH', '88'))
+SC = 1 if BH == 88 else BH / 88
+SUFFIX = '' if BH == 88 else f'_bh{BH}'                 # build folders of other heights: out_final_bh120/ ...
+K = 1306 / 86 if BH == 88 else 1306 / 86 * 88 / BH      # source px per art px of the key-A head scale
+
+
+def sc(v):
+    """An art-px length (or speed, or height) at this body height; v itself at 88."""
+    return v if SC == 1 else v * SC
+
+
+def sci(v):
+    """sc() for counts and integer lengths."""
+    return v if SC == 1 else int(round(v * SC))
+
+
 OUTLINE = (24, 22, 21); CYAN = (120, 236, 255)
 ROWS = {'draw_slash': 'run_draw', 'slash2': 'run_attacks', 'thrust3': 'run_attacks',
         'air_slash': 'run_attacks', 'plunge': 'run_attacks'}

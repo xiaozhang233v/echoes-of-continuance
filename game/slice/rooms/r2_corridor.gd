@@ -1,0 +1,99 @@
+extends SliceRoom
+## R2 Research corridor: C1 vent ambush (level doc C1). Mid-corridor the
+## wall vent bursts, a Patrol Hound drops in with sparks and the camera
+## shakes while Elias briefly cannot move. First tell: a short Shift hint.
+## A pin shows "K"; the first kill warns to back off from the overload.
+## Flat floor, 4 EH clear on each side, no fall risk. Present only.
+
+const HOUND := preload("res://enemies/hound/hound.tscn")
+const SCOUT := preload("res://enemies/variants/scout.tscn")
+## A Scout waits at the far end: fragile, quick, throws smoke (lead
+## 2026-10-27: variants into the slice; placement proposed, not in the doc).
+const SCOUT_X := 3720.0
+const VENT_X := 2900.0
+const AMBUSH_X := 2560.0
+const LOCK_SECONDS := 0.8
+const BREACH_X := 2200.0
+
+var hound: PatrolHound
+var scout: HoundVariant
+var vent_intact: Node2D
+var vent_burst: Node2D
+var sprung := false
+var _lock := 0.0
+var _hinted_tell := false
+var _hinted_pin := false
+var _hinted_blast := false
+
+
+func build() -> void:
+	var ceiling := ground - SliceLayout.ROOM_HEIGHT
+	b.wall(x0, x1, ground, ["wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_plain_a.png", "wall_bay_breach_a.png", "wall_bay_window_b.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_window_a.png"], ceiling, true, true, [BREACH_X])
+	b.shaft(BREACH_X + 80, ground - 380, 440)
+	b.floor_run(x0, x1, ground)
+	vent_intact = b.piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.PRESENT, 0)
+	vent_burst = b.piece("prop_vent_burst_a.png", Vector2(VENT_X, ground - 230), "bc", SliceBuilder.PRESENT, 0)
+	vent_burst.visible = false
+	b.piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.MEMORY, 0)
+	for x in [x0 + 300, x1 - 500]:
+		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.PRESENT, true)
+		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.MEMORY, true)
+	b.piece("prop_lockers_a.png", Vector2(x0 + 260, ground), "bl", SliceBuilder.BOTH, -2)
+	b.piece("prop_crate_a.png", Vector2(x0 + 1200, ground), "bl", SliceBuilder.PRESENT, -2)
+	b.piece("prop_moss_mound_a.png", Vector2(x1 - 520, ground), "bl", SliceBuilder.PRESENT, -2)
+	b.piece("prop_vines_a.png", Vector2(x0 + 1700, ceiling + 10), "tl", SliceBuilder.PRESENT, -1)
+	b.piece("fg_cables_a.png", Vector2(x0 + 900, ceiling - 30), "tl", SliceBuilder.PRESENT, 30)
+	partition(x1, ground, ceiling)
+	b.piece("prop_blast_door_open_b.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
+	trigger(Rect2(AMBUSH_X, ground - 300, 40, 300), _spring, 1, true)
+	scout = enemy(SCOUT, Vector2(SCOUT_X, ground - 40), &"c1")
+	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r2_entry", Vector2(x0 + 140, ground - 60)), 3, true)
+
+
+func entered() -> void:
+	if sprung: world.enter_encounter(&"c1")
+	world.hud.hint = ""
+
+
+func _spring(_zone: SliceTrigger) -> void:
+	if sprung:
+		return
+	sprung = true
+	world.enter_encounter(&"c1")
+	vent_intact.visible = false
+	vent_burst.visible = true
+	hound = enemy(HOUND, Vector2(VENT_X, ground - 230), &"c1")
+	hound.home = Vector2(VENT_X, ground - 40)
+	hound.velocity = Vector2(-120, -120)
+	world.fx.sparks(Vector2(VENT_X, ground - 210), Vector2(-1, 0.4), 1.4)
+	world.fx.debris(Vector2(VENT_X, ground - 210), Vector2(-1, 0.2), 1.0)
+	b.piece("prop_grille_a.png", Vector2(VENT_X - 120, ground), "bl", SliceBuilder.PRESENT, -1)
+	world.shake(0.35)
+	world.player.controls_enabled = false
+	_lock = LOCK_SECONDS
+
+
+func _physics_process(delta: float) -> void:
+	if world == null or not sprung:
+		return
+	if _lock > 0.0:
+		_lock -= delta
+		if _lock <= 0.0:
+			world.player.controls_enabled = true
+	if not is_instance_valid(hound):
+		return
+	var state := hound.action_state()
+	if state == &"tell" and not _hinted_tell:
+		_hinted_tell = true
+		world.hud.show_message("Shift  slide through the pounce", 1.6)
+	elif state == &"pin" and not _hinted_pin:
+		_hinted_pin = true
+		world.hud.show_message("K  shake it off", 2.0)
+	elif state == &"dead" and not _hinted_blast:
+		_hinted_blast = true
+		world.hud.show_message("It's overloading — back off", 2.4)
+
+
+func on_respawn(_checkpoint: StringName) -> void:
+	_lock = 0.0
+	world.player.controls_enabled = true
