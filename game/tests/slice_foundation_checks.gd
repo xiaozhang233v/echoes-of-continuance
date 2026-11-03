@@ -220,5 +220,6 @@ func test_layer_switch_voids_tell() -> void:
 	await until(func() -> bool: return hound.action_state() == &"tell")
 	check(world.try_switch_layer(), "Elias can switch during a tell")
 	await frames(2)
-	check(hound.action_state() == &"guard" and not hound.visible, "switching voids the tell and hides the Present hound")
+	# Quick spec 2026-10-28: a voided tell turns into a search, not a guard.
+	check(hound.action_state() == &"search" and not hound.visible, "switching voids the tell and hides the Present hound")
 	check(world.melee_slot == null, "the voided tell releases the melee slot")

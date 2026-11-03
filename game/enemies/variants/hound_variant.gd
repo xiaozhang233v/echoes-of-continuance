@@ -13,12 +13,18 @@ extends CharacterBody2D
 ##   leaves a 5 s arc field that hurts and paralyses Elias and other enemies.
 ## - Gun: ranged only, never touches; keeps its distance and walks back;
 ##   plants (the tell), fires a volley of shells on the clip's fire events
-##   (walls stop them, the slide's protection passes); the reload's
-##   weak_point window takes hits without hurt or knockback. No melee slot.
+##   (walls stop them, the slide's protection passes, every other shell of
+##   the volley hits Elias: shot reaction spec 2026-10-28); the reload's
+##   weak_point window takes hits without hurt or knockback; volleys are at
+##   least gun_volley_gap apart. No melee slot.
 ## Distances are authored for [member reference_art_height] (65 px set).
+## Bodies and the hunt (quick spec 2026-10-28): solid like every enemy
+## (EnemyBody); once it has seen Elias it hunts him through its room; while
+## he is in Memory or out of the room it searches where he was last (the
+## Gun holds its ground facing there).
 
 enum Kind { SCOUT, ARC, GUN }
-enum State { GUARD, CHASE, TELL, ATTACK, RECOVER, RETREAT, HURT, STAGGER, DEAD, GONE, THROW }
+enum State { GUARD, CHASE, TELL, ATTACK, RECOVER, RETREAT, HURT, STAGGER, DEAD, GONE, THROW, SEARCH }
 
 const MANIFESTS := ["res://assets/characters/scout/manifest.json", "res://assets/characters/arc/manifest.json", "res://assets/characters/gun/manifest.json"]
 const TELL_CLIP: Array[StringName] = [&"bite_tell", &"charge", &"plant"]
@@ -37,7 +43,6 @@ const RECOVER_CLIP: Array[StringName] = [&"retreat", &"recover", &"reload"]
 @export var run_speed_by_kind := PackedFloat32Array([300.0, 210.0, 150.0])
 @export var detect_range := 640.0
 @export var detect_height := 160.0
-@export var lose_range := 900.0
 ## Close enough that the lunge meets Elias inside the bite's hit ticks.
 @export var scout_bite_range := 100.0
 @export var scout_lunge_speed := 520.0
@@ -57,11 +62,44 @@ const RECOVER_CLIP: Array[StringName] = [&"retreat", &"recover", &"reload"]
 @export var gun_min_distance := 360.0
 @export var gun_max_distance := 640.0
 @export var slug_speed := 520.0
+## Shot reaction (design/quick-specs/elias-shot-reaction-2026-10-28.md):
+## seconds from a volley's last shell to the next volley's first; after the
+## reload the Gun aims in place until its plant can end on time.
+@export var gun_volley_gap := 2.5
+## Hit-stop ticks when a shell hits Elias: the volley's first hit, then each
+## later one (the volley keeps hitting through his post-hit protection).
+@export var shell_hit_stop_ticks := 6
+@export var shell_follow_hit_stop_ticks := 3
+@export var shell_trauma := 0.45
+## Spark of a shell stopped by protection from something else (knockdown,
+## respawn, another enemy's hit): it bursts on him without damage.
+@export var shell_blocked_spark := 0.35
+## Quick spec hound-interaction-pass-2026-10-28: hit-stop of a Scout bite
+## (G4), hit-stop and shake of an Arc discharge that paralyses Elias (G1),
+## the spark of a bite stopped by his protection from another hit (G4), and
+## the flash of a push that meets the reload window and does not move it (G10).
+@export var bite_hit_stop_ticks := 3
+@export var paralyse_hit_stop_ticks := 4
+@export var paralyse_trauma := 0.3
+@export var blocked_spark := 0.35
+@export var brace_flash := 0.4
 @export var damage := 1
 @export var gravity := 2400.0
 @export var hurt_knockback := 160.0
 @export var stagger_seconds := 0.3
 @export var stagger_speed := 240.0
+@export_group("Body and hunt")
+## Room x range it never leaves; zero takes the world's room around home.
+@export var chase_span := Vector2.ZERO
+## Searching: prowl this far either side of where it stops (canvas px). The
+## variants have no prowl clip, so they wait in place by default.
+@export var prowl_radius := 0.0
+## Closer than this to the last known position counts as there (canvas px).
+@export var search_arrive := 8.0
+## Stops this short of another enemy's body instead of running into it.
+@export var queue_gap := 10.0
+## Sideways speed off a head it landed on (canvas px/s).
+@export var head_slide_speed := 360.0
 
 var world: Node
 var visual: ClipPlayer
@@ -81,6 +119,17 @@ var _hit_done := false
 var _reach := 0.0
 var _bolts: Array[PackedVector2Array] = []
 var _rng := RandomNumberGenerator.new()
+## Gun: seconds since its last shell left, and the current volley's shared
+## hit count (its first hit stops longer than the rest).
+var _since_volley := INF
+var _volley := {}
+## Where Elias was last seen in its room (x); a search goes there.
+var last_known_x := 0.0
+## Room x range (unshrunk), resolved on the first physics step.
+var room_span := Vector2.ZERO
+var _search_arrived := false
+var _prowl_center := 0.0
+var _prowl_dir := 1
 
 
 func _ready() -> void:
@@ -106,8 +155,7 @@ func _ready() -> void:
 	box.size = body_size
 	shape.shape = box
 	add_child(shape)
-	collision_layer = 1 << 4
-	collision_mask = 1 << layer_id
+	EnemyBody.make_solid(self, layer_id)
 	_light = PointLight2D.new()
 	_light.texture = preload("res://core/feel/light_radial.tres")
 	_light.color = Color("e8a23a")
@@ -137,26 +185,39 @@ func _physics_process(delta: float) -> void:
 	if manifest == null or world == null or state == State.GONE:
 		return
 	state_time += delta
+	_since_volley += delta
 	refresh_visibility()
 	var player: EchoPlayer = world.player
+	if room_span == Vector2.ZERO:
+		room_span = EnemyBody.room(world, home, chase_span)
+	EnemyBody.sync_mask(self, layer_id, world.current_layer == layer_id)
 	var valid := _target_valid(player)
+	# Hunting: Elias in the Present and in its room; it always knows where.
+	var reach := _in_reach(player)
+	if reach:
+		last_known_x = player.global_position.x
 	var dx: float = player.global_position.x - global_position.x if valid else 0.0
 	var speed := scaled(run_speed_by_kind[kind])
 	match state:
 		State.GUARD:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
-			if _can_see(player, scaled(detect_range)):
+			if reach and _can_see(player, scaled(detect_range)):
 				_set_state(State.CHASE)
 		State.CHASE:
-			if not _can_see(player, scaled(lose_range)):
-				_set_state(State.GUARD)
+			if not reach:
+				_search()
 			else:
 				_face(player.global_position.x)
 				_chase(player, dx, speed, delta)
+		State.SEARCH:
+			if reach:
+				_set_state(State.CHASE)
+			else:
+				_prowl(speed)
 		State.TELL, State.THROW:
 			velocity.x = 0
 			if not valid:
-				_set_state(State.GUARD)
+				_search()
 		State.ATTACK:
 			_attack(player)
 		State.RECOVER:
@@ -174,9 +235,14 @@ func _physics_process(delta: float) -> void:
 	if position.y > world.kill_y:
 		_despawn()
 		return
+	var off := EnemyBody.head_side(self)
+	if off != 0:
+		velocity.x = off * head_slide_speed
 	velocity.y += gravity * delta
 	move_and_slide()
-	if state == State.CHASE:
+	EnemyBody.after_move(self, player, hurtbox())
+	EnemyBody.keep_in(self, _span())
+	if state in [State.CHASE, State.SEARCH]:
 		_play_locomotion()
 	_update_light()
 	visual.facing = facing
@@ -186,6 +252,56 @@ func _physics_process(delta: float) -> void:
 
 func _target_valid(player: EchoPlayer) -> bool:
 	return is_instance_valid(player) and player.health > 0 and world.current_layer == layer_id
+
+
+## Elias can be hunted: alive, in its layer and inside its room.
+func _in_reach(player: EchoPlayer) -> bool:
+	return _target_valid(player) and player.global_position.x >= room_span.x and player.global_position.x <= room_span.y
+
+
+## Where its centre may go: the room shrunk by half its width.
+func _span() -> Vector2:
+	return Vector2(room_span.x + body_size.x / 2.0, room_span.y - body_size.x / 2.0)
+
+
+## Free to take a step in [param direction]: floor, no enemy body right
+## there, still inside the room.
+func _can_step(direction: int) -> bool:
+	var next := global_position.x + direction * 4.0
+	return _floor_ahead(direction) and not EnemyBody.enemy_ahead(self, direction, queue_gap) and next >= _span().x and next <= _span().y
+
+
+## Elias left its reach: the attack in progress is void, it goes searching
+## where he was last (spec C2).
+func _search() -> void:
+	_search_arrived = false
+	_set_state(State.SEARCH)
+
+
+## Runs to the last known position (inside the room) and waits or prowls
+## there; the Gun holds its ground facing it (its keep-range rule stands).
+func _prowl(speed: float) -> void:
+	var span := _span()
+	var goal := clampf(last_known_x, span.x, span.y)
+	if kind == Kind.GUN:
+		_face(goal)
+		velocity.x = 0.0
+		return
+	if not _search_arrived:
+		var dir := 1 if goal > global_position.x else -1
+		if absf(goal - global_position.x) <= search_arrive or not _can_step(dir):
+			_search_arrived = true
+			_prowl_center = global_position.x
+			_prowl_dir = dir
+		else:
+			facing = dir
+			velocity.x = dir * speed
+			return
+	var step := EnemyBody.prowl_direction(global_position.x, _prowl_center, prowl_radius, _prowl_dir, _can_step)
+	if step != 0:
+		_prowl_dir = step
+		facing = step
+	velocity.x = step * speed * 0.5
 
 
 func _can_see(player: EchoPlayer, reach: float) -> bool:
@@ -215,27 +331,35 @@ func _chase(player: EchoPlayer, dx: float, speed: float, delta: float) -> void:
 			if _smoke_timer >= scout_smoke_interval and gap < scaled(detect_range) * 0.8 and is_on_floor():
 				_smoke_timer = 0.0
 				_set_state(State.THROW)
-			elif gap <= scaled(scout_bite_range) and is_on_floor() and world.claim_melee_slot(self):
-				holding_slot = true
-				_set_state(State.TELL)
+			elif gap <= scaled(scout_bite_range) and is_on_floor():
+				_take_slot_or_hold()
 			else:
-				velocity.x = facing * speed if _floor_ahead(facing) else 0.0
+				velocity.x = facing * speed if _can_step(facing) else 0.0
 		Kind.ARC:
-			if gap <= scaled(arc_range) and is_on_floor() and world.claim_melee_slot(self):
-				holding_slot = true
-				_set_state(State.TELL)
+			if gap <= scaled(arc_range) and is_on_floor():
+				_take_slot_or_hold()
 			else:
-				velocity.x = facing * speed if _floor_ahead(facing) else 0.0
+				velocity.x = facing * speed if _can_step(facing) else 0.0
 		Kind.GUN:
 			# Ranged: keep between min and max distance; no melee slot (rule 10).
 			if gap < scaled(gun_min_distance):
-				velocity.x = -facing * speed if _floor_ahead(-facing) else 0.0
+				velocity.x = -facing * speed if _can_step(-facing) else 0.0
 			elif gap > scaled(gun_max_distance):
-				velocity.x = facing * speed if _floor_ahead(facing) else 0.0
+				velocity.x = facing * speed if _can_step(facing) else 0.0
 			else:
 				velocity.x = 0.0
-				if is_on_floor() and world.has_clear_line(global_position, player.global_position, layer_id):
+				if is_on_floor() and volley_ready() and world.has_clear_line(global_position, player.global_position, layer_id):
 					_set_state(State.TELL)
+
+
+## In range: tell if the melee slot is free, else hold here (bodies are
+## solid: it waits its turn instead of pressing into Elias, B8).
+func _take_slot_or_hold() -> void:
+	if world.claim_melee_slot(self):
+		holding_slot = true
+		_set_state(State.TELL)
+	else:
+		velocity.x = 0.0
 
 
 ## Run, walk or walk back with the body's motion; idle when standing.
@@ -254,8 +378,15 @@ func _attack(player: EchoPlayer) -> void:
 			if not _hit_done and visual.event_active(&"hit") and _target_valid(player) and hurtbox().grow(6).intersects(player.hurt_rect()):
 				_hit_done = true
 				if not player.dodge_guarded():
+					var before := player.health
 					player.take_damage(damage, global_position)
-					world.impact(player.global_position, Vector2(facing, -0.2), 0.4)
+					if player.health < before:
+						world.impact(player.global_position, Vector2(facing, -0.2), 0.4)
+						world.fx.hit_stop(bite_hit_stop_ticks)
+					else:
+						# Stopped by protection from another hit: a small spark
+						# on him, no shake (G4).
+						world.fx.sparks(_contact_on(player), Vector2(-facing, -0.6), blocked_spark)
 		Kind.ARC:
 			velocity.x = 0
 			var hit := manifest.first_event(&"discharge", &"hit")
@@ -270,14 +401,23 @@ func _attack(player: EchoPlayer) -> void:
 			velocity.x = 0
 
 
+## Point on Elias's body edge that faces this hound, at mid height.
+func _contact_on(player: EchoPlayer) -> Vector2:
+	var body := player.hurt_rect()
+	return Vector2(body.position.x if global_position.x < body.get_center().x else body.end.x, body.get_center().y)
+
+
 ## Hurts and paralyses Elias within [param radius] (and, for the death
-## field, other enemies).
+## field, other enemies). Paralysed he plays shocked with arcs on his body
+## (quick spec hound-interaction-pass G1).
 func _discharge(at: Vector2, radius: float, only_player: bool) -> void:
 	var player: EchoPlayer = world.player
 	if _target_valid(player) and player.hurt_rect().grow(radius).has_point(at):
 		if not player.dodge_guarded() and player.invulnerability <= 0.0:
-			player.take_damage(damage, at)
-			player.hurt_remaining = maxf(player.hurt_remaining, paralyse_seconds)
+			if player.paralyse(damage, at, paralyse_seconds):
+				world.fx.hit_stop(paralyse_hit_stop_ticks)
+				world.shake(paralyse_trauma)
+				world.fx.crackle(player, player.body_size, player.paralysis_left(paralyse_seconds))
 	if not only_player:
 		for enemy in world.enemies:
 			if enemy != self and is_instance_valid(enemy) and enemy.is_hittable() and enemy.hurtbox().grow(radius).has_point(at):
@@ -300,8 +440,22 @@ func _fire(event: Dictionary) -> void:
 	slug.damage = damage
 	slug.art = manifest.raw.get("projectiles", {}).get("shell", {})
 	slug.base_dir = manifest.base_path
+	slug.volley = _volley
+	slug.hit_stop_ticks = shell_hit_stop_ticks
+	slug.follow_hit_stop_ticks = shell_follow_hit_stop_ticks
+	slug.trauma = shell_trauma
+	slug.blocked_spark = shell_blocked_spark
 	world.add_child(slug)
 	world.fx.flash_light(muzzle, Color("e8a23a"), 0.8, 0.06, 0.3)
+	_since_volley = 0.0
+
+
+## True once a new plant would fire its first shell at least
+## [member gun_volley_gap] after the last volley's last shell.
+func volley_ready() -> bool:
+	var plant := manifest.clip(TELL_CLIP[Kind.GUN]) if manifest.has_clip(TELL_CLIP[Kind.GUN]) else {}
+	var plant_seconds := float(plant.get("ticks", 0)) / manifest.tick_rate
+	return _since_volley + plant_seconds >= gun_volley_gap
 
 
 ## The smoke canister, lobbed toward Elias; it bursts where it lands.
@@ -333,12 +487,13 @@ func _set_state(next: State) -> void:
 	match next:
 		State.GUARD:
 			visual.play(&"idle")
-		State.CHASE:
+		State.CHASE, State.SEARCH:
 			_play_locomotion()
 		State.TELL:
 			visual.play(TELL_CLIP[kind], true)
 		State.ATTACK:
 			_hit_done = false
+			_volley = {"hits": 0}
 			if kind == Kind.SCOUT:
 				velocity.x = facing * scaled(scout_lunge_speed)
 			visual.play(ATTACK_CLIP[kind], true)
@@ -387,6 +542,10 @@ func _on_clip_finished(clip: StringName) -> void:
 		_set_state(State.CHASE)
 	elif clip == &"hurt" and state == State.HURT:
 		_set_state(State.CHASE)
+	elif clip == &"hurt" and state == State.STAGGER:
+		# No stagger clip: hold the hurt's last frame until the stagger ends (G9).
+		visual.play_at(&"hurt", manifest.clip(&"hurt").ticks - 1)
+		visual.finished = true
 
 
 func _update_light() -> void:
@@ -465,18 +624,23 @@ func take_hit(amount: int, from: Vector2) -> bool:
 	return true
 
 
-## Push: a stagger; the Scout breaks (rule 7 exception).
-func stagger(from: Vector2) -> void:
+## Push: a stagger; the Scout breaks (rule 7 exception). Returns what the
+## push did: &"stagger" (a broken Scout too: its health is 0), &"brace" in
+## the reload window, where it does not move and only flashes (G10), or
+## &"" when it cannot be pushed.
+func stagger(from: Vector2) -> StringName:
 	if not is_hittable():
-		return
+		return &""
 	if kind == Kind.SCOUT:
 		take_hit(1, from)
-		return
+		return &"stagger"
 	if weak_point_open():
-		return
+		visual.flash_white(brace_flash)
+		return &"brace"
 	var away := signf(global_position.x - from.x)
 	_set_state(State.STAGGER)
 	velocity = Vector2((away if away != 0 else -facing) * scaled(stagger_speed), -scaled(65.0))
+	return &"stagger"
 
 
 func _die() -> void:
@@ -494,7 +658,7 @@ func _despawn() -> void:
 
 
 func action_state() -> StringName:
-	return [&"guard", &"chase", &"tell", &"attack", &"recover", &"retreat", &"hurt", &"stagger", &"dead", &"gone", &"throw"][state]
+	return [&"guard", &"chase", &"tell", &"attack", &"recover", &"retreat", &"hurt", &"stagger", &"dead", &"gone", &"throw", &"search"][state]
 
 
 func reset_enemy() -> void:
@@ -507,9 +671,12 @@ func reset_enemy() -> void:
 	facing = -1
 	position = home
 	velocity = Vector2.ZERO
-	collision_layer = 1 << 4
-	collision_mask = 1 << layer_id
+	EnemyBody.make_solid(self, layer_id)
+	if is_instance_valid(world.player):
+		EnemyBody.unghost(self, world.player)
+	_search_arrived = false
 	_smoke_timer = 0.0
+	_since_volley = INF
 	_bolts.clear()
 	show()
 	visual.play(&"idle", true)
@@ -532,7 +699,8 @@ static func projectile_sprite(art: Dictionary, base_dir: String) -> Sprite2D:
 
 
 ## A shell from the Gun's launcher (manifest art, nose first): walls stop
-## it, the slide's protection passes through it.
+## it, the slide's protection passes through it, anything else stops it on
+## Elias (EchoPlayer.shot_hit: a hit bursts, other protection sparks).
 class Slug extends Node2D:
 	var velocity := Vector2.ZERO
 	var world: Node
@@ -541,6 +709,12 @@ class Slug extends Node2D:
 	var life := 2.0
 	var art: Dictionary = {}
 	var base_dir := ""
+	## The volley's shared hit count ({"hits": n}); its first hit stops longer.
+	var volley := {}
+	var hit_stop_ticks := 6
+	var follow_hit_stop_ticks := 3
+	var trauma := 0.45
+	var blocked_spark := 0.35
 
 	func _ready() -> void:
 		var unshaded := CanvasItemMaterial.new()
@@ -564,9 +738,24 @@ class Slug extends Node2D:
 			return
 		global_position += step
 		var player: EchoPlayer = world.player
-		if player.health > 0 and player.hurt_rect().has_point(global_position):
-			if not player.dodge_guarded():
-				player.take_damage(damage, global_position - velocity.normalized() * 20.0)
+		var body := player.hurt_rect()
+		if player.health <= 0 or not body.has_point(global_position):
+			return
+		# Shot reaction spec: only the slide passes; otherwise the shell
+		# stops on him, on the body's edge it came through.
+		var at := Vector2(body.end.x if velocity.x < 0.0 else body.position.x, global_position.y)
+		match player.shot_hit(damage, velocity):
+			EchoPlayer.Shot.HIT:
+				var effects: Dictionary = player.visual.manifest.effects if player.visual and player.visual.manifest else {}
+				world.fx.shot_burst(at, -velocity, effects)
+				var first: bool = int(volley.get("hits", 0)) == 0
+				volley["hits"] = int(volley.get("hits", 0)) + 1
+				world.fx.hit_stop(hit_stop_ticks if first else follow_hit_stop_ticks)
+				if world.has_method("shake"):
+					world.shake(trauma)
+				queue_free()
+			EchoPlayer.Shot.BLOCK:
+				world.fx.sparks(at, Vector2(-signf(velocity.x), -0.6), blocked_spark)
 				queue_free()
 
 

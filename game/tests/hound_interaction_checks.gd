@@ -1,0 +1,470 @@
+extends SceneTree
+## Hound interactions in both directions (quick spec
+## design/quick-specs/hound-interaction-pass-2026-10-28.md; matrix
+## production/qa/hound-interaction-matrix-2026-10-28.md). One check per
+## matrix cell the pass touched, labelled with the cell and its gap.
+## Headless, in the sandbox room.
+##   godot --headless --path game -s res://tests/hound_interaction_checks.gd
+const SCOUT := "res://enemies/variants/scout.tscn"
+const ARC := "res://enemies/variants/arc.tscn"
+const GUN := "res://enemies/variants/gun.tscn"
+const BULWARK := "res://enemies/bulwark/bulwark.tscn"
+const FLOOR_Y := 600.0
+
+var failures: Array[String] = []
+var checks := 0
+var world: SliceWorld
+var fx: RecordingFx
+
+
+## FeelFx that records what was asked of it (hit-stop is off in tests).
+class RecordingFx extends FeelFx:
+	var calls: Array[String] = []
+
+	func hit_stop(ticks: int) -> void:
+		calls.append("hit_stop %d" % ticks)
+
+	func sparks(at: Vector2, direction: Vector2, strength: float = 1.0) -> void:
+		calls.append("sparks %.2f" % strength)
+		super(at, direction, strength)
+
+	func dust(at: Vector2, strength: float = 1.0) -> void:
+		calls.append("dust %.2f" % strength)
+		super(at, strength)
+
+	func debris(at: Vector2, direction: Vector2, strength: float = 1.0) -> void:
+		calls.append("debris %.2f" % strength)
+		super(at, direction, strength)
+
+	func steam(at: Vector2, direction: Vector2, strength: float = 1.0) -> void:
+		calls.append("steam")
+		super(at, direction, strength)
+
+	func crackle(target: Node2D, size: Vector2, seconds: float) -> void:
+		calls.append("crackle")
+		super(target, size, seconds)
+
+
+func _initialize() -> void:
+	call_deferred("run")
+
+
+func check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok:
+		failures.append(label)
+		print("FAIL: " + label)
+
+
+func frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func until(condition: Callable, limit: int = 900) -> int:
+	for i in limit:
+		if condition.call():
+			return i
+		await physics_frame
+	return -1
+
+
+func called(entry: String) -> bool:
+	return fx.calls.has(entry)
+
+
+## The sandbox with its patrol hounds parked and a recording FeelFx, Elias
+## standing at [param x].
+func load_world(x: float) -> void:
+	if is_instance_valid(world):
+		world.queue_free()
+		await frames(2)
+	for action in ["move_left", "move_right", "jump", "attack", "dodge", "push", "switch_layer", "interact"]:
+		if InputMap.has_action(action): Input.action_release(action)
+	world = load("res://slice/sandbox.tscn").instantiate()
+	world.testing = true
+	root.add_child(world)
+	await frames(2)
+	fx = RecordingFx.new()
+	fx.name = "RecordingFx"
+	fx.hit_stop_enabled = false
+	fx.z_index = 20
+	world.fx.queue_free()
+	world.add_child(fx)
+	world.fx = fx
+	for hound in world.hounds:
+		hound.set_physics_process(false)
+		hound.position.x += 9000
+	place(x)
+	await frames(2)
+	fx.calls.clear()
+
+
+## Elias standing on the sandbox floor at [param x], facing right.
+func place(x: float) -> void:
+	var p := world.player
+	p.position = Vector2(x, FLOOR_Y - p.body_size.y / 2.0)
+	p.velocity = Vector2.ZERO
+	p.facing = 1
+	p.reset_physics_interpolation()
+
+
+## The first sandbox hound, awake, standing at [param x].
+func hound_at(x: float) -> PatrolHound:
+	var hound: PatrolHound = world.hounds[0]
+	hound.set_physics_process(true)
+	hound.position = Vector2(x, FLOOR_Y - hound.body_size.y / 2.0)
+	hound.home = hound.position
+	hound.room_span = Vector2.ZERO
+	hound.velocity = Vector2.ZERO
+	return hound
+
+
+## An enemy scene standing on the floor at [param x].
+func spawn(scene_path: String, x: float) -> Node:
+	var enemy: Node = load(scene_path).instantiate()
+	enemy.position = Vector2(x, 540)
+	world.add_child(enemy)
+	world.register(enemy)
+	enemy.position.y = FLOOR_Y - enemy.body_size.y / 2.0
+	return enemy
+
+
+## Presses attack [param count] times as the combo allows.
+func combo(count: int) -> void:
+	var p := world.player
+	p.request_attack(float(p.facing))
+	for step in range(1, count):
+		await until(func() -> bool: return p.attack_time >= p.strike_buffer_from[step - 1], 60)
+		p.request_attack(float(p.facing))
+		await until(func() -> bool: return p.combo_step == step + 1, 60)
+
+
+func run() -> void:
+	SliceWorld.new().configure_input()
+	await test_pin()
+	await test_explosion()
+	await test_scout_bite()
+	await test_arc_paralysis()
+	await test_bash()
+	await test_air_strike()
+	await test_weak_window_push()
+	await test_scout_push()
+	await test_stagger_hold()
+	await test_bulwark_front()
+	await test_bulwark_rear()
+	await test_sleeping_hound()
+	await test_unchanged()
+	if failures.is_empty():
+		print("HOUND INTERACTION CHECKS PASSED (%d)" % checks)
+		quit(0)
+	else:
+		print("HOUND INTERACTION CHECKS FAILED %d/%d" % [failures.size(), checks])
+		quit(1)
+
+
+## A1-A3 (G3): the pounce that pins, each bite of the pin, and K.
+func test_pin() -> void:
+	await load_world(600)
+	var p := world.player
+	var hound := hound_at(840)
+	check(await until(func() -> bool: return hound.action_state() == &"pin", 400) >= 0, "a hound pins Elias")
+	check(called("hit_stop 5"), "A1 G3: the pounce that pins him stops time 5 ticks")
+	fx.calls.clear()
+	var health := p.health
+	await until(func() -> bool: return p.health < health, 120)
+	check(called("sparks 0.50") and called("hit_stop 2") and world.camera.trauma >= 0.12, "A2 G3: each bite sparks, stops time 2 ticks and shakes (%s)" % [fx.calls])
+	fx.calls.clear()
+	p.request_push()
+	await frames(1)
+	check(called("hit_stop 4") and hound.visual.flash > 0.0, "A3 G3: throwing it off stops time 4 ticks and flashes the hound")
+	var restarted := false
+	var rising := hound.velocity.y
+	var last := hound.visual.tick
+	for i in 14:
+		await physics_frame
+		if hound.visual.clip_name == &"stagger" and hound.visual.tick < last:
+			restarted = true
+		last = hound.visual.tick
+	check(not restarted and not called("hit_stop 2") and rising < -150.0, "A3 G3: the push that broke the pin does not hit the thrown hound again (vy %.0f)" % rising)
+
+
+## A5 (G6): an overload blast knocks Elias down.
+func test_explosion() -> void:
+	await load_world(600)
+	var p := world.player
+	var hound := hound_at(660)
+	hound.take_hit(hound.health, Vector2(500, 560))
+	await until(func() -> bool: return hound.action_state() == &"gone", 260)
+	await frames(1)
+	check(p.health == p.MAX_HEALTH - 1 and p.action_state() == &"knockdown" and p.visual.clip_name == &"knockdown", "A5 G6: a hound's blast knocks Elias down (%s)" % p.action_state())
+
+
+## A6, A7 (G4) and A19 (G5).
+func test_scout_bite() -> void:
+	await load_world(600)
+	var p := world.player
+	var scout: HoundVariant = spawn(SCOUT, 760)
+	check(await until(func() -> bool: return p.health < p.MAX_HEALTH, 300) >= 0, "a Scout bites Elias")
+	check(called("hit_stop 3"), "A6 G4: the bite stops time 3 ticks")
+	var shown: Array[StringName] = []
+	for i in 40:
+		if not shown.has(p.visual.clip_name): shown.append(p.visual.clip_name)
+		await physics_frame
+	check(not shown.has(&"run") and not shown.has(&"run_start") and not shown.has(&"run_stop"), "A19 G5: knocked back with no input he never plays a run (%s)" % [shown])
+	p.invulnerability = 9.0
+	await until(func() -> bool: return scout.action_state() == &"tell", 300)
+	fx.calls.clear()
+	var health := p.health
+	await until(func() -> bool: return scout.action_state() == &"attack" and scout._hit_done, 60)
+	var trauma := world.camera.trauma
+	await frames(1)
+	check(called("sparks 0.35") and not called("hit_stop 3") and p.health == health and world.camera.trauma <= trauma, "A7 G4: a bite stopped by his protection only sparks small, no shake")
+
+
+## A10, A11 (G1): the Arc's discharge and its death field paralyse Elias.
+func test_arc_paralysis() -> void:
+	await load_world(600)
+	var p := world.player
+	var arc: HoundVariant = spawn(ARC, 720)
+	check(await until(func() -> bool: return p.health < p.MAX_HEALTH, 400) >= 0, "the Arc's discharge reaches Elias")
+	check(called("hit_stop 4") and world.camera.trauma >= 0.25 and p.get_node_or_null("Crackle") != null, "A10 G1: the discharge stops time 4 ticks, shakes and crackles on him")
+	var shown: Array[StringName] = []
+	var locked := 0
+	while not p.can_act() and locked < 120:
+		if not shown.has(p.visual.clip_name): shown.append(p.visual.clip_name)
+		locked += 1
+		await physics_frame
+	check(shown == [&"shocked"] and locked >= 34 and locked <= 37, "A10 G1: paralysed he plays shocked every locked tick (%d ticks, %s)" % [locked, shown])
+	arc.queue_free()
+	await load_world(600)
+	p = world.player
+	var hound := hound_at(840)
+	await until(func() -> bool: return hound.action_state() == &"pin", 400)
+	arc = spawn(ARC, 660)
+	arc.set_physics_process(false)
+	p.invulnerability = 0.0
+	var health := p.health
+	arc._discharge(arc.global_position, arc.discharge_radius(), true)
+	check(p.health == health - 1 and p.action_state() == &"pinned" and called("crackle"), "A10 G1: discharged while pinned he takes the damage and stays pinned")
+	await load_world(600)
+	p = world.player
+	var field := world.add_arc_field(p.global_position + Vector2(0, p.body_size.y / 2.0), 110.0, 5.0, 1, 0.6, 0)
+	await until(func() -> bool: return p.health < p.MAX_HEALTH, 30)
+	await frames(1)
+	check(called("hit_stop 3") and called("crackle") and p.visual.clip_name == &"shocked", "A11 G1: the arc field stops time 3 ticks, crackles and shocks him (%s)" % p.visual.clip_name)
+	field.queue_free()
+
+
+## A15, A16 (G4): the bash's hit-stop, and a bash stopped by protection.
+func test_bash() -> void:
+	await load_world(600)
+	var p := world.player
+	var bulwark: BulwarkHound = spawn(BULWARK, 800)
+	check(await until(func() -> bool: return p.health < p.MAX_HEALTH, 300) >= 0, "the Bulwark bashes Elias")
+	check(called("hit_stop 8") and p.action_state() == &"knockdown", "A15 G4: the bash knocks him down with an 8-tick hit-stop")
+	await until(func() -> bool: return p.action_state() != &"knockdown", 90)
+	p.invulnerability = 20.0
+	var health := p.health
+	await until(func() -> bool: return bulwark.action_state() == &"tell", 300)
+	fx.calls.clear()
+	await until(func() -> bool: return bulwark.action_state() == &"bash" and bulwark._bash_hit, 80)
+	var trauma := world.camera.trauma
+	await frames(1)
+	check(called("sparks 0.35") and not called("hit_stop 8") and p.health == health and world.camera.trauma <= trauma, "A16 G4: a bash stopped by his protection only sparks small")
+
+
+## G2: an air strike uses air_slash's own window and point.
+func test_air_strike() -> void:
+	await load_world(600)
+	var p := world.player
+	var dogs: Array[Node] = [hound_at(660), spawn(SCOUT, 660), spawn(ARC, 660), spawn(GUN, 660)]
+	for dog in dogs:
+		dog.set_physics_process(false)
+		dog.position = Vector2(9000, 0)
+	for dog in dogs:
+		dog.position = Vector2(660, FLOOR_Y - dog.body_size.y / 2.0)
+		var reach: Array[bool] = []
+		for lift in [40.0, 60.0]:
+			p.position.y = FLOOR_Y - p.body_size.y / 2.0 - lift
+			p.combo_step = 1
+			p.air_strike = true
+			p.attack_time = p.air_active_from
+			reach.append(world.strike_box().intersects(dog.hurtbox()))
+			p.cancel_attack()
+		check(reach == [true, false], "G2: an air slash 40 px up reaches the %s, 60 px up does not (%s)" % [dog.name, reach])
+		dog.position = Vector2(9000, 0)
+	var hound: PatrolHound = dogs[0]
+	hound.position = Vector2(660, FLOOR_Y - hound.body_size.y / 2.0)
+	place(600)
+	await frames(2)
+	p.position.y -= 20.0
+	p.velocity.y = -p.gravity * 0.1
+	await frames(1)
+	p.request_attack(1.0)
+	check(p.air_strike, "G2: a strike off the floor is an air slash")
+	var active: Array[int] = []
+	for tick in range(1, 16):
+		await physics_frame
+		if tick == 2: p.request_attack(1.0)
+		if p.attack_active(): active.append(tick)
+	check(active.size() == 7 and active[0] == 4, "G2: its hit window is air_slash's ticks 4-10 (%s)" % [active])
+	check(hound.health == hound.max_health - p.air_strike_damage and hound.action_state() == &"hurt", "G2: the air slash hurts a hound on the floor")
+	check(p.combo_step == 0, "G2: an air slash never chains into the ground combo")
+
+
+## B2, B8 (G10): a push into a weak-point window moves nothing.
+func test_weak_window_push() -> void:
+	await load_world(600)
+	var p := world.player
+	p.invulnerability = 9.0
+	var hound := hound_at(670)
+	hound._land_whiff()
+	await frames(5)
+	var x0 := hound.global_position.x
+	p.request_push(1.0)
+	await until(func() -> bool: return called("dust 0.40"), 14)
+	var flash := hound.visual.flash
+	await frames(6)
+	check(absf(hound.global_position.x - x0) < 1.0 and hound.action_state() == &"whiff", "B2 G10: a push into the whiff's weak point does not move the hound")
+	check(flash > 0.0 and not called("hit_stop 2"), "B2 G10: it flashes the hound and gives no hit-stop (%s)" % [fx.calls])
+	await load_world(600)
+	p = world.player
+	p.invulnerability = 9.0
+	var gun: HoundVariant = spawn(GUN, 680)
+	gun._set_state(HoundVariant.State.RECOVER)
+	await frames(1)
+	x0 = gun.global_position.x
+	p.request_push(1.0)
+	await until(func() -> bool: return called("dust 0.40"), 14)
+	await frames(4)
+	check(absf(gun.global_position.x - x0) < 1.0 and gun.action_state() == &"recover" and not called("hit_stop 2"), "B8 G10: a push into the Gun's reload does not move it, no hit-stop")
+
+
+## B5 (G11): a push that breaks a Scout gets the kill feel.
+func test_scout_push() -> void:
+	await load_world(600)
+	var p := world.player
+	var scout: HoundVariant = spawn(SCOUT, 680)
+	scout.set_physics_process(false)
+	p.request_push(1.0)
+	await frames(12)
+	check(scout.action_state() == &"dead" and called("hit_stop 8") and called("debris 1.20"), "B5 G11: a push that breaks a Scout stops time 8 ticks with debris (%s)" % [fx.calls])
+
+
+## B6, B7 (G9): an Arc or Gun pushed holds its hurt's last frame.
+func test_stagger_hold() -> void:
+	for scene in [ARC, GUN]:
+		await load_world(600)
+		var p := world.player
+		p.invulnerability = 9.0
+		var dog: HoundVariant = spawn(scene, 690)
+		await frames(2)
+		p.request_push(1.0)
+		await until(func() -> bool: return dog.action_state() == &"stagger", 20)
+		var shown: Array[StringName] = []
+		var ticks := 0
+		while dog.action_state() == &"stagger" and ticks < 40:
+			if not shown.has(dog.visual.clip_name): shown.append(dog.visual.clip_name)
+			ticks += 1
+			await physics_frame
+		check(shown == [&"hurt"] and ticks >= 16, "B6/B7 G9: the pushed %s stays in its hurt for the whole stagger (%d ticks, %s)" % [dog.name, ticks, shown])
+
+
+## B9, B10 (G7): the shield from the front.
+func test_bulwark_front() -> void:
+	await load_world(500)
+	var p := world.player
+	p.invulnerability = 20.0
+	var bulwark: BulwarkHound = spawn(BULWARK, 760)
+	await until(func() -> bool: return bulwark.action_state() == &"tell", 300)
+	place(bulwark.global_position.x - 120.0)
+	p.request_attack(1.0)
+	await until(func() -> bool: return p.action_state() == &"deflect", 20)
+	check(bulwark.visual.clip_name == &"tell" and bulwark.shield_flash > 0.0 and called("sparks 0.80"), "B10 G7: struck from the front mid-tell, it keeps its tell and the shield flares")
+	await load_world(500)
+	p = world.player
+	p.invulnerability = 20.0
+	bulwark = spawn(BULWARK, 640)
+	bulwark.set_physics_process(false)
+	await frames(1)
+	p.request_push(1.0)
+	await until(func() -> bool: return p.action_state() == &"deflect", 14)
+	check(p.action_state() == &"deflect" and p.push_remaining == 0.0 and called("sparks 0.60") and not called("dust 0.60"), "B9 G7: a push off the shield bounces Elias back like a strike")
+	check(bulwark.visual.clip_name == &"block", "B9 G7: and the calm Bulwark blocks")
+
+
+## B11, B12 (G8): the vent from behind.
+func test_bulwark_rear() -> void:
+	await load_world(500)
+	var p := world.player
+	p.invulnerability = 20.0
+	var bulwark: BulwarkHound = spawn(BULWARK, 640)
+	bulwark.set_physics_process(false)
+	await frames(1)
+	place(bulwark.global_position.x + 110.0)
+	p.facing = -1
+	p.request_attack(-1.0)
+	await until(func() -> bool: return bulwark.health < bulwark.max_health, 20)
+	check(called("steam") and bulwark.vent_flash > 0.0 and bulwark.visual.clip_name == &"vent_hurt", "B11 G8: a rear hit on the calm Bulwark bursts the vent and flinches it")
+	# Elias starts behind it, so it turns instead of bashing.
+	await load_world(750)
+	p = world.player
+	p.invulnerability = 20.0
+	p.facing = -1
+	bulwark = spawn(BULWARK, 640)
+	check(await until(func() -> bool: return bulwark.action_state() == &"turn", 60) >= 0, "the Bulwark turns toward Elias behind it")
+	p.request_attack(-1.0)
+	await until(func() -> bool: return bulwark.health < bulwark.max_health, 20)
+	check(called("steam") and bulwark.action_state() == &"turn" and bulwark.visual.clip_name == &"turn", "B12 G8: a rear hit mid-turn bursts the vent and the turn goes on")
+	await load_world(750)
+	p = world.player
+	p.invulnerability = 20.0
+	p.facing = -1
+	bulwark = spawn(BULWARK, 640)
+	await frames(1)
+	p.request_push(-1.0)
+	await until(func() -> bool: return bulwark.action_state() == &"stagger", 20)
+	var shown: Array[StringName] = []
+	var ticks := 0
+	while bulwark.action_state() == &"stagger" and ticks < 40:
+		if not shown.has(bulwark.visual.clip_name): shown.append(bulwark.visual.clip_name)
+		ticks += 1
+		await physics_frame
+	check(shown == [&"vent_hurt"], "B11 G8: pushed from behind it holds vent_hurt for the whole stagger (%s)" % [shown])
+
+
+## B3 (G12): a sleeping hound bounces strikes and pushes off.
+func test_sleeping_hound() -> void:
+	await load_world(600)
+	var p := world.player
+	var hound := hound_at(670)
+	hound._sleep()
+	p.request_attack(1.0)
+	await until(func() -> bool: return p.action_state() == &"deflect", 20)
+	check(p.action_state() == &"deflect" and hound.health == hound.max_health and hound.action_state() == &"dormant" and called("sparks 0.60"), "B3 G12: a strike bounces off a sleeping hound; no damage, still asleep")
+	await until(func() -> bool: return p.can_act(), 60)
+	await frames(30)
+	fx.calls.clear()
+	p.request_push(1.0)
+	await until(func() -> bool: return p.action_state() == &"deflect", 14)
+	check(p.action_state() == &"deflect" and hound.action_state() == &"dormant" and absf(hound.velocity.x) < 1.0, "B3 G12: a push bounces off it too; it stays asleep")
+
+
+## No regression: the weak window still takes the full combo, and an
+## overloading body is still passed through (G13).
+func test_unchanged() -> void:
+	await load_world(600)
+	var p := world.player
+	p.invulnerability = 9.0
+	var hound := hound_at(670)
+	hound._land_whiff()
+	await frames(4)
+	await combo(3)
+	await until(func() -> bool: return p.combo_step == 0, 60)
+	check(hound.action_state() == &"dead", "the whiff's weak point still takes the full 1+1+2 combo (%s, %d)" % [hound.action_state(), hound.health])
+	await frames(10)
+	fx.calls.clear()
+	p.request_attack(1.0)
+	await frames(14)
+	check(p.action_state() != &"deflect" and not called("sparks 0.60"), "B4 G13: a strike passes through an overloading hound, as before")

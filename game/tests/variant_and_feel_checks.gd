@@ -108,7 +108,10 @@ func test_arc() -> void:
 	world.player.invulnerability = 0.0
 	var health := world.player.health
 	await until(func() -> bool: return world.player.health < health, 30)
-	check(world.player.health == health - 1 and world.player.hurt_remaining >= arc.paralyse_seconds - 0.05, "the discharge hurts and paralyses")
+	# Paralysed: locked in the shocked reaction (hound-interaction-pass G1), or in hurt without that clip.
+	var p := world.player
+	var locked := maxf(p.hurt_remaining, p.reaction_lock if p.reaction == &"shocked" else 0.0)
+	check(p.health == health - 1 and locked >= arc.paralyse_seconds - 0.05 and not p.can_act(), "the discharge hurts and paralyses")
 	check(not world.player.can_act(), "paralysed Elias cannot act")
 	await until(func() -> bool: return arc.action_state() == &"chase" or arc.action_state() == &"tell", 200)
 	arc.take_hit(arc.health, world.player.global_position)

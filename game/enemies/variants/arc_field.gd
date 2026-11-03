@@ -11,6 +11,10 @@ var damage := 1
 var paralyse := 0.6
 var layer_id := 0
 var enemy_interval := 0.8
+## Hit-stop and shake when it paralyses Elias: lighter than the discharge
+## itself (quick spec hound-interaction-pass-2026-10-28 G1).
+var hit_stop_ticks := 3
+var trauma := 0.2
 var age := 0.0
 var _enemy_cooldown: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
@@ -49,8 +53,10 @@ func _physics_process(delta: float) -> void:
 	var zone := Rect2(global_position - Vector2(radius, 40), Vector2(radius * 2.0, 50))
 	var player: EchoPlayer = world.player
 	if player.health > 0 and zone.intersects(player.hurt_rect()) and player.invulnerability <= 0.0 and not player.dodge_guarded():
-		player.take_damage(damage, global_position)
-		player.hurt_remaining = maxf(player.hurt_remaining, paralyse)
+		if player.paralyse(damage, global_position, paralyse):
+			world.fx.hit_stop(hit_stop_ticks)
+			world.shake(trauma)
+			world.fx.crackle(player, player.body_size, player.paralysis_left(paralyse))
 	for enemy in world.enemies:
 		if not is_instance_valid(enemy) or not enemy.is_hittable() or not zone.intersects(enemy.hurtbox()):
 			continue

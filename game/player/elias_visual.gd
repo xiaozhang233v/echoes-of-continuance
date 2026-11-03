@@ -10,8 +10,14 @@ extends ClipPlayer
 ##   (jump_fall_long past fall_long_after_body_heights), air_slash for air strikes
 ## landing -> jump_land, or heavy_land past heavy_land_drop_body_heights
 ## attack_N -> attack_N, dodge -> slide, push -> push, hurt -> hurt,
-## pinned -> hurt held on its impact frame (placeholder: no pinned clip yet),
-## dead -> death.
+## pinned -> pinned (hurt held on its impact frame without that clip),
+## pin_break / deflect / knockdown / shot_hit / shot_hit_air / shocked -> the
+## same clip, restarted by each new reaction (the next shell of a volley) and
+## started at the player's reaction_from_tick (an air shell hit landing in
+## shot_hit), dead -> death. A knockback slide with no input after a hurt is
+## not a run: the hurt plays out, then idle (hound-interaction-pass G5).
+## plunge_start / plunge_fall / plunge_land / pulse -> the same clip; a plunge
+## that bounces off a head goes to jump_rise (plunge-and-pulse P1, P2).
 
 ## Manifest of the sprite set to show.
 @export_file("*.json") var manifest_path := "res://assets/characters/elias/manifest.json"
@@ -29,6 +35,7 @@ var _step := 0
 var _armed_ticks := -1
 var _turn_to := 0
 var _was_floor := true
+var _reaction_count := 0
 ## Memory's polished floor shows a faint reflection (kit readme).
 var _reflection: Sprite2D
 
@@ -91,7 +98,8 @@ func sync_from(p: EchoPlayer) -> void:
 		return
 	var state := p.action_state()
 	var entering := state != _state or (p.combo_step != _step and p.combo_step > 0)
-	var on_floor := p.is_on_floor()
+	# The tick a plunge bounces off a head he still touches it: already airborne.
+	var on_floor := p.is_on_floor() and not p.just_bounced
 	match state:
 		&"dead":
 			play(&"death")
@@ -102,14 +110,20 @@ func sync_from(p: EchoPlayer) -> void:
 				else:
 					play_at(&"hurt", 3)
 					finished = true
-		&"pin_break", &"deflect", &"knockdown":
-			if entering: play(state, true)
+		&"pin_break", &"deflect", &"knockdown", &"shot_hit", &"shot_hit_air", &"shocked":
+			if entering or p.reaction_count != _reaction_count:
+				if p.reaction_from_tick > 0:
+					play_at(state, p.reaction_from_tick)
+				else:
+					play(state, true)
 		&"hurt":
 			if entering: play(&"hurt", true)
 		&"dodge":
 			if entering: play(&"slide", true)
 		&"push":
 			if entering: play(&"push", true)
+		&"plunge_start", &"plunge_fall", &"plunge_land", &"pulse":
+			if entering: play(state, true)
 		&"attack_1", &"attack_2", &"attack_3":
 			if entering:
 				play(state if on_floor or not manifest.has_clip(&"air_slash") else &"air_slash", true)
@@ -122,6 +136,7 @@ func sync_from(p: EchoPlayer) -> void:
 		facing = p.facing
 	_state = state
 	_step = p.combo_step
+	_reaction_count = p.reaction_count
 	_was_floor = on_floor
 	# The run cycle slows with the body (weak first steps, acceleration).
 	rate = clampf(absf(p.velocity.x) / maxf(p.speed, 1.0), 0.35, 1.0) if clip_name in [&"run", &"run_start"] else 1.0
@@ -151,6 +166,9 @@ func _update_reflection(p: EchoPlayer) -> void:
 
 func _airborne(p: EchoPlayer, state: StringName) -> void:
 	_turn_to = 0
+	if p.just_bounced:
+		play(&"jump_rise", true)
+		return
 	if p.just_double_jumped and manifest.has_clip(&"double_jump"):
 		play(&"double_jump", true)
 		return
@@ -176,7 +194,7 @@ func _airborne(p: EchoPlayer, state: StringName) -> void:
 
 
 func _grounded(p: EchoPlayer, state: StringName) -> void:
-	var moving := state == &"running"
+	var moving := state == &"running" and not _sliding_back(p)
 	if not _was_floor:
 		var drop := p.position.y - p.air_apex_y
 		var heavy := float(manifest.physics_reference.get("heavy_land_drop_body_heights", 3)) * body_height_px()
@@ -206,6 +224,11 @@ func _grounded(p: EchoPlayer, state: StringName) -> void:
 		play(&"idle_armed", true)
 	elif finished or AIRBORNE.has(clip_name):
 		play(&"idle")
+
+
+## Sliding backwards (knockback) with no movement input: reads as standing.
+func _sliding_back(p: EchoPlayer) -> bool:
+	return p.move_input == 0.0 and signf(p.velocity.x) == -p.facing
 
 
 func _cancellable() -> bool:

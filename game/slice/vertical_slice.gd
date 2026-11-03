@@ -71,6 +71,15 @@ func _ready() -> void:
 		begin_at(start_room)
 
 
+## The SliceLayout room around [param at]: enemies hunt only there.
+func chase_span(at: Vector2) -> Vector2:
+	for id: StringName in SliceLayout.ROOMS:
+		var data := SliceLayout.room(id)
+		if at.x >= data.x0 and at.x < data.x1:
+			return Vector2(data.x0, data.x1)
+	return super.chase_span(at)
+
+
 ## Puts Elias at a room's entry with the progress the rooms before it imply.
 func begin_at(id: StringName) -> void:
 	var order: Array = ROOM_SCRIPTS.keys()

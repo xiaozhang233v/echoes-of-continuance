@@ -15,6 +15,8 @@ const DUST := Color("a8977b")
 ## Kicked-up dust of the movement stand-ins: pale cold grey so it still
 ## reads after the cold Present grade (lead 2026-10-27: Present is cold).
 const PLUME := Color("c9ccce")
+## Vent steam: grey-white, lit by the scene.
+const STEAM := Color("dfe3e4")
 const DEBRIS_DARK := Color("36373d")
 const DEBRIS_RUST := Color("8a5638")
 const RADIAL := preload("res://core/feel/light_radial.tres")
@@ -26,6 +28,7 @@ var _unshaded: CanvasItemMaterial
 var _spark_ramp: Gradient
 var _dust_ramp: Gradient
 var _plume_ramp: Gradient
+var _steam_ramp: Gradient
 
 
 func _ready() -> void:
@@ -42,6 +45,9 @@ func _ready() -> void:
 	_plume_ramp = Gradient.new()
 	_plume_ramp.offsets = PackedFloat32Array([0.0, 0.12, 0.6, 1.0])
 	_plume_ramp.colors = PackedColorArray([Color(PLUME, 0.0), Color(PLUME, 0.8), Color(PLUME, 0.45), Color(PLUME, 0.0)])
+	_steam_ramp = Gradient.new()
+	_steam_ramp.offsets = PackedFloat32Array([0.0, 0.15, 1.0])
+	_steam_ramp.colors = PackedColorArray([Color(STEAM, 0.0), Color(STEAM, 0.7), Color(STEAM, 0.0)])
 
 
 ## Freezes the whole game for [param ticks] frames of real time (60 Hz).
@@ -208,6 +214,24 @@ func gust(feet: Vector2, chest: Vector2, direction: Vector2) -> void:
 			p.color_ramp = _plume_ramp)
 
 
+## Where a Gun shell hits Elias (design/quick-specs/elias-shot-reaction-2026-10-28.md
+## section 8): the manifest strips [param effects] shot_impact_smoke (lit) and
+## shot_impact (unshaded) at the contact, sprayed toward [param back] (the way
+## the shell came from; flipped, never rotated), sparks thrown back and up, a
+## few casing chips and an amber flash.
+func shot_burst(at: Vector2, back: Vector2, effects: Dictionary, strength: float = 1.0) -> void:
+	var side := -1.0 if back.x < 0.0 else 1.0
+	for key: String in ["shot_impact_smoke", "shot_impact"]:
+		if effects.has(key):
+			var strip := StripFx.new()
+			strip.setup(effects[key], key == "shot_impact", side < 0.0)
+			strip.global_position = at
+			add_child(strip)
+	sparks(at, Vector2(side, -0.5), strength)
+	debris(at, Vector2(side, -0.3), 0.5 * strength)
+	flash_light(at, SPARK_HOT, 0.5 * strength, 0.1)
+
+
 ## Brief point light (spark flash, explosion) that fades out.
 func flash_light(at: Vector2, color: Color, energy: float, seconds: float, size: float = 0.6) -> void:
 	if reduced_flash:
@@ -222,3 +246,122 @@ func flash_light(at: Vector2, color: Color, energy: float, seconds: float, size:
 	var tween := create_tween()
 	tween.tween_property(light, "energy", 0.0, seconds)
 	tween.tween_callback(light.queue_free)
+
+
+## Grey-white steam puffed out of a vent along [param direction]: lit by the
+## scene (not emissive), it swells and thins out (quick spec
+## hound-interaction-pass-2026-10-28 G8).
+func steam(at: Vector2, direction: Vector2, strength: float = 1.0) -> void:
+	_burst(at, int(10 * strength) + 4, 0.45, func(p: CPUParticles2D) -> void:
+		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		p.emission_rect_extents = Vector2(2, 4)
+		p.direction = direction.normalized() if direction != Vector2.ZERO else Vector2.UP
+		p.spread = 25.0
+		p.initial_velocity_min = 40.0 * strength
+		p.initial_velocity_max = 110.0 * strength
+		p.gravity = Vector2(0, -60)
+		p.damping_min = 60.0
+		p.damping_max = 120.0
+		p.scale_amount_min = 2.0
+		p.scale_amount_max = 3.0
+		var swell := Curve.new()
+		swell.add_point(Vector2(0.0, 0.6))
+		swell.add_point(Vector2(1.0, 1.6))
+		p.scale_amount_curve = swell
+		p.color_ramp = _steam_ramp)
+
+
+## Amber arcs crawling over a body for [param seconds] (Elias paralysed by an
+## Arc hound; quick spec hound-interaction-pass-2026-10-28 G1). The arcs ride
+## on [param target]; [param size] is its body box around its origin. A new
+## crackle on the same body replaces the old one.
+func crackle(target: Node2D, size: Vector2, seconds: float) -> void:
+	var old := target.get_node_or_null("Crackle")
+	if old:
+		old.free()
+	var arcs := Crackle.new()
+	arcs.name = "Crackle"
+	arcs.size = size
+	arcs.seconds = seconds
+	target.add_child(arcs)
+
+
+## Two or three short jagged arcs between points on a body box, redrawn
+## every third physics tick (ArcBolt: white-hot core, amber glow).
+class Crackle extends Node2D:
+	var size := Vector2(32, 108)
+	var seconds := 0.6
+	var age := 0.0
+	var arcs: Array[PackedVector2Array] = []
+	var _rng := RandomNumberGenerator.new()
+
+	func _ready() -> void:
+		z_index = 2
+		_rng.seed = int(absf(global_position.x)) + 3
+		var unshaded := CanvasItemMaterial.new()
+		unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		material = unshaded
+		_strike()
+
+	func _physics_process(delta: float) -> void:
+		age += delta
+		if age >= seconds:
+			queue_free()
+			return
+		if Engine.get_physics_frames() % 3 == 0:
+			_strike()
+		queue_redraw()
+
+	func _strike() -> void:
+		arcs.clear()
+		var half := size / 2.0
+		for i in _rng.randi_range(2, 3):
+			var from := Vector2(_rng.randf_range(-half.x, half.x), _rng.randf_range(-half.y, half.y * 0.6))
+			var to := from + Vector2.from_angle(_rng.randf_range(0.0, TAU)) * _rng.randf_range(10.0, 22.0)
+			arcs.append_array(ArcBolt.strike(from, to, _rng, 0.3))
+
+	func _draw() -> void:
+		ArcBolt.draw(self, arcs, _rng.randf_range(0.7, 1.0))
+
+
+## A manifest effect strip (frames left to right, SpriteManifest.effects
+## entry) played once on physics ticks, so a hit-stop holds it. It starts on
+## its second frame: the first is a 1-tick spark that the hit-stop would
+## otherwise hold in place of the full star.
+class StripFx extends Sprite2D:
+	var frame_ticks := PackedInt32Array()
+	var frame_size := Vector2.ZERO
+	var _tick := 0
+
+	func setup(effect: Dictionary, unshaded: bool, flipped: bool) -> void:
+		texture = load(effect.texture)
+		frame_ticks = effect.frame_ticks
+		frame_size = effect.frame_size
+		centered = false
+		region_enabled = true
+		offset = -effect.pivot
+		if flipped:
+			scale.x = -1.0
+		if unshaded:
+			var unlit := CanvasItemMaterial.new()
+			unlit.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+			material = unlit
+		_tick = frame_ticks[0] if frame_ticks.size() > 1 else 0
+		_show(1 if frame_ticks.size() > 1 else 0)
+
+	func _physics_process(_delta: float) -> void:
+		_tick += 1
+		var elapsed := 0
+		for i in frame_ticks.size():
+			if _tick < elapsed + frame_ticks[i]:
+				_show(i)
+				return
+			elapsed += frame_ticks[i]
+		queue_free()
+
+	func _show(index: int) -> void:
+		region_rect = Rect2(Vector2(index * frame_size.x, 0), frame_size)
+
+	## Frame index on screen (tests).
+	func frame_index() -> int:
+		return int(region_rect.position.x / maxf(frame_size.x, 1.0))

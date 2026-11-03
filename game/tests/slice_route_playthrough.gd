@@ -310,10 +310,13 @@ func r7() -> void:
 	await use_target(&"distributor")
 	await until(func() -> bool: return is_equal_approx(r.bridge.position.y, r.F2), 200)
 	check(is_equal_approx(r.bridge.position.y, r.F2), "R7: the bridge rises")
-	await walk_to(r.F2_EAST.x + 40)
-	check(world.player.global_position.y < r.F2 + 5, "R7: the raised bridge is crossed")
+	# Enemies are solid (2026-10-28): the Arc hunts Elias onto the bridge
+	# and blocks it, so it is beaten there before the crossing.
+	await walk_to(r.BRIDGE.x + 120)
 	check(await fight(r.arc), "R7: the Arc hound on F2 east is beaten")
 	await until(func() -> bool: return world.get_children().filter(func(n: Node) -> bool: return n is ArcField).is_empty(), 400)
+	await walk_to(r.F2_EAST.x + 40)
+	check(world.player.global_position.y < r.F2 + 5, "R7: the raised bridge is crossed")
 	await walk_to(r.F2_EAST.y - 40)
 	await switch_layer()
 	await walk_to(r.EAST_STAIRS.y + 60)

@@ -8,10 +8,13 @@ extends CharacterBody2D
 ## knocks Elias down. It blocks the corridor bodily in the Present only, so
 ## a layer switch past it is solution A; a floor hatch trap is solution B.
 ## Distances are authored for [member reference_art_height] (the 120 px set).
+## Bodies and the hunt (quick spec 2026-10-28): solid like every enemy
+## (EnemyBody) and it no longer shoves Elias; while he is in Memory it walks
+## its stretch toward where he vanished and stands there, shield first.
 
 signal died_at(at: Vector2)
 
-enum State { GUARD, ADVANCE, TURN, TELL, BASH, RECOVER, STAGGER, DEAD, FALLING, GONE }
+enum State { GUARD, ADVANCE, TURN, TELL, BASH, RECOVER, STAGGER, DEAD, FALLING, GONE, SEARCH }
 
 @export_file("*.json") var manifest_path := "res://assets/characters/bulwark/manifest.json"
 ## Rear-vent hits to overload. Not designed yet (GDD Formulas); provisional.
@@ -36,6 +39,25 @@ enum State { GUARD, ADVANCE, TURN, TELL, BASH, RECOVER, STAGGER, DEAD, FALLING, 
 @export var explosion_damage := 1
 @export var gravity := 2400.0
 @export var body_ratio := Vector2(1.15, 0.92)
+@export_group("Hit reactions")
+## Quick spec hound-interaction-pass-2026-10-28: hit-stop of a bash that
+## knocks Elias down and the spark of one his protection stops (G4); the
+## shield's sparks and light when it is struck from the front while busy
+## (G7); the vent's sparks, steam and light on every rear hit (G8).
+@export var bash_hit_stop_ticks := 8
+@export var blocked_spark := 0.35
+@export var shield_spark := 0.8
+@export var shield_flare_energy := 1.4
+@export var shield_flare_seconds := 0.15
+@export var vent_spark := 1.0
+@export var vent_flare_seconds := 0.3
+@export_group("Body and hunt")
+## Room x range it never leaves; zero takes the world's room around home.
+@export var chase_span := Vector2.ZERO
+## Closer than this to the last known position counts as there (canvas px).
+@export var search_arrive := 8.0
+## Sideways speed off a head it landed on (canvas px/s).
+@export var head_slide_speed := 360.0
 
 var world: Node
 var visual: ClipPlayer
@@ -48,11 +70,16 @@ var body_size := Vector2(100, 80)
 var size_scale := 1.0
 var state_time := 0.0
 var vent_flash := 0.0
+var shield_flash := 0.0
 var holding_slot := false
 var _bash_hit := false
 var _turn_from := -1
 var _shield_light: PointLight2D
 var _vent_light: PointLight2D
+## Where Elias was last seen in its room (x); a search goes there.
+var last_known_x := 0.0
+## Room x range (unshrunk), resolved on the first physics step.
+var room_span := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -79,8 +106,7 @@ func _ready() -> void:
 	shape.shape = box
 	add_child(shape)
 	# Solid to Elias in its own layer: it blocks the corridor.
-	collision_layer = 1 << layer_id
-	collision_mask = 1 << layer_id
+	EnemyBody.make_solid(self, layer_id)
 	_shield_light = _light(Color("e8a23a"), Vector2(-body_size.x * 0.45, -body_size.y * 0.1), 0.45)
 	_vent_light = _light(Color("e8a23a"), Vector2(body_size.x * 0.45, -body_size.y * 0.15), 0.3)
 	health = max_health
@@ -112,11 +138,19 @@ func _physics_process(delta: float) -> void:
 		return
 	state_time += delta
 	vent_flash = maxf(0.0, vent_flash - delta)
+	shield_flash = maxf(0.0, shield_flash - delta)
 	refresh_visibility()
 	var player: EchoPlayer = world.player
-	var target_ok: bool = is_instance_valid(player) and player.health > 0 and world.current_layer == layer_id
-	var offset_x: float = player.global_position.x - global_position.x if target_ok else 0.0
-	var behind: bool = target_ok and signf(offset_x) == -facing and absf(offset_x) > 4.0
+	if room_span == Vector2.ZERO:
+		room_span = EnemyBody.room(world, home, chase_span)
+	EnemyBody.sync_mask(self, layer_id, world.current_layer == layer_id)
+	# Elias in its layer and room; otherwise it seeks where he was last.
+	var target_ok: bool = is_instance_valid(player) and player.health > 0 and world.current_layer == layer_id and player.global_position.x >= room_span.x and player.global_position.x <= room_span.y
+	if target_ok:
+		last_known_x = player.global_position.x
+	var hunting := target_ok or state != State.GUARD
+	var offset_x: float = last_known_x - global_position.x if hunting else 0.0
+	var behind: bool = hunting and signf(offset_x) == -facing and absf(offset_x) > 4.0
 	match state:
 		State.GUARD:
 			velocity.x = 0
@@ -127,21 +161,30 @@ func _physics_process(delta: float) -> void:
 			if absf(global_position.x + facing * 4.0 - home.x) > scaled(leash):
 				velocity.x = 0
 			if not target_ok:
-				_set_state(State.GUARD)
+				_set_state(State.SEARCH)
 			elif behind:
 				_start_turn()
 			elif absf(offset_x) <= scaled(bash_range) and world.claim_melee_slot(self):
 				holding_slot = true
 				_set_state(State.TELL)
+		State.SEARCH:
+			# Walks its stretch to where Elias vanished and stands there.
+			velocity.x = facing * scaled(walk_speed) if absf(offset_x) > search_arrive else 0.0
+			if absf(global_position.x + facing * 4.0 - home.x) > scaled(leash):
+				velocity.x = 0
+			if target_ok:
+				_set_state(State.ADVANCE)
+			elif behind:
+				_start_turn()
 		State.TURN:
 			velocity.x = 0
 			# Elias back in front during the brace: the turn is called off.
 			if state_time < turn_delay and not behind:
-				_set_state(State.ADVANCE)
+				_set_state(State.ADVANCE if target_ok else State.SEARCH)
 		State.TELL:
 			velocity.x = 0
 			if not target_ok:
-				_set_state(State.GUARD)
+				_set_state(State.SEARCH)
 		State.BASH:
 			velocity.x = facing * scaled(bash_speed) if absf(global_position.x - home.x) < scaled(leash) else 0.0
 			# Once the shield connects it digs in instead of ploughing through
@@ -151,9 +194,18 @@ func _physics_process(delta: float) -> void:
 			if not _bash_hit and visual.event_active(&"hit") and target_ok and hurtbox().grow(4).intersects(player.hurt_rect()):
 				_bash_hit = true
 				if not player.dodge_guarded():
+					var before := player.health
 					player.knockdown(bash_damage, global_position)
-					world.impact(player.global_position, Vector2(facing, -0.3), 0.7)
-			if is_on_wall():
+					if player.health < before:
+						world.impact(player.global_position, Vector2(facing, -0.3), 0.7)
+						world.fx.hit_stop(bash_hit_stop_ticks)
+					else:
+						# Stopped by protection from another hit: a small spark
+						# on him, no shake (G4).
+						world.fx.sparks(_contact_on(player), Vector2(-facing, -0.6), blocked_spark)
+			# Pressed against Elias's body is not a wall: it holds there until
+			# the hit window (B7).
+			if is_on_wall() and not EnemyBody.touched(self, player):
 				_set_state(State.RECOVER)
 		State.RECOVER:
 			velocity.x = move_toward(velocity.x, 0, 2400 * delta)
@@ -167,13 +219,18 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0
 			if state_time >= fall_seconds:
 				_explode()
+	var off := EnemyBody.head_side(self)
+	if off != 0:
+		velocity.x = off * head_slide_speed
 	velocity.y += gravity * delta
 	move_and_slide()
+	EnemyBody.after_move(self, player, hurtbox())
+	EnemyBody.keep_in(self, Vector2(room_span.x + body_size.x / 2.0, room_span.y - body_size.x / 2.0))
 	if state not in [State.FALLING, State.DEAD, State.GONE] and not is_on_floor() and position.y > home.y + body_size.y * 1.5:
 		# Dropped through the open hatch: the overload goes off in the pit.
 		_set_state(State.FALLING)
 		collision_layer = 0
-	if state == State.ADVANCE:
+	if state in [State.ADVANCE, State.SEARCH]:
 		visual.play(&"walk" if absf(velocity.x) > 1.0 else &"idle")
 	_update_lights()
 	visual.facing = facing
@@ -237,6 +294,11 @@ func _on_clip_finished(clip: StringName) -> void:
 				visual.play(&"idle")
 			elif state == State.RECOVER:
 				visual.play_at(&"recover", manifest.clip(&"recover").ticks - 1)
+			elif state == State.STAGGER and clip == &"vent_hurt":
+				# Pushed from behind: hold the flinch until the stagger ends
+				# instead of running into the turn clip (G8).
+				visual.play_at(&"vent_hurt", manifest.clip(&"vent_hurt").ticks - 1)
+				visual.finished = true
 
 
 func _apply_facing() -> void:
@@ -250,6 +312,8 @@ func _apply_facing() -> void:
 func _update_lights() -> void:
 	var tell := state == State.TELL
 	_shield_light.energy = (1.8 if visual.event_active(&"flash_amber") else 0.6) if tell else 0.0
+	if shield_flash > 0.0:
+		_shield_light.energy = maxf(_shield_light.energy, shield_flare_energy)
 	var vent := vent_flash > 0.0 or (state == State.TURN and visual.event_active(&"weak_point"))
 	if state == State.DEAD:
 		var t := clampf(state_time / manifest.seconds(manifest.clip(&"death").ticks), 0.0, 1.0)
@@ -281,7 +345,8 @@ func _from_behind(at: Vector2) -> bool:
 	return signf(at.x - global_position.x) == -facing
 
 
-## Front: no damage, the shield blocks (vent hint). Rear: damage.
+## Front: no damage, the shield blocks (vent hint). Rear: damage, with the
+## vent bursting (G8); calm it flinches in vent_hurt, busy it keeps going.
 func take_hit(amount: int, from: Vector2) -> bool:
 	if not is_hittable() or amount <= 0:
 		return false
@@ -291,6 +356,7 @@ func take_hit(amount: int, from: Vector2) -> bool:
 		return false
 	health = maxi(0, health - amount)
 	visual.flash_white(1.0)
+	_vent_burst()
 	if health == 0:
 		_die()
 	elif state in [State.GUARD, State.ADVANCE, State.RECOVER]:
@@ -298,22 +364,43 @@ func take_hit(amount: int, from: Vector2) -> bool:
 	return true
 
 
-## The block clip, unless it is busy with a tell, bash or turn.
+## The block clip when calm; busy (tell, bash, turn, search, stagger) it
+## keeps going and the shield flares with white sparks instead (G7).
 func _block() -> void:
 	if state in [State.GUARD, State.ADVANCE, State.RECOVER]:
 		visual.play(&"block", true)
-
-
-## Push: nothing from the front; from behind a stagger that can shove it.
-func stagger(from: Vector2) -> void:
-	if not is_hittable():
 		return
+	shield_flash = shield_flare_seconds
+	world.fx.sparks(global_position + Vector2(facing * body_size.x * 0.5, -body_size.y * 0.1), Vector2(facing, -0.4), shield_spark)
+
+
+## Sparks and a puff of steam out of the rear vent, and its light (G8).
+func _vent_burst() -> void:
+	vent_flash = maxf(vent_flash, vent_flare_seconds)
+	var vent := global_position + Vector2(-facing * body_size.x * 0.5, -body_size.y * 0.15)
+	world.fx.sparks(vent, Vector2(-facing, -0.5), vent_spark)
+	world.fx.steam(vent, Vector2(-facing * 0.5, -1.0))
+
+
+## Point on Elias's body edge that faces the Bulwark, at mid height.
+func _contact_on(player: EchoPlayer) -> Vector2:
+	var body := player.hurt_rect()
+	return Vector2(body.position.x if global_position.x < body.get_center().x else body.end.x, body.get_center().y)
+
+
+## Push: from the front it bounces off the shield (&"block": block clip or
+## shield flare, G7); from behind a stagger that can shove it (&"stagger").
+## &"" when it cannot be pushed.
+func stagger(from: Vector2) -> StringName:
+	if not is_hittable():
+		return &""
 	if not _from_behind(from):
 		vent_flash = 0.5
 		_block()
-		return
+		return &"block"
 	_set_state(State.STAGGER)
 	velocity.x = signf(global_position.x - from.x) * scaled(stagger_speed)
+	return &"stagger"
 
 
 func _die() -> void:
@@ -333,7 +420,7 @@ func _explode() -> void:
 
 
 func action_state() -> StringName:
-	return [&"guard", &"advance", &"turn", &"tell", &"bash", &"recover", &"stagger", &"dead", &"falling", &"gone"][state]
+	return [&"guard", &"advance", &"turn", &"tell", &"bash", &"recover", &"stagger", &"dead", &"falling", &"gone", &"search"][state]
 
 
 func reset_enemy() -> void:
@@ -346,8 +433,9 @@ func reset_enemy() -> void:
 	facing = -1
 	position = home
 	velocity = Vector2.ZERO
-	collision_layer = 1 << layer_id
-	collision_mask = 1 << layer_id
+	EnemyBody.make_solid(self, layer_id)
+	if is_instance_valid(world.player):
+		EnemyBody.unghost(self, world.player)
 	show()
 	visual.play(&"idle", true)
 	_apply_facing()

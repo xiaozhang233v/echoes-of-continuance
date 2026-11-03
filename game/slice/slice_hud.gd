@@ -25,6 +25,13 @@ var hint := ""
 var message := ""
 var message_time := 0.0
 var refusal_time := 0.0
+## Pulse charges as three arcs right of the anchor ring (quick spec
+## plunge-and-pulse P2): cyan full, dim spent, the one coming back brightens.
+var pulse_shown := false
+var pulse_charges := 3
+var pulse_max := 3
+var pulse_progress := 0.0
+var pulse_empty_time := 0.0
 var fade := 0.0
 var fade_target := 0.0
 var card_title := ""
@@ -46,6 +53,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	message_time = maxf(0.0, message_time - delta)
 	refusal_time = maxf(0.0, refusal_time - delta)
+	pulse_empty_time = maxf(0.0, pulse_empty_time - delta)
 	fade = move_toward(fade, fade_target, delta / 0.5)
 	_canvas.queue_redraw()
 
@@ -65,6 +73,11 @@ func show_message(text: String, seconds: float = 2.6) -> void:
 ## Two short dull pulses on the anchor ring (refused switch, art bible 2.4).
 func pulse_refusal() -> void:
 	refusal_time = 0.5
+
+
+## The same two dull pulses on the charge arcs: L pressed with none left.
+func pulse_empty() -> void:
+	pulse_empty_time = 0.5
 
 
 func is_card_open() -> bool:
@@ -99,6 +112,8 @@ func _draw_hud() -> void:
 		_canvas.draw_arc(centre, 11, 0, TAU, 32, Color(DIM, 0.9), 3.0)
 		_canvas.draw_arc(centre, 11, -PI / 2, -PI / 2 + TAU * clampf(switch_ready, 0, 1), 32, ring_color, 3.0)
 		_canvas.draw_string(font, centre + Vector2(-4, 5), "Q", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, BONE)
+	if pulse_shown and pulse_max > 0:
+		_draw_pulse_charges(Vector2(24 + max_health * 20 + 52, 27))
 	if message_time > 0.0 and not message.is_empty():
 		var alpha := clampf(message_time / 0.4, 0.0, 1.0)
 		_centered_text(message, Vector2(size.x / 2, 64), 18, Color(BONE, alpha), true)
@@ -113,6 +128,22 @@ func _draw_hud() -> void:
 	if ending and fade >= 1.0:
 		_centered_text("ECHOES OF CONTINUANCE", Vector2(size.x / 2, size.y / 2 - 10), 26, BONE, false)
 		_centered_text("End of the vertical slice", Vector2(size.x / 2, size.y / 2 + 26), 16, Color(BONE, 0.7), false)
+
+
+func _draw_pulse_charges(centre: Vector2) -> void:
+	var span := TAU / pulse_max
+	var gap := 0.35
+	for i in pulse_max:
+		var start := -PI / 2 + i * span + gap / 2
+		var color := DIM
+		if pulse_empty_time > 0.0:
+			color = Color(AMBER, 1.0 if fmod(pulse_empty_time, 0.25) > 0.12 else 0.3)
+		elif i < pulse_charges:
+			color = CYAN
+		elif i == pulse_charges:
+			_canvas.draw_arc(centre, 7, start, start + span - gap, 12, DIM, 3.0)
+			color = Color(CYAN, 0.15 + 0.45 * pulse_progress)
+		_canvas.draw_arc(centre, 7, start, start + span - gap, 12, color, 3.0)
 
 
 func _centered_text(text: String, at: Vector2, font_size: int, color: Color, panel: bool) -> void:

@@ -44,12 +44,13 @@ func build() -> void:
 	b.shaft(x0 + 1120, ground - 380, 440)
 	b.wall(C3_X, x1, ground, ["wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], low, false)
 	world.add_solid(Rect2(C3_X, ceiling - 60, x1 - C3_X, low - ceiling + 60), 3)
-	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.PRESENT, -9)
-	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.MEMORY, -9)
-	b.ceiling(C3_X, x1, low)
+	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.PRESENT, -10)
+	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.MEMORY, -10)
 	# Above the low corridor: a mezzanine wall band and ducts, not a black void.
 	b.tile_x("wall_upper_band_a.png", C3_X, x1, low - 252.0, SliceBuilder.BOTH, -9, Color(0.7, 0.68, 0.66))
 	b.tile_x("wall_upper_band_b.png", C3_X, x1, low - 452.0, SliceBuilder.BOTH, -9, Color(0.55, 0.53, 0.52))
+	# Where the ceiling drops into the corridor: a pillar up to the mezzanine top.
+	b.pillar(C3_X, ground, low - 452.0)
 	b.floor_run(x0, HATCH.x, ground)
 	b.floor_run(HATCH.x, HATCH.y, ground, 2)
 	b.floor_run(HATCH.y, x1, ground)
@@ -66,20 +67,25 @@ func build() -> void:
 	puddle.setup(world)
 	b.piece("decal_puddle_long_a.png", Vector2(PUDDLE.x + 30, ground + 2), "bl", SliceBuilder.PRESENT, -1)
 	b.block(PLATFORM, 3)
+	# C2's enemies hunt only up to C3's entry: C3 stays the Bulwark alone
+	# (lead 2026-10-28).
+	var c2_span := Vector2(x0, C3_X)
 	for i in 2:
 		var at := Vector2(13060.0, ground - 40) if i == 0 else Vector2(PLATFORM.position.x - 120, ground - 40)
-		hounds.append(enemy(HOUND, at, &"c2", {"dormant": true}))
-	gun = enemy(GUN, Vector2(PLATFORM.position.x + 160, PLATFORM.position.y - 40), &"c2")
+		hounds.append(enemy(HOUND, at, &"c2", {"dormant": true, "chase_span": c2_span}))
+	gun = enemy(GUN, Vector2(PLATFORM.position.x + 160, PLATFORM.position.y - 40), &"c2", {"chase_span": c2_span})
 	# C3: the low corridor, hatch H-01 with its wall lever, the Bulwark.
 	hatch = HatchTrap.new()
 	hatch.position = Vector2(HATCH.x, ground)
 	hatch.width = HATCH.y - HATCH.x
+	# The hatch itself is Present-only: the layer toggle then leaves its
+	# open/closed art (shown one at a time by the hatch) alone.
+	hatch.add_to_group(SliceBuilder.PRESENT)
 	world.add_child(hatch)
 	hatch.setup(world, func(piece: String) -> Sprite2D:
 		var art := Sprite2D.new()
 		art.texture = b.tex(piece)
 		art.centered = false
-		art.add_to_group(SliceBuilder.PRESENT)
 		return art)
 	b.tile_rect("floor_fill_a.png", Rect2(HATCH.x, ground + 73, HATCH.y - HATCH.x, 600), SliceBuilder.PRESENT, -3, Color(0.35, 0.33, 0.31))
 	# Memory: the same hatch, closed, with its grey-white safety stripes.

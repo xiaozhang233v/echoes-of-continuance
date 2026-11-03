@@ -10,13 +10,19 @@ extends CharacterBody2D
 ## and scale with the exported art (47 px today, ~65 px after the re-export).
 ## The world passed to [method setup] provides: player, current_layer,
 ## has_clear_line(from, to, layer), claim_melee_slot(hound),
-## release_melee_slot(hound), hound_exploded(hound, at, radius, damage) and the
-## feel hooks impact(at, direction, strength) / shake(amount).
+## release_melee_slot(hound), melee_slot_free(), chase_span(at),
+## hound_exploded(hound, at, radius, damage) and the feel hooks
+## impact(at, direction, strength) / shake(amount).
+##
+## Bodies and the hunt (quick spec enemy-solid-bodies-and-room-chase,
+## 2026-10-28): the body is solid to Elias and other enemies (EnemyBody);
+## once it has seen Elias it hunts him through its room and never gives up;
+## while he is in Memory or out of the room it searches where he was last.
 
 signal state_changed(state: StringName)
 signal died_at(at: Vector2)
 
-enum State { GUARD, CHASE, WAIT, TELL, ATTACK, PIN, WHIFF, RECOVER, HURT, STAGGER, DEAD, GONE, DORMANT, SHOCKED }
+enum State { GUARD, CHASE, WAIT, TELL, ATTACK, PIN, WHIFF, RECOVER, HURT, STAGGER, DEAD, GONE, DORMANT, SHOCKED, SEARCH }
 
 @export_file("*.json") var manifest_path := "res://assets/characters/hound/manifest.json"
 @export var max_health := 4
@@ -24,7 +30,6 @@ enum State { GUARD, CHASE, WAIT, TELL, ATTACK, PIN, WHIFF, RECOVER, HURT, STAGGE
 @export var reference_art_height := 47.0
 @export var detect_range := 420.0
 @export var detect_height := 140.0
-@export var lose_range := 620.0
 @export var run_speed := 230.0
 @export var pounce_range := 190.0
 @export var wait_distance := 260.0
@@ -49,6 +54,32 @@ enum State { GUARD, CHASE, WAIT, TELL, ATTACK, PIN, WHIFF, RECOVER, HURT, STAGGE
 @export var dormant := false
 ## Stun from an electrified puddle (level doc C2): seconds, weak point open.
 @export var shock_duration := 1.5
+@export_group("Body and hunt")
+## Room x range it never leaves; zero takes the world's room around home.
+@export var chase_span := Vector2.ZERO
+## Searching: prowl this far either side of where it stops (canvas px, not
+## scaled; 0 waits in place).
+@export var prowl_radius := 60.0
+## Closer than this to the last known position counts as there (canvas px).
+@export var search_arrive := 8.0
+## Stops this short of another enemy's body instead of running into it.
+@export var queue_gap := 10.0
+## Sideways speed off a head it landed on (canvas px/s).
+@export var head_slide_speed := 360.0
+## Touching Elias's body counts as the pounce reaching him (canvas px).
+@export var contact_pad := 3.0
+@export_group("Hit reactions")
+## Quick spec hound-interaction-pass-2026-10-28 G3: hit-stop when the
+## pounce pins Elias, and the feel of each bite of the pin (pin_bite).
+@export var pin_hit_stop_ticks := 5
+@export var bite_hit_stop_ticks := 2
+@export var bite_spark := 0.5
+@export var bite_trauma := 0.15
+## Flash when thrown off by K (G3), when a push meets the weak-point window
+## and does not move it (G10), and when a strike or push meets it asleep (G12).
+@export var thrown_flash := 0.5
+@export var brace_flash := 0.4
+@export var asleep_flash := 0.3
 
 var world: Node
 var visual: ClipPlayer
@@ -64,6 +95,15 @@ var airborne_attack := false
 var state_time := 0.0
 var holding_slot := false
 var tell_light: PointLight2D
+## Where Elias was last seen in its room (x); a search goes there.
+var last_known_x := 0.0
+## Room x range (unshrunk), resolved on the first physics step.
+var room_span := Vector2.ZERO
+var _search_arrived := false
+var _prowl_center := 0.0
+var _prowl_dir := 1
+## Rising from dormant: it stands guard after, it does not hunt yet.
+var _waking := false
 
 
 func _ready() -> void:
@@ -92,8 +132,7 @@ func _ready() -> void:
 	box.size = body_size
 	shape.shape = box
 	add_child(shape)
-	collision_layer = 1 << 4
-	collision_mask = 1 << layer_id
+	EnemyBody.make_solid(self, layer_id)
 	floor_snap_length = 6.0
 	tell_light = PointLight2D.new()
 	tell_light.texture = preload("res://core/feel/light_radial.tres")
@@ -121,18 +160,26 @@ func _physics_process(delta: float) -> void:
 	state_time += delta
 	visible = world.current_layer == layer_id
 	var player: EchoPlayer = world.player
+	if room_span == Vector2.ZERO:
+		room_span = EnemyBody.room(world, home, chase_span)
+	EnemyBody.sync_mask(self, layer_id, world.current_layer == layer_id)
 	if state != State.DEAD and position.y > world.kill_y:
 		_set_state(State.GONE)
 		hide()
 		return
+	# Hunting: Elias in the Present and in its room. It always knows where
+	# he is then; sight only matters for the first detection.
+	var reach := _in_reach(player)
+	if reach:
+		last_known_x = player.global_position.x
 	match state:
 		State.GUARD:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
-			if _can_see(player, scaled(detect_range)):
+			if reach and _can_see(player, scaled(detect_range)):
 				_set_state(State.CHASE)
 		State.CHASE:
-			if not _can_see(player, scaled(lose_range)):
-				_set_state(State.GUARD)
+			if not reach:
+				_search()
 			else:
 				_face(player.global_position.x)
 				var gap := absf(player.global_position.x - global_position.x)
@@ -143,25 +190,36 @@ func _physics_process(delta: float) -> void:
 					else:
 						_set_state(State.WAIT)
 				else:
-					velocity.x = facing * scaled(run_speed) if _floor_ahead() else 0.0
+					# Queued behind another body: stand, don't run in place.
+					velocity.x = facing * scaled(run_speed) if _floor_ahead() and not _queued(facing) else 0.0
+					visual.play(&"run" if velocity.x != 0.0 else &"idle")
 		State.WAIT:
-			if not _can_see(player, scaled(lose_range)):
-				_set_state(State.GUARD)
+			if not reach:
+				_search()
 			else:
 				_face(player.global_position.x)
 				var gap := absf(player.global_position.x - global_position.x)
-				var away := 0.0
+				var away := 0
 				if gap < scaled(wait_distance) - 12: away = -facing
 				elif gap > scaled(wait_distance) + 40: away = facing
-				velocity.x = away * scaled(run_speed) * 0.5 if away != 0 and _floor_ahead(int(away)) else 0.0
+				var free_way := away != 0 and _floor_ahead(away) and not _queued(away)
+				velocity.x = away * scaled(run_speed) * 0.5 if free_way else 0.0
 				if gap <= scaled(pounce_range) and world.claim_melee_slot(self):
 					holding_slot = true
 					_start_tell(player)
+				elif world.melee_slot_free():
+					# The slot came free: close in to take it (B8).
+					_set_state(State.CHASE)
 		State.TELL:
 			velocity.x = 0
 			# Switching layers voids the tell (GDD C1 rule 4).
 			if not _target_valid(player):
-				_set_state(State.GUARD)
+				_search()
+		State.SEARCH:
+			if reach:
+				_set_state(State.CHASE)
+			else:
+				_prowl()
 		State.ATTACK:
 			if airborne_attack:
 				_try_pin(player)
@@ -198,8 +256,13 @@ func _physics_process(delta: float) -> void:
 		State.DEAD:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
 	if state != State.PIN:
+		var off := EnemyBody.head_side(self)
+		if off != 0:
+			velocity.x = off * head_slide_speed
 		velocity.y += gravity * size_scale * delta
 		move_and_slide()
+		EnemyBody.after_move(self, player, hurtbox())
+		EnemyBody.keep_in(self, _span())
 	_update_tell_light()
 	visual.facing = facing
 	visual.step()
@@ -214,6 +277,52 @@ func _can_see(player: EchoPlayer, reach: float) -> bool:
 
 func _target_valid(player: EchoPlayer) -> bool:
 	return is_instance_valid(player) and player.health > 0 and world.current_layer == layer_id
+
+
+## Elias can be hunted: alive, in its layer and inside its room.
+func _in_reach(player: EchoPlayer) -> bool:
+	return _target_valid(player) and player.global_position.x >= room_span.x and player.global_position.x <= room_span.y
+
+
+## Where its centre may go: the room shrunk by half its width.
+func _span() -> Vector2:
+	return Vector2(room_span.x + body_size.x / 2.0, room_span.y - body_size.x / 2.0)
+
+
+func _queued(direction: int) -> bool:
+	return EnemyBody.enemy_ahead(self, direction, queue_gap)
+
+
+## Elias left its reach: the attack in progress is void, it goes searching
+## where he was last (spec C2).
+func _search() -> void:
+	_search_arrived = false
+	_set_state(State.SEARCH)
+
+
+## Runs to the last known position (inside the room), then prowls around
+## where it stopped until Elias is back.
+func _prowl() -> void:
+	var span := _span()
+	var goal := clampf(last_known_x, span.x, span.y)
+	var can_step := func(dir: int) -> bool: return _floor_ahead(dir) and not _queued(dir) and global_position.x + dir * 4.0 >= span.x and global_position.x + dir * 4.0 <= span.y
+	if not _search_arrived:
+		var dir := 1 if goal > global_position.x else -1
+		if absf(goal - global_position.x) <= search_arrive or not can_step.call(dir):
+			_search_arrived = true
+			_prowl_center = global_position.x
+			_prowl_dir = dir
+		else:
+			facing = dir
+			velocity.x = dir * scaled(run_speed)
+			visual.play(&"run")
+			return
+	var step := EnemyBody.prowl_direction(global_position.x, _prowl_center, prowl_radius, _prowl_dir, can_step)
+	if step != 0:
+		_prowl_dir = step
+		facing = step
+	velocity.x = step * scaled(run_speed) * 0.5
+	visual.play((&"prowl" if manifest.has_clip(&"prowl") else &"run") if step != 0 else &"idle")
 
 
 func _face(x: float) -> void:
@@ -239,10 +348,13 @@ func _start_tell(player: EchoPlayer) -> void:
 
 
 func _set_state(next: State) -> void:
-	if next in [State.GUARD, State.RECOVER, State.WHIFF, State.PIN, State.HURT, State.STAGGER, State.DEAD, State.GONE, State.SHOCKED, State.DORMANT] and holding_slot:
+	if next in [State.GUARD, State.RECOVER, State.WHIFF, State.PIN, State.HURT, State.STAGGER, State.DEAD, State.GONE, State.SHOCKED, State.DORMANT, State.SEARCH] and holding_slot:
 		holding_slot = false
 		world.release_melee_slot(self)
+	var unpinning := state == State.PIN and next != State.PIN
 	state = next
+	if unpinning:
+		_unpin_body()
 	state_time = 0.0
 	airborne_attack = false if next != State.ATTACK else airborne_attack
 	match next:
@@ -256,7 +368,7 @@ func _set_state(next: State) -> void:
 			else:
 				visual.play_at(&"pounce", visual.manifest.clip(&"pounce").ticks - 1)
 				visual.finished = true
-		State.CHASE: visual.play(&"run")
+		State.CHASE, State.SEARCH: visual.play(&"run")
 	state_changed.emit(action_state())
 
 
@@ -281,6 +393,13 @@ func _on_event(event: Dictionary) -> void:
 				world.dust(global_position + Vector2(facing * body_size.x * (0.35 if event.get("feet", "") == "front" else -0.35), body_size.y / 2.0), 0.35)
 		&"explode":
 			_explode()
+		&"pin_bite":
+			# The bite lands on Elias's pin damage tick (both every 60 ticks).
+			if state == State.PIN and world.get("fx"):
+				var mouth := global_position + Vector2(facing * body_size.x * 0.5, body_size.y * 0.15)
+				world.fx.sparks(mouth, Vector2(facing, -0.4), bite_spark)
+				world.fx.hit_stop(bite_hit_stop_ticks)
+				world.shake(bite_trauma)
 		&"despawn":
 			_set_state(State.GONE)
 			hide()
@@ -298,14 +417,13 @@ func _on_clip_finished(clip: StringName) -> void:
 			if state == State.WHIFF:
 				_set_state(State.RECOVER)
 				visual.play(&"recover", true)
-		&"recover":
+		&"recover", &"wake":
 			if state == State.RECOVER:
-				_set_state(State.CHASE)
+				# Woken from dormant it stands guard; otherwise back to the hunt.
+				_set_state(State.GUARD if _waking else State.CHASE)
+				_waking = false
 		&"hurt":
 			if state == State.HURT:
-				_set_state(State.CHASE)
-		&"wake":
-			if state == State.RECOVER:
 				_set_state(State.CHASE)
 
 
@@ -318,7 +436,8 @@ func _pin_offset() -> Vector2:
 func _try_pin(player: EchoPlayer) -> void:
 	if not _target_valid(player) or player.pinned_by != null:
 		return
-	if not hurtbox().intersects(player.hurt_rect()):
+	# The bodies are solid: touching Elias is the pounce reaching him (B7).
+	if not hurtbox().grow(contact_pad).intersects(player.hurt_rect()):
 		return
 	if player.invulnerability > 0 or player.dodge_guarded():
 		return
@@ -326,17 +445,30 @@ func _try_pin(player: EchoPlayer) -> void:
 	if player.health <= 0:
 		_land_whiff()
 		return
+	# The pin is the one allowed overlap (B6).
+	EnemyBody.ghost(self, player)
 	player.apply_pin(self)
 	velocity = Vector2.ZERO
 	_set_state(State.PIN)
 	if world.has_method("impact"):
 		world.impact(player.global_position, Vector2(facing, 0), 0.8)
+	if world.get("fx"):
+		world.fx.hit_stop(pin_hit_stop_ticks)
 
 
 func _land_whiff() -> void:
 	airborne_attack = false
 	_set_state(State.WHIFF)
 	visual.play(&"whiff", true)
+
+
+## The pin's overlap ends with it: the hound steps out beside Elias at once,
+## on the side it stands on; against a wall they pass through each other
+## until apart (B6).
+func _unpin_body() -> void:
+	var player: EchoPlayer = world.player
+	if is_instance_valid(player):
+		EnemyBody.unpin(self, player, hurtbox(), 1 if global_position.x >= player.global_position.x else -1)
 
 
 ## Elias pressed push while pinned: thrown off, then a short stagger.
@@ -347,7 +479,10 @@ func break_pin(from: Vector2) -> void:
 	if away == 0: away = facing
 	_set_state(State.STAGGER)
 	visual.play(_stagger_clip(), true)
+	visual.flash_white(thrown_flash)
 	velocity = Vector2(away * scaled(thrown_speed.x), scaled(thrown_speed.y))
+	if world.has_method("pin_broken"):
+		world.pin_broken(global_position, Vector2(away, -0.5))
 
 
 func _stagger_clip() -> StringName:
@@ -364,8 +499,9 @@ func hurtbox() -> Rect2:
 	return Rect2(global_position - body_size / 2.0, body_size)
 
 
+## Asleep it can be struck, but nothing gets through (take_hit refuses).
 func is_hittable() -> bool:
-	return state not in [State.DEAD, State.GONE, State.DORMANT] and visible
+	return state not in [State.DEAD, State.GONE] and visible
 
 
 ## True while the whiff's flank battery is exposed (weak_point event).
@@ -389,6 +525,7 @@ func wake() -> void:
 	if state != State.DORMANT:
 		return
 	visual.emissive_gain = 1.0
+	_waking = true
 	_set_state(State.RECOVER)
 	visual.play(&"wake" if manifest.has_clip(&"wake") else &"recover", true)
 
@@ -412,9 +549,13 @@ func shock() -> void:
 
 ## A strike landed. In the weak-point window the hound neither flinches nor
 ## moves (rule 8); otherwise it is interrupted into hurt with knockback.
-## Returns true: hounds have no armour (a Bulwark returns false when blocked).
+## Returns true, except asleep: the strike bounces off like off a shield
+## and it neither wakes nor takes damage (GDD C1 rule 3, quick spec G12).
 func take_hit(amount: int, from: Vector2) -> bool:
 	if not is_hittable() or amount <= 0:
+		return false
+	if state == State.DORMANT:
+		visual.flash_white(asleep_flash)
 		return false
 	health = maxi(0, health - amount)
 	visual.flash_white(1.0)
@@ -435,19 +576,28 @@ func take_hit(amount: int, from: Vector2) -> bool:
 	return true
 
 
-## Push (K): stagger and displacement, no damage (rule 7). Ignored in the
-## weak-point window like any knockback.
-func stagger(from: Vector2) -> void:
-	if not is_hittable() or weak_point_open():
-		return
+## Push (K): stagger and displacement, no damage (rule 7). Returns what the
+## push did: &"stagger"; &"brace" in the weak-point window, where it does
+## not move (rule 8) and only flashes (G10); &"block" asleep, where the push
+## bounces off (G12); &"" when it cannot be pushed.
+func stagger(from: Vector2) -> StringName:
+	if not is_hittable():
+		return &""
+	if state == State.DORMANT:
+		visual.flash_white(asleep_flash)
+		return &"block"
+	if weak_point_open():
+		visual.flash_white(brace_flash)
+		return &"brace"
 	if state == State.PIN:
 		break_pin(from)
-		return
+		return &"stagger"
 	var away := signf(global_position.x - from.x)
 	if away == 0: away = -facing
 	_set_state(State.STAGGER)
 	visual.play(_stagger_clip(), true)
 	velocity = Vector2(away * scaled(stagger_speed), -scaled(65.0))
+	return &"stagger"
 
 
 func _die(from: Vector2) -> void:
@@ -485,7 +635,7 @@ func _update_tell_light() -> void:
 
 ## Gameplay state name for tests and HUD hooks.
 func action_state() -> StringName:
-	return [&"guard", &"chase", &"wait", &"tell", &"attack", &"pin", &"whiff", &"recover", &"hurt", &"stagger", &"dead", &"gone", &"dormant", &"shocked"][state]
+	return [&"guard", &"chase", &"wait", &"tell", &"attack", &"pin", &"whiff", &"recover", &"hurt", &"stagger", &"dead", &"gone", &"dormant", &"shocked", &"search"][state]
 
 
 ## Common enemy interface (SliceWorld): encounter restart.
@@ -502,8 +652,11 @@ func reset_hound() -> void:
 	velocity = Vector2.ZERO
 	health = max_health
 	facing = -1
-	collision_layer = 1 << 4
-	collision_mask = 1 << layer_id
+	EnemyBody.make_solid(self, layer_id)
+	if is_instance_valid(world.player):
+		EnemyBody.unghost(self, world.player)
+	_waking = false
+	_search_arrived = false
 	set_physics_process(true)
 	show()
 	state = State.GUARD

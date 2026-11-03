@@ -5,7 +5,7 @@ extends Node2D
 ## geometry/lights in build_room(), and places enemies as children.
 ##
 ## Owns: input bindings and tap retention (same priority as the v0.28 opening:
-## interact, switch, dodge, push, attack), the two layers (Present 0 /
+## interact, switch, dodge, push, then pulse, attack), the two layers (Present 0 /
 ## Memory 1), the layer-switch seam and refusal outline, strike/push
 ## resolution from Elias's manifest hit points, the one-attacker melee slot,
 ## explosions, checkpoints with per-encounter restarts, interactables,
@@ -48,6 +48,24 @@ const PLAYER_SCENE := preload("res://player/player_texel1.tscn")
 @export var first_weak_hit_time_scale := 0.3
 ## Extra reach of a strike box past the manifest hit point (art px).
 @export var strike_pad := Vector2(14, 26)
+## Quick spec hound-interaction-pass-2026-10-28: hit-stop and sparks when
+## Elias throws a pinning hound off (G3), and the dust of a push that meets
+## a weak-point window and moves nothing (G10).
+@export var pin_break_hit_stop_ticks := 4
+@export var pin_break_spark := 0.6
+@export var brace_dust := 0.4
+## Quick spec plunge-and-pulse-moves-2026-10-28: weight of a plunge's hit and
+## of a pulse bolt's (a kill uses kill_hit_stop_ticks, a weak point adds
+## weak_hit_stop_bonus, as for strikes).
+@export var plunge_hit_stop_ticks := 7
+@export var plunge_trauma := 0.45
+@export var pulse_hit_stop_ticks := 2
+@export var pulse_trauma := 0.12
+@export var pulse_spark := 0.5
+
+## The landing box reaches this far below the feet, into a head under them.
+const PLUNGE_FEET_PAD := 8.0
+const PULSE_CYAN := Color("3fe0f5")
 
 var testing := false
 var reduced_motion := false
@@ -84,6 +102,7 @@ var last_switch := false
 var last_attack := false
 var last_dodge := false
 var last_push := false
+var last_pulse := false
 var elapsed := 0.0
 var paused_by_card := false
 var _focus: SliceInteractable
@@ -111,12 +130,15 @@ func _ready() -> void:
 	player = PLAYER_SCENE.instantiate()
 	player.position = spawn_point
 	add_child(player)
+	player.collision_mask = body_mask(current_layer)
 	checkpoint_position = spawn_point
 	player.died.connect(func() -> void:
 		death_timer = respawn_delay
 		hud.fade_target = 1.0)
 	player.animation_event.connect(_on_player_event)
 	player.landed.connect(_on_player_landed)
+	player.plunge_struck.connect(_on_plunge_struck)
+	player.pulse_fired.connect(_on_pulse_fired)
 	player.health_changed.connect(func(value: int) -> void: hud.health = value)
 	attach_shadow(player, player.body_size.x, player.body_size.y / 2.0)
 	camera = GameCamera.new()
@@ -139,6 +161,7 @@ func _ready() -> void:
 	hud.name = "Hud"
 	add_child(hud)
 	hud.card_closed.connect(_on_card_closed)
+	player.pulse_refused.connect(hud.pulse_empty)
 	hud.health = player.health
 	hud.max_health = player.MAX_HEALTH
 	apply_layer()
@@ -182,7 +205,7 @@ func _shadow_enemy(enemy: Node) -> void:
 
 
 func configure_input() -> void:
-	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"dodge":[KEY_SHIFT],"push":[KEY_K],"pause":[KEY_ESCAPE]}
+	var bindings := {"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"move_down":[KEY_S,KEY_DOWN],"jump":[KEY_SPACE],"interact":[KEY_E],"switch_layer":[KEY_Q],"attack":[KEY_J],"dodge":[KEY_SHIFT],"push":[KEY_K],"pulse":[KEY_L],"pause":[KEY_ESCAPE]}
 	for action: String in bindings:
 		if InputMap.has_action(action):
 			continue
@@ -227,20 +250,24 @@ func _physics_process(delta: float) -> void:
 	var attack_down := Input.is_action_pressed("attack")
 	var dodge_down := Input.is_action_pressed("dodge")
 	var push_down := Input.is_action_pressed("push")
+	var pulse_down := Input.is_action_pressed("pulse")
 	var interact_pressed := interact_down and not last_interact or pending_actions.has(&"interact")
 	var switch_pressed := switch_down and not last_switch or pending_actions.has(&"switch_layer")
 	var attack_pressed := attack_down and not last_attack or pending_actions.has(&"attack")
 	var dodge_pressed := dodge_down and not last_dodge or pending_actions.has(&"dodge")
 	var push_pressed := push_down and not last_push or pending_actions.has(&"push")
+	var pulse_pressed := pulse_down and not last_pulse or pending_actions.has(&"pulse")
 	var attack_direction: float = pending_actions.get(&"attack", 0.0)
 	var dodge_direction: float = pending_actions.get(&"dodge", 0.0)
 	var push_direction: float = pending_actions.get(&"push", 0.0)
+	var pulse_direction: float = pending_actions.get(&"pulse", 0.0)
 	pending_actions.clear()
 	last_interact = interact_down
 	last_switch = switch_down
 	last_attack = attack_down
 	last_dodge = dodge_down
 	last_push = push_down
+	last_pulse = pulse_down
 	_focus = nearest_interactable()
 	# One discrete action per frame, same priority as the opening.
 	if interact_pressed and interact():
@@ -251,8 +278,12 @@ func _physics_process(delta: float) -> void:
 		player.request_dodge(dodge_direction)
 	elif push_pressed:
 		player.request_push(push_direction)
+	elif pulse_pressed:
+		player.request_pulse(pulse_direction)
 	elif attack_pressed:
-		player.request_attack(attack_direction)
+		# Down + attack in the air is the plunge; otherwise a strike.
+		if not (Input.is_action_pressed("move_down") and player.request_plunge()):
+			player.request_attack(attack_direction)
 	resolve_player_attack()
 	_check_encounter_cleared()
 	var body := player.hurt_rect()
@@ -264,12 +295,12 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and not get_tree().paused:
-		open_card("Paused", "A / D move    Space jump (again in the air)    Shift slide\nJ strike, press again to chain    K push (breaks a pin)\nQ switch Present / Memory    E use\n\nEsc / E to continue")
+		open_card("Paused", "A / D move    Space jump (again in the air)    Shift slide\nJ strike, press again to chain    S / Down + J in the air plunge\nK push (breaks a pin)    L pulse (3 charges, they come back)\nQ switch Present / Memory    E use\n\nEsc / E to continue")
 		get_viewport().set_input_as_handled()
 		return
 	if player == null or player.health <= 0:
 		return
-	for action: StringName in [&"interact", &"switch_layer", &"dodge", &"push", &"attack"]:
+	for action: StringName in [&"interact", &"switch_layer", &"dodge", &"push", &"pulse", &"attack"]:
 		if event.is_action_pressed(action):
 			if not pending_actions.has(action):
 				var axis := Input.get_axis("move_left", "move_right")
@@ -299,6 +330,7 @@ func _on_card_closed() -> void:
 	last_attack = Input.is_action_pressed("attack")
 	last_dodge = Input.is_action_pressed("dodge")
 	last_push = Input.is_action_pressed("push")
+	last_pulse = Input.is_action_pressed("pulse")
 	player.synchronize_input()
 
 
@@ -338,8 +370,9 @@ func try_switch_layer() -> bool:
 	if reason == &"":
 		blocking = destination_blockers(1 - current_layer)
 		if not blocking.is_empty():
-			# A floor just under the feet is a landing, not an obstruction.
-			lift = step_up_clearance(1 - current_layer)
+			# A floor just under the feet is a landing, not an obstruction;
+			# an enemy's body never is (nobody stands on a head).
+			lift = step_up_clearance(1 - current_layer) if blocking_enemies(1 - current_layer).is_empty() else -1.0
 			if lift < 0.0:
 				reason = &"DESTINATION_BLOCKED"
 	if reason != &"":
@@ -355,10 +388,11 @@ func try_switch_layer() -> bool:
 		player.position.y -= lift
 		player.velocity.y = minf(player.velocity.y, 0.0)
 		player.reset_physics_interpolation()
-	player.collision_mask = 1 << current_layer
+	player.collision_mask = body_mask(current_layer)
 	player.current_layer = current_layer
 	player.cancel_attack()
 	player.cancel_push()
+	player.cancel_pulse()
 	player.release_pin()
 	cooldown_remaining = switch_cooldown
 	apply_layer()
@@ -378,9 +412,33 @@ func step_up_clearance(target: int) -> float:
 
 
 ## Rectangles of solids on [param target] that Elias's body would occupy
-## (shifted by [param offset]).
+## (shifted by [param offset]). Enemy bodies count: switching into one is
+## refused and its body box is outlined (2026-10-28).
 func destination_blockers(target: int, offset := Vector2.ZERO) -> Array[Rect2]:
 	var found: Array[Rect2] = []
+	for body in _bodies_at_destination(body_mask(target), offset):
+		if body is Node and body.has_meta("rect"):
+			found.append(body.get_meta("rect"))
+		elif body is Node and body.has_method("hurtbox"):
+			found.append(body.hurtbox())
+		elif body is Node2D:
+			found.append(Rect2(body.global_position - Vector2(24, 24), Vector2(48, 48)))
+	return found
+
+
+## Live enemy bodies on [param target] that Elias's body would occupy.
+func blocking_enemies(target: int) -> Array[Node]:
+	var found: Array[Node] = []
+	for body in _bodies_at_destination(EnemyBody.layer_bit(target)):
+		if body is Node:
+			found.append(body)
+	return found
+
+
+## Colliders on [param mask] overlapping Elias's body shape moved by
+## [param offset].
+func _bodies_at_destination(mask: int, offset := Vector2.ZERO) -> Array[Object]:
+	var found: Array[Object] = []
 	var collider: CollisionShape2D = player.get_node("BodyShape")
 	var probe := collider.shape.duplicate() as RectangleShape2D
 	# Touching a floor is not penetration.
@@ -388,16 +446,23 @@ func destination_blockers(target: int, offset := Vector2.ZERO) -> Array[Rect2]:
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = probe
 	query.transform = collider.global_transform.translated(offset)
-	query.collision_mask = 1 << target
+	query.collision_mask = mask
 	query.exclude = [player.get_rid()]
 	query.margin = 0.0
 	for hit in get_world_2d().direct_space_state.intersect_shape(query, 8):
-		var body: Object = hit.collider
-		if body is Node and body.has_meta("rect"):
-			found.append(body.get_meta("rect"))
-		elif body is Node2D:
-			found.append(Rect2(body.global_position - Vector2(24, 24), Vector2(48, 48)))
+		found.append(hit.collider)
 	return found
+
+
+## Elias's collision mask in [param layer]: its solids and its enemy bodies.
+func body_mask(layer: int) -> int:
+	return (1 << layer) | EnemyBody.layer_bit(layer)
+
+
+## Room x range an enemy spawned at [param at] hunts in and never leaves.
+## The sandbox is one room; the slice overrides this per SliceLayout room.
+func chase_span(_at: Vector2) -> Vector2:
+	return Vector2(bounds.position.x, bounds.end.x)
 
 
 ## Shows the active layer's art and lights, sets its ambient.
@@ -431,6 +496,7 @@ func resolve_player_attack() -> void:
 	if (not player.attack_active() and not player.push_active()) or player.health <= 0:
 		return
 	var box := strike_box()
+	var bounced := false
 	for enemy in enemies:
 		if not is_instance_valid(enemy) or not enemy.is_hittable() or enemy.layer_id != current_layer:
 			continue
@@ -442,10 +508,7 @@ func resolve_player_attack() -> void:
 		player.hit_targets.append(enemy.get_instance_id())
 		var contact := strike_contact(hurt)
 		if player.push_active():
-			enemy.stagger(player.global_position)
-			fx.hit_stop(push_hit_stop_ticks)
-			fx.dust(contact, 0.6)
-			shake(0.15)
+			bounced = _resolve_push(enemy, contact) or bounced
 			continue
 		var step := clampi(player.combo_step, 1, 3) - 1
 		var weak: bool = enemy.weak_point_open()
@@ -464,9 +527,190 @@ func resolve_player_attack() -> void:
 		if killed or step == 2:
 			fx.debris(contact, Vector2(player.facing, 0), 1.2 if killed else 0.8)
 		shake(hit_trauma[step] + (0.25 if killed else 0.0))
-		if weak and not first_weak_hit_done:
-			first_weak_hit_done = true
-			fx.slow_motion(first_weak_hit_slow_motion, first_weak_hit_time_scale)
+		_first_weak_hit(weak)
+	# A push that bounced off ends once this tick's targets are resolved.
+	if bounced:
+		player.cancel_push()
+
+
+## What a push did (quick spec hound-interaction-pass G7, G10-G12). Off a
+## shield or a sleeping body it bounces like a strike off armour; against a
+## weak-point window it moves nothing and gets no hit-stop, so it reads as
+## not having pushed; a push that breaks a Scout gets the kill feel. True
+## when it bounced.
+func _resolve_push(enemy: Node, contact: Vector2) -> bool:
+	var result: StringName = enemy.stagger(player.global_position)
+	match result:
+		&"block":
+			fx.hit_stop(blocked_hit_stop_ticks)
+			fx.sparks(contact, Vector2(-player.facing, -0.6), 0.6)
+			player.recoil_from_block()
+			shake(0.12)
+			return true
+		&"brace":
+			fx.dust(contact, brace_dust)
+		&"stagger":
+			if enemy.health <= 0:
+				fx.hit_stop(kill_hit_stop_ticks)
+				fx.debris(contact, Vector2(player.facing, 0), 1.2)
+				shake(0.15 + 0.25)
+			else:
+				fx.hit_stop(push_hit_stop_ticks)
+				fx.dust(contact, 0.6)
+				shake(0.15)
+	return false
+
+
+## Elias threw a pinning hound off with K: a short hit-stop and sparks where
+## it was thrown from (quick spec hound-interaction-pass G3).
+func pin_broken(at: Vector2, direction: Vector2) -> void:
+	fx.hit_stop(pin_break_hit_stop_ticks)
+	fx.sparks(at, direction, pin_break_spark)
+
+
+## The first weak-point hit of the session gets a short slow motion.
+func _first_weak_hit(weak: bool) -> void:
+	if weak and not first_weak_hit_done:
+		first_weak_hit_done = true
+		fx.slow_motion(first_weak_hit_slow_motion, first_weak_hit_time_scale)
+
+
+## Box of a plunge that struck at [param feet]: plunge_reach to each side and
+## above the feet, and a little below them (into a head he lands on).
+func plunge_box(feet: Vector2) -> Rect2:
+	var reach := player.plunge_reach
+	return Rect2(feet.x - reach.x, feet.y - reach.y, reach.x * 2.0, reach.y + PLUNGE_FEET_PAD)
+
+
+## The plunge landed on the floor or on a head (quick spec plunge-and-pulse
+## P1, P3): every enemy in its box takes one hit through take_hit, so
+## armour, weak points and sleep answer as they do to a strike; a blocked
+## hit only clanks (Elias lands or bounces regardless).
+func _on_plunge_struck(feet: Vector2) -> void:
+	if player.health <= 0:
+		return
+	var box := plunge_box(feet)
+	for enemy in enemies:
+		if not is_instance_valid(enemy) or not enemy.is_hittable() or enemy.layer_id != current_layer:
+			continue
+		var hurt: Rect2 = enemy.hurtbox()
+		if not box.intersects(hurt) or not has_clear_line(feet + Vector2(0, -8), hurt.get_center(), current_layer):
+			continue
+		var contact := Vector2(clampf(feet.x, hurt.position.x + 4.0, hurt.end.x - 4.0), clampf(feet.y - 12.0, hurt.position.y + 4.0, hurt.end.y - 4.0))
+		var side := signf(hurt.get_center().x - feet.x)
+		if side == 0.0: side = float(player.facing)
+		var weak: bool = enemy.weak_point_open()
+		if not enemy.take_hit(player.plunge_damage, feet):
+			fx.hit_stop(blocked_hit_stop_ticks)
+			fx.sparks(contact, Vector2(-side, -0.6), 0.6)
+			shake(0.12)
+			continue
+		var killed: bool = enemy.health <= 0
+		fx.hit_stop(kill_hit_stop_ticks if killed else plunge_hit_stop_ticks + (weak_hit_stop_bonus if weak else 0))
+		fx.sparks(contact, Vector2(side, -0.6), 1.4)
+		fx.debris(contact, Vector2(side, 0), 1.2 if killed else 0.8)
+		shake(plunge_trauma + (0.25 if killed else 0.0))
+		_first_weak_hit(weak)
+
+
+## The pulse's fire tick (P2): an enemy right under the bracer is hit at once;
+## otherwise a bolt leaves toward the auto-aim's target, or straight ahead.
+func _on_pulse_fired(muzzle: Vector2) -> void:
+	var side := player.facing
+	var close := pulse_point_blank(muzzle)
+	if close != null:
+		var hurt: Rect2 = close.hurtbox()
+		pulse_hit(close, Vector2(clampf(muzzle.x, hurt.position.x + 4.0, hurt.end.x - 4.0), hurt.position.y + 4.0), side)
+		return
+	var bolt := PulseBolt.new()
+	bolt.world = self
+	bolt.layer_id = current_layer
+	bolt.position = muzzle
+	bolt.velocity = pulse_direction(muzzle) * player.pulse_speed
+	bolt.life = player.pulse_life
+	bolt.side = side
+	bolt.art = player.visual.manifest.projectiles.get("pulse_bolt", {}) if player.visual and player.visual.manifest else {}
+	add_child(bolt)
+
+
+## Awake enemies a pulse may aim at: hittable, in this layer, not asleep.
+func _pulse_candidates() -> Array[Node]:
+	var found: Array[Node] = []
+	for enemy in enemies:
+		if is_instance_valid(enemy) and enemy.is_hittable() and enemy.layer_id == current_layer and enemy.action_state() != &"dormant":
+			found.append(enemy)
+	return found
+
+
+## Auto-aim (P2): toward the centre of the nearest awake enemy ahead of Elias,
+## within the bolt's range, inside the aim cone and in clear sight; straight
+## ahead when there is none.
+func pulse_direction(muzzle: Vector2) -> Vector2:
+	var forward := float(player.facing)
+	var reach := player.pulse_speed * player.pulse_life
+	var best := Vector2.ZERO
+	var best_distance := INF
+	for enemy in _pulse_candidates():
+		var centre: Vector2 = enemy.hurtbox().get_center()
+		var to := centre - muzzle
+		if (centre.x - player.global_position.x) * forward <= 0.0 or to.x * forward <= 0.0 or to.length() > reach:
+			continue
+		var angle := rad_to_deg(atan2(to.y, absf(to.x)))
+		if angle > player.pulse_aim_down or angle < -player.pulse_aim_up:
+			continue
+		if to.length() < best_distance and has_clear_line(muzzle, centre, current_layer):
+			best = to
+			best_distance = to.length()
+	return best.normalized() if best_distance < INF else Vector2(forward, 0)
+
+
+## An awake enemy so close that it stands under the bracer (between Elias and
+## the muzzle): the bolt cannot fly down onto it, so it is hit at once.
+func pulse_point_blank(muzzle: Vector2) -> Node:
+	var near := minf(player.global_position.x, muzzle.x)
+	var far := maxf(player.global_position.x, muzzle.x)
+	var feet := player.global_position.y + player.body_size.y / 2.0
+	var best: Node = null
+	var best_distance := INF
+	for enemy in _pulse_candidates():
+		var hurt: Rect2 = enemy.hurtbox()
+		var distance := absf(hurt.get_center().x - player.global_position.x)
+		var under := hurt.position.y > muzzle.y and hurt.position.y < feet
+		if hurt.end.x >= near and hurt.position.x <= far and under and distance < best_distance:
+			best = enemy
+			best_distance = distance
+	return best
+
+
+## First enemy (awake or asleep) whose body holds [param at] in [param layer].
+func pulse_target_at(at: Vector2, layer: int) -> Node:
+	for enemy in enemies:
+		if is_instance_valid(enemy) and enemy.is_hittable() and enemy.layer_id == layer and enemy.hurtbox().has_point(at):
+			return enemy
+	return null
+
+
+## A pulse bolt reached [param enemy] at [param at], shot from side
+## [param side] (P3): one hit through take_hit; off a shield or a sleeping
+## body it only sparks white.
+func pulse_hit(enemy: Node, at: Vector2, side: int) -> void:
+	var weak: bool = enemy.weak_point_open()
+	if not enemy.take_hit(player.pulse_damage, at - Vector2(side * 64.0, 0)):
+		fx.sparks(at, Vector2(-side, -0.6), 0.6)
+		return
+	var killed: bool = enemy.health <= 0
+	fx.hit_stop(kill_hit_stop_ticks if killed else pulse_hit_stop_ticks + (weak_hit_stop_bonus if weak else 0))
+	fx.sparks(at, Vector2(side, -0.4), pulse_spark)
+	fx.flash_light(at, PULSE_CYAN, 1.2, 0.06, 0.4)
+	if killed:
+		fx.debris(at, Vector2(side, 0), 1.2)
+	shake(pulse_trauma + (0.25 if killed else 0.0))
+	_first_weak_hit(weak)
+
+
+## A bolt that hit a wall or ran out: a cyan blink where it ended.
+func pulse_fizzle(at: Vector2) -> void:
+	fx.flash_light(at, PULSE_CYAN, 0.6, 0.06, 0.3)
 
 
 ## World point where the active strike meets [param hurt]: the manifest's
@@ -532,6 +776,11 @@ func release_melee_slot(enemy: Node) -> void:
 		melee_slot = null
 
 
+## True when no enemy holds the melee slot (a waiting hound closes in).
+func melee_slot_free() -> bool:
+	return melee_slot == null or not is_instance_valid(melee_slot)
+
+
 func shake(amount: float) -> void:
 	if is_instance_valid(camera) and not reduced_motion:
 		camera.add_trauma(amount)
@@ -547,7 +796,9 @@ func impact(at: Vector2, direction: Vector2, strength: float = 1.0) -> void:
 
 
 ## Explosion from a dead machine's overload: VFX from its manifest, blast
-## damage to Elias and other enemies in radius, light, sparks, debris, shake.
+## damage to Elias (it knocks him down: GDD C2, quick spec
+## hound-interaction-pass G6) and other enemies in radius, light, sparks,
+## debris, shake.
 func hound_exploded(source: Node, at: Vector2, radius: float, damage: int) -> void:
 	var effect: Dictionary = source.manifest.effects.get("explode", {}) if source.get("manifest") else {}
 	if effect.is_empty() and not hounds.is_empty():
@@ -566,7 +817,7 @@ func hound_exploded(source: Node, at: Vector2, radius: float, damage: int) -> vo
 	if source.layer_id != current_layer:
 		return
 	if player.hurt_rect().grow(radius).has_point(at):
-		player.take_damage(damage, at)
+		player.knockdown(damage, at)
 	for enemy in enemies:
 		if enemy != source and is_instance_valid(enemy) and enemy.is_hittable() and enemy.hurtbox().grow(radius).has_point(at):
 			enemy.take_hit(damage, at)
@@ -612,11 +863,14 @@ func respawn() -> void:
 	player.velocity = Vector2.ZERO
 	player.health = player.MAX_HEALTH
 	player.current_layer = 0
-	player.collision_mask = 1
+	player.collision_mask = body_mask(0)
 	player.invulnerability = 1.0
 	player.cancel_attack()
 	player.cancel_dodge()
 	player.cancel_push()
+	player.cancel_plunge()
+	player.cancel_pulse()
+	player.refill_pulse()
 	player.hurt_remaining = 0
 	player.synchronize_input()
 	player.reset_physics_interpolation()
@@ -671,6 +925,10 @@ func _on_player_landed(drop: float) -> void:
 func _update_hud() -> void:
 	hud.anchor_owned = anchor_acquired
 	hud.switch_ready = 1.0 - cooldown_remaining / maxf(switch_cooldown, 0.001)
+	hud.pulse_shown = player.pulses
+	hud.pulse_charges = player.pulse_left
+	hud.pulse_max = player.pulse_charges
+	hud.pulse_progress = player.pulse_recharge_progress()
 	hud.prompt = ("[ E ]  " + _focus.prompt) if _focus else ""
 
 
