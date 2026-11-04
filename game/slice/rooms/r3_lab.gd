@@ -8,6 +8,7 @@ extends SliceRoom
 ## Memory a closed shutter ends the corridor, so the switch is required.
 
 const BENCH_X := 4500.0
+const TRIAL_X := 5120.0
 const EXIT_X := 5760.0
 const DOORWAY_X := 5700.0
 const SLAB_X := 5877.0
@@ -19,12 +20,13 @@ var bench_empty: Node2D
 var bench_light: PointLight2D
 var p1_done := false
 var refusal_taught := false
+var trial_indicator: Label
 
 
 func build() -> void:
 	var ceiling := ground - SliceLayout.ROOM_HEIGHT
 	var corridor_ceiling := ground - SliceLayout.CORRIDOR_HEIGHT
-	b.wall(x0, EXIT_X, ground, ["wall_bay_window_a.png", "wall_bay_plain_a.png", "wall_bay_window_b.png", "wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_door_a.png", "wall_bay_plain_a.png"], ceiling)
+	b.wall(x0, EXIT_X, ground, ["wall_bay_window_a.png", "wall_bay_plain_a.png", "wall_bay_window_b.png", "wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_plain_a.png", "wall_bay_plain_a.png"], ceiling)
 	b.wall(EXIT_X, x1, ground, ["wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png"], corridor_ceiling, false)
 	b.floor_run(x0, x1, ground)
 	# The lab's ceiling steps down into the exit corridor.
@@ -48,7 +50,8 @@ func build() -> void:
 	bench_light.position = Vector2(BENCH_X, ground - 70)
 	world.add_child(bench_light)
 	interactable(&"anchor", Vector2(BENCH_X, ground - 50), "Take the Echo Anchor", _take_anchor, 1, 120)
-	for prop in [["prop_console_a.png", 4180.0], ["prop_stool_a.png", 4380.0], ["prop_terminal_wall_a.png", 4800.0], ["prop_chair_a.png", 4960.0], ["prop_console_b.png", 5300.0], ["prop_panel_fallen_a.png", 5520.0]]:
+	# Decorative cyan-screen devices are omitted: cyan only marks an operation.
+	for prop in [["prop_stool_a.png", 4380.0], ["prop_chair_a.png", 4960.0], ["prop_console_b.png", 5300.0], ["prop_panel_fallen_a.png", 5520.0]]:
 		var group := SliceBuilder.PRESENT if prop[0] == "prop_panel_fallen_a.png" else SliceBuilder.BOTH
 		b.piece(prop[0], Vector2(prop[1], ground - (60.0 if prop[0] == "prop_terminal_wall_a.png" else 0.0)), "bl", group, -2)
 	for i in 2:
@@ -76,6 +79,15 @@ func build() -> void:
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r3_entry", Vector2(x0 + 140, ground - 60)), 3, true)
 	trigger(Rect2(CLEAR_X + 20, ground - 300, x1 - CLEAR_X - 20, 300), _p1_complete, 1, true)
 	world.switch_rejected.connect(_on_rejected)
+	trial_indicator = Label.new()
+	trial_indicator.text = "Q\n↓"
+	trial_indicator.position = Vector2(TRIAL_X - 8, ground - 62)
+	trial_indicator.add_theme_color_override("font_color", Color("3fe0f5"))
+	trial_indicator.add_theme_font_size_override("font_size", 18)
+	trial_indicator.z_index = 3
+	trial_indicator.visible = false
+	add_child(trial_indicator)
+	world.layer_changed.connect(func(_layer: int) -> void: trial_indicator.hide())
 
 
 func entered() -> void:
@@ -92,6 +104,7 @@ func _take_anchor(spot: SliceInteractable) -> void:
 	bench.visible = false
 	bench_empty.visible = true
 	bench_light.energy = 0.0
+	trial_indicator.show()
 	world.open_card("Echo Anchor · prototype", "A wrist unit clamped to the test bench. Its build notes describe a sensor for recorded process data.\n\nThey do not describe what it does when it is worn.")
 	world.hud.hint = "Q  switch layer"
 	world.set_checkpoint(&"r3_anchor", Vector2(BENCH_X + 80, ground - 60))
@@ -109,4 +122,4 @@ func _on_rejected(reason: StringName) -> void:
 	if world.current_room != room_id or reason != &"DESTINATION_BLOCKED" or refusal_taught:
 		return
 	refusal_taught = true
-	world.hud.show_message("The Present is blocked here — walk on", 2.4)
+	world.hud.show_message(tr("R3_BLOCKED_HINT"), 2.4)

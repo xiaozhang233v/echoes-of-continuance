@@ -1,5 +1,13 @@
 keys,en
-R2_POUNCE_HINT,Dodge back or jump clear — wait for it to miss
+R2_POUNCE_HINT,Watch the warning — dodge back or jump clear; strike after it misses
+R1_SLIDE_HINT,Shift  slide through
+R2_PIN_HINT,K  shake it off
+R2_OVERLOAD_HINT,It's overloading — back off
+R3_BLOCKED_HINT,Blocked here — walk a few steps to open floor
+R6_TRAP_SUCCESS,Trap worked — the Bulwark is falling
+R6_REAR_SUCCESS,Rear vent hit — that is its weak point
+SLICE_REPLAY,Replay
+SLICE_END,End of the vertical slice
 TITLE,Echoes of Continuance
 TITLE_BODY,"The Patient Who Woke\n\nA ruined research facility. A device that should not work. Two realities occupying the same space. Find a way outside."
 MODAL_EYEBROW,CONTINUANCE / OUTER RESEARCH FACILITY

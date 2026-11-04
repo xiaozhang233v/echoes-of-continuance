@@ -128,7 +128,7 @@ func test_r2() -> void:
 			pair_art([r2.vent_intact, r2.vent_burst], state, world.current_layer == 0, "R2 vent %d change %d" % [state, change])
 	r2.hound._start_tell(world.player)
 	r2._physics_process(0.0)
-	check(world.hud.message == "Dodge back or jump clear — wait for it to miss", "R2 tell teaches avoidance and a whiff, without premature K")
+	check(world.hud.message == "Watch the warning — dodge back or jump clear; strike after it misses", "R2 tell teaches avoidance, a whiff and counterattack, without premature K")
 	r2.hound._set_state(PatrolHound.State.PIN)
 	r2._physics_process(0.0)
 	check(world.hud.message == "K  shake it off", "R2 pin teaches K only after being pinned")

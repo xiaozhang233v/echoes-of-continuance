@@ -7,6 +7,8 @@ extends SliceRoom
 
 const CAMERA_X := 19020.0
 const END_X := 19330.0
+## Wide framed opening; the outside columns leave 900 px fully clear.
+const OVERLOOK := Vector2(18336.0, 19296.0)
 
 var argus: ArgusCamera
 var ended := false
@@ -15,7 +17,31 @@ var _prints: Node2D
 
 func build() -> void:
 	var ceiling := ground - SliceLayout.ROOM_HEIGHT
-	b.wall(x0, x1, ground, ["wall_bay_plain_a.png", "wall_bay_overlook_a.png", "wall_bay_overlook_b.png", "wall_bay_overlook_a.png", "wall_bay_plain_b.png"], ceiling)
+	# One broad opening replaces three separate windows. All crops remain
+	# native-pixel pieces of the existing overlook bay, with no middle mullions.
+	b.wall(x0, OVERLOOK.x, ground, ["wall_bay_plain_a.png"], ceiling, true, false)
+	b.wall(OVERLOOK.y, x1, ground, ["wall_bay_plain_b.png"], ceiling, true, false)
+	b.ceiling(x0, x1, ceiling)
+	for group: StringName in [SliceBuilder.PRESENT, SliceBuilder.MEMORY]:
+		b.dark_fill(Rect2(OVERLOOK.x, ceiling - 400, OVERLOOK.y - OVERLOOK.x, 400), group, -10)
+		b.tile_rect("wall_upper_band_a.png", Rect2(OVERLOOK.x, ceiling, OVERLOOK.y - OVERLOOK.x, 172), group, -9)
+		b.tile_rect("wall_upper_band_a.png", Rect2(OVERLOOK.x, -64, OVERLOOK.y - OVERLOOK.x, 68), group, -8, Color.WHITE, 132)
+		# Crop the bay's transparent pane. It retains the opening metadata used
+		# by the seam audit while showing the existing parallax city behind it.
+		for dx in range(0, int(OVERLOOK.y - OVERLOOK.x), 84):
+			for pane_y in range(-260, -64, 48):
+				var pane := b.tile_rect("wall_bay_overlook_a.png", Rect2(OVERLOOK.x + dx, pane_y, minf(84, OVERLOOK.y - OVERLOOK.x - dx), minf(48, -64 - pane_y)), group, -8)
+				pane.region_rect.position = Vector2(58, 111)
+	for edge in [OVERLOOK.x, OVERLOOK.y]:
+		b.pillar(edge, ground, ceiling, -6)
+	# A near silhouette and the distant inhabited ridge separate the city
+	# planes. Unshaded art keeps the kit's tiny settlement lamps readable.
+	for spec in [["far_tower_07.png", Vector2(OVERLOOK.x + 140, -74)], ["far_settlement_a.png", Vector2(OVERLOOK.x + 570, -78)]]:
+		var city := b.piece(spec[0], spec[1], "bl", SliceBuilder.BOTH, -9)
+		var unshaded := CanvasItemMaterial.new()
+		unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		for child: CanvasItem in city.get_children():
+			child.material = unshaded
 	b.floor_run(x0, x1, ground)
 	world.add_solid(Rect2(x1, ceiling - 400, 60, ground - ceiling + 400), 3)
 	b.piece("decal_dust_steps_a.png", Vector2(x0 + 120, ground + 1), "bl", SliceBuilder.PRESENT, -1)

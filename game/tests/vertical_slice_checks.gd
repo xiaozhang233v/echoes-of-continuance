@@ -157,6 +157,10 @@ func test_kit_dressing() -> void:
 		var short := file.trim_prefix("env_outerlab_pre_").trim_suffix(".png")
 		if KitCatalog.twin(file).is_empty() or short in structures:
 			continue
+		# Stage 4: the R4 fault and R7 missing flights are ruined only in Present.
+		var x := sprite.global_position.x
+		if (short == "floor_end_b" and is_equal_approx(x, 7910.0)) or (short == "girder_broken_b" and (is_equal_approx(x, 7852.0) or is_equal_approx(x, 16303.0) or is_equal_approx(x, 17803.0))):
+			continue
 		# A twin may differ in size (an intact duct is shorter than a sagging
 		# one): it counts when it covers a third of the smaller of the two.
 		var rect := Rect2(sprite.global_position, sprite.get_rect().size)
@@ -362,6 +366,9 @@ func test_r6_puddle_shocks_a_pushed_hound() -> void:
 func test_r6_bulwark_front_and_rear() -> void:
 	await load_slice(&"r6")
 	var r6 = world.rooms[&"r6"]
+	# These C3-only checks begin after the preceding Gun encounter is clear.
+	world.cleared_encounters[&"c2"] = true
+	r6._physics_process(0.0)
 	var bulwark: BulwarkHound = r6.bulwark
 	place(bulwark.global_position.x - 140, 600)
 	await frames(2)
@@ -374,6 +381,8 @@ func test_r6_bulwark_front_and_rear() -> void:
 	check(bulwark.take_hit(1, world.player.global_position) and bulwark.health == bulwark.max_health - 1, "a strike on the rear vent deals damage")
 	await load_slice(&"r6")
 	r6 = world.rooms[&"r6"]
+	world.cleared_encounters[&"c2"] = true
+	r6._physics_process(0.0)
 	bulwark = r6.bulwark
 	world.anchor_acquired = true
 	place(bulwark.global_position.x - 260, 600)
@@ -391,6 +400,9 @@ func test_r6_bulwark_front_and_rear() -> void:
 func test_r6_hatch_drops_the_bulwark() -> void:
 	await load_slice(&"r6")
 	var r6 = world.rooms[&"r6"]
+	# These C3-only checks begin after the preceding Gun encounter is clear.
+	world.cleared_encounters[&"c2"] = true
+	r6._physics_process(0.0)
 	var bulwark: BulwarkHound = r6.bulwark
 	place(r6.LEVER_X, 600)
 	world.player.invulnerability = 30.0

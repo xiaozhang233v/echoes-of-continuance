@@ -82,8 +82,17 @@ func build() -> void:
 	b.tile_rect("floor_fill_a.png", Rect2(BRIDGE.x, F1 + 113, BRIDGE.y - BRIDGE.x, 127), SliceBuilder.BOTH, -2)
 	# The pressure bridge tower landmark behind the bridge.
 	for i in 3:
-		b.piece("tower_floor_a.png", Vector2((BRIDGE.x + BRIDGE.y) / 2.0, F1 - i * 181.0), "bc", SliceBuilder.BOTH, -7)
+		b.piece("tower_floor_a.png", Vector2((BRIDGE.x + BRIDGE.y) / 2.0, F1 - i * 181.0), "bc", SliceBuilder.PRESENT, -7, false, Color(1.0, 0.8, 0.68))
+		b.piece("tower_floor_a.png", Vector2((BRIDGE.x + BRIDGE.y) / 2.0, F1 - i * 181.0), "bc", SliceBuilder.MEMORY, -7)
 	b.piece("tower_winch_a.png", Vector2((BRIDGE.x + BRIDGE.y) / 2.0, F1 - 3 * 181.0), "bc", SliceBuilder.BOTH, -7)
+	# Paired hydraulic columns flank the engineered slot. Their native kit
+	# frames show guides and fixing bolts; no collision or facility state changes.
+	for column_x in [BRIDGE.x - 66.0, BRIDGE.y + 66.0]:
+		for i in 3:
+			b.piece("tower_floor_a.png", Vector2(column_x, F1 - i * 181.0), "bc", SliceBuilder.PRESENT, -6, false, Color(1.0, 0.8, 0.68))
+			b.piece("tower_floor_a.png", Vector2(column_x, F1 - i * 181.0), "bc", SliceBuilder.MEMORY, -6)
+		for i in 2:
+			b.piece("prop_pipe_vertical_b.png", Vector2(column_x - 28, F1 - i * 160.0), "bl", SliceBuilder.BOTH, -5)
 	# All three facilities share their state with art, lines and prompts.
 	controls = _build_controls(SliceBuilder.PRESENT)
 	memory_controls = _build_controls(SliceBuilder.MEMORY)
@@ -204,8 +213,10 @@ func _stairs(span: Vector2, from_y: float, to_y: float, memory_only: bool) -> vo
 		if width < art.texture.get_width():
 			art.region_enabled = true
 			art.region_rect = Rect2(0, 0, width, art.texture.get_height())
-	# Present: the flight has collapsed into a slab ramp too steep to climb.
-	b.piece("ramp_slab_a.png", Vector2(span.x + 60, from_y), "bl", SliceBuilder.PRESENT, -1)
+	# Present: steep fallen slabs end in exposed steel rather than the kit's
+	# shallow, walkable ramp silhouette. The missing flight stays plainly open.
+	b.piece("prop_panel_fallen_a.png", Vector2(span.x + 60, from_y), "bl", SliceBuilder.PRESENT, -1)
+	b.piece("girder_broken_b.png", Vector2(span.y - 92, to_y + 112), "bl", SliceBuilder.PRESENT, -1)
 	b.piece("prop_rubble_b.png", Vector2(span.x + 200, from_y), "bl", SliceBuilder.PRESENT, 0)
 
 

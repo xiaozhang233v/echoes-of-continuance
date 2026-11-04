@@ -624,7 +624,9 @@ func _update_tell_light() -> void:
 		glow = 1.6
 	elif state == State.TELL:
 		glow = 0.35
-	elif state == State.DEAD and visual.clip_name == &"death" and visual.event_active(&"overload"):
+	elif state == State.DEAD and visual.clip_name == &"death":
+		# The manifest keeps death -> explosion fixed at 192 ticks. Warn from
+		# the first death frame as well as throughout its authored overload.
 		var frame: Dictionary = visual.current().frames[manifest.frame_at(&"death", visual.tick)]
 		glow = 1.2 if frame.drawing == "death_overload" else 0.25
 	elif weak_point_open():

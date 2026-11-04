@@ -18,6 +18,7 @@ const LAMPS := [700.0, 1420.0]
 const LAMP_OUT_STEP := 0.45
 const WEAK_STEPS_SECONDS := 2.5
 const WEAK_STEP_SCALE := 0.4
+const CABLE_SPARK_SECONDS := 1.1
 
 var lamps: Array[KitLamp] = []
 ## Every failing light in the ward, nearest the pod first (strip tubes + lamps).
@@ -29,6 +30,7 @@ var label_read := false
 var intro_time := 0.0
 var intro_done := false
 var _cable_bounce := 0.0
+var _cable_spark := 0.0
 
 
 func build() -> void:
@@ -78,8 +80,15 @@ func build() -> void:
 		b.lamp(Vector2(LAMPS[i], ceiling + 70), SliceBuilder.MEMORY, true)
 	_collect_lights.call_deferred(strip)
 	b.piece("prop_cabinet_a.png", Vector2(620, ground), "bl", SliceBuilder.BOTH, -2)
-	b.piece("prop_gurney_a.png", Vector2(880, ground), "bl", SliceBuilder.BOTH, -2)
-	b.piece("prop_cart_a.png", Vector2(1450, ground), "bl", SliceBuilder.BOTH, -2)
+	# Repeated bed stations and a suspended beam read as a ward rail. These
+	# remain background dressing; the jump/slide teaching colliders are unchanged.
+	for bed_x in [440.0, 900.0, 1430.0]:
+		b.piece("prop_gurney_a.png", Vector2(bed_x, ground), "bl", SliceBuilder.BOTH, -2)
+		b.piece("girder_beam_a.png", Vector2(bed_x - 24, ceiling + 128), "bl", SliceBuilder.BOTH, -3)
+		b.piece("prop_terminal_wall_a.png", Vector2(bed_x + 36, ground - 130), "bl", SliceBuilder.PRESENT, -2, false, Color(1.0, 0.8, 0.68))
+		b.piece("prop_terminal_wall_a.png", Vector2(bed_x + 36, ground - 130), "bl", SliceBuilder.MEMORY, -2)
+	b.piece("prop_stool_a.png", Vector2(1040, ground), "bl", SliceBuilder.BOTH, -2)
+	b.piece("prop_cart_a.png", Vector2(1560, ground), "bl", SliceBuilder.BOTH, -2)
 	b.piece("prop_weeds_a.png", Vector2(1320, ground), "bl", SliceBuilder.PRESENT, -1)
 	b.piece("fg_heap_a.png", Vector2(x0 - 60, ground + 120), "bl", SliceBuilder.PRESENT, 30)
 	partition(x1, ground, ceiling)
@@ -105,6 +114,11 @@ func _physics_process(delta: float) -> void:
 	if world == null:
 		return
 	_cable_bounce = maxf(0.0, _cable_bounce - delta)
+	if world.current_room == room_id and world.current_layer == 0:
+		_cable_spark -= delta
+		if _cable_spark <= 0.0:
+			_cable_spark = CABLE_SPARK_SECONDS
+			world.fx.sparks(Vector2(CABLE_X + 28, ground - CABLE_GAP), Vector2(0.3, 0.5), 0.25)
 	if intro_done:
 		return
 	intro_time += delta
@@ -147,7 +161,7 @@ func _touch_cable(_zone: SliceTrigger) -> void:
 	_cable_bounce = 0.6
 	p.velocity.x = -signf(CABLE_X + 28 - p.global_position.x) * 260.0
 	world.fx.sparks(Vector2(CABLE_X + 28, ground - CABLE_GAP), Vector2(-p.facing, 0.2), 0.6)
-	world.hud.hint = "Shift  slide under"
+	world.hud.hint = tr("R1_SLIDE_HINT")
 
 
 func _read_label(_spot: SliceInteractable) -> void:

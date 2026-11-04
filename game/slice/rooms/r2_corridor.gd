@@ -88,10 +88,10 @@ func _physics_process(delta: float) -> void:
 		world.hud.show_message(tr("R2_POUNCE_HINT"), 1.6)
 	elif state == &"pin" and not _hinted_pin:
 		_hinted_pin = true
-		world.hud.show_message("K  shake it off", 2.0)
+		world.hud.show_message(tr("R2_PIN_HINT"), 2.0)
 	elif state == &"dead" and not _hinted_blast:
 		_hinted_blast = true
-		world.hud.show_message("It's overloading — back off", 2.4)
+		world.hud.show_message(tr("R2_OVERLOAD_HINT"), 2.4)
 
 
 func on_respawn(_checkpoint: StringName) -> void:

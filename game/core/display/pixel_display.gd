@@ -54,7 +54,12 @@ func _adopt_scene() -> void:
 ## SubViewport. Capture scripts call this for scenes they add themselves.
 func adopt(scene: Node) -> void:
 	var tree := get_tree()
-	if scene == null or is_instance_valid(container):
+	if scene == null:
+		return
+	if is_instance_valid(container):
+		if scene.get_parent() != viewport:
+			scene.reparent(viewport, false)
+		_layout()
 		return
 	var root := tree.root
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
@@ -90,6 +95,8 @@ func adopt(scene: Node) -> void:
 	_label.visible = false
 	root.add_child(_label)
 	root.size_changed.connect(_layout)
+	# Replays load a new root scene; keep using the existing pixel viewport.
+	tree.scene_changed.connect(_adopt_scene, CONNECT_DEFERRED)
 	_layout()
 
 

@@ -37,6 +37,11 @@ var fade_target := 0.0
 var card_title := ""
 var card_body := ""
 var ending := false
+## Optional end actions for embedding/testing; empty calls the SceneTree action.
+var replay_action: Callable
+var quit_action: Callable
+var replay_button: Button
+var quit_button: Button
 var _canvas: Control
 
 
@@ -48,6 +53,10 @@ func _ready() -> void:
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.draw.connect(_draw_hud)
 	add_child(_canvas)
+	replay_button = _ending_button(tr("SLICE_REPLAY"), 64.0, 0)
+	quit_button = _ending_button(tr("QUIT"), 118.0, 1)
+	replay_button.focus_neighbor_bottom = replay_button.get_path_to(quit_button)
+	quit_button.focus_neighbor_top = quit_button.get_path_to(replay_button)
 
 
 func _process(delta: float) -> void:
@@ -55,14 +64,77 @@ func _process(delta: float) -> void:
 	refusal_time = maxf(0.0, refusal_time - delta)
 	pulse_empty_time = maxf(0.0, pulse_empty_time - delta)
 	fade = move_toward(fade, fade_target, delta / 0.5)
+	var ready := ending and fade >= 1.0
+	var first_ready := ready and not replay_button.visible
+	for button in [replay_button, quit_button]:
+		button.visible = ready
+		button.disabled = not ready
+	if first_ready:
+		replay_button.grab_focus()
 	_canvas.queue_redraw()
 
 
 ## The card closes on E or Esc; the HUD keeps processing while paused.
 func _input(event: InputEvent) -> void:
+	if ending:
+		if event is InputEventKey:
+			if fade >= 1.0 and event.pressed and not event.echo:
+				var code: int = event.keycode if event.keycode != 0 else event.physical_keycode
+				if code == KEY_UP:
+					replay_button.grab_focus()
+				elif code == KEY_DOWN:
+					quit_button.grab_focus()
+				elif code in [KEY_ENTER, KEY_KP_ENTER]:
+					_activate_ending(1 if quit_button.has_focus() else 0)
+			get_viewport().set_input_as_handled()
+		return
 	if is_card_open() and (event.is_action_pressed("interact") or event.is_action_pressed("pause")):
 		close_card()
 		get_viewport().set_input_as_handled()
+
+
+func _ending_button(text: String, top: float, action: int) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.set_anchors_preset(Control.PRESET_CENTER)
+	button.offset_left = -110.0
+	button.offset_right = 110.0
+	button.offset_top = top
+	button.offset_bottom = top + 42.0
+	button.add_theme_font_size_override("font_size", 18)
+	button.add_theme_color_override("font_color", BONE)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = DIM if state in ["hover", "pressed"] else CHARCOAL
+		style.border_color = CYAN if state == "focus" else BONE.darkened(0.55)
+		style.set_border_width_all(2 if state == "focus" else 1)
+		if state == "focus":
+			style.draw_center = false
+		button.add_theme_stylebox_override(state, style)
+	button.visible = false
+	button.disabled = true
+	button.pressed.connect(_activate_ending.bind(action))
+	_canvas.add_child(button)
+	return button
+
+
+func _activate_ending(action: int) -> void:
+	if not ending or fade < 1.0:
+		return
+	var callback := replay_action if action == 0 else quit_action
+	if callback.is_valid():
+		callback.call()
+	elif action == 0:
+		# PixelDisplay reparents the game into a SubViewport, which clears
+		# current_scene. Restore the root scene before the standard reload.
+		var tree := get_tree()
+		var scene := get_parent()
+		if scene.get_parent() != tree.root:
+			scene.reparent(tree.root, false)
+		tree.current_scene = scene
+		tree.reload_current_scene()
+	else:
+		get_tree().quit()
 
 
 func show_message(text: String, seconds: float = 2.6) -> void:
@@ -126,8 +198,8 @@ func _draw_hud() -> void:
 	if fade > 0.0:
 		_canvas.draw_rect(Rect2(Vector2.ZERO, size), Color(CHARCOAL, fade))
 	if ending and fade >= 1.0:
-		_centered_text("ECHOES OF CONTINUANCE", Vector2(size.x / 2, size.y / 2 - 10), 26, BONE, false)
-		_centered_text("End of the vertical slice", Vector2(size.x / 2, size.y / 2 + 26), 16, Color(BONE, 0.7), false)
+		_centered_text(tr("ECHOES OF CONTINUANCE"), Vector2(size.x / 2, size.y / 2 - 10), 26, BONE, false)
+		_centered_text(tr("SLICE_END"), Vector2(size.x / 2, size.y / 2 + 26), 16, Color(BONE, 0.7), false)
 
 
 func _draw_pulse_charges(centre: Vector2) -> void:

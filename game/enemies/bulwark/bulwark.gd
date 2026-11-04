@@ -13,6 +13,10 @@ extends CharacterBody2D
 ## its stretch toward where he vanished and stands there, shield first.
 
 signal died_at(at: Vector2)
+## A damaging strike reached the rear vent.
+signal rear_hit
+## The body actually dropped through the floor hatch.
+signal trapped
 
 enum State { GUARD, ADVANCE, TURN, TELL, BASH, RECOVER, STAGGER, DEAD, FALLING, GONE, SEARCH }
 
@@ -22,6 +26,8 @@ enum State { GUARD, ADVANCE, TURN, TELL, BASH, RECOVER, STAGGER, DEAD, FALLING, 
 @export var reference_art_height := 89.0
 @export var layer_id := 0
 @export var encounter: StringName = &""
+## R6 holds C3 until the earlier encounter has cleared.
+@export var dormant := false
 @export var detect_range := 900.0
 @export var walk_speed := 55.0
 ## It holds its stretch of corridor: never walks further than this from home.
@@ -134,7 +140,7 @@ func scaled(value: float) -> float:
 
 
 func _physics_process(delta: float) -> void:
-	if manifest == null or world == null or state == State.GONE:
+	if manifest == null or world == null or state == State.GONE or dormant:
 		return
 	state_time += delta
 	vent_flash = maxf(0.0, vent_flash - delta)
@@ -230,6 +236,7 @@ func _physics_process(delta: float) -> void:
 		# Dropped through the open hatch: the overload goes off in the pit.
 		_set_state(State.FALLING)
 		collision_layer = 0
+		trapped.emit()
 	if state in [State.ADVANCE, State.SEARCH]:
 		visual.play(&"walk" if absf(velocity.x) > 1.0 else &"idle")
 	_update_lights()
@@ -329,7 +336,7 @@ func refresh_visibility() -> void:
 ## Common enemy interface ------------------------------------------------
 
 func is_hittable() -> bool:
-	return state not in [State.DEAD, State.FALLING, State.GONE] and visible
+	return not dormant and state not in [State.DEAD, State.FALLING, State.GONE] and visible
 
 
 func hurtbox() -> Rect2:
@@ -355,6 +362,7 @@ func take_hit(amount: int, from: Vector2) -> bool:
 		_block()
 		return false
 	health = maxi(0, health - amount)
+	rear_hit.emit()
 	visual.flash_white(1.0)
 	_vent_burst()
 	if health == 0:

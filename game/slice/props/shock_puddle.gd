@@ -46,6 +46,9 @@ func water_rect() -> Rect2:
 func _physics_process(delta: float) -> void:
 	if world == null or not powered or world.current_layer != 0:
 		_light.energy = 0.0
+		_arcs.clear()
+		_arc_life = 0.0
+		queue_redraw()
 		return
 	var water := water_rect()
 	for hound in world.hounds:
@@ -66,27 +69,24 @@ func _physics_process(delta: float) -> void:
 	_arc_life = maxf(0.0, _arc_life - delta)
 	if _arc_time <= 0.0:
 		_arc_time = arc_interval * _rng.randf_range(0.5, 1.5)
-		_arc_life = 0.08
+		_arc_life = 0.16
 		_arcs.clear()
-		for i in 2:
+		# Overlapping jagged arcs span the whole visible water surface.
+		for i in 3:
 			var arc := PackedVector2Array()
-			var x := _rng.randf_range(0, width * 0.6)
-			var length := _rng.randf_range(24, width * 0.4)
-			for step in 6:
-				arc.append(Vector2(x + length * step / 5.0, -2 - _rng.randf_range(0, 7)).round())
+			var x := width * i / 3.0
+			var length := minf(width - x, width * 0.42)
+			for step in 8:
+				arc.append(Vector2(x + length * step / 7.0, -3 - _rng.randf_range(0, 18)).round())
 			_arcs.append(arc)
 	_light.energy = 0.9 if _arc_life > 0.0 else 0.15
 	queue_redraw()
 
 
 func _draw() -> void:
-	# Graybox water: a dark band with a cold sheen; arcs are white-hot/amber.
-	draw_rect(Rect2(0, -3, width, 5), Color(0.08, 0.09, 0.1, 0.9))
-	draw_rect(Rect2(4, -3, width - 8, 1), Color(0.55, 0.58, 0.6, 0.6))
+	# The room's kit decal defines the water extent; amber arcs mark live danger.
 	if powered and _arc_life > 0.0:
 		for arc in _arcs:
+			draw_polyline(arc, Color(0.91, 0.64, 0.23, 0.45), 6.0)
+			draw_polyline(arc, Color("e8a23a"), 3.0)
 			draw_polyline(arc, Color("fff3d0"), 1.0)
-			draw_polyline(arc, Color(0.91, 0.64, 0.23, 0.5), 2.0)
-	if powered:
-		for x in range(0, int(width), 24):
-			draw_rect(Rect2(x, 3, 12, 2), Color("e8a23a"))

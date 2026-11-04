@@ -26,14 +26,29 @@ const COLUMNS := [6620.0, 7250.0, 7956.0, 8200.0, 9000.0]
 
 var platform_body: StaticBody2D
 var platform_art: Array[Sprite2D] = []
+var platform_remains: Node2D
+var _collapse_tweens: Array[Tween] = []
 var creak := -1.0
 var collapsed := false
 
 
 func build() -> void:
 	var ceiling := ground - SliceLayout.ROOM_HEIGHT
-	b.wall(x0, x1, ground, ["wall_bay_plain_a.png", "wall_bay_breach_b.png", "wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_breach_a.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png", "wall_bay_breach_b.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], ceiling, true, true, [FAULT.x - 120, PLATFORM.x + 100])
-	b.shaft(FAULT.x - 40, ground - 380, FAULT.y - FAULT.x + 56)
+	b.wall(x0, x1, ground, ["wall_bay_plain_a.png", "wall_bay_breach_b.png", "wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_breach_a.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png", "wall_bay_breach_b.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], ceiling, true, false, [FAULT.x + 70, PLATFORM.x + 100])
+	# Open the wall's Present roof backing too, revealing the same sky as the breach.
+	for node in world.get_children():
+		if node is ColorRect and node.is_in_group(SliceBuilder.PRESENT) and node.position == Vector2(x0, ceiling - 400):
+			node.size.x = FAULT.x + 70 - x0
+			b.dark_fill(Rect2(FAULT.y - 40, node.position.y, x1 - (FAULT.y - 40), node.size.y), SliceBuilder.PRESENT, -10)
+	# Split only the ruined ceiling art; retain the existing ceiling collision.
+	b.tile_x("ceiling_slab_a.png", x0, FAULT.x + 70, ceiling - 52, SliceBuilder.BOTH, -3)
+	b.tile_x("ceiling_slab_a.png", FAULT.y - 40, x1, ceiling - 52, SliceBuilder.BOTH, -3)
+	b.tile_x("ceiling_slab_a.png", FAULT.x + 70, FAULT.y - 40, ceiling - 52, SliceBuilder.MEMORY, -3)
+	# Narrow slab returns close the two exposed roof cuts without filling the gap.
+	for edge in [FAULT.x + 70, FAULT.y - 40]:
+		b.tile_rect("ceiling_slab_a.png", Rect2(edge - 8, ceiling - 52, 16, 53), SliceBuilder.PRESENT, -2)
+	world.add_solid(Rect2(x0, ceiling - 60, x1 - x0, 60), 3)
+	b.shaft(FAULT.x + 80, ground - 380, FAULT.y - FAULT.x - 100)
 	b.shaft(PLATFORM.x + 180, ground - 380, 440)
 	# Floors: shared stretches, Present gaps, Memory-only spans over them.
 	b.floor_run(x0, CRACK.x, ground)
@@ -48,8 +63,26 @@ func build() -> void:
 	trigger(Rect2(CRACK.x, ground + 60, CRACK.y - CRACK.x, 60), func(_t: SliceTrigger) -> void: world.soft_respawn(), 1, false)
 	b.piece("floor_end_a.png", Vector2(CRACK.x - 360, ground + 108 - 108), "tl", SliceBuilder.PRESENT, -1)
 	b.piece("floor_end_a.png", Vector2(CRACK.y, ground), "tl", SliceBuilder.PRESENT, -1, true)
+	# Damage sits below the last standing surfaces, never over their top line.
 	b.piece("floor_end_a.png", Vector2(FAULT.x - 360, ground), "tl", SliceBuilder.PRESENT, -1)
-	b.piece("floor_end_a.png", Vector2(FAULT.y, ground), "tl", SliceBuilder.PRESENT, -1, true)
+	b.piece("floor_end_b.png", Vector2(FAULT.y, ground), "tl", SliceBuilder.PRESENT, -1, true)
+	# Broken steel interrupts both roof cuts; the pit panels have no flat landing top.
+	b.piece("girder_broken_a.png", Vector2(FAULT.x + 62, ceiling - 52), "tl", SliceBuilder.PRESENT, -2)
+	b.piece("girder_broken_b.png", Vector2(FAULT.y - 88, ceiling - 52), "tl", SliceBuilder.PRESENT, -2, true)
+	# All pit fragments start at least 90 px below ground. Their texture bottoms
+	# sit below the normal grounded camera (ground + 120), hiding hard base edges.
+	b.piece("prop_panel_fallen_a.png", Vector2(FAULT.x + 135, ground + 100), "tl", SliceBuilder.PRESENT, -4)
+	b.piece("prop_panel_fallen_b.png", Vector2(FAULT.x + 180, ground + 165), "tl", SliceBuilder.PRESENT, -4)
+	b.piece("girder_broken_b.png", Vector2(FAULT.y - 58, ground + 100), "tl", SliceBuilder.PRESENT, -1, true)
+	b.piece("collapse_heap_a.png", Vector2(FAULT.x + 24, ground + 200), "tl", SliceBuilder.PRESENT, -3)
+	# Cropped middle rows of the existing glint give short, clean landing lips.
+	var lip_material := CanvasItemMaterial.new()
+	lip_material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	for edge in [CRACK.x - 40, CRACK.y, FAULT.x - 40, FAULT.y]:
+		var lip := b.tile_rect("light_floor_glint_a.png", Rect2(edge, ground - 2, 40, 3), SliceBuilder.PRESENT, 0)
+		lip.region_rect = Rect2(101, 21, 40, 3)
+		lip.material = lip_material
+		lip.modulate = Color(1, 1, 1, 5)
 	# Memory partition before the fault and the gate after it.
 	b.memory_barrier(Rect2(PARTITION_X, ceiling, 40, ground - ceiling), "SECURITY")
 	b.memory_barrier(Rect2(GATE_X, ceiling, 40, ground - ceiling), "GATE 4")
@@ -58,10 +91,14 @@ func build() -> void:
 	for i in 2:
 		platform_art.append(b.piece("gantry_platform_a.png", Vector2(PLATFORM.x + i * 300.0, ground - 6), "tl", SliceBuilder.PRESENT, -1))
 	platform_body = world.add_solid(Rect2(PLATFORM.x, ground, PLATFORM.y - PLATFORM.x, 40), 1)
+	platform_remains = b.state_piece("collapse_heap_a.png", Vector2((PLATFORM.x + PLATFORM.y) / 2.0, ground + 235), "bc", SliceBuilder.PRESENT, -1)
+	platform_remains.visible = false
 	b.memory_block(Rect2(PLATFORM.x, ground, PLATFORM.y - PLATFORM.x, 40), -2, true)
 	world.add_solid(Rect2(PLATFORM.x, ground, PLATFORM.y - PLATFORM.x, 40), 2)
 	b.memory_barrier(Rect2(ENTRY_BARRIER_X, ceiling, 38, ground - ceiling), "PLATFORM LOCKED")
 	b.piece("collapse_block_b.png", Vector2(FAR_BURIED.x - 60, ground), "bl", SliceBuilder.PRESENT, 3)
+	# Continue the same buried structure to the roof; collision stays unchanged.
+	b.tile_rect("collapse_block_b.png", Rect2(FAR_BURIED.x - 60, ceiling, 243, ground - 305 - ceiling), SliceBuilder.PRESENT, 3)
 	world.add_solid(Rect2(FAR_BURIED.x, ceiling, FAR_BURIED.y - FAR_BURIED.x, ground - ceiling), 1)
 	b.memory_barrier(Rect2(FAR_GATE_X, ceiling, 40, ground - ceiling), "GATE 5")
 	trigger(Rect2(PLATFORM.x + 40, ground - 140, PLATFORM.y - PLATFORM.x - 80, 140), _start_creak, 1, false)
@@ -71,9 +108,7 @@ func build() -> void:
 	for x in [x0 + 160, CRACK.y + 320]:
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.PRESENT, true)
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.MEMORY, true)
-	b.piece("prop_rubble_a.png", Vector2(CRACK.y + 80, ground), "bl", SliceBuilder.PRESENT, -1)
-	b.piece("prop_roots_a.png", Vector2(FAULT.y + 120, ground), "bl", SliceBuilder.PRESENT, -1)
-	b.piece("fg_girder_a.png", Vector2(FAULT.x + 120, ceiling - 20), "tl", SliceBuilder.PRESENT, 30)
+	b.piece("prop_rubble_a.png", Vector2(FAULT.x + 210, ground + 385), "tl", SliceBuilder.PRESENT, -2)
 	partition(x1, ground, ceiling)
 	b.piece("prop_blast_door_open_c.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
 	trigger(Rect2(x0 + 40, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r4_entry", Vector2(x0 + 120, ground - 60)), 3, true)
@@ -110,18 +145,25 @@ func _collapse() -> void:
 	collapsed = true
 	creak = -1.0
 	platform_body.collision_layer = 0
+	platform_remains.visible = true
 	world.shake(0.6)
 	world.fx.debris(Vector2((PLATFORM.x + PLATFORM.y) / 2.0, ground), Vector2.UP, 2.0)
+	world.fx.dust(Vector2((PLATFORM.x + PLATFORM.y) / 2.0, ground + 40), 2.0)
 	for art in platform_art:
 		var tween := art.create_tween()
+		_collapse_tweens.append(tween)
 		tween.tween_property(art, "position:y", art.position.y + 700.0, 0.9).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		tween.parallel().tween_property(art, "modulate:a", 0.0, 0.9)
 
 
 func on_respawn(_checkpoint: StringName) -> void:
+	for tween in _collapse_tweens:
+		if tween.is_valid(): tween.kill()
+	_collapse_tweens.clear()
 	creak = -1.0
 	collapsed = false
 	platform_body.collision_layer = 1
+	platform_remains.visible = false
 	for i in platform_art.size():
 		platform_art[i].position.y = ground - 6
 		platform_art[i].modulate.a = 1.0
