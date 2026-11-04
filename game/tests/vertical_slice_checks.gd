@@ -211,7 +211,7 @@ func test_r1_cable_needs_a_slide() -> void:
 	await hold(&"move_right", 50)
 	check(world.player.global_position.x < r1.CABLE_X, "walking into the cable bundle is stopped (%.0f)" % world.player.global_position.x)
 	await frames(20)
-	place(r1.CABLE_X - 150, 600)
+	place(r1.CABLE_X - 110, 600)
 	world.player.facing = 1
 	world.player.dodge_cooldown_remaining = 0.0
 	world.player.request_dodge(1.0)

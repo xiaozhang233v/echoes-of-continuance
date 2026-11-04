@@ -2,8 +2,8 @@ extends SliceRoom
 ## R4 Collapsed transfer: P2, space and momentum (level doc P2).
 ## 1. Safe intro: a 1.2 EH crack in the Present floor over a shallow pit (a
 ##    fall only sends Elias back to this stretch); the Memory floor is whole.
-## 2. Normal use: a 3.2 EH fault, wider than a double jump (doc: 2.6 EH, which
-##    Elias's measured double jump would clear). Memory has a security
+## 2. Normal use: a 4.25 EH fault, wider than a running coyote double jump.
+##    Memory has a security
 ##    partition before it and a closed gate after it, so the route is: jump
 ##    in the Present, switch to Memory in the air (momentum kept), land on the
 ##    Memory floor, switch back before the gate onto the far Present ledge.
@@ -14,15 +14,15 @@ extends SliceRoom
 ## Shared landmark columns stand at the same coordinates in both layers.
 
 const CRACK := Vector2(6720.0, 6864.0)
-const FAULT := Vector2(7400.0, 7784.0)
+const FAULT := Vector2(7400.0, 7910.0)
 const PARTITION_X := 7330.0
-const GATE_X := 7980.0
+const GATE_X := 8100.0
 const PLATFORM := Vector2(8300.0, 8900.0)
 const ENTRY_BARRIER_X := 8262.0
 const FAR_BURIED := Vector2(8900.0, 8980.0)
 const FAR_GATE_X := 9300.0
 const CREAK_SECONDS := 2.0
-const COLUMNS := [6620.0, 7250.0, 7830.0, 8200.0, 9000.0]
+const COLUMNS := [6620.0, 7250.0, 7956.0, 8200.0, 9000.0]
 
 var platform_body: StaticBody2D
 var platform_art: Array[Sprite2D] = []
@@ -33,7 +33,7 @@ var collapsed := false
 func build() -> void:
 	var ceiling := ground - SliceLayout.ROOM_HEIGHT
 	b.wall(x0, x1, ground, ["wall_bay_plain_a.png", "wall_bay_breach_b.png", "wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_breach_a.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png", "wall_bay_breach_b.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], ceiling, true, true, [FAULT.x - 120, PLATFORM.x + 100])
-	b.shaft(FAULT.x - 40, ground - 380, 440)
+	b.shaft(FAULT.x - 40, ground - 380, FAULT.y - FAULT.x + 56)
 	b.shaft(PLATFORM.x + 180, ground - 380, 440)
 	# Floors: shared stretches, Present gaps, Memory-only spans over them.
 	b.floor_run(x0, CRACK.x, ground)

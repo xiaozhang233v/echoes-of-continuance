@@ -25,6 +25,11 @@ extends ClipPlayer
 ## (texel-1 world); a positive value scales the art to that height (the
 ## v0.28 opening's 48 px body).
 @export var visual_height := 0.0
+## Texel-1 transition timings; the opening retains its original visual cadence.
+@export var run_stop_from_tick := 8
+@export var turn_from_tick := 3
+@export var light_land_ticks := 3
+@export var heavy_land_run_from_tick := 7
 
 const LOCOMOTION: Array[StringName] = [&"idle", &"idle_armed", &"run", &"run_start", &"run_stop", &"stow", &"jump_land", &"heavy_land"]
 const AIRBORNE: Array[StringName] = [&"jump_takeoff", &"jump_rise", &"jump_apex", &"jump_fall", &"jump_fall_long", &"double_jump", &"double_jump_rise", &"double_jump_apex", &"air_slash"]
@@ -33,7 +38,8 @@ var player: EchoPlayer
 var _state: StringName = &""
 var _step := 0
 var _armed_ticks := -1
-var _turn_to := 0
+var _opening_turn_to := 0
+var _light_land_left := 0
 var _was_floor := true
 var _reaction_count := 0
 ## Memory's polished floor shows a faint reflection (kit readme).
@@ -96,6 +102,7 @@ func body_height_px() -> float:
 func sync_from(p: EchoPlayer) -> void:
 	if manifest == null:
 		return
+	_light_land_left = maxi(0, _light_land_left - 1)
 	var state := p.action_state()
 	var entering := state != _state or (p.combo_step != _step and p.combo_step > 0)
 	# The tick a plunge bounces off a head he still touches it: already airborne.
@@ -132,14 +139,15 @@ func sync_from(p: EchoPlayer) -> void:
 			_airborne(p, state)
 		_:
 			_grounded(p, state)
-	if _turn_to == 0:
+	if p.motion_from_manifest or _opening_turn_to == 0:
 		facing = p.facing
 	_state = state
 	_step = p.combo_step
 	_reaction_count = p.reaction_count
 	_was_floor = on_floor
-	# The run cycle slows with the body (weak first steps, acceleration).
-	rate = clampf(absf(p.velocity.x) / maxf(p.speed, 1.0), 0.35, 1.0) if clip_name in [&"run", &"run_start"] else 1.0
+	# Only the run loop follows speed in the slice; run_start has a fixed beat.
+	var follow_speed := clip_name == &"run" or (not p.motion_from_manifest and clip_name == &"run_start")
+	rate = clampf(absf(p.velocity.x) / maxf(p.speed, 1.0), 0.35, 1.0) if follow_speed else 1.0
 	if clip_name == &"idle_armed" and _armed_ticks >= 0:
 		_armed_ticks += 1
 		if _armed_ticks >= int(manifest.physics_reference.get("armed_idle_max_ticks", 90)):
@@ -165,7 +173,7 @@ func _update_reflection(p: EchoPlayer) -> void:
 
 
 func _airborne(p: EchoPlayer, state: StringName) -> void:
-	_turn_to = 0
+	_opening_turn_to = 0
 	if p.just_bounced:
 		play(&"jump_rise", true)
 		return
@@ -195,31 +203,51 @@ func _airborne(p: EchoPlayer, state: StringName) -> void:
 
 func _grounded(p: EchoPlayer, state: StringName) -> void:
 	var moving := state == &"running" and not _sliding_back(p)
+	if p.motion_from_manifest:
+		moving = p.move_input != 0.0 and not p.is_on_wall()
 	if not _was_floor:
 		var drop := p.position.y - p.air_apex_y
 		var heavy := float(manifest.physics_reference.get("heavy_land_drop_body_heights", 3)) * body_height_px()
 		if drop >= heavy:
 			play(&"heavy_land", true)
 		elif moving:
-			play(&"run", true)
+			if p.motion_from_manifest:
+				play_at(&"jump_land", 4)
+				_light_land_left = light_land_ticks
+			else:
+				play(&"run", true)
 		else:
 			play(&"jump_land", true)
 		return
 	if moving:
-		if _turn_to != 0:
+		if p.motion_from_manifest:
+			if clip_name in [&"run", &"run_start", &"turn"] and facing != p.facing and manifest.has_clip(&"turn"):
+				play_at(&"turn", turn_from_tick)
+				return
+			if clip_name == &"turn" and not finished:
+				return
+			if clip_name == &"jump_land" and _light_land_left > 0:
+				return
+			# sync selects before step(): hand off instead of displaying tick 7.
+			if clip_name == &"heavy_land" and tick + 1 < heavy_land_run_from_tick:
+				return
+		elif _opening_turn_to != 0:
 			return
-		if clip_name in [&"run", &"run_start"] and facing != p.facing and manifest.has_clip(&"turn"):
-			_turn_to = p.facing
+		if not p.motion_from_manifest and clip_name in [&"run", &"run_start"] and facing != p.facing and manifest.has_clip(&"turn"):
+			_opening_turn_to = p.facing
 			play(&"turn", true)
-		elif clip_name in [&"heavy_land"] and not _cancellable():
+		elif not p.motion_from_manifest and clip_name == &"heavy_land" and not _cancellable():
 			pass
 		elif clip_name not in [&"run", &"run_start"]:
 			play(&"run_start" if clip_name in [&"idle", &"idle_armed", &"stow", &"run_stop"] else &"run", true)
 		return
 	# Standing still: let a stop/landing/stow or an action's recovery finish.
-	_turn_to = 0
+	_opening_turn_to = 0
 	if clip_name in [&"run", &"run_start", &"turn"]:
-		play(&"run_stop", true)
+		if p.motion_from_manifest:
+			play_at(&"run_stop", run_stop_from_tick)
+		else:
+			play(&"run_stop", true)
 	elif clip_name in [&"attack_1", &"attack_2", &"attack_3", &"air_slash"] and finished:
 		play(&"idle_armed", true)
 	elif finished or AIRBORNE.has(clip_name):
@@ -237,9 +265,10 @@ func _cancellable() -> bool:
 
 
 func _on_clip_finished(finished_clip: StringName) -> void:
-	if finished_clip == &"turn" and _turn_to != 0:
-		facing = _turn_to
-		_turn_to = 0
+	# Only the v0.28 opening keeps its authored end-of-turn flip.
+	if finished_clip == &"turn" and _opening_turn_to != 0:
+		facing = _opening_turn_to
+		_opening_turn_to = 0
 	elif finished_clip in [&"attack_1", &"attack_2", &"attack_3"]:
 		_armed_ticks = 0
 	elif finished_clip == &"stow":

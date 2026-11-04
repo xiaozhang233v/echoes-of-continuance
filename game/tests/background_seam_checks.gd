@@ -54,7 +54,7 @@ const FLOOR_DEPTH := 120.0
 ## Observations the lead kept on purpose: room, layers, kind and a world rect
 ## that encloses them, with the reason.
 const ACCEPTED := [
-	{"room": "r7", "layers": ["present", "memory"], "kind": "run end", "rect": Rect2i(16680, 590, 440, 140),
+	{"room": "r7", "layers": ["present", "memory"], "kind": "run end", "rect": Rect2i(16600, 590, 550, 140),
 		"why": "lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends"},
 ]
 const X0 := -1024

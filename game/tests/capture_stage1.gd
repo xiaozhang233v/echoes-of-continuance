@@ -1,9 +1,11 @@
 extends "res://tests/capture_seam_sweep.gd"
-## Stage 1 evidence only; reuses the existing tiled-camera capture helpers.
+## Stage 1 evidence and stage 2 gap views; reuses the tiled-camera helpers.
 ##   godot --path game --windowed -s res://tests/capture_stage1.gd
 ## Optional user args: --r7-barrier-only, --hitstop-only, --label=old (or new).
+## Stage 2 map evidence: -- --stage2-maps-only (requires a real window).
 var hitstop_only := false
 var r7_barrier_only := false
+var stage2_maps_only := false
 var evidence_label := "new"
 
 
@@ -13,14 +15,26 @@ func run() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--hitstop-only": hitstop_only = true
 		elif arg == "--r7-barrier-only": r7_barrier_only = true
+		elif arg == "--stage2-maps-only": stage2_maps_only = true
 		elif arg.begins_with("--label="): evidence_label = arg.trim_prefix("--label=")
+	if stage2_maps_only:
+		if headless:
+			push_error("Stage 2 map evidence requires a real window renderer.")
+			quit(1)
+			return
+		out_dir = out_dir.get_base_dir().path_join("stage-2")
 	if not headless:
 		DirAccess.make_dir_recursive_absolute(out_dir)
 		root.size = Vector2i(1280, 720)
-	debug_collisions_hint = true
+	debug_collisions_hint = not stage2_maps_only
 	display = root.get_node("PixelDisplay")
 	SliceWorld.new().configure_input()
 	await load_slice()
+	if stage2_maps_only:
+		await map_gap_states()
+		print("CAPTURE_STAGE2_MAPS %d window-rendered shots saved -> %s" % [shots.size(), out_dir])
+		quit()
+		return
 	if r7_barrier_only:
 		var r7: Node = world.rooms[&"r7"]
 		await shoot("r7-memory-bridge-gates", Vector2((r7.BRIDGE.x + r7.BRIDGE.y) / 2.0, 280), 1)
@@ -59,6 +73,28 @@ func load_slice() -> void:
 	park()
 	await physics(60)
 	world.hud.hint = ""
+
+
+## Full gap views, fitted from the current room geometry rather than gap widths.
+func map_gap_states() -> void:
+	world.hud.visible = false
+	var r4: Node = world.rooms[&"r4"]
+	var fault_frame := Rect2(r4.FAULT.x - 240.0, r4.ground - SliceLayout.ROOM_HEIGHT - 40.0, r4.GATE_X - r4.FAULT.x + 400.0, SliceLayout.ROOM_HEIGHT + 160.0)
+	world.camera.zoom = Vector2.ONE * minf(1.0, minf(VIEW.x / fault_frame.size.x, VIEW.y / fault_frame.size.y))
+	for layer in 2:
+		await shoot("r4-fault-%s" % layer_name(layer), fault_frame.get_center(), layer)
+	var r7: Node = world.rooms[&"r7"]
+	r7.engineer.set_physics_process(false)
+	var bridge_frame := Rect2(r7.DISTRIBUTOR - 140.0, r7.GATE.position.y - 60.0, r7.GATE.end.x - r7.DISTRIBUTOR + 220.0, r7.F1 + 180.0 - r7.GATE.position.y)
+	world.camera.zoom = Vector2.ONE * minf(1.0, minf(VIEW.x / bridge_frame.size.x, VIEW.y / bridge_frame.size.y))
+	await shoot("r7-bridge-present-lowered", bridge_frame.get_center(), 0)
+	# Raise through the room's real controls and moving-platform physics.
+	for id: StringName in [&"valve_a", &"valve_b", &"pump", &"distributor"]:
+		r7._operate(null, id)
+	await physics(ceili((r7.F1 - r7.F2) / r7.BRIDGE_SPEED * Engine.physics_ticks_per_second) + 3)
+	assert(is_equal_approx(r7.bridge.position.y, r7.F2), "R7 bridge did not reach its upper stop")
+	await shoot("r7-bridge-present-raised", bridge_frame.get_center(), 0)
+	await shoot("r7-bridge-memory", bridge_frame.get_center(), 1)
 
 
 func panel_states() -> void:

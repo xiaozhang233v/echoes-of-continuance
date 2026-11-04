@@ -21,13 +21,20 @@ signal pulse_fired(muzzle: Vector2)
 ## The pulse was pressed with no charge left (the HUD blinks, P2).
 signal pulse_refused
 @export var speed := 250.0
+## Ground braking on release or reversal; the opening keeps its old acceleration.
+@export var run_decel := 1900.0
 @export var jump_speed := 470.0
 @export var gravity := 1350.0
+## Gravity near the jump apex (1 disables the hang).
+@export var apex_gravity_scale := 1.0
+@export var apex_hang_speed := 100.0
 @export var coyote_time := 0.10
 @export var jump_buffer_time := 0.12
 @export var jump_release_factor := 0.45
 @export var hurt_duration := 0.18
 @export var dodge_speed := 520.0
+## Only the slide's authored root motion is scaled; timing and guards stay intact.
+@export var dodge_distance_scale := 1.0
 @export var dodge_duration := 0.22
 @export var dodge_protection := 0.12
 ## Seconds after a dodge starts before its protection begins.
@@ -240,11 +247,13 @@ func apply_manifest(manifest: SpriteManifest) -> void:
 	if physics.has("fall_gravity_screen_px_s2"):
 		gravity = manifest.velocity(float(physics.fall_gravity_screen_px_s2)) * art_scale
 	var apex := float(physics.get("jump_apex_art_px", 0.0)) * art_scale
+	# The texel-1 half-gravity apex adds height; remove that energy at takeoff.
+	var apex_compensation := apex_hang_speed * apex_hang_speed if apex_gravity_scale < 1.0 else 0.0
 	if apex > 0:
-		jump_speed = sqrt(2.0 * gravity * apex)
+		jump_speed = sqrt(2.0 * gravity * apex - apex_compensation)
 	var extra := float(physics.get("double_jump_extra_art_px", 0.0)) * art_scale
 	if extra > 0:
-		double_jump_speed = sqrt(2.0 * gravity * extra)
+		double_jump_speed = sqrt(2.0 * gravity * extra - apex_compensation)
 	for step in 3:
 		var clip_name := StringName("attack_%d" % (step + 1))
 		if not manifest.has_clip(clip_name):
@@ -365,7 +374,7 @@ func _physics_process(delta: float) -> void:
 	elif plunge == Plunge.FALL:
 		velocity = Vector2(0, plunge_fall_speed)
 	elif dodge_remaining > 0:
-		velocity.x = facing * (root_speed(&"slide",dodge_duration - dodge_remaining) if root_motion else dodge_speed)
+		velocity.x = facing * (root_speed(&"slide",dodge_duration - dodge_remaining) * dodge_distance_scale if root_motion else dodge_speed)
 		if body_low: velocity.x = facing * maxf(absf(velocity.x),slide_crawl_speed)
 		coyote_remaining = 0
 	elif plunge == Plunge.LAND or pulse_remaining > 0:
@@ -385,7 +394,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = facing * root_speed(&"air_slash" if air_strike else StringName("attack_%d" % combo_step),attack_time)
 	else:
 		var attack_scale := attack_move_scale if combo_step > 0 and is_on_floor() else 1.0
-		velocity.x = move_toward(velocity.x,axis * speed * attack_scale * move_speed_scale,delta * 1900)
+		var acceleration := run_decel if is_on_floor() and (axis == 0.0 or axis * velocity.x < 0.0) else 1900.0
+		velocity.x = move_toward(velocity.x,axis * speed * attack_scale * move_speed_scale,delta * acceleration)
 	if axis != 0 and combo_step == 0:
 		facing = 1 if axis > 0 else -1
 	if can_act() and jumping and not previous_jump:
@@ -412,7 +422,7 @@ func _physics_process(delta: float) -> void:
 		if (reaction_lock <= 0 and acting) or (reaction == &"shot_hit" and not is_on_floor()):
 			end_reaction()
 	if not is_on_floor() and plunge != Plunge.START and plunge != Plunge.FALL:
-		velocity.y += gravity * delta
+		velocity.y += gravity * delta * (apex_gravity_scale if reaction_remaining <= 0 and absf(velocity.y) < apex_hang_speed else 1.0)
 	# A checkpoint teleports to fixed ground; discard only the previous platform's cached motion.
 	# Ordinary jumps and Q transitions keep their normal platform inertia.
 	var previous_platform_layers := platform_floor_layers

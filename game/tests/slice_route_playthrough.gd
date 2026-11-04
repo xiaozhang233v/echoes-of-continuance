@@ -71,6 +71,8 @@ func jump_while_walking(right := true, hold := 18) -> void:
 
 
 func double_jump_while_walking() -> void:
+	# Walking off the platform can stop horizontally before the fall ends.
+	await until(func() -> bool: return world.player.is_on_floor(), 120)
 	Input.action_press(&"move_right")
 	Input.action_press(&"jump")
 	await frames(10)
@@ -184,7 +186,8 @@ func r1() -> void:
 	await jump_while_walking()
 	await walk_to(r.LOCKER_X + 180)
 	check(world.player.global_position.x > r.LOCKER_X + 94 and world.player.is_on_floor(), "R1: the toppled locker is jumped")
-	await walk_to(r.CABLE_X - 170)
+	# Start near the cable: the stage-2 slide now travels about 105 px.
+	await walk_to(r.CABLE_X - 110)
 	world.player.facing = 1
 	Input.action_press(&"move_right")
 	await tap(&"dodge")

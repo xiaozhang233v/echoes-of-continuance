@@ -19,10 +19,10 @@ const VALVE_B := 15600.0
 const PUMP := 15780.0
 ## Stair runs match the kit stairs (1 EH up per 174 px): 300 px up over 435.
 const WEST_STAIRS := Vector2(15960.0, 16395.0)
-const F2_WEST := Vector2(16395.0, 16700.0)
+const F2_WEST := Vector2(16395.0, 16620.0)
 const DISTRIBUTOR := 16550.0
-const BRIDGE := Vector2(16700.0, 17100.0)
-const F2_EAST := Vector2(17100.0, 17460.0)
+const BRIDGE := Vector2(16620.0, 17130.0)
+const F2_EAST := Vector2(17130.0, 17460.0)
 const EAST_STAIRS := Vector2(17460.0, 17895.0)
 const F3_SPAN := Vector2(17895.0, 18176.0)
 const PIN := 17990.0
@@ -98,11 +98,16 @@ func build() -> void:
 	bridge_art = Node2D.new()
 	bridge_art.add_to_group(SliceBuilder.PRESENT)
 	bridge.add_child(bridge_art)
-	for i in 2:
+	for i in ceili((BRIDGE.y - BRIDGE.x) / 200.0):
 		var deck := Sprite2D.new()
 		deck.texture = b.tex("bridge_deck_a.png")
 		deck.centered = false
 		deck.position = Vector2(i * 200.0 - 24.0, -6)
+		# Keep the same end overhang while covering the widened bridge collider.
+		var width := minf(deck.texture.get_width(), BRIDGE.y - BRIDGE.x + 24.0 - deck.position.x)
+		if width < deck.texture.get_width():
+			deck.region_enabled = true
+			deck.region_rect = Rect2(0, 0, width, deck.texture.get_height())
 		bridge_art.add_child(deck)
 	b.memory_barrier(Rect2((BRIDGE.x + BRIDGE.y) / 2.0 - 30, top, 60, F1 - top), "BRIDGE SERVICE · CLOSED")
 	b.memory_barrier(Rect2((BRIDGE.x + BRIDGE.y) / 2.0 - 30, -8, 60, 304), "")
