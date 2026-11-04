@@ -307,6 +307,7 @@ func test_r5_procedure_powers_r6() -> void:
 	var r6 = world.rooms[&"r6"]
 	r5._operate(null, &"c")
 	check(r5.progress.is_empty(), "a breaker out of order trips the panel back to the start")
+	await until(func() -> bool: return not r5.resetting, 60)
 	r5._operate(null, &"a")
 	r5._operate(null, &"c")
 	check(not r5.is_powered, "two breakers without the lever do not power anything")
@@ -314,6 +315,8 @@ func test_r5_procedure_powers_r6() -> void:
 	for light in r6.lights: if not light.powered: dark += 1
 	check(r6.lights.size() >= 4 and dark == r6.lights.size(), "before the power the R6 lights are all off (%d/%d)" % [dark, r6.lights.size()])
 	r5._operate(null, &"lever")
+	check(r5.powering and not r5.is_powered, "the lever starts the power pulse before supplying the service door")
+	check(await until(func() -> bool: return r5.is_powered, 120) >= 0, "the full power pulse finishes")
 	check(r5.is_powered and r5.door_body.collision_layer == 0, "A, C, lever restores power and opens the service door")
 	check(r6.powered and r6.puddle.powered, "power reaches R6")
 	await frames(int(r6.LAMP_STEP * 60) + 2)
@@ -424,16 +427,15 @@ func test_r6_death_restarts_only_c3() -> void:
 func test_r7_pressure_bridge_rules() -> void:
 	await load_slice(&"r7")
 	var r7 = world.rooms[&"r7"]
-	r7._operate(null, &"pump")
-	check(not r7.has_pressure(), "pump alone: the open main line leaks")
-	r7._operate(null, &"valve_a")
-	r7._operate(null, &"valve_b")
-	check(r7.has_pressure() and r7.gate_supplied(), "A closed, B open, pump on: pressure to the gate")
+	r7._operate(null, &"power")
+	check(r7.power_on and not r7.gate_supplied(), "power alone cannot bypass the load-pin interlock")
 	r7._operate(null, &"pin")
 	check(not r7.latched, "the pin refuses while the bridge is down")
 	r7._operate(null, &"distributor")
 	await until(func() -> bool: return is_equal_approx(r7.bridge.position.y, r7.F2), 200)
 	check(is_equal_approx(r7.bridge.position.y, r7.F2), "pressure to the bridge raises it to F2")
+	r7._operate(null, &"distributor")
+	check(r7.to_bridge and not r7.gate_supplied(), "rerouting before the pin is refused without dropping the bridge")
 	r7._operate(null, &"pin")
 	check(r7.latched, "at the upper stop the load pin goes in")
 	r7._operate(null, &"distributor")
@@ -441,7 +443,8 @@ func test_r7_pressure_bridge_rules() -> void:
 	check(is_equal_approx(r7.bridge.position.y, r7.F2) and r7.gate.position.y < r7.GATE.position.y - r7.GATE.size.y + 1, "with the pin in, pressure to the gate opens it and the bridge stays up")
 	world.respawn()
 	await frames(2)
-	check(not r7.pump_on and r7.latched and not r7.a_open and r7.b_open, "recovery stops the pump and keeps valves and pin")
+	check(r7.power_on and r7.latched and not r7.to_bridge, "recovery keeps power, distributor and pin progress")
+	check(is_equal_approx(r7.bridge.position.y, r7.F2) and r7.gate.position.y < r7.GATE.position.y - r7.GATE.size.y + 1, "recovery retains the raised bridge and supplied open gate")
 
 
 func test_r8_ending() -> void:

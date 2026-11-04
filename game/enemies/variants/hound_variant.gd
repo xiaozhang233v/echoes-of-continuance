@@ -24,7 +24,7 @@ extends CharacterBody2D
 ## Gun holds its ground facing there).
 
 enum Kind { SCOUT, ARC, GUN }
-enum State { GUARD, CHASE, TELL, ATTACK, RECOVER, RETREAT, HURT, STAGGER, DEAD, GONE, THROW, SEARCH }
+enum State { GUARD, CHASE, TELL, ATTACK, RECOVER, RETREAT, HURT, STAGGER, DEAD, GONE, THROW, SEARCH, DORMANT }
 
 const MANIFESTS := ["res://assets/characters/scout/manifest.json", "res://assets/characters/arc/manifest.json", "res://assets/characters/gun/manifest.json"]
 const TELL_CLIP: Array[StringName] = [&"bite_tell", &"charge", &"plant"]
@@ -199,6 +199,8 @@ func _physics_process(delta: float) -> void:
 	var dx: float = player.global_position.x - global_position.x if valid else 0.0
 	var speed := scaled(run_speed_by_kind[kind])
 	match state:
+		State.DORMANT:
+			velocity.x = 0.0
 		State.GUARD:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
 			if reach and _can_see(player, scaled(detect_range)):
@@ -557,7 +559,7 @@ func _update_light() -> void:
 			glow = _rng.randf_range(0.9, 1.8) if kind == Kind.ARC else 1.0
 		State.RECOVER:
 			glow = 0.9 if weak_point_open() else 0.2
-		State.DEAD, State.GONE:
+		State.DEAD, State.GONE, State.DORMANT:
 			glow = 0.0
 	_light.energy = glow
 
@@ -594,7 +596,7 @@ func refresh_visibility() -> void:
 ## Common enemy interface -------------------------------------------------
 
 func is_hittable() -> bool:
-	return state not in [State.DEAD, State.GONE] and visible
+	return state not in [State.DEAD, State.GONE, State.DORMANT] and visible
 
 
 func hurtbox() -> Rect2:
@@ -658,7 +660,25 @@ func _despawn() -> void:
 
 
 func action_state() -> StringName:
-	return [&"guard", &"chase", &"tell", &"attack", &"recover", &"retreat", &"hurt", &"stagger", &"dead", &"gone", &"throw", &"search"][state]
+	return [&"guard", &"chase", &"tell", &"attack", &"recover", &"retreat", &"hurt", &"stagger", &"dead", &"gone", &"throw", &"search", &"dormant"][state]
+
+
+## Visible but inactive and invulnerable until its room calls [method wake].
+func sleep() -> void:
+	_set_state(State.DORMANT)
+	velocity = Vector2.ZERO
+	visual.emissive_gain = 0.0
+	visual.play_at(&"idle", 0)
+	visual.finished = true
+	_update_light()
+
+
+## Restores the normal guard behavior without changing variant tuning.
+func wake() -> void:
+	if state == State.DORMANT:
+		visual.emissive_gain = 1.0
+		_set_state(State.GUARD)
+		visual.play(&"idle", true)
 
 
 func reset_enemy() -> void:
@@ -679,6 +699,7 @@ func reset_enemy() -> void:
 	_since_volley = INF
 	_bolts.clear()
 	show()
+	visual.emissive_gain = 1.0
 	visual.play(&"idle", true)
 	reset_physics_interpolation()
 

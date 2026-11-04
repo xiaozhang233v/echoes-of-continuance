@@ -40,6 +40,15 @@ func layer(value: int) -> void:
 	world.apply_layer()
 
 
+func until(condition: Callable, limit := 120) -> bool:
+	for i in limit:
+		if condition.call():
+			return true
+		await physics_frame
+		await process_frame
+	return false
+
+
 func pair_art(pair: Array, selected: int, active: bool, label: String) -> void:
 	check(pair[0].visible == (selected == 0) and pair[1].visible == (selected == 1), label + ": exactly one local state")
 	check(pair[0].is_visible_in_tree() == (active and selected == 0) and pair[1].is_visible_in_tree() == (active and selected == 1), label + ": visible only in its layer")
@@ -52,7 +61,7 @@ func r5_state(label: String) -> void:
 		pair_art(r5.breaker_art[id], 1 if closed else 0, world.current_layer == 0, label + " breaker " + str(id))
 		var expected := "Breaker " + str(id).to_upper() + " · " + str(r5.BREAKERS[id][0]) + " · " + ("closed" if closed else "open")
 		check(spot(r5, StringName("breaker_" + str(id))).prompt == expected, label + ": breaker prompt " + str(id))
-	pair_art([r5.lever_up, r5.lever_down], 1 if r5.is_powered else 0, world.current_layer == 0, label + " lever")
+	pair_art([r5.lever_up, r5.lever_down], 1 if r5.is_powered or r5.powering else 0, world.current_layer == 0, label + " lever")
 	check(r5.door_body.collision_layer == (0 if r5.is_powered else 3), label + ": service door collision")
 	check(r5.door_closed_art.visible == not r5.is_powered and r5.door_open_art.visible == r5.is_powered, label + ": service door state")
 	check(r5.door_closed_art.is_visible_in_tree() == not r5.is_powered and r5.door_open_art.is_visible_in_tree() == r5.is_powered, label + ": service door visible in either layer")
@@ -71,6 +80,8 @@ func test_r5() -> void:
 	for stage in 4:
 		if stage > 0:
 			r5._operate(null, [&"a", &"c", &"lever"][stage - 1])
+		if stage == 3:
+			check(await until(func() -> bool: return r5.is_powered, 240), "R5 power pulse completes before powered layer checks")
 		for change in 20:
 			layer(change % 2)
 			var label := "R5 stage %d change %d" % [stage, change]
@@ -91,6 +102,7 @@ func test_r5_reset_and_direct_power() -> void:
 	var r5 = world.rooms[&"r5"]
 	r5._operate(null, &"a")
 	r5._operate(null, &"b")
+	check(await until(func() -> bool: return not r5.resetting), "R5 wrong-order reset completes")
 	check(r5.progress.is_empty(), "R5 wrong order clears procedure")
 	for value in [1, 0]:
 		layer(value)
@@ -149,9 +161,9 @@ func test_existing_holders() -> void:
 
 func run() -> void:
 	await load_slice()
-	test_r5()
+	await test_r5()
 	await load_slice()
-	test_r5_reset_and_direct_power()
+	await test_r5_reset_and_direct_power()
 	test_r2()
 	test_existing_holders()
 	if failures.size() > 24:

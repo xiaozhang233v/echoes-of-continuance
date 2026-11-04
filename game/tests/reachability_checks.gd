@@ -71,7 +71,10 @@ func reset_player(layer: int) -> void:
 	# No combat or moving platforms in these attempts; reset only the player,
 	# without replaying checkpoint signals or traversing every room art node.
 	var p := world.player
-	p.position = world.checkpoint_position
+	# R7's F2 checkpoint may change while scanning. Every trial must keep
+	# the same authored run-up and standing height as the baseline scan.
+	var floor_y: float = R7.F2 if world.room_id == &"r7" else world.room.ground
+	p.position = Vector2(world.spawn_point.x, floor_y - p.body_size.y / 2.0)
 	p.velocity = Vector2.ZERO
 	p.coyote_remaining = 0.0
 	p.air_jumps_left = 1

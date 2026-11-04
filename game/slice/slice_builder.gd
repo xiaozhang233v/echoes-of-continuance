@@ -115,6 +115,14 @@ func state_piece(short: String, at: Vector2, anchor := "bl", group := PRESENT, z
 	return _one(_file_for(short, group), at, anchor, BOTH, 0, false, Color.WHITE, holder)
 
 
+## A layer-owned, collision-free cable through world-space [param points].
+func power_line(points: PackedVector2Array, layer_group := PRESENT, z := 0) -> PowerLine:
+	var line := PowerLine.new()
+	line.points = points
+	_grouped(line, layer_group, z)
+	return line
+
+
 ## Tiles start at the texture column of their world x, so runs that meet
 ## (room to room, either side of a gap) continue one repeat without a break.
 func _tile(file: String, rect: Rect2, group: StringName, z: int, tint: Color, top_row := 0) -> Sprite2D:

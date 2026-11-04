@@ -5,6 +5,7 @@ extends SceneTree
 ## saving, so the script can be fixed without opening a window.
 ##   godot --path game --windowed -s res://tests/capture_vertical_slice.gd -- --window=1920x1080
 ## Output: production/qa/evidence/vertical-slice-graybox/NN-name.png
+## Stage 3 only: -- --stage3 --window=1280x720 (real renderer required).
 ## Staging: Elias is placed with begin_at() and given invulnerability where a
 ## shot needs a moment of combat; layer switches, puzzles and enemies are the
 ## real game.
@@ -14,6 +15,7 @@ var world: VerticalSlice
 var display: Node
 var shots: Array[String] = []
 var headless := false
+var stage3 := false
 
 
 func _initialize() -> void:
@@ -24,18 +26,30 @@ func run() -> void:
 	headless = DisplayServer.get_name() == "headless"
 	var window := Vector2i(1920, 1080)
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--window="):
+		if arg == "--stage3":
+			stage3 = true
+		elif arg.begins_with("--window="):
 			var parts := arg.trim_prefix("--window=").split("x")
 			window = Vector2i(int(parts[0]), int(parts[1]))
 		elif arg.begins_with("--out="):
 			out_dir = arg.trim_prefix("--out=")
 	if out_dir.is_empty():
-		out_dir = ProjectSettings.globalize_path("res://").path_join("../production/qa/evidence/vertical-slice-graybox")
+		out_dir = ProjectSettings.globalize_path("res://").path_join("../production/qa/evidence/slice-review-2026-11-03/stage-3" if stage3 else "../production/qa/evidence/vertical-slice-graybox")
+	if stage3 and headless:
+		push_error("Stage 3 evidence requires a real window renderer.")
+		quit(1)
+		return
 	if not headless:
 		DirAccess.make_dir_recursive_absolute(out_dir)
 		root.get_window().size = window
 	display = root.get_node("PixelDisplay")
 	SliceWorld.new().configure_input()
+	if stage3:
+		await shoot_stage3_r5()
+		await shoot_stage3_r7()
+		print("CAPTURE_STAGE3 %d window-rendered shots saved -> %s" % [shots.size(), out_dir])
+		quit()
+		return
 	await shoot_r1()
 	await shoot_r2()
 	await shoot_r3()
@@ -57,6 +71,7 @@ func load_slice(room: StringName) -> void:
 	for action in ["move_left", "move_right", "jump", "attack", "dodge", "push", "switch_layer", "interact"]:
 		Input.action_release(action)
 	world = load("res://slice/vertical_slice.tscn").instantiate()
+	world.testing = stage3
 	if room != &"r1":
 		world.skip_intro = true
 	if display.container == null and not headless:
@@ -71,6 +86,10 @@ func load_slice(room: StringName) -> void:
 	if room != &"r1":
 		world.begin_at(room)
 	await physics(3)
+	if stage3:
+		world.testing = false
+		world.player.invulnerability = 999.0
+		world.hud.message_time = 0.0
 
 
 func physics(count: int) -> void:
@@ -272,7 +291,7 @@ func shoot_pairs_late() -> void:
 func shoot_r7() -> void:
 	await load_slice(&"r7")
 	var r = world.rooms[&"r7"]
-	for id in [&"valve_a", &"valve_b", &"pump", &"distributor"]:
+	for id in [&"power", &"distributor"]:
 		r._operate(null, id)
 	await until(func() -> bool: return is_equal_approx(r.bridge.position.y, r.F2), 200)
 	place(r.BRIDGE.x + 100, r.F2)
@@ -281,6 +300,110 @@ func shoot_r7() -> void:
 	place(r.WEST_STAIRS.x + 120, r.F1, 1, 1)
 	await physics(60)
 	await save("r7-memory-engineer-stairs")
+
+
+## Frames the mechanism without changing gameplay state or collision.
+func stage3_view(centre: Vector2, scale := 1.0) -> void:
+	world.camera.set_physics_process(false)
+	world.camera.zoom = Vector2.ONE * scale
+	world.camera.global_position = centre
+	world.camera.offset = Vector2.ZERO
+	world.camera.reset_smoothing()
+	world.camera.force_update_scroll()
+
+
+func shoot_stage3_r5() -> void:
+	await load_slice(&"r5")
+	var r = world.rooms[&"r5"]
+	place(r.PANEL_X - 160, r.ground)
+	stage3_view(Vector2(r.PANEL_X + 120, 360))
+	await physics(60)
+	await save("r5-initial")
+	r._operate(null, &"a")
+	await physics(2)
+	await save("r5-a-closed")
+	r._operate(null, &"c")
+	await physics(2)
+	await save("r5-a-c-closed")
+	stage3_view(Vector2((r.PANEL_X + r.DOOR_X) / 2.0, 360), 0.7)
+	r._operate(null, &"lever")
+	await physics(30)
+	await save("r5-power-pulse-halfway")
+	assert(await until(func() -> bool: return r.is_powered, 120), "R5 power pulse did not finish")
+	await physics(80)
+	await save("r5-power-restored")
+	# A fresh unsolved panel is required to show the real trip sequence.
+	await load_slice(&"r5")
+	r = world.rooms[&"r5"]
+	place(r.PANEL_X - 160, r.ground)
+	stage3_view(Vector2(r.PANEL_X + 120, 360))
+	await physics(60)
+	r._operate(null, &"a")
+	r._operate(null, &"c")
+	r._operate(null, &"b")
+	await physics(2)
+	await save("r5-breaker-b-tripped")
+	place(r.PANEL_X - 180, r.ground, 1, 1)
+	r.staff.restart()
+	r._memory_action(&"reset")
+	stage3_view(Vector2(r.PANEL_X + 120, 360))
+	assert(await until(func() -> bool: return r.staff.pose() == "reach", 600), "R5 demonstration did not reach the panel")
+	await physics(20)
+	await save("r5-memory-demonstration")
+
+
+func shoot_stage3_r7() -> void:
+	await load_slice(&"r7")
+	var r = world.rooms[&"r7"]
+	place(r.POWER - 90, r.F1)
+	stage3_view(Vector2(r.POWER + 200, 350))
+	await physics(60)
+	await save("r7-initial")
+	r._operate(null, &"power")
+	await physics(75)
+	await save("r7-power-on")
+	place(r.DISTRIBUTOR - 20, r.F2)
+	stage3_view(Vector2(r.PIN + 180, 210))
+	r._operate(null, &"distributor")
+	assert(await until(func() -> bool: return is_equal_approx(r.bridge.position.y, r.F2), 200), "R7 bridge did not reach F2")
+	await physics(4)
+	await save("r7-bridge-raised")
+	r._operate(null, &"distributor")
+	await physics(2)
+	await save("r7-reroute-refused")
+	r._operate(null, &"pin")
+	await physics(24)
+	await save("r7-pin-inserted")
+	# Enable the real hint camera for the first gate opening.
+	world.camera.set_physics_process(true)
+	world.camera.snap_to_target()
+	r._operate(null, &"distributor")
+	assert(await until(func() -> bool: return world.camera.target != world.player, 150), "R7 first opening did not start the camera hint")
+	await physics(30)
+	await save("r7-gate-camera-hint")
+	assert(await until(func() -> bool: return world.camera.target == world.player, 150), "R7 camera hint did not restore its target")
+	stage3_view(Vector2(r.GATE.position.x - 280, -130))
+	await physics(4)
+	await save("r7-gate-open")
+	stage3_view(Vector2(16870, 100), 0.48)
+	await physics(4)
+	await save("r7-supplied-lines-overview")
+	r._operate(null, &"power")
+	await physics(75)
+	await save("r7-power-off-bridge-held-gate-closed")
+	place(r.DISTRIBUTOR - 20, r.F2, 1, 1)
+	stage3_view(Vector2(r.PIN + 180, 210))
+	# Replay the actual engineer routine, capturing while the demo bridge is up.
+	r.engineer.restart()
+	r._memory_action(&"reset")
+	var actions: Array[StringName] = []
+	r.engineer.acted.connect(func(action: StringName) -> void: actions.append(action))
+	assert(await until(func() -> bool: return actions.has(&"pin"), 1500), "R7 engineer did not demonstrate the raised bridge and pin")
+	await physics(24)
+	await save("r7-memory-bridge-demonstration")
+	stage3_view(Vector2(16870, 100), 0.48)
+	await physics(4)
+	await save("r7-memory-lines-overview")
 
 
 func shoot_r8() -> void:

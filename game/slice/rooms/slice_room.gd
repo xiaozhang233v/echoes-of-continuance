@@ -13,6 +13,10 @@ var frame_rect := Rect2()
 var x0 := 0.0
 var x1 := 0.0
 var ground := 0.0
+var _hint_target: Node2D
+var _hint_previous_target: Node2D
+var _hint_previous_bounds := Rect2()
+var _hint_move_scale := 1.0
 
 
 func setup(owner_world: SliceWorld, builder: SliceBuilder, id: StringName) -> void:
@@ -52,8 +56,40 @@ func _on_entered(_trigger: SliceTrigger) -> void:
 
 
 func _on_respawned(checkpoint: StringName) -> void:
+	_restore_hint_camera()
 	if world.current_room == room_id or str(checkpoint).begins_with(str(room_id)):
 		on_respawn(checkpoint)
+
+
+## Briefly frames a remote mechanism, restoring the camera and movement after.
+func hint_camera(at: Vector2, seconds: float) -> void:
+	if world.reduced_motion or world.testing or world.current_room != room_id:
+		return
+	_restore_hint_camera()
+	_hint_previous_target = world.camera.target
+	_hint_previous_bounds = world.camera.bounds
+	_hint_move_scale = world.player.move_speed_scale
+	var focus := Node2D.new()
+	add_child(focus)
+	focus.global_position = at
+	_hint_target = focus
+	world.camera.target = focus
+	# Doors sit at room edges; normal room framing would crop the hint.
+	world.camera.bounds = Rect2()
+	world.player.move_speed_scale = 0.0
+	await get_tree().create_timer(seconds, false).timeout
+	if is_instance_valid(focus) and _hint_target == focus:
+		_restore_hint_camera()
+
+
+func _restore_hint_camera() -> void:
+	if not is_instance_valid(_hint_target):
+		return
+	world.camera.target = _hint_previous_target if is_instance_valid(_hint_previous_target) else world.player
+	world.camera.bounds = _hint_previous_bounds
+	world.player.move_speed_scale = _hint_move_scale
+	_hint_target.queue_free()
+	_hint_target = null
 
 
 ## Adds a trigger rectangle (world space) calling [param callback](trigger).

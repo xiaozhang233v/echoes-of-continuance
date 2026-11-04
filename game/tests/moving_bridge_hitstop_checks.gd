@@ -55,9 +55,7 @@ func run() -> void:
 	world.room.arc.set_physics_process(false)
 	await frames(5)
 	check(world.player.is_on_floor(), "Elias settles on the real bridge")
-	world.room.a_open = false
-	world.room.b_open = true
-	world.room.pump_on = true
+	world.room.power_on = true
 	world.room.to_bridge = true
 	var bridge_start: Vector2 = world.room.bridge.position
 	await frames(5)
