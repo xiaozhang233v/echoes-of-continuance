@@ -44,7 +44,7 @@ enum State { GUARD, ADVANCE, TURN, TELL, BASH, RECOVER, STAGGER, DEAD, FALLING, 
 @export var explosion_radius := 90.0
 @export var explosion_damage := 1
 @export var gravity := 2400.0
-@export var body_ratio := Vector2(1.15, 0.92)
+@export var body_ratio := Vector2(1.35, 0.92)
 @export_group("Hit reactions")
 ## Quick spec hound-interaction-pass-2026-10-28: hit-stop of a bash that
 ## knocks Elias down and the spark of one his protection stops (G4); the

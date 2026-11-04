@@ -242,7 +242,9 @@ func test_plunge_landing() -> void:
 	await load_world(600)
 	var p := world.player
 	p.invulnerability = 20.0
-	var near: PatrolHound = spawn(HOUND, 660)
+	var near: PatrolHound = spawn(HOUND, p.global_position.x)
+	# Leave a body gap so the plunge hits the floor instead of the hound's head.
+	near.global_position.x = p.global_position.x + p.body_size.x / 2.0 + near.body_size.x / 2.0 + 2.0
 	var far: PatrolHound = spawn(HOUND, 600 - 80 - near.body_size.x / 2.0)
 	await plunge_from(150)
 	check(near.health == near.max_health - p.plunge_damage and near.action_state() == &"hurt", "P1/P3: a hound in the landing box takes 2 and flinches (%d)" % near.health)
@@ -309,7 +311,8 @@ func test_plunge_reactions() -> void:
 	await load_world(600)
 	var p := world.player
 	p.invulnerability = 20.0
-	var sleeper: PatrolHound = spawn(HOUND, 660)
+	var sleeper: PatrolHound = spawn(HOUND, p.global_position.x)
+	sleeper.global_position.x = p.global_position.x + p.body_size.x / 2.0 + sleeper.body_size.x / 2.0 + 2.0
 	sleeper._sleep()
 	await plunge_from(150)
 	check(sleeper.health == sleeper.max_health and sleeper.action_state() == &"dormant" and called("sparks 0.60"), "P3: a plunge bounces off a sleeping hound; no damage, still asleep")
@@ -317,12 +320,14 @@ func test_plunge_reactions() -> void:
 	await load_world(600)
 	p = world.player
 	var scout: HoundVariant = spawn(SCOUT, 660)
+	scout.global_position.x = p.global_position.x + p.body_size.x / 2.0 + scout.body_size.x / 2.0 + 2.0
 	await plunge_from(150)
 	check(scout.action_state() == &"dead" and called("hit_stop 8"), "P3: a plunge breaks a Scout with the kill feel")
 	await load_world(600)
 	p = world.player
 	p.invulnerability = 20.0
-	var hound: PatrolHound = spawn(HOUND, 660, false)
+	var hound: PatrolHound = spawn(HOUND, p.global_position.x, false)
+	hound.global_position.x = p.global_position.x + p.body_size.x / 2.0 + hound.body_size.x / 2.0 + 2.0
 	lift(100)
 	await frames(1)
 	hound._land_whiff()
@@ -333,6 +338,7 @@ func test_plunge_reactions() -> void:
 	p = world.player
 	p.invulnerability = 20.0
 	var gun: HoundVariant = spawn(GUN, 660, false)
+	gun.global_position.x = p.global_position.x + p.body_size.x / 2.0 + gun.body_size.x / 2.0 + 2.0
 	lift(100)
 	await frames(1)
 	gun._set_state(HoundVariant.State.RECOVER)
@@ -343,6 +349,7 @@ func test_plunge_reactions() -> void:
 	p = world.player
 	p.invulnerability = 20.0
 	var arc: HoundVariant = spawn(ARC, 660)
+	arc.global_position.x = p.global_position.x + p.body_size.x / 2.0 + arc.body_size.x / 2.0 + 2.0
 	arc.health = 3
 	await plunge_from(150)
 	check(arc.health == 1 and arc.action_state() == &"hurt", "P3: a plunge hurts an Arc and interrupts it (%s)" % arc.action_state())

@@ -189,8 +189,9 @@ func shoot_pin_and_queue() -> void:
 	var a: PatrolHound = r6b.hounds[0]
 	var b: PatrolHound = r6b.hounds[1]
 	r6b.gun.position.x += 3000
+	# Match the real R6 C2 spawn spacing (13060/13180).
 	stand(a, 12480)
-	stand(b, 12580)
+	stand(b, 12600)
 	place(12160)
 	for h in [a, b]:
 		h.set_physics_process(true)
@@ -249,6 +250,9 @@ func shoot_hunt() -> void:
 func shoot_bulwark_and_rooms() -> void:
 	await load_slice(&"r6")
 	var r6 = world.rooms[&"r6"]
+	# C3 now stays dormant until C2 clears, as in the C3 gameplay checks.
+	world.cleared_encounters[&"c2"] = true
+	r6._physics_process(0.0)
 	var bulwark: BulwarkHound = r6.bulwark
 	place(bulwark.global_position.x - 260)
 	world.player.facing = 1
@@ -269,7 +273,7 @@ func shoot_bulwark_and_rooms() -> void:
 	# both between it and C3's entry.
 	# Elias walks out of C2 past C3's entry; the hound chases to the line.
 	stand(hound, 13600)
-	place(13650)
+	place(hound.hurtbox().end.x + world.player.body_size.x / 2.0)
 	world.player.invulnerability = 5.0
 	hound.set_physics_process(true)
 	await until(func() -> bool: return hound.action_state() != &"guard", 60)

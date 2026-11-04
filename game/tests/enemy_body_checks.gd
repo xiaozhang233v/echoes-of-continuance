@@ -92,6 +92,7 @@ func overlaps_elias(enemy: Node) -> bool:
 
 func run() -> void:
 	SliceWorld.new().configure_input()
+	await test_front_art_overlap_at_body_contact()
 	await test_walking_into_a_hound_stops_elias()
 	await test_pursuit_never_overlaps()
 	await test_jump_over_but_never_stand_on_a_head()
@@ -109,6 +110,76 @@ func run() -> void:
 	else:
 		print("ENEMY BODY CHECKS FAILED %d/%d" % [failures.size(), checks])
 		quit(1)
+
+
+## Per-frame opaque row edges in world space; transparent canvas padding
+## must not count as art. Use the manifest pivot, art scale and facing.
+func opaque_rows(visual: ClipPlayer, clip_name: StringName) -> Array:
+	var clip := visual.manifest.clip(clip_name)
+	var image := (load(clip.texture) as Texture2D).get_image()
+	var result: Array = []
+	for frame in clip.frames.size():
+		var rows := {}
+		for y in int(clip.frame_size.y):
+			var left := INF
+			var right := -INF
+			for x in int(clip.frame_size.x):
+				if image.get_pixel(frame * int(clip.frame_size.x) + x, y).a < 0.5:
+					continue
+				var a := visual.to_global(Vector2(x, y) - clip.pivot)
+				var b := visual.to_global(Vector2(x + 1, y + 1) - clip.pivot)
+				left = minf(left, minf(a.x, b.x))
+				right = maxf(right, maxf(a.x, b.x))
+			if left < right:
+				var row := roundi(visual.to_global(Vector2(0, y) - clip.pivot).y)
+				rows[row] = Vector2(left, right)
+		result.append(rows)
+	return result
+
+
+## Worst shared-row penetration across both idle cycles, in canvas pixels.
+func front_art_overlap(player_frames: Array, enemy_frames: Array, closer := 0.0) -> float:
+	var worst := 0.0
+	for player_rows: Dictionary in player_frames:
+		for enemy_rows: Dictionary in enemy_frames:
+			for y: int in player_rows:
+				if not enemy_rows.has(y):
+					continue
+				var a: Vector2 = player_rows[y]
+				var b: Vector2 = enemy_rows[y] + Vector2(closer, closer)
+				worst = maxf(worst, minf(a.y, b.y) - maxf(a.x, b.x))
+	return worst
+
+
+func test_front_art_overlap_at_body_contact() -> void:
+	for scene_path in ["res://enemies/hound/hound.tscn", "res://enemies/bulwark/bulwark.tscn"]:
+		for side in [-1, 1]:
+			await load_world(1100 + side * 200)
+			var enemy := spawn(scene_path, Vector2(1100, 550))
+			enemy.set_physics_process(false)
+			enemy.position.y = 600 - enemy.body_size.y / 2.0
+			enemy.facing = side
+			enemy.visual.facing = side
+			var action := &"move_right" if side < 0 else &"move_left"
+			Input.action_press(action)
+			await frames(90)
+			Input.action_release(action)
+			await frames(60)
+			var p := world.player
+			var gap: float = absf(p.global_position.x - enemy.global_position.x) - (p.body_size.x + enemy.body_size.x) / 2.0
+			check(gap >= -0.1 and gap < 0.2, "%s front contact is physically touching (gap %.3f)" % [enemy.name, gap])
+			var player_frames := opaque_rows(p.visual, &"idle")
+			var enemy_frames := opaque_rows(enemy.visual, &"idle")
+			var pixels := front_art_overlap(player_frames, enemy_frames)
+			var narrower := front_art_overlap(player_frames, enemy_frames, side * 0.5)
+			print("FRONT_ART %s facing=%d ratio=%.2f body=%.0fx%.0f overlap=%.2f px; 1px narrower=%.2f px" % [enemy.name, side, enemy.body_ratio.x, enemy.body_size.x, enemy.body_size.y, pixels, narrower])
+			check(pixels <= 3.0, "%s facing %d idle opaque art overlaps Elias by at most 3 px (%.2f)" % [enemy.name, side, pixels])
+			# Report other contact silhouettes separately: the neutral-idle
+			# threshold does not bound these, and idle_armed includes the sword.
+			var contact_clips := [&"dormant", &"windup", &"run", &"whiff"] if enemy is PatrolHound else [&"walk", &"tell", &"turn"]
+			for clip: StringName in contact_clips:
+				print("FRONT_ART_POSE %s facing=%d Elias idle / %s=%.2f px" % [enemy.name, side, clip, front_art_overlap(player_frames, opaque_rows(enemy.visual, clip))])
+			print("FRONT_ART_POSE %s facing=%d Elias idle_armed (includes sword) / idle=%.2f px" % [enemy.name, side, front_art_overlap(opaque_rows(p.visual, &"idle_armed"), enemy_frames)])
 
 
 func test_walking_into_a_hound_stops_elias() -> void:
@@ -248,8 +319,9 @@ func test_enemies_line_up_and_slide_off_each_other() -> void:
 	await load_world(400, [0, 1])
 	var a: PatrolHound = world.hounds[0]
 	var b: PatrolHound = world.hounds[1]
+	# R6 C2 spawns at 13060/13180: start with that same 120 px spacing.
 	a.position = Vector2(820, 570)
-	b.position = Vector2(920, 570)
+	b.position = Vector2(940, 570)
 	var p := world.player
 	var stacked := ""
 	for i in 600:

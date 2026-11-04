@@ -408,7 +408,9 @@ func test_r6_hatch_drops_the_bulwark() -> void:
 	world.player.invulnerability = 30.0
 	check(await until(func() -> bool: return bulwark.hurtbox().position.x < r6.HATCH.y - 20 and bulwark.hurtbox().end.x > r6.HATCH.x, 900) >= 0, "the Bulwark advances onto the hatch")
 	r6.hatch.open()
-	check(await until(func() -> bool: return bulwark.action_state() == &"falling", 120) >= 0, "the open hatch drops it")
+	# The 120 px body clears the supporting floor and falls at about tick 128;
+	# allow 150 ticks (2.5 s at 60 Hz), still before the hatch closes at 3 s.
+	check(await until(func() -> bool: return bulwark.action_state() == &"falling", 150) >= 0, "the open hatch drops it")
 	check(await until(func() -> bool: return bulwark.action_state() == &"gone", 200) >= 0, "it overloads in the pit")
 
 

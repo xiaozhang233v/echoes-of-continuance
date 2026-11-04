@@ -46,7 +46,7 @@ enum State { GUARD, CHASE, WAIT, TELL, ATTACK, PIN, WHIFF, RECOVER, HURT, STAGGE
 ## null). Provisional values, flagged in the hand-over.
 @export var explosion_radius := 64.0
 @export var explosion_damage := 1
-@export var body_ratio := Vector2(1.05, 0.78)
+@export var body_ratio := Vector2(1.66, 0.78)
 @export var layer_id := 0
 ## Encounter this hound belongs to; Elias's death restarts only that encounter.
 @export var encounter: StringName = &""
