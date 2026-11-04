@@ -3,8 +3,9 @@ Two takes in parallel; recorded in qa-notes.md."""
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from sprite_gen_paths import venv_executable
 HERE = Path(__file__).parent; D = HERE / 'v6_run'
-SG = 'C:/Users/jstzl/.claude/skills/sprite-gen/.venv/Scripts/sprite-gen'
+SG = venv_executable('sprite-gen')
 env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
 
 def take(label):

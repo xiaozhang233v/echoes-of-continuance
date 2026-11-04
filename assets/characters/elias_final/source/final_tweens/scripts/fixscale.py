@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 from scipy import ndimage
 from skimage.feature import match_template
-SRC = Path(r'C:/Users/jstzl/Desktop/echoes-of-continuance-main/art/character_2d/elias/source'); sys.path.insert(0, str(SRC))
+SRC = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(SRC))
 import pix_rows as PR
 D = Path(__file__).parent; K = SRC / 'v6_run' / 'derived' / 'run16'
 

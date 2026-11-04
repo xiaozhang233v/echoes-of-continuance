@@ -12,7 +12,8 @@ Usage: SPRITE_GEN_RIFE=<rife-ncnn-vulkan.exe> python inbetween_final.py"""
 import sys, numpy as np
 from pathlib import Path
 from PIL import Image
-HERE = Path(__file__).parent; sys.path.insert(0, r'C:/Users/jstzl/.claude/skills/sprite-gen')
+from sprite_gen_paths import SPRITE_GEN_ROOT
+HERE = Path(__file__).parent; sys.path.insert(0, str(SPRITE_GEN_ROOT))
 from sprite_gen.video.rife import Rife
 SRC = HERE / 'v6_run' / 'derived' / 'run16'; MIDS = HERE / 'final_run' / 'mids'; OUT = HERE / 'final_run' / 'derived' / 'run48'
 N = 16

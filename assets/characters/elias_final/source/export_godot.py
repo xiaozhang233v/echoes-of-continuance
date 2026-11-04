@@ -104,7 +104,7 @@ def render_action(action):
 
 def clip_spec():
     """(clip, preview action, first key, occurrence, number of steps, loop, next, notes)."""
-    return [
+    spec = [
         ('idle', 'idle', 'idle_b00', 0, 12, True, None, '待机（收刀），12 张呼吸循环'),
         ('idle_armed', 'armed_idle', 'armed_b00', 0, 12, True, 'stow', '持武待机；攻击后最多停 90 tick 再收刀'),
         ('run_start', 'run', 'run_start_0', 0, 3, False, 'run', '起跑'),
@@ -146,6 +146,14 @@ def clip_spec():
         ('knockdown', 'knockdown', 'hurt_0', 0, 6, False, 'idle', '被重装犬盾撞飞：闪白、后退、跪地、起身，全程无敌'),
     ]) + [c for c in SHOT_CLIPS if PR.SC != 1 and (HERE / 'final_shot' / 'rows' / 'frames' / c[0]).exists()] \
        + [c for c in SHOCK_CLIPS if PR.SC != 1 and (HERE / 'final_shock' / 'rows' / 'frames' / 'shocked').exists()]
+    if SET == 'final' and PR.BH == 120:
+        combo = {'attack_1': ('combo_a1', 8, '第 1 击：右上到左下斜砍'),
+                 'attack_2': ('combo_b2', 7, '第 2 击：胸前横砍'),
+                 'attack_3': ('combo_t2', 8, '第 3 击：高举后竖劈'),
+                 'deflect': ('deflect_d1', 5, '砍在重装犬的盾上被弹开：五张新姿势，不掉血、不闪白')}
+        spec = [(name, act, combo[name][0], 0, combo[name][1], loop, nxt, combo[name][2]) if name in combo
+                else (name, act, key, occ, n, loop, nxt, note) for name, act, key, occ, n, loop, nxt, note in spec]
+    return spec
 
 
 SHOT_CLIPS = [                                           # 2026-10-28 shot reaction, 120 px set only (rows in final_shot/)
@@ -271,8 +279,10 @@ def for_world_canvas(m):
     return out
 
 
-def main(out):
+def main(out, only=None):
     out = Path(out); (out / 'sprites').mkdir(parents=True, exist_ok=True); (out / 'vfx').mkdir(exist_ok=True)
+    # A selected export retains the existing manifest and every unselected strip byte-for-byte.
+    previous = json.loads((out / 'manifest.json').read_text(encoding='utf-8')) if only else None
     B.SW = STAGE_W                                         # crescent() sizes its masks from the stage width
     B.sprite('idle_b00')                                   # loads anchors
     acts = AC.ACTIONS()
@@ -281,15 +291,28 @@ def main(out):
     rendered = {}
     clips = []
     spec = v7_spec(acts) if SET in ('v7', 'v8', 'v9', 'v10') else final_spec(acts) if SET == 'final' else clip_spec()
+    if only:
+        assert set(only) <= {s[0] for s in spec}, ('unknown clips', only)
+        spec = [s for s in spec if s[0] in only]
     for name, act, key, occ, n, loop, nxt, note in spec:
         if act not in rendered: rendered[act] = render_action(acts[act])
         sim, chars, fxd = rendered[act]; steps = acts[act]['steps']; i0 = find(steps, key, occ); idx = list(range(i0, i0 + n))
+        if SET == 'final' and PR.BH == 120 and name in ('idle_armed', 'stow'):
+            # These source drawings are shared by other clips: replace the held weapon only here.
+            local_chars = list(chars)
+            for i in idx:
+                c = chars[i]; im, ox, oy = B.combo_held_weapon(c['im'], steps[i]['key'])
+                local_chars[i] = dict(c, im=im, left=c['left'] + ox, top=c['top'] + oy)
+            local_act = f'{act}:{name}'
+            rendered[local_act] = (sim, local_chars, fxd)
+            acts[local_act] = acts[act]
+            act = local_act
         clips.append((name, act, idx, loop, nxt, note))
     # ---- one character canvas for every clip, symmetric about the pivot
     boxes = [(c['left'], c['top'], c['left'] + c['im'].width, c['top']) for _, a, idx, *_ in clips for c in (rendered[a][1][i] for i in idx)]
     half = int(np.ceil(max(max(-b[0], b[2]) for b in boxes))) + 2
     up = int(np.ceil(max(-b[1] for b in boxes))) + 2; down = 2
-    if RETIME:                                             # jump_fall_long stands its tall pose on the canvas bottom (88: it just fits)
+    if RETIME and not only:                                # jump_fall_long is unchanged by selected exports
         up = max(up, RT.air_drawing(RT.FALL_LONG[0]).height - down)
     CW, CH = 2 * half, up + down; PIV = (half, up)
     manifest = dict(
@@ -303,6 +326,8 @@ def main(out):
         clips={}, projectiles={})
     if PR.SC != 1:
         manifest = for_world_canvas(manifest)
+    if previous is not None:
+        manifest = previous
     report = []
     for name, act, idx, loop, nxt, note in clips:
         sim, chars, fxd = rendered[act]; steps = acts[act]['steps']
@@ -323,7 +348,7 @@ def main(out):
             st = steps[i]; tick = sim[i]['tick'] - t0; c = chars[i]
             names = [getattr(f, '__qualname__', '') for f in st.get('fx', [])]
             if st.get('label') == 'act' and any(n.startswith(('swing', 'thrust_streak', 'shove')) for n in names):
-                tx, ty = B.tip_of(c['im'], 'right')
+                tx, ty = AC0.combo_blade_point(c['im']) if st['key'] in ('combo_a4', 'combo_b4', 'combo_c4') else B.tip_of(c['im'], 'right')
                 events.append(dict(type='hit', tick=tick, ticks=st['t'], point=[round(c['left'] + tx, 1), round(c['top'] + ty, 1)]))
             if any(n.startswith('impact') for n in names):
                 events.append(dict(type='hit' if act == 'plunge' else 'land_impact', tick=tick, ticks=st['t'], point=[0, 0]))
@@ -338,6 +363,8 @@ def main(out):
             events.append(dict(type='iframes', tick=0, ticks=int(sum(steps[i]['t'] for i in idx))))
         clip = dict(sheet=sheet, frame_size=[CW, CH], frames=meta, ticks=int(sum(m['ticks'] for m in meta)), loop=loop, next=nxt, note=note,
                     hold_last=(name == 'death'), events=events)
+        if previous is not None and list(PIV) != previous['character_canvas']['pivot']:
+            clip['pivot'] = list(PIV)
         # ---- effects spawned inside this clip, node-relative, until they fade (capped)
         inside = set(idx)
         vsteps = list(idx) if loop else []
@@ -371,22 +398,23 @@ def main(out):
                 path = f'vfx/vfx_elias_{name}_{which}.png'; strip(fr, (VW, VH)).save(out / path, optimize=True)
                 clip['vfx'][which] = path
         if RETIME:
-            RT.apply(name, clip); RT.add_glints(out, name, clip, frames, PIV)
+            RT.apply(name, clip)
         manifest['clips'][name] = clip
         report.append(f"{name:17s} {len(meta):2d} frames {clip['ticks']:4d} ticks  vfx {clip.get('vfx', {}).get('frame_size', '-')}")
-    if RETIME:
+    if RETIME and not only:
         RT.add_fall_long(out, manifest, (CW, CH), strip)
         report.append(f"{'jump_fall_long':17s}  2 frames    6 ticks  vfx -")
         manifest['retime'] = RT.SPEC
         manifest['physics_reference']['heavy_land_drop_body_heights'] = RT.HEAVY_LAND_DROP
         manifest['units']['cancel_from'] = 'first tick at which move/jump/dodge may interrupt the clip; null: it cannot be'
         manifest['units']['chain_from'] = 'attacks: tick at which a buffered next attack starts; input buffered from chain_input_from'
-    bolt, piv = bolt_frame(); bolt.save(out / 'vfx' / 'vfx_elias_pulse_bolt.png')
-    manifest['projectiles']['pulse_bolt'] = dict(sheet='vfx/vfx_elias_pulse_bolt.png', frame_size=list(bolt.size), pivot=list(piv),
+    if not only:
+        bolt, piv = bolt_frame(); bolt.save(out / 'vfx' / 'vfx_elias_pulse_bolt.png')
+        manifest['projectiles']['pulse_bolt'] = dict(sheet='vfx/vfx_elias_pulse_bolt.png', frame_size=list(bolt.size), pivot=list(piv),
                                                  speed=1200 if PR.SC == 1 else round(PR.sc(1200), 2), lifetime_ticks=30,
                                                  note='screen px/s; spawned by the pulse clip fire event' if PR.SC == 1 else
                                                  'same unit as vx (canvas px/s = speed / 2); spawned by the pulse clip fire event')
-    if any(c[0] == 'shot_hit' for c in clips):           # 2026-10-28: the burst where a Gun shell hits (shot_fx.py), played by the game
+    if not only and any(c[0] == 'shot_hit' for c in clips):  # 2026-10-28: the burst where a Gun shell hits (shot_fx.py)
         import shot_fx as SFX
         SFX.strip(SFX.hot_frames()).save(out / 'vfx' / 'vfx_elias_shot_impact.png', optimize=True)
         SFX.strip(SFX.smoke_frames()).save(out / 'vfx' / 'vfx_elias_shot_impact_smoke.png', optimize=True)
@@ -396,4 +424,9 @@ def main(out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else HERE / 'export')
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('out', nargs='?', default=HERE / 'export')
+    parser.add_argument('--clips', nargs='+', help='replace only these clips in an existing export')
+    args = parser.parse_args()
+    main(args.out, args.clips)

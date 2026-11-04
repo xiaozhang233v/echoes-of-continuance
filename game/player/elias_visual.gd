@@ -133,7 +133,12 @@ func sync_from(p: EchoPlayer) -> void:
 			if entering: play(state, true)
 		&"attack_1", &"attack_2", &"attack_3":
 			if entering:
-				play(state if on_floor or not manifest.has_clip(&"air_slash") else &"air_slash", true)
+				if p.motion_from_manifest and not p.air_strike and on_floor:
+					# The player advances before this sync. Start on that authored
+					# tick so the first hit and the five-tick c6 tail stay aligned.
+					play_at(state, floori(p.attack_time * manifest.tick_rate + 0.001))
+				else:
+					play(state if on_floor or not manifest.has_clip(&"air_slash") else &"air_slash", true)
 				_armed_ticks = 0
 		&"rising", &"falling":
 			_airborne(p, state)

@@ -93,6 +93,8 @@ signal pulse_refused
 @export var shot_air_lift := 160.0
 ## Tick of the ground clip an air shell hit lands into (its stagger frame).
 @export var shot_land_tick := 6
+## Allow air strikes and plunges (disabled by the slice scene).
+@export var air_moves_enabled := true
 ## Air strike (design/quick-specs/hound-interaction-pass-2026-10-28.md G2):
 ## a strike started off the floor is one air_slash with that clip's own hit
 ## window and point (manifest mode); it never chains into the ground combo.
@@ -348,6 +350,9 @@ func _physics_process(delta: float) -> void:
 	recoil_remaining = maxf(0, recoil_remaining - delta)
 	reaction_remaining = maxf(0, reaction_remaining - delta)
 	reaction_lock = maxf(0, reaction_lock - delta)
+	# Exact manifest tick boundaries must not retain a floating-point remainder.
+	if is_zero_approx(reaction_remaining): reaction_remaining = 0.0
+	if is_zero_approx(reaction_lock): reaction_lock = 0.0
 	if reaction_remaining == 0: reaction = &""
 	hurt_flash = maxf(0, hurt_flash - delta)
 	hurt_remaining = maxf(0, hurt_remaining - delta)
@@ -605,7 +610,7 @@ func release_pin() -> Node:
 	return source
 
 func request_attack(input_direction: float = 0.0) -> void:
-	if not can_act(): return
+	if not can_act() or (not air_moves_enabled and (not is_on_floor() or head_slide != 0)): return
 	if combo_step == 0:
 		var axis := input_direction if input_direction != 0 else Input.get_axis("move_left","move_right")
 		if axis != 0: facing = 1 if axis > 0 else -1
@@ -614,8 +619,16 @@ func request_attack(input_direction: float = 0.0) -> void:
 		attack_time = 0
 		hit_targets.clear()
 		strike_started.emit(combo_step)
-	elif not air_strike and attack_time >= strike_buffer_from[combo_step - 1] and combo_step < 3:
+	elif not air_strike and _strike_reached(strike_buffer_from[combo_step - 1]) and combo_step < 3:
 		attack_queued = true
+
+## Manifest attack boundaries are whole ticks. Float32 timing arrays must not
+## postpone 26/60 by one tick when compared with the double gameplay clock.
+func _strike_reached(at_time: float) -> bool:
+	if motion_from_manifest and visual and visual.manifest and not air_strike:
+		var hz: int = visual.manifest.tick_rate
+		return floori(attack_time * hz + 0.001) >= roundi(at_time * hz)
+	return attack_time >= at_time
 
 func advance_attack(delta: float) -> void:
 	if combo_step == 0: return
@@ -625,7 +638,7 @@ func advance_attack(delta: float) -> void:
 		if attack_time >= air_strike_duration: cancel_attack()
 		return
 	var index := combo_step - 1
-	if attack_queued and combo_step < 3 and attack_time >= strike_chain_at[index]:
+	if attack_queued and combo_step < 3 and _strike_reached(strike_chain_at[index]):
 		combo_step += 1
 		var axis := Input.get_axis("move_left","move_right")
 		if axis != 0: facing = 1 if axis > 0 else -1
@@ -633,13 +646,13 @@ func advance_attack(delta: float) -> void:
 		attack_queued = false
 		hit_targets.clear()
 		strike_started.emit(combo_step)
-	elif attack_time >= strike_durations[index]:
+	elif _strike_reached(strike_durations[index]):
 		cancel_attack()
 
 func attack_active() -> bool:
 	if air_strike:
 		return combo_step > 0 and attack_time >= air_active_from and attack_time < air_active_to
-	return combo_step > 0 and attack_time >= strike_active_from[combo_step - 1] and attack_time < strike_active_to[combo_step - 1]
+	return combo_step > 0 and _strike_reached(strike_active_from[combo_step - 1]) and not _strike_reached(strike_active_to[combo_step - 1])
 
 ## A strike hit armour and bounced: a short push back, the combo ends.
 func recoil_from_block() -> void:
@@ -649,6 +662,8 @@ func recoil_from_block() -> void:
 	if reactions_enabled:
 		cancel_attack()
 		react(&"deflect")
+		# Show tick zero during impact freeze; root motion and drawing then advance together.
+		_sync_visual()
 
 
 ## Starts the contact reaction [param clip] for its clip's length, from its
@@ -721,7 +736,7 @@ func active_hit_point() -> Vector2:
 ## plunge_start, then a straight fall to the floor or onto a head. Once per
 ## airtime, never from a head. False when no plunge started.
 func request_plunge() -> bool:
-	if not plunges or not can_act() or is_on_floor() or head_slide != 0 or plunge_used or combo_step > 0:
+	if not air_moves_enabled or not plunges or not can_act() or is_on_floor() or head_slide != 0 or plunge_used or combo_step > 0:
 		return false
 	end_reaction()
 	plunge = Plunge.START
@@ -823,7 +838,8 @@ func cancel_attack() -> void:
 
 func request_dodge(input_direction: float = 0.0) -> void:
 	if not can_act() or not is_on_floor() or head_slide != 0 or dodge_cooldown_remaining > 0: return
-	if combo_step > 0 and attack_time < (air_strike_duration if air_strike else strike_dodge_cancel_from[combo_step - 1]): return
+	if combo_step > 0 and not _strike_reached(air_strike_duration if air_strike else strike_dodge_cancel_from[combo_step - 1]): return
+	if reaction == &"deflect": end_reaction()
 	var axis := input_direction if input_direction != 0 else Input.get_axis("move_left","move_right")
 	if axis != 0: facing = 1 if axis > 0 else -1
 	cancel_attack()

@@ -78,9 +78,19 @@ def tween_anchors(doff):
 
 
 if __name__ == '__main__':
+    if '--combo-only' in sys.argv or '--deflect-only' in sys.argv:
+        prefix = 'deflect_' if '--deflect-only' in sys.argv else 'combo_'
+        out = json.load(open(F / 'anchors.json'))
+        out.update({p.stem: {'ax': round(rear_foot(p.stem), 1), 'lift': 0.0}
+                    for p in F.glob(prefix + '*.png')})
+        json.dump(out, open(F / 'anchors.json', 'w'), indent=1)
+        print(prefix + ' rear-heel anchors:', sum(k.startswith(prefix) for k in out))
+        sys.exit(0)
     meta = json.load(open(F / 'meta.json'))['frames']
     keys = [f'{s}_{i}' for s, fr in meta.items() for i in range(len(fr))]
     keys += [p.stem for p in F.glob('idle_b*.png')] + [p.stem for p in F.glob('armed_b*.png')]
+    keys += [p.stem for p in F.glob('combo_*.png')]  # grounded, using rear_foot like the original attacks
+    keys += [p.stem for p in F.glob('deflect_*.png')]
     # grounded drawings stand on the rear heel; airborne / travelling ones are placed by the torso, shifted so the
     # torso sits where the idle's torso sits over its rear heel (no jump when one kind hands over to the other)
     D = torso('idle_0')[0] - rear_foot('idle_0')

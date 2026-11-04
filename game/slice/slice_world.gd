@@ -326,13 +326,15 @@ func _freeze_gameplay_callbacks() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and not get_tree().paused:
-		open_card("Paused", "A / D move    Space jump (again in the air)    Shift slide\nJ strike, press again to chain    S / Down + J in the air plunge\nK push (breaks a pin)    L pulse (3 charges, they come back)\nQ switch Present / Memory    E use\n\nEsc / E to continue")
+		open_card(tr("PAUSED"), tr("SLICE_PAUSE_BODY"))
 		get_viewport().set_input_as_handled()
 		return
 	if player == null or player.health <= 0:
 		return
 	for action: StringName in [&"interact", &"switch_layer", &"dodge", &"push", &"pulse", &"attack"]:
 		if event.is_action_pressed(action):
+			if action == &"attack" and not player.air_moves_enabled and (not player.is_on_floor() or player.head_slide != 0):
+				return
 			if not pending_actions.has(action):
 				var axis := Input.get_axis("move_left", "move_right")
 				# Keep the direction at the press, even if released before physics.

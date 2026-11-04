@@ -9,11 +9,14 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from sprite_gen_paths import SPRITE_GEN_ROOT, venv_executable
+sys.path.insert(0, str(SPRITE_GEN_ROOT))
 from sprite_gen.effects import interpolate as I
 from sprite_gen.frames.extract import register_row_frames
 from sprite_gen.gen import generate_image
 from sprite_gen.spec.runio import load_request
-OUT = HERE / 'tweens_v7'; SG = 'C:/Users/jstzl/.claude/skills/sprite-gen/.venv/Scripts/sprite-gen'
+OUT = HERE / 'tweens_v7'; SG = venv_executable('sprite-gen')
 SCALES = json.load(open(HERE / 'scale_final_v3.json'))
 ROWDIR = {'run_start': 'v2_stowed', 'run_stop': 'v2_stowed', 'turn': 'v2_stowed', 'slide': 'v2_stowed', 'jump': 'v2_stowed',
           'double_jump': 'v2_stowed', 'heavy_land': 'v2_stowed', 'push': 'v2_stowed', 'pulse': 'v2_stowed', 'hurt': 'v2_stowed',

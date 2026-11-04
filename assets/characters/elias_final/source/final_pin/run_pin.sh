@@ -2,8 +2,8 @@
 # Batch 1 (2026-10-27): Elias pinned / struggling / push-off row, 2 takes, painted like v2_stowed (pixelated later by build_all.py).
 # Uses the ChatGPT quota of whoever is logged in to codex. Run from this folder: bash run_pin.sh
 set -u
-R="${SPRITE_GEN_ROOT:-C:/Users/jstzl/.claude/skills/sprite-gen}"
-SG="$R/.venv/Scripts/sprite-gen"; [ -x "$SG" ] || SG="$R/.venv/bin/sprite-gen"
+R="${SPRITE_GEN_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../../.." && pwd)/output/tools/sprite-gen}"
+SG="$R/.venv/Scripts/sprite-gen.exe"; [ -x "$SG" ] || SG="$R/.venv/Scripts/sprite-gen"; [ -x "$SG" ] || SG="$R/.venv/bin/sprite-gen"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 D=rows
 for n in 1 2; do

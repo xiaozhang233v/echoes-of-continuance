@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "combo_a_body": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "action": "Redraw the attached sprite row exactly, frame for frame, with the same poses, same body positions, same limb angles, same torso twist, same head angle, same scarf and same feet, but with the Arc Cutter tool completely removed. The tool does not exist in this row: nothing in his hands, nothing on his back, nothing floating. His right hand stays a closed fist in exactly the same place and at the same wrist angle, with a small hollow gap through the fist as if gripping an invisible bar. Where the tool used to cover his body, draw the body, clothing and arm that would be behind it. Do not move or change anything else."
+  },
+  "combo_b_body": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "action": "Redraw the attached sprite row exactly, frame for frame, with the same poses, same body positions, same limb angles, same torso twist, same head angle, same scarf and same feet, but with the Arc Cutter tool completely removed. The tool does not exist in this row: nothing in his hands, nothing on his back, nothing floating. His right hand stays a closed fist in exactly the same place and at the same wrist angle, with a small hollow gap through the fist as if gripping an invisible bar. Where the tool used to cover his body, draw the body, clothing and arm that would be behind it. Do not move or change anything else."
+  },
+  "combo_t_body": {
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "action": "Redraw the attached sprite row exactly, frame for frame, with the same poses, same body positions, same limb angles, same torso twist, same head angle, same scarf and same feet, but with the Arc Cutter tool completely removed. The tool does not exist in this row: nothing in his hands, nothing on his back, nothing floating. His right hand stays a closed fist in exactly the same place and at the same wrist angle, with a small hollow gap through the fist as if gripping an invisible bar. Where the tool used to cover his body, draw the body, clothing and arm that would be behind it. Do not move or change anything else."
+  },
+  "combo_c_body": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "action": "Redraw the attached sprite row exactly, frame for frame, with the same poses, same body positions, same limb angles, same torso twist, same head angle, same scarf and same feet, but with the Arc Cutter tool completely removed. The tool does not exist in this row: nothing in his hands, nothing on his back, nothing floating. His right hand stays a closed fist in exactly the same place and at the same wrist angle, with a small hollow gap through the fist as if gripping an invisible bar. Where the tool used to cover his body, draw the body, clothing and arm that would be behind it. Do not move or change anything else."
+  }
+ }
+}

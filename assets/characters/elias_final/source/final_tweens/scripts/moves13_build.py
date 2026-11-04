@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 import moves13 as M
 B, PR, AV = M.B, M.PR, M.AV
 SRC = M.SRC; D = M.D; MV = M.MV; OUTM = D / 'out13m'; FR = OUTM / 'frames'
-V7 = SRC / 'tweens_v7'; FF = r'C:/Users/jstzl/.claude/skills/sprite-gen/.tools/bin/ffmpeg.exe'
+V7 = SRC / 'tweens_v7'; FF = M.SPRITE_GEN_ROOT / '.tools' / 'bin' / ('ffmpeg.exe' if os.name == 'nt' else 'ffmpeg')
 with contextlib.redirect_stdout(io.StringIO()):
     import register as RG
 DOFF = 8.3

@@ -7,9 +7,10 @@ Usage: python make_cycle16.py <run dir> <state>
 import json, os, subprocess, sys, numpy as np
 from pathlib import Path
 from PIL import Image
+from sprite_gen_paths import venv_executable
 HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
 import pix_rows as PR, size_audit as SA
-SG = 'C:/Users/jstzl/.claude/skills/sprite-gen/.venv/Scripts/sprite-gen'
+SG = venv_executable('sprite-gen')
 
 def cut(src, dst):
     env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')

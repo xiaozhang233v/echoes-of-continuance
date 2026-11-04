@@ -24,7 +24,14 @@ def idle(n=1, t=12, armed=False):
 
 
 # ------------------------------------------------------------------ VFX factories
-def swing(where_prev='left', where_cur='right', direction='ccw', thick=11, band_prev=None, band_cur=None, sparks=True, flat=None):
+def combo_blade_point(im):
+    """a4/b4/c4: the exposed blade front is the rightmost opaque column; use its middle row."""
+    mask = np.asarray(im)[..., 3] > 0
+    x = int(np.nonzero(mask)[1].max())
+    return float(x), float(np.median(np.nonzero(mask[:, x])[0]))
+
+
+def swing(where_prev='left', where_cur='right', direction='ccw', thick=11, band_prev=None, band_cur=None, sparks=True, flat=None, arc=None):
     """Crescent along the real tool path: previous drawing's tip -> this drawing's tip, around the upper body."""
     state = {}
 
@@ -45,6 +52,13 @@ def swing(where_prev='left', where_cur='right', direction='ccw', thick=11, band_
             r0, r1 = np.hypot(P0[0] - C[0], P0[1] - C[1]), np.hypot(P1[0] - C[0], P1[1] - C[1])
             ry = 1.0
             if flat: ry = 0.28
+            if arc:
+                # Authored combo arcs use the same crescent renderer, in 120-px art coordinates.
+                # Their endpoint is the measured blade, not the widest body/scarf pixel.
+                r0, r1, a0, a1, ry = arc
+                tx, ty = combo_blade_point(ctx['im'])
+                P1 = (ctx['left'] + tx, ctx['top'] + ty)
+                C = (P1[0] - np.cos(np.radians(a1)) * r1, P1[1] + np.sin(np.radians(a1)) * r1 * ry)
             # keep the arc above the floor
             state.update(C=C, r0=r0, r1=r1, a0=a0, a1=a1, ry=ry, P1=P1, n=0, cam=ctx['cam'])
         st = state; lvl = st['n']; st['n'] += 1
@@ -86,7 +100,7 @@ def dust_at(where='feet', life=14, spread=1.0, n=3, dx=0):
     def f(ctx, age, layer):
         if not state:
             im = ctx['im']; a = np.asarray(im)[..., 3] > 0; ys, xs = np.nonzero(a[-sci(3):])
-            fx_ = {'feet': xs.mean(), 'front': xs.max(), 'back': xs.min()}[where]
+            fx_ = combo_blade_point(im)[0] if where == 'blade' else {'feet': xs.mean(), 'front': xs.max(), 'back': xs.min()}[where]
             state.update(x=fx_ + ctx['left'] + ctx['cam'] + sc(dx), t0=ctx['tick'])
         k = ctx['tick'] - state['t0']
         if k >= life: return False
@@ -329,6 +343,25 @@ def ACTIONS():
         + [S(f'armed_b{i:02d}', 10, label='hold') for i in range(6)]
         + [S('stow_0', 4, label='rec'), S('stow_1', 5, label='rec'), S('stow_2', 5, label='rec'), S('stow_3', 4, label='rec'),
            S('stow_4', 4, label='rec')] + idle(1, 4)[:6]))
+    if B.SET == 'final' and BH == 120:
+        # CODEX_TASK_combo-integration-2026-11-04.md: approved drawings and holds.
+        # The c6 tails belong to unchained clips; the game chains before they start.
+        # vx is applied by retime_final, so movement lands only on drawing changes.
+        old_combo = A['combo']['steps']
+        stow_at = next(i for i, st in enumerate(old_combo) if st['key'] == 'stow_0')
+        A['combo'] = dict(name='三连击：斜砍 → 横砍 → 竖劈 → 持武 → 收刀', steps=(
+            idle(1, 4)[:4]
+            + [S('combo_a1', 4, label='prep'), S('combo_a2', 2, label='prep'), S('combo_a3', 3, label='prep'),
+               S('combo_a4', 4, fx=[swing(thick=8, arc=(40, 40, 45, -135, 1))], label='act'),
+               S('combo_a5', 3, label='rec'), S('combo_a6', 3, label='rec'), S('combo_h1a', 7, label='hold'), S('combo_c6', 5, label='rec'),
+               S('combo_b2', 3, label='prep'), S('combo_b3', 2, label='prep'),
+               S('combo_b4', 2, fx=[swing(thick=7, arc=(80, 80, 180, 0, .18))], label='act'),
+               S('combo_b5', 2, label='act'), S('combo_b6', 3, label='rec'), S('combo_h2a', 7, label='hold'), S('combo_c6', 5, label='rec'),
+               S('combo_t2', 3, label='prep'), S('combo_t3', 3, label='prep'), S('combo_t4', 6, label='prep'),
+               S('combo_c2', 4, label='prep'), S('combo_c3', 2, label='prep'),
+               S('combo_c4', 6, fx=[swing(thick=10, arc=(35, 35, 90, -90, 1.8)), dust_at('blade', 18, 1.3, 3)], shake=1, label='act'),
+               S('combo_c5', 8, label='rec'), S('combo_c6', 9, label='rec')]
+            + [S(f'armed_b{i:02d}', 10, label='hold') for i in range(6)] + old_combo[stow_at:]))
     A['air_slash'] = dict(name='空中斩', guides=[(0.9, '')], steps=(
         idle(1, 4)[:3] + jump_up
         + [S('air_slash_0', 4, y=G_RISE, label='prep'),
@@ -368,6 +401,10 @@ def ACTIONS():
         [S(f'armed_b{i:02d}', 4, label='hold') for i in range(3)]
         + [S('hurt_1', 6, (-180, -60), label='rec'), S('hurt_2', 10, (-60, 0), label='rec')]
         + [S(f'armed_b{i:02d}', 6, label='hold') for i in range(3, 6)]))
+    if B.SET == 'final' and BH == 120:
+        A['deflect']['steps'][3:5] = [
+            S('deflect_' + key, ticks, label='rec')
+            for key, ticks in zip(('d1', 'd2', 'd3', 'd4', 'd5'), (3, 5, 5, 6, 7))]
     A['knockdown'] = dict(name='被盾撞飞', steps=(
         idle(1, 4)[:3] + [S('hurt_0', 2, (0, -240), flash=True, label='act'), S('death_0', 8, (-300, -60), label='act'),
                           S('death_1', 8, (-60, 0), label='rec'), S('death_2', 14, label='rec'), S('heavy_land_1', 8, label='rec'),

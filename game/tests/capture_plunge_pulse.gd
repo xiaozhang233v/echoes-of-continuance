@@ -40,6 +40,7 @@ func run() -> void:
 ## Elias's feet [param height] px above the floor.
 func lift(height: float) -> void:
 	var p := world.player
+	p.air_moves_enabled = true
 	p.position.y = r6.ground - p.body_size.y / 2.0 - height
 	p.velocity = Vector2.ZERO
 	p.reset_physics_interpolation()

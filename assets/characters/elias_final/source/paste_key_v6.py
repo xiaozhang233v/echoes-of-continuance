@@ -7,7 +7,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
-sys.path.insert(0, "C:/Users/jstzl/.claude/skills/sprite-gen"); D = HERE / (sys.argv[4] if len(sys.argv) > 4 else "v6_run")
+from sprite_gen_paths import SPRITE_GEN_ROOT
+sys.path.insert(0, str(SPRITE_GEN_ROOT)); D = HERE / (sys.argv[4] if len(sys.argv) > 4 else "v6_run")
 from sprite_gen.frames.extract import remove_chroma_background_ycbcr
 take, k, fix = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
 CH = (255, 0, 255)

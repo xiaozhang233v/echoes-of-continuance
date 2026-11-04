@@ -205,8 +205,8 @@
   "idle_armed": {
    "sheet": "sprites/char_elias_idle_armed.png",
    "frame_size": [
-    228,
-    135
+    210,
+    151
    ],
    "frames": [
     {
@@ -348,6 +348,10 @@
    "note": "持武待机；攻击后最多停 90 tick 再收刀",
    "hold_last": false,
    "events": [],
+   "pivot": [
+    105,
+    149
+   ],
    "cancel_from": 0
   },
   "run_start": {
@@ -2337,119 +2341,53 @@
   "attack_1": {
    "sheet": "sprites/char_elias_attack_1.png",
    "frame_size": [
-    228,
-    135
+    210,
+    151
    ],
    "frames": [
     {
-     "ticks": 1,
-     "phase": "hold",
+     "ticks": 4,
+     "phase": "startup",
      "vx": [
       0.0,
       0.0
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_idle__draw_slash_0_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "hold",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_idle__draw_slash_0_2"
+     "drawing": "combo_a1"
     },
     {
      "ticks": 2,
      "phase": "startup",
      "vx": [
-      0.0,
-      0.0
+      288.0,
+      288.0
      ],
-     "dx": 0.0,
+     "dx": 4.8,
      "y_ref": 0.0,
-     "drawing": "draw_slash_0"
+     "drawing": "combo_a2"
     },
     {
-     "ticks": 1,
+     "ticks": 3,
      "phase": "startup",
      "vx": [
-      0.0,
-      0.0
+      288.0,
+      288.0
      ],
-     "dx": 0.0,
+     "dx": 7.2,
      "y_ref": 0.0,
-     "drawing": "tw_draw_slash_0__draw_slash_1_m"
-    },
-    {
-     "ticks": 2,
-     "phase": "startup",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "draw_slash_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "startup",
-     "vx": [
-      327.27,
-      654.55
-     ],
-     "dx": 5.45,
-     "y_ref": 0.0,
-     "drawing": "tw_draw_slash_1__draw_slash_2_m"
-    },
-    {
-     "ticks": 1,
-     "phase": "startup",
-     "vx": [
-      654.55,
-      327.27
-     ],
-     "dx": 2.73,
-     "y_ref": 0.0,
-     "drawing": "draw_slash_2"
+     "drawing": "combo_a3"
     },
     {
      "ticks": 4,
      "phase": "active",
      "vx": [
-      163.64,
-      0.0
-     ],
-     "dx": 2.05,
-     "y_ref": 0.0,
-     "drawing": "draw_slash_3"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
       0.0,
       0.0
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_draw_slash_3__draw_slash_4_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_draw_slash_3__draw_slash_4_2"
+     "drawing": "combo_a4"
     },
     {
      "ticks": 3,
@@ -2460,10 +2398,10 @@
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "draw_slash_4"
+     "drawing": "combo_a5"
     },
     {
-     "ticks": 4,
+     "ticks": 3,
      "phase": "recovery",
      "vx": [
       0.0,
@@ -2471,13 +2409,35 @@
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "draw_slash_5"
+     "drawing": "combo_a6"
+    },
+    {
+     "ticks": 7,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "combo_h1a"
+    },
+    {
+     "ticks": 5,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "combo_c6"
     }
    ],
-   "ticks": 22,
+   "ticks": 31,
    "loop": false,
    "next": "idle_armed",
-   "note": "第 1 击：拔刀斩",
+   "note": "第 1 击：右上到左下斜砍",
    "hold_last": false,
    "events": [
     {
@@ -2485,149 +2445,93 @@
      "tick": 9,
      "ticks": 4,
      "point": [
-      78.7,
-      -87.0
+      101.1,
+      -38.0
      ]
     }
    ],
+   "pivot": [
+    105,
+    149
+   ],
    "vfx": {
     "frame_size": [
-     157,
-     102
+     84,
+     73
     ],
     "pivot": [
-     66,
-     98
+     -89,
+     97
     ],
     "frame_ticks": [
-     1,
-     1,
-     2,
-     1,
-     2,
-     1,
-     1,
      4,
-     1,
-     1,
+     2,
      3,
-     4
+     4,
+     3,
+     3,
+     7,
+     5
     ],
-    "ticks": 22,
+    "ticks": 31,
     "tail_frames": 0,
-    "back": "vfx/vfx_elias_attack_1_back.png",
     "front": "vfx/vfx_elias_attack_1_front.png"
    },
-   "cancel_from": 15,
-   "chain_from": 15,
+   "cancel_from": 16,
+   "chain_from": 26,
    "chain_input_from": 6,
-   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+   "retime": "CODEX_TASK_combo-integration-2026-11-04.md"
   },
   "attack_2": {
    "sheet": "sprites/char_elias_attack_2.png",
    "frame_size": [
-    228,
-    135
+    210,
+    151
    ],
    "frames": [
     {
-     "ticks": 1,
-     "phase": "recovery",
+     "ticks": 3,
+     "phase": "startup",
      "vx": [
       0.0,
       0.0
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_draw_slash_5__slash2a_0_m"
+     "drawing": "combo_b2"
     },
     {
      "ticks": 2,
      "phase": "startup",
      "vx": [
-      0.0,
-      0.0
+      300.0,
+      300.0
      ],
-     "dx": 0.0,
+     "dx": 5.0,
      "y_ref": 0.0,
-     "drawing": "slash2a_0"
-    },
-    {
-     "ticks": 1,
-     "phase": "startup",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_slash2a_0__slash2a_1_m"
+     "drawing": "combo_b3"
     },
     {
      "ticks": 2,
-     "phase": "startup",
-     "vx": [
-      0.0,
-      327.27
-     ],
-     "dx": 4.09,
-     "y_ref": 0.0,
-     "drawing": "slash2a_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "startup",
-     "vx": [
-      327.27,
-      327.27
-     ],
-     "dx": 2.73,
-     "y_ref": 0.0,
-     "drawing": "slash2a_2"
-    },
-    {
-     "ticks": 4,
      "phase": "active",
      "vx": [
-      163.64,
-      0.0
+      300.0,
+      300.0
      ],
-     "dx": 2.05,
+     "dx": 5.0,
      "y_ref": 0.0,
-     "drawing": "slash2a_3"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_slash2a_3__slash2b_0_m"
+     "drawing": "combo_b4"
     },
     {
      "ticks": 2,
-     "phase": "recovery",
+     "phase": "active",
      "vx": [
       0.0,
       0.0
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "slash2b_0"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_slash2b_0__slash2b_1_m"
+     "drawing": "combo_b5"
     },
     {
      "ticks": 3,
@@ -2638,10 +2542,21 @@
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "slash2b_1"
+     "drawing": "combo_b6"
     },
     {
-     "ticks": 1,
+     "ticks": 7,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "combo_h2a"
+    },
+    {
+     "ticks": 5,
      "phase": "recovery",
      "vx": [
       0.0,
@@ -2649,89 +2564,65 @@
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_slash2b_1__slash2b_2_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_slash2b_1__slash2b_2_2"
-    },
-    {
-     "ticks": 4,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "slash2b_2"
+     "drawing": "combo_c6"
     }
    ],
    "ticks": 24,
    "loop": false,
    "next": "idle_armed",
-   "note": "第 2 击：横斩",
+   "note": "第 2 击：胸前横砍",
    "hold_last": false,
    "events": [
     {
      "type": "hit",
-     "tick": 7,
+     "tick": 5,
      "ticks": 4,
      "point": [
-      93.4,
-      -72.0
+      101.1,
+      -72.5
      ]
     }
    ],
+   "pivot": [
+    105,
+    149
+   ],
    "vfx": {
     "frame_size": [
-     158,
-     25
+     175,
+     28
     ],
     "pivot": [
-     52,
-     83
+     61,
+     89
     ],
     "frame_ticks": [
-     1,
-     2,
-     1,
-     2,
-     1,
-     4,
-     1,
-     2,
-     1,
      3,
-     1,
-     1,
-     4
+     2,
+     2,
+     2,
+     3,
+     7,
+     5
     ],
     "ticks": 24,
     "tail_frames": 0,
     "front": "vfx/vfx_elias_attack_2_front.png"
    },
-   "cancel_from": 14,
-   "chain_from": 14,
+   "cancel_from": 12,
+   "chain_from": 19,
    "chain_input_from": 6,
-   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+   "retime": "CODEX_TASK_combo-integration-2026-11-04.md"
   },
   "attack_3": {
    "sheet": "sprites/char_elias_attack_3.png",
    "frame_size": [
-    228,
-    135
+    210,
+    151
    ],
    "frames": [
     {
-     "ticks": 5,
+     "ticks": 3,
      "phase": "startup",
      "vx": [
       0.0,
@@ -2739,54 +2630,65 @@
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "thrust3_0"
+     "drawing": "combo_t2"
     },
     {
-     "ticks": 1,
+     "ticks": 3,
      "phase": "startup",
      "vx": [
-      163.64,
-      327.27
+      0.0,
+      0.0
      ],
-     "dx": 2.73,
+     "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_thrust3_0__thrust3_1_1"
+     "drawing": "combo_t3"
     },
     {
-     "ticks": 1,
+     "ticks": 6,
      "phase": "startup",
      "vx": [
-      327.27,
-      490.91
+      0.0,
+      0.0
      ],
-     "dx": 4.09,
+     "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_thrust3_0__thrust3_1_2"
+     "drawing": "combo_t4"
+    },
+    {
+     "ticks": 4,
+     "phase": "startup",
+     "vx": [
+      280.0,
+      280.0
+     ],
+     "dx": 9.33,
+     "y_ref": 0.0,
+     "drawing": "combo_c2"
     },
     {
      "ticks": 2,
      "phase": "startup",
      "vx": [
-      490.91,
-      654.55
+      280.0,
+      280.0
      ],
-     "dx": 10.23,
+     "dx": 4.67,
      "y_ref": 0.0,
-     "drawing": "thrust3_1"
+     "drawing": "combo_c3"
     },
     {
-     "ticks": 5,
+     "ticks": 6,
      "phase": "active",
      "vx": [
-      163.64,
+      0.0,
       0.0
      ],
-     "dx": 2.73,
+     "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "thrust3_2"
+     "drawing": "combo_c4"
     },
     {
-     "ticks": 1,
+     "ticks": 8,
      "phase": "recovery",
      "vx": [
       0.0,
@@ -2794,10 +2696,10 @@
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_thrust3_2__thrust3_3_1"
+     "drawing": "combo_c5"
     },
     {
-     "ticks": 1,
+     "ticks": 9,
      "phase": "recovery",
      "vx": [
       0.0,
@@ -2805,170 +2707,67 @@
      ],
      "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "tw_thrust3_2__thrust3_3_2"
-    },
-    {
-     "ticks": 4,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "thrust3_3"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_thrust3_3__thrust3_4_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_thrust3_3__thrust3_4_2"
-    },
-    {
-     "ticks": 3,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "thrust3_4"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_thrust3_4__thrust3_5_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_thrust3_4__thrust3_5_2"
-    },
-    {
-     "ticks": 5,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "thrust3_5"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_thrust3_5__armed_1"
-    },
-    {
-     "ticks": 1,
-     "phase": "recovery",
-     "vx": [
-      0.0,
-      0.0
-     ],
-     "dx": 0.0,
-     "y_ref": 0.0,
-     "drawing": "tw_thrust3_5__armed_2"
+     "drawing": "combo_c6"
     }
    ],
-   "ticks": 34,
+   "ticks": 41,
    "loop": false,
    "next": "idle_armed",
-   "note": "第 3 击：突刺",
+   "note": "第 3 击：高举后竖劈",
    "hold_last": false,
    "events": [
     {
      "type": "hit",
-     "tick": 9,
-     "ticks": 5,
+     "tick": 18,
+     "ticks": 6,
      "point": [
-      107.0,
-      -63.0
+      98.1,
+      -24.5
      ]
     },
     {
      "type": "camera_shake",
-     "tick": 9,
+     "tick": 18,
      "amount": 1
     }
    ],
+   "pivot": [
+    105,
+    149
+   ],
    "vfx": {
     "frame_size": [
-     192,
-     78
+     140,
+     157
     ],
     "pivot": [
-     70,
-     74
+     -29,
+     153
     ],
     "frame_ticks": [
-     5,
-     1,
-     1,
-     2,
-     5,
-     1,
-     1,
-     4,
-     1,
-     1,
      3,
-     1,
-     1,
-     5,
-     1,
-     1
+     3,
+     6,
+     4,
+     2,
+     6,
+     8,
+     9
     ],
-    "ticks": 34,
+    "ticks": 41,
     "tail_frames": 0,
     "back": "vfx/vfx_elias_attack_3_back.png",
     "front": "vfx/vfx_elias_attack_3_front.png"
    },
-   "cancel_from": 20,
+   "cancel_from": 30,
    "chain_input_from": 6,
-   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+   "retime": "CODEX_TASK_combo-integration-2026-11-04.md"
   },
   "stow": {
    "sheet": "sprites/char_elias_stow.png",
    "frame_size": [
-    228,
-    135
+    210,
+    151
    ],
    "frames": [
     {
@@ -3110,6 +2909,10 @@
    "note": "收刀",
    "hold_last": false,
    "events": [],
+   "pivot": [
+    105,
+    149
+   ],
    "cancel_from": 4
   },
   "air_slash": {
@@ -4603,61 +4406,77 @@
    "sheet": "sprites/char_elias_deflect.png",
    "frame_size": [
     228,
-    135
+    139
    ],
    "frames": [
     {
-     "ticks": 4,
+     "ticks": 3,
      "phase": "recovery",
      "vx": [
-      -245.45,
-      -136.36
+      -180.0,
+      -180.0
      ],
-     "dx": -5.91,
+     "dx": -3.0,
      "y_ref": 0.0,
-     "drawing": "hurt_1"
+     "drawing": "deflect_d1"
     },
     {
-     "ticks": 1,
+     "ticks": 5,
      "phase": "recovery",
      "vx": [
-      -136.36,
-      -109.09
+      -120.0,
+      -120.0
      ],
-     "dx": -0.91,
+     "dx": -5.0,
      "y_ref": 0.0,
-     "drawing": "tw_hurt_1__hurt_2_1"
+     "drawing": "deflect_d2"
     },
     {
-     "ticks": 1,
+     "ticks": 5,
      "phase": "recovery",
      "vx": [
-      -109.09,
-      -81.82
+      -72.0,
+      -72.0
      ],
-     "dx": -0.68,
+     "dx": -3.0,
      "y_ref": 0.0,
-     "drawing": "tw_hurt_1__hurt_2_2"
+     "drawing": "deflect_d3"
     },
     {
-     "ticks": 10,
+     "ticks": 6,
      "phase": "recovery",
      "vx": [
-      -81.82,
+      0.0,
       0.0
      ],
-     "dx": -3.07,
+     "dx": 0.0,
      "y_ref": 0.0,
-     "drawing": "hurt_2"
+     "drawing": "deflect_d4"
+    },
+    {
+     "ticks": 7,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "deflect_d5"
     }
    ],
-   "ticks": 16,
+   "ticks": 26,
    "loop": false,
    "next": "idle_armed",
-   "note": "砍在重装犬的盾上被弹开：不掉血、不闪白",
+   "note": "砍在重装犬的盾上被弹开：五张新姿势，不掉血、不闪白",
    "hold_last": false,
    "events": [],
-   "cancel_from": 10
+   "pivot": [
+    114,
+    137
+   ],
+   "cancel_from": 16,
+   "retime": "CODEX_TASK_deflect-integration-2026-11-04.md"
   },
   "knockdown": {
    "sheet": "sprites/char_elias_knockdown.png",

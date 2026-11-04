@@ -12,6 +12,7 @@ double_jump_enabled = true
 slide_body_ratio = 0.5
 face_attacker_on_hurt = true
 reactions_enabled = true
+air_moves_enabled = false
 
 [node name="Visual" parent="." index="0"]
 visual_height = 0.0

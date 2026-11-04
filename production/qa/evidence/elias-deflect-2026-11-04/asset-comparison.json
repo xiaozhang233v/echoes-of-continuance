@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "all game/assets files except generated .import sidecars",
+  "unchanged_asset_files": 638,
+  "changed_asset_files": [
+    "characters/elias/manifest.json",
+    "characters/elias/sprites/char_elias_deflect.png"
+  ],
+  "unchanged_exported_pngs": 601,
+  "changed_exported_pngs": [
+    "characters/elias/sprites/char_elias_deflect.png"
+  ],
+  "unchanged_composed_sources": 26,
+  "changed_composed_sources": [],
+  "d5_adjustment_allowed": false,
+  "errors": []
+}

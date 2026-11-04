@@ -167,6 +167,7 @@ func shoot_arc() -> void:
 
 func shoot_air_slash() -> void:
 	var p := await stage()
+	p.air_moves_enabled = true
 	var hound := hound_at(p.global_position.x + 60)
 	hound.set_physics_process(false)
 	p.position.y -= 20.0

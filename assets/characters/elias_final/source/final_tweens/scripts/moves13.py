@@ -7,8 +7,9 @@ import os, sys, io, json, contextlib, numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 os.environ['ELIAS_SET'] = 'v13'
-SRC = Path(r'C:/Users/jstzl/Desktop/echoes-of-continuance-main/art/character_2d/elias/source'); sys.path.insert(0, str(SRC))
-sys.path.insert(0, r'C:/Users/jstzl/.claude/skills/sprite-gen')
+SRC = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(SRC))
+from sprite_gen_paths import SPRITE_GEN_ROOT
+sys.path.insert(0, str(SPRITE_GEN_ROOT))
 with contextlib.redirect_stdout(io.StringIO()):
     import build_all as B, pix_rows as PR, actions_v13 as AV
 D = Path(__file__).parent; MV = D / 'mv'; MV.mkdir(exist_ok=True)

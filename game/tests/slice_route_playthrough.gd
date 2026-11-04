@@ -119,6 +119,8 @@ func use_target(id: StringName) -> bool:
 ## Strikes until [param enemy] is down (Elias invulnerable: staging).
 func fight(enemy: Node, limit := 1500) -> bool:
 	var p := world.player
+	var flanks := 0
+	var started := Engine.get_physics_frames()
 	for i in limit:
 		if enemy.action_state() in [&"dead", &"gone", &"falling"]:
 			return true
@@ -126,6 +128,18 @@ func fight(enemy: Node, limit := 1500) -> bool:
 		if p.pinned_by != null:
 			await tap(&"push")
 			continue
+		if enemy is BulwarkHound:
+			# The approved longer third windup lets the shield turn before the
+			# finisher. Use the same real Q/walk/Q route again; never hit the
+			# shield forever or alter its health/facing to satisfy the check.
+			if Engine.get_physics_frames() - started >= limit * 3: return false
+			if not enemy.weak_point_open() and p.combo_step == 0 and p.can_act():
+				if flanks >= 3: return false
+				flanks += 1
+				if not await switch_layer(): return false
+				if not await walk_to(enemy.global_position.x - enemy.facing * 160.0, 120): return false
+				if not await switch_layer(): return false
+				continue
 		var dx: float = enemy.global_position.x - p.global_position.x
 		var dy: float = enemy.global_position.y - p.global_position.y
 		if dy < -60.0 and p.is_on_floor():

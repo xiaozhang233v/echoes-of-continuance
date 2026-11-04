@@ -3,8 +3,9 @@ motion references, recorded in each run's qa-notes.md. 6 rows at a time, like ge
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from sprite_gen_paths import venv_executable
 HERE = Path(__file__).parent
-SG = 'C:/Users/jstzl/.claude/skills/sprite-gen/.venv/Scripts/sprite-gen'
+SG = venv_executable('sprite-gen')
 REF = HERE.parent / 'design' / 'keys'; CONCEPT = HERE.parent / 'design' / 'concepts'
 MOTION = {
     'run': [REF / 'S7_run_ab.png'], 'run_b': [REF / 'S7_run_ab.png'], 'run_start': [REF / 'S7_run_ab.png'],

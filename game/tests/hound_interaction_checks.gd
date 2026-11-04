@@ -152,6 +152,7 @@ func run() -> void:
 	await test_scout_push()
 	await test_stagger_hold()
 	await test_bulwark_front()
+	await test_deflect_contract()
 	await test_bulwark_rear()
 	await test_sleeping_hound()
 	await test_unchanged()
@@ -278,6 +279,7 @@ func test_bash() -> void:
 func test_air_strike() -> void:
 	await load_world(600)
 	var p := world.player
+	p.air_moves_enabled = true
 	var dogs: Array[Node] = [hound_at(660), spawn(SCOUT, 660), spawn(ARC, 660), spawn(GUN, 660)]
 	for dog in dogs:
 		dog.set_physics_process(false)
@@ -392,6 +394,80 @@ func test_bulwark_front() -> void:
 	await until(func() -> bool: return p.action_state() == &"deflect", 14)
 	check(p.action_state() == &"deflect" and p.push_remaining == 0.0 and called("sparks 0.60") and not called("dust 0.60"), "B9 G7: a push off the shield bounces Elias back like a strike")
 	check(bulwark.visual.clip_name == &"block", "B9 G7: and the calm Bulwark blocks")
+
+
+## Deflect's authored holds, mirrored recoil and unchanged defensive rules.
+func test_deflect_contract() -> void:
+	await load_world(600)
+	var p := world.player
+	var manifest: SpriteManifest = p.visual.manifest
+	var clip: Dictionary = manifest.clip(&"deflect")
+	var dt := manifest.seconds(1)
+	var holds: Array[int] = []
+	var root_distance := 0.0
+	var planted := true
+	for i in clip.frames.size():
+		var frame: Dictionary = clip.frames[i]
+		holds.append(frame.ticks)
+		root_distance += frame.dx
+		if i in [3, 4]:
+			planted = planted and frame.vx0 == 0.0 and frame.vx1 == 0.0 and frame.dx == 0.0
+	check(clip.ticks == 26 and clip.stated_ticks == 26 and holds == [3, 5, 5, 6, 7], "deflect has its five authored holds and 26 ticks")
+	check(clip.cancel_from == 16 and clip.next == &"idle_armed", "deflect cancels at tick 16 and returns to armed idle")
+	check(planted and absf(root_distance + 11.0) < 0.1, "deflect retreats 11 art px through d1-d3 and plants d4/d5")
+	var previous_speed := manifest.root_speed(&"deflect", 0)
+	var easing := previous_speed < 0.0
+	for tick in range(1, clip.frames[3].start):
+		var speed := manifest.root_speed(&"deflect", tick)
+		easing = easing and speed < 0.0 and speed >= previous_speed
+		previous_speed = speed
+	check(easing, "deflect recoils from its first tick and slows through d1-d3")
+	for direction in [1, -1]:
+		await load_world(600)
+		p = world.player
+		p.set_physics_process(false)
+		p.facing = direction
+		p.recoil_from_block()
+		var start := p.position.x
+		var held := true
+		for elapsed in range(1, clip.ticks + 1):
+			await physics_frame
+			p._physics_process(dt)
+			if elapsed == 1:
+				check((p.position.x - start) * direction < 0.0, "facing %d deflect moves back on its first physics tick" % direction)
+			if elapsed < clip.ticks:
+				held = held and p.action_state() == &"deflect"
+		check(held and p.reaction_remaining == 0.0, "facing %d deflect lasts exactly its manifest duration" % direction)
+		check(p.visual.clip_name == &"idle_armed", "facing %d deflect returns to armed idle" % direction)
+		var retreat: float = (p.position.x - start) * direction / p.visual.art_scale
+		check(absf(retreat + 11.0) < 0.1, "facing %d deflect physically retreats 11 art px (%.3f)" % [direction, retreat])
+
+		await load_world(600)
+		p = world.player
+		p.set_physics_process(false)
+		p.facing = direction
+		p.recoil_from_block()
+		var locked := true
+		for elapsed in clip.cancel_from:
+			p.request_dodge(float(direction))
+			locked = locked and p.dodge_remaining == 0.0 and p.action_state() == &"deflect"
+			await physics_frame
+			p._physics_process(dt)
+		check(locked, "facing %d cannot dodge before deflect's manifest cancel tick" % direction)
+		p.request_dodge(float(direction))
+		check(p.dodge_remaining > 0.0 and p.reaction_remaining == 0.0 and p.action_state() == &"dodge", "facing %d dodge cancels deflect at its manifest cancel tick" % direction)
+		await physics_frame
+		p._physics_process(dt)
+		check(p.visual.clip_name == &"slide", "facing %d cancelled deflect displays the dodge" % direction)
+
+	for from_tick in [0, clip.cancel_from, clip.ticks - 1]:
+		await load_world(600)
+		p = world.player
+		p.react(&"deflect", from_tick)
+		var health := p.health
+		check(p.action_state() == &"deflect" and not p.dodge_guarded() and p.invulnerability == 0.0, "deflect tick %d grants no damage protection" % from_tick)
+		p.take_damage(1)
+		check(p.health == health - 1, "deflect tick %d remains vulnerable to damage" % from_tick)
 
 
 ## B11, B12 (G8): the vent from behind.

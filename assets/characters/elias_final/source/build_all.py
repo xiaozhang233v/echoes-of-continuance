@@ -9,6 +9,7 @@ import json, os, subprocess, sys, numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw
 from scipy import ndimage
+from sprite_gen_paths import venv_executable
 
 HERE = Path(__file__).parent
 SG = HERE.parent
@@ -39,6 +40,151 @@ if SET == 'final' and PR.SC != 1:                       # 2026-10-28 shot reacti
 if SET == 'final' and PR.SC != 1 and (HERE / 'final_shock/rows/frames/shocked').exists():
     ROWS['shocked'] = 'final_shock/rows'                # 2026-10-28 Arc paralysis row (final_shock/), 120 px set only
 STILLS = {'idle': (DESIGN / 'identity' / 'S1_idle_cut.png', 0.99), 'armed': (None, 1.0)}
+
+# final_combo/tool_track.json and combo_scale.json: calibrated against the 120-px
+# idle_armed head and scale_final_v3.json's stow density. Do not rescale per pose.
+COMBO_DENSITY = 5.993983926191674
+
+
+def combo_clean(img):
+    """Remove the extracted magenta fringe before palette sampling; retain cyan."""
+    a = np.array(img.convert('RGBA')); rgb = a[..., :3].astype(int)
+    spill = np.maximum(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1], 0)
+    for channel in (0, 2): a[..., channel] = np.maximum(rgb[..., channel] - spill, 0)
+    return a
+
+
+def combo_pixel(img, pal, tool=None, density=COMBO_DENSITY):
+    """Existing area sampler / palette, with the weapon's 1-px rim inside its 46-px silhouette.
+
+    An outside rim would enlarge the approved 46-px weapon to 48 px. Body pixels
+    keep the usual outside rim. A separately rendered tool identifies its visible
+    edge, so the hands and body retain their approved foreground occlusion.
+    """
+    cov, rgb, cyan = PR.down(combo_clean(img), 1 / density)
+    p = PR.pixel(cov, rgb, cyan, pal)
+    base = np.pad((cov > .5) | (cyan > .2), 1)
+    if tool is None:
+        tool_cov, tool_rgb, tool_cyan = cov, rgb, cyan
+    else:
+        tool_cov, tool_rgb, tool_cyan = PR.down(combo_clean(tool), 1 / density)
+    tool_mask = np.pad((tool_cov > .5) | (tool_cyan > .2), 1)
+    cross = ndimage.generate_binary_structure(2, 1)
+    p[(p[..., 3] > 0) & ~base & ndimage.binary_dilation(tool_mask, cross)] = 0
+    edge = tool_mask & ~ndimage.binary_erosion(tool_mask, cross)
+    visible = np.pad(np.max(np.abs(rgb - tool_rgb), axis=2) < 12, 1)
+    edge &= visible & base & ~np.pad(cyan > .2, 1)
+    p[edge, :3] = PR.OUTLINE
+    ys, xs = np.nonzero(p[..., 3]); box = (int(xs.min()), int(ys.min()), int(xs.max()+1), int(ys.max()+1))
+    return Image.fromarray(p).crop(box), box
+
+
+def combo_point(point, source_size, crop, density=COMBO_DENSITY):
+    """High-resolution point -> cropped art-pixel coordinates, matching PR.down."""
+    pad = int(np.ceil(2 * density)); height = source_size[1] + pad
+    sample_top = height - int(height / density) * density
+    return (point[0] / density + 1 - crop[0],
+            (point[1] + pad - sample_top) / density + 1 - crop[1])
+
+
+def pixelate_combo_master():
+    """The shared 46-px RGBA weapon and its grip in pixel-image coordinates."""
+    track = json.loads((HERE / 'final_combo/tool_track.json').read_text(encoding='utf-8'))
+    master = Image.open(HERE / 'final_combo/tool_master.png').convert('RGBA')
+    density = master.width / 46
+    pixel, crop = combo_pixel(master, Image.open(HERE / 'final_air/pal_v6.png'), density=density)
+    assert pixel.width == 46, pixel.size
+    return pixel, combo_point(track['master']['grip'], master.size, crop, density)
+
+
+# Grip, clockwise angle, exposed old weapon, foreground fingers; coordinates are
+# the existing 120-px drawings. The seven later stow drawings hide the weapon
+# behind the head/scarf: leave them untouched and report them for manual cleanup.
+COMBO_HELD = {
+    'armed': ((27, 75), 25, [(28,71),(35,74),(41,74),(55,80),(55,86),(49,92),(44,92),(36,85),(29,83)], [(22,68),(28,68),(30,76),(28,80),(22,77)]),
+    'tw_armed__stow_0_1': ((22,64), 25, [(22,61),(28,62),(34,63),(49,70),(51,74),(45,80),(40,82),(31,76),(25,74)], [(16,57),(23,58),(24,64),(22,67),(16,65)]),
+    'tw_armed__stow_0_2': ((24,64), 25, [(24,61),(31,62),(38,64),(53,69),(52,76),(47,80),(39,81),(33,76),(26,74)], [(17,56),(24,57),(26,64),(24,67),(18,65)]),
+    'stow_0': ((25,63), 22, [(25,60),(32,60),(43,64),(55,67),(55,74),(49,79),(42,80),(35,76),(28,72)], [(19,54),(26,56),(28,63),(26,66),(20,63)]),
+    'tw_stow_0__stow_1_m': ((14,10), 116, [(9,10),(15,15),(16,22),(10,30),(14,33),(10,37),(4,35),(0,30),(0,25),(5,16)], [(10,6),(15,4),(18,9),(18,13),(14,15),(10,11)]),
+    'stow_1': ((23,10), 116, [(15,9),(22,13),(20,24),(18,30),(11,39),(4,37),(0,33),(0,25),(7,17)], [(18,5),(24,4),(29,9),(29,13),(24,15),(20,12)]),
+}
+
+
+def combo_held_weapon(im, key):
+    """Overlay the master only when exporting idle_armed/stow; shared sources stay intact."""
+    cfg = COMBO_HELD.get('armed' if key.startswith('armed_b') else key)
+    if cfg is None or BH != 120: return im, 0, 0
+    grip, angle, erase, fingers = cfg
+    if key.startswith('armed_b'):
+        cyan = PR.cyan_mask(np.asarray(im)); cyan[:75] = False
+        yy, xx = np.nonzero(cyan)
+        # The old weapon light follows the baked breathing; frame 00 is the reference.
+        dx, dy = round(float(xx.mean()) - 39.2222222222), round(float(yy.mean()) - 85.7777777778)
+        grip = (grip[0] + dx, grip[1] + dy)
+        erase = [(x + dx, y + dy) for x, y in erase]
+        fingers = [(x + dx, y + dy) for x, y in fingers]
+    tool, (gx, gy) = pixelate_combo_master()
+    pad = tool.width + 2
+    canvas = Image.new('RGBA', (im.width + 2 * pad, im.height + 2 * pad)); canvas.paste(im, (pad, pad))
+    body, hand = np.array(canvas), np.array(canvas)
+    for polygon, target, outside in ((erase, body, False), (fingers, hand, True)):
+        mask = Image.new('L', canvas.size)
+        ImageDraw.Draw(mask).polygon([(x + pad, y + pad) for x, y in polygon], fill=255)
+        target[(np.asarray(mask) == 0) if outside else (np.asarray(mask) > 0)] = 0
+    c, s = np.cos(np.radians(angle)), np.sin(np.radians(angle)); dx, dy = grip[0] + pad, grip[1] + pad
+    rotated = tool.transform(canvas.size, Image.Transform.AFFINE,
+                             (c, s, gx - c * dx - s * dy, -s, c, gy + s * dx - c * dy),
+                             resample=Image.Resampling.NEAREST)
+    canvas = Image.fromarray(body); canvas.alpha_composite(rotated); canvas.alpha_composite(Image.fromarray(hand))
+    box = canvas.getbbox()
+    return canvas.crop(box), box[0] - pad, box[1] - pad
+
+
+def pixelate_combo():
+    """Only the 21 approved drawings; never rebuild unrelated animation rows."""
+    assert SET == 'final' and BH == 120
+    sys.path.insert(0, str(HERE / 'final_combo'))
+    from compose_combo import render_tool
+    track = json.loads((HERE / 'final_combo/tool_track.json').read_text(encoding='utf-8'))
+    assert abs(track['source_px_per_art_px'] - COMBO_DENSITY) < 1e-12
+    pal = Image.open(HERE / 'final_air/pal_v6.png')
+    master = Image.open(HERE / 'final_combo/tool_master.png').convert('RGBA')
+    meta = {}
+    for record in track['frames']:
+        key = 'combo_' + record['id']
+        source = Image.open(HERE / 'final_combo/composed' / (record['id'] + '.png')).convert('RGBA')
+        tool, _ = render_tool(master, track['master']['grip'], record, track['master']['shared_scale'],
+                              record['output_grip_px'], source.size, COMBO_DENSITY)
+        pixel, crop = combo_pixel(source, pal, tool)
+        pixel.save(OUT / 'frames' / (key + '.png'))
+        meta[key] = dict(crop=list(crop), source_size=list(source.size), size=list(pixel.size))
+    assert len(meta) == 21
+    (OUT / 'frames/combo_meta.json').write_text(json.dumps(meta, indent=1), encoding='utf-8')
+    print('combo pixel drawings:', len(meta), 'density:', COMBO_DENSITY)
+
+
+def pixelate_deflect():
+    """Five approved shield-recoil drawings through the same 120-px combo sampler."""
+    assert SET == 'final' and BH == 120
+    sys.path.insert(0, str(HERE / 'final_combo'))
+    from compose_combo import render_tool
+    source_dir = HERE / 'final_combo/deflect'
+    track = json.loads((source_dir / 'compose-report.json').read_text(encoding='utf-8'))
+    assert abs(track['source_px_per_art_px'] - COMBO_DENSITY) < 1e-12
+    pal = Image.open(HERE / 'final_air/pal_v6.png')
+    master = Image.open(HERE / 'final_combo/tool_master.png').convert('RGBA')
+    meta = {}
+    for record in track['frames']:
+        key = 'deflect_' + record['id']
+        source = Image.open(source_dir / 'composed' / (record['id'] + '.png')).convert('RGBA')
+        tool, _ = render_tool(master, track['master']['grip'], record, track['master']['shared_scale'],
+                              record['output_grip_px'], source.size, COMBO_DENSITY)
+        pixel, crop = combo_pixel(source, pal, tool)
+        pixel.save(OUT / 'frames' / (key + '.png'))
+        meta[key] = dict(crop=list(crop), source_size=list(source.size), size=list(pixel.size))
+    assert len(meta) == 5
+    (OUT / 'frames/deflect_meta.json').write_text(json.dumps(meta, indent=1), encoding='utf-8')
+    print('deflect pixel drawings:', len(meta), 'density:', COMBO_DENSITY)
 
 # ---------------------------------------------------------------- pixel drawings
 def load_rows():
@@ -136,7 +282,7 @@ def breathe(state, n, cfg):
         f"out, ph = bake_breathe_sequence([pad] * {n}, json.loads('{json.dumps(cfg)}'))\n"
         f"[im.save(r'{OUT / 'frames'}' + '/' + '{state}_b%02d.png' % i) for i, im in enumerate(out)]\n"
         "print(len(out), [round(p, 3) for p in ph])\n")
-    py = 'C:/Users/jstzl/.claude/skills/sprite-gen/.venv/Scripts/python.exe'
+    py = venv_executable('python')
     r = subprocess.run([py, '-c', code], capture_output=True, text=True, env={'PYTHONIOENCODING': 'utf-8', 'SYSTEMROOT': 'C:\\Windows'})
     print('breathe', state, r.stdout.strip()[:120], r.stderr.strip()[-300:])
 
@@ -243,7 +389,7 @@ def keep_cycles(steps, corr):
     anchors the feet stay on the same pixels."""
     ks = [st['key'] for st in steps]
     return [0.0 if (k.startswith('run24_') and 0 < i < len(ks) - 1 and ks[i - 1].startswith('run24_') and ks[i + 1].startswith('run24_'))
-            or k in ('shocked_1', 'shocked_2') else c for i, (k, c) in enumerate(zip(ks, corr))]
+            or k.startswith(('combo_', 'deflect_')) or k in ('shocked_1', 'shocked_2') else c for i, (k, c) in enumerate(zip(ks, corr))]
 
 
 def flip_ax(key, w, ax):
@@ -401,6 +547,10 @@ def save_sheet(name, frames):
 
 
 if __name__ == '__main__':
+    if '--deflect-only' in sys.argv:
+        pixelate_deflect()
+    if '--combo-only' in sys.argv:
+        pixelate_combo()
     if '--pixel' in sys.argv:
         pixelate_all()
         breathe('idle', 12, {'depth': 0.035, 'breaths': 2, 'lag': 0.1})
@@ -408,3 +558,6 @@ if __name__ == '__main__':
         if SET == 'final' and PR.SC != 1:                # the 2026-10-14 air drawings at this height (88: final_air/px/)
             subprocess.run([sys.executable, str(HERE / 'final_air' / 'air.py'), 'jump_1b', 'jump_3b', 'fall_long_0', 'fall_long_1'],
                            check=True, cwd=HERE)
+        if SET == 'final' and BH == 120:
+            pixelate_combo()
+            pixelate_deflect()

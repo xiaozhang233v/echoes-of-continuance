@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
 import moves13 as M
-sys.path.insert(0, r'C:/Users/jstzl/.claude/skills/sprite-gen')
+sys.path.insert(0, str(M.SPRITE_GEN_ROOT))
 from sprite_gen.effects import interpolate as I
 from sprite_gen.frames.extract import remove_chroma_background_ycbcr
 from sprite_gen.gen import generate_image

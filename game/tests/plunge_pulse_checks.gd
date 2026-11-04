@@ -83,6 +83,7 @@ func load_world(x: float) -> void:
 	world.testing = true
 	root.add_child(world)
 	await frames(2)
+	world.player.air_moves_enabled = true
 	fx = RecordingFx.new()
 	fx.name = "RecordingFx"
 	fx.hit_stop_enabled = false

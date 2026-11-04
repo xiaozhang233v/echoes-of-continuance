@@ -1,0 +1,87 @@
+[
+  {
+    "file": "combo-right-1x.gif",
+    "rendered_frames": 110,
+    "duration_ms": 1830,
+    "source": "frames/combo-right/NNN.png",
+    "source_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      320,
+      340,
+      960,
+      640
+    ],
+    "scaled": false
+  },
+  {
+    "file": "combo-right-4x-slow.gif",
+    "rendered_frames": 110,
+    "duration_ms": 7330,
+    "source": "frames/combo-right/NNN.png",
+    "source_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      320,
+      340,
+      960,
+      640
+    ],
+    "scaled": false
+  },
+  {
+    "file": "combo-left-1x.gif",
+    "rendered_frames": 110,
+    "duration_ms": 1830,
+    "source": "frames/combo-left/NNN.png",
+    "source_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      320,
+      340,
+      960,
+      640
+    ],
+    "scaled": false
+  },
+  {
+    "file": "combo-left-4x-slow.gif",
+    "rendered_frames": 110,
+    "duration_ms": 7330,
+    "source": "frames/combo-left/NNN.png",
+    "source_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      320,
+      340,
+      960,
+      640
+    ],
+    "scaled": false
+  },
+  {
+    "file": "duel-1x.gif",
+    "rendered_frames": 140,
+    "duration_ms": 2330,
+    "source": "frames/duel/NNN.png",
+    "source_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      320,
+      340,
+      960,
+      640
+    ],
+    "scaled": false
+  }
+]
