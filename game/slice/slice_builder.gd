@@ -107,6 +107,14 @@ func piece(short: String, at: Vector2, anchor := "bl", group := PRESENT, z := -4
 	return holder
 
 
+## Single-layer state art: the parent follows the layer, while the returned
+## child keeps its own visible state across layer changes.
+func state_piece(short: String, at: Vector2, anchor := "bl", group := PRESENT, z := -4) -> Node2D:
+	var holder := Node2D.new()
+	_grouped(holder, group, z)
+	return _one(_file_for(short, group), at, anchor, BOTH, 0, false, Color.WHITE, holder)
+
+
 ## Tiles start at the texture column of their world x, so runs that meet
 ## (room to room, either side of a gap) continue one repeat without a break.
 func _tile(file: String, rect: Rect2, group: StringName, z: int, tint: Color, top_row := 0) -> Sprite2D:
@@ -288,9 +296,13 @@ func memory_block(rect: Rect2, z := -2, walkable := true) -> void:
 
 
 ## A Memory-only passive barrier: the kit's closed security gate (304 px)
-## standing on the floor, solid from floor to ceiling in Memory.
+## standing on the floor; collision never extends above the visible gate.
 func memory_barrier(rect: Rect2, _label := "") -> StaticBody2D:
-	_one(KitCatalog.file("prop_security_gate_closed_a.png", &"memory"), Vector2(rect.get_center().x, rect.end.y), "bc", MEMORY, 2, false, Color.WHITE)
+	var file := KitCatalog.file("prop_security_gate_closed_a.png", &"memory")
+	_one(file, Vector2(rect.get_center().x, rect.end.y), "bc", MEMORY, 2, false, Color.WHITE)
+	var height := minf(rect.size.y, KitCatalog.texture(file).get_height())
+	rect.position.y = rect.end.y - height
+	rect.size.y = height
 	return world.add_solid(rect, 2)
 
 

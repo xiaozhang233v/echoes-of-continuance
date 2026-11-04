@@ -1,7 +1,7 @@
 extends SliceRoom
 ## R2 Research corridor: C1 vent ambush (level doc C1). Mid-corridor the
 ## wall vent bursts, a Patrol Hound drops in with sparks and the camera
-## shakes while Elias briefly cannot move. First tell: a short Shift hint.
+## shakes while Elias briefly cannot move. First tell: dodge back or jump clear.
 ## A pin shows "K"; the first kill warns to back off from the overload.
 ## Flat floor, 4 EH clear on each side, no fall risk. Present only.
 
@@ -31,8 +31,8 @@ func build() -> void:
 	b.wall(x0, x1, ground, ["wall_bay_plain_b.png", "wall_bay_window_a.png", "wall_bay_plain_a.png", "wall_bay_breach_a.png", "wall_bay_window_b.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_window_a.png"], ceiling, true, true, [BREACH_X])
 	b.shaft(BREACH_X + 80, ground - 380, 440)
 	b.floor_run(x0, x1, ground)
-	vent_intact = b.piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.PRESENT, 0)
-	vent_burst = b.piece("prop_vent_burst_a.png", Vector2(VENT_X, ground - 230), "bc", SliceBuilder.PRESENT, 0)
+	vent_intact = b.state_piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.PRESENT, 0)
+	vent_burst = b.state_piece("prop_vent_burst_a.png", Vector2(VENT_X, ground - 230), "bc", SliceBuilder.PRESENT, 0)
 	vent_burst.visible = false
 	b.piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.MEMORY, 0)
 	for x in [x0 + 300, x1 - 500]:
@@ -85,7 +85,7 @@ func _physics_process(delta: float) -> void:
 	var state := hound.action_state()
 	if state == &"tell" and not _hinted_tell:
 		_hinted_tell = true
-		world.hud.show_message("Shift  slide through the pounce", 1.6)
+		world.hud.show_message(tr("R2_POUNCE_HINT"), 1.6)
 	elif state == &"pin" and not _hinted_pin:
 		_hinted_pin = true
 		world.hud.show_message("K  shake it off", 2.0)

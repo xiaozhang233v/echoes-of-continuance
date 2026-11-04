@@ -4,10 +4,13 @@ extends Node2D
 ## and short-lived light flashes. Colours follow the art bible: amber/white-hot
 ## sparks (broken machines), Dust Sand dust, Charcoal/Rust debris. No red.
 
-## Global freeze on hits. Off in tests (they count physics frames).
+## Gameplay freeze on hits. Off in tests (they count physics frames).
 @export var hit_stop_enabled := true
 @export var spark_colors: Gradient
 @export var reduced_flash := false
+
+## The world freezes gameplay callbacks; feedback and the physics clock keep running.
+signal hit_stop_changed(frozen: bool)
 
 const SPARK_HOT := Color("fff3d0")
 const SPARK_AMBER := Color("e8a23a")
@@ -22,6 +25,7 @@ const DEBRIS_RUST := Color("8a5638")
 const RADIAL := preload("res://core/feel/light_radial.tres")
 
 var _stop_until_usec := 0
+var _stopped := false
 var _slow_until_usec := 0
 var _slow_scale := 1.0
 var _unshaded: CanvasItemMaterial
@@ -50,7 +54,7 @@ func _ready() -> void:
 	_steam_ramp.colors = PackedColorArray([Color(STEAM, 0.0), Color(STEAM, 0.7), Color(STEAM, 0.0)])
 
 
-## Freezes the whole game for [param ticks] frames of real time (60 Hz).
+## Freezes gameplay for [param ticks] frames of real time (60 Hz).
 func hit_stop(ticks: int) -> void:
 	if not hit_stop_enabled or ticks <= 0:
 		return
@@ -71,8 +75,13 @@ func slow_motion(seconds: float, time_scale: float = 0.3) -> void:
 
 func _apply_time_scale() -> void:
 	var now := Time.get_ticks_usec()
-	if _stop_until_usec > now:
-		Engine.time_scale = 0.0
+	var stopped := _stop_until_usec > now
+	if stopped != _stopped:
+		_stopped = stopped
+		hit_stop_changed.emit(stopped)
+	if stopped:
+		# A zero physics timestep corrupts AnimatableBody2D platform velocity.
+		Engine.time_scale = 1.0
 	elif _slow_until_usec > now:
 		Engine.time_scale = _slow_scale
 	else:
@@ -87,6 +96,9 @@ func _process(_delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	if _stopped:
+		_stopped = false
+		hit_stop_changed.emit(false)
 	if _stop_until_usec > 0 or _slow_until_usec > 0:
 		Engine.time_scale = 1.0
 

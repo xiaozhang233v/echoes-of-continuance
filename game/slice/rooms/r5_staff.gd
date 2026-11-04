@@ -40,17 +40,17 @@ func build() -> void:
 	b.piece("prop_power_panel_a.png", Vector2(PANEL_X, ground - 70), "bc", SliceBuilder.BOTH, -1)
 	for id: StringName in BREAKERS:
 		var at := Vector2(PANEL_X + BREAKERS[id][1], ground - 50)
-		breaker_art[id] = [b.piece("prop_breaker_off_a.png", at, "c", SliceBuilder.PRESENT, 0), b.piece("prop_breaker_on_a.png", at, "c", SliceBuilder.PRESENT, 0)]
-		memory_breaker_art[id] = [b.piece("prop_breaker_off_a.png", at, "c", SliceBuilder.MEMORY, 0), b.piece("prop_breaker_on_a.png", at, "c", SliceBuilder.MEMORY, 0)]
+		breaker_art[id] = [b.state_piece("prop_breaker_off_a.png", at, "c", SliceBuilder.PRESENT, 0), b.state_piece("prop_breaker_on_a.png", at, "c", SliceBuilder.PRESENT, 0)]
+		memory_breaker_art[id] = [b.state_piece("prop_breaker_off_a.png", at, "c", SliceBuilder.MEMORY, 0), b.state_piece("prop_breaker_on_a.png", at, "c", SliceBuilder.MEMORY, 0)]
 		interactable(StringName("breaker_" + str(id)), at, "Breaker  " + str(id).to_upper() + " · " + BREAKERS[id][0], _operate.bind(id), 1, 60)
 		b.sign(str(id).to_upper() + " " + BREAKERS[id][0], at + Vector2(-26, 46), SliceBuilder.PRESENT, 10)
-	lever_up = b.piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
-	lever_down = b.piece("prop_lever_down_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
+	lever_up = b.state_piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
+	lever_down = b.state_piece("prop_lever_down_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
 	b.piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.MEMORY, 0)
 	interactable(&"main_lever", Vector2(LEVER_X, ground - 100), "Main lever", _operate.bind(&"lever"), 1, 80)
 	b.piece("prop_junction_broken_a.png", Vector2(PANEL_X - 240, ground - 40), "bc", SliceBuilder.BOTH, -1)
 	b.piece("prop_terminal_wall_b.png", Vector2(PANEL_X - 380, ground - 70), "bc", SliceBuilder.BOTH, -1)
-	_reset_panel_art()
+	_memory_action(&"reset")
 	# Memory staff: the procedure on a fixed 20 s loop, plus two others.
 	staff = BehaviorModel.new()
 	staff.label = "shift lead"
@@ -82,7 +82,7 @@ func build() -> void:
 	door_body = world.add_solid(Rect2(DOOR_X - 20, ground - SliceLayout.DOOR_HEIGHT, 40, SliceLayout.DOOR_HEIGHT), 3)
 	door_closed_art = b.piece("prop_blast_door_closed_a.png", Vector2(DOOR_X, ground), "bc", SliceBuilder.BOTH, 3)
 	door_open_art = b.piece("prop_blast_door_open_a.png", Vector2(DOOR_X, ground), "bc", SliceBuilder.BOTH, 3)
-	door_open_art.visible = false
+	_refresh_panel()
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r5_entry", Vector2(x0 + 140, ground - 60)), 3, true)
 
 
@@ -111,31 +111,39 @@ func _operate(_spot: SliceInteractable, id: StringName) -> void:
 		world.shake(0.1)
 		world.hud.show_message("Sparks — the panel trips and resets", 2.0)
 		progress.clear()
-		_reset_panel_art()
+		_refresh_panel()
 		return
 	progress.append(id)
-	if breaker_art.has(id):
-		breaker_art[id][0].visible = false
-		breaker_art[id][1].visible = true
 	if id == &"lever":
-		lever_up.visible = false
-		lever_down.visible = true
 		_power_on()
+	else:
+		_refresh_panel()
 
 
-func _reset_panel_art() -> void:
-	for id in breaker_art:
-		breaker_art[id][0].visible = true
-		breaker_art[id][1].visible = false
-	lever_up.visible = true
-	lever_down.visible = false
+func _refresh_panel() -> void:
+	for id: StringName in breaker_art:
+		var closed := progress.has(id) or (is_powered and SEQUENCE.has(id))
+		breaker_art[id][0].visible = not closed
+		breaker_art[id][1].visible = closed
+	lever_up.visible = not is_powered
+	lever_down.visible = is_powered
+	door_body.collision_layer = 0 if is_powered else 3
+	door_closed_art.visible = not is_powered
+	door_open_art.visible = is_powered
+	for spot in world.interactables:
+		if spot.get_parent() != self:
+			continue
+		if spot.id == &"main_lever":
+			spot.prompt = "Main lever · power restored" if is_powered else "Main lever · pull"
+		elif str(spot.id).begins_with("breaker_"):
+			var id := StringName(str(spot.id).trim_prefix("breaker_"))
+			var closed := progress.has(id) or (is_powered and SEQUENCE.has(id))
+			spot.prompt = "Breaker " + str(id).to_upper() + " · " + BREAKERS[id][0] + " · " + ("closed" if closed else "open")
 
 
 func _power_on() -> void:
 	is_powered = true
-	door_body.collision_layer = 0
-	door_closed_art.visible = false
-	door_open_art.visible = true
+	_refresh_panel()
 	world.hud.show_message("Power restored to the service passage", 2.6)
 	world.set_checkpoint(&"r5_power", Vector2(LEVER_X + 120, ground - 60))
 	powered.emit()
@@ -144,4 +152,4 @@ func _power_on() -> void:
 func on_respawn(_checkpoint: StringName) -> void:
 	if not is_powered:
 		progress.clear()
-		_reset_panel_art()
+	_refresh_panel()

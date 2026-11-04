@@ -105,6 +105,7 @@ func build() -> void:
 		deck.position = Vector2(i * 200.0 - 24.0, -6)
 		bridge_art.add_child(deck)
 	b.memory_barrier(Rect2((BRIDGE.x + BRIDGE.y) / 2.0 - 30, top, 60, F1 - top), "BRIDGE SERVICE · CLOSED")
+	b.memory_barrier(Rect2((BRIDGE.x + BRIDGE.y) / 2.0 - 30, -8, 60, 304), "")
 	b.block(Rect2(F2_EAST.x, F2, F2_EAST.y - F2_EAST.x, 40), 3)
 	arc = enemy(ARC, Vector2(F2_EAST.x + 220, F2 - 40), &"c4")
 	_stairs(EAST_STAIRS, F2, F3, true)
@@ -168,9 +169,14 @@ func _stairs(span: Vector2, from_y: float, to_y: float, memory_only: bool) -> vo
 	body.add_child(shape)
 	body.set_meta("rect", Rect2(span.x, to_y, span.y - span.x, from_y - to_y))
 	world.add_child(body)
-	# Memory: the intact kit stairs, flight by flight; behind the landing slab.
+	# Memory: native-pixel flights, with the last half-flight clipped at the
+	# existing landing instead of drawing another 87 px over its platform.
 	for k in 3:
-		b.piece("stairs_concrete_a.png", Vector2(span.x + k * 174.0, from_y - k * 120.0), "bl", SliceBuilder.MEMORY, -3)
+		var art := b.piece("stairs_concrete_a.png", Vector2(span.x + k * 174.0, from_y - k * 120.0), "bl", SliceBuilder.MEMORY, -3) as Sprite2D
+		var width := minf(art.texture.get_width(), span.y - art.position.x)
+		if width < art.texture.get_width():
+			art.region_enabled = true
+			art.region_rect = Rect2(0, 0, width, art.texture.get_height())
 	# Present: the flight has collapsed into a slab ramp too steep to climb.
 	b.piece("ramp_slab_a.png", Vector2(span.x + 60, from_y), "bl", SliceBuilder.PRESENT, -1)
 	b.piece("prop_rubble_b.png", Vector2(span.x + 200, from_y), "bl", SliceBuilder.PRESENT, 0)

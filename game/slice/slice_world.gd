@@ -105,6 +105,9 @@ var last_push := false
 var last_pulse := false
 var elapsed := 0.0
 var paused_by_card := false
+## Hit-stop holds gameplay callbacks without pausing feedback or removing bodies.
+var gameplay_frozen := false
+var _frozen_callbacks: Array[Node] = []
 var _focus: SliceInteractable
 
 
@@ -124,6 +127,7 @@ func _ready() -> void:
 	fx.z_index = 20
 	fx.hit_stop_enabled = not testing
 	fx.reduced_flash = reduced_flash
+	fx.hit_stop_changed.connect(_set_gameplay_frozen)
 	add_child(fx)
 	refusal = RefusalOutline.new()
 	add_child(refusal)
@@ -234,6 +238,11 @@ func add_solid(rect: Rect2, layer_bits: int = 3) -> StaticBody2D:
 
 
 func _physics_process(delta: float) -> void:
+	if gameplay_frozen:
+		# Includes projectiles added later in the callback that caused the hit.
+		_freeze_gameplay_callbacks()
+		_update_hud()
+		return
 	elapsed += delta
 	cooldown_remaining = maxf(0.0, cooldown_remaining - delta)
 	if death_timer >= 0.0:
@@ -291,6 +300,28 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(trigger):
 			trigger.test(body, current_layer)
 	_update_hud()
+
+
+func _set_gameplay_frozen(frozen: bool) -> void:
+	gameplay_frozen = frozen
+	if frozen:
+		_freeze_gameplay_callbacks()
+	else:
+		for node in _frozen_callbacks:
+			if is_instance_valid(node):
+				node.set_physics_process(true)
+		_frozen_callbacks.clear()
+
+
+func _freeze_gameplay_callbacks() -> void:
+	# Gameplay actors and rooms are direct children. Their visuals are owner-stepped.
+	# Disable callbacks only: process_mode would also remove body collisions.
+	for node in get_children():
+		if node == fx or node == camera or node is EffectSprite or node is AmberLamp or node is FlickerSprite or node is ArgusCamera:
+			continue
+		if node.is_physics_processing():
+			_frozen_callbacks.append(node)
+			node.set_physics_process(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
