@@ -1,0 +1,77 @@
+{
+  "accepted": true,
+  "run": {
+    "y_target_max": 0.44056453482609825,
+    "x_range": 0.6642562667848892,
+    "x_mean_error_max": 0.3655198910617514,
+    "adjacent_y_max": 1.0,
+    "adjacent_x_max": 0.657710210953752
+  },
+  "game_files": 2837,
+  "protected_files": 7440,
+  "unchanged_fix17_frames": [
+    "dm1b.png",
+    "dm2b.png",
+    "ja1.png",
+    "jl2.png",
+    "jr1.png",
+    "jr2.png",
+    "rsA.png",
+    "rsB.png",
+    "stA.png",
+    "stB.png"
+  ],
+  "branch_and_head_unchanged": true,
+  "feet_exact": true,
+  "gif_decoded_check": true,
+  "landing": {
+    "single_jump": {
+      "fix17": {
+        "ticks": [
+          56,
+          57
+        ],
+        "sole_world_y_px": [
+          306,
+          329
+        ],
+        "downward_step_px": 23
+      },
+      "fix18": {
+        "ticks": [
+          56,
+          57
+        ],
+        "sole_world_y_px": [
+          306,
+          329
+        ],
+        "downward_step_px": 23
+      }
+    },
+    "double_jump": {
+      "fix17": {
+        "ticks": [
+          101,
+          102
+        ],
+        "sole_world_y_px": [
+          316,
+          329
+        ],
+        "downward_step_px": 13
+      },
+      "fix18": {
+        "ticks": [
+          101,
+          102
+        ],
+        "sole_world_y_px": [
+          316,
+          329
+        ],
+        "downward_step_px": 13
+      }
+    }
+  }
+}

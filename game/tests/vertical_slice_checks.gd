@@ -159,7 +159,10 @@ func test_kit_dressing() -> void:
 			continue
 		# Stage 4: the R4 fault and R7 missing flights are ruined only in Present.
 		var x := sprite.global_position.x
-		if (short == "floor_end_b" and is_equal_approx(x, 7910.0)) or (short == "girder_broken_b" and (is_equal_approx(x, 7852.0) or is_equal_approx(x, 16303.0) or is_equal_approx(x, 17803.0))):
+		var fault_far: float = world.rooms[&"r4"].FAULT.y
+		var west_stair_end: float = world.rooms[&"r7"].WEST_STAIRS.y
+		var east_stair_end: float = world.rooms[&"r7"].EAST_STAIRS.y
+		if (short == "floor_end_b" and is_equal_approx(x, fault_far)) or (short == "girder_broken_b" and (is_equal_approx(x, fault_far - 88.0) or is_equal_approx(x, fault_far - 58.0) or is_equal_approx(x, west_stair_end - 92.0) or is_equal_approx(x, east_stair_end - 92.0))):
 			continue
 		# A twin may differ in size (an intact duct is shorter than a sagging
 		# one): it counts when it covers a third of the smaller of the two.

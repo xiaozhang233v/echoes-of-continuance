@@ -78,6 +78,11 @@ def tween_anchors(doff):
 
 
 if __name__ == '__main__':
+    if '--move-only' in sys.argv:
+        # final_move/pixel is already sole-aligned at y=158. Its fixed canvas
+        # and pivot are consumed directly by export_godot.py --clips.
+        print('move frames: keeping approved canvas alignment; no anchors recalculated')
+        sys.exit(0)
     if '--combo-only' in sys.argv or '--deflect-only' in sys.argv:
         prefix = 'deflect_' if '--deflect-only' in sys.argv else 'combo_'
         out = json.load(open(F / 'anchors.json'))

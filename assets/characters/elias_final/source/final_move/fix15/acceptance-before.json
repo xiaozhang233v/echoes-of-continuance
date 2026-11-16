@@ -1,0 +1,483 @@
+{
+  "brightness": {
+    "F1": {
+      "mean": 99.4869461682243,
+      "below_90": 0.5547663551401869
+    },
+    "F2": {
+      "mean": 98.3156459276018,
+      "below_90": 0.558446455505279
+    }
+  },
+  "materials": {
+    "F1": {
+      "cloth": 86,
+      "leather": 854,
+      "ratio": 0.10070257611241218,
+      "relative_to_L4": -0.879969026214399
+    },
+    "F2": {
+      "cloth": 109,
+      "leather": 847,
+      "ratio": 0.12868949232585597,
+      "relative_to_L4": -0.8466104276954717
+    }
+  },
+  "pelvis": {
+    "NEW": {
+      "rows": [
+        {
+          "tick": 28,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.15147965406720232,
+          "raster_delta_px": 0.0
+        },
+        {
+          "tick": 29,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 0.16078770704390877,
+          "raster_delta_px": 0.3122673611111111
+        },
+        {
+          "tick": 30,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 0.122676595932802,
+          "raster_delta_px": -0.038111111111106766
+        },
+        {
+          "tick": 31,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.2658129874005368,
+          "raster_delta_px": -0.38848958333333883
+        },
+        {
+          "tick": 32,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.004681042956093506,
+          "raster_delta_px": 0.2611319444444433
+        },
+        {
+          "tick": 33,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.09392757073386804,
+          "raster_delta_px": -0.08924652777777453
+        },
+        {
+          "tick": 34,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 0.46644742926612537,
+          "raster_delta_px": 0.5603749999999934
+        },
+        {
+          "tick": 35,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.3235560429560991,
+          "raster_delta_px": -0.7900034722222244
+        },
+        {
+          "tick": 36,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.4639379874005414,
+          "raster_delta_px": -0.1403819444444423
+        },
+        {
+          "tick": 37,
+          "id": "L3",
+          "lift_px": 30.155353679266156,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 0.04530159593278427,
+          "raster_delta_px": 0.5092395833333256
+        },
+        {
+          "tick": 38,
+          "id": "F1",
+          "lift_px": 20.964129856406814,
+          "hip_offset_px": 0.0,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 0.012938884184549693,
+          "raster_delta_px": -0.032362711748234574
+        },
+        {
+          "tick": 39,
+          "id": "F1",
+          "lift_px": 19.12076896428605,
+          "hip_offset_px": 1.8433608921207565,
+          "delta_px": 1.8433608921207565,
+          "raster_hip_offset_px": 1.4710430508512218,
+          "raster_delta_px": 1.458104166666672
+        },
+        {
+          "tick": 40,
+          "id": "F1",
+          "lift_px": 17.277408072165283,
+          "hip_offset_px": 3.686721784241527,
+          "delta_px": 1.8433608921207707,
+          "raster_hip_offset_px": 3.228390273073444,
+          "raster_delta_px": 1.7573472222222222
+        },
+        {
+          "tick": 41,
+          "id": "F1",
+          "lift_px": 15.43404718004452,
+          "hip_offset_px": 5.530082676362298,
+          "delta_px": 1.8433608921207707,
+          "raster_hip_offset_px": 5.284980550851216,
+          "raster_delta_px": 2.0565902777777723
+        },
+        {
+          "tick": 42,
+          "id": "F1",
+          "lift_px": 13.590686287923754,
+          "hip_offset_px": 7.373443568483054,
+          "delta_px": 1.8433608921207565,
+          "raster_hip_offset_px": 7.640813884184553,
+          "raster_delta_px": 2.3558333333333366
+        },
+        {
+          "tick": 43,
+          "id": "F1",
+          "lift_px": 11.747325395802989,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 1.8433608921207707,
+          "raster_hip_offset_px": 9.29589027307344,
+          "raster_delta_px": 1.6550763888888866
+        },
+        {
+          "tick": 44,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.502884321714902,
+          "raster_delta_px": 0.2069940486414623
+        },
+        {
+          "tick": 45,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.756446821714903,
+          "raster_delta_px": -0.746437499999999
+        },
+        {
+          "tick": 46,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.309252377270454,
+          "raster_delta_px": 0.5528055555555511
+        },
+        {
+          "tick": 47,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.16130098838157,
+          "raster_delta_px": -0.1479513888888846
+        },
+        {
+          "tick": 48,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.312592655048235,
+          "raster_delta_px": 0.1512916666666655
+        },
+        {
+          "tick": 49,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.76312737727045,
+          "raster_delta_px": -0.5494652777777844
+        },
+        {
+          "tick": 50,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.51290515504823,
+          "raster_delta_px": 0.7497777777777799
+        },
+        {
+          "tick": 51,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.561925988381574,
+          "raster_delta_px": 0.04902083333334417
+        },
+        {
+          "tick": 52,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.910189877270454,
+          "raster_delta_px": -0.65173611111112
+        }
+      ],
+      "max_per_tick_px": 1.8433608921207707,
+      "passed": false,
+      "max_raster_per_tick_px": 2.3558333333333366
+    },
+    "double_jump": {
+      "rows": [
+        {
+          "tick": 52,
+          "id": "D5",
+          "lift_px": 30.582468334478506,
+          "hip_offset_px": 1.4210854715202004e-14,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.4218684710770475,
+          "raster_delta_px": 0.0
+        },
+        {
+          "tick": 53,
+          "id": "D5",
+          "lift_px": 30.582468334478506,
+          "hip_offset_px": 1.4210854715202004e-14,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 0.2911870844785227,
+          "raster_delta_px": 0.7130555555555702
+        },
+        {
+          "tick": 54,
+          "id": "D5",
+          "lift_px": 30.582468334478506,
+          "hip_offset_px": 1.4210854715202004e-14,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": -0.34613583218815336,
+          "raster_delta_px": -0.6373229166666761
+        },
+        {
+          "tick": 55,
+          "id": "F1",
+          "lift_px": 20.964129856406814,
+          "hip_offset_px": 0.0,
+          "delta_px": -1.4210854715202004e-14,
+          "raster_hip_offset_px": 0.04782430085124645,
+          "raster_delta_px": 0.3939601330393998
+        },
+        {
+          "tick": 56,
+          "id": "F1",
+          "lift_px": 19.12076896428605,
+          "hip_offset_px": 1.8433608921207565,
+          "delta_px": 1.8433608921207565,
+          "raster_hip_offset_px": 1.3593659675179168,
+          "raster_delta_px": 1.3115416666666704
+        },
+        {
+          "tick": 57,
+          "id": "F1",
+          "lift_px": 17.277408072165283,
+          "hip_offset_px": 3.686721784241527,
+          "delta_px": 1.8433608921207707,
+          "raster_hip_offset_px": 3.9701506897401515,
+          "raster_delta_px": 2.6107847222222347
+        },
+        {
+          "tick": 58,
+          "id": "F1",
+          "lift_px": 15.43404718004452,
+          "hip_offset_px": 5.530082676362298,
+          "delta_px": 1.8433608921207707,
+          "raster_hip_offset_px": 5.880178467517922,
+          "raster_delta_px": 1.9100277777777706
+        },
+        {
+          "tick": 59,
+          "id": "F1",
+          "lift_px": 13.590686287923754,
+          "hip_offset_px": 7.373443568483054,
+          "delta_px": 1.8433608921207565,
+          "raster_hip_offset_px": 7.089449300851257,
+          "raster_delta_px": 1.2092708333333348
+        },
+        {
+          "tick": 60,
+          "id": "F1",
+          "lift_px": 11.747325395802989,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 1.8433608921207707,
+          "raster_hip_offset_px": 9.597963189740156,
+          "raster_delta_px": 2.508513888888899
+        },
+        {
+          "tick": 61,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.658394738381602,
+          "raster_delta_px": 0.0604315486414464
+        },
+        {
+          "tick": 62,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.765394738381602,
+          "raster_delta_px": -0.8930000000000007
+        },
+        {
+          "tick": 63,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.171637793937165,
+          "raster_delta_px": 0.4062430555555636
+        },
+        {
+          "tick": 64,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.877123905048279,
+          "raster_delta_px": -0.2945138888888863
+        },
+        {
+          "tick": 65,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.881853071714943,
+          "raster_delta_px": 0.004729166666663787
+        },
+        {
+          "tick": 66,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.185825293937171,
+          "raster_delta_px": 0.3039722222222281
+        },
+        {
+          "tick": 67,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.78904057171495,
+          "raster_delta_px": -0.39678472222222183
+        },
+        {
+          "tick": 68,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.691498905048277,
+          "raster_delta_px": 0.9024583333333283
+        },
+        {
+          "tick": 69,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 8.89320029393717,
+          "raster_delta_px": -0.7982986111111074
+        },
+        {
+          "tick": 70,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.394144738381613,
+          "raster_delta_px": 0.5009444444444426
+        },
+        {
+          "tick": 71,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.194332238381605,
+          "raster_delta_px": -0.19981250000000728
+        },
+        {
+          "tick": 72,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.293762793937162,
+          "raster_delta_px": 0.09943055555555702
+        },
+        {
+          "tick": 73,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.69243640504827,
+          "raster_delta_px": 0.3986736111111071
+        },
+        {
+          "tick": 74,
+          "id": "F2",
+          "lift_px": 12.0,
+          "hip_offset_px": 9.216804460603825,
+          "delta_px": 0.0,
+          "raster_hip_offset_px": 9.390353071714927,
+          "raster_delta_px": -0.3020833333333428
+        }
+      ],
+      "max_per_tick_px": 1.8433608921207707,
+      "passed": false,
+      "max_raster_per_tick_px": 2.6107847222222347
+    }
+  },
+  "failures": [
+    "F1: brightness outside task limits",
+    "F1: cloth/leather ratio differs from L4 by -87.996903%",
+    "F2: brightness outside task limits",
+    "F2: cloth/leather ratio differs from L4 by -84.661043%",
+    "NEW: pelvis step 1.843360892 > 1.5 px/tick",
+    "double_jump: pelvis step 1.843360892 > 1.5 px/tick"
+  ],
+  "reference_cloth_leather_ratio": 0.8389715832205683
+}

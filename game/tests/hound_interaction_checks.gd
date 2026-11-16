@@ -155,6 +155,8 @@ func run() -> void:
 	await test_deflect_contract()
 	await test_bulwark_rear()
 	await test_sleeping_hound()
+	await test_whiff_full_combo()
+	await test_reload_full_combo()
 	await test_unchanged()
 	if failures.is_empty():
 		print("HOUND INTERACTION CHECKS PASSED (%d)" % checks)
@@ -404,20 +406,29 @@ func test_deflect_contract() -> void:
 	var clip: Dictionary = manifest.clip(&"deflect")
 	var dt := manifest.seconds(1)
 	var holds: Array[int] = []
+	var drawings: Array[String] = []
 	var root_distance := 0.0
 	var planted := true
 	for i in clip.frames.size():
 		var frame: Dictionary = clip.frames[i]
 		holds.append(frame.ticks)
+		drawings.append(frame.drawing)
 		root_distance += frame.dx
-		if i in [3, 4]:
+		if frame.drawing in ["deflect_d4", "deflect_d5"]:
 			planted = planted and frame.vx0 == 0.0 and frame.vx1 == 0.0 and frame.dx == 0.0
-	check(clip.ticks == 26 and clip.stated_ticks == 26 and holds == [3, 5, 5, 6, 7], "deflect has its five authored holds and 26 ticks")
+	check(clip.ticks == 26 and clip.stated_ticks == 26 and holds == [2, 2, 2, 3, 3, 2, 2, 3, 7] and drawings == ["deflect_d1", "deflect_dm1", "deflect_dm1b", "deflect_d2", "deflect_d3", "deflect_dm2", "deflect_dm2b", "deflect_d4", "deflect_d5"], "deflect has fix17's nine authored poses/holds and 26 ticks")
+	var authored_dx: Array[float] = [-2.0, -2.0, -2.0, -2.6, -1.8, -0.6, 0.0, 0.0, 0.0]
+	for i in clip.frames.size():
+		var frame: Dictionary = clip.frames[i]
+		var distance := 0.0
+		for tick in range(frame.start, frame.start + frame.ticks):
+			distance += manifest.root_speed(&"deflect", tick) * dt
+		check(absf(distance - authored_dx[i]) < 0.001, "deflect frame %d moves fix17's %.3f art px (%.3f)" % [i, authored_dx[i], distance])
 	check(clip.cancel_from == 16 and clip.next == &"idle_armed", "deflect cancels at tick 16 and returns to armed idle")
 	check(planted and absf(root_distance + 11.0) < 0.1, "deflect retreats 11 art px through d1-d3 and plants d4/d5")
 	var previous_speed := manifest.root_speed(&"deflect", 0)
 	var easing := previous_speed < 0.0
-	for tick in range(1, clip.frames[3].start):
+	for tick in range(1, clip.frames[6].start):
 		var speed := manifest.root_speed(&"deflect", tick)
 		easing = easing and speed < 0.0 and speed >= previous_speed
 		previous_speed = speed
@@ -429,6 +440,9 @@ func test_deflect_contract() -> void:
 		p.facing = direction
 		p.recoil_from_block()
 		var start := p.position.x
+		var frame_start := start
+		var frame_index := 0
+		var frame_distances: Array[float] = []
 		var held := true
 		for elapsed in range(1, clip.ticks + 1):
 			await physics_frame
@@ -437,9 +451,16 @@ func test_deflect_contract() -> void:
 				check((p.position.x - start) * direction < 0.0, "facing %d deflect moves back on its first physics tick" % direction)
 			if elapsed < clip.ticks:
 				held = held and p.action_state() == &"deflect"
+			if elapsed == clip.frames[frame_index].start + clip.frames[frame_index].ticks:
+				var distance: float = (p.position.x - frame_start) * direction / p.visual.art_scale
+				frame_distances.append(distance)
+				check(absf(distance - authored_dx[frame_index]) < 0.01, "facing %d deflect frame %d physically moves %.3f art px (%.3f)" % [direction, frame_index, authored_dx[frame_index], distance])
+				frame_start = p.position.x
+				frame_index += 1
 		check(held and p.reaction_remaining == 0.0, "facing %d deflect lasts exactly its manifest duration" % direction)
 		check(p.visual.clip_name == &"idle_armed", "facing %d deflect returns to armed idle" % direction)
 		var retreat: float = (p.position.x - start) * direction / p.visual.art_scale
+		print("DEFLECT facing=%d frames=%s total=%.6f" % [direction, frame_distances, retreat])
 		check(absf(retreat + 11.0) < 0.1, "facing %d deflect physically retreats 11 art px (%.3f)" % [direction, retreat])
 
 		await load_world(600)
@@ -527,7 +548,77 @@ func test_sleeping_hound() -> void:
 	check(p.action_state() == &"deflect" and hound.action_state() == &"dormant" and absf(hound.velocity.x) < 1.0, "B3 G12: a push bounces off it too; it stays asleep")
 
 
-## No regression: the weak window still takes the full combo, and an
+## The real AI must tell, pounce and miss before Elias starts the combo.
+## The first two strikes use the weak window without hurt or knockback;
+## the third strike kills after the window has ended.
+func test_whiff_full_combo() -> void:
+	await load_world(600)
+	var p := world.player
+	var hound := hound_at(840)
+	check(await until(func() -> bool: return hound.action_state() == &"tell", 400) >= 0, "combo setup: the real hound AI tells")
+	check(await until(func() -> bool: return hound.airborne_attack, 100) >= 0, "combo setup: the real hound AI pounces")
+	# Match the foundation test: protection prevents the pin, then the live
+	# hound lands and selects whiff through its ordinary attack state.
+	p.invulnerability = 2.0
+	check(await until(func() -> bool: return hound.action_state() == &"whiff", 120) >= 0, "combo setup: its actual pounce misses into whiff")
+	check(await until(func() -> bool: return hound.weak_point_open(), 10) >= 0, "combo setup: the authored battery window opens")
+	p.invulnerability = 0.0
+	var whiff: Dictionary = hound.manifest.clip(&"whiff")
+	var texture: Texture2D = load(whiff.texture)
+	check(whiff.frames.size() == 7 and texture.get_width() == int(whiff.frame_size.x) * whiff.frames.size(), "whiff has exactly its seven existing strip columns")
+	check(whiff.frames.map(func(frame: Dictionary) -> int: return frame.ticks) == [4, 6, 6, 6, 11, 11, 12] and whiff.ticks == 56 and hound.manifest.first_event(&"whiff", &"weak_point").ticks == 52, "whiff extends the existing final three frames to 11/11/12, keeping a 52-tick window")
+	await check_window_combo(hound, &"whiff")
+
+
+## A live gun fires and reloads before Elias closes in to punish it.
+func test_reload_full_combo() -> void:
+	await load_world(600)
+	var p := world.player
+	p.invulnerability = 9.0
+	var gun: HoundVariant = spawn(GUN, 850)
+	check(await until(func() -> bool: return gun.action_state() == &"recover", 400) >= 0, "combo setup: the real gun volley reaches reload")
+	check(await until(func() -> bool: return gun.weak_point_open(), 10) >= 0, "combo setup: the authored reload window opens")
+	place(gun.global_position.x - 70.0)
+	await check_window_combo(gun, &"recover")
+
+
+## Observe the actual damage frames, including the nonlethal hit responses.
+func check_window_combo(enemy: Node, window_state: StringName) -> void:
+	var p := world.player
+	p.facing = 1 if enemy.global_position.x > p.global_position.x else -1
+	var hit_steps: Array[int] = []
+	var hit_health: Array[int] = []
+	var hit_window_ticks: Array[int] = []
+	var weak_hits: Array[bool] = []
+	var braced_hits: Array[bool] = []
+	var initial_health: int = enemy.health
+	var health_before := initial_health
+	p.request_attack(float(p.facing))
+	for elapsed in 130:
+		if p.combo_step > 0 and p.combo_step < 3 and p._strike_reached(p.strike_buffer_from[p.combo_step - 1]):
+			p.request_attack(float(p.facing))
+		var weak_before: bool = enemy.weak_point_open()
+		var window_tick: int = enemy.visual.tick if enemy.action_state() == window_state else -1
+		var x_before: float = enemy.global_position.x
+		await physics_frame
+		if enemy.health < health_before:
+			hit_steps.append(p.combo_step)
+			hit_health.append(enemy.health)
+			hit_window_ticks.append(window_tick)
+			weak_hits.append(weak_before)
+			if p.combo_step < 3:
+				braced_hits.append(enemy.action_state() == window_state and absf(enemy.global_position.x - x_before) < 0.01 and absf(enemy.velocity.x) < 0.01)
+			health_before = enemy.health
+			if p.combo_step == 3:
+				check(enemy.health == 0 and enemy.action_state() == &"dead", "%s third strike kills immediately" % window_state)
+		if p.combo_step == 0:
+			break
+	print("WINDOW_COMBO %s steps=%s health=%s window_ticks=%s weak=%s braced=%s" % [window_state, hit_steps, hit_health, hit_window_ticks, weak_hits, braced_hits])
+	check(hit_steps == [1, 2, 3] and hit_health == [initial_health - 1, initial_health - 2, 0], "%s takes the complete 1+1+2 combo (%s, %s)" % [window_state, hit_steps, hit_health])
+	check(weak_hits.size() == 3 and weak_hits[0] and weak_hits[1] and braced_hits == [true, true], "%s first two strikes land in the weak window without hurt or knockback (%s at %s; braced %s)" % [window_state, weak_hits, hit_window_ticks, braced_hits])
+
+
+## No regression: the whiff punish still takes the full combo, and an
 ## overloading body is still passed through (G13).
 func test_unchanged() -> void:
 	await load_world(600)
@@ -538,7 +629,7 @@ func test_unchanged() -> void:
 	await frames(4)
 	await combo(3)
 	await until(func() -> bool: return p.combo_step == 0, 60)
-	check(hound.action_state() == &"dead", "the whiff's weak point still takes the full 1+1+2 combo (%s, %d)" % [hound.action_state(), hound.health])
+	check(hound.action_state() == &"dead", "the whiff punish still lands the full 1+1+2 combo (%s, %d)" % [hound.action_state(), hound.health])
 	await frames(10)
 	fx.calls.clear()
 	p.request_attack(1.0)

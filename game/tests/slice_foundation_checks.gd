@@ -35,6 +35,7 @@ func run() -> void:
 	SliceWorld.new().configure_input()
 	test_manifest_normalises_fixture()
 	test_clip_player_events_and_next()
+	test_enemy_weak_window_manifests()
 	await test_player_motion_modes()
 	await test_hound_tell_whiff_and_weak_point()
 	await test_hound_death_overload_and_blast()
@@ -97,6 +98,20 @@ func test_clip_player_events_and_next() -> void:
 	player.queue_free()
 
 
+## Only these recovery clips expand; the initial four closed ticks stay put.
+func test_enemy_weak_window_manifests() -> void:
+	for entry in [["hound", &"whiff", [4, 6, 6, 6, 11, 11, 12]], ["gun", &"reload", [12, 22, 22]]]:
+		var manifest := SpriteManifest.load_from("res://assets/characters/%s/manifest.json" % entry[0])
+		var clip := manifest.clip(entry[1])
+		var holds: Array[int] = []
+		for frame in clip.frames:
+			holds.append(frame.ticks)
+		var weak := manifest.first_event(entry[1], &"weak_point")
+		check(clip.ticks == 56 and clip.stated_ticks == 56 and holds == entry[2], "%s recovery preserves its exact authored 56-tick holds (%s)" % [entry[0], holds])
+		check(weak.tick == 4 and weak.ticks == 52, "%s battery opens exactly on [4, 56)" % entry[0])
+		check(not manifest.event_active(entry[1], &"weak_point", 3) and manifest.event_active(entry[1], &"weak_point", 4) and manifest.event_active(entry[1], &"weak_point", 55) and not manifest.event_active(entry[1], &"weak_point", 56), "%s weak window keeps both exact boundaries" % entry[0])
+
+
 func test_player_motion_modes() -> void:
 	var legacy: EchoPlayer = load("res://player/player.tscn").instantiate()
 	var slice: EchoPlayer = load("res://player/player_texel1.tscn").instantiate()
@@ -153,7 +168,7 @@ func test_hound_tell_whiff_and_weak_point() -> void:
 		elif open_ticks == 0: closed_ticks += 1
 		await physics_frame
 	check(closed_ticks == 4, "flank battery opens after the 4 touchdown ticks: %d" % closed_ticks)
-	check(open_ticks == 36, "weak point stays open for the locked 36 ticks: %d" % open_ticks)
+	check(open_ticks == 52, "weak point stays open for the locked 52 ticks: %d" % open_ticks)
 	check(hound.action_state() == &"recover", "whiff hands over to recover")
 	await load_world(1180)
 	hound = world.hounds[0]

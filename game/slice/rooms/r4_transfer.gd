@@ -2,7 +2,7 @@ extends SliceRoom
 ## R4 Collapsed transfer: P2, space and momentum (level doc P2).
 ## 1. Safe intro: a 1.2 EH crack in the Present floor over a shallow pit (a
 ##    fall only sends Elias back to this stretch); the Memory floor is whole.
-## 2. Normal use: a 4.25 EH fault, wider than a running coyote double jump.
+## 2. Normal use: a 4.75 EH fault, wider than a running coyote double jump.
 ##    Memory has a security
 ##    partition before it and a closed gate after it, so the route is: jump
 ##    in the Present, switch to Memory in the air (momentum kept), land on the
@@ -14,15 +14,16 @@ extends SliceRoom
 ## Shared landmark columns stand at the same coordinates in both layers.
 
 const CRACK := Vector2(6720.0, 6864.0)
-const FAULT := Vector2(7400.0, 7910.0)
+const EAST_SHIFT := 60.0
+const FAULT := Vector2(7400.0, 7910.0 + EAST_SHIFT)
 const PARTITION_X := 7330.0
-const GATE_X := 8100.0
-const PLATFORM := Vector2(8300.0, 8900.0)
-const ENTRY_BARRIER_X := 8262.0
-const FAR_BURIED := Vector2(8900.0, 8980.0)
-const FAR_GATE_X := 9300.0
+const GATE_X := 8100.0 + EAST_SHIFT
+const PLATFORM := Vector2(8300.0 + EAST_SHIFT, 8900.0 + EAST_SHIFT)
+const ENTRY_BARRIER_X := 8262.0 + EAST_SHIFT
+const FAR_BURIED := Vector2(8900.0 + EAST_SHIFT, 8980.0 + EAST_SHIFT)
+const FAR_GATE_X := 9300.0 + EAST_SHIFT
 const CREAK_SECONDS := 2.0
-const COLUMNS := [6620.0, 7250.0, 7956.0, 8200.0, 9000.0]
+const COLUMNS := [6620.0, 7250.0, 7956.0 + EAST_SHIFT, 8200.0 + EAST_SHIFT, 9000.0 + EAST_SHIFT]
 
 var platform_body: StaticBody2D
 var platform_art: Array[Sprite2D] = []

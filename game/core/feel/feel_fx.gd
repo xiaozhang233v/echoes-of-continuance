@@ -345,7 +345,7 @@ class StripFx extends Sprite2D:
 	var frame_size := Vector2.ZERO
 	var _tick := 0
 
-	func setup(effect: Dictionary, unshaded: bool, flipped: bool) -> void:
+	func setup(effect: Dictionary, unshaded: bool, flipped: bool, skip_first_frame: bool = true) -> void:
 		texture = load(effect.texture)
 		frame_ticks = effect.frame_ticks
 		frame_size = effect.frame_size
@@ -358,8 +358,9 @@ class StripFx extends Sprite2D:
 			var unlit := CanvasItemMaterial.new()
 			unlit.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 			material = unlit
-		_tick = frame_ticks[0] if frame_ticks.size() > 1 else 0
-		_show(1 if frame_ticks.size() > 1 else 0)
+		var first := 1 if skip_first_frame and frame_ticks.size() > 1 else 0
+		_tick = frame_ticks[0] if first == 1 else 0
+		_show(first)
 
 	func _physics_process(_delta: float) -> void:
 		_tick += 1

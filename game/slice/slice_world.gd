@@ -42,6 +42,8 @@ const PLAYER_SCENE := preload("res://player/player_texel1.tscn")
 @export var push_hit_stop_ticks := 2
 @export var blocked_hit_stop_ticks := 2
 @export var hit_trauma := PackedFloat32Array([0.22, 0.22, 0.45])
+@export var strike_spark_strength := PackedFloat32Array([1.6, 1.6, 2.4])
+@export var weak_spark_bonus := 0.6
 @export var explosion_trauma := 0.75
 ## First weak-point hit of the session: a short slow motion ("this is it").
 @export var first_weak_hit_slow_motion := 0.25
@@ -556,7 +558,7 @@ func resolve_player_attack() -> void:
 		var killed: bool = enemy.health <= 0
 		var stop: int = hit_stop_ticks[step] + (weak_hit_stop_bonus if weak else 0)
 		fx.hit_stop(kill_hit_stop_ticks if killed else stop)
-		fx.sparks(contact, Vector2(player.facing, -0.4), 1.4 if weak or step == 2 else 1.0)
+		fx.sparks(contact, Vector2(player.facing, -0.4), strike_spark_strength[step] + (weak_spark_bonus if weak else 0.0))
 		if killed or step == 2:
 			fx.debris(contact, Vector2(player.facing, 0), 1.2 if killed else 0.8)
 		shake(hit_trauma[step] + (0.25 if killed else 0.0))
@@ -938,7 +940,13 @@ func _on_player_event(event: Dictionary) -> void:
 func _replace_vfx(clip: StringName, feet: Vector2) -> void:
 	match clip:
 		&"double_jump":
-			fx.air_kick(feet)
+			var effect: Dictionary = player.visual.manifest.effects.get("double_jump_cloud", {})
+			if not effect.is_empty():
+				var cloud := FeelFx.StripFx.new()
+				cloud.setup(effect, false, player.facing < 0, false)
+				fx.add_child(cloud)
+				# D2's source foot boundary is y158; its baked lift is 1 px.
+				cloud.global_position = player.visual.global_position + Vector2(0, -player.visual.art_scale)
 		&"heavy_land":
 			fx.ground_plume(feet, 1.0)
 		&"plunge_land":

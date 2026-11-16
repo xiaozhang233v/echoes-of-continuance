@@ -28,6 +28,7 @@ signal pulse_refused
 ## Gravity near the jump apex (1 disables the hang).
 @export var apex_gravity_scale := 1.0
 @export var apex_hang_speed := 100.0
+@export var apex_compensation_scale := 1.0
 @export var coyote_time := 0.10
 @export var jump_buffer_time := 0.12
 @export var jump_release_factor := 0.45
@@ -250,7 +251,7 @@ func apply_manifest(manifest: SpriteManifest) -> void:
 		gravity = manifest.velocity(float(physics.fall_gravity_screen_px_s2)) * art_scale
 	var apex := float(physics.get("jump_apex_art_px", 0.0)) * art_scale
 	# The texel-1 half-gravity apex adds height; remove that energy at takeoff.
-	var apex_compensation := apex_hang_speed * apex_hang_speed if apex_gravity_scale < 1.0 else 0.0
+	var apex_compensation := apex_hang_speed * apex_hang_speed * apex_compensation_scale if apex_gravity_scale < 1.0 else 0.0
 	if apex > 0:
 		jump_speed = sqrt(2.0 * gravity * apex - apex_compensation)
 	var extra := float(physics.get("double_jump_extra_art_px", 0.0)) * art_scale
@@ -386,7 +387,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x,0,delta * 900)
 	elif reaction_remaining > 0:
 		if root_motion and is_on_floor():
-			velocity.x = facing * root_speed(reaction,reaction_length - reaction_remaining)
+			# The timer was advanced above; deflect displacement starts at tick 0.
+			var elapsed := reaction_length - reaction_remaining
+			if reaction == &"deflect": elapsed = maxf(0.0, elapsed - delta)
+			velocity.x = facing * root_speed(reaction, elapsed)
 		else:
 			velocity.x = move_toward(velocity.x,0,delta * 900)
 	elif hurt_remaining > 0:

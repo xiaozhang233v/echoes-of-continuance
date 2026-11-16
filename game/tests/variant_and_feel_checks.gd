@@ -134,6 +134,7 @@ func test_arc() -> void:
 func test_gun() -> void:
 	await load_world(300)
 	var gun := spawn("res://enemies/variants/gun.tscn", Vector2(520, 560))
+	check(gun.manifest.clip(&"reload").ticks == 56 and gun.manifest.first_event(&"reload", &"weak_point").ticks == 52, "Gun reload preserves the approved 56-tick clip and 52-tick weak window")
 	await frames(30)
 	check(gun.global_position.x > 520.0 or gun.action_state() == &"tell", "a Gun hound too close backs off to its range")
 	check(world.melee_slot != gun, "the Gun never takes the melee slot")
@@ -252,9 +253,22 @@ func test_effects_read_physical() -> void:
 	var listen := func(event: Dictionary) -> void:
 		if event.type == &"vfx_replaced": seen.append(event.clip)
 	p.animation_event.connect(listen)
-	p.visual.play(&"double_jump")
-	check(seen == [&"double_jump"] and p.visual._vfx.is_empty(), "a double jump fires a physical stand-in, not its ring strip")
+	var was_processing := p.is_physics_processing()
+	p.set_physics_process(false)
+	p.position.y -= 300
+	p.velocity.y = -50
+	p._physics_process(1.0 / 60.0)
+	# Isolate this clip from the takeoff strip started by the airborne setup.
+	p.visual._vfx = {}
+	p.visual.play(&"double_jump", true)
+	p.visual.sync_from(p)
+	check(seen.is_empty() and p.visual.tick == 0 and p.visual._vfx.is_empty(), "double jump tick 0 suppresses its ring and has no early cloud")
+	p.visual.sync_from(p)
+	check(seen.is_empty() and p.visual.tick == 1, "double jump tick 1 still has no early cloud")
+	p.visual.sync_from(p)
+	check(seen == [&"double_jump"] and p.visual.tick == 2 and p.visual._vfx.is_empty(), "double-jump tick 2 fires exactly one replacement instead of its ring strip")
 	p.animation_event.disconnect(listen)
+	p.set_physics_process(was_processing)
 	var seam := LayerSeam.new()
 	root.add_child(seam)
 	await frames(1)

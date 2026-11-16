@@ -12,15 +12,16 @@ const F2 := 300.0
 const F3 := 0.0
 const POWER := 15780.0
 const TERMINAL := 15600.0
+const WEST_SHIFT := 60.0
 ## Stair runs match the kit stairs (1 EH up per 174 px): 300 px up over 435.
-const WEST_STAIRS := Vector2(15960.0, 16395.0)
-const F2_WEST := Vector2(16395.0, 16620.0)
-const DISTRIBUTOR := 16470.0
-const BRIDGE := Vector2(16620.0, 17130.0)
+const WEST_STAIRS := Vector2(15960.0 - WEST_SHIFT, 16395.0 - WEST_SHIFT)
+const F2_WEST := Vector2(16395.0 - WEST_SHIFT, 16620.0 - WEST_SHIFT)
+const DISTRIBUTOR := 16470.0 - WEST_SHIFT
+const BRIDGE := Vector2(16620.0 - WEST_SHIFT, 17130.0)
 const F2_EAST := Vector2(17130.0, 17460.0)
 const EAST_STAIRS := Vector2(17460.0, 17895.0)
 const F3_SPAN := Vector2(17895.0, 18176.0)
-const PIN := 16585.0
+const PIN := 16585.0 - WEST_SHIFT
 const GATE := Rect2(18136.0, F3 - 200.0, 30.0, 200.0)
 const BRIDGE_SPEED := 300.0
 const ARC := preload("res://enemies/variants/arc.tscn")
@@ -169,8 +170,9 @@ func build() -> void:
 	world.add_child(engineer)
 	world.layer_changed.connect(_on_layer_changed)
 	for i in 3:
-		b.lamp(Vector2(x0 + 300 + i * 1100, F1 - 230), SliceBuilder.PRESENT, true, 71 + i)
-		b.lamp(Vector2(x0 + 300 + i * 1100, F1 - 230), SliceBuilder.MEMORY, true)
+		var lamp_x := x0 + 300 + i * 1100 - (WEST_SHIFT if i == 1 else 0.0)
+		b.lamp(Vector2(lamp_x, F1 - 230), SliceBuilder.PRESENT, true, 71 + i)
+		b.lamp(Vector2(lamp_x, F1 - 230), SliceBuilder.MEMORY, true)
 	b.lamp(Vector2(F3_SPAN.x + 100, F3 - 230), SliceBuilder.PRESENT, true, 75)
 	trigger(Rect2(x0 + 40, F1 - 300, 60, 300), func(_t: SliceTrigger) -> void:
 		world.set_checkpoint(&"r7_entry", Vector2(x0 + 120, F1 - 60)), 3, true)

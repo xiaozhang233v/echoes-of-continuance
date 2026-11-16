@@ -279,10 +279,97 @@ def for_world_canvas(m):
     return out
 
 
+def export_fixed_moves(out, manifest, names):
+    """Selected local export of approved pixels; no resampling or registration."""
+    import re, shutil
+    move = HERE / 'final_move'
+    raw = (out / 'manifest.json').read_bytes().decode('utf-8')
+    original = json.loads(raw)
+    vfx = json.loads((move / 'fix15/vfx/manifest.json').read_text(encoding='utf-8'))['clips']
+    # Cache exact approved files only; ignored out_final_bh120 is replayable.
+    (B.OUT / 'frames').mkdir(parents=True, exist_ok=True)
+    for name in names:
+        clip = manifest['clips'][name]
+        if name in ('idle_armed', 'stow'):
+            print(name + ': existing strip and metadata retained')
+            continue
+        if name == 'run':
+            # The 48 corrected canvases have the existing run registration and timeline.
+            frames = [Image.open(move / 'fix21/frames' / (frame['drawing'] + '.png')).convert('RGBA')
+                      for frame in clip['frames']]
+        elif name in RT.MOVE_TIMING:
+            RT.apply_move(name, clip)
+            frames = []
+            approved = RT.MOVE_TIMING[name]
+            for frame, source_frame, filename in zip(clip['frames'], approved['frames'], approved['frame_files']):
+                key = frame['drawing']
+                baked = 'frame_file' in source_frame
+                shutil.copyfile(filename, B.OUT / 'frames' / (filename.name if baked else key + '.png'))
+                source = Image.open(filename).convert('RGBA')
+                canvas = Image.new('RGBA', tuple(clip['frame_size']))
+                shift = 0 if baked else (frame.get('baked_shift_y_px', -RT.MOVE_UP.get(key.removeprefix('move_'), 0))
+                                        if key.startswith('move_') else 0)
+                canvas.paste(source, (0, shift))
+                frames.append(canvas)
+        else:
+            # Existing velocity-driven hold clips are outside this integration.
+            print(name + ': existing strip and metadata retained')
+            continue
+        if name in vfx:
+            clip['vfx'] = vfx[name]
+            for layer in ('front', 'back'):
+                if layer in clip['vfx']:
+                    dest = clip['vfx'][layer]
+                    shutil.copyfile(move / 'fix15/vfx' / Path(dest).name, out / dest)
+        strip(frames, clip['frame_size']).save(out / clip['sheet'], optimize=True)
+        print(f"{name:17s} {len(frames):2d} frames {clip['ticks']:4d} ticks")
+    if 'double_jump' in names:
+        cloud = json.loads((move / 'fix8/vfx/manifest.json').read_text(encoding='utf-8'))
+        dest = 'vfx/' + cloud['file']
+        shutil.copyfile(move / 'fix8/vfx' / cloud['file'], out / dest)
+        manifest['vfx']['double_jump_cloud'] = dict(strip=dest, frame_size=cloud['frame_size'],
+            pivot=cloud['pivot'], frame_ticks=cloud['frame_ticks'], loop=False)
+    # Replace changed values only, including preserving the existing CRCRLF bytes.
+    decoder, patches = json.JSONDecoder(), []
+    newline = re.search(r'\r*\n', raw).group()
+    for name in names:
+        match = re.search(r'^  "' + name + r'": ', raw, re.M)
+        start = match.end()
+        _, length = decoder.raw_decode(raw[start:])
+        block = raw[start:start + length]
+        for key, value in manifest['clips'][name].items():
+            if original['clips'][name].get(key) == value:
+                continue
+            field = re.search(r'^   "' + key + r'": ', block, re.M)
+            assert field, (name, key)
+            _, size = decoder.raw_decode(block[field.end():])
+            replacement = json.dumps(value, ensure_ascii=False, indent=1).replace('\n', newline + '   ')
+            patches.append((start + field.end(), size, replacement))
+    if 'double_jump' in names and original['vfx'].get('double_jump_cloud') != manifest['vfx']['double_jump_cloud']:
+        match = re.search(r'^ "vfx": ', raw, re.M)
+        start = match.end()
+        _, length = decoder.raw_decode(raw[start:])
+        assert 'double_jump_cloud' not in original['vfx'], 'Existing cloud metadata differs'
+        insert = len(raw[:start + length - 1].rstrip())
+        value = json.dumps(manifest['vfx']['double_jump_cloud'], indent=1).replace('\n', newline + '  ')
+        patches.append((insert, 0, ',' + newline + '  "double_jump_cloud": ' + value))
+    for start, length, replacement in sorted(patches, reverse=True):
+        raw = raw[:start] + replacement + raw[start + length:]
+    (out / 'manifest.json').write_bytes(raw.encode('utf-8'))
+
+
 def main(out, only=None):
     out = Path(out); (out / 'sprites').mkdir(parents=True, exist_ok=True); (out / 'vfx').mkdir(exist_ok=True)
     # A selected export retains the existing manifest and every unselected strip byte-for-byte.
     previous = json.loads((out / 'manifest.json').read_text(encoding='utf-8')) if only else None
+    if only and RETIME and PR.BH == 120:
+        fixed = set(RT.MOVE_CLIPS) | {'run', 'attack_1', 'attack_2', 'attack_3', 'deflect', 'idle_armed', 'stow'}
+        selected = [name for name in only if name in fixed]
+        if selected:
+            export_fixed_moves(out, previous, selected)
+            only = [name for name in only if name not in fixed]
+            if not only: return
+            previous = json.loads((out / 'manifest.json').read_text(encoding='utf-8'))
     B.SW = STAGE_W                                         # crescent() sizes its masks from the stage width
     B.sprite('idle_b00')                                   # loads anchors
     acts = AC.ACTIONS()

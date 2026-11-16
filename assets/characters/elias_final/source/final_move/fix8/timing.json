@@ -1,0 +1,4546 @@
+{
+  "physics": {
+    "tick_rate": 60,
+    "gravity_px_s2": 2522.725,
+    "jump_speed_px_s": 730.44,
+    "double_jump_speed_px_s": 595.51,
+    "apex_gravity_scale": 0.5,
+    "apex_hang_speed_px_s": 100.0,
+    "fall_long_drop_px": 180.0,
+    "integration": "Semi-implicit Euler at dt=1/60: choose gravity from pre-step abs(vy)<100, then vy+=gravity*scale*dt, height-=vy*dt. Downward vy is positive. Clamp height and vy to zero on ground contact; preserve impact vy separately.",
+    "impulse_order": "Initial impulse is on j1 tick 1; cached floor contact skips gravity on that tick. j1 is already airborne. Double impulse occurs before gravity on the next tick after the first nonnegative vy sample, then applies full airborne gravity on that same tick.",
+    "state_order": "After movement/contact: takeoff holds exactly 5 ticks; double_jump holds exactly 12 ticks and ignores velocity transitions; otherwise choose rise for vy<-100, apex for -100<=vy<100, fall for vy>=100. Ground contact overrides the airborne state and begins the five-tick j6 landing.",
+    "long_fall_rule": "Use the existing game manifest threshold: drop from sampled apex > 1.5 body heights (180 art px); no new physical parameter.",
+    "source": [
+      "game/player/player.gd:408-438",
+      "game/player/elias_visual.gd:202-204",
+      "game/assets/characters/elias/manifest.json:45-54",
+      "CODEX_TASK_move-jump-v5-2026-11-05.md",
+      "CODEX_TASK_move-jump-v9-2026-11-05.md"
+    ],
+    "scope": "Offline preview; prescribed rounded task constants, no input release, collisions except flat ground, or game changes. Requested state timing replaces the older visual thresholds only in this preview.",
+    "horizontal_motion": "Standing x stays zero. Running uses existing manifest physics_reference.run_speed / 2 in art px/s, integrated for each air tick including contact; endpoint is held through landing and closing idle. All clips retain exact fix4 vertical integration and timing."
+  },
+  "clip_specifications": {
+    "jump_takeoff": [
+      [
+        "j1",
+        2
+      ],
+      [
+        "L1",
+        3
+      ]
+    ],
+    "jump_rise": [
+      [
+        "L2",
+        "until vy >= -100"
+      ]
+    ],
+    "jump_apex": [
+      [
+        "L3",
+        "until vy >= 100"
+      ]
+    ],
+    "jump_fall": [
+      [
+        "L4",
+        6
+      ],
+      [
+        "L5",
+        "until contact or long fall"
+      ]
+    ],
+    "jump_fall_long": [
+      [
+        "L5",
+        "until contact"
+      ]
+    ],
+    "jump_land": [
+      [
+        "j6",
+        5
+      ]
+    ],
+    "double_jump": [
+      [
+        "D1",
+        2
+      ],
+      [
+        "D2",
+        3
+      ],
+      [
+        "D3",
+        3
+      ],
+      [
+        "D4",
+        2
+      ],
+      [
+        "D5",
+        2
+      ]
+    ],
+    "double_jump_rise": [
+      [
+        "D5",
+        "until vy >= -100"
+      ]
+    ],
+    "double_jump_apex": [
+      [
+        "D5",
+        "until vy >= 100"
+      ]
+    ]
+  },
+  "pose_origin": {
+    "reference_frame": "fix4/L1",
+    "reference_hip_art_y": 90.40323237942081,
+    "frames": {
+      "L1": {
+        "hip_art_px": [
+          100.05396886641161,
+          98.43576048490245
+        ],
+        "raw_lift_px": 8.032528105481632,
+        "lift_px": 0.0,
+        "landing_cap_applied": false,
+        "takeoff_zero_lift": true
+      },
+      "L2": {
+        "hip_art_px": [
+          99.92154510776454,
+          108.29932044678479
+        ],
+        "raw_lift_px": 17.896088067363976,
+        "lift_px": 17.896088067363976,
+        "landing_cap_applied": false
+      },
+      "L3": {
+        "hip_art_px": [
+          99.92285998679739,
+          120.55858605868697
+        ],
+        "raw_lift_px": 30.155353679266156,
+        "lift_px": 30.155353679266156,
+        "landing_cap_applied": false
+      },
+      "L4": {
+        "hip_art_px": [
+          99.93425702966348,
+          110.4986865264315
+        ],
+        "raw_lift_px": 20.095454147010685,
+        "lift_px": 20.095454147010685,
+        "landing_cap_applied": false
+      },
+      "L5": {
+        "hip_art_px": [
+          100.07055768443385,
+          103.08379236184975
+        ],
+        "raw_lift_px": 12.680559982428932,
+        "lift_px": 12.0,
+        "landing_cap_applied": true
+      },
+      "D1": {
+        "hip_art_px": [
+          100.08338042976781,
+          117.14219601377381
+        ],
+        "raw_lift_px": 26.738963634353,
+        "lift_px": 26.738963634353,
+        "landing_cap_applied": false
+      },
+      "D2": {
+        "hip_art_px": [
+          99.97905727812181,
+          91.23936169829034
+        ],
+        "raw_lift_px": 0.8361293188695242,
+        "lift_px": 0.8361293188695242,
+        "landing_cap_applied": false
+      },
+      "D3": {
+        "hip_art_px": [
+          100.06107634848806,
+          95.06826876513914
+        ],
+        "raw_lift_px": 4.665036385718324,
+        "lift_px": 4.665036385718324,
+        "landing_cap_applied": false
+      },
+      "D4": {
+        "hip_art_px": [
+          99.96340422333387,
+          107.45335203388794
+        ],
+        "raw_lift_px": 17.050119654467125,
+        "lift_px": 17.050119654467125,
+        "landing_cap_applied": false
+      },
+      "D5": {
+        "hip_art_px": [
+          100.05113845755032,
+          120.98570071389933
+        ],
+        "raw_lift_px": 30.58246833447852,
+        "lift_px": 30.58246833447852,
+        "landing_cap_applied": false
+      }
+    },
+    "method": "Unchanged fix6 origins except new D3, calibrated against the same fix4 hip baseline.",
+    "coordinate_note": "Source-to-sampler registration has <=1 px offset; final preview placement rounds to nearest pixel.",
+    "landing_note": "Only L5 upper lift capped to 12 px; physical arc itself is unchanged."
+  },
+  "pixel_sha256": {
+    "j1": "4ff72df619507273e2e285e2351c6885646c56e9d30e97d043b826dfd35f3597",
+    "L1": "81bfb0637b15fb5447b3fd34a8dd7f86145f7873b1163dabbfa8fb62e374b4f3",
+    "L2": "8b8359b7167b308f2872b32786926f880902018b48ca54c94926db4e37f253cd",
+    "L3": "4600d9889132ae92cb59cafb10596e40797d2da00fadbcb8552d52bd7e07a35c",
+    "L4": "5893b7c0cc9dd93ec56cf424b47bc82a98e027627898cffec82d3919e9397317",
+    "L5": "14c9b843401c238c0d3872d1d3b43387cf7bf54acd1f07ab8f4abcf27487e6aa",
+    "D1": "e9a76f15179c386cc1086c7ebd62dbcb760f1534e8117933fcd1297e61297d4d",
+    "D2": "74ed6c158c57d0fe821222c8f58867158a4043c891050a8c240383b49e5f4753",
+    "D3": "659dee25e63b9b6e37445acaa79cb8a37cf1526a427bbf0f17b934314bd8c634",
+    "D4": "797416df53baef195207b7f3c4b9d5aecccbeb73f6ad49732ad52ef897a32a0c",
+    "D5": "7f9b6fd5c96fc2abf665d9c11c91f511d3117c9bed92b6f4f30798d785429ed1",
+    "j6": "22edf5dada14ef70348c783f4634b2c7037490a4a04c6ba9305138aea7b2edc9"
+  },
+  "clips": {
+    "stand_jump": {
+      "ticks": [
+        {
+          "tick": 1,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 2,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 3,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 4,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 5,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 6,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 7,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 8,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 9,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 10,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 11,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 12,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 13,
+          "id": "j1",
+          "segment": "jump_takeoff",
+          "height_px": 12.174000000000001,
+          "vy_px_s": -730.44,
+          "air_tick": 1,
+          "pre_gravity_vy_px_s": -730.44,
+          "gravity_scale": 0.0,
+          "impulse": "jump",
+          "integrated_height_px": 12.174000000000001,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 12.174000000000001,
+          "vfx": null
+        },
+        {
+          "tick": 14,
+          "id": "j1",
+          "segment": "jump_takeoff",
+          "height_px": 23.647243055555556,
+          "vy_px_s": -688.3945833333333,
+          "air_tick": 2,
+          "pre_gravity_vy_px_s": -730.44,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 23.647243055555556,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 23.647243055555556,
+          "vfx": null
+        },
+        {
+          "tick": 15,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 34.41972916666667,
+          "vy_px_s": -646.3491666666666,
+          "air_tick": 3,
+          "pre_gravity_vy_px_s": -688.3945833333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 34.41972916666667,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 34.41972916666667,
+          "vfx": null
+        },
+        {
+          "tick": 16,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 44.491458333333334,
+          "vy_px_s": -604.3037499999999,
+          "air_tick": 4,
+          "pre_gravity_vy_px_s": -646.3491666666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 44.491458333333334,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 44.491458333333334,
+          "vfx": null
+        },
+        {
+          "tick": 17,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 53.862430555555555,
+          "vy_px_s": -562.2583333333332,
+          "air_tick": 5,
+          "pre_gravity_vy_px_s": -604.3037499999999,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 53.862430555555555,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 53.862430555555555,
+          "vfx": null
+        },
+        {
+          "tick": 18,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 62.53264583333333,
+          "vy_px_s": -520.2129166666665,
+          "air_tick": 6,
+          "pre_gravity_vy_px_s": -562.2583333333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 62.53264583333333,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 80.42873390069731,
+          "vfx": null
+        },
+        {
+          "tick": 19,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 70.50210416666667,
+          "vy_px_s": -478.16749999999985,
+          "air_tick": 7,
+          "pre_gravity_vy_px_s": -520.2129166666665,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 70.50210416666667,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 88.39819223403065,
+          "vfx": null
+        },
+        {
+          "tick": 20,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 77.77080555555555,
+          "vy_px_s": -436.1220833333332,
+          "air_tick": 8,
+          "pre_gravity_vy_px_s": -478.16749999999985,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 77.77080555555555,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 95.66689362291953,
+          "vfx": null
+        },
+        {
+          "tick": 21,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 84.33874999999999,
+          "vy_px_s": -394.07666666666654,
+          "air_tick": 9,
+          "pre_gravity_vy_px_s": -436.1220833333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 84.33874999999999,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 102.23483806736397,
+          "vfx": null
+        },
+        {
+          "tick": 22,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 90.20593749999999,
+          "vy_px_s": -352.0312499999999,
+          "air_tick": 10,
+          "pre_gravity_vy_px_s": -394.07666666666654,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 90.20593749999999,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 108.10202556736397,
+          "vfx": null
+        },
+        {
+          "tick": 23,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 95.37236805555554,
+          "vy_px_s": -309.98583333333323,
+          "air_tick": 11,
+          "pre_gravity_vy_px_s": -352.0312499999999,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 95.37236805555554,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 113.26845612291952,
+          "vfx": null
+        },
+        {
+          "tick": 24,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 99.83804166666665,
+          "vy_px_s": -267.9404166666666,
+          "air_tick": 12,
+          "pre_gravity_vy_px_s": -309.98583333333323,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 99.83804166666665,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 117.73412973403063,
+          "vfx": null
+        },
+        {
+          "tick": 25,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 103.60295833333332,
+          "vy_px_s": -225.89499999999992,
+          "air_tick": 13,
+          "pre_gravity_vy_px_s": -267.9404166666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 103.60295833333332,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 121.4990464006973,
+          "vfx": null
+        },
+        {
+          "tick": 26,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 106.66711805555553,
+          "vy_px_s": -183.84958333333327,
+          "air_tick": 14,
+          "pre_gravity_vy_px_s": -225.89499999999992,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 106.66711805555553,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 124.56320612291951,
+          "vfx": null
+        },
+        {
+          "tick": 27,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 109.03052083333331,
+          "vy_px_s": -141.80416666666662,
+          "air_tick": 15,
+          "pre_gravity_vy_px_s": -183.84958333333327,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 109.03052083333331,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 126.92660890069729,
+          "vfx": null
+        },
+        {
+          "tick": 28,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 110.69316666666664,
+          "vy_px_s": -99.75874999999995,
+          "air_tick": 16,
+          "pre_gravity_vy_px_s": -141.80416666666662,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 110.69316666666664,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 140.8485203459328,
+          "vfx": null
+        },
+        {
+          "tick": 29,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.00543402777775,
+          "vy_px_s": -78.73604166666661,
+          "air_tick": 17,
+          "pre_gravity_vy_px_s": -99.75874999999995,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.00543402777775,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 142.1607877070439,
+          "vfx": null
+        },
+        {
+          "tick": 30,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.96732291666665,
+          "vy_px_s": -57.713333333333274,
+          "air_tick": 18,
+          "pre_gravity_vy_px_s": -78.73604166666661,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.96732291666665,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.1226765959328,
+          "vfx": null
+        },
+        {
+          "tick": 31,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.57883333333331,
+          "vy_px_s": -36.69062499999994,
+          "air_tick": 19,
+          "pre_gravity_vy_px_s": -57.713333333333274,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.57883333333331,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.73418701259948,
+          "vfx": null
+        },
+        {
+          "tick": 32,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.83996527777775,
+          "vy_px_s": -15.667916666666606,
+          "air_tick": 20,
+          "pre_gravity_vy_px_s": -36.69062499999994,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.83996527777775,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.9953189570439,
+          "vfx": null
+        },
+        {
+          "tick": 33,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.75071874999998,
+          "vy_px_s": 5.354791666666728,
+          "air_tick": 21,
+          "pre_gravity_vy_px_s": -15.667916666666606,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.75071874999998,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.90607242926615,
+          "vfx": null
+        },
+        {
+          "tick": 34,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.31109374999997,
+          "vy_px_s": 26.37750000000006,
+          "air_tick": 22,
+          "pre_gravity_vy_px_s": 5.354791666666728,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.31109374999997,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.4664474292661,
+          "vfx": null
+        },
+        {
+          "tick": 35,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.52109027777774,
+          "vy_px_s": 47.400208333333396,
+          "air_tick": 23,
+          "pre_gravity_vy_px_s": 26.37750000000006,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.52109027777774,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 142.6764439570439,
+          "vfx": null
+        },
+        {
+          "tick": 36,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 111.3807083333333,
+          "vy_px_s": 68.42291666666674,
+          "air_tick": 24,
+          "pre_gravity_vy_px_s": 47.400208333333396,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 111.3807083333333,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 141.53606201259947,
+          "vfx": null
+        },
+        {
+          "tick": 37,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 109.88994791666663,
+          "vy_px_s": 89.44562500000006,
+          "air_tick": 25,
+          "pre_gravity_vy_px_s": 68.42291666666674,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 109.88994791666663,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 140.04530159593278,
+          "vfx": null
+        },
+        {
+          "tick": 38,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 108.04880902777774,
+          "vy_px_s": 110.46833333333339,
+          "air_tick": 26,
+          "pre_gravity_vy_px_s": 89.44562500000006,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 108.04880902777774,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 128.14426317478842,
+          "vfx": null
+        },
+        {
+          "tick": 39,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 105.50691319444441,
+          "vy_px_s": 152.51375000000007,
+          "air_tick": 27,
+          "pre_gravity_vy_px_s": 110.46833333333339,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 105.50691319444441,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 125.60236734145509,
+          "vfx": null
+        },
+        {
+          "tick": 40,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 102.26426041666663,
+          "vy_px_s": 194.55916666666673,
+          "air_tick": 28,
+          "pre_gravity_vy_px_s": 152.51375000000007,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 102.26426041666663,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 122.35971456367731,
+          "vfx": null
+        },
+        {
+          "tick": 41,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 98.3208506944444,
+          "vy_px_s": 236.60458333333338,
+          "air_tick": 29,
+          "pre_gravity_vy_px_s": 194.55916666666673,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 98.3208506944444,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 118.41630484145509,
+          "vfx": null
+        },
+        {
+          "tick": 42,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 93.67668402777774,
+          "vy_px_s": 278.65000000000003,
+          "air_tick": 30,
+          "pre_gravity_vy_px_s": 236.60458333333338,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 93.67668402777774,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 113.77213817478842,
+          "vfx": null
+        },
+        {
+          "tick": 43,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 88.33176041666663,
+          "vy_px_s": 320.6954166666667,
+          "air_tick": 31,
+          "pre_gravity_vy_px_s": 278.65000000000003,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 88.33176041666663,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 108.42721456367731,
+          "vfx": null
+        },
+        {
+          "tick": 44,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 82.28607986111108,
+          "vy_px_s": 362.74083333333334,
+          "air_tick": 32,
+          "pre_gravity_vy_px_s": 320.6954166666667,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 82.28607986111108,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 94.28607986111108,
+          "vfx": null
+        },
+        {
+          "tick": 45,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 75.53964236111108,
+          "vy_px_s": 404.78625,
+          "air_tick": 33,
+          "pre_gravity_vy_px_s": 362.74083333333334,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 75.53964236111108,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 87.53964236111108,
+          "vfx": null
+        },
+        {
+          "tick": 46,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 68.09244791666663,
+          "vy_px_s": 446.83166666666665,
+          "air_tick": 34,
+          "pre_gravity_vy_px_s": 404.78625,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 68.09244791666663,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 80.09244791666663,
+          "vfx": null
+        },
+        {
+          "tick": 47,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 59.944496527777744,
+          "vy_px_s": 488.8770833333333,
+          "air_tick": 35,
+          "pre_gravity_vy_px_s": 446.83166666666665,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 59.944496527777744,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 71.94449652777774,
+          "vfx": null
+        },
+        {
+          "tick": 48,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 51.09578819444441,
+          "vy_px_s": 530.9225,
+          "air_tick": 36,
+          "pre_gravity_vy_px_s": 488.8770833333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 51.09578819444441,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 63.09578819444441,
+          "vfx": null
+        },
+        {
+          "tick": 49,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 41.54632291666663,
+          "vy_px_s": 572.9679166666667,
+          "air_tick": 37,
+          "pre_gravity_vy_px_s": 530.9225,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 41.54632291666663,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 53.54632291666663,
+          "vfx": null
+        },
+        {
+          "tick": 50,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 31.29610069444441,
+          "vy_px_s": 615.0133333333334,
+          "air_tick": 38,
+          "pre_gravity_vy_px_s": 572.9679166666667,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 31.29610069444441,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 43.296100694444405,
+          "vfx": null
+        },
+        {
+          "tick": 51,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 20.345121527777742,
+          "vy_px_s": 657.0587500000001,
+          "air_tick": 39,
+          "pre_gravity_vy_px_s": 615.0133333333334,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 20.345121527777742,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 32.34512152777774,
+          "vfx": null
+        },
+        {
+          "tick": 52,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 8.693385416666628,
+          "vy_px_s": 699.1041666666669,
+          "air_tick": 40,
+          "pre_gravity_vy_px_s": 657.0587500000001,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 8.693385416666628,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 12.0,
+          "render_height_px": 20.69338541666663,
+          "vfx": null
+        },
+        {
+          "tick": 53,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "impact_vy_px_s": 741.1495833333336,
+          "air_tick": 41,
+          "pre_gravity_vy_px_s": 699.1041666666669,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": -3.6591076388889316,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 54,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 55,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 56,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 57,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 58,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 59,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 60,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 61,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 62,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 63,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 64,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 65,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 66,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 67,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 68,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 69,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        }
+      ],
+      "segments": [
+        {
+          "segment": "idle",
+          "ticks": 12,
+          "first_tick": 1,
+          "last_tick": 12
+        },
+        {
+          "segment": "jump_takeoff",
+          "ticks": 5,
+          "first_tick": 13,
+          "last_tick": 17
+        },
+        {
+          "segment": "jump_rise",
+          "ticks": 10,
+          "first_tick": 18,
+          "last_tick": 27
+        },
+        {
+          "segment": "jump_apex",
+          "ticks": 10,
+          "first_tick": 28,
+          "last_tick": 37
+        },
+        {
+          "segment": "jump_fall",
+          "ticks": 15,
+          "first_tick": 38,
+          "last_tick": 52
+        },
+        {
+          "segment": "jump_land",
+          "ticks": 5,
+          "first_tick": 53,
+          "last_tick": 57
+        },
+        {
+          "segment": "idle",
+          "ticks": 12,
+          "first_tick": 58,
+          "last_tick": 69
+        }
+      ],
+      "segment_totals": {
+        "jump_takeoff": 5,
+        "jump_rise": 10,
+        "jump_apex": 10,
+        "jump_fall": 15,
+        "jump_fall_long": 0,
+        "jump_land": 5,
+        "double_jump": 0,
+        "double_jump_rise": 0,
+        "double_jump_apex": 0
+      },
+      "sequence": [
+        {
+          "id": "idle0",
+          "ticks": 12,
+          "first_tick": 1,
+          "last_tick": 12
+        },
+        {
+          "id": "j1",
+          "ticks": 2,
+          "first_tick": 13,
+          "last_tick": 14
+        },
+        {
+          "id": "L1",
+          "ticks": 3,
+          "first_tick": 15,
+          "last_tick": 17
+        },
+        {
+          "id": "L2",
+          "ticks": 10,
+          "first_tick": 18,
+          "last_tick": 27
+        },
+        {
+          "id": "L3",
+          "ticks": 10,
+          "first_tick": 28,
+          "last_tick": 37
+        },
+        {
+          "id": "L4",
+          "ticks": 6,
+          "first_tick": 38,
+          "last_tick": 43
+        },
+        {
+          "id": "L5",
+          "ticks": 9,
+          "first_tick": 44,
+          "last_tick": 52
+        },
+        {
+          "id": "j6",
+          "ticks": 5,
+          "first_tick": 53,
+          "last_tick": 57
+        },
+        {
+          "id": "idle0",
+          "ticks": 12,
+          "first_tick": 58,
+          "last_tick": 69
+        }
+      ],
+      "contact_air_tick": 41,
+      "positive_height_ticks": 40,
+      "maximum_height_px": 113.83996527777775,
+      "double_trigger_after_air_tick": null,
+      "horizontal_speed_px_s": 0.0,
+      "grounded_anticipation_ticks": 0,
+      "canvas_art_size": [
+        320,
+        360
+      ],
+      "output_size_px": [
+        640,
+        720
+      ],
+      "files": [
+        {
+          "file": "stand_jump.gif",
+          "duration_ms": 1150,
+          "stored_frames": 40,
+          "tick_count": 69,
+          "speed_divisor": 1
+        }
+      ]
+    },
+    "run_jump": {
+      "ticks": [
+        {
+          "tick": 1,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 2,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 3,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 4,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 5,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 6,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 7,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 8,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 9,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 10,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 11,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 12,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 13,
+          "id": "j1",
+          "segment": "jump_takeoff",
+          "height_px": 12.174000000000001,
+          "vy_px_s": -730.44,
+          "air_tick": 1,
+          "pre_gravity_vy_px_s": -730.44,
+          "gravity_scale": 0.0,
+          "impulse": "jump",
+          "integrated_height_px": 12.174000000000001,
+          "slide_x_px": 6.136333333333334,
+          "pose_lift_px": 0.0,
+          "render_height_px": 12.174000000000001,
+          "vfx": null
+        },
+        {
+          "tick": 14,
+          "id": "j1",
+          "segment": "jump_takeoff",
+          "height_px": 23.647243055555556,
+          "vy_px_s": -688.3945833333333,
+          "air_tick": 2,
+          "pre_gravity_vy_px_s": -730.44,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 23.647243055555556,
+          "slide_x_px": 12.272666666666668,
+          "pose_lift_px": 0.0,
+          "render_height_px": 23.647243055555556,
+          "vfx": null
+        },
+        {
+          "tick": 15,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 34.41972916666667,
+          "vy_px_s": -646.3491666666666,
+          "air_tick": 3,
+          "pre_gravity_vy_px_s": -688.3945833333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 34.41972916666667,
+          "slide_x_px": 18.409,
+          "pose_lift_px": 0.0,
+          "render_height_px": 34.41972916666667,
+          "vfx": null
+        },
+        {
+          "tick": 16,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 44.491458333333334,
+          "vy_px_s": -604.3037499999999,
+          "air_tick": 4,
+          "pre_gravity_vy_px_s": -646.3491666666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 44.491458333333334,
+          "slide_x_px": 24.545333333333335,
+          "pose_lift_px": 0.0,
+          "render_height_px": 44.491458333333334,
+          "vfx": null
+        },
+        {
+          "tick": 17,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 53.862430555555555,
+          "vy_px_s": -562.2583333333332,
+          "air_tick": 5,
+          "pre_gravity_vy_px_s": -604.3037499999999,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 53.862430555555555,
+          "slide_x_px": 30.68166666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 53.862430555555555,
+          "vfx": null
+        },
+        {
+          "tick": 18,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 62.53264583333333,
+          "vy_px_s": -520.2129166666665,
+          "air_tick": 6,
+          "pre_gravity_vy_px_s": -562.2583333333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 62.53264583333333,
+          "slide_x_px": 36.818,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 80.42873390069731,
+          "vfx": null
+        },
+        {
+          "tick": 19,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 70.50210416666667,
+          "vy_px_s": -478.16749999999985,
+          "air_tick": 7,
+          "pre_gravity_vy_px_s": -520.2129166666665,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 70.50210416666667,
+          "slide_x_px": 42.95433333333334,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 88.39819223403065,
+          "vfx": null
+        },
+        {
+          "tick": 20,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 77.77080555555555,
+          "vy_px_s": -436.1220833333332,
+          "air_tick": 8,
+          "pre_gravity_vy_px_s": -478.16749999999985,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 77.77080555555555,
+          "slide_x_px": 49.09066666666667,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 95.66689362291953,
+          "vfx": null
+        },
+        {
+          "tick": 21,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 84.33874999999999,
+          "vy_px_s": -394.07666666666654,
+          "air_tick": 9,
+          "pre_gravity_vy_px_s": -436.1220833333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 84.33874999999999,
+          "slide_x_px": 55.227,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 102.23483806736397,
+          "vfx": null
+        },
+        {
+          "tick": 22,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 90.20593749999999,
+          "vy_px_s": -352.0312499999999,
+          "air_tick": 10,
+          "pre_gravity_vy_px_s": -394.07666666666654,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 90.20593749999999,
+          "slide_x_px": 61.36333333333334,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 108.10202556736397,
+          "vfx": null
+        },
+        {
+          "tick": 23,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 95.37236805555554,
+          "vy_px_s": -309.98583333333323,
+          "air_tick": 11,
+          "pre_gravity_vy_px_s": -352.0312499999999,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 95.37236805555554,
+          "slide_x_px": 67.49966666666667,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 113.26845612291952,
+          "vfx": null
+        },
+        {
+          "tick": 24,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 99.83804166666665,
+          "vy_px_s": -267.9404166666666,
+          "air_tick": 12,
+          "pre_gravity_vy_px_s": -309.98583333333323,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 99.83804166666665,
+          "slide_x_px": 73.636,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 117.73412973403063,
+          "vfx": null
+        },
+        {
+          "tick": 25,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 103.60295833333332,
+          "vy_px_s": -225.89499999999992,
+          "air_tick": 13,
+          "pre_gravity_vy_px_s": -267.9404166666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 103.60295833333332,
+          "slide_x_px": 79.77233333333334,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 121.4990464006973,
+          "vfx": null
+        },
+        {
+          "tick": 26,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 106.66711805555553,
+          "vy_px_s": -183.84958333333327,
+          "air_tick": 14,
+          "pre_gravity_vy_px_s": -225.89499999999992,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 106.66711805555553,
+          "slide_x_px": 85.90866666666668,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 124.56320612291951,
+          "vfx": null
+        },
+        {
+          "tick": 27,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 109.03052083333331,
+          "vy_px_s": -141.80416666666662,
+          "air_tick": 15,
+          "pre_gravity_vy_px_s": -183.84958333333327,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 109.03052083333331,
+          "slide_x_px": 92.045,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 126.92660890069729,
+          "vfx": null
+        },
+        {
+          "tick": 28,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 110.69316666666664,
+          "vy_px_s": -99.75874999999995,
+          "air_tick": 16,
+          "pre_gravity_vy_px_s": -141.80416666666662,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 110.69316666666664,
+          "slide_x_px": 98.18133333333334,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 140.8485203459328,
+          "vfx": null
+        },
+        {
+          "tick": 29,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.00543402777775,
+          "vy_px_s": -78.73604166666661,
+          "air_tick": 17,
+          "pre_gravity_vy_px_s": -99.75874999999995,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.00543402777775,
+          "slide_x_px": 104.31766666666667,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 142.1607877070439,
+          "vfx": null
+        },
+        {
+          "tick": 30,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.96732291666665,
+          "vy_px_s": -57.713333333333274,
+          "air_tick": 18,
+          "pre_gravity_vy_px_s": -78.73604166666661,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.96732291666665,
+          "slide_x_px": 110.454,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.1226765959328,
+          "vfx": null
+        },
+        {
+          "tick": 31,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.57883333333331,
+          "vy_px_s": -36.69062499999994,
+          "air_tick": 19,
+          "pre_gravity_vy_px_s": -57.713333333333274,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.57883333333331,
+          "slide_x_px": 116.59033333333333,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.73418701259948,
+          "vfx": null
+        },
+        {
+          "tick": 32,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.83996527777775,
+          "vy_px_s": -15.667916666666606,
+          "air_tick": 20,
+          "pre_gravity_vy_px_s": -36.69062499999994,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.83996527777775,
+          "slide_x_px": 122.72666666666667,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.9953189570439,
+          "vfx": null
+        },
+        {
+          "tick": 33,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.75071874999998,
+          "vy_px_s": 5.354791666666728,
+          "air_tick": 21,
+          "pre_gravity_vy_px_s": -15.667916666666606,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.75071874999998,
+          "slide_x_px": 128.863,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.90607242926615,
+          "vfx": null
+        },
+        {
+          "tick": 34,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.31109374999997,
+          "vy_px_s": 26.37750000000006,
+          "air_tick": 22,
+          "pre_gravity_vy_px_s": 5.354791666666728,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.31109374999997,
+          "slide_x_px": 134.99933333333334,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.4664474292661,
+          "vfx": null
+        },
+        {
+          "tick": 35,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.52109027777774,
+          "vy_px_s": 47.400208333333396,
+          "air_tick": 23,
+          "pre_gravity_vy_px_s": 26.37750000000006,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.52109027777774,
+          "slide_x_px": 141.13566666666665,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 142.6764439570439,
+          "vfx": null
+        },
+        {
+          "tick": 36,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 111.3807083333333,
+          "vy_px_s": 68.42291666666674,
+          "air_tick": 24,
+          "pre_gravity_vy_px_s": 47.400208333333396,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 111.3807083333333,
+          "slide_x_px": 147.272,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 141.53606201259947,
+          "vfx": null
+        },
+        {
+          "tick": 37,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 109.88994791666663,
+          "vy_px_s": 89.44562500000006,
+          "air_tick": 25,
+          "pre_gravity_vy_px_s": 68.42291666666674,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 109.88994791666663,
+          "slide_x_px": 153.40833333333333,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 140.04530159593278,
+          "vfx": null
+        },
+        {
+          "tick": 38,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 108.04880902777774,
+          "vy_px_s": 110.46833333333339,
+          "air_tick": 26,
+          "pre_gravity_vy_px_s": 89.44562500000006,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 108.04880902777774,
+          "slide_x_px": 159.54466666666667,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 128.14426317478842,
+          "vfx": null
+        },
+        {
+          "tick": 39,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 105.50691319444441,
+          "vy_px_s": 152.51375000000007,
+          "air_tick": 27,
+          "pre_gravity_vy_px_s": 110.46833333333339,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 105.50691319444441,
+          "slide_x_px": 165.681,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 125.60236734145509,
+          "vfx": null
+        },
+        {
+          "tick": 40,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 102.26426041666663,
+          "vy_px_s": 194.55916666666673,
+          "air_tick": 28,
+          "pre_gravity_vy_px_s": 152.51375000000007,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 102.26426041666663,
+          "slide_x_px": 171.81733333333335,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 122.35971456367731,
+          "vfx": null
+        },
+        {
+          "tick": 41,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 98.3208506944444,
+          "vy_px_s": 236.60458333333338,
+          "air_tick": 29,
+          "pre_gravity_vy_px_s": 194.55916666666673,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 98.3208506944444,
+          "slide_x_px": 177.95366666666666,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 118.41630484145509,
+          "vfx": null
+        },
+        {
+          "tick": 42,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 93.67668402777774,
+          "vy_px_s": 278.65000000000003,
+          "air_tick": 30,
+          "pre_gravity_vy_px_s": 236.60458333333338,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 93.67668402777774,
+          "slide_x_px": 184.09,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 113.77213817478842,
+          "vfx": null
+        },
+        {
+          "tick": 43,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 88.33176041666663,
+          "vy_px_s": 320.6954166666667,
+          "air_tick": 31,
+          "pre_gravity_vy_px_s": 278.65000000000003,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 88.33176041666663,
+          "slide_x_px": 190.22633333333334,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 108.42721456367731,
+          "vfx": null
+        },
+        {
+          "tick": 44,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 82.28607986111108,
+          "vy_px_s": 362.74083333333334,
+          "air_tick": 32,
+          "pre_gravity_vy_px_s": 320.6954166666667,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 82.28607986111108,
+          "slide_x_px": 196.36266666666668,
+          "pose_lift_px": 12.0,
+          "render_height_px": 94.28607986111108,
+          "vfx": null
+        },
+        {
+          "tick": 45,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 75.53964236111108,
+          "vy_px_s": 404.78625,
+          "air_tick": 33,
+          "pre_gravity_vy_px_s": 362.74083333333334,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 75.53964236111108,
+          "slide_x_px": 202.499,
+          "pose_lift_px": 12.0,
+          "render_height_px": 87.53964236111108,
+          "vfx": null
+        },
+        {
+          "tick": 46,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 68.09244791666663,
+          "vy_px_s": 446.83166666666665,
+          "air_tick": 34,
+          "pre_gravity_vy_px_s": 404.78625,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 68.09244791666663,
+          "slide_x_px": 208.63533333333334,
+          "pose_lift_px": 12.0,
+          "render_height_px": 80.09244791666663,
+          "vfx": null
+        },
+        {
+          "tick": 47,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 59.944496527777744,
+          "vy_px_s": 488.8770833333333,
+          "air_tick": 35,
+          "pre_gravity_vy_px_s": 446.83166666666665,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 59.944496527777744,
+          "slide_x_px": 214.77166666666668,
+          "pose_lift_px": 12.0,
+          "render_height_px": 71.94449652777774,
+          "vfx": null
+        },
+        {
+          "tick": 48,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 51.09578819444441,
+          "vy_px_s": 530.9225,
+          "air_tick": 36,
+          "pre_gravity_vy_px_s": 488.8770833333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 51.09578819444441,
+          "slide_x_px": 220.908,
+          "pose_lift_px": 12.0,
+          "render_height_px": 63.09578819444441,
+          "vfx": null
+        },
+        {
+          "tick": 49,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 41.54632291666663,
+          "vy_px_s": 572.9679166666667,
+          "air_tick": 37,
+          "pre_gravity_vy_px_s": 530.9225,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 41.54632291666663,
+          "slide_x_px": 227.04433333333333,
+          "pose_lift_px": 12.0,
+          "render_height_px": 53.54632291666663,
+          "vfx": null
+        },
+        {
+          "tick": 50,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 31.29610069444441,
+          "vy_px_s": 615.0133333333334,
+          "air_tick": 38,
+          "pre_gravity_vy_px_s": 572.9679166666667,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 31.29610069444441,
+          "slide_x_px": 233.18066666666667,
+          "pose_lift_px": 12.0,
+          "render_height_px": 43.296100694444405,
+          "vfx": null
+        },
+        {
+          "tick": 51,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 20.345121527777742,
+          "vy_px_s": 657.0587500000001,
+          "air_tick": 39,
+          "pre_gravity_vy_px_s": 615.0133333333334,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 20.345121527777742,
+          "slide_x_px": 239.317,
+          "pose_lift_px": 12.0,
+          "render_height_px": 32.34512152777774,
+          "vfx": null
+        },
+        {
+          "tick": 52,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 8.693385416666628,
+          "vy_px_s": 699.1041666666669,
+          "air_tick": 40,
+          "pre_gravity_vy_px_s": 657.0587500000001,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 8.693385416666628,
+          "slide_x_px": 245.45333333333335,
+          "pose_lift_px": 12.0,
+          "render_height_px": 20.69338541666663,
+          "vfx": null
+        },
+        {
+          "tick": 53,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "impact_vy_px_s": 741.1495833333336,
+          "air_tick": 41,
+          "pre_gravity_vy_px_s": 699.1041666666669,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": -3.6591076388889316,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 54,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 55,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 56,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 57,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 58,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 59,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 60,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 61,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 62,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 63,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 64,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 65,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 66,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 67,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 68,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 69,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        }
+      ],
+      "segments": [
+        {
+          "segment": "idle",
+          "ticks": 12,
+          "first_tick": 1,
+          "last_tick": 12
+        },
+        {
+          "segment": "jump_takeoff",
+          "ticks": 5,
+          "first_tick": 13,
+          "last_tick": 17
+        },
+        {
+          "segment": "jump_rise",
+          "ticks": 10,
+          "first_tick": 18,
+          "last_tick": 27
+        },
+        {
+          "segment": "jump_apex",
+          "ticks": 10,
+          "first_tick": 28,
+          "last_tick": 37
+        },
+        {
+          "segment": "jump_fall",
+          "ticks": 15,
+          "first_tick": 38,
+          "last_tick": 52
+        },
+        {
+          "segment": "jump_land",
+          "ticks": 5,
+          "first_tick": 53,
+          "last_tick": 57
+        },
+        {
+          "segment": "idle",
+          "ticks": 12,
+          "first_tick": 58,
+          "last_tick": 69
+        }
+      ],
+      "segment_totals": {
+        "jump_takeoff": 5,
+        "jump_rise": 10,
+        "jump_apex": 10,
+        "jump_fall": 15,
+        "jump_fall_long": 0,
+        "jump_land": 5,
+        "double_jump": 0,
+        "double_jump_rise": 0,
+        "double_jump_apex": 0
+      },
+      "sequence": [
+        {
+          "id": "idle0",
+          "ticks": 12,
+          "first_tick": 1,
+          "last_tick": 12
+        },
+        {
+          "id": "j1",
+          "ticks": 2,
+          "first_tick": 13,
+          "last_tick": 14
+        },
+        {
+          "id": "L1",
+          "ticks": 3,
+          "first_tick": 15,
+          "last_tick": 17
+        },
+        {
+          "id": "L2",
+          "ticks": 10,
+          "first_tick": 18,
+          "last_tick": 27
+        },
+        {
+          "id": "L3",
+          "ticks": 10,
+          "first_tick": 28,
+          "last_tick": 37
+        },
+        {
+          "id": "L4",
+          "ticks": 6,
+          "first_tick": 38,
+          "last_tick": 43
+        },
+        {
+          "id": "L5",
+          "ticks": 9,
+          "first_tick": 44,
+          "last_tick": 52
+        },
+        {
+          "id": "j6",
+          "ticks": 5,
+          "first_tick": 53,
+          "last_tick": 57
+        },
+        {
+          "id": "idle0",
+          "ticks": 12,
+          "first_tick": 58,
+          "last_tick": 69
+        }
+      ],
+      "contact_air_tick": 41,
+      "positive_height_ticks": 40,
+      "maximum_height_px": 113.83996527777775,
+      "double_trigger_after_air_tick": null,
+      "horizontal_speed_px_s": 368.18,
+      "grounded_anticipation_ticks": 0,
+      "canvas_art_size": [
+        720,
+        360
+      ],
+      "output_size_px": [
+        1440,
+        720
+      ],
+      "files": [
+        {
+          "file": "run_jump.gif",
+          "duration_ms": 1150,
+          "stored_frames": 43,
+          "tick_count": 69,
+          "speed_divisor": 1
+        }
+      ]
+    },
+    "double_jump": {
+      "ticks": [
+        {
+          "tick": 1,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 2,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 3,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 4,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 5,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 6,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 7,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 8,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 9,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 10,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 11,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 12,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 0.0,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 13,
+          "id": "j1",
+          "segment": "jump_takeoff",
+          "height_px": 12.174000000000001,
+          "vy_px_s": -730.44,
+          "air_tick": 1,
+          "pre_gravity_vy_px_s": -730.44,
+          "gravity_scale": 0.0,
+          "impulse": "jump",
+          "integrated_height_px": 12.174000000000001,
+          "slide_x_px": 6.136333333333334,
+          "pose_lift_px": 0.0,
+          "render_height_px": 12.174000000000001,
+          "vfx": null
+        },
+        {
+          "tick": 14,
+          "id": "j1",
+          "segment": "jump_takeoff",
+          "height_px": 23.647243055555556,
+          "vy_px_s": -688.3945833333333,
+          "air_tick": 2,
+          "pre_gravity_vy_px_s": -730.44,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 23.647243055555556,
+          "slide_x_px": 12.272666666666668,
+          "pose_lift_px": 0.0,
+          "render_height_px": 23.647243055555556,
+          "vfx": null
+        },
+        {
+          "tick": 15,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 34.41972916666667,
+          "vy_px_s": -646.3491666666666,
+          "air_tick": 3,
+          "pre_gravity_vy_px_s": -688.3945833333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 34.41972916666667,
+          "slide_x_px": 18.409,
+          "pose_lift_px": 0.0,
+          "render_height_px": 34.41972916666667,
+          "vfx": null
+        },
+        {
+          "tick": 16,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 44.491458333333334,
+          "vy_px_s": -604.3037499999999,
+          "air_tick": 4,
+          "pre_gravity_vy_px_s": -646.3491666666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 44.491458333333334,
+          "slide_x_px": 24.545333333333335,
+          "pose_lift_px": 0.0,
+          "render_height_px": 44.491458333333334,
+          "vfx": null
+        },
+        {
+          "tick": 17,
+          "id": "L1",
+          "segment": "jump_takeoff",
+          "height_px": 53.862430555555555,
+          "vy_px_s": -562.2583333333332,
+          "air_tick": 5,
+          "pre_gravity_vy_px_s": -604.3037499999999,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 53.862430555555555,
+          "slide_x_px": 30.68166666666667,
+          "pose_lift_px": 0.0,
+          "render_height_px": 53.862430555555555,
+          "vfx": null
+        },
+        {
+          "tick": 18,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 62.53264583333333,
+          "vy_px_s": -520.2129166666665,
+          "air_tick": 6,
+          "pre_gravity_vy_px_s": -562.2583333333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 62.53264583333333,
+          "slide_x_px": 36.818,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 80.42873390069731,
+          "vfx": null
+        },
+        {
+          "tick": 19,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 70.50210416666667,
+          "vy_px_s": -478.16749999999985,
+          "air_tick": 7,
+          "pre_gravity_vy_px_s": -520.2129166666665,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 70.50210416666667,
+          "slide_x_px": 42.95433333333334,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 88.39819223403065,
+          "vfx": null
+        },
+        {
+          "tick": 20,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 77.77080555555555,
+          "vy_px_s": -436.1220833333332,
+          "air_tick": 8,
+          "pre_gravity_vy_px_s": -478.16749999999985,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 77.77080555555555,
+          "slide_x_px": 49.09066666666667,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 95.66689362291953,
+          "vfx": null
+        },
+        {
+          "tick": 21,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 84.33874999999999,
+          "vy_px_s": -394.07666666666654,
+          "air_tick": 9,
+          "pre_gravity_vy_px_s": -436.1220833333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 84.33874999999999,
+          "slide_x_px": 55.227,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 102.23483806736397,
+          "vfx": null
+        },
+        {
+          "tick": 22,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 90.20593749999999,
+          "vy_px_s": -352.0312499999999,
+          "air_tick": 10,
+          "pre_gravity_vy_px_s": -394.07666666666654,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 90.20593749999999,
+          "slide_x_px": 61.36333333333334,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 108.10202556736397,
+          "vfx": null
+        },
+        {
+          "tick": 23,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 95.37236805555554,
+          "vy_px_s": -309.98583333333323,
+          "air_tick": 11,
+          "pre_gravity_vy_px_s": -352.0312499999999,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 95.37236805555554,
+          "slide_x_px": 67.49966666666667,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 113.26845612291952,
+          "vfx": null
+        },
+        {
+          "tick": 24,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 99.83804166666665,
+          "vy_px_s": -267.9404166666666,
+          "air_tick": 12,
+          "pre_gravity_vy_px_s": -309.98583333333323,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 99.83804166666665,
+          "slide_x_px": 73.636,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 117.73412973403063,
+          "vfx": null
+        },
+        {
+          "tick": 25,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 103.60295833333332,
+          "vy_px_s": -225.89499999999992,
+          "air_tick": 13,
+          "pre_gravity_vy_px_s": -267.9404166666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 103.60295833333332,
+          "slide_x_px": 79.77233333333334,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 121.4990464006973,
+          "vfx": null
+        },
+        {
+          "tick": 26,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 106.66711805555553,
+          "vy_px_s": -183.84958333333327,
+          "air_tick": 14,
+          "pre_gravity_vy_px_s": -225.89499999999992,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 106.66711805555553,
+          "slide_x_px": 85.90866666666668,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 124.56320612291951,
+          "vfx": null
+        },
+        {
+          "tick": 27,
+          "id": "L2",
+          "segment": "jump_rise",
+          "height_px": 109.03052083333331,
+          "vy_px_s": -141.80416666666662,
+          "air_tick": 15,
+          "pre_gravity_vy_px_s": -183.84958333333327,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 109.03052083333331,
+          "slide_x_px": 92.045,
+          "pose_lift_px": 17.896088067363976,
+          "render_height_px": 126.92660890069729,
+          "vfx": null
+        },
+        {
+          "tick": 28,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 110.69316666666664,
+          "vy_px_s": -99.75874999999995,
+          "air_tick": 16,
+          "pre_gravity_vy_px_s": -141.80416666666662,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 110.69316666666664,
+          "slide_x_px": 98.18133333333334,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 140.8485203459328,
+          "vfx": null
+        },
+        {
+          "tick": 29,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.00543402777775,
+          "vy_px_s": -78.73604166666661,
+          "air_tick": 17,
+          "pre_gravity_vy_px_s": -99.75874999999995,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.00543402777775,
+          "slide_x_px": 104.31766666666667,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 142.1607877070439,
+          "vfx": null
+        },
+        {
+          "tick": 30,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 112.96732291666665,
+          "vy_px_s": -57.713333333333274,
+          "air_tick": 18,
+          "pre_gravity_vy_px_s": -78.73604166666661,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 112.96732291666665,
+          "slide_x_px": 110.454,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.1226765959328,
+          "vfx": null
+        },
+        {
+          "tick": 31,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.57883333333331,
+          "vy_px_s": -36.69062499999994,
+          "air_tick": 19,
+          "pre_gravity_vy_px_s": -57.713333333333274,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.57883333333331,
+          "slide_x_px": 116.59033333333333,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.73418701259948,
+          "vfx": null
+        },
+        {
+          "tick": 32,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.83996527777775,
+          "vy_px_s": -15.667916666666606,
+          "air_tick": 20,
+          "pre_gravity_vy_px_s": -36.69062499999994,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.83996527777775,
+          "slide_x_px": 122.72666666666667,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.9953189570439,
+          "vfx": null
+        },
+        {
+          "tick": 33,
+          "id": "L3",
+          "segment": "jump_apex",
+          "height_px": 113.75071874999998,
+          "vy_px_s": 5.354791666666728,
+          "air_tick": 21,
+          "pre_gravity_vy_px_s": -15.667916666666606,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 113.75071874999998,
+          "slide_x_px": 128.863,
+          "pose_lift_px": 30.155353679266156,
+          "render_height_px": 143.90607242926615,
+          "vfx": null
+        },
+        {
+          "tick": 34,
+          "id": "D1",
+          "segment": "double_jump",
+          "height_px": 122.9751284722222,
+          "vy_px_s": -553.4645833333333,
+          "air_tick": 22,
+          "pre_gravity_vy_px_s": -595.51,
+          "gravity_scale": 1.0,
+          "impulse": "double_jump",
+          "integrated_height_px": 122.9751284722222,
+          "double_jump_tick": 1,
+          "slide_x_px": 134.99933333333334,
+          "pose_lift_px": 26.738963634353,
+          "render_height_px": 149.7140921065752,
+          "vfx": null
+        },
+        {
+          "tick": 35,
+          "id": "D1",
+          "segment": "double_jump",
+          "height_px": 131.49878124999998,
+          "vy_px_s": -511.4191666666666,
+          "air_tick": 23,
+          "pre_gravity_vy_px_s": -553.4645833333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 131.49878124999998,
+          "double_jump_tick": 2,
+          "slide_x_px": 141.13566666666665,
+          "pose_lift_px": 26.738963634353,
+          "render_height_px": 158.237744884353,
+          "vfx": null
+        },
+        {
+          "tick": 36,
+          "id": "D2",
+          "segment": "double_jump",
+          "height_px": 139.3216770833333,
+          "vy_px_s": -469.37375,
+          "air_tick": 24,
+          "pre_gravity_vy_px_s": -511.4191666666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 139.3216770833333,
+          "double_jump_tick": 3,
+          "slide_x_px": 147.272,
+          "pose_lift_px": 0.8361293188695242,
+          "render_height_px": 140.15780640220282,
+          "vfx": {
+            "frame_index": 0,
+            "age_ticks": 0,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 37,
+          "id": "D2",
+          "segment": "double_jump",
+          "height_px": 146.44381597222218,
+          "vy_px_s": -427.3283333333333,
+          "air_tick": 25,
+          "pre_gravity_vy_px_s": -469.37375,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 146.44381597222218,
+          "double_jump_tick": 4,
+          "slide_x_px": 153.40833333333333,
+          "pose_lift_px": 0.8361293188695242,
+          "render_height_px": 147.2799452910917,
+          "vfx": {
+            "frame_index": 0,
+            "age_ticks": 1,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 38,
+          "id": "D2",
+          "segment": "double_jump",
+          "height_px": 152.86519791666663,
+          "vy_px_s": -385.28291666666667,
+          "air_tick": 26,
+          "pre_gravity_vy_px_s": -427.3283333333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 152.86519791666663,
+          "double_jump_tick": 5,
+          "slide_x_px": 159.54466666666667,
+          "pose_lift_px": 0.8361293188695242,
+          "render_height_px": 153.70132723553616,
+          "vfx": {
+            "frame_index": 0,
+            "age_ticks": 2,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 39,
+          "id": "D3",
+          "segment": "double_jump",
+          "height_px": 158.58582291666664,
+          "vy_px_s": -343.2375,
+          "air_tick": 27,
+          "pre_gravity_vy_px_s": -385.28291666666667,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 158.58582291666664,
+          "double_jump_tick": 6,
+          "slide_x_px": 165.681,
+          "pose_lift_px": 4.665036385718324,
+          "render_height_px": 163.25085930238498,
+          "vfx": {
+            "frame_index": 1,
+            "age_ticks": 3,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 40,
+          "id": "D3",
+          "segment": "double_jump",
+          "height_px": 163.6056909722222,
+          "vy_px_s": -301.19208333333336,
+          "air_tick": 28,
+          "pre_gravity_vy_px_s": -343.2375,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 163.6056909722222,
+          "double_jump_tick": 7,
+          "slide_x_px": 171.81733333333335,
+          "pose_lift_px": 4.665036385718324,
+          "render_height_px": 168.27072735794053,
+          "vfx": {
+            "frame_index": 1,
+            "age_ticks": 4,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 41,
+          "id": "D3",
+          "segment": "double_jump",
+          "height_px": 167.9248020833333,
+          "vy_px_s": -259.1466666666667,
+          "air_tick": 29,
+          "pre_gravity_vy_px_s": -301.19208333333336,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 167.9248020833333,
+          "double_jump_tick": 8,
+          "slide_x_px": 177.95366666666666,
+          "pose_lift_px": 4.665036385718324,
+          "render_height_px": 172.58983846905164,
+          "vfx": {
+            "frame_index": 1,
+            "age_ticks": 5,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 42,
+          "id": "D4",
+          "segment": "double_jump",
+          "height_px": 171.54315624999998,
+          "vy_px_s": -217.10125000000005,
+          "air_tick": 30,
+          "pre_gravity_vy_px_s": -259.1466666666667,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 171.54315624999998,
+          "double_jump_tick": 9,
+          "slide_x_px": 184.09,
+          "pose_lift_px": 17.050119654467125,
+          "render_height_px": 188.5932759044671,
+          "vfx": {
+            "frame_index": 2,
+            "age_ticks": 6,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 43,
+          "id": "D4",
+          "segment": "double_jump",
+          "height_px": 174.4607534722222,
+          "vy_px_s": -175.0558333333334,
+          "air_tick": 31,
+          "pre_gravity_vy_px_s": -217.10125000000005,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 174.4607534722222,
+          "double_jump_tick": 10,
+          "slide_x_px": 190.22633333333334,
+          "pose_lift_px": 17.050119654467125,
+          "render_height_px": 191.51087312668932,
+          "vfx": {
+            "frame_index": 2,
+            "age_ticks": 7,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 44,
+          "id": "D5",
+          "segment": "double_jump",
+          "height_px": 176.67759374999997,
+          "vy_px_s": -133.01041666666674,
+          "air_tick": 32,
+          "pre_gravity_vy_px_s": -175.0558333333334,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 176.67759374999997,
+          "double_jump_tick": 11,
+          "slide_x_px": 196.36266666666668,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 207.26006208447848,
+          "vfx": {
+            "frame_index": 2,
+            "age_ticks": 8,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 45,
+          "id": "D5",
+          "segment": "double_jump",
+          "height_px": 178.1936770833333,
+          "vy_px_s": -90.96500000000007,
+          "air_tick": 33,
+          "pre_gravity_vy_px_s": -133.01041666666674,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 178.1936770833333,
+          "double_jump_tick": 12,
+          "slide_x_px": 202.499,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 208.77614541781185,
+          "vfx": {
+            "frame_index": 3,
+            "age_ticks": 9,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 46,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 179.35938194444444,
+          "vy_px_s": -69.94229166666673,
+          "air_tick": 34,
+          "pre_gravity_vy_px_s": -90.96500000000007,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 179.35938194444444,
+          "slide_x_px": 208.63533333333334,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 209.94185027892297,
+          "vfx": {
+            "frame_index": 3,
+            "age_ticks": 10,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 47,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 180.1747083333333,
+          "vy_px_s": -48.9195833333334,
+          "air_tick": 35,
+          "pre_gravity_vy_px_s": -69.94229166666673,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 180.1747083333333,
+          "slide_x_px": 214.77166666666668,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 210.75717666781185,
+          "vfx": {
+            "frame_index": 3,
+            "age_ticks": 11,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 48,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 180.63965624999997,
+          "vy_px_s": -27.896875000000065,
+          "air_tick": 36,
+          "pre_gravity_vy_px_s": -48.9195833333334,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 180.63965624999997,
+          "slide_x_px": 220.908,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 211.22212458447848,
+          "vfx": {
+            "frame_index": 4,
+            "age_ticks": 12,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 49,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 180.75422569444441,
+          "vy_px_s": -6.874166666666731,
+          "air_tick": 37,
+          "pre_gravity_vy_px_s": -27.896875000000065,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 180.75422569444441,
+          "slide_x_px": 227.04433333333333,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 211.33669402892292,
+          "vfx": {
+            "frame_index": 4,
+            "age_ticks": 13,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 50,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 180.51841666666664,
+          "vy_px_s": 14.148541666666603,
+          "air_tick": 38,
+          "pre_gravity_vy_px_s": -6.874166666666731,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 180.51841666666664,
+          "slide_x_px": 233.18066666666667,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 211.10088500114517,
+          "vfx": {
+            "frame_index": 4,
+            "age_ticks": 14,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 51,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 179.93222916666664,
+          "vy_px_s": 35.17124999999994,
+          "air_tick": 39,
+          "pre_gravity_vy_px_s": 14.148541666666603,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 179.93222916666664,
+          "slide_x_px": 239.317,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 210.51469750114518,
+          "vfx": {
+            "frame_index": 5,
+            "age_ticks": 15,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 52,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 178.99566319444443,
+          "vy_px_s": 56.19395833333327,
+          "air_tick": 40,
+          "pre_gravity_vy_px_s": 35.17124999999994,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 178.99566319444443,
+          "slide_x_px": 245.45333333333335,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 209.57813152892294,
+          "vfx": {
+            "frame_index": 5,
+            "age_ticks": 16,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 53,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 177.70871875,
+          "vy_px_s": 77.21666666666661,
+          "air_tick": 41,
+          "pre_gravity_vy_px_s": 56.19395833333327,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 177.70871875,
+          "slide_x_px": 251.5896666666667,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 208.2911870844785,
+          "vfx": {
+            "frame_index": 5,
+            "age_ticks": 17,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 54,
+          "id": "D5",
+          "segment": "double_jump_apex",
+          "height_px": 176.07139583333333,
+          "vy_px_s": 98.23937499999994,
+          "air_tick": 42,
+          "pre_gravity_vy_px_s": 77.21666666666661,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 176.07139583333333,
+          "slide_x_px": 257.726,
+          "pose_lift_px": 30.58246833447852,
+          "render_height_px": 206.65386416781183,
+          "vfx": {
+            "frame_index": 6,
+            "age_ticks": 18,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 55,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 174.08369444444443,
+          "vy_px_s": 119.26208333333327,
+          "air_tick": 43,
+          "pre_gravity_vy_px_s": 98.23937499999994,
+          "gravity_scale": 0.5,
+          "impulse": null,
+          "integrated_height_px": 174.08369444444443,
+          "slide_x_px": 263.8623333333333,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 194.17914859145512,
+          "vfx": {
+            "frame_index": 6,
+            "age_ticks": 19,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 56,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 171.3952361111111,
+          "vy_px_s": 161.30749999999995,
+          "air_tick": 44,
+          "pre_gravity_vy_px_s": 119.26208333333327,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 171.3952361111111,
+          "slide_x_px": 269.9986666666667,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 191.4906902581218,
+          "vfx": {
+            "frame_index": 6,
+            "age_ticks": 20,
+            "world_position_px": [
+              306.5,
+              190
+            ],
+            "render_top_left_px": [
+              246,
+              182
+            ],
+            "spawn_clip_tick": 36
+          }
+        },
+        {
+          "tick": 57,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 168.00602083333334,
+          "vy_px_s": 203.3529166666666,
+          "air_tick": 45,
+          "pre_gravity_vy_px_s": 161.30749999999995,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 168.00602083333334,
+          "slide_x_px": 276.135,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 188.10147498034402,
+          "vfx": null
+        },
+        {
+          "tick": 58,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 163.9160486111111,
+          "vy_px_s": 245.39833333333326,
+          "air_tick": 46,
+          "pre_gravity_vy_px_s": 203.3529166666666,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 163.9160486111111,
+          "slide_x_px": 282.2713333333333,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 184.0115027581218,
+          "vfx": null
+        },
+        {
+          "tick": 59,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 159.12531944444444,
+          "vy_px_s": 287.4437499999999,
+          "air_tick": 47,
+          "pre_gravity_vy_px_s": 245.39833333333326,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 159.12531944444444,
+          "slide_x_px": 288.40766666666667,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 179.22077359145513,
+          "vfx": null
+        },
+        {
+          "tick": 60,
+          "id": "L4",
+          "segment": "jump_fall",
+          "height_px": 153.63383333333334,
+          "vy_px_s": 329.48916666666656,
+          "air_tick": 48,
+          "pre_gravity_vy_px_s": 287.4437499999999,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 153.63383333333334,
+          "slide_x_px": 294.544,
+          "pose_lift_px": 20.095454147010685,
+          "render_height_px": 173.72928748034403,
+          "vfx": null
+        },
+        {
+          "tick": 61,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 147.44159027777778,
+          "vy_px_s": 371.5345833333332,
+          "air_tick": 49,
+          "pre_gravity_vy_px_s": 329.48916666666656,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 147.44159027777778,
+          "slide_x_px": 300.68033333333335,
+          "pose_lift_px": 12.0,
+          "render_height_px": 159.44159027777778,
+          "vfx": null
+        },
+        {
+          "tick": 62,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 140.54859027777778,
+          "vy_px_s": 413.57999999999987,
+          "air_tick": 50,
+          "pre_gravity_vy_px_s": 371.5345833333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 140.54859027777778,
+          "slide_x_px": 306.81666666666666,
+          "pose_lift_px": 12.0,
+          "render_height_px": 152.54859027777778,
+          "vfx": null
+        },
+        {
+          "tick": 63,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 132.95483333333334,
+          "vy_px_s": 455.6254166666665,
+          "air_tick": 51,
+          "pre_gravity_vy_px_s": 413.57999999999987,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 132.95483333333334,
+          "slide_x_px": 312.95300000000003,
+          "pose_lift_px": 12.0,
+          "render_height_px": 144.95483333333334,
+          "vfx": null
+        },
+        {
+          "tick": 64,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 124.66031944444445,
+          "vy_px_s": 497.6708333333332,
+          "air_tick": 52,
+          "pre_gravity_vy_px_s": 455.6254166666665,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 124.66031944444445,
+          "slide_x_px": 319.08933333333334,
+          "pose_lift_px": 12.0,
+          "render_height_px": 136.66031944444444,
+          "vfx": null
+        },
+        {
+          "tick": 65,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 115.66504861111112,
+          "vy_px_s": 539.7162499999998,
+          "air_tick": 53,
+          "pre_gravity_vy_px_s": 497.6708333333332,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 115.66504861111112,
+          "slide_x_px": 325.22566666666665,
+          "pose_lift_px": 12.0,
+          "render_height_px": 127.66504861111112,
+          "vfx": null
+        },
+        {
+          "tick": 66,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 105.96902083333335,
+          "vy_px_s": 581.7616666666665,
+          "air_tick": 54,
+          "pre_gravity_vy_px_s": 539.7162499999998,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 105.96902083333335,
+          "slide_x_px": 331.362,
+          "pose_lift_px": 12.0,
+          "render_height_px": 117.96902083333335,
+          "vfx": null
+        },
+        {
+          "tick": 67,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 95.57223611111112,
+          "vy_px_s": 623.8070833333333,
+          "air_tick": 55,
+          "pre_gravity_vy_px_s": 581.7616666666665,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 95.57223611111112,
+          "slide_x_px": 337.49833333333333,
+          "pose_lift_px": 12.0,
+          "render_height_px": 107.57223611111112,
+          "vfx": null
+        },
+        {
+          "tick": 68,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 84.47469444444445,
+          "vy_px_s": 665.8525,
+          "air_tick": 56,
+          "pre_gravity_vy_px_s": 623.8070833333333,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 84.47469444444445,
+          "slide_x_px": 343.6346666666667,
+          "pose_lift_px": 12.0,
+          "render_height_px": 96.47469444444445,
+          "vfx": null
+        },
+        {
+          "tick": 69,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 72.67639583333334,
+          "vy_px_s": 707.8979166666667,
+          "air_tick": 57,
+          "pre_gravity_vy_px_s": 665.8525,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 72.67639583333334,
+          "slide_x_px": 349.771,
+          "pose_lift_px": 12.0,
+          "render_height_px": 84.67639583333334,
+          "vfx": null
+        },
+        {
+          "tick": 70,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 60.17734027777779,
+          "vy_px_s": 749.9433333333334,
+          "air_tick": 58,
+          "pre_gravity_vy_px_s": 707.8979166666667,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 60.17734027777779,
+          "slide_x_px": 355.9073333333333,
+          "pose_lift_px": 12.0,
+          "render_height_px": 72.17734027777779,
+          "vfx": null
+        },
+        {
+          "tick": 71,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 46.97752777777779,
+          "vy_px_s": 791.9887500000001,
+          "air_tick": 59,
+          "pre_gravity_vy_px_s": 749.9433333333334,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 46.97752777777779,
+          "slide_x_px": 362.04366666666664,
+          "pose_lift_px": 12.0,
+          "render_height_px": 58.97752777777779,
+          "vfx": null
+        },
+        {
+          "tick": 72,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 33.07695833333334,
+          "vy_px_s": 834.0341666666668,
+          "air_tick": 60,
+          "pre_gravity_vy_px_s": 791.9887500000001,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 33.07695833333334,
+          "slide_x_px": 368.18,
+          "pose_lift_px": 12.0,
+          "render_height_px": 45.07695833333334,
+          "vfx": null
+        },
+        {
+          "tick": 73,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 18.475631944444444,
+          "vy_px_s": 876.0795833333335,
+          "air_tick": 61,
+          "pre_gravity_vy_px_s": 834.0341666666668,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 18.475631944444444,
+          "slide_x_px": 374.3163333333333,
+          "pose_lift_px": 12.0,
+          "render_height_px": 30.475631944444444,
+          "vfx": null
+        },
+        {
+          "tick": 74,
+          "id": "L5",
+          "segment": "jump_fall",
+          "height_px": 3.173548611111107,
+          "vy_px_s": 918.1250000000002,
+          "air_tick": 62,
+          "pre_gravity_vy_px_s": 876.0795833333335,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": 3.173548611111107,
+          "slide_x_px": 380.4526666666667,
+          "pose_lift_px": 12.0,
+          "render_height_px": 15.173548611111107,
+          "vfx": null
+        },
+        {
+          "tick": 75,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "impact_vy_px_s": 960.1704166666669,
+          "air_tick": 63,
+          "pre_gravity_vy_px_s": 918.1250000000002,
+          "gravity_scale": 1.0,
+          "impulse": null,
+          "integrated_height_px": -12.829291666666675,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 76,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 77,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 78,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 79,
+          "id": "j6",
+          "segment": "jump_land",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 80,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 81,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 82,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 83,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 84,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 85,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 86,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 87,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 88,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 89,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 90,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        },
+        {
+          "tick": 91,
+          "id": "idle0",
+          "segment": "idle",
+          "height_px": 0.0,
+          "vy_px_s": 0.0,
+          "slide_x_px": 386.589,
+          "pose_lift_px": 0.0,
+          "render_height_px": 0.0,
+          "vfx": null
+        }
+      ],
+      "segments": [
+        {
+          "segment": "idle",
+          "ticks": 12,
+          "first_tick": 1,
+          "last_tick": 12
+        },
+        {
+          "segment": "jump_takeoff",
+          "ticks": 5,
+          "first_tick": 13,
+          "last_tick": 17
+        },
+        {
+          "segment": "jump_rise",
+          "ticks": 10,
+          "first_tick": 18,
+          "last_tick": 27
+        },
+        {
+          "segment": "jump_apex",
+          "ticks": 6,
+          "first_tick": 28,
+          "last_tick": 33
+        },
+        {
+          "segment": "double_jump",
+          "ticks": 12,
+          "first_tick": 34,
+          "last_tick": 45
+        },
+        {
+          "segment": "double_jump_apex",
+          "ticks": 9,
+          "first_tick": 46,
+          "last_tick": 54
+        },
+        {
+          "segment": "jump_fall",
+          "ticks": 20,
+          "first_tick": 55,
+          "last_tick": 74
+        },
+        {
+          "segment": "jump_land",
+          "ticks": 5,
+          "first_tick": 75,
+          "last_tick": 79
+        },
+        {
+          "segment": "idle",
+          "ticks": 12,
+          "first_tick": 80,
+          "last_tick": 91
+        }
+      ],
+      "segment_totals": {
+        "jump_takeoff": 5,
+        "jump_rise": 10,
+        "jump_apex": 6,
+        "jump_fall": 20,
+        "jump_fall_long": 0,
+        "jump_land": 5,
+        "double_jump": 12,
+        "double_jump_rise": 0,
+        "double_jump_apex": 9
+      },
+      "sequence": [
+        {
+          "id": "idle0",
+          "ticks": 12,
+          "first_tick": 1,
+          "last_tick": 12
+        },
+        {
+          "id": "j1",
+          "ticks": 2,
+          "first_tick": 13,
+          "last_tick": 14
+        },
+        {
+          "id": "L1",
+          "ticks": 3,
+          "first_tick": 15,
+          "last_tick": 17
+        },
+        {
+          "id": "L2",
+          "ticks": 10,
+          "first_tick": 18,
+          "last_tick": 27
+        },
+        {
+          "id": "L3",
+          "ticks": 6,
+          "first_tick": 28,
+          "last_tick": 33
+        },
+        {
+          "id": "D1",
+          "ticks": 2,
+          "first_tick": 34,
+          "last_tick": 35
+        },
+        {
+          "id": "D2",
+          "ticks": 3,
+          "first_tick": 36,
+          "last_tick": 38
+        },
+        {
+          "id": "D3",
+          "ticks": 3,
+          "first_tick": 39,
+          "last_tick": 41
+        },
+        {
+          "id": "D4",
+          "ticks": 2,
+          "first_tick": 42,
+          "last_tick": 43
+        },
+        {
+          "id": "D5",
+          "ticks": 11,
+          "first_tick": 44,
+          "last_tick": 54
+        },
+        {
+          "id": "L4",
+          "ticks": 6,
+          "first_tick": 55,
+          "last_tick": 60
+        },
+        {
+          "id": "L5",
+          "ticks": 14,
+          "first_tick": 61,
+          "last_tick": 74
+        },
+        {
+          "id": "j6",
+          "ticks": 5,
+          "first_tick": 75,
+          "last_tick": 79
+        },
+        {
+          "id": "idle0",
+          "ticks": 12,
+          "first_tick": 80,
+          "last_tick": 91
+        }
+      ],
+      "contact_air_tick": 63,
+      "positive_height_ticks": 62,
+      "maximum_height_px": 180.75422569444441,
+      "double_trigger_after_air_tick": 21,
+      "horizontal_speed_px_s": 368.18,
+      "grounded_anticipation_ticks": 0,
+      "canvas_art_size": [
+        720,
+        360
+      ],
+      "output_size_px": [
+        1440,
+        720
+      ],
+      "files": [
+        {
+          "file": "double_jump.gif",
+          "duration_ms": 1520,
+          "stored_frames": 65,
+          "tick_count": 91,
+          "speed_divisor": 1
+        },
+        {
+          "file": "double_jump_slow4.gif",
+          "duration_ms": 6080,
+          "stored_frames": 91,
+          "tick_count": 91,
+          "speed_divisor": 4
+        }
+      ]
+    }
+  },
+  "review_notes": {},
+  "weapon_acceptance_failures": [],
+  "rendering": "Root ground y=330 art px; fixed ground line y=331. Sprite top-left (60+round(slide_x_px),172-round(height_px+pose_lift_px)); initial pivot x=160. Stand canvas 320x360 art px with x=0; run/double canvas 720x360, fixed camera. Output nearest-neighbor 2x. Exact fix4 j1/L1-L5/j6 and D1-D5 timing; no lift easing. Slow GIFs label every tick and pose; GIF centisecond rounding and exact pixel decode validated.",
+  "vfx": {
+    "manifest": {
+      "file": "vfx_elias_double_jump_air.png",
+      "frame_size": [
+        120,
+        60
+      ],
+      "frame_ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "pivot": [
+        60,
+        8
+      ],
+      "pivot_meaning": "foot-origin",
+      "spawn_pose": "D2",
+      "spawn_tick": 0,
+      "world_locked": true,
+      "checks": {
+        "opaque_pixels": [
+          235,
+          402,
+          386,
+          191,
+          109,
+          45,
+          0
+        ],
+        "bounds": [
+          [
+            37,
+            9,
+            83,
+            29
+          ],
+          [
+            16,
+            11,
+            101,
+            46
+          ],
+          [
+            10,
+            13,
+            108,
+            52
+          ],
+          [
+            10,
+            15,
+            106,
+            53
+          ],
+          [
+            12,
+            16,
+            108,
+            53
+          ],
+          [
+            14,
+            21,
+            106,
+            54
+          ],
+          null
+        ],
+        "palette": "PASS",
+        "binary_alpha": "PASS",
+        "seed": 20261105,
+        "repeatable": true,
+        "wind_lines": 7,
+        "left_right_lines": [
+          4,
+          3
+        ],
+        "outline_puffs": 3,
+        "monotone_outward_downward": true,
+        "frame_size": [
+          120,
+          60
+        ],
+        "final_frame_empty": true
+      }
+    },
+    "spawns": {
+      "stand_jump": null,
+      "run_jump": null,
+      "double_jump": {
+        "spawn_clip_tick": 36,
+        "spawn_air_tick": 24,
+        "spawn_pose": "D2",
+        "spawn_pose_tick": 1,
+        "sole_local_px": [
+          99.5,
+          158
+        ],
+        "world_position_px": [
+          306.5,
+          190
+        ],
+        "render_top_left_px": [
+          246,
+          182
+        ],
+        "duration_ticks": 21,
+        "world_locked": true
+      }
+    },
+    "placement": "D2 tick 1 actual sole midpoint, transformed by rounded sprite top-left; immutable world position for all 21 ticks including the blank final frame. Drawn behind character; no old particle marker."
+  },
+  "visual": {
+    "pose_sheet": {
+      "alignment": "round(head-hair-centroid)",
+      "scale": 3,
+      "columns": 6,
+      "rows": 2,
+      "resampling": "nearest",
+      "cell_size_px": [
+        297,
+        472
+      ],
+      "canvas_size_px": [
+        1782,
+        944
+      ],
+      "source_extent_relative_to_rounded_centroid": [
+        -58,
+        -25,
+        39,
+        121
+      ],
+      "fractional_centroid_error_limit_px": 0.5,
+      "frames": [
+        {
+          "id": "j1",
+          "crop_origin_px": [
+            60,
+            61
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            0.07456978967495331,
+            0.2600382409177797
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "L1",
+          "crop_origin_px": [
+            55,
+            36
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.3223880597014954,
+            0.06865671641791238
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "L2",
+          "crop_origin_px": [
+            50,
+            43
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.12368421052632073,
+            -0.07631578947368212
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "L3",
+          "crop_origin_px": [
+            51,
+            57
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            0.4371428571428595,
+            0.32571428571428385
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "L4",
+          "crop_origin_px": [
+            54,
+            46
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.1129032258064484,
+            -0.21370967741935942
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "L5",
+          "crop_origin_px": [
+            53,
+            33
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.14736842105263293,
+            -0.5
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "D1",
+          "crop_origin_px": [
+            53,
+            58
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.49470899470900065,
+            -0.12433862433861975
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "D2",
+          "crop_origin_px": [
+            41,
+            20
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.47368421052631504,
+            -0.3684210526315823
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "D3",
+          "crop_origin_px": [
+            48,
+            34
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.04651162790698038,
+            -0.4796511627906952
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "D4",
+          "crop_origin_px": [
+            55,
+            37
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            0.07264957264956706,
+            -0.2948717948717956
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "D5",
+          "crop_origin_px": [
+            59,
+            54
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            -0.3478260869565162,
+            -0.02717391304348382
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        },
+        {
+          "id": "j6",
+          "crop_origin_px": [
+            65,
+            57
+          ],
+          "centroid_in_cell_px": [
+            174,
+            103
+          ],
+          "displayed_centroid_error_px": [
+            0.27843137254902217,
+            -0.09019607843137578
+          ],
+          "complete_pose_visible": true,
+          "acceptance": "PASSED"
+        }
+      ]
+    },
+    "body_changes": [],
+    "weapon": "Reference nape() hair centroid + (-21,-8); bounded exceptions in back_track.json."
+  }
+}

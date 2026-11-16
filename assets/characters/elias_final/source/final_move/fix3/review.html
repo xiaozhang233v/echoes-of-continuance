@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Elias fix3 电弧预览</title>
+<style>
+body{background:#262a32;color:#eee;font:16px sans-serif;margin:20px}
+nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#78ecff}
+img{image-rendering:pixelated;max-width:100%;height:auto}
+section{margin:24px 0;border-top:1px solid #687078}h2{font-size:18px}
+.scroll{overflow:auto}.scroll img{max-width:none}p{line-height:1.6}
+</style>
+<h1>Elias fix3 · 青白电弧预览</h1>
+<p>电弧沿真实刀尖和刀身中点轨迹，旧段逐帧重画消散；第三击电弧连接刀尖与地面。人物帧、对齐和时序保持不变。</p>
+<nav>
+<a href="#combo">正常速度</a><a href="#slow">四倍慢放</a><a href="#solo">第一击八倍慢放</a>
+<a href="#sheet">全帧检查</a><a href="#arc">a4 / b4 / c4 四倍放大</a>
+<a href="#dust">尘云条图</a><a href="#previous">保留的跳跃与对齐预览</a><a href="report.md">报告</a>
+</nav>
+<section id="combo"><h2>combo_fixed.gif</h2><img src="combo_fixed.gif" alt="三连击正常速度"></section>
+<section id="slow"><h2>combo_fixed_slow4.gif</h2><img src="combo_fixed_slow4.gif" alt="三连击四倍慢放"></section>
+<section id="solo"><h2>attack_1_slow8.gif</h2><img src="attack_1_slow8.gif" alt="完整第一击八倍慢放"></section>
+<section id="sheet"><h2>vfx-sheet.png</h2><a href="vfx-sheet.png"><img src="vfx-sheet.png" alt="攻击全部绘图帧"></a></section>
+<section id="arc"><h2>a4 / b4 / c4 · 原生像素四倍放大</h2><p>横向滚动查看，或<a href="arc-closeup.png">打开原图</a>。</p><div class="scroll"><img src="arc-closeup.png" alt="a4、b4、c4 带电弧，四倍最近邻放大"></div></section>
+<section id="dust"><h2>更新后的起跳与落地尘云</h2><p>仅将第三档白色换成 #7C7466，保留形状与时序。</p><p><a href="vfx/vfx_elias_jump_takeoff_back.png">起跳条图</a> · <a href="vfx/vfx_elias_jump_land_back.png">落地条图</a></p></section>
+<section id="previous"><h2>保留的跳跃与对齐预览</h2><p>以下文件沿用上一轮输出；跳跃GIF未重建，尘云新颜色以特效条图为准。既有 c6 → idle 胯部连续性检查仍未通过，详见报告。</p>
+<h2>jump_preview.gif</h2><img src="jump_preview.gif" alt="原单跳预览">
+<h2>jump_preview_slow4.gif</h2><img src="jump_preview_slow4.gif" alt="原单跳四倍慢放">
+<h2>double_jump_preview.gif</h2><img src="double_jump_preview.gif" alt="原二段跳预览">
+<h2>double_jump_preview_slow4.gif</h2><img src="double_jump_preview_slow4.gif" alt="原二段跳四倍慢放">
+<h2>position-check.png</h2><img src="position-check.png" alt="原胯部对齐检查">
+</section>
+</html>

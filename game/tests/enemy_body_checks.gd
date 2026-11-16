@@ -269,7 +269,11 @@ func test_jump_over_but_never_stand_on_a_head() -> void:
 				break
 			await physics_frame
 		var name := "a hound" if target is PatrolHound else "the Bulwark"
-		check(landed_at >= 0 and down >= 0 and down <= 30 and p.global_position.y > 540.0, "landing on %s's head slides Elias off to the floor within 30 ticks (%d)" % [name, down])
+		# Lead accepted the longer apex hang on 2026-11-15. Bulwark head-to-floor
+		# time is 32 ticks vs 30 at apex_hang_speed=100: its post-head low-speed
+		# fall takes 2 extra ticks. Allow the measured 32 plus 2 ticks.
+		var slide_limit := 30 if target is PatrolHound else 34
+		check(landed_at >= 0 and down >= 0 and down <= slide_limit and p.global_position.y > 540.0, "landing on %s's head slides Elias off to the floor within %d ticks (%d)" % [name, slide_limit, down])
 		check(on_head > 0 and not could_jump, "while on %s's head he is not grounded (%d ticks on it)" % [name, on_head])
 		check(not overlaps_elias(target), "and he ends beside %s, not inside it" % name)
 

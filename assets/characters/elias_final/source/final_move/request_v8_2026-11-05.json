@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "jump_one_body": {
+   "frames": 5,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, outfit details, size and rendering of the attached row, including the chest module and the forearm bracer. He faces right in a side view. He is a tired, solid middle-aged engineer: the movement is plain, practical and masculine, not acrobatic and not theatrical. ARMS AND HANDS, in every frame: keep them simple. The arms hang naturally near his sides with the elbows a little bent, held slightly away from the body by the motion. The hands are relaxed and loosely closed, the fingers curled and together, never spread, never open, never raised above the chest, never posed. No raised fists in front of the chest, no boxing guard. One arm is a little ahead of the other, nothing more. LEGS, in every frame: both knees stay clearly bent, neither leg is ever straight. One plain jump that must work both from a standstill and from a run. The feet stay fairly close together: the near foot is only a short step ahead of the far foot, the same way round in every frame, and they never swap. The torso leans forward a little, about 10 degrees, and stays compact. Frame 1, take-off: just left the ground, knees bent about 130 degrees, toes pointing down, the arms slightly behind the hips, the scarf trailing down. Frame 2, rise: the knees come up a little, near knee slightly higher, the feet under the hips, the arms at the hips, the scarf trailing down and back. Frame 3, top: knees at their highest, thighs angled forward, the shins hanging down, the feet close together, the arms slightly out from the body, the scarf floating level. Frame 4, fall: the knees lower, the legs opening a little under him, knees still bent about 140 degrees, the head tilted slightly down, looking at the ground, the arms a little out from the body and level with the waist, the scarf and hair lifting up. Frame 5, about to land: the feet reach down, near foot slightly first, knees bent about 150 degrees, soles nearly level, the scarf lifting up."
+  },
+  "dj_bent_body": {
+   "frames": 5,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, outfit details, size and rendering of the attached row, including the chest module and the forearm bracer. He faces right in a side view. He is a tired, solid middle-aged engineer: the movement is plain, practical and masculine, not acrobatic and not theatrical. ARMS AND HANDS, in every frame: keep them simple. The arms hang naturally near his sides with the elbows a little bent, held slightly away from the body by the motion. The hands are relaxed and loosely closed, the fingers curled and together, never spread, never open, never raised above the chest, never posed. No raised fists in front of the chest, no boxing guard. One arm is a little ahead of the other, nothing more. LEGS, in every frame: both knees stay clearly bent, neither leg is ever straight. A second jump in mid-air, like hopping up off a low box. No flip, no rotation, and he never stretches out. Frame 1, gather: compact, knees drawn up, the back a little rounded, arms close at the hips. Frame 2, kick: the legs push down together, the knees half open at about 120 degrees, the near foot slightly lower, the torso rising and leaning forward a little, the arms swinging down past the hips. Frame 3, end of the kick: the legs at their most open, but both knees are still clearly bent at about 130 degrees and the thighs are angled forward, the feet below and slightly behind the knees, the body a shallow curve, the arms slightly forward of the hips. He is the same height as frame 2. Frame 4, recoil: the knees start coming back up, the arms at the hips. Frame 5, tuck: compact again, as frame 1, the scarf floating up."
+  }
+ }
+}

@@ -268,22 +268,22 @@
         },
         {
           "drawing": "reload_2",
-          "ticks": 14,
+          "ticks": 22,
           "phase": "recovery"
         },
         {
           "drawing": "reload_3",
-          "ticks": 14,
+          "ticks": 22,
           "phase": "recovery"
         }
       ],
-      "ticks": 40,
+      "ticks": 56,
       "loop": false,
       "events": [
         {
           "type": "weak_point",
           "tick": 4,
-          "ticks": 36,
+          "ticks": 52,
           "part": "reload_gap",
           "note": "no hurt, no knockback inside it: the 3-hit combo lands in full, like the patrol hound's whiff"
         }

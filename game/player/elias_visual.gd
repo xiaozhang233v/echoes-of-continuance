@@ -26,10 +26,13 @@ extends ClipPlayer
 ## v0.28 opening's 48 px body).
 @export var visual_height := 0.0
 ## Texel-1 transition timings; the opening retains its original visual cadence.
-@export var run_stop_from_tick := 8
+@export var run_stop_from_tick := 0
 @export var turn_from_tick := 3
+@export var moving_land_from_tick := 2
 @export var light_land_ticks := 3
 @export var heavy_land_run_from_tick := 7
+@export var apex_enter_vy := -100.0
+@export var fall_enter_vy := 100.0
 
 const LOCOMOTION: Array[StringName] = [&"idle", &"idle_armed", &"run", &"run_start", &"run_stop", &"stow", &"jump_land", &"heavy_land"]
 const AIRBORNE: Array[StringName] = [&"jump_takeoff", &"jump_rise", &"jump_apex", &"jump_fall", &"jump_fall_long", &"double_jump", &"double_jump_rise", &"double_jump_apex", &"air_slash"]
@@ -42,6 +45,7 @@ var _opening_turn_to := 0
 var _light_land_left := 0
 var _was_floor := true
 var _reaction_count := 0
+var _double_jump_cloud_pending := false
 ## Memory's polished floor shows a faint reflection (kit readme).
 var _reflection: Sprite2D
 
@@ -90,6 +94,9 @@ func attach(owner_player: EchoPlayer) -> void:
 
 
 func _forward_event(event: Dictionary) -> void:
+	if event.type == &"vfx_replaced" and event.clip == &"double_jump":
+		_double_jump_cloud_pending = true
+		return
 	if player:
 		player.animation_event.emit(event)
 
@@ -159,6 +166,15 @@ func sync_from(p: EchoPlayer) -> void:
 			_armed_ticks = -1
 			play(&"stow", true)
 	step()
+	# D2 begins at tick 2. Sample its feet now, after movement, then let the
+	# world own the cloud so it stays behind as Elias continues his jump.
+	if _double_jump_cloud_pending:
+		if clip_name != &"double_jump":
+			_double_jump_cloud_pending = false
+		elif tick == 2:
+			_double_jump_cloud_pending = false
+			if player:
+				player.animation_event.emit({"type": &"vfx_replaced", "clip": &"double_jump"})
 	_update_reflection(p)
 
 
@@ -187,23 +203,22 @@ func _airborne(p: EchoPlayer, state: StringName) -> void:
 		return
 	if clip_name == &"air_slash" and not finished:
 		return
+	if clip_name == &"double_jump" and not finished:
+		return
 	if _was_floor or not AIRBORNE.has(clip_name):
 		play(&"jump_takeoff" if state == &"rising" else &"jump_fall", true)
 		return
-	if state == &"rising":
-		# Turn over to the apex pose a little before the top of the arc.
-		if p.velocity.y > -p.jump_speed * 0.28 and clip_name in [&"jump_takeoff", &"jump_rise"]:
+	if p.velocity.y < fall_enter_vy:
+		if p.velocity.y >= apex_enter_vy and clip_name in [&"jump_takeoff", &"jump_rise"]:
 			play(&"jump_apex", true)
-		elif p.velocity.y > -p.jump_speed * 0.28 and clip_name in [&"double_jump", &"double_jump_rise"]:
+		elif p.velocity.y >= apex_enter_vy and clip_name == &"double_jump_rise":
 			play(&"double_jump_apex", true)
 		return
 	var fall_long := float(manifest.physics_reference.get("fall_long_after_body_heights", 1.5)) * body_height_px()
 	if p.position.y - p.air_apex_y > fall_long and manifest.has_clip(&"jump_fall_long"):
 		play(&"jump_fall_long")
-	elif clip_name in [&"jump_takeoff", &"jump_rise"]:
-		play(&"jump_apex", true)
-	elif clip_name in [&"double_jump", &"double_jump_rise"]:
-		play(&"double_jump_apex", true)
+	elif clip_name not in [&"jump_fall", &"jump_fall_long"]:
+		play(&"jump_fall", true)
 
 
 func _grounded(p: EchoPlayer, state: StringName) -> void:
@@ -217,7 +232,7 @@ func _grounded(p: EchoPlayer, state: StringName) -> void:
 			play(&"heavy_land", true)
 		elif moving:
 			if p.motion_from_manifest:
-				play_at(&"jump_land", 4)
+				play_at(&"jump_land", moving_land_from_tick)
 				_light_land_left = light_land_ticks
 			else:
 				play(&"run", true)

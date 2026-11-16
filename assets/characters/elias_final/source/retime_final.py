@@ -132,6 +132,122 @@ AIR_LOOPS = {'jump_rise': ('jump_1b', 3), 'jump_fall': ('jump_3b', 3)}    # clip
 FALL_LONG = ('fall_long_0', 'fall_long_1')
 FALL_LONG_AFTER = 1.5                            # body heights fallen from the apex before jump_fall_long
 
+# Approved 120-px move drawings are already registered on a 200x175 canvas.
+# The selected exporter keeps the approved timelines and independent effects.
+MOVE_CLIPS = {
+    'run_start': [('rs1', 2), ('rsA', 2), ('rs2', 2), ('rsB', 2), ('rs3', 1)],
+    'run_stop': [('st1', 2), ('stA', 2), ('st2', 2), ('st3', 1), ('stB', 1)],
+    'jump_takeoff': [('j1', 2), ('jt', 1), ('L1', 2)],
+    'jump_rise': [('jr1', 3), ('L2', 5), ('jr2', 1)],
+    'jump_apex': [('L3', 9)],
+    'jump_fall': [('ja1', 1)] * 6 + [('ja1', 8)],
+    'jump_fall_long': [('ja1', 6)],
+    'jump_land': [('j6', 2), ('jl', 2), ('jl2', 2)],
+    'double_jump': [('R1', 2), ('R2', 2), ('R3', 2), ('R4', 2), ('R5', 2), ('R6', 2), ('R7', 3), ('R8', 3)],
+    'double_jump_rise': [('D5', 6)],
+    'double_jump_apex': [('D5', 6)],
+}
+MOVE_SOURCE = Path(__file__).parent / 'final_move'
+MOVE_TIMING = json.loads((MOVE_SOURCE / 'fix15/timing.json').read_text(
+    encoding='utf-8'))['new_clips']
+for approved in MOVE_TIMING.values():
+    approved['frame_files'] = [MOVE_SOURCE / 'fix15' / filename for filename in approved['frame_files']]
+MOVE_MIDS = json.loads((MOVE_SOURCE / 'fix17/timing.json').read_text(encoding='utf-8'))
+MOVE_FILES = {('deflect_' if key.startswith('dm') else 'move_') + key:
+              MOVE_SOURCE / 'fix17/frames' / (key + '.png')
+              for key in ('jr1', 'jr2', 'jl2', 'dm1b', 'dm2b', 'rsA', 'rsB', 'stA', 'stB')}
+MOVE_FILES.update({'move_' + key: MOVE_SOURCE / 'pixel' / (key + '.png')
+                   for key in ('rs1', 'rs2', 'rs3', 'st1', 'st2', 'st3')})
+MOVE_FILES.update({'move_L2': MOVE_SOURCE / 'fix8/frames/L2.png'})
+for name in ('jump_rise', 'jump_land', 'deflect', 'run_start', 'run_stop'):
+    approved = dict(MOVE_MIDS['new_clips'][name])
+    approved['frame_files'] = [MOVE_FILES.get(frame['drawing'], MOVE_SOURCE / 'fix15/frames' /
+                              (frame['drawing'] + '.png')) for frame in approved['frames']]
+    MOVE_TIMING[name] = approved
+for name in ('jump_fall', 'jump_fall_long'):
+    approved = json.loads((MOVE_SOURCE / 'fix18/timing.json').read_text(encoding='utf-8'))['new_clips'][name]
+    approved['frame_files'] = [MOVE_SOURCE / 'fix18' / frame['frame_file'] for frame in approved['frames']]
+    MOVE_TIMING[name] = approved
+MOVE_UP = {key: round(pose['lift_px']) for key, pose in json.loads(
+    (MOVE_SOURCE / 'fix15/pose-origin.json').read_text(encoding='utf-8'))['frames'].items()}
+MOVE_UP.update({key: round(mid['lift_px']) for key, mid in MOVE_MIDS['mids'].items()})
+MOVE_UP['ja1'] = round(json.loads((MOVE_SOURCE / 'fix18/pose-origin.json').read_text(
+    encoding='utf-8'))['frames']['ja1']['lift_px'])
+
+
+
+def apply_move(name, clip):
+    """Replace the approved move timeline without retiming its independent VFX.
+
+    Preview drawings/ticks replace their gameplay counterparts; preview-only
+    fields never enter the manifest. Deflect displacement is averaged per frame.
+    Unlisted clip fields remain intact.
+    The retained run conversion conserves reference displacement. Gameplay
+    trajectories still use player.gd.
+    """
+    if name in MOVE_TIMING:
+        approved = MOVE_TIMING[name]
+        original_frames = clip['frames']
+        clip['frames'] = [dict(frame) for frame in approved['frames']]
+        if name in ('jump_rise', 'jump_land', 'deflect', 'run_start', 'run_stop', 'jump_fall', 'jump_fall_long'):
+            previous = MOVE_MIDS['old_clips'].get(name, {'frames': original_frames})
+            for frame in clip['frames']:
+                frame.pop('frame_file', None)
+                frame['phase'] = previous['frames'][0]['phase']
+                frame['y_ref'] = previous['frames'][0]['y_ref']
+                if name != 'deflect':
+                    frame.pop('dx_per_tick', None)
+            if name in ('run_start', 'run_stop'):
+                # Repartition the retained reference travel, padding the extra stop tick with rest.
+                travel = [f['dx'] / f['ticks'] for f in previous['frames'] for _ in range(f['ticks'])]
+                cursor = 0
+                for frame in clip['frames']:
+                    frame['dx'] = sum(travel[cursor:cursor + frame['ticks']])
+                    frame['vx'] = [round(frame['dx'] * 120 / frame['ticks'], 2)] * 2
+                    cursor += frame['ticks']
+            if name in ('jump_rise', 'jump_fall_long'):
+                clip['loop'], clip['hold_last'] = approved['loop'], approved['hold_last']
+        if name == 'deflect':
+            for frame in clip['frames']:
+                # fix17 already stores the per-frame average in art px/s * 2.
+                frame.pop('dx_per_tick')
+                frame.pop('vx_per_tick', None)
+        clip['ticks'] = approved['ticks']
+        if name in ('attack_1', 'attack_2'):
+            clip['chain_from'] = approved['chain_from']
+        return
+    old = clip['frames']
+    if old[0]['drawing'].startswith('move_'):
+        if name in ('run_start', 'run_stop'):
+            return
+        refs = [min(i, len(old) - 1) for i in range(len(MOVE_CLIPS[name]))]
+        clip['frames'] = [dict(old[i], ticks=t, drawing='move_' + key)
+                          for i, (key, t) in zip(refs, MOVE_CLIPS[name])]
+    if not old[0]['drawing'].startswith('move_'):
+        refs = {
+            'jump_takeoff': [0, 2], 'jump_rise': [0], 'jump_apex': [2],
+            'jump_fall': [0, 0], 'jump_fall_long': [0], 'jump_land': [2],
+            'double_jump': [0, 1, 1, 1, 1], 'double_jump_rise': [0], 'double_jump_apex': [2],
+            'run_start': [2, 4, 6], 'run_stop': [0, 2, 4],
+        }
+        frames = [dict(old[i], ticks=t, drawing='move_' + key)
+                  for i, (key, t) in zip(refs[name], MOVE_CLIPS[name])]
+        if name in ('run_start', 'run_stop'):
+            bounds = [0, 4, 6, len(old)] if name == 'run_start' else [0, 2, 4, len(old)]
+            for frame, a, b in zip(frames, bounds, bounds[1:]):
+                frame['dx'] = round(sum(f['dx'] for f in old[a:b]), 2)
+                frame['vx'] = [round(frame['dx'] * 120 / frame['ticks'], 2)] * 2
+        clip['frames'] = frames
+    clip['ticks'] = sum(t for _, t in MOVE_CLIPS[name])
+    clip['cancel_from'] = 4 if name == 'jump_land' else 0
+    clip['frame_size'] = [200, 175]
+    clip['pivot'] = [100, 158]
+    clip['loop'] = name in ('jump_rise', 'jump_apex', 'jump_fall_long', 'double_jump_rise', 'double_jump_apex')
+    clip['next'] = {'run_start': 'run', 'run_stop': 'idle', 'jump_takeoff': 'jump_rise', 'jump_land': 'idle',
+                    'double_jump': 'double_jump_rise'}.get(name)
+    clip['hold_last'] = name == 'jump_fall'
+    clip['retime'] = 'CODEX_TASK_move-integration2-2026-11-05.md'
+
 
 def air_drawing(key):
     return Image.open(AIR_PX / f'{key}.png').convert('RGBA')
