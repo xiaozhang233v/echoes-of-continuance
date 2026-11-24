@@ -1,0 +1,2 @@
+- slash2: extra motion references concept_B_agile.png, S2_arc_cutter.png (attached after the identity ref and layout guide; otherwise the gen-set call)
+- stow: extra motion references S9_S10_S11_stow_push_pulse.png, S2_arc_cutter.png (attached after the identity ref and layout guide; otherwise the gen-set call)

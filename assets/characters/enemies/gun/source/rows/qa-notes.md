@@ -1,0 +1,4 @@
+- walk: extra motion reference references/walk_guide_level.png (../../hound/source/walk_guide.py), attached by ../run_rows.sh.
+- walk: take c1 picked (clearer leg phases).
+- attack: take c1 picked (the reload reads: drum drops, new drum swings up; c2's dropped drum does not read). Green spill on the reload arm maps to palette colours.
+- damage: take c1 picked (clean sparks; c2 has green specks).

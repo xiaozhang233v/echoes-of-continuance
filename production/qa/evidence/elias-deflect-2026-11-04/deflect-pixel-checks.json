@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "density": 5.993983926191674,
+  "frames": [
+    {
+      "id": "d1",
+      "size": [
+        127,
+        107
+      ],
+      "ticks": 3,
+      "root_dx": 0.0,
+      "anchor": {
+        "ax": 4.1,
+        "lift": 0.0
+      },
+      "source_sha256": "b88c98482b9278d7d32d68bf788255adffa01f08e29f20339f7315cb2da54a4e",
+      "magenta_pixels": 0,
+      "cyan_pixels": 19,
+      "outline_pixels": 621,
+      "head": {
+        "score": 0.721159,
+        "box": [
+          141.5,
+          28.875,
+          24.875,
+          18.5
+        ],
+        "center": [
+          39.9375,
+          -98.875
+        ]
+      },
+      "projected_source_head_center": [
+        39.27121722314973,
+        -98.03100315523656
+      ]
+    },
+    {
+      "id": "d2",
+      "size": [
+        95,
+        135
+      ],
+      "ticks": 5,
+      "root_dx": -5.5,
+      "anchor": {
+        "ax": 27.1,
+        "lift": 0.0
+      },
+      "source_sha256": "3d2217da54bcff805cb9f0575f8f345840af75a8589e4e00ea428ea1fb072d9b",
+      "magenta_pixels": 0,
+      "cyan_pixels": 32,
+      "outline_pixels": 616,
+      "head": {
+        "score": 0.517286,
+        "box": [
+          101.75,
+          24.375,
+          25.75,
+          19.25
+        ],
+        "center": [
+          0.625,
+          -103.0
+        ]
+      },
+      "projected_source_head_center": [
+        0.8169959965943576,
+        -102.95260460816924
+      ]
+    },
+    {
+      "id": "d3",
+      "size": [
+        100,
+        115
+      ],
+      "ticks": 5,
+      "root_dx": -5.5,
+      "anchor": {
+        "ax": 38.1,
+        "lift": 0.0
+      },
+      "source_sha256": "d33d8691134c56477c2b75d7899196746b0db623732eea94768007cd17c1c327",
+      "magenta_pixels": 0,
+      "cyan_pixels": 35,
+      "outline_pixels": 610,
+      "head": {
+        "score": 0.704406,
+        "box": [
+          105.375,
+          27.0,
+          25.75,
+          19.125
+        ],
+        "center": [
+          4.25,
+          -100.4375
+        ]
+      },
+      "projected_source_head_center": [
+        4.232073494802478,
+        -100.03301052592104
+      ]
+    },
+    {
+      "id": "d4",
+      "size": [
+        77,
+        104
+      ],
+      "ticks": 6,
+      "root_dx": 0.0,
+      "anchor": {
+        "ax": 5.1,
+        "lift": 0.0
+      },
+      "source_sha256": "faaae0d58fd438f135315dc5f20a384587c3e4df60d8346a9d15f4556b752922",
+      "magenta_pixels": 0,
+      "cyan_pixels": 24,
+      "outline_pixels": 460,
+      "head": {
+        "score": 0.728175,
+        "box": [
+          120.75,
+          31.875,
+          25.75,
+          19.25
+        ],
+        "center": [
+          19.625,
+          -95.5
+        ]
+      },
+      "projected_source_head_center": [
+        19.079291142036766,
+        -94.94457512543134
+      ]
+    },
+    {
+      "id": "d5",
+      "size": [
+        75,
+        116
+      ],
+      "ticks": 7,
+      "root_dx": 0.0,
+      "anchor": {
+        "ax": 4.1,
+        "lift": 0.0
+      },
+      "source_sha256": "51b80b02111c0a134a8f4ea8a1e50fb4ee5b86363a2a687c60d6e331af5cc393",
+      "magenta_pixels": 0,
+      "cyan_pixels": 35,
+      "outline_pixels": 494,
+      "head": {
+        "score": 0.701265,
+        "box": [
+          126.25,
+          20.0,
+          25.75,
+          19.125
+        ],
+        "center": [
+          25.125,
+          -107.4375
+        ]
+      },
+      "projected_source_head_center": [
+        24.58782246744579,
+        -106.87320237575966
+      ]
+    }
+  ],
+  "checks": [
+    "five approved source samples",
+    "same 29-color palette plus outline and cyan",
+    "same 1px outline sampler",
+    "no magenta fringe",
+    "rear-heel anchors",
+    "exact exported sprite placement",
+    "26 ticks and 11px retreat"
+  ],
+  "head_measurement": {
+    "method": "Identity head template matched on final exported pixels at x8 nearest; center relative to each clip pivot; +y down. This is a geometric estimate, not a feel judgment.",
+    "d5": {
+      "score": 0.701265,
+      "box": [
+        126.25,
+        20.0,
+        25.75,
+        19.125
+      ],
+      "center": [
+        25.125,
+        -107.4375
+      ]
+    },
+    "idle_armed_first": {
+      "score": 0.771984,
+      "box": [
+        96.625,
+        29.875,
+        23.0,
+        17.125
+      ],
+      "center": [
+        3.125,
+        -110.5625
+      ]
+    },
+    "d5_minus_idle_y_art_px": 3.125,
+    "composed_report_gap_art_px": 4.698108611574874
+  }
+}

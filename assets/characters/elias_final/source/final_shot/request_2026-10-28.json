@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "kind": "sprite-gen-request",
+  "engine": "component-row",
+  "character": {
+    "id": "elias",
+    "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+    "base_image": "base-source.png"
+  },
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "magenta",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ],
+    "selection": "manual"
+  },
+  "states": {
+    "shot_hit": {
+      "frames": 3,
+      "fps": 6,
+      "loop": false,
+      "action": "Three separate standing poses of being struck in the chest by a fired shell coming from the front (the shell, the shooter and any impact effect are NOT drawn), the Arc Cutter tool mounted on his back. Frame 1, impact: both boots still on the ground, the chest and near shoulder slammed backward, the torso folded back and twisted, the head whipped back with a grimace, both arms flung forward and out away from the body, the knees buckling, the scarf tail flung forward. Frame 2, stagger: stumbling half a step backward, the back hunched forward, the far forearm with the bracer pressed against the chest where he was hit, the near hand low and open for balance, the rear boot sliding back on its heel, the head down. Frame 3, steady: a low braced half crouch with the feet wide apart and the knees bent, the far bracer arm still near the chest, the head up and the eyes fixed forward at the shooter, ready to move."
+    },
+    "shot_hit_air": {
+      "frames": 3,
+      "fps": 6,
+      "loop": false,
+      "action": "Three separate mid-air poses during a jump (no ground, nothing under the boots) of being struck in the chest by a fired shell coming from the front (the shell, the shooter and any impact effect are NOT drawn), the Arc Cutter tool mounted on his back. Frame 1, impact in the air: the torso snapped back and tilted backward, the head whipped back with a grimace, both legs flung forward with the knees slightly bent, both arms thrown out forward and up, the scarf tail flung forward. Frame 2, tipping back: the whole body tipped back about 30 degrees, the knees tucked up toward the chest, the far forearm with the bracer covering the chest, the near hand reaching back, the scarf streaming upward. Frame 3, righting: the body upright again in a falling pose, the legs hanging below with one knee raised, the arms out to the sides for balance, the head turned forward toward the shooter."
+    }
+  },
+  "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; strict side view facing right in every frame; the same body size in every frame; motion shown by the body, limbs, scarf and the tool only",
+  "layout": "taxonomy/v1",
+  "fit": {
+    "align_x": "foot-centroid",
+    "align_y": "bottom"
+  },
+  "chroma": {
+    "mode": "rgb",
+    "unmix_reach": 4,
+    "spill_max_fraction": 0.005
+  }
+}

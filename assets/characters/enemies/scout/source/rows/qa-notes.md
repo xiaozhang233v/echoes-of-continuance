@@ -1,0 +1,3 @@
+- run: extra motion reference references/gallop_pose_guide.png (the hound's rotary gallop guide), attached by ../run_rows.sh.
+- run: take c1 picked (clearest stretched flight frame).
+- actions: take c1 picked (the canister stays attached in the throw frame; c2's floats free and extraction would drop it). Some green spill on the legs maps to palette colours.

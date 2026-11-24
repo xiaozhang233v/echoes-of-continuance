@@ -1,0 +1,138 @@
+{
+  "reference_frame": "fix4/L1",
+  "reference_hip_art_y": 90.40323237942081,
+  "frames": {
+    "L1": {
+      "hip_art_px": [
+        100.05396886641161,
+        98.43576048490245
+      ],
+      "raw_lift_px": 8.032528105481632,
+      "lift_px": 0.0,
+      "landing_cap_applied": false,
+      "takeoff_zero_lift": true
+    },
+    "L2": {
+      "hip_art_px": [
+        99.92154510776454,
+        108.29932044678479
+      ],
+      "raw_lift_px": 17.896088067363976,
+      "lift_px": 17.896088067363976,
+      "landing_cap_applied": false
+    },
+    "L3": {
+      "hip_art_px": [
+        99.92285998679739,
+        120.55858605868697
+      ],
+      "raw_lift_px": 30.155353679266156,
+      "lift_px": 30.155353679266156,
+      "landing_cap_applied": false
+    },
+    "L4": {
+      "hip_art_px": [
+        99.93425702966348,
+        110.4986865264315
+      ],
+      "raw_lift_px": 20.095454147010685,
+      "lift_px": 20.095454147010685,
+      "landing_cap_applied": false
+    },
+    "L5": {
+      "hip_art_px": [
+        100.07055768443385,
+        103.08379236184975
+      ],
+      "raw_lift_px": 12.680559982428932,
+      "lift_px": 12.0,
+      "landing_cap_applied": true
+    },
+    "D1": {
+      "hip_art_px": [
+        100.08338042976781,
+        117.14219601377381
+      ],
+      "raw_lift_px": 26.738963634353,
+      "lift_px": 26.738963634353,
+      "landing_cap_applied": false
+    },
+    "D2": {
+      "hip_art_px": [
+        99.97905727812181,
+        91.23936169829034
+      ],
+      "raw_lift_px": 0.8361293188695242,
+      "lift_px": 0.8361293188695242,
+      "landing_cap_applied": false
+    },
+    "D3": {
+      "hip_art_px": [
+        100.06107634848806,
+        95.06826876513914
+      ],
+      "raw_lift_px": 4.665036385718324,
+      "lift_px": 4.665036385718324,
+      "landing_cap_applied": false
+    },
+    "D4": {
+      "hip_art_px": [
+        99.96340422333387,
+        107.45335203388794
+      ],
+      "raw_lift_px": 17.050119654467125,
+      "lift_px": 17.050119654467125,
+      "landing_cap_applied": false
+    },
+    "D5": {
+      "hip_art_px": [
+        100.05113845755032,
+        120.98570071389933
+      ],
+      "raw_lift_px": 30.58246833447852,
+      "lift_px": 30.58246833447852,
+      "landing_cap_applied": false
+    },
+    "F1": {
+      "hip_art_px": [
+        99.99451089185982,
+        111.36736223582763
+      ],
+      "raw_lift_px": 20.964129856406814,
+      "lift_px": 20.964129856406814,
+      "landing_cap_applied": false
+    },
+    "F2": {
+      "hip_art_px": [
+        99.9945108918598,
+        111.62003684002464
+      ],
+      "raw_lift_px": 21.216804460603825,
+      "lift_px": 12.0,
+      "landing_cap_applied": true
+    },
+    "ja1": {
+      "hip_art_px": [
+        100.01484954363212,
+        116.15475832228371
+      ],
+      "raw_lift_px": 25.751525942862898,
+      "lift_px": 12.0,
+      "landing_cap_applied": true,
+      "ramp_lift_px": [
+        23.787022236739627,
+        21.822518530616357,
+        19.858014824493083,
+        17.893511118369815,
+        15.929007412246543,
+        13.96450370612327,
+        12.0
+      ],
+      "ramp_triggered": true,
+      "max_continuous_hip_step_px": 1.964503706123271
+    }
+  },
+  "method": "Unchanged fix12 pose_origin formula; v29g fall17_body_c2 left/right F1/F2; F2 min(raw_lift,12).",
+  "coordinate_note": "Source-to-sampler registration has <=1 px offset; final preview placement rounds to nearest pixel.",
+  "landing_note": "L5 retained; new F2 upper lift capped to 12 px. Physical arcs are unchanged."
+}

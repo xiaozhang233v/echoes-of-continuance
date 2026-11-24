@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "stop_small_body": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the attached rows. He faces right. A small, controlled stop from a run, much smaller than the attached skid row. Frame 1: a short brace, the torso leaning back only about 8 degrees, the front foot just a short step ahead of his hips and flat on the ground, knees softly bent, the arms low and close to his body, slightly behind his hips, the scarf drifting forward. Frame 2: the weight settles over the feet, the torso upright, knees softly bent, the feet about shoulder width apart, the arms close at his sides, the scarf falling. Frame 3: standing, relaxed, feet shoulder width apart, arms at his sides, the scarf hanging."
+  },
+  "leap_arms_body": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the attached rows. He faces right. Redraw the attached jump row exactly, frame for frame: the same legs, same torso, same head, same scarf, same body positions. Change only the arms, so they look natural and relaxed. The arms stay close to the body with the elbows bent. Hands are relaxed loose fists. Never raise a hand above the shoulder, never stretch the arms straight out, never reach forward. Frame 1: both arms bent, hanging slightly behind his hips, as now. Frame 2: the near arm bent and swinging back beside his ribs, the far forearm forward at waist height with the elbow bent, like a runner. Frame 3: the same running arms, a little lower. Frame 4: both elbows bent, the forearms a little out from his sides at waist height, for balance. Frame 5: both elbows bent, the upper arms a little away from his sides, the hands at chest height at most. Frame 6: both arms bent and low in front of his knees, absorbing the landing."
+  }
+ }
+}

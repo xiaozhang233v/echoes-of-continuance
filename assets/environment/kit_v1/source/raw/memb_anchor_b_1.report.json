@@ -1,0 +1,60 @@
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 is our player character, a semi-realistic pixel-art game sprite 120 px tall, shown enlarged 3x on grey (every pixel is a 3x3 block). Image 2 shows a finished environment piece of the same location next to the same character, as it looks today, abandoned and in ruins for years. Image 3 is the approved look of the same place in the simulation: two crops of finished game frames at the same pixel size (every pixel a 3x3 block), with the same character standing in them.\nGame: a 2D side-scrolling action-puzzle game. The same research facility also exists as a perfect simulation of an ordinary working day on its last stable day, rebuilt at exactly the same coordinates. It is a real, believable working laboratory - not a futuristic or toy-like sci-fi set - and it is not a memory and not nostalgic.\nDraw one image: on the LEFT an exact, unchanged copy of image 1 as a size reference, then a clear empty gap, then on the RIGHT the SAME piece as image 2 - identical outline, identical size relative to the character, every element (pilasters, beams, windows, doors, pipes, cables, furniture) in exactly the same place and size - but as it was in use: intact, clean and maintained, drawn in the look of image 3.\nStyle: exactly the pixel-art rendering of image 3 and the character in image 1, as if the same artist drew all of them: semi-realistic shading with 3-5 value steps per material, the same texture density and level of detail, hand-placed pixel clusters, crisp square pixels at exactly image 1's pixel size (every pixel one 3x3 block), no anti-aliasing, no smooth gradients, no blur. Not flat, not vector-like, not cartoon. Strict side view, no perspective.\nRealism: real materials - painted concrete panels with faint scuffs at kick height, galvanised and painted steel with bolt heads, a dark sealed floor with a faint sheen, glass with a few crisp diagonal reflection lines, powder-coated conduit. Real contact shadows and ambient occlusion: darker under ledges and beams, inside recesses, behind pipes and along the line where wall meets floor. Where the piece has its own tube light or lamp, it is switched on and lights a soft-edged pool on the wall right below it, drawn in 3-4 flat value steps; elsewhere the wall is in normal room light. Straight, true lines and right angles.\nColour (a real working laboratory, as in image 3): mostly neutral. Off-white and light grey painted wall panels, mid-grey galvanised steel, dark charcoal floor, clear glass with a slight cold blue-green tint, neutral white tube light, neutral dark grey shadows with only a slight cool cast. The only saturated colour is small thin cyan lines and dots on hardware the character can operate (terminals, switches, door panels). No blue wash, no amber, no orange, no yellow, no red, no pink, no rust, no dirt, no moss, no vines, no water stains.\nLight never blurs or washes anything out: no fog, no haze, no mist, no light beams, no bloom, no glow overlay; every part stays sharp with full contrast.\nNo logos, no emblems, no rings or circles painted on walls, doors or columns, no people, no text, no letters, no numbers, no frame or border.\nPieces - the same three props as image 2, in the same order and at the same sizes, each separate with a clear empty gap, each with a 1-pixel dark outline (#181615), in use: (1) the lab desk clean with a clipboard and a mug, its small test cradle on top empty; (2) the same desk tidy, cradle empty; (3) the lab stool standing upright, clean.\n\nThe entire background is one perfectly flat, uniform pure magenta chroma-key fill (#FF00FF) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_anchor_b_1.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_anchor_b_1.png.raw.png",
+  "raw_bytes": 1442874,
+  "elapsed_seconds": 65.894,
+  "model": null,
+  "session_id": "01a17fd6-4e22-7de0-b995-4b65af7c0bbf",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\ref_elias120_x3.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\twin_anchor_b.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\style_memb_board.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "magenta"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_anchor_b_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "2140x735",
+    "key": "magenta",
+    "keyed_pixels": 1109880,
+    "fringe_pixels": 2130,
+    "cleaned_transparent_rgb_pixels": 6715,
+    "alpha_zero_pct": 70.56,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\memb_anchor_b_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "2140x735",
+    "key": "magenta",
+    "keyed_pixels": 1109880,
+    "fringe_pixels": 2130,
+    "cleaned_transparent_rgb_pixels": 6715,
+    "alpha_zero_pct": 70.56,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false
+  },
+  "provider_resolved_from": "explicit"
+}

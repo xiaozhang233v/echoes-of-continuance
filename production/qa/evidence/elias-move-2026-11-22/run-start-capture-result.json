@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+    "--windowed",
+    "--resolution",
+    "1280x720",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+    "--log-file",
+    "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-22\\logs\\run-start-capture.engine.log",
+    "-s",
+    "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\.scratch\\capture_run_start_retime.gd"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 15.969
+}

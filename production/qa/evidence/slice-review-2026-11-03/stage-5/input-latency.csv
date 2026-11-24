@@ -1,0 +1,13 @@
+action,trial,physics_frames,observation_ms,before,after,success
+jump,1,1,26.902,grounded,rising,true
+jump,2,1,16.694,grounded,rising,true
+jump,3,1,16.630,grounded,rising,true
+attack,1,1,16.899,0,1,true
+attack,2,1,16.679,0,1,true
+attack,3,1,16.806,0,1,true
+slide,1,1,16.587,false,true,true
+slide,2,1,16.733,false,true,true
+slide,3,1,16.669,false,true,true
+switch_layer,1,1,35.668,0,1,true
+switch_layer,2,1,16.821,0,1,true
+switch_layer,3,1,16.647,0,1,true

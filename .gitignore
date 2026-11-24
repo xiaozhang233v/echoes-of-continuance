@@ -1,0 +1,8 @@
+.tools/
+.superpowers/
+builds/
+.proposal-preview/
+.scratch/
+.godot/
+CODEX_TASK_*.md
+assets/**/*.log

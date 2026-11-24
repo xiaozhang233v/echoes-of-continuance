@@ -1,0 +1,4 @@
+Offline selected export: legacy scipy/skimage calls are fail-on-use stubs.
+COMMAND: C:\Users\张行健\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\export_godot.py C:\Users\张行健\Documents\ChatGPT\CAO_Final\game\assets\characters\elias --clips run
+run               48 frames   48 ticks
+Completed: no unavailable scipy/skimage operation called.

@@ -1,0 +1,9 @@
+# build outputs, rebuilt by rebuild_arc.sh
+out*/
+__pycache__/
+# sprite-gen derived caches and logs (extract re-derives frames/ from raw/)
+rows/frames/
+*.log
+.sprite-gen.lock
+.frames.sg-staging/
+.*.sg-rwlock

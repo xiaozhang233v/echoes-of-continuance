@@ -1,0 +1,5 @@
+- walk: extra motion reference references/walk_guide_level.png (../../hound/source/walk_guide.py: four-beat walk, three feet down per frame), attached by ../run_rows.sh.
+- walk: take c1 picked (colours match the idle; c2's legs drift lighter green).
+- turn: take c2 picked (looks back, curls into a U, faces right, as asked).
+- attack: take c2 picked (the raised shield in the warning frame is the clearest tell).
+- damage: take c2 picked (vent sparks attached to the body; c1 sprays loose sparks).

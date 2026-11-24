@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "sprite-gen-request",
+  "engine": "component-row",
+  "character": {
+    "id": "elias",
+    "description": "",
+    "base_image": "base-source.png"
+  },
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "magenta",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ],
+    "selection": "manual"
+  },
+  "states": {
+    "combo_cfix_body": {
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "action": "Three frames of the same man with no tool, nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the attached rows. Anatomy matters: his shoulders only rotate forward and up, the arms never twist behind his head or behind his back. Frame 1: copy the last pose of the first attached row: both arms raised up in front of his face, torso leaning back, front knee lifted. Frame 2, the new pose: a long step forward with the front foot about to land, as in the second frame of the second attached row, the torso upright and starting to come forward, and both arms raised overhead in front of his forehead: both elbows are forward of his head, the near upper arm passes in front of the side of his face, both closed fists are together above his forehead, slightly ahead of his head, with a hollow gap as if gripping one bar. His face stays visible below the arm. Frame 3: copy the third frame of the second attached row, the right arm reaching up and forward."
+    }
+  },
+  "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+  "layout": "taxonomy/v1",
+  "fit": {
+    "align_x": "foot-centroid",
+    "align_y": "bottom"
+  }
+}

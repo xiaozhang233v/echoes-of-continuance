@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "fall4_body": {
+   "frames": 2,
+   "fps": 12,
+   "loop": false,
+   "action": "Two mid-air falling frames, facing right. Two pose references are attached. In the row labelled too_low the arms hang by the waist: too low. In the row labelled too_far the arms reach too far forward and back on screen. Draw exactly between them, nearer to too_low in width. Same man, same head, same legs, same feet, same scarf, same size and rendering, nothing in his hands and nothing on his back. He raises both arms out to his own left and right, about 70 degrees out from hanging, not level. The body stays almost side-on, chest turned at most 10 degrees to the viewer. The near arm is foreshortened toward the camera; the far arm is foreshortened away. Exact placement on screen: both hands sit at upper chest height, level with each other, clearly higher than the belt and lower than the shoulder. The near hand sticks out behind the back of the torso by only half a head width. The far hand sticks out in front of the chest by only half a head width. Both elbows stay close to the torso outline. The arm spread on screen is about 1.6 torso widths at most. Hands relaxed and simple. Frame 2 is the same with the hands very slightly higher."
+  }
+ }
+}

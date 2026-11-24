@@ -1,0 +1,5 @@
+# Look B Memory twins (lead 2026-10-27): 1 candidates per sheet, from make_memb_jobs.py
+memb_props_floor_a_1|0_common_memory_b.txt,memb_props_floor.txt|refs/twin_props_floor_a.png,refs/style_memb_board.png
+memb_wall_bay_plain_a_1|0_common_memory_b.txt,memb_bay_bg.txt,memb_bay_plain.txt|refs/twin_bay_plain_a.png,refs/style_memb_board.png
+memb_wall_bay_window_a_1|0_common_memory_b.txt,memb_bay_bg.txt,memb_bay_window.txt|refs/twin_bay_window_a.png,refs/style_memb_board.png
+memb_wall_upper_band_a_1|0_common_memory_b.txt,memb_upper_band.txt|refs/twin_upper_band_a.png,refs/style_memb_board.png

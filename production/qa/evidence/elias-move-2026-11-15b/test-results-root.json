@@ -1,0 +1,242 @@
+[
+  {
+    "name": "foreground_freight_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\foreground_freight_checks.engine.log",
+      "-s",
+      "res://tests/foreground_freight_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 4.72,
+    "summary": [
+      "FOREGROUND FREIGHT CHECKS PASSED (9)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\foreground_freight_checks.log"
+  },
+  {
+    "name": "three_hit_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\three_hit_checks.engine.log",
+      "-s",
+      "res://tests/three_hit_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 8.45,
+    "summary": [
+      "THREE HIT CHECKS PASSED (333)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\three_hit_checks.log"
+  },
+  {
+    "name": "air_moves_off_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\air_moves_off_checks.engine.log",
+      "-s",
+      "res://tests/air_moves_off_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 2.72,
+    "summary": [
+      "AIR MOVES OFF CHECKS PASSED (53)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\air_moves_off_checks.log"
+  },
+  {
+    "name": "combat_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\combat_checks.engine.log",
+      "-s",
+      "res://tests/combat_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 8.83,
+    "summary": [
+      "COMBAT CHECKS PASSED (45)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\combat_checks.log"
+  },
+  {
+    "name": "defense_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\defense_checks.engine.log",
+      "-s",
+      "res://tests/defense_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 7.77,
+    "summary": [
+      "DEFENSE CHECKS PASSED (51)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\defense_checks.log"
+  },
+  {
+    "name": "reachability_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\reachability_checks.engine.log",
+      "-s",
+      "res://tests/reachability_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 35.91,
+    "summary": [
+      "REACHABILITY CHECKS PASSED (2818; 561 attempts)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\reachability_checks.log"
+  },
+  {
+    "name": "variant_and_feel_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\variant_and_feel_checks.engine.log",
+      "-s",
+      "res://tests/variant_and_feel_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 4.09,
+    "summary": [
+      "VARIANT AND FEEL CHECKS PASSED (55)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\variant_and_feel_checks.log"
+  },
+  {
+    "name": "slice_foundation_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\slice_foundation_checks.engine.log",
+      "-s",
+      "res://tests/slice_foundation_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 3.47,
+    "summary": [
+      "SLICE FOUNDATION CHECKS PASSED (44)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\slice_foundation_checks.log"
+  },
+  {
+    "name": "enemy_body_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\enemy_body_checks.engine.log",
+      "-s",
+      "res://tests/enemy_body_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 11.69,
+    "summary": [
+      "ENEMY BODY CHECKS PASSED (47)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\enemy_body_checks.log"
+  },
+  {
+    "name": "slice_route_playthrough",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\slice_route_playthrough.engine.log",
+      "-s",
+      "res://tests/slice_route_playthrough.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 12.39,
+    "summary": [
+      "ROUTE R2  x=1757 y=546 layer=0",
+      "ROUTE R3  x=4061 y=546 layer=0",
+      "ROUTE R4  x=6498 y=546 layer=0",
+      "ROUTE R5  x=9565 y=546 layer=0",
+      "ROUTE R6 C2  x=12128 y=546 layer=0",
+      "ROUTE R6 C3  x=13468 y=426 layer=0",
+      "ROUTE R7  x=15198 y=546 layer=0",
+      "ROUTE R8  x=18270 y=-54 layer=0",
+      "ROUTE health=4 deaths=0",
+      "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\slice_route_playthrough.log"
+  },
+  {
+    "name": "vertical_slice_checks",
+    "command": [
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\game",
+      "--log-file",
+      "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\vertical_slice_checks.engine.log",
+      "-s",
+      "res://tests/vertical_slice_checks.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 27.53,
+    "summary": [
+      "VERTICAL SLICE CHECKS PASSED (74)"
+    ],
+    "log": "production\\qa\\evidence\\elias-move-2026-11-15b\\logs\\vertical_slice_checks.log"
+  }
+]

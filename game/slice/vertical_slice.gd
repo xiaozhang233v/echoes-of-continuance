@@ -1,0 +1,101 @@
+class_name VerticalSlice
+extends SliceWorld
+## The vertical slice, graybox (design/levels/vertical-slice-outer-core.md):
+## eight rooms laid out at 1 EH = 120 px from slice_layout.gd, Present dressed
+## with environment kit v1, Memory with clean placeholder panels until the
+## Memory kit is approved. Launch: res://slice/vertical_slice.tscn
+## User args (after "--"): --start=<room id> to begin at a room's entry
+## (r1..r8, with the Anchor from r3 on), --skip-intro.
+
+const ROOM_SCRIPTS := {
+	&"r1": preload("res://slice/rooms/r1_ward.gd"),
+	&"r2": preload("res://slice/rooms/r2_corridor.gd"),
+	&"r3": preload("res://slice/rooms/r3_lab.gd"),
+	&"r4": preload("res://slice/rooms/r4_transfer.gd"),
+	&"r5": preload("res://slice/rooms/r5_staff.gd"),
+	&"r6": preload("res://slice/rooms/r6_service.gd"),
+	&"r7": preload("res://slice/rooms/r7_hydraulics.gd"),
+	&"r8": preload("res://slice/rooms/r8_overlook.gd"),
+}
+
+var builder: SliceBuilder
+var rooms: Dictionary = {}
+var backdrop: KitBackdrop
+var start_room: StringName = &"r1"
+var skip_intro := false
+
+
+func _init() -> void:
+	bounds = Rect2(-400, -1200, 20200, 2600)
+	kill_y = SliceLayout.KILL_Y
+	anchor_acquired = false
+	switch_step_up = SliceLayout.SWITCH_STEP_UP
+	# Lead 2026-10-27: the Present is cold (variant B, overrides the art
+	# bible's warm Present); Memory is an even steel-blue top light.
+	present_ambient = Color(0.44, 0.48, 0.54)
+	# Neutral: the Memory art shows as drawn, not washed by a tint.
+	memory_ambient = Color(1, 1, 1)
+
+
+func build_room() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--start="):
+			start_room = StringName(arg.trim_prefix("--start="))
+		elif arg == "--skip-intro":
+			skip_intro = true
+	builder = SliceBuilder.new(self)
+	backdrop = KitBackdrop.new()
+	add_child(backdrop)
+	layer_changed.connect(func(layer: int) -> void: backdrop.memory = layer == 1)
+	for id: StringName in ROOM_SCRIPTS:
+		var room: SliceRoom = ROOM_SCRIPTS[id].new()
+		room.name = str(id).to_upper()
+		add_child(room)
+		room.setup(self, builder, id)
+		rooms[id] = room
+	rooms[&"r5"].powered.connect(rooms[&"r6"].power_on)
+	# Below every floor: dark earth and shafts, never the sky backdrop.
+	for id: StringName in SliceLayout.ROOMS:
+		var data := SliceLayout.room(id)
+		# From the floor line down: the slabs draw over it, and pits show no sky band.
+		var under := Rect2(data.x0 - 40, data.ground, data.x1 - data.x0 + 80, 2000)
+		builder.dark_fill(under, SliceBuilder.PRESENT, -11)
+		builder.dark_fill(under, SliceBuilder.MEMORY, -11)
+
+
+func _ready() -> void:
+	super._ready()
+	if start_room != &"r1" or skip_intro or testing:
+		rooms[&"r1"].skip_intro()
+	if start_room != &"r1":
+		begin_at(start_room)
+
+
+## The SliceLayout room around [param at]: enemies hunt only there.
+func chase_span(at: Vector2) -> Vector2:
+	for id: StringName in SliceLayout.ROOMS:
+		var data := SliceLayout.room(id)
+		if at.x >= data.x0 and at.x < data.x1:
+			return Vector2(data.x0, data.x1)
+	return super.chase_span(at)
+
+
+## Puts Elias at a room's entry with the progress the rooms before it imply.
+func begin_at(id: StringName) -> void:
+	var order: Array = ROOM_SCRIPTS.keys()
+	var index := order.find(id)
+	if index < 0:
+		return
+	anchor_acquired = index >= 3
+	if index >= 3:
+		rooms[&"r3"].p1_done = true
+	if index >= 5 and not rooms[&"r5"].is_powered:
+		rooms[&"r5"]._power_on()
+	var data := SliceLayout.room(id)
+	var at := Vector2(data.x0 + 140, data.ground - player.body_size.y / 2.0)
+	set_checkpoint(StringName(str(id) + "_entry"), at)
+	player.position = at
+	player.velocity = Vector2.ZERO
+	player.reset_physics_interpolation()
+	camera.bounds = rooms[id].frame_rect
+	camera.snap_to_target()

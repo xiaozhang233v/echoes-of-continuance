@@ -1,0 +1,3 @@
+- pinned: extra identity reference ../../design/identity/key_A_cut.png (as final_air used), attached by ../run_pin.sh.
+- pinned: take c1 picked (raw/pinned.png): bracer across the chest, then arm up with a knee kick, then the push-off; head to the left.
+- scale: head matching fails on the lying frames (0.48 and 0.27, rotated or not). The sitting push-off frame matches best (0.72) at 0.69, in line with hurt 0.68 and heavy_land 0.71 from the same base; 0.69 also gives sensible sizes at 120 (sitting ~60 px, lying ~94 px long). Set as scale_final_v3.json['pinned'] (one scale per row).

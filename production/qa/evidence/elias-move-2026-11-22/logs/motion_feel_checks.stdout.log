@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+MEASURE stop ticks=5 distance=12.0453
+MEASURE moving light landing ticks=3
+MEASURE jump ticks=45 apex=113.830978 speed=708.720205 gravity=2522.725000
+MEASURE running jump ticks=45 apex=113.815109 distance_art_px=276.165585 gain_percent=9.755132
+MEASURE double jump moving=false ticks=70 extra_art_px=66.535187
+MEASURE double jump moving=true ticks=70 extra_art_px=66.535187
+MEASURE slide ticks=20 distance=104.692276
+MEASURE cable end=1261.1921 required=1252.0000
+MEASURE cable start=20 cleared=true end=1259.1921
+MEASURE cable start=30 cleared=true end=1254.6924
+MEASURE cable start=40 cleared=true end=1254.0612
+MEASURE cable start=50 cleared=true end=1255.8004
+MEASURE cable start=60 cleared=true end=1254.6049
+MEASURE cable start=70 cleared=true end=1256.3441
+MEASURE cable start=80 cleared=true end=1255.1486
+MEASURE cable start=90 cleared=true end=1253.9530
+MEASURE cable start=100 cleared=true end=1255.6923
+MEASURE cable start=110 cleared=true end=1254.4967
+MEASURE cable start=120 cleared=false end=1163.9965
+MEASURE cable start=130 cleared=false end=1154.6924
+MEASURE cable start=140 cleared=false end=1144.6924
+MEASURE cable start=150 cleared=false end=1134.6924
+MEASURE cable start=160 cleared=false end=1124.6924
+MEASURE cable start=170 cleared=false end=1114.6924
+MEASURE cable start=180 cleared=false end=1104.6923
+MEASURE cable start=190 cleared=false end=1094.6924
+MEASURE cable start=200 cleared=false end=1084.6924
+MEASURE cable farthest_start=110 px step=10 scan=20..200
+MOTION FEEL CHECKS PASSED (575)

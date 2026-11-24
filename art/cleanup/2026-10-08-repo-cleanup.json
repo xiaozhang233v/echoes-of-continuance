@@ -1,0 +1,94 @@
+{
+ "date": "2026-10-08",
+ "reason": "repo tidy-up after Elias final: everything old and unused (lead: 只要是旧的不需要使用的都可以删去); moved to the Windows Recycle Bin",
+ "moved_not_deleted": {
+  "444b4a8e1d547752b0cec11dc03934ac.jpg": "assets/characters/elias_final/design/concepts/elias_original_concept_sheet.jpg"
+ },
+ "kept_by_lead": [
+  ".agents/skills",
+  "output/tools/godot-4.7.2",
+  ".git (no gc)"
+ ],
+ "items": [
+  {
+   "path": "启动试玩.cmd",
+   "files": 1,
+   "mb": 0.0,
+   "why": "launcher for the old combat prototype"
+  },
+  {
+   "path": "prototypes/combat_review",
+   "files": 301,
+   "mb": 11.24,
+   "why": "old combat prototype (frames_v3 painterly Elias, walk/charge/dash); was project.godot main scene"
+  },
+  {
+   "path": "output/tools/godot-4.5",
+   "files": 5,
+   "mb": 158.36,
+   "why": "old Godot 4.5 portable, replaced by 4.7.2"
+  },
+  {
+   "path": "output/godot-check.log",
+   "files": 1,
+   "mb": 0.0,
+   "why": "old Godot log (2026-10-03)"
+  },
+  {
+   "path": "output/godot-import-console.log",
+   "files": 1,
+   "mb": 0.01,
+   "why": "old Godot log (2026-10-03)"
+  },
+  {
+   "path": "output/godot-import.log",
+   "files": 1,
+   "mb": 0.01,
+   "why": "old Godot log (2026-10-03)"
+  },
+  {
+   "path": "output/godot-runtime.log",
+   "files": 1,
+   "mb": 0.0,
+   "why": "old Godot log (2026-10-03)"
+  },
+  {
+   "path": "production/session-state/_final_build.log",
+   "files": 1,
+   "mb": 0.0,
+   "why": "build log left over from the final rebuild"
+  },
+  {
+   "path": "tools/asset-pipeline",
+   "files": 9,
+   "mb": 0.12,
+   "why": "puppet route, old sprite/VFX exporters and their tests; their inputs were recycled 2026-10-05"
+  },
+  {
+   "path": "production/animation-review",
+   "files": 2,
+   "mb": 0.59,
+   "why": "review images of the deleted idle v1 / walk v1"
+  },
+  {
+   "path": "production/qa/evidence",
+   "files": 13,
+   "mb": 2.75,
+   "why": "QA evidence for deleted assets (old model sheet, painterly idle, old VFX)"
+  },
+  {
+   "path": "444b4a8e1d547752b0cec11dc03934ac.jpg.import",
+   "files": 1,
+   "mb": 0.0,
+   "why": "Godot import sidecar of the concept sheet, which moved to a .gdignore folder"
+  },
+  {
+   "path": "output/meshy",
+   "files": 12,
+   "mb": 17.0,
+   "why": "old 3D route: Meshy input images for Elias / Arc Cutter (2026-09-24); lead asked to delete it too"
+  }
+ ],
+ "total_mb": 190.1,
+ "total_files": 349
+}

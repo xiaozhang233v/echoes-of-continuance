@@ -1,0 +1,3156 @@
+{
+  "gifs": [
+    {
+      "file": "jump-right-1x.gif",
+      "rendered_frames": 45,
+      "duration_ms": 1570,
+      "source_intervals_verified": 45,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/jump-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        440,
+        310,
+        660,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 244472
+    },
+    {
+      "file": "jump-right-4x-slow.gif",
+      "rendered_frames": 45,
+      "duration_ms": 6280,
+      "source_intervals_verified": 45,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/jump-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        440,
+        310,
+        660,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 244472
+    },
+    {
+      "file": "run-jump-right-1x.gif",
+      "rendered_frames": 50,
+      "duration_ms": 1750,
+      "source_intervals_verified": 50,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-jump-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        420,
+        310,
+        700,
+        630
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 2222863
+    },
+    {
+      "file": "run-jump-right-4x-slow.gif",
+      "rendered_frames": 50,
+      "duration_ms": 7000,
+      "source_intervals_verified": 50,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-jump-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        420,
+        310,
+        700,
+        630
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 2222863
+    },
+    {
+      "file": "double-jump-right-1x.gif",
+      "rendered_frames": 60,
+      "duration_ms": 2100,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/double-jump-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        440,
+        260,
+        660,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 316659
+    },
+    {
+      "file": "double-jump-right-4x-slow.gif",
+      "rendered_frames": 60,
+      "duration_ms": 8400,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/double-jump-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        440,
+        260,
+        660,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 316659
+    },
+    {
+      "file": "dodge-right-1x.gif",
+      "rendered_frames": 33,
+      "duration_ms": 1150,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/dodge-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 1078977
+    },
+    {
+      "file": "dodge-right-4x-slow.gif",
+      "rendered_frames": 33,
+      "duration_ms": 4600,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/dodge-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 1078977
+    },
+    {
+      "file": "run-stop-right-1x.gif",
+      "rendered_frames": 60,
+      "duration_ms": 2100,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-stop-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        650
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 3003293
+    },
+    {
+      "file": "run-stop-right-4x-slow.gif",
+      "rendered_frames": 60,
+      "duration_ms": 8400,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-stop-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        650
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 3003293
+    },
+    {
+      "file": "deflect-right-1x.gif",
+      "rendered_frames": 33,
+      "duration_ms": 1150,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/deflect-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 555975
+    },
+    {
+      "file": "deflect-right-4x-slow.gif",
+      "rendered_frames": 33,
+      "duration_ms": 4600,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/deflect-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 555975
+    },
+    {
+      "file": "jump-left-1x.gif",
+      "rendered_frames": 45,
+      "duration_ms": 1570,
+      "source_intervals_verified": 45,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/jump-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        500,
+        310,
+        720,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 322011
+    },
+    {
+      "file": "jump-left-4x-slow.gif",
+      "rendered_frames": 45,
+      "duration_ms": 6280,
+      "source_intervals_verified": 45,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/jump-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        500,
+        310,
+        720,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 322011
+    },
+    {
+      "file": "run-jump-left-1x.gif",
+      "rendered_frames": 50,
+      "duration_ms": 1750,
+      "source_intervals_verified": 50,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-jump-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        200,
+        310,
+        760,
+        630
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 496369
+    },
+    {
+      "file": "run-jump-left-4x-slow.gif",
+      "rendered_frames": 50,
+      "duration_ms": 7000,
+      "source_intervals_verified": 50,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-jump-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        200,
+        310,
+        760,
+        630
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 496369
+    },
+    {
+      "file": "double-jump-left-1x.gif",
+      "rendered_frames": 60,
+      "duration_ms": 2100,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/double-jump-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        500,
+        260,
+        720,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 406843
+    },
+    {
+      "file": "double-jump-left-4x-slow.gif",
+      "rendered_frames": 60,
+      "duration_ms": 8400,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/double-jump-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        500,
+        260,
+        720,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 406843
+    },
+    {
+      "file": "dodge-left-1x.gif",
+      "rendered_frames": 33,
+      "duration_ms": 1150,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/dodge-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 250293
+    },
+    {
+      "file": "dodge-left-4x-slow.gif",
+      "rendered_frames": 33,
+      "duration_ms": 4600,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/dodge-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 250293
+    },
+    {
+      "file": "run-stop-left-1x.gif",
+      "rendered_frames": 60,
+      "duration_ms": 2100,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-stop-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        80,
+        420,
+        800,
+        650
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 447466
+    },
+    {
+      "file": "run-stop-left-4x-slow.gif",
+      "rendered_frames": 60,
+      "duration_ms": 8400,
+      "source_intervals_verified": 60,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/run-stop-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        80,
+        420,
+        800,
+        650
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 447466
+    },
+    {
+      "file": "deflect-left-1x.gif",
+      "rendered_frames": 33,
+      "duration_ms": 1150,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/deflect-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 239990
+    },
+    {
+      "file": "deflect-left-4x-slow.gif",
+      "rendered_frames": 33,
+      "duration_ms": 4600,
+      "source_intervals_verified": 33,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/elias-move4-capture/frames/deflect-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        400,
+        420,
+        800,
+        620
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 239990
+    }
+  ],
+  "scenarios": {
+    "jump-right": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "jump_takeoff",
+          "move_j1"
+        ],
+        [
+          "jump_takeoff",
+          "move_jt"
+        ],
+        [
+          "jump_takeoff",
+          "move_L1"
+        ],
+        [
+          "jump_rise",
+          "move_jr1"
+        ],
+        [
+          "jump_rise",
+          "move_L2"
+        ],
+        [
+          "jump_rise",
+          "move_jr2"
+        ],
+        [
+          "jump_apex",
+          "move_L3"
+        ],
+        [
+          "jump_fall",
+          "move_ja1"
+        ],
+        [
+          "jump_land",
+          "move_j6"
+        ],
+        [
+          "jump_land",
+          "move_jl"
+        ],
+        [
+          "jump_land",
+          "move_jl2"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ]
+      ],
+      "frames": 90,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-jump-right-01.webp",
+        "inspect-jump-right-02.webp",
+        "inspect-jump-right-03.webp"
+      ],
+      "fall_ramp_pages": [
+        "inspect-fall-ramp-jump-right-01.webp",
+        "inspect-fall-ramp-jump-right-02.webp"
+      ]
+    },
+    "run-jump-right": {
+      "drawings": [
+        [
+          "run_start",
+          "move_rs1"
+        ],
+        [
+          "run_start",
+          "move_rsA"
+        ],
+        [
+          "run_start",
+          "move_rs2"
+        ],
+        [
+          "run_start",
+          "move_rsB"
+        ],
+        [
+          "run_start",
+          "move_rs3"
+        ],
+        [
+          "run",
+          "run48_0"
+        ],
+        [
+          "run",
+          "run48_1"
+        ],
+        [
+          "run",
+          "run48_2"
+        ],
+        [
+          "jump_takeoff",
+          "move_j1"
+        ],
+        [
+          "jump_takeoff",
+          "move_jt"
+        ],
+        [
+          "jump_takeoff",
+          "move_L1"
+        ],
+        [
+          "jump_rise",
+          "move_jr1"
+        ],
+        [
+          "jump_rise",
+          "move_L2"
+        ],
+        [
+          "jump_rise",
+          "move_jr2"
+        ],
+        [
+          "jump_apex",
+          "move_L3"
+        ],
+        [
+          "jump_fall",
+          "move_ja1"
+        ],
+        [
+          "jump_land",
+          "move_jl"
+        ],
+        [
+          "jump_land",
+          "move_jl2"
+        ],
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ],
+        [
+          "idle",
+          "idle_b03"
+        ]
+      ],
+      "frames": 100,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-run-jump-right-01.webp",
+        "inspect-run-jump-right-02.webp",
+        "inspect-run-jump-right-03.webp",
+        "inspect-run-jump-right-04.webp"
+      ],
+      "fall_ramp_pages": [
+        "inspect-fall-ramp-run-jump-right-01.webp",
+        "inspect-fall-ramp-run-jump-right-02.webp"
+      ]
+    },
+    "double-jump-right": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "jump_takeoff",
+          "move_j1"
+        ],
+        [
+          "jump_takeoff",
+          "move_jt"
+        ],
+        [
+          "jump_takeoff",
+          "move_L1"
+        ],
+        [
+          "jump_rise",
+          "move_jr1"
+        ],
+        [
+          "jump_rise",
+          "move_L2"
+        ],
+        [
+          "jump_rise",
+          "move_jr2"
+        ],
+        [
+          "jump_apex",
+          "move_L3"
+        ],
+        [
+          "double_jump",
+          "move_R1"
+        ],
+        [
+          "double_jump",
+          "move_R2"
+        ],
+        [
+          "double_jump",
+          "move_R3"
+        ],
+        [
+          "double_jump",
+          "move_R4"
+        ],
+        [
+          "double_jump",
+          "move_R5"
+        ],
+        [
+          "double_jump",
+          "move_R6"
+        ],
+        [
+          "double_jump",
+          "move_R7"
+        ],
+        [
+          "double_jump",
+          "move_R8"
+        ],
+        [
+          "double_jump_rise",
+          "move_D5"
+        ],
+        [
+          "double_jump_apex",
+          "move_D5"
+        ],
+        [
+          "jump_fall",
+          "move_ja1"
+        ],
+        [
+          "jump_land",
+          "move_j6"
+        ],
+        [
+          "jump_land",
+          "move_jl"
+        ],
+        [
+          "jump_land",
+          "move_jl2"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ],
+        [
+          "idle",
+          "idle_b03"
+        ]
+      ],
+      "frames": 120,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-double-jump-right-01.webp",
+        "inspect-double-jump-right-02.webp",
+        "inspect-double-jump-right-03.webp",
+        "inspect-double-jump-right-04.webp",
+        "inspect-double-jump-right-05.webp"
+      ],
+      "cloud": {
+        "first_visual_tick": 2,
+        "world_position": [
+          640.0,
+          461.4926
+        ],
+        "rendered_frames": 15,
+        "cloud_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "first_cloud_frame": 0,
+        "world_position_locked": true
+      },
+      "fall_ramp_pages": [
+        "inspect-fall-ramp-double-jump-right-01.webp",
+        "inspect-fall-ramp-double-jump-right-02.webp"
+      ]
+    },
+    "dodge-right": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "slide",
+          "tw_run48_47__slide_0_m"
+        ],
+        [
+          "slide",
+          "slide_0"
+        ],
+        [
+          "slide",
+          "slide_1"
+        ],
+        [
+          "slide",
+          "slide_2"
+        ],
+        [
+          "slide",
+          "tw_slide_2__slide_3_1"
+        ],
+        [
+          "slide",
+          "tw_slide_2__slide_3_2"
+        ],
+        [
+          "slide",
+          "slide_3"
+        ],
+        [
+          "slide",
+          "tw_slide_3__slide_4_1"
+        ],
+        [
+          "slide",
+          "tw_slide_3__slide_4_2"
+        ],
+        [
+          "slide",
+          "slide_4"
+        ],
+        [
+          "slide",
+          "tw_slide_4__idle_1"
+        ],
+        [
+          "slide",
+          "tw_slide_4__idle_2"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ]
+      ],
+      "frames": 65,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-dodge-right-01.webp",
+        "inspect-dodge-right-02.webp",
+        "inspect-dodge-right-03.webp"
+      ]
+    },
+    "run-stop-right": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "run_start",
+          "move_rs1"
+        ],
+        [
+          "run_start",
+          "move_rsA"
+        ],
+        [
+          "run_start",
+          "move_rs2"
+        ],
+        [
+          "run_start",
+          "move_rsB"
+        ],
+        [
+          "run_start",
+          "move_rs3"
+        ],
+        [
+          "run",
+          "run48_0"
+        ],
+        [
+          "run",
+          "run48_1"
+        ],
+        [
+          "run",
+          "run48_2"
+        ],
+        [
+          "run",
+          "run48_3"
+        ],
+        [
+          "run",
+          "run48_4"
+        ],
+        [
+          "run",
+          "run48_5"
+        ],
+        [
+          "run",
+          "run48_6"
+        ],
+        [
+          "run",
+          "run48_7"
+        ],
+        [
+          "run",
+          "run48_8"
+        ],
+        [
+          "run",
+          "run48_9"
+        ],
+        [
+          "run",
+          "run48_10"
+        ],
+        [
+          "run",
+          "run48_11"
+        ],
+        [
+          "run",
+          "run48_12"
+        ],
+        [
+          "run",
+          "run48_13"
+        ],
+        [
+          "run",
+          "run48_14"
+        ],
+        [
+          "run",
+          "run48_15"
+        ],
+        [
+          "run",
+          "run48_16"
+        ],
+        [
+          "run",
+          "run48_17"
+        ],
+        [
+          "run",
+          "run48_18"
+        ],
+        [
+          "run",
+          "run48_19"
+        ],
+        [
+          "run",
+          "run48_20"
+        ],
+        [
+          "run",
+          "run48_21"
+        ],
+        [
+          "run",
+          "run48_22"
+        ],
+        [
+          "run",
+          "run48_23"
+        ],
+        [
+          "run",
+          "run48_24"
+        ],
+        [
+          "run",
+          "run48_25"
+        ],
+        [
+          "run",
+          "run48_26"
+        ],
+        [
+          "run",
+          "run48_27"
+        ],
+        [
+          "run",
+          "run48_28"
+        ],
+        [
+          "run",
+          "run48_29"
+        ],
+        [
+          "run",
+          "run48_30"
+        ],
+        [
+          "run",
+          "run48_31"
+        ],
+        [
+          "run",
+          "run48_32"
+        ],
+        [
+          "run",
+          "run48_33"
+        ],
+        [
+          "run",
+          "run48_34"
+        ],
+        [
+          "run",
+          "run48_35"
+        ],
+        [
+          "run",
+          "run48_36"
+        ],
+        [
+          "run",
+          "run48_37"
+        ],
+        [
+          "run",
+          "run48_38"
+        ],
+        [
+          "run",
+          "run48_39"
+        ],
+        [
+          "run",
+          "run48_40"
+        ],
+        [
+          "run",
+          "run48_41"
+        ],
+        [
+          "run",
+          "run48_42"
+        ],
+        [
+          "run",
+          "run48_43"
+        ],
+        [
+          "run",
+          "run48_44"
+        ],
+        [
+          "run",
+          "run48_45"
+        ],
+        [
+          "run",
+          "run48_46"
+        ],
+        [
+          "run",
+          "run48_47"
+        ],
+        [
+          "run_stop",
+          "move_st1"
+        ],
+        [
+          "run_stop",
+          "move_stA"
+        ],
+        [
+          "run_stop",
+          "move_st2"
+        ],
+        [
+          "run_stop",
+          "move_st3"
+        ],
+        [
+          "run_stop",
+          "move_stB"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ]
+      ],
+      "frames": 120,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-run-stop-right-01.webp",
+        "inspect-run-stop-right-02.webp",
+        "inspect-run-stop-right-03.webp",
+        "inspect-run-stop-right-04.webp",
+        "inspect-run-stop-right-05.webp",
+        "inspect-run-stop-right-06.webp",
+        "inspect-run-stop-right-07.webp",
+        "inspect-run-stop-right-08.webp",
+        "inspect-run-stop-right-09.webp",
+        "inspect-run-stop-right-10.webp",
+        "inspect-run-stop-right-11.webp"
+      ],
+      "run_drawings": 48,
+      "returned_to_stationary_idle": true
+    },
+    "deflect-right": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "deflect",
+          "deflect_d1"
+        ],
+        [
+          "deflect",
+          "deflect_dm1"
+        ],
+        [
+          "deflect",
+          "deflect_dm1b"
+        ],
+        [
+          "deflect",
+          "deflect_d2"
+        ],
+        [
+          "deflect",
+          "deflect_d3"
+        ],
+        [
+          "deflect",
+          "deflect_dm2"
+        ],
+        [
+          "deflect",
+          "deflect_dm2b"
+        ],
+        [
+          "deflect",
+          "deflect_d4"
+        ],
+        [
+          "deflect",
+          "deflect_d5"
+        ],
+        [
+          "idle_armed",
+          "armed_b00"
+        ],
+        [
+          "idle_armed",
+          "armed_b01"
+        ],
+        [
+          "idle_armed",
+          "armed_b02"
+        ]
+      ],
+      "frames": 65,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-deflect-right-01.webp",
+        "inspect-deflect-right-02.webp",
+        "inspect-deflect-right-03.webp"
+      ],
+      "recoil_px": 10.99980000000005,
+      "trigger": "EchoPlayer.recoil_from_block() in the real sandbox player"
+    },
+    "jump-left": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "jump_takeoff",
+          "move_j1"
+        ],
+        [
+          "jump_takeoff",
+          "move_jt"
+        ],
+        [
+          "jump_takeoff",
+          "move_L1"
+        ],
+        [
+          "jump_rise",
+          "move_jr1"
+        ],
+        [
+          "jump_rise",
+          "move_L2"
+        ],
+        [
+          "jump_rise",
+          "move_jr2"
+        ],
+        [
+          "jump_apex",
+          "move_L3"
+        ],
+        [
+          "jump_fall",
+          "move_ja1"
+        ],
+        [
+          "jump_land",
+          "move_j6"
+        ],
+        [
+          "jump_land",
+          "move_jl"
+        ],
+        [
+          "jump_land",
+          "move_jl2"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ]
+      ],
+      "frames": 90,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-jump-left-01.webp",
+        "inspect-jump-left-02.webp",
+        "inspect-jump-left-03.webp"
+      ],
+      "fall_ramp_pages": [
+        "inspect-fall-ramp-jump-left-01.webp",
+        "inspect-fall-ramp-jump-left-02.webp"
+      ]
+    },
+    "run-jump-left": {
+      "drawings": [
+        [
+          "run_start",
+          "move_rs1"
+        ],
+        [
+          "run_start",
+          "move_rsA"
+        ],
+        [
+          "run_start",
+          "move_rs2"
+        ],
+        [
+          "run_start",
+          "move_rsB"
+        ],
+        [
+          "run_start",
+          "move_rs3"
+        ],
+        [
+          "run",
+          "run48_0"
+        ],
+        [
+          "run",
+          "run48_1"
+        ],
+        [
+          "run",
+          "run48_2"
+        ],
+        [
+          "jump_takeoff",
+          "move_j1"
+        ],
+        [
+          "jump_takeoff",
+          "move_jt"
+        ],
+        [
+          "jump_takeoff",
+          "move_L1"
+        ],
+        [
+          "jump_rise",
+          "move_jr1"
+        ],
+        [
+          "jump_rise",
+          "move_L2"
+        ],
+        [
+          "jump_rise",
+          "move_jr2"
+        ],
+        [
+          "jump_apex",
+          "move_L3"
+        ],
+        [
+          "jump_fall",
+          "move_ja1"
+        ],
+        [
+          "jump_land",
+          "move_jl"
+        ],
+        [
+          "jump_land",
+          "move_jl2"
+        ],
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ],
+        [
+          "idle",
+          "idle_b03"
+        ]
+      ],
+      "frames": 100,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-run-jump-left-01.webp",
+        "inspect-run-jump-left-02.webp",
+        "inspect-run-jump-left-03.webp",
+        "inspect-run-jump-left-04.webp"
+      ],
+      "fall_ramp_pages": [
+        "inspect-fall-ramp-run-jump-left-01.webp",
+        "inspect-fall-ramp-run-jump-left-02.webp"
+      ]
+    },
+    "double-jump-left": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "jump_takeoff",
+          "move_j1"
+        ],
+        [
+          "jump_takeoff",
+          "move_jt"
+        ],
+        [
+          "jump_takeoff",
+          "move_L1"
+        ],
+        [
+          "jump_rise",
+          "move_jr1"
+        ],
+        [
+          "jump_rise",
+          "move_L2"
+        ],
+        [
+          "jump_rise",
+          "move_jr2"
+        ],
+        [
+          "jump_apex",
+          "move_L3"
+        ],
+        [
+          "double_jump",
+          "move_R1"
+        ],
+        [
+          "double_jump",
+          "move_R2"
+        ],
+        [
+          "double_jump",
+          "move_R3"
+        ],
+        [
+          "double_jump",
+          "move_R4"
+        ],
+        [
+          "double_jump",
+          "move_R5"
+        ],
+        [
+          "double_jump",
+          "move_R6"
+        ],
+        [
+          "double_jump",
+          "move_R7"
+        ],
+        [
+          "double_jump",
+          "move_R8"
+        ],
+        [
+          "double_jump_rise",
+          "move_D5"
+        ],
+        [
+          "double_jump_apex",
+          "move_D5"
+        ],
+        [
+          "jump_fall",
+          "move_ja1"
+        ],
+        [
+          "jump_land",
+          "move_j6"
+        ],
+        [
+          "jump_land",
+          "move_jl"
+        ],
+        [
+          "jump_land",
+          "move_jl2"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ],
+        [
+          "idle",
+          "idle_b03"
+        ]
+      ],
+      "frames": 120,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-double-jump-left-01.webp",
+        "inspect-double-jump-left-02.webp",
+        "inspect-double-jump-left-03.webp",
+        "inspect-double-jump-left-04.webp",
+        "inspect-double-jump-left-05.webp"
+      ],
+      "cloud": {
+        "first_visual_tick": 2,
+        "world_position": [
+          640.0,
+          461.4926
+        ],
+        "rendered_frames": 15,
+        "cloud_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "first_cloud_frame": 0,
+        "world_position_locked": true
+      },
+      "fall_ramp_pages": [
+        "inspect-fall-ramp-double-jump-left-01.webp",
+        "inspect-fall-ramp-double-jump-left-02.webp"
+      ]
+    },
+    "dodge-left": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "slide",
+          "tw_run48_47__slide_0_m"
+        ],
+        [
+          "slide",
+          "slide_0"
+        ],
+        [
+          "slide",
+          "slide_1"
+        ],
+        [
+          "slide",
+          "slide_2"
+        ],
+        [
+          "slide",
+          "tw_slide_2__slide_3_1"
+        ],
+        [
+          "slide",
+          "tw_slide_2__slide_3_2"
+        ],
+        [
+          "slide",
+          "slide_3"
+        ],
+        [
+          "slide",
+          "tw_slide_3__slide_4_1"
+        ],
+        [
+          "slide",
+          "tw_slide_3__slide_4_2"
+        ],
+        [
+          "slide",
+          "slide_4"
+        ],
+        [
+          "slide",
+          "tw_slide_4__idle_1"
+        ],
+        [
+          "slide",
+          "tw_slide_4__idle_2"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ]
+      ],
+      "frames": 65,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-dodge-left-01.webp",
+        "inspect-dodge-left-02.webp",
+        "inspect-dodge-left-03.webp"
+      ]
+    },
+    "run-stop-left": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "run_start",
+          "move_rs1"
+        ],
+        [
+          "run_start",
+          "move_rsA"
+        ],
+        [
+          "run_start",
+          "move_rs2"
+        ],
+        [
+          "run_start",
+          "move_rsB"
+        ],
+        [
+          "run_start",
+          "move_rs3"
+        ],
+        [
+          "run",
+          "run48_0"
+        ],
+        [
+          "run",
+          "run48_1"
+        ],
+        [
+          "run",
+          "run48_2"
+        ],
+        [
+          "run",
+          "run48_3"
+        ],
+        [
+          "run",
+          "run48_4"
+        ],
+        [
+          "run",
+          "run48_5"
+        ],
+        [
+          "run",
+          "run48_6"
+        ],
+        [
+          "run",
+          "run48_7"
+        ],
+        [
+          "run",
+          "run48_8"
+        ],
+        [
+          "run",
+          "run48_9"
+        ],
+        [
+          "run",
+          "run48_10"
+        ],
+        [
+          "run",
+          "run48_11"
+        ],
+        [
+          "run",
+          "run48_12"
+        ],
+        [
+          "run",
+          "run48_13"
+        ],
+        [
+          "run",
+          "run48_14"
+        ],
+        [
+          "run",
+          "run48_15"
+        ],
+        [
+          "run",
+          "run48_16"
+        ],
+        [
+          "run",
+          "run48_17"
+        ],
+        [
+          "run",
+          "run48_18"
+        ],
+        [
+          "run",
+          "run48_19"
+        ],
+        [
+          "run",
+          "run48_20"
+        ],
+        [
+          "run",
+          "run48_21"
+        ],
+        [
+          "run",
+          "run48_22"
+        ],
+        [
+          "run",
+          "run48_23"
+        ],
+        [
+          "run",
+          "run48_24"
+        ],
+        [
+          "run",
+          "run48_25"
+        ],
+        [
+          "run",
+          "run48_26"
+        ],
+        [
+          "run",
+          "run48_27"
+        ],
+        [
+          "run",
+          "run48_28"
+        ],
+        [
+          "run",
+          "run48_29"
+        ],
+        [
+          "run",
+          "run48_30"
+        ],
+        [
+          "run",
+          "run48_31"
+        ],
+        [
+          "run",
+          "run48_32"
+        ],
+        [
+          "run",
+          "run48_33"
+        ],
+        [
+          "run",
+          "run48_34"
+        ],
+        [
+          "run",
+          "run48_35"
+        ],
+        [
+          "run",
+          "run48_36"
+        ],
+        [
+          "run",
+          "run48_37"
+        ],
+        [
+          "run",
+          "run48_38"
+        ],
+        [
+          "run",
+          "run48_39"
+        ],
+        [
+          "run",
+          "run48_40"
+        ],
+        [
+          "run",
+          "run48_41"
+        ],
+        [
+          "run",
+          "run48_42"
+        ],
+        [
+          "run",
+          "run48_43"
+        ],
+        [
+          "run",
+          "run48_44"
+        ],
+        [
+          "run",
+          "run48_45"
+        ],
+        [
+          "run",
+          "run48_46"
+        ],
+        [
+          "run",
+          "run48_47"
+        ],
+        [
+          "run_stop",
+          "move_st1"
+        ],
+        [
+          "run_stop",
+          "move_stA"
+        ],
+        [
+          "run_stop",
+          "move_st2"
+        ],
+        [
+          "run_stop",
+          "move_st3"
+        ],
+        [
+          "run_stop",
+          "move_stB"
+        ],
+        [
+          "idle",
+          "idle_b02"
+        ]
+      ],
+      "frames": 120,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-run-stop-left-01.webp",
+        "inspect-run-stop-left-02.webp",
+        "inspect-run-stop-left-03.webp",
+        "inspect-run-stop-left-04.webp",
+        "inspect-run-stop-left-05.webp",
+        "inspect-run-stop-left-06.webp",
+        "inspect-run-stop-left-07.webp",
+        "inspect-run-stop-left-08.webp",
+        "inspect-run-stop-left-09.webp",
+        "inspect-run-stop-left-10.webp",
+        "inspect-run-stop-left-11.webp"
+      ],
+      "run_drawings": 48,
+      "returned_to_stationary_idle": true
+    },
+    "deflect-left": {
+      "drawings": [
+        [
+          "idle",
+          "idle_b00"
+        ],
+        [
+          "idle",
+          "idle_b01"
+        ],
+        [
+          "deflect",
+          "deflect_d1"
+        ],
+        [
+          "deflect",
+          "deflect_dm1"
+        ],
+        [
+          "deflect",
+          "deflect_dm1b"
+        ],
+        [
+          "deflect",
+          "deflect_d2"
+        ],
+        [
+          "deflect",
+          "deflect_d3"
+        ],
+        [
+          "deflect",
+          "deflect_dm2"
+        ],
+        [
+          "deflect",
+          "deflect_dm2b"
+        ],
+        [
+          "deflect",
+          "deflect_d4"
+        ],
+        [
+          "deflect",
+          "deflect_d5"
+        ],
+        [
+          "idle_armed",
+          "armed_b00"
+        ],
+        [
+          "idle_armed",
+          "armed_b01"
+        ],
+        [
+          "idle_armed",
+          "armed_b02"
+        ]
+      ],
+      "frames": 65,
+      "consecutive_physics_serials": true,
+      "inspection_pages": [
+        "inspect-deflect-left-01.webp",
+        "inspect-deflect-left-02.webp",
+        "inspect-deflect-left-03.webp"
+      ],
+      "recoil_px": 10.99980000000005,
+      "trigger": "EchoPlayer.recoil_from_block() in the real sandbox player"
+    }
+  },
+  "runtime_acceptance_failures": [],
+  "gif_overview": "gif-overview.webp"
+}

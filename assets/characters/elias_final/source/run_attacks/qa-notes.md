@@ -1,0 +1,4 @@
+- run_attacks / slash2: extra motion reference concept/concept_B_agile.png (attached after the identity ref and layout guide; same call as gen-set otherwise)
+- run_attacks / thrust3: extra motion reference concept/concept_B_agile.png (attached after the identity ref and layout guide; same call as gen-set otherwise)
+- run_attacks / air_slash: extra motion reference concept/concept_D_air.png (attached after the identity ref and layout guide; same call as gen-set otherwise)
+- run_attacks / plunge: extra motion reference concept/concept_D_air.png (attached after the identity ref and layout guide; same call as gen-set otherwise)

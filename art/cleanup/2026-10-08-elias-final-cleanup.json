@@ -1,0 +1,112 @@
+{
+ "date": "2026-10-08",
+ "reason": "Elias final = v13 (v6 look, 48-drawing run, in-betweens at changes of pose); lead approved this list; moved to the Windows Recycle Bin",
+ "kept_in_final": "assets/characters/elias_final (godot/, design/, source/)",
+ "folders": [
+  {
+   "path": "art/character_2d/elias/source/out",
+   "mb": 7.26
+  },
+  {
+   "path": "art/character_2d/elias/source/out_v7",
+   "mb": 6.91
+  },
+  {
+   "path": "art/character_2d/elias/source/out_v8",
+   "mb": 6.46
+  },
+  {
+   "path": "art/character_2d/elias/source/out_v9",
+   "mb": 6.67
+  },
+  {
+   "path": "art/character_2d/elias/source/out_v10",
+   "mb": 0.83
+  },
+  {
+   "path": "art/character_2d/elias/source/out_v13",
+   "mb": 8.53
+  },
+  {
+   "path": "art/character_2d/elias/source/export_v7",
+   "mb": 0.66
+  },
+  {
+   "path": "art/character_2d/elias/source/export_v8",
+   "mb": 0.63
+  },
+  {
+   "path": "art/character_2d/elias/source/export_v9",
+   "mb": 0.64
+  },
+  {
+   "path": "art/character_2d/elias/source/export_v13",
+   "mb": 0.6
+  },
+  {
+   "path": "art/character_2d/elias/source/v7_run",
+   "mb": 14.42
+  },
+  {
+   "path": "art/character_2d/elias/source/v11_run",
+   "mb": 7.83
+  },
+  {
+   "path": "art/character_2d/elias/source/v11_tmp",
+   "mb": 5.95
+  },
+  {
+   "path": "art/character_2d/elias/source/tweens_v7",
+   "mb": 19.7
+  },
+  {
+   "path": "art/character_2d/elias/design/compare_v6_v7",
+   "mb": 8.31
+  },
+  {
+   "path": "art/character_2d/elias/design/clip_previews",
+   "mb": 0.64
+  },
+  {
+   "path": "assets/characters/elias",
+   "mb": 0.49
+  }
+ ],
+ "files": [
+  "art/character_2d/elias/source/actions_v7.py",
+  "art/character_2d/elias/source/armedit.py",
+  "art/character_2d/elias/source/armfix.py",
+  "art/character_2d/elias/source/armsplit.py",
+  "art/character_2d/elias/source/build_run24_v7.sh",
+  "art/character_2d/elias/source/compare_template.html",
+  "art/character_2d/elias/source/fit_run24.py",
+  "art/character_2d/elias/source/gen_v11.py",
+  "art/character_2d/elias/source/headlock.py",
+  "art/character_2d/elias/source/key_fix_v11.py",
+  "art/character_2d/elias/source/make_compare.py",
+  "art/character_2d/elias/source/make_cycle24.py",
+  "art/character_2d/elias/source/pick_takes_v7.py",
+  "art/character_2d/elias/source/pixclean.py",
+  "art/character_2d/elias/source/relscale_pair.py",
+  "art/character_2d/elias/source/req_v11_run.json",
+  "art/character_2d/elias/source/retake_v7.py",
+  "art/character_2d/elias/source/runbody.py",
+  "art/character_2d/elias/source/tween_v7.py",
+  "art/character_2d/elias/source/tween_x.py"
+ ],
+ "missing": [],
+ "after_packaging": [
+  {
+   "path": "art/character_2d",
+   "note": "old location after the move: README.zh-CN.md (superseded by assets/characters/elias_final/readme_zh_cn.md) and empty design/, source/"
+  },
+  {
+   "path": "assets/characters/elias_final/source/export_check",
+   "note": "rebuild check output, identical to godot/"
+  },
+  {
+   "path": "assets/characters/elias_final/source/_rebuild.log",
+   "note": "rebuild check log"
+  }
+ ]
+}

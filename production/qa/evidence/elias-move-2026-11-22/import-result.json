@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\\u5f20\u884c\u5065\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--editor",
+    "--path",
+    "C:\\Users\\\u5f20\u884c\u5065\\Documents\\ChatGPT\\CAO_Final\\game",
+    "--log-file",
+    "C:\\Users\\\u5f20\u884c\u5065\\Documents\\ChatGPT\\CAO_Final\\production\\qa\\evidence\\elias-move-2026-11-22\\logs\\import.engine.log",
+    "--quit"
+  ],
+  "exit_code": 0
+}

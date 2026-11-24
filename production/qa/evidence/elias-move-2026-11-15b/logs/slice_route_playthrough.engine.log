@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ROUTE R1 start  x=400 y=544 layer=0
+ROUTE R2  x=1757 y=546 layer=0
+ROUTE R3  x=4061 y=546 layer=0
+ROUTE R4  x=6498 y=546 layer=0
+ROUTE R5  x=9565 y=546 layer=0
+ROUTE R6 C2  x=12128 y=546 layer=0
+ROUTE R6 C3  x=13468 y=426 layer=0
+ROUTE R7  x=15198 y=546 layer=0
+ROUTE R8  x=18270 y=-54 layer=0
+ROUTE health=4 deaths=0
+SLICE ROUTE PLAYTHROUGH PASSED (52)

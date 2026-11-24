@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "skid_body": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the reference. He faces right. This is an action platformer, so the poses are dynamic, with a clear line of action and strong silhouettes, not stiff and not symmetrical. A hard stop from a sprint, as in action platformers: he skids and his momentum carries him. Frame 1, skid: torso leaning backward about 20 degrees against his momentum, the front leg braced ahead of his hips and nearly straight with the heel down and toes up, the rear knee deeply bent and low, both arms thrown back and out for balance, the scarf flung forward past his shoulder. Frame 2, catch: his weight comes over the front foot, knees bent, torso coming upright, the rear foot sliding up, the scarf swinging forward and falling. Frame 3, settle: nearly standing, a small forward lean, knees soft, arms relaxing, the scarf settling."
+  },
+  "leap_body": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the reference. He faces right. This is an action platformer, so the poses are dynamic, with a clear line of action and strong silhouettes, not stiff and not symmetrical. A running jump. The same leg leads in every frame; the legs never swap and never scissor. Frame 1, crouch: deep bend in both knees, torso pitched forward, both arms back, loaded like a spring. Frame 2, launch: the body stretched in one long forward-leaning diagonal, the rear leg fully extended pushing off with the toes just leaving the ground, the front knee driven up to waist height, the near arm swung forward and up, the far arm back. Frame 3, rise: the same pose with the rear leg bent a little more and trailing, the front knee a little lower, the scarf streaming down and back. Frame 4, apex: body level, both knees bent with the feet under him, arms out wide for balance, the scarf floating. Frame 5, fall: torso slightly forward, the front leg bent and reaching down, the rear leg bent and trailing with the heel up, both arms raised, the scarf streaming upward. Frame 6, land: deep crouch on both feet, knees bent, torso forward, arms out low, absorbing the impact."
+  },
+  "flip_body": {
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the reference. He faces right. This is an action platformer, so the poses are dynamic, with a clear line of action and strong silhouettes, not stiff and not symmetrical. A double jump performed as one fast forward somersault in the air, tightly tucked: knees to chest, arms around the shins. The whole body rotates forward clockwise as seen with him facing right. The rotation is the only thing that changes; the tucked shape stays the same size. Frame 1: tucked, rotated about 45 degrees forward. Frame 2: tucked, upside down, rotated about 180 degrees, head at the bottom. Frame 3: tucked, rotated about 270 degrees, head at the rear. Frame 4: untucking, body upright again, torso slightly forward, the front leg bent and reaching down, the rear leg bent and trailing, arms opening, the scarf whipping around."
+  }
+ }
+}

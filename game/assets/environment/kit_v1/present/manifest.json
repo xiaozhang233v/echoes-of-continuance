@@ -1,0 +1,5117 @@
+{
+ "layer": "present",
+ "canvas": [
+  1280,
+  720
+ ],
+ "texel": "1 art px = 1 canvas px",
+ "elias_px": 120,
+ "pieces": [
+  {
+   "file": "env_outerlab_pre_wall_bay_plain_a.png",
+   "size": [
+    208,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：素混凝土",
+   "raw": "pre_wall_bay_plain_2",
+   "pitch": 5.025,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_plain_a_off.png",
+    "emit": "env_outerlab_pre_wall_bay_plain_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     90
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     96
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "on",
+     130
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "off",
+     38
+    ],
+    [
+     "on",
+     52
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     50
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     3
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_plain_b.png",
+   "size": [
+    208,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：素混凝土（变体）",
+   "raw": "pre_wall_bay_plain_1",
+   "pitch": 5.034,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_plain_b_off.png",
+    "emit": "env_outerlab_pre_wall_bay_plain_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     80
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "on",
+     138
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     78
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     25
+    ],
+    [
+     "on",
+     59
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     80
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     4
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_window_a.png",
+   "size": [
+    304,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：破观察窗，窗后是暗的实验室",
+   "raw": "pre_wall_bay_window_1",
+   "pitch": 3.807,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_window_a_off.png",
+    "emit": "env_outerlab_pre_wall_bay_window_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     132
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "on",
+     67
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     64
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     142
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "dim",
+     6
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_window_b.png",
+   "size": [
+    240,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：破观察窗（变体）",
+   "raw": "pre_wall_bay_window_2",
+   "pitch": 4.378,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_window_b_off.png",
+    "emit": "env_outerlab_pre_wall_bay_window_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     136
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     80
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     129
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     108
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     3
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_door_a.png",
+   "size": [
+    256,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：卡住的推拉门，门洞约 1.5 EH（装饰，不是出入口）",
+   "raw": "pre_wall_bay_door_1",
+   "pitch": 3.571,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_door_a_off.png",
+    "emit": "env_outerlab_pre_wall_bay_door_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     146
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     115
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "on",
+     101
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     156
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     5
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_door_b.png",
+   "size": [
+    256,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：半开的门（变体）",
+   "raw": "pre_wall_bay_door_2",
+   "pitch": 3.462,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_door_b_off.png",
+    "emit": "env_outerlab_pre_wall_bay_door_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     70
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "on",
+     68
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     71
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "on",
+     73
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     119
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     3
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_breach_a.png",
+   "size": [
+    272,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：塌出的破洞，洞里透明，透出远景",
+   "raw": "pre_wall_bay_breach_1",
+   "pitch": 3.857,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_breach_a_off.png",
+    "emit": "env_outerlab_pre_wall_bay_breach_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     87
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "on",
+     106
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     119
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "on",
+     122
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     6
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_breach_b.png",
+   "size": [
+    240,
+    240
+   ],
+   "kind": "bay",
+   "role": "后墙墙段：破洞（变体）",
+   "raw": "pre_wall_bay_breach_2",
+   "pitch": 3.546,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_breach_b_off.png",
+    "emit": "env_outerlab_pre_wall_bay_breach_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     158
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     14
+    ],
+    [
+     "on",
+     49
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     15
+    ],
+    [
+     "on",
+     57
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "on",
+     122
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     2
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_joint_a.png",
+   "size": [
+    38,
+    240
+   ],
+   "kind": "joint",
+   "role": "接缝壁柱：盖在每两块墙段的交界上，居中",
+   "plane": "background",
+   "anchor": "centred on the joint, bottom on the ground line"
+  },
+  {
+   "file": "env_outerlab_pre_wall_upper_band_a.png",
+   "size": [
+    384,
+    200
+   ],
+   "kind": "band",
+   "role": "上层墙带：高窗、风管，横向重复；底边压住墙段顶 8 px",
+   "raw": "pre_wall_upper_band_1",
+   "pitch": 3.092,
+   "plane": "background",
+   "repeat": "x"
+  },
+  {
+   "file": "env_outerlab_pre_wall_upper_band_b.png",
+   "size": [
+    384,
+    200
+   ],
+   "kind": "band",
+   "role": "上层墙带（变体），横向重复",
+   "raw": "pre_wall_upper_band_2",
+   "pitch": 3.269,
+   "plane": "background",
+   "repeat": "x"
+  },
+  {
+   "file": "env_outerlab_pre_wall_upper_breach_a.png",
+   "size": [
+    400,
+    200
+   ],
+   "kind": "bay",
+   "role": "上层墙破口：大洞透出天空和废城（日光斜束从这里进）",
+   "raw": "pre_wall_upper_breach_1",
+   "pitch": 3.303,
+   "plane": "background",
+   "anchor": "与上层墙带同一行，两侧接缝用 wall_column_upper",
+   "opening": true,
+   "states": {
+    "off": "env_outerlab_pre_wall_upper_breach_a_off.png",
+    "emit": "env_outerlab_pre_wall_upper_breach_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     54
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     33
+    ],
+    [
+     "on",
+     53
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     30
+    ],
+    [
+     "on",
+     46
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     111
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "on",
+     113
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "off",
+     4
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_upper_breach_b.png",
+   "size": [
+    432,
+    200
+   ],
+   "kind": "bay",
+   "role": "上层墙破口（变体）",
+   "raw": "pre_wall_upper_breach_2",
+   "pitch": 3.252,
+   "plane": "background",
+   "anchor": "与上层墙带同一行",
+   "opening": true,
+   "states": {
+    "off": "env_outerlab_pre_wall_upper_breach_b_off.png",
+    "emit": "env_outerlab_pre_wall_upper_breach_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     156
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     18
+    ],
+    [
+     "on",
+     138
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "on",
+     123
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "on",
+     78
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     38
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_column_a.png",
+   "size": [
+    60,
+    240
+   ],
+   "kind": "sheet",
+   "role": "结构立柱，与墙段同高，可盖在墙段接缝上（地标柱）",
+   "raw": "pre_column_1",
+   "pitch": 3.983,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_wall_column_broken_a.png",
+   "size": [
+    59,
+    131
+   ],
+   "kind": "sheet",
+   "role": "断柱，半截露钢筋",
+   "raw": "pre_column_1",
+   "pitch": 3.983,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_wall_column_b.png",
+   "size": [
+    44,
+    240
+   ],
+   "kind": "sheet",
+   "role": "结构立柱（细，变体）",
+   "raw": "pre_column_2",
+   "pitch": 4.941,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_wall_column_broken_b.png",
+   "size": [
+    43,
+    114
+   ],
+   "kind": "sheet",
+   "role": "断柱（变体）",
+   "raw": "pre_column_2",
+   "pitch": 4.941,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_wall_column_upper_a.png",
+   "size": [
+    60,
+    200
+   ],
+   "kind": "derive",
+   "role": "上层立柱：盖在上层墙带和破口的接缝上",
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_ceiling_slab_a.png",
+   "size": [
+    240,
+    53
+   ],
+   "kind": "strip",
+   "role": "天花板，横向重复；底边是描边和碰撞面",
+   "raw": "pre_ceiling_slab_2",
+   "pitch": 5.269,
+   "plane": "playable",
+   "repeat": "x",
+   "collision_bottom_y": 52
+  },
+  {
+   "file": "env_outerlab_pre_ceiling_slab_b.png",
+   "size": [
+    304,
+    47
+   ],
+   "kind": "strip",
+   "role": "天花板（带一条灯管，变体），横向重复",
+   "raw": "pre_ceiling_slab_1",
+   "pitch": 5.008,
+   "plane": "playable",
+   "repeat": "x",
+   "collision_bottom_y": 46,
+   "states": {
+    "off": "env_outerlab_pre_ceiling_slab_b_off.png",
+    "emit": "env_outerlab_pre_ceiling_slab_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     70
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "on",
+     135
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "on",
+     54
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     134
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     107
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     8
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_girder_beam_a.png",
+   "size": [
+    167,
+    96
+   ],
+   "kind": "sheet",
+   "role": "工字钢横梁（背景）",
+   "raw": "pre_girders_1",
+   "pitch": 3.151,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_girder_broken_a.png",
+   "size": [
+    101,
+    103
+   ],
+   "kind": "sheet",
+   "role": "断梁，斜挂（背景）",
+   "raw": "pre_girders_1",
+   "pitch": 3.151,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_girder_truss_a.png",
+   "size": [
+    111,
+    90
+   ],
+   "kind": "sheet",
+   "role": "桁架段（背景）",
+   "raw": "pre_girders_1",
+   "pitch": 3.151,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_duct_a.png",
+   "size": [
+    64,
+    92
+   ],
+   "kind": "sheet",
+   "role": "风管段（背景）",
+   "raw": "pre_girders_1",
+   "pitch": 3.151,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_fixture_dead_a.png",
+   "size": [
+    86,
+    94
+   ],
+   "kind": "sheet",
+   "role": "吊在链上的坏灯架（背景）",
+   "raw": "pre_girders_1",
+   "pitch": 3.151,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_girder_broken_b.png",
+   "size": [
+    92,
+    122
+   ],
+   "kind": "sheet",
+   "role": "断梁（变体）",
+   "raw": "pre_girders_2",
+   "pitch": 3.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_girder_truss_b.png",
+   "size": [
+    103,
+    104
+   ],
+   "kind": "sheet",
+   "role": "桁架段（变体）",
+   "raw": "pre_girders_2",
+   "pitch": 3.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_duct_b.png",
+   "size": [
+    91,
+    110
+   ],
+   "kind": "sheet",
+   "role": "风管段（变体）",
+   "raw": "pre_girders_2",
+   "pitch": 3.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_fixture_amber_b.png",
+   "size": [
+    82,
+    125
+   ],
+   "kind": "sheet",
+   "role": "吊灯架，一根灯管还亮着琥珀色（背景光源）",
+   "raw": "pre_girders_2",
+   "pitch": 3.706,
+   "plane": "background",
+   "states": {
+    "off": "env_outerlab_pre_fixture_amber_b_off.png",
+    "emit": "env_outerlab_pre_fixture_amber_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     154
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     55
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     113
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "on",
+     117
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     6
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_floor_slab_a.png",
+   "size": [
+    256,
+    73
+   ],
+   "kind": "strip",
+   "role": "可走地面，横向重复；顶行是描边，站立面 y=0",
+   "raw": "pre_floor_slab_1",
+   "pitch": 5.336,
+   "plane": "playable",
+   "repeat": "x",
+   "surface_y": 0
+  },
+  {
+   "file": "env_outerlab_pre_floor_slab_b.png",
+   "size": [
+    256,
+    46
+   ],
+   "kind": "strip",
+   "role": "可走地面（薄板，变体），横向重复",
+   "raw": "pre_floor_slab_2",
+   "pitch": 4.731,
+   "plane": "playable",
+   "repeat": "x",
+   "surface_y": 0
+  },
+  {
+   "file": "env_outerlab_pre_floor_end_a.png",
+   "size": [
+    360,
+    108
+   ],
+   "kind": "piece",
+   "role": "地面断口（右端塌落，左端接地面条带；左断口镜像使用）",
+   "raw": "pre_floor_end_1",
+   "pitch": 4.286,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_floor_end_b.png",
+   "size": [
+    407,
+    84
+   ],
+   "kind": "piece",
+   "role": "地面断口（变体）",
+   "raw": "pre_floor_end_2",
+   "pitch": 4.101,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_floor_fill_a.png",
+   "size": [
+    16,
+    16
+   ],
+   "kind": "fill",
+   "role": "地面以下的填充色块，横竖都可重复",
+   "plane": "playable",
+   "repeat": "xy"
+  },
+  {
+   "file": "env_outerlab_pre_platform_chain_a.png",
+   "size": [
+    193,
+    162
+   ],
+   "kind": "sheet",
+   "role": "链吊混凝土平台，顶面可站",
+   "raw": "pre_platforms_1",
+   "pitch": 3.588,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_platform_catwalk_a.png",
+   "size": [
+    182,
+    58
+   ],
+   "kind": "sheet",
+   "role": "钢走道平台，顶面可站",
+   "raw": "pre_platforms_1",
+   "pitch": 3.588,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_platform_ledge_a.png",
+   "size": [
+    84,
+    112
+   ],
+   "kind": "sheet",
+   "role": "墙上伸出的短台，顶面可站",
+   "raw": "pre_platforms_1",
+   "pitch": 3.588,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_platform_chain_b.png",
+   "size": [
+    205,
+    160
+   ],
+   "kind": "sheet",
+   "role": "链吊平台（变体）",
+   "raw": "pre_platforms_2",
+   "pitch": 3.496,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_platform_catwalk_b.png",
+   "size": [
+    191,
+    63
+   ],
+   "kind": "sheet",
+   "role": "钢走道平台（变体）",
+   "raw": "pre_platforms_2",
+   "pitch": 3.496,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_platform_ledge_b.png",
+   "size": [
+    88,
+    72
+   ],
+   "kind": "sheet",
+   "role": "短台（变体）",
+   "raw": "pre_platforms_2",
+   "pitch": 3.496,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_oneway_grating_a.png",
+   "size": [
+    259,
+    62
+   ],
+   "kind": "sheet",
+   "role": "单向台：钢格栅，可从下往上跳穿",
+   "raw": "pre_oneway_1",
+   "pitch": 3.84,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_oneway_scaffold_a.png",
+   "size": [
+    174,
+    80
+   ],
+   "kind": "sheet",
+   "role": "单向台：脚手架木板",
+   "raw": "pre_oneway_1",
+   "pitch": 3.84,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_oneway_grating_b.png",
+   "size": [
+    211,
+    42
+   ],
+   "kind": "sheet",
+   "role": "单向台：钢格栅（变体）",
+   "raw": "pre_oneway_2",
+   "pitch": 4.328,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_oneway_scaffold_b.png",
+   "size": [
+    173,
+    56
+   ],
+   "kind": "sheet",
+   "role": "单向台：脚手架（变体）",
+   "raw": "pre_oneway_2",
+   "pitch": 4.328,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_stairs_concrete_a.png",
+   "size": [
+    174,
+    144
+   ],
+   "kind": "sheet",
+   "role": "混凝土楼梯，升 1 EH",
+   "raw": "pre_stairs_1",
+   "pitch": 3.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_stairs_steel_a.png",
+   "size": [
+    167,
+    145
+   ],
+   "kind": "sheet",
+   "role": "钢检修梯，升 1 EH",
+   "raw": "pre_stairs_1",
+   "pitch": 3.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_ramp_slab_a.png",
+   "size": [
+    180,
+    106
+   ],
+   "kind": "sheet",
+   "role": "塌落楼板斜坡，约 25°，顶面可走",
+   "raw": "pre_stairs_1",
+   "pitch": 3.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_stairs_concrete_b.png",
+   "size": [
+    170,
+    126
+   ],
+   "kind": "sheet",
+   "role": "混凝土楼梯（变体）",
+   "raw": "pre_stairs_2",
+   "pitch": 3.597,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_stairs_steel_b.png",
+   "size": [
+    155,
+    127
+   ],
+   "kind": "sheet",
+   "role": "钢检修梯（变体）",
+   "raw": "pre_stairs_2",
+   "pitch": 3.597,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_ramp_slab_b.png",
+   "size": [
+    204,
+    75
+   ],
+   "kind": "sheet",
+   "role": "塌落楼板斜坡（变体）",
+   "raw": "pre_stairs_2",
+   "pitch": 3.597,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_pod_open_a.png",
+   "size": [
+    182,
+    126
+   ],
+   "kind": "sheet",
+   "role": "R1 地标：治疗舱，舱盖打开（苏醒后）；青色指示点",
+   "raw": "pre_props_pod_1",
+   "pitch": 4.37,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_pod_closed_a.png",
+   "size": [
+    181,
+    92
+   ],
+   "kind": "sheet",
+   "role": "R1 地标：治疗舱，舱盖关闭（苏醒前）",
+   "raw": "pre_props_pod_1",
+   "pitch": 4.37,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_anchor_bench_a.png",
+   "size": [
+    138,
+    87
+   ],
+   "kind": "sheet",
+   "role": "R3 地标：原型工作台，夹着 Echo Anchor，一点青色待机光",
+   "raw": "pre_props_anchor_1",
+   "pitch": 4.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_anchor_device_a.png",
+   "size": [
+    35,
+    17
+   ],
+   "kind": "sheet",
+   "role": "Echo Anchor 原型机（拾取物）",
+   "raw": "pre_props_anchor_1",
+   "pitch": 4.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_anchor_bench_empty_a.png",
+   "size": [
+    136,
+    87
+   ],
+   "kind": "sheet",
+   "role": "原型工作台，原型机已取走",
+   "raw": "pre_props_anchor_1",
+   "pitch": 4.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_stool_a.png",
+   "size": [
+    64,
+    44
+   ],
+   "kind": "sheet",
+   "role": "倒地的实验凳",
+   "raw": "pre_props_anchor_1",
+   "pitch": 4.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_anchor_bench_b.png",
+   "size": [
+    105,
+    78
+   ],
+   "kind": "sheet",
+   "role": "原型工作台（变体）",
+   "raw": "pre_props_anchor_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_anchor_device_b.png",
+   "size": [
+    37,
+    16
+   ],
+   "kind": "sheet",
+   "role": "Echo Anchor 原型机（变体）",
+   "raw": "pre_props_anchor_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_anchor_bench_empty_b.png",
+   "size": [
+    104,
+    75
+   ],
+   "kind": "sheet",
+   "role": "原型工作台，已取走（变体）",
+   "raw": "pre_props_anchor_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_stool_b.png",
+   "size": [
+    60,
+    42
+   ],
+   "kind": "sheet",
+   "role": "倒地的实验凳（变体）",
+   "raw": "pre_props_anchor_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_console_a.png",
+   "size": [
+    67,
+    97
+   ],
+   "kind": "sheet",
+   "role": "坏掉的落地控制台",
+   "raw": "pre_props_terminals_1",
+   "pitch": 5.143,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_terminal_wall_a.png",
+   "size": [
+    52,
+    78
+   ],
+   "kind": "sheet",
+   "role": "坏掉的壁挂终端",
+   "raw": "pre_props_terminals_1",
+   "pitch": 5.143,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_junction_off_a.png",
+   "size": [
+    39,
+    92
+   ],
+   "kind": "sheet",
+   "role": "本地电路接线盒，未通电",
+   "raw": "pre_props_terminals_1",
+   "pitch": 5.143,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_junction_on_a.png",
+   "size": [
+    41,
+    92
+   ],
+   "kind": "sheet",
+   "role": "本地电路接线盒，拉闸后",
+   "raw": "pre_props_terminals_1",
+   "pitch": 5.143,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_junction_broken_a.png",
+   "size": [
+    56,
+    92
+   ],
+   "kind": "sheet",
+   "role": "接线盒，门被扯开、保险丝缺失",
+   "raw": "pre_props_terminals_1",
+   "pitch": 5.143,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_junction_broken_a_off.png",
+    "emit": "env_outerlab_pre_prop_junction_broken_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     81
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     82
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     83
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     116
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     39
+    ],
+    [
+     "on",
+     115
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     7
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_console_b.png",
+   "size": [
+    61,
+    94
+   ],
+   "kind": "sheet",
+   "role": "落地控制台（变体）",
+   "raw": "pre_props_terminals_2",
+   "pitch": 5.345,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_terminal_wall_b.png",
+   "size": [
+    55,
+    86
+   ],
+   "kind": "sheet",
+   "role": "壁挂终端（变体）",
+   "raw": "pre_props_terminals_2",
+   "pitch": 5.345,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_junction_off_b.png",
+   "size": [
+    39,
+    93
+   ],
+   "kind": "sheet",
+   "role": "接线盒，未通电（变体）",
+   "raw": "pre_props_terminals_2",
+   "pitch": 5.345,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_junction_on_b.png",
+   "size": [
+    43,
+    93
+   ],
+   "kind": "sheet",
+   "role": "接线盒，拉闸后（变体）",
+   "raw": "pre_props_terminals_2",
+   "pitch": 5.345,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_junction_broken_b.png",
+   "size": [
+    48,
+    93
+   ],
+   "kind": "sheet",
+   "role": "接线盒，损坏（变体）",
+   "raw": "pre_props_terminals_2",
+   "pitch": 5.345,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_junction_broken_b_off.png",
+    "emit": "env_outerlab_pre_prop_junction_broken_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     106
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     133
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     30
+    ],
+    [
+     "on",
+     105
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "on",
+     47
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "off",
+     35
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_cage_a.png",
+   "size": [
+    42,
+    65
+   ],
+   "kind": "sheet",
+   "role": "壁挂笼罩应急灯，琥珀色",
+   "raw": "pre_props_lights_1",
+   "pitch": 5.319,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_lamp_cage_a_off.png",
+    "emit": "env_outerlab_pre_prop_lamp_cage_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     50
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "on",
+     89
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     65
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "on",
+     81
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "on",
+     66
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "on",
+     118
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     4
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_hanging_a.png",
+   "size": [
+    49,
+    96
+   ],
+   "kind": "sheet",
+   "role": "链吊工业灯，琥珀色",
+   "raw": "pre_props_lights_1",
+   "pitch": 5.319,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_lamp_hanging_a_off.png",
+    "emit": "env_outerlab_pre_prop_lamp_hanging_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     136
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     146
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     33
+    ],
+    [
+     "on",
+     145
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     30
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_broken_a.png",
+   "size": [
+    42,
+    124
+   ],
+   "kind": "sheet",
+   "role": "坏掉歪挂的吊灯",
+   "raw": "pre_props_lights_1",
+   "pitch": 5.319,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_beacon_a.png",
+   "size": [
+    41,
+    65
+   ],
+   "kind": "sheet",
+   "role": "坏掉的警示灯",
+   "raw": "pre_props_lights_1",
+   "pitch": 5.319,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_beacon_a_off.png",
+    "emit": "env_outerlab_pre_prop_beacon_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     146
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     31
+    ],
+    [
+     "on",
+     144
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     70
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "on",
+     74
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     8
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_tube_a.png",
+   "size": [
+    87,
+    53
+   ],
+   "kind": "sheet",
+   "role": "日光灯架，一根灯管发暗琥珀光",
+   "raw": "pre_props_lights_1",
+   "pitch": 5.319,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_lamp_tube_a_off.png",
+    "emit": "env_outerlab_pre_prop_lamp_tube_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     42
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "on",
+     119
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     110
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     147
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     5
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_cage_b.png",
+   "size": [
+    44,
+    74
+   ],
+   "kind": "sheet",
+   "role": "壁挂应急灯（变体）",
+   "raw": "pre_props_lights_2",
+   "pitch": 5.059,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_lamp_cage_b_off.png",
+    "emit": "env_outerlab_pre_prop_lamp_cage_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     114
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     71
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     76
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "on",
+     100
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "on",
+     135
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     30
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_hanging_b.png",
+   "size": [
+    55,
+    89
+   ],
+   "kind": "sheet",
+   "role": "链吊灯（变体）",
+   "raw": "pre_props_lights_2",
+   "pitch": 5.059,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_lamp_hanging_b_off.png",
+    "emit": "env_outerlab_pre_prop_lamp_hanging_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     48
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     67
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     36
+    ],
+    [
+     "on",
+     127
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     154
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     2
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_broken_b.png",
+   "size": [
+    43,
+    106
+   ],
+   "kind": "sheet",
+   "role": "坏吊灯（变体）",
+   "raw": "pre_props_lights_2",
+   "pitch": 5.059,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_beacon_b.png",
+   "size": [
+    39,
+    57
+   ],
+   "kind": "sheet",
+   "role": "警示灯（变体）",
+   "raw": "pre_props_lights_2",
+   "pitch": 5.059,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_lamp_tube_b.png",
+   "size": [
+    100,
+    73
+   ],
+   "kind": "sheet",
+   "role": "日光灯架（变体）",
+   "raw": "pre_props_lights_2",
+   "pitch": 5.059,
+   "plane": "playable",
+   "states": {
+    "off": "env_outerlab_pre_prop_lamp_tube_b_off.png",
+    "emit": "env_outerlab_pre_prop_lamp_tube_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     85
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "on",
+     86
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "on",
+     72
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     5
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "off",
+     36
+    ],
+    [
+     "on",
+     156
+    ],
+    [
+     "dim",
+     2
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "off",
+     35
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_locker_open_a.png",
+   "size": [
+    60,
+    124
+   ],
+   "kind": "sheet",
+   "role": "门半开的储物柜（R1 病历柜可用），124 px 高约 1.8 m",
+   "raw": "pre_props_storage_1",
+   "pitch": 4.555,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_lockers_a.png",
+   "size": [
+    68,
+    124
+   ],
+   "kind": "sheet",
+   "role": "两只关着的储物柜，124 px 高约 1.8 m",
+   "raw": "pre_props_storage_1",
+   "pitch": 4.555,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cart_a.png",
+   "size": [
+    85,
+    55
+   ],
+   "kind": "sheet",
+   "role": "翻倒的医疗推车",
+   "raw": "pre_props_storage_1",
+   "pitch": 4.555,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_gurney_a.png",
+   "size": [
+    104,
+    58
+   ],
+   "kind": "sheet",
+   "role": "病床推车",
+   "raw": "pre_props_storage_1",
+   "pitch": 4.555,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cabinet_a.png",
+   "size": [
+    48,
+    83
+   ],
+   "kind": "sheet",
+   "role": "抽屉拉开的文件柜",
+   "raw": "pre_props_storage_1",
+   "pitch": 4.555,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_locker_open_b.png",
+   "size": [
+    68,
+    124
+   ],
+   "kind": "sheet",
+   "role": "半开储物柜（变体），124 px 高",
+   "raw": "pre_props_storage_2",
+   "pitch": 3.815,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_lockers_b.png",
+   "size": [
+    81,
+    124
+   ],
+   "kind": "sheet",
+   "role": "两只储物柜（变体），124 px 高",
+   "raw": "pre_props_storage_2",
+   "pitch": 3.815,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cart_b.png",
+   "size": [
+    95,
+    60
+   ],
+   "kind": "sheet",
+   "role": "翻倒推车（变体）",
+   "raw": "pre_props_storage_2",
+   "pitch": 3.815,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_gurney_b.png",
+   "size": [
+    134,
+    71
+   ],
+   "kind": "sheet",
+   "role": "病床推车（变体）",
+   "raw": "pre_props_storage_2",
+   "pitch": 3.815,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cabinet_b.png",
+   "size": [
+    67,
+    102
+   ],
+   "kind": "sheet",
+   "role": "文件柜（变体）",
+   "raw": "pre_props_storage_2",
+   "pitch": 3.815,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_pipe_vertical_a.png",
+   "size": [
+    58,
+    167
+   ],
+   "kind": "sheet",
+   "role": "竖管，带阀门",
+   "raw": "pre_props_industrial_1",
+   "pitch": 4.387,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_pipe_horizontal_a.png",
+   "size": [
+    109,
+    57
+   ],
+   "kind": "sheet",
+   "role": "架在支座上的横管",
+   "raw": "pre_props_industrial_1",
+   "pitch": 4.387,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cables_hanging_a.png",
+   "size": [
+    35,
+    135
+   ],
+   "kind": "sheet",
+   "role": "垂下来的断电缆束（R1 蹲行危险可用）",
+   "raw": "pre_props_industrial_1",
+   "pitch": 4.387,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cables_floor_a.png",
+   "size": [
+    111,
+    33
+   ],
+   "kind": "sheet",
+   "role": "地上的电缆束",
+   "raw": "pre_props_industrial_1",
+   "pitch": 4.387,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_drum_a.png",
+   "size": [
+    44,
+    71
+   ],
+   "kind": "sheet",
+   "role": "锈铁桶",
+   "raw": "pre_props_industrial_1",
+   "pitch": 4.387,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_pipe_vertical_b.png",
+   "size": [
+    57,
+    167
+   ],
+   "kind": "sheet",
+   "role": "竖管（变体）",
+   "raw": "pre_props_industrial_2",
+   "pitch": 4.176,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_pipe_horizontal_b.png",
+   "size": [
+    111,
+    57
+   ],
+   "kind": "sheet",
+   "role": "横管（变体）",
+   "raw": "pre_props_industrial_2",
+   "pitch": 4.176,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cables_hanging_b.png",
+   "size": [
+    31,
+    155
+   ],
+   "kind": "sheet",
+   "role": "垂挂电缆束（变体）",
+   "raw": "pre_props_industrial_2",
+   "pitch": 4.176,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cables_floor_b.png",
+   "size": [
+    112,
+    34
+   ],
+   "kind": "sheet",
+   "role": "地上电缆束（变体）",
+   "raw": "pre_props_industrial_2",
+   "pitch": 4.176,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_drum_b.png",
+   "size": [
+    42,
+    67
+   ],
+   "kind": "sheet",
+   "role": "铁桶（变体）",
+   "raw": "pre_props_industrial_2",
+   "pitch": 4.176,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vines_a.png",
+   "size": [
+    70,
+    150
+   ],
+   "kind": "sheet",
+   "role": "垂下的藤蔓帘",
+   "raw": "pre_props_nature_1",
+   "pitch": 4.218,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_moss_mound_a.png",
+   "size": [
+    123,
+    70
+   ],
+   "kind": "sheet",
+   "role": "长满苔藓的碎石堆",
+   "raw": "pre_props_nature_1",
+   "pitch": 4.218,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_weeds_a.png",
+   "size": [
+    75,
+    86
+   ],
+   "kind": "sheet",
+   "role": "地缝里长出的杂草蕨类",
+   "raw": "pre_props_nature_1",
+   "pitch": 4.218,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_tree_dead_a.png",
+   "size": [
+    73,
+    103
+   ],
+   "kind": "sheet",
+   "role": "从裂板里长出的枯树",
+   "raw": "pre_props_nature_1",
+   "pitch": 4.218,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_roots_a.png",
+   "size": [
+    96,
+    78
+   ],
+   "kind": "sheet",
+   "role": "撑裂混凝土块的树根",
+   "raw": "pre_props_nature_1",
+   "pitch": 4.218,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vines_b.png",
+   "size": [
+    92,
+    156
+   ],
+   "kind": "sheet",
+   "role": "藤蔓帘（变体）",
+   "raw": "pre_props_nature_2",
+   "pitch": 3.849,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_moss_mound_b.png",
+   "size": [
+    139,
+    82
+   ],
+   "kind": "sheet",
+   "role": "苔藓碎石堆（变体）",
+   "raw": "pre_props_nature_2",
+   "pitch": 3.849,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_weeds_b.png",
+   "size": [
+    67,
+    102
+   ],
+   "kind": "sheet",
+   "role": "杂草（变体）",
+   "raw": "pre_props_nature_2",
+   "pitch": 3.849,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_tree_dead_b.png",
+   "size": [
+    84,
+    122
+   ],
+   "kind": "sheet",
+   "role": "枯树（变体）",
+   "raw": "pre_props_nature_2",
+   "pitch": 3.849,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_roots_b.png",
+   "size": [
+    97,
+    95
+   ],
+   "kind": "sheet",
+   "role": "树根（变体）",
+   "raw": "pre_props_nature_2",
+   "pitch": 3.849,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_rubble_a.png",
+   "size": [
+    96,
+    42
+   ],
+   "kind": "sheet",
+   "role": "低矮碎石堆",
+   "raw": "pre_props_debris_1",
+   "pitch": 4.067,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_panel_fallen_a.png",
+   "size": [
+    81,
+    83
+   ],
+   "kind": "sheet",
+   "role": "斜靠的掉落顶板，带钢筋",
+   "raw": "pre_props_debris_1",
+   "pitch": 4.067,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_chair_a.png",
+   "size": [
+    66,
+    45
+   ],
+   "kind": "sheet",
+   "role": "倒地的实验椅",
+   "raw": "pre_props_debris_1",
+   "pitch": 4.067,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_grille_a.png",
+   "size": [
+    85,
+    40
+   ],
+   "kind": "sheet",
+   "role": "掉落的通风格栅和砖块",
+   "raw": "pre_props_debris_1",
+   "pitch": 4.067,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_crate_a.png",
+   "size": [
+    100,
+    53
+   ],
+   "kind": "sheet",
+   "role": "破木箱和散落的空补给盒",
+   "raw": "pre_props_debris_1",
+   "pitch": 4.067,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_rubble_b.png",
+   "size": [
+    97,
+    38
+   ],
+   "kind": "sheet",
+   "role": "碎石堆（变体）",
+   "raw": "pre_props_debris_2",
+   "pitch": 4.118,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_panel_fallen_b.png",
+   "size": [
+    85,
+    77
+   ],
+   "kind": "sheet",
+   "role": "掉落顶板（变体）",
+   "raw": "pre_props_debris_2",
+   "pitch": 4.118,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_chair_b.png",
+   "size": [
+    70,
+    43
+   ],
+   "kind": "sheet",
+   "role": "倒地椅子（变体）",
+   "raw": "pre_props_debris_2",
+   "pitch": 4.118,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_grille_b.png",
+   "size": [
+    92,
+    32
+   ],
+   "kind": "sheet",
+   "role": "格栅和砖块（变体）",
+   "raw": "pre_props_debris_2",
+   "pitch": 4.118,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_crate_b.png",
+   "size": [
+    94,
+    56
+   ],
+   "kind": "sheet",
+   "role": "破木箱（变体）",
+   "raw": "pre_props_debris_2",
+   "pitch": 4.118,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_decal_puddle_long_a.png",
+   "size": [
+    152,
+    19
+   ],
+   "kind": "sheet",
+   "role": "长水洼贴花，贴在地面顶边；反光由引擎加",
+   "raw": "pre_props_puddles_1",
+   "pitch": 4.361,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_decal_puddle_small_a.png",
+   "size": [
+    52,
+    12
+   ],
+   "kind": "sheet",
+   "role": "小水洼贴花",
+   "raw": "pre_props_puddles_1",
+   "pitch": 4.361,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_decal_stain_a.png",
+   "size": [
+    75,
+    15
+   ],
+   "kind": "sheet",
+   "role": "湿渍贴花",
+   "raw": "pre_props_puddles_1",
+   "pitch": 4.361,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_fx_drip_a.png",
+   "size": [
+    33,
+    72
+   ],
+   "kind": "sheet",
+   "role": "滴水线和小水花",
+   "raw": "pre_props_puddles_1",
+   "pitch": 4.361,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_decal_puddle_long_b.png",
+   "size": [
+    156,
+    21
+   ],
+   "kind": "sheet",
+   "role": "长水洼（变体）",
+   "raw": "pre_props_puddles_2",
+   "pitch": 4.866,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_decal_puddle_small_b.png",
+   "size": [
+    51,
+    13
+   ],
+   "kind": "sheet",
+   "role": "小水洼（变体）",
+   "raw": "pre_props_puddles_2",
+   "pitch": 4.866,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_decal_stain_b.png",
+   "size": [
+    64,
+    18
+   ],
+   "kind": "sheet",
+   "role": "湿渍（变体）",
+   "raw": "pre_props_puddles_2",
+   "pitch": 4.866,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_fx_drip_b.png",
+   "size": [
+    34,
+    27
+   ],
+   "kind": "sheet",
+   "role": "滴水（变体）",
+   "raw": "pre_props_puddles_2",
+   "pitch": 4.866,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_prop_blast_door_closed_a.png",
+   "size": [
+    143,
+    228
+   ],
+   "kind": "sheet",
+   "role": "防爆门，关；门洞补高到约 1.6 EH（关卡出口用）",
+   "raw": "pre_props_exit_1",
+   "pitch": 3.076,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_blast_door_open_a.png",
+   "size": [
+    143,
+    228
+   ],
+   "kind": "sheet",
+   "role": "防爆门，开；门洞约 1.6 EH",
+   "raw": "pre_props_exit_1",
+   "pitch": 3.076,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_door_panel_a.png",
+   "size": [
+    48,
+    102
+   ],
+   "kind": "sheet",
+   "role": "门控面板，通电（青色）",
+   "raw": "pre_props_exit_1",
+   "pitch": 3.076,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_collapse_heap_a.png",
+   "size": [
+    210,
+    226
+   ],
+   "kind": "sheet",
+   "role": "坍塌堆，1.9 EH 高（走廊里的半截堵塞，可以跳上去）",
+   "raw": "pre_props_exit_1",
+   "pitch": 3.076,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_blast_door_closed_b.png",
+   "size": [
+    121,
+    190
+   ],
+   "kind": "sheet",
+   "role": "防爆门，关（变体，门洞约 1.35 EH）",
+   "raw": "pre_props_exit_2",
+   "pitch": 3.782,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_blast_door_open_b.png",
+   "size": [
+    120,
+    190
+   ],
+   "kind": "sheet",
+   "role": "防爆门，开（变体）",
+   "raw": "pre_props_exit_2",
+   "pitch": 3.782,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_door_panel_b.png",
+   "size": [
+    25,
+    102
+   ],
+   "kind": "sheet",
+   "role": "门控面板，通电（变体）",
+   "raw": "pre_props_exit_2",
+   "pitch": 3.782,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_collapse_heap_b.png",
+   "size": [
+    186,
+    176
+   ],
+   "kind": "sheet",
+   "role": "坍塌堆（变体）",
+   "raw": "pre_props_exit_2",
+   "pitch": 3.782,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_collapse_block_a.png",
+   "size": [
+    274,
+    304
+   ],
+   "kind": "sheet",
+   "role": "坍塌堵路：从地面堵到天花板，304 px 高（走廊净高 2.5 EH），完全过不去（R3、P1）",
+   "raw": "pre_collapse_tall_1",
+   "pitch": 3.227,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_collapse_doorway_a.png",
+   "size": [
+    177,
+    304
+   ],
+   "kind": "sheet",
+   "role": "被坍塌板塞死的门洞，304 px 高",
+   "raw": "pre_collapse_tall_1",
+   "pitch": 3.227,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_collapse_block_b.png",
+   "size": [
+    243,
+    305
+   ],
+   "kind": "sheet",
+   "role": "坍塌堵路（变体）",
+   "raw": "pre_collapse_tall_2",
+   "pitch": 3.639,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_collapse_doorway_b.png",
+   "size": [
+    164,
+    304
+   ],
+   "kind": "sheet",
+   "role": "塞死的门洞（变体）",
+   "raw": "pre_collapse_tall_2",
+   "pitch": 3.639,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_blast_door_closed_c.png",
+   "size": [
+    109,
+    200
+   ],
+   "kind": "sheet",
+   "role": "防爆门，关（第三款，门洞约 1.4 EH）",
+   "raw": "pre_props_exit_tall_2",
+   "pitch": 4.303,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_blast_door_open_c.png",
+   "size": [
+    109,
+    200
+   ],
+   "kind": "sheet",
+   "role": "防爆门，开（第三款）",
+   "raw": "pre_props_exit_tall_2",
+   "pitch": 4.303,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_locker_toppled_a.png",
+   "size": [
+    94,
+    49
+   ],
+   "kind": "sheet",
+   "role": "侧倒的储物柜，约 0.4 EH 高（R1 跳跃障碍）",
+   "raw": "pre_props_exit_tall_2",
+   "pitch": 4.303,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cabinet_toppled_a.png",
+   "size": [
+    82,
+    44
+   ],
+   "kind": "sheet",
+   "role": "仰倒的医疗柜",
+   "raw": "pre_props_exit_tall_2",
+   "pitch": 4.303,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_01.png",
+   "size": [
+    57,
+    113
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_1",
+   "pitch": 3.815,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_02.png",
+   "size": [
+    58,
+    160
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_1",
+   "pitch": 3.815,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_03.png",
+   "size": [
+    60,
+    81
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_1",
+   "pitch": 3.815,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_04.png",
+   "size": [
+    58,
+    128
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_1",
+   "pitch": 3.815,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_05.png",
+   "size": [
+    77,
+    102
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_1",
+   "pitch": 3.815,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_06.png",
+   "size": [
+    51,
+    126
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_1",
+   "pitch": 3.815,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_07.png",
+   "size": [
+    88,
+    176
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_2",
+   "pitch": 2.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_08.png",
+   "size": [
+    83,
+    130
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_2",
+   "pitch": 2.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_09.png",
+   "size": [
+    83,
+    219
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_2",
+   "pitch": 2.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_10.png",
+   "size": [
+    86,
+    166
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_2",
+   "pitch": 2.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_11.png",
+   "size": [
+    54,
+    163
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_2",
+   "pitch": 2.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_tower_12.png",
+   "size": [
+    111,
+    166
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "pre_far_city_2",
+   "pitch": 2.706,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_overpass_a.png",
+   "size": [
+    301,
+    142
+   ],
+   "kind": "sheet",
+   "role": "远景：塌了一跨的高架",
+   "raw": "pre_far_city_b_1",
+   "pitch": 2.513,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_settlement_a.png",
+   "size": [
+    154,
+    125
+   ],
+   "kind": "sheet",
+   "role": "远景：废墟崖上的聚集地，几点暖光（R8）",
+   "raw": "pre_far_city_b_1",
+   "pitch": 2.513,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_crane_a.png",
+   "size": [
+    97,
+    166
+   ],
+   "kind": "sheet",
+   "role": "远景：倾斜的塔吊",
+   "raw": "pre_far_city_b_1",
+   "pitch": 2.513,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_rubble_a.png",
+   "size": [
+    181,
+    59
+   ],
+   "kind": "sheet",
+   "role": "远景：低矮废墟线",
+   "raw": "pre_far_city_b_1",
+   "pitch": 2.513,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_overpass_b.png",
+   "size": [
+    330,
+    143
+   ],
+   "kind": "sheet",
+   "role": "远景高架（变体）",
+   "raw": "pre_far_city_b_2",
+   "pitch": 2.193,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_settlement_b.png",
+   "size": [
+    164,
+    133
+   ],
+   "kind": "sheet",
+   "role": "远景聚集地（变体）",
+   "raw": "pre_far_city_b_2",
+   "pitch": 2.193,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_crane_b.png",
+   "size": [
+    159,
+    151
+   ],
+   "kind": "sheet",
+   "role": "远景塔吊（变体）",
+   "raw": "pre_far_city_b_2",
+   "pitch": 2.193,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_far_rubble_b.png",
+   "size": [
+    247,
+    99
+   ],
+   "kind": "sheet",
+   "role": "远景废墟线（变体）",
+   "raw": "pre_far_city_b_2",
+   "pitch": 2.193,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_mid_block_a.png",
+   "size": [
+    275,
+    304
+   ],
+   "kind": "sheet",
+   "role": "中景：掏空的办公楼",
+   "raw": "pre_mid_ruins_1",
+   "pitch": 2.345,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_mid_works_a.png",
+   "size": [
+    267,
+    243
+   ],
+   "kind": "sheet",
+   "role": "中景：半塌厂房",
+   "raw": "pre_mid_ruins_1",
+   "pitch": 2.345,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_mid_watertower_a.png",
+   "size": [
+    200,
+    224
+   ],
+   "kind": "sheet",
+   "role": "中景：歪倒的水塔",
+   "raw": "pre_mid_ruins_1",
+   "pitch": 2.345,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_mid_block_b.png",
+   "size": [
+    339,
+    338
+   ],
+   "kind": "sheet",
+   "role": "中景办公楼（变体）",
+   "raw": "pre_mid_ruins_2",
+   "pitch": 2.067,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_mid_works_b.png",
+   "size": [
+    279,
+    265
+   ],
+   "kind": "sheet",
+   "role": "中景厂房（变体）",
+   "raw": "pre_mid_ruins_2",
+   "pitch": 2.067,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_mid_watertower_b.png",
+   "size": [
+    213,
+    233
+   ],
+   "kind": "sheet",
+   "role": "中景水塔（变体）",
+   "raw": "pre_mid_ruins_2",
+   "pitch": 2.067,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_overlook_a.png",
+   "size": [
+    288,
+    240
+   ],
+   "kind": "bay",
+   "role": "R8 地标：观景窗墙段，窗洞透明，透出废城",
+   "raw": "pre_wall_bay_overlook_1",
+   "pitch": 3.706,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_overlook_a_off.png",
+    "emit": "env_outerlab_pre_wall_bay_overlook_a_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     108
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "on",
+     44
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     6
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "on",
+     113
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     2
+    ],
+    [
+     "on",
+     49
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "off",
+     33
+    ],
+    [
+     "on",
+     62
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     7
+    ],
+    [
+     "off",
+     6
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_wall_bay_overlook_b.png",
+   "size": [
+    304,
+    240
+   ],
+   "kind": "bay",
+   "role": "R8 观景窗墙段（变体）",
+   "raw": "pre_wall_bay_overlook_2",
+   "pitch": 3.597,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "states": {
+    "off": "env_outerlab_pre_wall_bay_overlook_b_off.png",
+    "emit": "env_outerlab_pre_wall_bay_overlook_b_emit.png"
+   },
+   "flicker": [
+    [
+     "on",
+     83
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     5
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     3
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "dim",
+     4
+    ],
+    [
+     "on",
+     44
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "on",
+     6
+    ],
+    [
+     "off",
+     32
+    ],
+    [
+     "on",
+     145
+    ],
+    [
+     "off",
+     3
+    ],
+    [
+     "on",
+     8
+    ],
+    [
+     "dim",
+     6
+    ],
+    [
+     "on",
+     3
+    ],
+    [
+     "dim",
+     5
+    ],
+    [
+     "on",
+     4
+    ],
+    [
+     "off",
+     2
+    ],
+    [
+     "off",
+     22
+    ],
+    [
+     "on",
+     121
+    ],
+    [
+     "off",
+     4
+    ],
+    [
+     "on",
+     5
+    ]
+   ]
+  },
+  {
+   "file": "env_outerlab_pre_prop_power_panel_a.png",
+   "size": [
+    129,
+    126
+   ],
+   "kind": "sheet",
+   "role": "R5 地标：配电面板，四个断路器各有形状记号（圆、三角、方、菱形），下面贴着手写标签",
+   "raw": "pre_props_power_1",
+   "pitch": 5.16,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_breaker_off_a.png",
+   "size": [
+    32,
+    80
+   ],
+   "kind": "sheet",
+   "role": "单个断路器，拉起（断开）",
+   "raw": "pre_props_power_1",
+   "pitch": 5.16,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_breaker_on_a.png",
+   "size": [
+    32,
+    80
+   ],
+   "kind": "sheet",
+   "role": "单个断路器，按下（接通）",
+   "raw": "pre_props_power_1",
+   "pitch": 5.16,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_lever_up_a.png",
+   "size": [
+    34,
+    92
+   ],
+   "kind": "sheet",
+   "role": "墙上拉闸，未拉",
+   "raw": "pre_props_power_1",
+   "pitch": 5.16,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_lever_down_a.png",
+   "size": [
+    34,
+    80
+   ],
+   "kind": "sheet",
+   "role": "墙上拉闸，已拉下",
+   "raw": "pre_props_power_1",
+   "pitch": 5.16,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_power_panel_b.png",
+   "size": [
+    146,
+    119
+   ],
+   "kind": "sheet",
+   "role": "配电面板（变体）",
+   "raw": "pre_props_power_2",
+   "pitch": 4.882,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_breaker_off_b.png",
+   "size": [
+    29,
+    83
+   ],
+   "kind": "sheet",
+   "role": "断路器，断开（变体）",
+   "raw": "pre_props_power_2",
+   "pitch": 4.882,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_breaker_on_b.png",
+   "size": [
+    30,
+    87
+   ],
+   "kind": "sheet",
+   "role": "断路器，接通（变体）",
+   "raw": "pre_props_power_2",
+   "pitch": 4.882,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_lever_up_b.png",
+   "size": [
+    42,
+    105
+   ],
+   "kind": "sheet",
+   "role": "拉闸，未拉（变体）",
+   "raw": "pre_props_power_2",
+   "pitch": 4.882,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_lever_down_b.png",
+   "size": [
+    43,
+    104
+   ],
+   "kind": "sheet",
+   "role": "拉闸，已拉下（变体）",
+   "raw": "pre_props_power_2",
+   "pitch": 4.882,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_floor_hatch_closed_a.png",
+   "size": [
+    226,
+    73
+   ],
+   "kind": "sheet",
+   "role": "R6 地标：检修盖板 H-01，关着；和 floor_slab_a 同高，接在地面条带中间",
+   "raw": "pre_floor_hatch_1",
+   "pitch": 3.639,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_floor_hatch_open_a.png",
+   "size": [
+    226,
+    73
+   ],
+   "kind": "sheet",
+   "role": "R6 检修盖板，打开（陷阱）；竖井下面接填充色",
+   "raw": "pre_floor_hatch_1",
+   "pitch": 3.639,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_floor_hatch_closed_b.png",
+   "size": [
+    247,
+    73
+   ],
+   "kind": "sheet",
+   "role": "检修盖板，关（变体）",
+   "raw": "pre_floor_hatch_2",
+   "pitch": 3.521,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_floor_hatch_open_b.png",
+   "size": [
+    248,
+    73
+   ],
+   "kind": "sheet",
+   "role": "检修盖板，开（变体）",
+   "raw": "pre_floor_hatch_2",
+   "pitch": 3.521,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_gantry_frame_a.png",
+   "size": [
+    406,
+    341
+   ],
+   "kind": "sheet",
+   "role": "R4 地标：转运吊架（背景）",
+   "raw": "pre_gantry_1",
+   "pitch": 2.176,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_gantry_platform_a.png",
+   "size": [
+    299,
+    144
+   ],
+   "kind": "sheet",
+   "role": "R4 转运平台，顶面可站（结尾整段塌落）",
+   "raw": "pre_gantry_1",
+   "pitch": 2.176,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_landmark_column_a.png",
+   "size": [
+    88,
+    343
+   ],
+   "kind": "sheet",
+   "role": "R4 地标柱：带一道色环，两层都放在同一坐标（P2）",
+   "raw": "pre_gantry_1",
+   "pitch": 2.176,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_gantry_frame_b.png",
+   "size": [
+    430,
+    306
+   ],
+   "kind": "sheet",
+   "role": "转运吊架（变体）",
+   "raw": "pre_gantry_2",
+   "pitch": 2.496,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_gantry_platform_b.png",
+   "size": [
+    204,
+    112
+   ],
+   "kind": "sheet",
+   "role": "转运平台（变体）",
+   "raw": "pre_gantry_2",
+   "pitch": 2.496,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_landmark_column_b.png",
+   "size": [
+    92,
+    306
+   ],
+   "kind": "sheet",
+   "role": "地标柱（变体）",
+   "raw": "pre_gantry_2",
+   "pitch": 2.496,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_tower_floor_a.png",
+   "size": [
+    132,
+    181
+   ],
+   "kind": "sheet",
+   "role": "R7 地标：压力桥塔的一层，上下边是直线，可叠三层",
+   "raw": "pre_tower_1",
+   "pitch": 3.765,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_bridge_deck_a.png",
+   "size": [
+    247,
+    71
+   ],
+   "kind": "sheet",
+   "role": "R7 液压桥面，顶面可站，带液压臂",
+   "raw": "pre_tower_1",
+   "pitch": 3.765,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_tower_winch_a.png",
+   "size": [
+    184,
+    88
+   ],
+   "kind": "sheet",
+   "role": "压力桥塔顶的绞盘",
+   "raw": "pre_tower_1",
+   "pitch": 3.765,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_tower_pin_a.png",
+   "size": [
+    66,
+    88
+   ],
+   "kind": "sheet",
+   "role": "销钉机构（P4 操作件）",
+   "raw": "pre_tower_1",
+   "pitch": 3.765,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_tower_floor_b.png",
+   "size": [
+    147,
+    218
+   ],
+   "kind": "sheet",
+   "role": "压力桥塔一层（变体）",
+   "raw": "pre_tower_2",
+   "pitch": 3.118,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_tower_winch_b.png",
+   "size": [
+    200,
+    121
+   ],
+   "kind": "sheet",
+   "role": "塔顶绞盘（变体）",
+   "raw": "pre_tower_2",
+   "pitch": 3.118,
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_pre_bridge_deck_b.png",
+   "size": [
+    327,
+    94
+   ],
+   "kind": "sheet",
+   "role": "液压桥面（变体）",
+   "raw": "pre_tower_2",
+   "pitch": 3.118,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_tower_pin_b.png",
+   "size": [
+    83,
+    92
+   ],
+   "kind": "sheet",
+   "role": "销钉机构（变体）",
+   "raw": "pre_tower_2",
+   "pitch": 3.118,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_argus_cam_side_a.png",
+   "size": [
+    65,
+    47
+   ],
+   "kind": "sheet",
+   "role": "ARGUS 墙装摄像头，侧面，镜头不亮（R8 结尾转向 Elias）",
+   "raw": "pre_props_argus_1",
+   "pitch": 4.798,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_argus_cam_turned_a.png",
+   "size": [
+    55,
+    47
+   ],
+   "kind": "sheet",
+   "role": "ARGUS 摄像头，转向镜头外",
+   "raw": "pre_props_argus_1",
+   "pitch": 4.798,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vent_a.png",
+   "size": [
+    55,
+    66
+   ],
+   "kind": "sheet",
+   "role": "墙上通风格栅，完好",
+   "raw": "pre_props_argus_1",
+   "pitch": 4.798,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vent_burst_a.png",
+   "size": [
+    65,
+    91
+   ],
+   "kind": "sheet",
+   "role": "通风口被撞开（R2 巡犬伏击）",
+   "raw": "pre_props_argus_1",
+   "pitch": 4.798,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vent_ceiling_a.png",
+   "size": [
+    79,
+    56
+   ],
+   "kind": "sheet",
+   "role": "顶上的通风口盖，垂开",
+   "raw": "pre_props_argus_1",
+   "pitch": 4.798,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_argus_cam_side_b.png",
+   "size": [
+    57,
+    42
+   ],
+   "kind": "sheet",
+   "role": "ARGUS 摄像头，侧面（变体）",
+   "raw": "pre_props_argus_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_argus_cam_turned_b.png",
+   "size": [
+    49,
+    41
+   ],
+   "kind": "sheet",
+   "role": "ARGUS 摄像头，转向（变体）",
+   "raw": "pre_props_argus_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vent_b.png",
+   "size": [
+    55,
+    62
+   ],
+   "kind": "sheet",
+   "role": "通风格栅（变体）",
+   "raw": "pre_props_argus_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vent_burst_b.png",
+   "size": [
+    63,
+    84
+   ],
+   "kind": "sheet",
+   "role": "被撞开的通风口（变体）",
+   "raw": "pre_props_argus_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_vent_ceiling_b.png",
+   "size": [
+    68,
+    71
+   ],
+   "kind": "sheet",
+   "role": "顶部通风口盖（变体）",
+   "raw": "pre_props_argus_2",
+   "pitch": 4.924,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_decal_dust_steps_a.png",
+   "size": [
+    182,
+    11
+   ],
+   "kind": "sheet",
+   "role": "R8 地面灰尘，上面只有一行脚印",
+   "raw": "pre_decals_b_1",
+   "pitch": 5.076,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_decal_hazard_floor_a.png",
+   "size": [
+    102,
+    10
+   ],
+   "kind": "sheet",
+   "role": "地面危险斜纹（琥珀加斜纹 = 危险）",
+   "raw": "pre_decals_b_1",
+   "pitch": 5.076,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_prop_hazard_plate_a.png",
+   "size": [
+    33,
+    22
+   ],
+   "kind": "sheet",
+   "role": "墙上的危险斜纹警示牌",
+   "raw": "pre_decals_b_1",
+   "pitch": 5.076,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_decal_dust_steps_b.png",
+   "size": [
+    201,
+    16
+   ],
+   "kind": "sheet",
+   "role": "灰尘脚印（变体）",
+   "raw": "pre_decals_b_2",
+   "pitch": 4.479,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_decal_hazard_floor_b.png",
+   "size": [
+    122,
+    17
+   ],
+   "kind": "sheet",
+   "role": "地面斜纹（变体）",
+   "raw": "pre_decals_b_2",
+   "pitch": 4.479,
+   "plane": "decal"
+  },
+  {
+   "file": "env_outerlab_pre_prop_hazard_plate_b.png",
+   "size": [
+    35,
+    30
+   ],
+   "kind": "sheet",
+   "role": "警示牌（变体）",
+   "raw": "pre_decals_b_2",
+   "pitch": 4.479,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_sky_a.png",
+   "size": [
+    1280,
+    720
+   ],
+   "kind": "sky",
+   "role": "天空：灰冷阴天、没有太阳，横向重复；最远一层",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.0
+  },
+  {
+   "file": "env_outerlab_pre_far_strip_a.png",
+   "size": [
+    1792,
+    360
+   ],
+   "kind": "arrange",
+   "role": "远景条带：雾里的废城和聚集地，横向重复（由远景件排出来）",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.12
+  },
+  {
+   "file": "env_outerlab_pre_mid_strip_a.png",
+   "size": [
+    2304,
+    420
+   ],
+   "kind": "arrange",
+   "role": "中景条带：近一些的废楼，横向重复",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.35
+  },
+  {
+   "file": "env_outerlab_pre_light_lamp_pool_a.png",
+   "size": [
+    302,
+    302
+   ],
+   "kind": "light_pool",
+   "role": "光：应急灯的琥珀光池，加法混合，中心对准灯",
+   "plane": "light",
+   "blend": "add",
+   "anchor": "centre on the light source"
+  },
+  {
+   "file": "env_outerlab_pre_light_lamp_pool_small_a.png",
+   "size": [
+    162,
+    162
+   ],
+   "kind": "light_pool",
+   "role": "光：小琥珀光池（吊灯、灯管）",
+   "plane": "light",
+   "blend": "add",
+   "anchor": "centre on the light source"
+  },
+  {
+   "file": "env_outerlab_pre_light_floor_glint_a.png",
+   "size": [
+    242,
+    45
+   ],
+   "kind": "light_pool",
+   "role": "光：灯下地面和水洼的扁光斑",
+   "plane": "light",
+   "blend": "add",
+   "anchor": "centre on the light source"
+  },
+  {
+   "file": "env_outerlab_pre_light_shaft_a.png",
+   "size": [
+    790,
+    440
+   ],
+   "kind": "light_shaft",
+   "role": "光：从破口斜进来的冷灰日光，加法混合",
+   "plane": "light",
+   "blend": "add",
+   "anchor": "top edge at the opening"
+  },
+  {
+   "file": "env_outerlab_pre_light_pod_a.png",
+   "size": [
+    222,
+    222
+   ],
+   "kind": "light_pool",
+   "role": "光：治疗舱的冷白光（开场唯一的主光）",
+   "plane": "light",
+   "blend": "add",
+   "anchor": "centre on the light source"
+  },
+  {
+   "file": "env_outerlab_pre_fg_rubble_a.png",
+   "size": [
+    139,
+    82
+   ],
+   "kind": "silhouette",
+   "role": "前景剪影：碎石堆（最暗一档）",
+   "plane": "foreground"
+  },
+  {
+   "file": "env_outerlab_pre_fg_cables_a.png",
+   "size": [
+    31,
+    155
+   ],
+   "kind": "silhouette",
+   "role": "前景剪影：垂挂电缆",
+   "plane": "foreground"
+  },
+  {
+   "file": "env_outerlab_pre_fg_vines_a.png",
+   "size": [
+    92,
+    156
+   ],
+   "kind": "silhouette",
+   "role": "前景剪影：藤蔓",
+   "plane": "foreground"
+  },
+  {
+   "file": "env_outerlab_pre_fg_girder_a.png",
+   "size": [
+    101,
+    103
+   ],
+   "kind": "silhouette",
+   "role": "前景剪影：断梁",
+   "plane": "foreground"
+  },
+  {
+   "file": "env_outerlab_pre_fg_heap_a.png",
+   "size": [
+    123,
+    70
+   ],
+   "kind": "silhouette",
+   "role": "前景剪影：碎石土堆，放在画面下角",
+   "plane": "foreground"
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+  "schema": "echoes-enemy-sprites/2",
+  "enemy": "gun",
+  "tick_rate": 60,
+  "art_height_px": 65,
+  "display_scale": 1,
+  "world_canvas": {
+    "size": [
+      1280,
+      720
+    ],
+    "art_px_per_canvas_px": 1,
+    "note": "node scale 1; the lead's 2026-10-26 look-dev pass"
+  },
+  "scaled_from": {
+    "elias_art_height_px": 88,
+    "elias_art_height_px_now": 120,
+    "factor": 1.3636,
+    "note": "the 2026-10-15 set re-sampled from the same generations at this factor, same colours and ticks; ELIAS_BH unset rebuilds the 2026-10-15 set"
+  },
+  "texture_filter": "nearest",
+  "facing": "left (mirror for right)",
+  "frame_size": [
+    145,
+    90
+  ],
+  "pivot": [
+    72,
+    89
+  ],
+  "timing_status": {
+    "locked_2026-10-27": [
+      "idle",
+      "walk",
+      "walk_back",
+      "plant",
+      "volley",
+      "reload",
+      "hurt",
+      "death"
+    ]
+  },
+  "ranged_only": true,
+  "weak_point": "reload_gap",
+  "clips": {
+    "idle": {
+      "strip": "sprites/enemy_gun_idle.png",
+      "frames": [
+        {
+          "drawing": "idle",
+          "ticks": 32,
+          "phase": "hold"
+        },
+        {
+          "drawing": "idle_sink",
+          "ticks": 32,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 64,
+      "loop": true,
+      "events": []
+    },
+    "walk": {
+      "strip": "sprites/enemy_gun_walk.png",
+      "frames": [
+        {
+          "drawing": "walk_1",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_2",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_3",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_4",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_5",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_6",
+          "ticks": 6,
+          "phase": "move"
+        }
+      ],
+      "ticks": 36,
+      "loop": true,
+      "events": [
+        {
+          "type": "footstep",
+          "tick": 0
+        },
+        {
+          "type": "footstep",
+          "tick": 18
+        }
+      ]
+    },
+    "walk_back": {
+      "strip": "sprites/enemy_gun_walk_back.png",
+      "frames": [
+        {
+          "drawing": "walk_6",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_5",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_4",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_3",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_2",
+          "ticks": 6,
+          "phase": "move"
+        },
+        {
+          "drawing": "walk_1",
+          "ticks": 6,
+          "phase": "move"
+        }
+      ],
+      "ticks": 36,
+      "loop": true,
+      "events": [
+        {
+          "type": "footstep",
+          "tick": 0
+        },
+        {
+          "type": "footstep",
+          "tick": 18
+        }
+      ],
+      "note": "backing off to firing range while still facing Elias (the walk played in reverse)"
+    },
+    "plant": {
+      "strip": "sprites/enemy_gun_plant.png",
+      "frames": [
+        {
+          "drawing": "plant",
+          "ticks": 8,
+          "phase": "startup"
+        },
+        {
+          "drawing": "plant_flare",
+          "ticks": 6,
+          "phase": "startup"
+        },
+        {
+          "drawing": "plant",
+          "ticks": 10,
+          "phase": "startup"
+        }
+      ],
+      "ticks": 24,
+      "loop": false,
+      "events": [
+        {
+          "type": "tell",
+          "tick": 0,
+          "ticks": 24
+        },
+        {
+          "type": "flash_amber",
+          "tick": 8,
+          "ticks": 6
+        }
+      ],
+      "next": "volley"
+    },
+    "volley": {
+      "strip": "sprites/enemy_gun_volley.png",
+      "frames": [
+        {
+          "drawing": "recoil",
+          "ticks": 3,
+          "phase": "active"
+        },
+        {
+          "drawing": "plant",
+          "ticks": 5,
+          "phase": "active"
+        },
+        {
+          "drawing": "recoil",
+          "ticks": 3,
+          "phase": "active"
+        },
+        {
+          "drawing": "plant",
+          "ticks": 5,
+          "phase": "active"
+        },
+        {
+          "drawing": "recoil",
+          "ticks": 3,
+          "phase": "active"
+        },
+        {
+          "drawing": "plant",
+          "ticks": 5,
+          "phase": "active"
+        }
+      ],
+      "ticks": 24,
+      "loop": false,
+      "events": [
+        {
+          "type": "fire",
+          "tick": 0,
+          "projectile": "shell",
+          "point": [
+            -51,
+            -54
+          ]
+        },
+        {
+          "type": "fire",
+          "tick": 8,
+          "projectile": "shell",
+          "point": [
+            -51,
+            -54
+          ]
+        },
+        {
+          "type": "fire",
+          "tick": 16,
+          "projectile": "shell",
+          "point": [
+            -51,
+            -54
+          ]
+        }
+      ],
+      "next": "reload"
+    },
+    "reload": {
+      "strip": "sprites/enemy_gun_reload.png",
+      "frames": [
+        {
+          "drawing": "reload_1",
+          "ticks": 12,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "reload_2",
+          "ticks": 22,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "reload_3",
+          "ticks": 22,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 56,
+      "loop": false,
+      "events": [
+        {
+          "type": "weak_point",
+          "tick": 4,
+          "ticks": 52,
+          "part": "reload_gap",
+          "note": "no hurt, no knockback inside it: the 3-hit combo lands in full, like the patrol hound's whiff"
+        }
+      ],
+      "next": "idle"
+    },
+    "hurt": {
+      "strip": "sprites/enemy_gun_hurt.png",
+      "frames": [
+        {
+          "drawing": "hurt_1",
+          "ticks": 4,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "hurt_2",
+          "ticks": 8,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 12,
+      "loop": false,
+      "events": [
+        {
+          "type": "flash_white",
+          "tick": 0,
+          "ticks": 4
+        },
+        {
+          "type": "knockback",
+          "tick": 0
+        }
+      ],
+      "next": "idle"
+    },
+    "death": {
+      "strip": "sprites/enemy_gun_death.png",
+      "frames": [
+        {
+          "drawing": "collapse",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "down",
+          "ticks": 54,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 60,
+      "loop": false,
+      "events": [
+        {
+          "type": "death",
+          "tick": 0
+        },
+        {
+          "type": "despawn",
+          "tick": 60
+        }
+      ]
+    }
+  },
+  "source": "assets/characters/enemies/gun/source (see readme_zh_cn.md)",
+  "palette_colours": 30,
+  "projectiles": {
+    "shell": {
+      "strip": "vfx/vfx_gun_shell.png",
+      "frame_size": [
+        17,
+        6
+      ],
+      "pivot": [
+        0,
+        3
+      ],
+      "frame_ticks": [
+        3,
+        3
+      ],
+      "loop": true,
+      "note": "flies straight; walls stop it, i-frames pass through; speed and damage belong to the combat design"
+    }
+  }
+}

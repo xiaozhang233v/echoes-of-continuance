@@ -1,0 +1,105 @@
+{
+  "source": "game/assets/characters/elias/sprites/char_elias_idle.png",
+  "frame": 0,
+  "source_sha256": "24ba7c0d9317d3ca314846daa12df6491556fa7efb40efbd9def6794914fa633",
+  "frame_size": [
+    228,
+    135
+  ],
+  "art_height_px": 120,
+  "mask_rows": {
+    "22": [
+      101,
+      106
+    ],
+    "23": [
+      98,
+      107
+    ],
+    "24": [
+      97,
+      107
+    ],
+    "25": [
+      96,
+      107
+    ],
+    "26": [
+      96,
+      107
+    ],
+    "27": [
+      96,
+      107
+    ],
+    "28": [
+      95,
+      106
+    ],
+    "29": [
+      95,
+      104
+    ],
+    "30": [
+      95,
+      103
+    ],
+    "31": [
+      96,
+      103
+    ],
+    "32": [
+      96,
+      103
+    ],
+    "33": [
+      96,
+      103
+    ],
+    "34": [
+      96,
+      103
+    ],
+    "35": [
+      97,
+      103
+    ],
+    "36": [
+      97,
+      103
+    ],
+    "37": [
+      97,
+      102
+    ],
+    "38": [
+      98,
+      101
+    ],
+    "39": [
+      99,
+      100
+    ]
+  },
+  "crop_box": [
+    95,
+    22,
+    108,
+    40
+  ],
+  "size_px": [
+    13,
+    18
+  ],
+  "anchor_source_px": [
+    104,
+    36
+  ],
+  "anchor_tool_px": [
+    9,
+    14
+  ],
+  "opaque_pixels": 149,
+  "sha256": "cfc24fbb12033abb64a184a823884fc965c9e4499b088475cabd3e65eedd78ad",
+  "note": "Exact idle frame-0 RGBA pixels; manual exposed-ring mask including cyan; no scaling, recoloring or hidden geometry."
+}

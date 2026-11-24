@@ -1,0 +1,10 @@
+{
+ "idle__crouch_0": "Halfway from standing to the crouch: knees half bent, hips lowered halfway, torso starting to lean forward.",
+ "crouch_0__idle": "Halfway from the crouch back up to standing: knees half bent, hips halfway up, torso straightening.",
+ "idle__jump_0": "Halfway from standing into the take-off crouch: knees bending, arms starting to swing back.",
+ "jump_0__jump_1": "Leaving the ground: the legs push off and start to extend, one knee starts to lift, the arms swing up.",
+ "run48_47__run_stop_0": "He starts to brake out of the run: the front foot reaches forward to plant, the body leans back slightly.",
+ "run48_47__turn_0": "He starts to brake for the turn: the front foot reaches forward to plant, the body starts to lean back.",
+ "slide_2__slide_3": "Getting up out of the slide: the front leg bends and draws in, the torso rises halfway toward frame B.",
+ "air_slash_3__jump_3": "After the air slash, falling: the legs start to unfold downward and the arms open toward frame B."
+}

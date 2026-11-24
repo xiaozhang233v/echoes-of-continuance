@@ -1,0 +1,17 @@
+{
+ "states": {
+  "slash2": {
+   "frames": 7,
+   "fps": 12,
+   "loop": false,
+   "action": "Second hit, a big forehand horizontal slash with a full wind-up. Frame 1: from the armed stance he steps the back foot in. Frame 2: the tool drawn far back past his rear hip, torso coiled away, weight on the back leg. Frame 3: unwinding, hips turning forward, the tool coming forward low. Frame 4: the slash at chest height, the tool level in front at full reach, the front foot stepping in, the left bracer arm pulled back for balance. Frame 5: follow-through, the tool swept on past his front side, torso twisted. Frame 6: the tool swept back past his hip, back heel lifted. Frame 7: armed ready stance, the tool in front at waist height."
+  },
+  "stow": {
+   "frames": 5,
+   "fps": 12,
+   "loop": false,
+   "action": "Putting the Arc Cutter away on his back. Frame 1: from the armed stance he lifts the tool. Frame 2: the right arm swings the tool up and back over his right shoulder, elbow high, the C-shaped head behind his head. Frame 3: clipping it onto the diagonal harness strap, the head settling behind his left shoulder. Frame 4: the right hand letting go, the tool stowed on his back. Frame 5: relaxed standing idle with both hands empty, the tool on his back."
+  }
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; strict side view facing right in every frame; the same body size in every frame; motion shown by the body, limbs, scarf and the tool only"
+}

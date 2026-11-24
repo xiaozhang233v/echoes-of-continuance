@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "fall_fix_body": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the attached jump row. He faces right. The same leg leads in every frame: the leg that is forward in the attached row stays forward, the legs never swap. Arms stay close to the body with bent elbows, as in the attached row. Frame 1: copy frame 4 of the attached row, the apex. Frame 2, fall, the new pose: he comes down from that apex: the leading leg keeps its bent knee forward with the foot reaching down, the rear leg is bent and trails a little behind him with the heel up, higher than the leading foot. Torso slightly forward, hands at waist height, the scarf lifting upward and back. It must look like the apex pose opening gently, not a new stance. Frame 3: copy frame 6 of the attached row, the landing crouch."
+  },
+  "dj_push_body": {
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "action": "The same man with no tool: nothing in his hands and nothing on his back. Keep the exact character, size and rendering of the attached jump row. He faces right. The same leg leads in every frame: the leg that is forward in the attached row stays forward, the legs never swap. Arms stay close to the body with bent elbows, as in the attached row. A second jump in mid-air, pushing off nothing, with no flip and no rotation. Frame 1: copy frame 4 of the attached row, the apex. Frame 2, gather: both knees pull up toward the waist, the feet together under him, the torso curling slightly forward, the elbows in, the scarf floating up. Frame 3, push: the rear leg kicks straight down and extends, the leading knee drives up to waist height, the body stretches up in one long line, the arms swing like a runner, the scarf snapping downward. Frame 4: copy frame 3 of the attached row, the rise."
+  }
+ }
+}

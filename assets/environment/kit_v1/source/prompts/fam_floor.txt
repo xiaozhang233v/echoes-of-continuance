@@ -1,0 +1,1 @@
+Image 2 shows the finished walkable floor of this location next to the same character, at the same pixel size: new floor pieces must match it exactly - the same slab depth relative to the character, the same dark top outline and lighter top lip, the same concrete, moss and rust, palette and pixel size.

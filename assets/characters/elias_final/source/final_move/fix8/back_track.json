@@ -1,0 +1,1279 @@
+{
+  "version": "move-jump-v11",
+  "acceptance": "PASSED",
+  "review_only": true,
+  "source_px_per_art_px": 5.993983926191674,
+  "pixel_size": [
+    200,
+    175
+  ],
+  "pixel_pivot": [
+    100,
+    158
+  ],
+  "master": {
+    "path": "../back_tool_pixel.png",
+    "sha256": "cfc24fbb12033abb64a184a823884fc965c9e4499b088475cabd3e65eedd78ad",
+    "opaque_pixels": 149,
+    "cut_rows": [
+      16,
+      17
+    ],
+    "cut_pixels_xy": [
+      [
+        3,
+        16
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        5,
+        17
+      ]
+    ],
+    "angle_degrees": 0,
+    "scale": 1
+  },
+  "hair_anchor_algorithm": "nape_reference.py exact window, palette mask, largest 8-connected component",
+  "connected_component_backend": "stdlib deque; row-major scipy label-equivalent ordering",
+  "rounding": "Python round, same as nape_reference.py",
+  "selection_order": [
+    "squared_distance_from_rounded_baseline",
+    "manhattan_distance",
+    "dx",
+    "dy"
+  ],
+  "fixed_offset_px": [
+    -21,
+    -8
+  ],
+  "non_j1_relative_offset_spread_px": [
+    5.9108270676691745,
+    4.694135338345866
+  ],
+  "regular_relative_offset_spread_px": [
+    2.48365448504984,
+    1.8257142857142838
+  ],
+  "relative_offset_spread_excluded_frames": [
+    "j1",
+    "D2"
+  ],
+  "mandatory_failures": [],
+  "frames": [
+    {
+      "id": "j1",
+      "source": "fix7/frames/j1.png",
+      "source_png_sha256": "c0808e3759ebd0c1f0e84f90ebdeb3c74c698abf6b2bde1898bd705679c00aaf",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        107,
+        81
+      ],
+      "removed_matching_pixels": 2,
+      "body_pixel_sha256": "04269ce30e09438d83a98797a34aa11066e7e480ff8f040dd6bb1813abe8cfad",
+      "hair_centroid_px": [
+        118.07456978967495,
+        86.26003824091778
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        97,
+        78
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 22,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 127,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        -4
+      ],
+      "allowed_adjustment_px": 6,
+      "minimum_visible_pixels": 60,
+      "relative_offset_px": [
+        -21.074569789674953,
+        -12.26003824091778
+      ],
+      "nominal_offset_error_px": [
+        -0.07456978967495331,
+        -4.26003824091778
+      ],
+      "placement_rule": "nearest_valid_local_exception",
+      "pixel_tool": {
+        "top_left": [
+          97,
+          74
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 70,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 79,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "278d52821ac8e2c250fb9c58259beeb6805aaabfeb1a280d19d8469af04fe9ab",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 42
+    },
+    {
+      "id": "L1",
+      "source": "fix7/frames/L1.png",
+      "source_png_sha256": "791a3133c1f69e22f4a10edaf56f56f3f618d400c59c6fedc0fc5c30b11ea4c7",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        94,
+        58
+      ],
+      "removed_matching_pixels": 48,
+      "body_pixel_sha256": "ae1d4c74252f6067e47300bc6a82d715c98a1eb31eafa3a9b12f71c2e536509c",
+      "hair_centroid_px": [
+        112.6776119402985,
+        61.06865671641791
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        92,
+        53
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 115,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 34,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -20.677611940298505,
+        -8.068656716417912
+      ],
+      "nominal_offset_error_px": [
+        0.3223880597014954,
+        -0.06865671641791238
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          92,
+          53
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 115,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 34,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "e668e5a5011f4ccfed76821534a516fd67e37411add6c689075562b270957562",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 36
+    },
+    {
+      "id": "L2",
+      "source": "fix7/frames/L2.png",
+      "source_png_sha256": "a450fbd45003bfd857a931227532af59196296c061b6f196f6e4f7f0f5016e9b",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        91,
+        65
+      ],
+      "removed_matching_pixels": 25,
+      "body_pixel_sha256": "e99a680f3ec875a84fd5ce0db9063becb2ad3422ceae193ffd96aef83dfb594c",
+      "hair_centroid_px": [
+        107.87631578947368,
+        67.92368421052632
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        87,
+        60
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 114,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 35,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -20.87631578947368,
+        -7.923684210526318
+      ],
+      "nominal_offset_error_px": [
+        0.12368421052632073,
+        0.07631578947368212
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          87,
+          60
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 114,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 35,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "6086c982ccaecd492e7db9e4ad3a79d6e8e7b408b687827a09915d1943e4a8eb",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 39
+    },
+    {
+      "id": "L3",
+      "source": "fix7/frames/L3.png",
+      "source_png_sha256": "3407f3f80415ae007c4f01e4ce4ccf213ff61b9dc23268747da8fe77f82158b8",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        91,
+        80
+      ],
+      "removed_matching_pixels": 32,
+      "body_pixel_sha256": "b915ad5ba5b1e86b1d84183546c976be8e559a6e5b5ff9a352605a00ca30a2d2",
+      "hair_centroid_px": [
+        109.43714285714286,
+        82.32571428571428
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        88,
+        74
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 112,
+        "exposed_cut_end_pixels": 1,
+        "overlap_pixels": 37,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        -1
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -21.43714285714286,
+        -9.325714285714284
+      ],
+      "nominal_offset_error_px": [
+        -0.4371428571428595,
+        -1.3257142857142838
+      ],
+      "placement_rule": "nearest_valid_local_exception",
+      "pixel_tool": {
+        "top_left": [
+          88,
+          73
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 119,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 30,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "9a8c8ec3c06f1935e873f1f22e3ce066685e2513b1a5908c746eb04072ac56eb",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 38
+    },
+    {
+      "id": "L4",
+      "source": "fix7/frames/L4.png",
+      "source_png_sha256": "3c12c39945c843c41f26018925198010618aa9a5b3e6a7eb80e66283615f6d63",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        91,
+        70
+      ],
+      "removed_matching_pixels": 15,
+      "body_pixel_sha256": "279b40d4267758a67cb04ee73b98b67ba1c1151e3da0efc05b9fdc30564d5cb9",
+      "hair_centroid_px": [
+        111.88709677419355,
+        70.78629032258064
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        91,
+        63
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 72,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 77,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -20.88709677419355,
+        -7.786290322580641
+      ],
+      "nominal_offset_error_px": [
+        0.1129032258064484,
+        0.21370967741935942
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          91,
+          63
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 72,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 77,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "11d1ee73bd492c2873ca703bc0074c42e8753182dffdeda9aa6b52150e11f86b",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 20
+    },
+    {
+      "id": "L5",
+      "source": "fix7/frames/L5.png",
+      "source_png_sha256": "2046732288caa99e0f7f7b203bd70b9c5ce30de2e13c5466eac28107a23ea6b5",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        89,
+        59
+      ],
+      "removed_matching_pixels": 20,
+      "body_pixel_sha256": "0e92985147420ac8bdc5c0e911a0543c47ee3b083691e750e54200ccb54e4f5e",
+      "hair_centroid_px": [
+        110.85263157894737,
+        57.5
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        90,
+        50
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 96,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 53,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -20.852631578947367,
+        -7.5
+      ],
+      "nominal_offset_error_px": [
+        0.14736842105263293,
+        0.5
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          90,
+          50
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 96,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 53,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "8ae0810c1c1ecf95bbca879710cd410b7c57d92d79e0e5a8d1e4e6a03e9ab4bd",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 28
+    },
+    {
+      "id": "D1",
+      "source": "fix7/frames/D1.png",
+      "source_png_sha256": "45d5bc2d97ac9bfbf5e8173d4e07ad20c39128c5c79cef5548a10a804f3fb7d5",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        94,
+        79
+      ],
+      "removed_matching_pixels": 22,
+      "body_pixel_sha256": "beaf8bbec441421153fa5a83b92d68d22cbd6d21a3eeb83ac35eec08fdead820",
+      "hair_centroid_px": [
+        110.505291005291,
+        82.87566137566138
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        90,
+        75
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 74,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 75,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -20.505291005291,
+        -7.87566137566138
+      ],
+      "nominal_offset_error_px": [
+        0.49470899470900065,
+        0.12433862433861975
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          90,
+          75
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 74,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 75,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "5808ab3a29f13783e69621f5791fb58137de78960fe1f1834361af9c004e7c9a",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 27
+    },
+    {
+      "id": "D2",
+      "source": "fix7/frames/D2.png",
+      "source_png_sha256": "55715db65ec816357f7d906033ef5a092e1613981f7eb556c292448c035bbbd2",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        78,
+        48
+      ],
+      "removed_matching_pixels": 116,
+      "body_pixel_sha256": "b35ca6294b2ad3a989fe232c4dfee07c56537cec374afda33df06446602485d3",
+      "hair_centroid_px": [
+        98.52631578947368,
+        44.63157894736842
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        78,
+        37
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 146,
+        "exposed_cut_end_pixels": 6,
+        "overlap_pixels": 3,
+        "tool_pixels": 149,
+        "lower_half_overlap_pixels": 0,
+        "attachment_checks": {
+          "weapon_not_clipped": true,
+          "single_weapon_component": true,
+          "single_visible_component": true,
+          "overlap_at_least_6": false,
+          "lower_overlap_at_least_6": false,
+          "connected_to_body": true,
+          "cut_end_hidden": false
+        }
+      },
+      "local_adjustment_px": [
+        5,
+        3
+      ],
+      "allowed_adjustment_px": 8,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -15.526315789473685,
+        -4.631578947368418
+      ],
+      "nominal_offset_error_px": [
+        5.473684210526315,
+        3.3684210526315823
+      ],
+      "placement_rule": "nearest_valid_local_exception",
+      "pixel_tool": {
+        "top_left": [
+          83,
+          40
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 79,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 70,
+        "tool_pixels": 149,
+        "lower_half_overlap_pixels": 22,
+        "attachment_checks": {
+          "weapon_not_clipped": true,
+          "single_weapon_component": true,
+          "single_visible_component": true,
+          "overlap_at_least_6": true,
+          "lower_overlap_at_least_6": true,
+          "connected_to_body": true,
+          "cut_end_hidden": true
+        }
+      },
+      "output_rgba_sha256": "0b1290383731b90c634685dfe4c7b1df4e576714ed95cdbfb1a891505f92d9d4",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true,
+        "weapon_not_clipped": true,
+        "single_weapon_component": true,
+        "single_visible_component": true,
+        "overlap_at_least_6": true,
+        "lower_overlap_at_least_6": true,
+        "connected_to_body": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 12
+    },
+    {
+      "id": "D3",
+      "source": "fix7/frames/D3.png",
+      "source_png_sha256": "1e796783aeb9ef3d5b9745fb49022a0c0045393f6489194df606b4b4775b6943",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        88,
+        56
+      ],
+      "removed_matching_pixels": 77,
+      "body_pixel_sha256": "863b4c118c1d364518fc35e8fdd5351789c0047e80d1fba28bfa46d00d81c077",
+      "hair_centroid_px": [
+        105.95348837209302,
+        58.520348837209305
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        85,
+        51
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 141,
+        "exposed_cut_end_pixels": 3,
+        "overlap_pixels": 8,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        2,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -18.95348837209302,
+        -7.520348837209305
+      ],
+      "nominal_offset_error_px": [
+        2.0465116279069804,
+        0.4796511627906952
+      ],
+      "placement_rule": "nearest_valid_local_exception",
+      "pixel_tool": {
+        "top_left": [
+          87,
+          51
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 126,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 23,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "e9594373aeefabcd7818a1c2d0ee970e4f303ae4296b71df310b9c5230b303d5",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 10
+    },
+    {
+      "id": "D4",
+      "source": "fix7/frames/D4.png",
+      "source_png_sha256": "5fdae2e8abedac98ba2110c95c5686d5f6c9477017a96122fff41ec5c1ad5e38",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        93,
+        64
+      ],
+      "removed_matching_pixels": 21,
+      "body_pixel_sha256": "4d02c52df97dbbefd2e3dd1a280a5190adbd08a4d70b10948547b2fa0db8d472",
+      "hair_centroid_px": [
+        113.07264957264957,
+        61.705128205128204
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        92,
+        54
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 124,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 25,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -21.072649572649567,
+        -7.705128205128204
+      ],
+      "nominal_offset_error_px": [
+        -0.07264957264956706,
+        0.2948717948717956
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          92,
+          54
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 124,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 25,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "0938c67473e15a7d86597cb41a9d9783241a60a72524c18f7d66cc710b2a24c4",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 30
+    },
+    {
+      "id": "D5",
+      "source": "fix7/frames/D5.png",
+      "source_png_sha256": "4a74744d60793f8da58d6ece2aeb1de571d90bf492101762380cde197100fcbd",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        97,
+        83
+      ],
+      "removed_matching_pixels": 13,
+      "body_pixel_sha256": "fd15f41bb26592e5bf692b0ef13e8badcf249fd3af118b5723c1a1c7f4a183ef",
+      "hair_centroid_px": [
+        116.65217391304348,
+        78.97282608695652
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        96,
+        71
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 128,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 21,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -20.652173913043484,
+        -7.972826086956516
+      ],
+      "nominal_offset_error_px": [
+        0.3478260869565162,
+        0.02717391304348382
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          96,
+          71
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 128,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 21,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "b85c440c5e1d9ba6b8a6e7d669cf21e53602bea7eae6808a64e35354fdd41fcd",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 33
+    },
+    {
+      "id": "j6",
+      "source": "fix7/frames/j6.png",
+      "source_png_sha256": "8ef33a8ac082133b0e9cda08e0e28280892c9c3a1e50ff8e0f2ba5e8489ea178",
+      "body_recovery": "remove matching RGBA master pixels at previous position",
+      "old_weapon_top_left": [
+        104,
+        83
+      ],
+      "removed_matching_pixels": 2,
+      "body_pixel_sha256": "3e92d1206bebbd5acd0383c38a207b12edce6583235657ae0a5499b6ed05492f",
+      "hair_centroid_px": [
+        123.27843137254902,
+        81.90980392156862
+      ],
+      "fixed_offset_px": [
+        -21,
+        -8
+      ],
+      "initial_top_left": [
+        102,
+        74
+      ],
+      "baseline_visibility": {
+        "visible_pixels": 95,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 54,
+        "tool_pixels": 149
+      },
+      "local_adjustment_px": [
+        0,
+        0
+      ],
+      "allowed_adjustment_px": 3,
+      "minimum_visible_pixels": 70,
+      "relative_offset_px": [
+        -21.278431372549022,
+        -7.909803921568624
+      ],
+      "nominal_offset_error_px": [
+        -0.27843137254902217,
+        0.09019607843137578
+      ],
+      "placement_rule": "fixed_hair_centroid_offset",
+      "pixel_tool": {
+        "top_left": [
+          102,
+          74
+        ],
+        "angle_degrees": 0,
+        "scale": 1,
+        "layer": "behind"
+      },
+      "visibility": {
+        "visible_pixels": 95,
+        "exposed_cut_end_pixels": 0,
+        "overlap_pixels": 54,
+        "tool_pixels": 149
+      },
+      "output_rgba_sha256": "3fe7003e94ba3ba7d183d1f35531bc32fb8930f876095ea224ce67dbb2439a43",
+      "tests": {
+        "body_pixels_unchanged": true,
+        "master_pixels_unmodified": true,
+        "no_rotation_or_scaling": true,
+        "within_allowed_adjustment": true,
+        "baseline_kept_if_valid": true,
+        "nearest_valid_candidate": true,
+        "visible_minimum": true,
+        "cut_end_hidden": true,
+        "saved_rgba_roundtrip": true
+      },
+      "acceptance": "PASSED",
+      "valid_candidates_within_bounds": 33
+    }
+  ],
+  "back_tool_positions": {
+    "j1": [
+      97,
+      74
+    ],
+    "L1": [
+      92,
+      53
+    ],
+    "L2": [
+      87,
+      60
+    ],
+    "L3": [
+      88,
+      73
+    ],
+    "L4": [
+      91,
+      63
+    ],
+    "L5": [
+      90,
+      50
+    ],
+    "D1": [
+      90,
+      75
+    ],
+    "D2": [
+      83,
+      40
+    ],
+    "D3": [
+      87,
+      51
+    ],
+    "D4": [
+      92,
+      54
+    ],
+    "D5": [
+      96,
+      71
+    ],
+    "j6": [
+      102,
+      74
+    ]
+  },
+  "pose_sheet": {
+    "alignment": "round(head-hair-centroid)",
+    "scale": 3,
+    "columns": 6,
+    "rows": 2,
+    "resampling": "nearest",
+    "cell_size_px": [
+      297,
+      472
+    ],
+    "canvas_size_px": [
+      1782,
+      944
+    ],
+    "source_extent_relative_to_rounded_centroid": [
+      -58,
+      -25,
+      39,
+      121
+    ],
+    "fractional_centroid_error_limit_px": 0.5,
+    "frames": [
+      {
+        "id": "j1",
+        "crop_origin_px": [
+          60,
+          61
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          0.07456978967495331,
+          0.2600382409177797
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "L1",
+        "crop_origin_px": [
+          55,
+          36
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.3223880597014954,
+          0.06865671641791238
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "L2",
+        "crop_origin_px": [
+          50,
+          43
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.12368421052632073,
+          -0.07631578947368212
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "L3",
+        "crop_origin_px": [
+          51,
+          57
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          0.4371428571428595,
+          0.32571428571428385
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "L4",
+        "crop_origin_px": [
+          54,
+          46
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.1129032258064484,
+          -0.21370967741935942
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "L5",
+        "crop_origin_px": [
+          53,
+          33
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.14736842105263293,
+          -0.5
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "D1",
+        "crop_origin_px": [
+          53,
+          58
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.49470899470900065,
+          -0.12433862433861975
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "D2",
+        "crop_origin_px": [
+          41,
+          20
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.47368421052631504,
+          -0.3684210526315823
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "D3",
+        "crop_origin_px": [
+          48,
+          34
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.04651162790698038,
+          -0.4796511627906952
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "D4",
+        "crop_origin_px": [
+          55,
+          37
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          0.07264957264956706,
+          -0.2948717948717956
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "D5",
+        "crop_origin_px": [
+          59,
+          54
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          -0.3478260869565162,
+          -0.02717391304348382
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      },
+      {
+        "id": "j6",
+        "crop_origin_px": [
+          65,
+          57
+        ],
+        "centroid_in_cell_px": [
+          174,
+          103
+        ],
+        "displayed_centroid_error_px": [
+          0.27843137254902217,
+          -0.09019607843137578
+        ],
+        "complete_pose_visible": true,
+        "acceptance": "PASSED"
+      }
+    ]
+  },
+  "tests": {
+    "connectivity_diagonal_and_label_order": true,
+    "input_hashes_unchanged": true,
+    "all_body_pixels_unchanged": true,
+    "all_positions_within_bounds": true,
+    "regular_relative_offset_spread_within_3px": true,
+    "all_mandatory_geometry_passed": true
+  }
+}

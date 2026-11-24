@@ -1,0 +1,141 @@
+{
+  "ok": true,
+  "engine": "component-row",
+  "engine_revision": "472a5b08401d",
+  "extract_args": {},
+  "run_dir": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\63c1197d-4118-4fad-adfd-81b1580be46c\\scratchpad\\sg\\rows\\v3_armed",
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "magenta",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ],
+    "selection": "manual"
+  },
+  "rows": [
+    {
+      "state": "slash2a",
+      "frames": 4,
+      "method": "components",
+      "files": [
+        "frames/slash2a/frame-0.png",
+        "frames/slash2a/frame-1.png",
+        "frames/slash2a/frame-2.png",
+        "frames/slash2a/frame-3.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 93365,
+          "bbox": [
+            306,
+            244,
+            775,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 96910,
+          "bbox": [
+            208,
+            244,
+            726,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 86505,
+          "bbox": [
+            303,
+            247,
+            811,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 98721,
+          "bbox": [
+            226,
+            260,
+            867,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    },
+    {
+      "state": "slash2b",
+      "frames": 3,
+      "method": "components",
+      "files": [
+        "frames/slash2b/frame-0.png",
+        "frames/slash2b/frame-1.png",
+        "frames/slash2b/frame-2.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 140872,
+          "bbox": [
+            223,
+            144,
+            938,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 136246,
+          "bbox": [
+            123,
+            145,
+            783,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 130635,
+          "bbox": [
+            220,
+            140,
+            842,
+            725
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "472a5b08401d"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

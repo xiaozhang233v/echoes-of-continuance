@@ -1,0 +1,2401 @@
+{
+  "gifs": [
+    {
+      "file": "run-stop-right-1x.gif",
+      "rendered_frames": 90,
+      "duration_ms": 3150,
+      "source_intervals_verified": 90,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/run-head-capture/frames/run-stop-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        390,
+        420,
+        715,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 3554022
+    },
+    {
+      "file": "run-stop-right-4x-slow.gif",
+      "rendered_frames": 90,
+      "duration_ms": 12600,
+      "source_intervals_verified": 90,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/run-head-capture/frames/run-stop-right/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        390,
+        420,
+        715,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 3554022
+    },
+    {
+      "file": "run-stop-left-1x.gif",
+      "rendered_frames": 90,
+      "duration_ms": 3150,
+      "source_intervals_verified": 90,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/run-head-capture/frames/run-stop-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        189,
+        420,
+        890,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 3870250
+    },
+    {
+      "file": "run-stop-left-4x-slow.gif",
+      "rendered_frames": 90,
+      "duration_ms": 12600,
+      "source_intervals_verified": 90,
+      "decoded_palette_pixels_exact": true,
+      "source": ".scratch/run-head-capture/frames/run-stop-left/NNN.png",
+      "source_tick_stride": 2,
+      "frame_durations_ms": [
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160,
+        120,
+        160
+      ],
+      "source_size": [
+        1280,
+        720
+      ],
+      "crop": [
+        189,
+        420,
+        890,
+        640
+      ],
+      "scaled": false,
+      "palette": "one shared 255-color palette plus transparent delta index; no dithering",
+      "bytes": 3870250
+    }
+  ],
+  "scenarios": {
+    "run-stop-right": {
+      "frames": 180,
+      "run_ticks": 120,
+      "run_seconds": 2.0,
+      "run_drawings": 48,
+      "consecutive_physics_serials": true,
+      "returned_to_stationary_idle": true,
+      "gif_crop": [
+        390,
+        420,
+        715,
+        640
+      ],
+      "screen_x_range": [
+        530.0,
+        574.1364
+      ],
+      "head_scarf_inspection_pages": [
+        {
+          "file": "inspect-head-scarf-run-stop-right-01.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 0,
+              "clip": "idle",
+              "tick": 9,
+              "drawing": "idle_b00",
+              "source_crop": [
+                476,
+                446,
+                584,
+                564
+              ]
+            },
+            {
+              "frame": 3,
+              "clip": "idle",
+              "tick": 12,
+              "drawing": "idle_b01",
+              "source_crop": [
+                476,
+                446,
+                584,
+                564
+              ]
+            },
+            {
+              "frame": 5,
+              "clip": "idle",
+              "tick": 14,
+              "drawing": "idle_b01",
+              "source_crop": [
+                476,
+                446,
+                584,
+                564
+              ]
+            },
+            {
+              "frame": 6,
+              "clip": "run_start",
+              "tick": 0,
+              "drawing": "move_rs1",
+              "source_crop": [
+                477,
+                446,
+                585,
+                564
+              ]
+            },
+            {
+              "frame": 7,
+              "clip": "run_start",
+              "tick": 1,
+              "drawing": "move_rs1",
+              "source_crop": [
+                477,
+                446,
+                585,
+                564
+              ]
+            },
+            {
+              "frame": 8,
+              "clip": "run_start",
+              "tick": 2,
+              "drawing": "move_rsA",
+              "source_crop": [
+                479,
+                446,
+                587,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-02.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 9,
+              "clip": "run_start",
+              "tick": 3,
+              "drawing": "move_rsA",
+              "source_crop": [
+                480,
+                446,
+                588,
+                564
+              ]
+            },
+            {
+              "frame": 10,
+              "clip": "run_start",
+              "tick": 4,
+              "drawing": "move_rs2",
+              "source_crop": [
+                483,
+                446,
+                591,
+                564
+              ]
+            },
+            {
+              "frame": 11,
+              "clip": "run_start",
+              "tick": 5,
+              "drawing": "move_rs2",
+              "source_crop": [
+                485,
+                446,
+                593,
+                564
+              ]
+            },
+            {
+              "frame": 12,
+              "clip": "run_start",
+              "tick": 6,
+              "drawing": "move_rsB",
+              "source_crop": [
+                488,
+                446,
+                596,
+                564
+              ]
+            },
+            {
+              "frame": 13,
+              "clip": "run_start",
+              "tick": 7,
+              "drawing": "move_rsB",
+              "source_crop": [
+                490,
+                446,
+                598,
+                564
+              ]
+            },
+            {
+              "frame": 14,
+              "clip": "run_start",
+              "tick": 8,
+              "drawing": "move_rs3",
+              "source_crop": [
+                493,
+                446,
+                601,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-03.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 15,
+              "clip": "run",
+              "tick": 0,
+              "drawing": "run48_0",
+              "source_crop": [
+                495,
+                446,
+                603,
+                564
+              ]
+            },
+            {
+              "frame": 17,
+              "clip": "run",
+              "tick": 1,
+              "drawing": "run48_1",
+              "source_crop": [
+                502,
+                446,
+                610,
+                564
+              ]
+            },
+            {
+              "frame": 18,
+              "clip": "run",
+              "tick": 2,
+              "drawing": "run48_2",
+              "source_crop": [
+                504,
+                446,
+                612,
+                564
+              ]
+            },
+            {
+              "frame": 19,
+              "clip": "run",
+              "tick": 3,
+              "drawing": "run48_3",
+              "source_crop": [
+                506,
+                446,
+                614,
+                564
+              ]
+            },
+            {
+              "frame": 20,
+              "clip": "run",
+              "tick": 4,
+              "drawing": "run48_4",
+              "source_crop": [
+                508,
+                446,
+                616,
+                564
+              ]
+            },
+            {
+              "frame": 21,
+              "clip": "run",
+              "tick": 5,
+              "drawing": "run48_5",
+              "source_crop": [
+                510,
+                446,
+                618,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-04.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 22,
+              "clip": "run",
+              "tick": 6,
+              "drawing": "run48_6",
+              "source_crop": [
+                511,
+                446,
+                619,
+                564
+              ]
+            },
+            {
+              "frame": 23,
+              "clip": "run",
+              "tick": 7,
+              "drawing": "run48_7",
+              "source_crop": [
+                512,
+                446,
+                620,
+                564
+              ]
+            },
+            {
+              "frame": 24,
+              "clip": "run",
+              "tick": 8,
+              "drawing": "run48_8",
+              "source_crop": [
+                514,
+                446,
+                622,
+                564
+              ]
+            },
+            {
+              "frame": 25,
+              "clip": "run",
+              "tick": 9,
+              "drawing": "run48_9",
+              "source_crop": [
+                514,
+                446,
+                622,
+                564
+              ]
+            },
+            {
+              "frame": 26,
+              "clip": "run",
+              "tick": 10,
+              "drawing": "run48_10",
+              "source_crop": [
+                515,
+                446,
+                623,
+                564
+              ]
+            },
+            {
+              "frame": 27,
+              "clip": "run",
+              "tick": 11,
+              "drawing": "run48_11",
+              "source_crop": [
+                516,
+                446,
+                624,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-05.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 28,
+              "clip": "run",
+              "tick": 12,
+              "drawing": "run48_12",
+              "source_crop": [
+                516,
+                446,
+                624,
+                564
+              ]
+            },
+            {
+              "frame": 29,
+              "clip": "run",
+              "tick": 13,
+              "drawing": "run48_13",
+              "source_crop": [
+                517,
+                446,
+                625,
+                564
+              ]
+            },
+            {
+              "frame": 30,
+              "clip": "run",
+              "tick": 14,
+              "drawing": "run48_14",
+              "source_crop": [
+                517,
+                446,
+                625,
+                564
+              ]
+            },
+            {
+              "frame": 31,
+              "clip": "run",
+              "tick": 15,
+              "drawing": "run48_15",
+              "source_crop": [
+                518,
+                446,
+                626,
+                564
+              ]
+            },
+            {
+              "frame": 32,
+              "clip": "run",
+              "tick": 16,
+              "drawing": "run48_16",
+              "source_crop": [
+                518,
+                446,
+                626,
+                564
+              ]
+            },
+            {
+              "frame": 33,
+              "clip": "run",
+              "tick": 17,
+              "drawing": "run48_17",
+              "source_crop": [
+                518,
+                446,
+                626,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-06.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 34,
+              "clip": "run",
+              "tick": 18,
+              "drawing": "run48_18",
+              "source_crop": [
+                518,
+                446,
+                626,
+                564
+              ]
+            },
+            {
+              "frame": 35,
+              "clip": "run",
+              "tick": 19,
+              "drawing": "run48_19",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 36,
+              "clip": "run",
+              "tick": 20,
+              "drawing": "run48_20",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 37,
+              "clip": "run",
+              "tick": 21,
+              "drawing": "run48_21",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 38,
+              "clip": "run",
+              "tick": 22,
+              "drawing": "run48_22",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 39,
+              "clip": "run",
+              "tick": 23,
+              "drawing": "run48_23",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-07.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 40,
+              "clip": "run",
+              "tick": 24,
+              "drawing": "run48_24",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 41,
+              "clip": "run",
+              "tick": 25,
+              "drawing": "run48_25",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 42,
+              "clip": "run",
+              "tick": 26,
+              "drawing": "run48_26",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 43,
+              "clip": "run",
+              "tick": 27,
+              "drawing": "run48_27",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 44,
+              "clip": "run",
+              "tick": 28,
+              "drawing": "run48_28",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 45,
+              "clip": "run",
+              "tick": 29,
+              "drawing": "run48_29",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-08.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 46,
+              "clip": "run",
+              "tick": 30,
+              "drawing": "run48_30",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 47,
+              "clip": "run",
+              "tick": 31,
+              "drawing": "run48_31",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 48,
+              "clip": "run",
+              "tick": 32,
+              "drawing": "run48_32",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 49,
+              "clip": "run",
+              "tick": 33,
+              "drawing": "run48_33",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 50,
+              "clip": "run",
+              "tick": 34,
+              "drawing": "run48_34",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 51,
+              "clip": "run",
+              "tick": 35,
+              "drawing": "run48_35",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-09.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 52,
+              "clip": "run",
+              "tick": 36,
+              "drawing": "run48_36",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 53,
+              "clip": "run",
+              "tick": 37,
+              "drawing": "run48_37",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 54,
+              "clip": "run",
+              "tick": 38,
+              "drawing": "run48_38",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 55,
+              "clip": "run",
+              "tick": 39,
+              "drawing": "run48_39",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 56,
+              "clip": "run",
+              "tick": 40,
+              "drawing": "run48_40",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 57,
+              "clip": "run",
+              "tick": 41,
+              "drawing": "run48_41",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-10.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 58,
+              "clip": "run",
+              "tick": 42,
+              "drawing": "run48_42",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 59,
+              "clip": "run",
+              "tick": 43,
+              "drawing": "run48_43",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 60,
+              "clip": "run",
+              "tick": 44,
+              "drawing": "run48_44",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 61,
+              "clip": "run",
+              "tick": 45,
+              "drawing": "run48_45",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 62,
+              "clip": "run",
+              "tick": 46,
+              "drawing": "run48_46",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 63,
+              "clip": "run",
+              "tick": 47,
+              "drawing": "run48_47",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-11.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 134,
+              "clip": "run",
+              "tick": 22,
+              "drawing": "run48_22",
+              "source_crop": [
+                520,
+                446,
+                628,
+                564
+              ]
+            },
+            {
+              "frame": 135,
+              "clip": "run_stop",
+              "tick": 0,
+              "drawing": "move_st1",
+              "source_crop": [
+                519,
+                446,
+                627,
+                564
+              ]
+            },
+            {
+              "frame": 136,
+              "clip": "run_stop",
+              "tick": 1,
+              "drawing": "move_st1",
+              "source_crop": [
+                517,
+                446,
+                625,
+                564
+              ]
+            },
+            {
+              "frame": 137,
+              "clip": "run_stop",
+              "tick": 2,
+              "drawing": "move_stA",
+              "source_crop": [
+                513,
+                446,
+                621,
+                564
+              ]
+            },
+            {
+              "frame": 138,
+              "clip": "run_stop",
+              "tick": 3,
+              "drawing": "move_stA",
+              "source_crop": [
+                509,
+                446,
+                617,
+                564
+              ]
+            },
+            {
+              "frame": 139,
+              "clip": "run_stop",
+              "tick": 4,
+              "drawing": "move_st2",
+              "source_crop": [
+                505,
+                446,
+                613,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-right-12.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 140,
+              "clip": "run_stop",
+              "tick": 5,
+              "drawing": "move_st2",
+              "source_crop": [
+                501,
+                446,
+                609,
+                564
+              ]
+            },
+            {
+              "frame": 141,
+              "clip": "run_stop",
+              "tick": 6,
+              "drawing": "move_st3",
+              "source_crop": [
+                497,
+                446,
+                605,
+                564
+              ]
+            },
+            {
+              "frame": 142,
+              "clip": "run_stop",
+              "tick": 7,
+              "drawing": "move_stB",
+              "source_crop": [
+                494,
+                446,
+                602,
+                564
+              ]
+            },
+            {
+              "frame": 143,
+              "clip": "idle",
+              "tick": 0,
+              "drawing": "idle_b00",
+              "source_crop": [
+                492,
+                446,
+                600,
+                564
+              ]
+            },
+            {
+              "frame": 167,
+              "clip": "idle",
+              "tick": 24,
+              "drawing": "idle_b02",
+              "source_crop": [
+                476,
+                446,
+                584,
+                564
+              ]
+            },
+            {
+              "frame": 179,
+              "clip": "idle",
+              "tick": 36,
+              "drawing": "idle_b03",
+              "source_crop": [
+                476,
+                446,
+                584,
+                564
+              ]
+            }
+          ]
+        }
+      ],
+      "head_scarf_visual_review": "All 12 lossless contact pages opened; all 48 run poses and start/stop ticks inspected. Four patched points show no isolated background leaks; accepted open notches remain. No dynamic playback or feel sign-off."
+    },
+    "run-stop-left": {
+      "frames": 180,
+      "run_ticks": 120,
+      "run_seconds": 2.0,
+      "run_drawings": 48,
+      "consecutive_physics_serials": true,
+      "returned_to_stationary_idle": true,
+      "gif_crop": [
+        189,
+        420,
+        890,
+        640
+      ],
+      "screen_x_range": [
+        329.0326,
+        750.0
+      ],
+      "head_scarf_inspection_pages": [
+        {
+          "file": "inspect-head-scarf-run-stop-left-01.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 0,
+              "clip": "idle",
+              "tick": 15,
+              "drawing": "idle_b01",
+              "source_crop": [
+                696,
+                446,
+                804,
+                564
+              ]
+            },
+            {
+              "frame": 5,
+              "clip": "idle",
+              "tick": 20,
+              "drawing": "idle_b01",
+              "source_crop": [
+                696,
+                446,
+                804,
+                564
+              ]
+            },
+            {
+              "frame": 6,
+              "clip": "run_start",
+              "tick": 0,
+              "drawing": "move_rs1",
+              "source_crop": [
+                695,
+                446,
+                803,
+                564
+              ]
+            },
+            {
+              "frame": 7,
+              "clip": "run_start",
+              "tick": 1,
+              "drawing": "move_rs1",
+              "source_crop": [
+                695,
+                446,
+                803,
+                564
+              ]
+            },
+            {
+              "frame": 8,
+              "clip": "run_start",
+              "tick": 2,
+              "drawing": "move_rsA",
+              "source_crop": [
+                693,
+                446,
+                801,
+                564
+              ]
+            },
+            {
+              "frame": 9,
+              "clip": "run_start",
+              "tick": 3,
+              "drawing": "move_rsA",
+              "source_crop": [
+                692,
+                446,
+                800,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-02.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 10,
+              "clip": "run_start",
+              "tick": 4,
+              "drawing": "move_rs2",
+              "source_crop": [
+                689,
+                446,
+                797,
+                564
+              ]
+            },
+            {
+              "frame": 11,
+              "clip": "run_start",
+              "tick": 5,
+              "drawing": "move_rs2",
+              "source_crop": [
+                687,
+                446,
+                795,
+                564
+              ]
+            },
+            {
+              "frame": 12,
+              "clip": "run_start",
+              "tick": 6,
+              "drawing": "move_rsB",
+              "source_crop": [
+                684,
+                446,
+                792,
+                564
+              ]
+            },
+            {
+              "frame": 13,
+              "clip": "run_start",
+              "tick": 7,
+              "drawing": "move_rsB",
+              "source_crop": [
+                682,
+                446,
+                790,
+                564
+              ]
+            },
+            {
+              "frame": 14,
+              "clip": "run_start",
+              "tick": 8,
+              "drawing": "move_rs3",
+              "source_crop": [
+                679,
+                446,
+                787,
+                564
+              ]
+            },
+            {
+              "frame": 15,
+              "clip": "run",
+              "tick": 0,
+              "drawing": "run48_0",
+              "source_crop": [
+                677,
+                446,
+                785,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-03.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 17,
+              "clip": "run",
+              "tick": 1,
+              "drawing": "run48_1",
+              "source_crop": [
+                670,
+                446,
+                778,
+                564
+              ]
+            },
+            {
+              "frame": 18,
+              "clip": "run",
+              "tick": 2,
+              "drawing": "run48_2",
+              "source_crop": [
+                668,
+                446,
+                776,
+                564
+              ]
+            },
+            {
+              "frame": 19,
+              "clip": "run",
+              "tick": 3,
+              "drawing": "run48_3",
+              "source_crop": [
+                666,
+                446,
+                774,
+                564
+              ]
+            },
+            {
+              "frame": 20,
+              "clip": "run",
+              "tick": 4,
+              "drawing": "run48_4",
+              "source_crop": [
+                664,
+                446,
+                772,
+                564
+              ]
+            },
+            {
+              "frame": 21,
+              "clip": "run",
+              "tick": 5,
+              "drawing": "run48_5",
+              "source_crop": [
+                662,
+                446,
+                770,
+                564
+              ]
+            },
+            {
+              "frame": 22,
+              "clip": "run",
+              "tick": 6,
+              "drawing": "run48_6",
+              "source_crop": [
+                661,
+                446,
+                769,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-04.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 23,
+              "clip": "run",
+              "tick": 7,
+              "drawing": "run48_7",
+              "source_crop": [
+                660,
+                446,
+                768,
+                564
+              ]
+            },
+            {
+              "frame": 24,
+              "clip": "run",
+              "tick": 8,
+              "drawing": "run48_8",
+              "source_crop": [
+                658,
+                446,
+                766,
+                564
+              ]
+            },
+            {
+              "frame": 25,
+              "clip": "run",
+              "tick": 9,
+              "drawing": "run48_9",
+              "source_crop": [
+                658,
+                446,
+                766,
+                564
+              ]
+            },
+            {
+              "frame": 26,
+              "clip": "run",
+              "tick": 10,
+              "drawing": "run48_10",
+              "source_crop": [
+                657,
+                446,
+                765,
+                564
+              ]
+            },
+            {
+              "frame": 27,
+              "clip": "run",
+              "tick": 11,
+              "drawing": "run48_11",
+              "source_crop": [
+                656,
+                446,
+                764,
+                564
+              ]
+            },
+            {
+              "frame": 28,
+              "clip": "run",
+              "tick": 12,
+              "drawing": "run48_12",
+              "source_crop": [
+                656,
+                446,
+                764,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-05.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 29,
+              "clip": "run",
+              "tick": 13,
+              "drawing": "run48_13",
+              "source_crop": [
+                655,
+                446,
+                763,
+                564
+              ]
+            },
+            {
+              "frame": 30,
+              "clip": "run",
+              "tick": 14,
+              "drawing": "run48_14",
+              "source_crop": [
+                655,
+                446,
+                763,
+                564
+              ]
+            },
+            {
+              "frame": 31,
+              "clip": "run",
+              "tick": 15,
+              "drawing": "run48_15",
+              "source_crop": [
+                654,
+                446,
+                762,
+                564
+              ]
+            },
+            {
+              "frame": 32,
+              "clip": "run",
+              "tick": 16,
+              "drawing": "run48_16",
+              "source_crop": [
+                654,
+                446,
+                762,
+                564
+              ]
+            },
+            {
+              "frame": 33,
+              "clip": "run",
+              "tick": 17,
+              "drawing": "run48_17",
+              "source_crop": [
+                654,
+                446,
+                762,
+                564
+              ]
+            },
+            {
+              "frame": 34,
+              "clip": "run",
+              "tick": 18,
+              "drawing": "run48_18",
+              "source_crop": [
+                654,
+                446,
+                762,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-06.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 35,
+              "clip": "run",
+              "tick": 19,
+              "drawing": "run48_19",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            },
+            {
+              "frame": 36,
+              "clip": "run",
+              "tick": 20,
+              "drawing": "run48_20",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            },
+            {
+              "frame": 37,
+              "clip": "run",
+              "tick": 21,
+              "drawing": "run48_21",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            },
+            {
+              "frame": 38,
+              "clip": "run",
+              "tick": 22,
+              "drawing": "run48_22",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            },
+            {
+              "frame": 39,
+              "clip": "run",
+              "tick": 23,
+              "drawing": "run48_23",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            },
+            {
+              "frame": 40,
+              "clip": "run",
+              "tick": 24,
+              "drawing": "run48_24",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-07.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 41,
+              "clip": "run",
+              "tick": 25,
+              "drawing": "run48_25",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            },
+            {
+              "frame": 42,
+              "clip": "run",
+              "tick": 26,
+              "drawing": "run48_26",
+              "source_crop": [
+                653,
+                446,
+                761,
+                564
+              ]
+            },
+            {
+              "frame": 43,
+              "clip": "run",
+              "tick": 27,
+              "drawing": "run48_27",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 44,
+              "clip": "run",
+              "tick": 28,
+              "drawing": "run48_28",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 45,
+              "clip": "run",
+              "tick": 29,
+              "drawing": "run48_29",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 46,
+              "clip": "run",
+              "tick": 30,
+              "drawing": "run48_30",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-08.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 47,
+              "clip": "run",
+              "tick": 31,
+              "drawing": "run48_31",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 48,
+              "clip": "run",
+              "tick": 32,
+              "drawing": "run48_32",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 49,
+              "clip": "run",
+              "tick": 33,
+              "drawing": "run48_33",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 50,
+              "clip": "run",
+              "tick": 34,
+              "drawing": "run48_34",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 51,
+              "clip": "run",
+              "tick": 35,
+              "drawing": "run48_35",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 52,
+              "clip": "run",
+              "tick": 36,
+              "drawing": "run48_36",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-09.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 53,
+              "clip": "run",
+              "tick": 37,
+              "drawing": "run48_37",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 54,
+              "clip": "run",
+              "tick": 38,
+              "drawing": "run48_38",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 55,
+              "clip": "run",
+              "tick": 39,
+              "drawing": "run48_39",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 56,
+              "clip": "run",
+              "tick": 40,
+              "drawing": "run48_40",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 57,
+              "clip": "run",
+              "tick": 41,
+              "drawing": "run48_41",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 58,
+              "clip": "run",
+              "tick": 42,
+              "drawing": "run48_42",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-10.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 59,
+              "clip": "run",
+              "tick": 43,
+              "drawing": "run48_43",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 60,
+              "clip": "run",
+              "tick": 44,
+              "drawing": "run48_44",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 61,
+              "clip": "run",
+              "tick": 45,
+              "drawing": "run48_45",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 62,
+              "clip": "run",
+              "tick": 46,
+              "drawing": "run48_46",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 63,
+              "clip": "run",
+              "tick": 47,
+              "drawing": "run48_47",
+              "source_crop": [
+                652,
+                446,
+                760,
+                564
+              ]
+            },
+            {
+              "frame": 134,
+              "clip": "run",
+              "tick": 22,
+              "drawing": "run48_22",
+              "source_crop": [
+                287,
+                446,
+                395,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-11.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 135,
+              "clip": "run_stop",
+              "tick": 0,
+              "drawing": "move_st1",
+              "source_crop": [
+                282,
+                446,
+                390,
+                564
+              ]
+            },
+            {
+              "frame": 136,
+              "clip": "run_stop",
+              "tick": 1,
+              "drawing": "move_st1",
+              "source_crop": [
+                279,
+                446,
+                387,
+                564
+              ]
+            },
+            {
+              "frame": 137,
+              "clip": "run_stop",
+              "tick": 2,
+              "drawing": "move_stA",
+              "source_crop": [
+                276,
+                446,
+                384,
+                564
+              ]
+            },
+            {
+              "frame": 138,
+              "clip": "run_stop",
+              "tick": 3,
+              "drawing": "move_stA",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            },
+            {
+              "frame": 139,
+              "clip": "run_stop",
+              "tick": 4,
+              "drawing": "move_st2",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            },
+            {
+              "frame": 140,
+              "clip": "run_stop",
+              "tick": 5,
+              "drawing": "move_st2",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            }
+          ]
+        },
+        {
+          "file": "inspect-head-scarf-run-stop-left-12.webp",
+          "zoom": 4,
+          "pixels": "lossless source RGB, nearest-neighbor zoom",
+          "frames": [
+            {
+              "frame": 141,
+              "clip": "run_stop",
+              "tick": 6,
+              "drawing": "move_st3",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            },
+            {
+              "frame": 142,
+              "clip": "run_stop",
+              "tick": 7,
+              "drawing": "move_stB",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            },
+            {
+              "frame": 143,
+              "clip": "idle",
+              "tick": 0,
+              "drawing": "idle_b00",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            },
+            {
+              "frame": 167,
+              "clip": "idle",
+              "tick": 24,
+              "drawing": "idle_b02",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            },
+            {
+              "frame": 179,
+              "clip": "idle",
+              "tick": 36,
+              "drawing": "idle_b03",
+              "source_crop": [
+                275,
+                446,
+                383,
+                564
+              ]
+            }
+          ]
+        }
+      ],
+      "head_scarf_visual_review": "All 12 lossless contact pages opened; all 48 run poses and start/stop ticks inspected. Four patched points show no isolated background leaks; accepted open notches remain. No dynamic playback or feel sign-off."
+    }
+  },
+  "runtime_acceptance_failures": [],
+  "capture_script": ".scratch/capture_run_head.gd",
+  "source_script": "game/tests/capture_move.gd",
+  "physics_hz": 60,
+  "window_size": [
+    1280,
+    720
+  ],
+  "raw_frames": ".scratch/run-head-capture/frames",
+  "gif_note": "Two ticks per frame; requested 30/40 ms alternation averages 35 ms (about 5% slower than 60 Hz / 2).",
+  "viewing_note": "Decoded verification and contact sheets do not establish dynamic playback or gameplay feel.",
+  "gif_overview": "gif-overview.webp",
+  "visual_review_record": "visual-review.md"
+}

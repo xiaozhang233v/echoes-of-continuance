@@ -1,0 +1,1351 @@
+{
+  "passed": true,
+  "checked_cells": [
+    {
+      "clip": "deflect",
+      "drawing": "deflect_d1",
+      "source": "baseline/sprites/char_elias_deflect.png#0",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_dm1",
+      "source": "baseline/sprites/char_elias_deflect.png#1",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_dm1b",
+      "source": "fix17\\frames\\dm1b.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_d2",
+      "source": "baseline/sprites/char_elias_deflect.png#3",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_d3",
+      "source": "baseline/sprites/char_elias_deflect.png#4",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_dm2",
+      "source": "baseline/sprites/char_elias_deflect.png#5",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_dm2b",
+      "source": "fix17\\frames\\dm2b.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_d4",
+      "source": "baseline/sprites/char_elias_deflect.png#7",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "deflect",
+      "drawing": "deflect_d5",
+      "source": "baseline/sprites/char_elias_deflect.png#8",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 7
+    },
+    {
+      "clip": "jump_fall",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -24
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "jump_fall",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -22
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "jump_fall",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -20
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "jump_fall",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -18
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "jump_fall",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -16
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "jump_fall",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -14
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "jump_fall",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -12
+      ],
+      "ticks": 8
+    },
+    {
+      "clip": "jump_fall_long",
+      "drawing": "move_ja1",
+      "source": "fix18/frames/ja1.png",
+      "offset": [
+        0,
+        -12
+      ],
+      "ticks": 6
+    },
+    {
+      "clip": "jump_land",
+      "drawing": "move_j6",
+      "source": "baseline/sprites/char_elias_jump_land.png#0",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "jump_land",
+      "drawing": "move_jl",
+      "source": "baseline/sprites/char_elias_jump_land.png#1",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "jump_land",
+      "drawing": "move_jl2",
+      "source": "fix17\\frames\\jl2.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "jump_rise",
+      "drawing": "move_jr1",
+      "source": "fix17\\frames\\jr1.png",
+      "offset": [
+        0,
+        -5
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "jump_rise",
+      "drawing": "move_L2",
+      "source": "fix8/frames/L2.png",
+      "offset": [
+        0,
+        -18
+      ],
+      "ticks": 5
+    },
+    {
+      "clip": "jump_rise",
+      "drawing": "move_jr2",
+      "source": "fix17\\frames\\jr2.png",
+      "offset": [
+        0,
+        -24
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_0",
+      "source": "fix22\\frames\\run48_0.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_1",
+      "source": "fix22\\frames\\run48_1.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_2",
+      "source": "fix22\\frames\\run48_2.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_3",
+      "source": "fix22\\frames\\run48_3.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_4",
+      "source": "fix22\\frames\\run48_4.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_5",
+      "source": "fix22\\frames\\run48_5.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_6",
+      "source": "fix22\\frames\\run48_6.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_7",
+      "source": "fix22\\frames\\run48_7.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_8",
+      "source": "fix22\\frames\\run48_8.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_9",
+      "source": "fix22\\frames\\run48_9.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_10",
+      "source": "fix22\\frames\\run48_10.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_11",
+      "source": "fix22\\frames\\run48_11.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_12",
+      "source": "fix22\\frames\\run48_12.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_13",
+      "source": "fix22\\frames\\run48_13.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_14",
+      "source": "fix22\\frames\\run48_14.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_15",
+      "source": "fix22\\frames\\run48_15.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_16",
+      "source": "fix22\\frames\\run48_16.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_17",
+      "source": "fix22\\frames\\run48_17.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_18",
+      "source": "fix22\\frames\\run48_18.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_19",
+      "source": "fix22\\frames\\run48_19.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_20",
+      "source": "fix22\\frames\\run48_20.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_21",
+      "source": "fix22\\frames\\run48_21.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_22",
+      "source": "fix22\\frames\\run48_22.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_23",
+      "source": "fix22\\frames\\run48_23.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_24",
+      "source": "fix22\\frames\\run48_24.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_25",
+      "source": "fix22\\frames\\run48_25.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_26",
+      "source": "fix22\\frames\\run48_26.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_27",
+      "source": "fix22\\frames\\run48_27.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_28",
+      "source": "fix22\\frames\\run48_28.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_29",
+      "source": "fix22\\frames\\run48_29.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_30",
+      "source": "fix22\\frames\\run48_30.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_31",
+      "source": "fix22\\frames\\run48_31.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_32",
+      "source": "fix22\\frames\\run48_32.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_33",
+      "source": "fix22\\frames\\run48_33.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_34",
+      "source": "fix22\\frames\\run48_34.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_35",
+      "source": "fix22\\frames\\run48_35.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_36",
+      "source": "fix22\\frames\\run48_36.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_37",
+      "source": "fix22\\frames\\run48_37.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_38",
+      "source": "fix22\\frames\\run48_38.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_39",
+      "source": "fix22\\frames\\run48_39.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_40",
+      "source": "fix22\\frames\\run48_40.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_41",
+      "source": "fix22\\frames\\run48_41.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_42",
+      "source": "fix22\\frames\\run48_42.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_43",
+      "source": "fix22\\frames\\run48_43.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_44",
+      "source": "fix22\\frames\\run48_44.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_45",
+      "source": "fix22\\frames\\run48_45.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_46",
+      "source": "fix22\\frames\\run48_46.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run",
+      "drawing": "run48_47",
+      "source": "fix22\\frames\\run48_47.png",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 1
+    },
+    {
+      "clip": "run_start",
+      "drawing": "move_rs1",
+      "source": "baseline/sprites/char_elias_run_start.png#0",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "run_start",
+      "drawing": "move_rs2",
+      "source": "baseline/sprites/char_elias_run_start.png#1",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "run_start",
+      "drawing": "move_rs3",
+      "source": "baseline/sprites/char_elias_run_start.png#2",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "run_stop",
+      "drawing": "move_st1",
+      "source": "baseline/sprites/char_elias_run_stop.png#0",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    },
+    {
+      "clip": "run_stop",
+      "drawing": "move_st2",
+      "source": "baseline/sprites/char_elias_run_stop.png#2",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 2
+    },
+    {
+      "clip": "run_stop",
+      "drawing": "move_st3",
+      "source": "baseline/sprites/char_elias_run_stop.png#3",
+      "offset": [
+        0,
+        0
+      ],
+      "ticks": 3
+    }
+  ],
+  "changed_exported_pngs": [
+    "sprites/char_elias_run_stop.png"
+  ],
+  "checked_cell_count": 77,
+  "unchanged_exported_pngs": 65,
+  "non_target_manifest_byte_identical": true,
+  "approved_sources_byte_identical": true,
+  "pelvis_transitions": [
+    {
+      "clip": "attack_1",
+      "a": "armed_b00",
+      "b": "combo_a1",
+      "right_delta_x": 5.052565164592707,
+      "left_delta_x": -5.052565164592707
+    },
+    {
+      "clip": "attack_1",
+      "a": "combo_a1",
+      "b": "combo_a2",
+      "right_delta_x": -0.11612926034663928,
+      "left_delta_x": 0.11612926034663928
+    },
+    {
+      "clip": "attack_1",
+      "a": "combo_a2",
+      "b": "combo_a3",
+      "right_delta_x": -0.0037970353550917935,
+      "left_delta_x": 0.0037970353550917935
+    },
+    {
+      "clip": "attack_1",
+      "a": "combo_a3",
+      "b": "combo_a4",
+      "right_delta_x": 0.13411380319762145,
+      "left_delta_x": -0.13411380319762145
+    },
+    {
+      "clip": "attack_1",
+      "a": "combo_a4",
+      "b": "combo_a5",
+      "right_delta_x": -0.10961775871447799,
+      "left_delta_x": 0.10961775871447799
+    },
+    {
+      "clip": "attack_1",
+      "a": "combo_a5",
+      "b": "combo_a6",
+      "right_delta_x": 0.06685499236216685,
+      "left_delta_x": -0.06685499236216685
+    },
+    {
+      "clip": "attack_1",
+      "a": "combo_a6",
+      "b": "combo_h1a",
+      "right_delta_x": -0.023989905736286232,
+      "left_delta_x": 0.023989905736286232
+    },
+    {
+      "clip": "attack_1",
+      "a": "combo_h1a",
+      "b": "combo_c6",
+      "right_delta_x": 3.968365806594093,
+      "left_delta_x": -3.968365806594093
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_c6",
+      "b": "combo_b2",
+      "right_delta_x": 1.0316341934059068,
+      "left_delta_x": -1.0316341934059068
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_b2",
+      "b": "combo_b3",
+      "right_delta_x": -4.993439494636448,
+      "left_delta_x": 4.993439494636448
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_b3",
+      "b": "combo_b4",
+      "right_delta_x": -0.08444081475118992,
+      "left_delta_x": 0.08444081475118992
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_b4",
+      "b": "combo_b5",
+      "right_delta_x": 0.11431187271556098,
+      "left_delta_x": -0.11431187271556098
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_b5",
+      "b": "combo_b6",
+      "right_delta_x": -0.07538564051688468,
+      "left_delta_x": 0.07538564051688468
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_b6",
+      "b": "combo_h2a",
+      "right_delta_x": 5.038954077188961,
+      "left_delta_x": -5.038954077188961
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_h2a",
+      "b": "combo_c6",
+      "right_delta_x": -1.0316341934059068,
+      "left_delta_x": 1.0316341934059068
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_c6",
+      "b": "combo_t2",
+      "right_delta_x": -3.9363627930272713,
+      "left_delta_x": 3.9363627930272713
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_t2",
+      "b": "combo_t3",
+      "right_delta_x": -0.09339299442616777,
+      "left_delta_x": 0.09339299442616777
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_t3",
+      "b": "combo_t4",
+      "right_delta_x": 0.11522369894586859,
+      "left_delta_x": -0.11522369894586859
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_t4",
+      "b": "combo_c2",
+      "right_delta_x": -0.030858136690156357,
+      "left_delta_x": 0.030858136690156357
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_c2",
+      "b": "combo_c3",
+      "right_delta_x": 0.022281960136410817,
+      "left_delta_x": -0.022281960136410817
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_c3",
+      "b": "combo_c4",
+      "right_delta_x": -0.052325397169539656,
+      "left_delta_x": 0.052325397169539656
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_c4",
+      "b": "combo_c5",
+      "right_delta_x": 0.018500016716927803,
+      "left_delta_x": -0.018500016716927803
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_c5",
+      "b": "combo_c6",
+      "right_delta_x": 3.956933645513928,
+      "left_delta_x": -3.956933645513928
+    },
+    {
+      "a": "combo_c6",
+      "b": "combo_b2",
+      "right_delta_x": 1.0316341934059068,
+      "left_delta_x": -1.0316341934059068
+    },
+    {
+      "a": "combo_c6",
+      "b": "combo_t2",
+      "right_delta_x": -3.9363627930272713,
+      "left_delta_x": 3.9363627930272713
+    }
+  ],
+  "known_pelvis_exceptions": [
+    {
+      "clip": "attack_1",
+      "a": "combo_c6",
+      "b": "armed_b00",
+      "right_delta_x": -8.968365806594093,
+      "left_delta_x": 8.968365806594093
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_c6",
+      "b": "armed_b00",
+      "right_delta_x": -8.968365806594093,
+      "left_delta_x": 8.968365806594093
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_c6",
+      "b": "armed_b00",
+      "right_delta_x": -8.968365806594093,
+      "left_delta_x": 8.968365806594093
+    }
+  ],
+  "mirrored_anchors": [
+    {
+      "clip": "attack_1",
+      "drawing": "combo_a1",
+      "right_hip_x": 8.052565164592707,
+      "left_hip_x": -8.052565164592707,
+      "right_foot_x": -2.5,
+      "left_foot_x": 2.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_1",
+      "drawing": "combo_a2",
+      "right_hip_x": 7.936435904246068,
+      "left_hip_x": -7.936435904246068,
+      "right_foot_x": -9.5,
+      "left_foot_x": 9.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_1",
+      "drawing": "combo_a3",
+      "right_hip_x": 7.932638868890976,
+      "left_hip_x": -7.932638868890976,
+      "right_foot_x": 36.96153846153845,
+      "left_foot_x": -36.96153846153845,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_1",
+      "drawing": "combo_a4",
+      "right_hip_x": 8.066752672088597,
+      "left_hip_x": -8.066752672088597,
+      "right_foot_x": -28.0,
+      "left_foot_x": 28.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_1",
+      "drawing": "combo_a5",
+      "right_hip_x": 7.957134913374119,
+      "left_hip_x": -7.957134913374119,
+      "right_foot_x": 38.0,
+      "left_foot_x": -38.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_1",
+      "drawing": "combo_a6",
+      "right_hip_x": 8.023989905736286,
+      "left_hip_x": -8.023989905736286,
+      "right_foot_x": 27.5,
+      "left_foot_x": -27.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_1",
+      "drawing": "combo_h1a",
+      "right_hip_x": 8,
+      "left_hip_x": -8,
+      "right_foot_x": 31.400000000000006,
+      "left_foot_x": -31.400000000000006,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_1",
+      "drawing": "combo_c6",
+      "right_hip_x": 11.968365806594093,
+      "left_hip_x": -11.968365806594093,
+      "right_foot_x": -3.5,
+      "left_foot_x": 3.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_2",
+      "drawing": "combo_b2",
+      "right_hip_x": 13,
+      "left_hip_x": -13,
+      "right_foot_x": 22.666666666666657,
+      "left_foot_x": -22.666666666666657,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_2",
+      "drawing": "combo_b3",
+      "right_hip_x": 8.006560505363552,
+      "left_hip_x": -8.006560505363552,
+      "right_foot_x": -23.0,
+      "left_foot_x": 23.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_2",
+      "drawing": "combo_b4",
+      "right_hip_x": 7.922119690612362,
+      "left_hip_x": -7.922119690612362,
+      "right_foot_x": -26.5,
+      "left_foot_x": 26.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_2",
+      "drawing": "combo_b5",
+      "right_hip_x": 8.036431563327923,
+      "left_hip_x": -8.036431563327923,
+      "right_foot_x": -16.0,
+      "left_foot_x": 16.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_2",
+      "drawing": "combo_b6",
+      "right_hip_x": 7.961045922811039,
+      "left_hip_x": -7.961045922811039,
+      "right_foot_x": -14.5,
+      "left_foot_x": 14.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_2",
+      "drawing": "combo_h2a",
+      "right_hip_x": 13,
+      "left_hip_x": -13,
+      "right_foot_x": -13.5,
+      "left_foot_x": 13.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_2",
+      "drawing": "combo_c6",
+      "right_hip_x": 11.968365806594093,
+      "left_hip_x": -11.968365806594093,
+      "right_foot_x": -3.5,
+      "left_foot_x": 3.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_t2",
+      "right_hip_x": 8.032003013566822,
+      "left_hip_x": -8.032003013566822,
+      "right_foot_x": -10.5,
+      "left_foot_x": 10.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_t3",
+      "right_hip_x": 7.938610019140654,
+      "left_hip_x": -7.938610019140654,
+      "right_foot_x": -1.0,
+      "left_foot_x": 1.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_t4",
+      "right_hip_x": 8.053833718086523,
+      "left_hip_x": -8.053833718086523,
+      "right_foot_x": -2.5,
+      "left_foot_x": 2.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_c2",
+      "right_hip_x": 8.022975581396366,
+      "left_hip_x": -8.022975581396366,
+      "right_foot_x": -16.0,
+      "left_foot_x": 16.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_c3",
+      "right_hip_x": 8.045257541532777,
+      "left_hip_x": -8.045257541532777,
+      "right_foot_x": -14.0,
+      "left_foot_x": 14.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_c4",
+      "right_hip_x": 7.9929321443632375,
+      "left_hip_x": -7.9929321443632375,
+      "right_foot_x": -24.5,
+      "left_foot_x": 24.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_c5",
+      "right_hip_x": 8.011432161080165,
+      "left_hip_x": -8.011432161080165,
+      "right_foot_x": 0.0,
+      "left_foot_x": -0.0,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    },
+    {
+      "clip": "attack_3",
+      "drawing": "combo_c6",
+      "right_hip_x": 11.968365806594093,
+      "left_hip_x": -11.968365806594093,
+      "right_foot_x": -3.5,
+      "left_foot_x": 3.5,
+      "foot_boundary_y": 0,
+      "pivot": [
+        152,
+        149
+      ]
+    }
+  ],
+  "pelvis_method": "Existing attack fix3 landmarks checked unchanged; target move cells use exact approved pixels, with no new landmark estimates.",
+  "mirrored_pivot": "Parent scale.x=-1 negates pivot-relative x; anchor remains fixed.",
+  "exported_sha256": {
+    "sprites/char_elias_air_slash.png": "963210daf77873628c4a383aa47945dea6358286301fd68c307ab0e60eff558f",
+    "sprites/char_elias_attack_1.png": "e422972e39cb2936e8e1447be95af2d9e532ef63fa4ea820ff2bde6c3d881311",
+    "sprites/char_elias_attack_2.png": "89b831c1fa595d7972595daa2c2739c54efcb192ea287e81568ad255b41a556c",
+    "sprites/char_elias_attack_3.png": "fcda9c6ce2922e0e74ef195ba99d420faee2ac41b24f41fa3a6458a2b3486ed8",
+    "sprites/char_elias_crouch.png": "82f579364ec9254f6aa4f4acbeb48870cc07f8f2b7dc6aa775f52497451cb1a9",
+    "sprites/char_elias_crouch_enter.png": "e517b610860fc23bccbdc8cb418056c599622ebee359d0826fb8b18226cad66f",
+    "sprites/char_elias_crouch_exit.png": "cf4f9d09cd043b035099569bfb589821d8eee022898fc8dcbe66ac9cf2a4a5c5",
+    "sprites/char_elias_death.png": "e4f96f187a56439cedcda7e451e5f6d7cc0e9aba64bbf0c6eda70cd88e1dc362",
+    "sprites/char_elias_deflect.png": "15b116bc969040b2ddb515f1700601cc5796b2def7b4b339ace3969122c6de07",
+    "sprites/char_elias_double_jump.png": "e3bc47e37df7082031f181a044b8d075fbeded37c51dc35d02d42c28e2775bb5",
+    "sprites/char_elias_double_jump_apex.png": "d650f08eb65277c7af9812f1d94dde83862401508b857849fd50df4a6931747f",
+    "sprites/char_elias_double_jump_rise.png": "d650f08eb65277c7af9812f1d94dde83862401508b857849fd50df4a6931747f",
+    "sprites/char_elias_heavy_land.png": "a6349e649468b6cfef9e75e7c4f36dc08436eb32667c6177df22cb2b153606b9",
+    "sprites/char_elias_hurt.png": "ce945a33639e49a1a8a09656f0eb27a3030ce16780ffd849ad6a81c27052013c",
+    "sprites/char_elias_idle.png": "24ba7c0d9317d3ca314846daa12df6491556fa7efb40efbd9def6794914fa633",
+    "sprites/char_elias_idle_armed.png": "b8c9d8d3c3409ee6547aa7fd01fb3d754f6267ee6e0e02adc3bca45e3533ace0",
+    "sprites/char_elias_interact.png": "51fd6cb9889d432651dbd4786d55ca2bf789e403152c307086ab662d68e5dde4",
+    "sprites/char_elias_interact_enter.png": "eb73eb91642aa2e41331450a76b013e91837587109a7276d2ec87d2f1fb3de39",
+    "sprites/char_elias_interact_exit.png": "c3f8dd5e00bbf6b851136289514449d7007aed22bab5195ab6beae0155635ae3",
+    "sprites/char_elias_jump_apex.png": "7b8844def139278a97dd90fe63f0c29d356fd6c7f5926b9783436b07d233486c",
+    "sprites/char_elias_jump_fall.png": "f90da1ab329d80708c146c08aa288368326dd88497c5e12c314a669f1694cf13",
+    "sprites/char_elias_jump_fall_long.png": "f967031c7eeeee68225ff625609fc6584ca79c34d333ee45d9c662af52a83486",
+    "sprites/char_elias_jump_land.png": "851266ef49aaddc25c0ff643f0b32a6fed9527bac4fb3e6ce1359dc265ec194d",
+    "sprites/char_elias_jump_rise.png": "56037e9259d649e2b7cdb8a3cce2f5012e55b6042ee67cd3f4341c470411e311",
+    "sprites/char_elias_jump_takeoff.png": "1e39ed36f94a143c2ed5ccec1ffb0582fbaf64a2545e9fabde8df79e50d8ca60",
+    "sprites/char_elias_knockdown.png": "9ae0885cfa4ce7d0aa420c75f79315dbca8782f1e6e66d1cc1e02eb28ae87aa2",
+    "sprites/char_elias_pin_break.png": "21715e2740a3e7771d930b314f6bd1414f4bc5551d3cc384dfd92f4c596b9202",
+    "sprites/char_elias_pinned.png": "1d8c2343aba7dfa38549d2899a57c10d0475b4f87d775dda04f9bc217928efaa",
+    "sprites/char_elias_plunge_fall.png": "d0190ca353e6e911ab32c7557713bdb3a0fc3ddca9e201fb1032a973d874d931",
+    "sprites/char_elias_plunge_land.png": "e295d90d212274511dd809898542c0798bbf6981e15d170e9f1f7bfaee3ecbc4",
+    "sprites/char_elias_plunge_start.png": "61435981a2af95622fd94c0c4f476d5b1ff363d092f4c5223c14d008e9578428",
+    "sprites/char_elias_pulse.png": "84eba794d2b6a6d7d483bc3073b472fb8767c37dd71294ce012d8786d0126649",
+    "sprites/char_elias_push.png": "6642f86ff854fd27804f66dbb77faa68013fb90b25ef71516d95ecfd4eb48ceb",
+    "sprites/char_elias_run.png": "ba2ac4ada8083b4fadfc4584a5cea622ba06c946a2c4dae6d0e1868b950055f5",
+    "sprites/char_elias_run_start.png": "17ad9a820ff64da5aa068397419394f0f8a80d39b65ef95eeaa96e4e6ce3abb0",
+    "sprites/char_elias_run_stop.png": "3ecf586c99bda40bdf240aaf88dd107540909c33728b01c4e2b4fbee7349efb1",
+    "sprites/char_elias_shocked.png": "988dca95d62089827ce6e59f0cc6af4e40ab32896b4adc5068f9a77f3aff6daa",
+    "sprites/char_elias_shot_hit.png": "23f3395e1f2f7a33b6c9f4e85401d34a368e9980c327310492a7575a93450b09",
+    "sprites/char_elias_shot_hit_air.png": "45827096f883c47e6f573a621c88441add33f7c3630e4504e8ca653526d705d1",
+    "sprites/char_elias_slide.png": "6c52f34e7e8894da2b6c5ed3a4a61091b47f5af2580207df60a08716fbc502fb",
+    "sprites/char_elias_stow.png": "c514fde4a69d6f7b481b75dc05f731141b4f2bf9585ded7a9164ad15328fe887",
+    "sprites/char_elias_turn.png": "e3980ce7e7e07b8765150d288c0291b3cec27a1320b17b365fb533d086d888d8",
+    "vfx/vfx_elias_air_slash_front.png": "ed17444c6443254e38e461424ea4903d0fb5e68e0e241d22a48fc89d8f13275c",
+    "vfx/vfx_elias_attack_1_back.png": "266ea02e7345aafa490279e1a90768df0c52af755e71e5171b0ebb39c45a01ca",
+    "vfx/vfx_elias_attack_1_front.png": "cc9b586f7ea3c5c3aa2452f99c0ffa3fd8bedb3145203afa6658b87ff07f8541",
+    "vfx/vfx_elias_attack_2_front.png": "c4d7691d1ee652b0f02f34fa03133c608bbf8dbc6bbcc8174324c698482e0bae",
+    "vfx/vfx_elias_attack_3_back.png": "f9c06b4927083deb72ffd390e04f50fde2f7f3c1af68da144a2c1695936d911b",
+    "vfx/vfx_elias_attack_3_front.png": "65e5fa9ad7fe9094ab18cb8f194855d9b4b94f9fbdaef5534aa1394474533f6d",
+    "vfx/vfx_elias_death_back.png": "996e0de2d6fa8fed3d6659a99a800803d9316e1519354c58288b8ffea4d704b4",
+    "vfx/vfx_elias_double_jump_air.png": "581caa1ee7cc67d926932fb2e547ecae28a67a24fa3f4821e70235d853d0a3f9",
+    "vfx/vfx_elias_double_jump_back.png": "685cfa8847c103e746909f9b2fbf5afa898c458642e273cda32a1fd2d845eea7",
+    "vfx/vfx_elias_heavy_land_back.png": "b96fed1de41ee798270506b0d8e6cddd14c974641ed32236c2ceeefcba6e9c17",
+    "vfx/vfx_elias_jump_land_back.png": "3d6e322e7727edcc046b40249c6cec215cbdb9c6cb5e24568fa5f4bb1e72c254",
+    "vfx/vfx_elias_jump_takeoff_back.png": "4601dca75389928dc7e12df2712b14c10b99fea13420a097b13853f15824c794",
+    "vfx/vfx_elias_pin_break_front.png": "ca53cc8db89f9ad97e9d78b9c41cdd1c656cdef81556c23a620bb1467f542776",
+    "vfx/vfx_elias_plunge_fall_back.png": "d6d43b5f3ed69e8690f22c5a389702e5126c5b15f3e221704a5cf4d56a9a67f4",
+    "vfx/vfx_elias_plunge_land_back.png": "d49416f400959157795e819bd5df6e3f759e27f8de09cfd338d0c34fe2e8352f",
+    "vfx/vfx_elias_pulse_bolt.png": "e305688ae112b491329cf9cd04c0929f1e4b4687fc479140d9ee8ba7088ddb6e",
+    "vfx/vfx_elias_pulse_front.png": "200c218f09b1933a6064be4858f3803d2207d27d342f288b6efeda9af371e11e",
+    "vfx/vfx_elias_push_front.png": "839647fa29f4b78d1467d7869c711a36a4bbfb594d0c90a87753de69aa5aee27",
+    "vfx/vfx_elias_run_back.png": "ad44d956135237ec34b8639961a7524c4d735d00bd96d1da1a4990f563a39f22",
+    "vfx/vfx_elias_run_stop_back.png": "d0081640c8c2ced7f03f641938302fde6d5e863cb58183690f775193fa92c549",
+    "vfx/vfx_elias_shot_impact.png": "57462248943507e77e62cc5d515a34e7143c18ad5b8346b83af467d5aa13e88a",
+    "vfx/vfx_elias_shot_impact_smoke.png": "d28ec9512dc8ece0f3acf0bb7233a7770b2f2554744ea0d59906fe4393f88adf",
+    "vfx/vfx_elias_slide_back.png": "b06bab34cf9b86e5fea635c5241e834541240c27b97e8617c030c72fc90578aa",
+    "vfx/vfx_elias_turn_back.png": "67d9ed8454bf985e8c737e22278d6aa380d19c6c7d5515ac690f4a13448e019e"
+  }
+}

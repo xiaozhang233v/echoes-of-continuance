@@ -1,0 +1,99 @@
+{
+  "file": "vfx_elias_double_jump_air.png",
+  "frame_size": [
+    120,
+    60
+  ],
+  "frame_ticks": [
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "frame_alpha": [
+    0.65,
+    0.525,
+    0.4,
+    0.275,
+    0.15
+  ],
+  "pivot": [
+    60,
+    8
+  ],
+  "pivot_meaning": "foot-origin",
+  "spawn_pose": "D2",
+  "spawn_tick": 0,
+  "world_locked": true,
+  "checks": {
+    "visible_pixels": [
+      315,
+      858,
+      427,
+      184,
+      54
+    ],
+    "bounds": [
+      [
+        42,
+        9,
+        79,
+        22
+      ],
+      [
+        23,
+        9,
+        98,
+        30
+      ],
+      [
+        24,
+        12,
+        97,
+        29
+      ],
+      [
+        26,
+        14,
+        95,
+        29
+      ],
+      [
+        26,
+        15,
+        94,
+        25
+      ]
+    ],
+    "palette": "PASS",
+    "uniform_frame_alpha": "PASS",
+    "alpha_u8": [
+      166,
+      134,
+      102,
+      70,
+      38
+    ],
+    "seed": 20261105,
+    "repeatable": true,
+    "solid_clouds": [
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "peak_size": [
+      75,
+      21
+    ],
+    "max_cloud_height_px": 14,
+    "frame_size": [
+      120,
+      60
+    ],
+    "final_frame_empty": false,
+    "disappear_after_tick": 15
+  }
+}
