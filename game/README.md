@@ -1,6 +1,19 @@
 # Echoes of Continuance — 垂直切片试玩
 
+## 2026-11-25 场景视觉升级
+
+11 月 27 日回修：地基改为保留原贴图细节的稳定分段变化，修补开场左侧前景剪影造成的“黑洞”。见 [前后对照与验证](../production/qa/foundation-polish-2026-11-27.md)。
+
+R1–R8 的现实层与记忆层已接入稳定的不规则地基、真实碰撞物边缘提示、
+窗户／破洞后的双层城市视差及有护套、卡扣和端子的供电光缆。
+人物仍按原横向平面操作；房间往返时镜头遗留在邻房间的问题修复保留。
+在 Godot 中停止当前试玩后重新按 F5；首次打开会导入新增城市素材。
+对照图、动态演示及验证说明见 `../production/qa/visual-upgrade-2026-11-25.html`。
+新素材和完整生成提示词保存在 `assets/environment/visual_v2/`。
+
 Godot 4.7.2 / GDScript。默认场景是外层实验区的 8 个房间垂直切片（`slice/vertical_slice.tscn`），关卡设计见 [vertical-slice-outer-core.md](../design/levels/vertical-slice-outer-core.md)。
+
+`new-demo` 相对原版的逐项变化、前后截图和验证结果见 [本次更新说明](../docs/demo-update-2026-11-26.md)。本分支继承 `demo` 的人物与镜头修正，新增场景纵深、窗景视差、实体电缆、障碍物润色和房间往返显示修复。
 
 ## 怎么开始玩
 

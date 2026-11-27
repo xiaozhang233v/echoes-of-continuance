@@ -1,0 +1,66 @@
+[
+  {
+    "kind": "baseline",
+    "attempt": 1,
+    "exit_code": 1,
+    "passed": false,
+    "seconds": 3.8,
+    "summary": [
+      "FAIL: impact 20 resumes without a jump",
+      "MOVING BRIDGE HITSTOP CHECKS FAILED 1/417"
+    ]
+  },
+  {
+    "kind": "repository",
+    "attempt": 1,
+    "exit_code": 1,
+    "passed": false,
+    "seconds": 3.83,
+    "summary": [
+      "FAIL: impact 18 resumes without a jump",
+      "MOVING BRIDGE HITSTOP CHECKS FAILED 1/415"
+    ]
+  },
+  {
+    "kind": "baseline",
+    "attempt": 2,
+    "exit_code": 0,
+    "passed": true,
+    "seconds": 3.81,
+    "summary": [
+      "MOVING BRIDGE HITSTOP CHECKS PASSED (419; 20 impacts)"
+    ]
+  },
+  {
+    "kind": "repository",
+    "attempt": 2,
+    "exit_code": 0,
+    "passed": true,
+    "seconds": 3.81,
+    "summary": [
+      "MOVING BRIDGE HITSTOP CHECKS PASSED (415; 20 impacts)"
+    ]
+  },
+  {
+    "kind": "baseline",
+    "attempt": 3,
+    "exit_code": 1,
+    "passed": false,
+    "seconds": 3.73,
+    "summary": [
+      "FAIL: impact 19 resumes without a jump",
+      "MOVING BRIDGE HITSTOP CHECKS FAILED 1/423"
+    ]
+  },
+  {
+    "kind": "repository",
+    "attempt": 3,
+    "exit_code": 1,
+    "passed": false,
+    "seconds": 4.01,
+    "summary": [
+      "FAIL: impact 19 resumes without a jump",
+      "MOVING BRIDGE HITSTOP CHECKS FAILED 1/427"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOVING BRIDGE HITSTOP: staging actual R7 room
+MOVING BRIDGE HITSTOP: testing 20 impacts
+FAIL: impact 18 resumes without a jump
+MOVING BRIDGE HITSTOP CHECKS FAILED 1/415
