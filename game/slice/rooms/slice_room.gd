@@ -31,6 +31,7 @@ func setup(owner_world: SliceWorld, builder: SliceBuilder, id: StringName) -> vo
 	build()
 	var entry := trigger(Rect2(x0, -2000, x1 - x0, 4000), _on_entered, 3, false)
 	entry.id = StringName("enter_" + str(id))
+	entry.use_body_center = true
 	world.respawned.connect(_on_respawned)
 
 

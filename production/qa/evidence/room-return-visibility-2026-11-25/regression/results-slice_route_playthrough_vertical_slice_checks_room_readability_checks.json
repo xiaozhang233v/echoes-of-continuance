@@ -1,0 +1,32 @@
+[
+  {
+    "suite": "slice_route_playthrough",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 18.21,
+    "summary": [
+      "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+    ]
+  },
+  {
+    "suite": "vertical_slice_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 47.56,
+    "summary": [
+      "VERTICAL SLICE CHECKS PASSED (74)"
+    ]
+  },
+  {
+    "suite": "room_readability_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 7.43,
+    "summary": [
+      "ROOM READABILITY CHECKS PASSED (75)"
+    ]
+  }
+]

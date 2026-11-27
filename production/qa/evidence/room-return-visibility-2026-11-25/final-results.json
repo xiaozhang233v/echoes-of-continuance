@@ -1,0 +1,92 @@
+[
+  {
+    "suite": "layer_state_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 6.17,
+    "summary": [
+      "LAYER STATE CHECKS PASSED (2836)"
+    ]
+  },
+  {
+    "suite": "motion_feel_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 4.96,
+    "summary": [
+      "MOTION FEEL CHECKS PASSED (575)"
+    ]
+  },
+  {
+    "suite": "moving_bridge_hitstop_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 4.04,
+    "summary": [
+      "MOVING BRIDGE HITSTOP CHECKS PASSED (411; 20 impacts)"
+    ]
+  },
+  {
+    "suite": "puzzle_feedback_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 11.6,
+    "summary": [
+      "PUZZLE FEEDBACK CHECKS PASSED (78)"
+    ]
+  },
+  {
+    "suite": "room_readability_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 7.43,
+    "summary": [
+      "ROOM READABILITY CHECKS PASSED (75)"
+    ]
+  },
+  {
+    "suite": "room_return_input_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 18.19,
+    "summary": [
+      "ROOM RETURN INPUT CHECKS PASSED (302), failures=0"
+    ]
+  },
+  {
+    "suite": "room_return_visibility_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 2.45,
+    "summary": [
+      "ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0"
+    ]
+  },
+  {
+    "suite": "slice_route_playthrough",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 18.21,
+    "summary": [
+      "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+    ]
+  },
+  {
+    "suite": "vertical_slice_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 47.56,
+    "summary": [
+      "VERTICAL SLICE CHECKS PASSED (74)"
+    ]
+  }
+]
