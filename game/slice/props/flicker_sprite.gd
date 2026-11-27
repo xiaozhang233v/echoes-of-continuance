@@ -37,6 +37,7 @@ func setup(full_file: String, flip := false) -> void:
 	_base.centered = false
 	_base.flip_h = flip
 	_base.texture = KitCatalog.texture(states.get("off", full_file))
+	_base.material = EnvironmentSurface.material_for(full_file)
 	add_child(_base)
 	_emit = Sprite2D.new()
 	_emit.centered = false

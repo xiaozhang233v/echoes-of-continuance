@@ -80,9 +80,12 @@ func _one(file: String, at: Vector2, anchor: String, group: StringName, z: int, 
 		sprite.texture = KitCatalog.texture(file)
 		sprite.centered = false
 		sprite.flip_h = flip
+		sprite.material = EnvironmentSurface.material_for(file)
 		if sprite.texture: size = sprite.texture.get_size()
 		node = sprite
 	node.modulate = tint
+	if z <= -2 and ("prop_cabinet" in file or "prop_gurney" in file or "prop_stool" in file or "prop_cart" in file or "prop_lockers" in file):
+		node.self_modulate = Color(0.75, 0.78, 0.80, 1)
 	node.position = (at + _anchor_offset(size, anchor)).round()
 	_grouped(node, group, z, parent)
 	return node
@@ -96,6 +99,8 @@ func piece(short: String, at: Vector2, anchor := "bl", group := PRESENT, z := -4
 		return _one(_file_for(short, group), at, anchor, group, z, flip, tint)
 	var holder := Node2D.new()
 	holder.z_index = z
+	if z <= -2 and ("prop_cabinet" in short or "prop_gurney" in short or "prop_stool" in short or "prop_cart" in short or "prop_lockers" in short):
+		holder.modulate = Color(0.75, 0.78, 0.80, 1)
 	world.add_child(holder)
 	var present := KitCatalog.file(short, &"present")
 	var twin := KitCatalog.twin(present)
@@ -136,6 +141,10 @@ func _tile(file: String, rect: Rect2, group: StringName, z: int, tint: Color, to
 	sprite.region_rect = Rect2(Vector2(phase, top_row), rect.size)
 	sprite.modulate = tint
 	_grouped(sprite, group, z)
+	if "floor_slab_" in file or "floor_fill_" in file:
+		EnvironmentSurface.foundation(sprite, file, rect)
+	else:
+		sprite.material = EnvironmentSurface.material_for(file)
 	return sprite
 
 

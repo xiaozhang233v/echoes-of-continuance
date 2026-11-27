@@ -72,6 +72,7 @@ func _add_piece(file: String, at: Vector2, visible_width: float, z := 0) -> void
 		return
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
+	sprite.material = EnvironmentSurface.material_for(file)
 	sprite.centered = false
 	sprite.position = at
 	sprite.modulate = tint

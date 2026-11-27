@@ -59,16 +59,24 @@ func build() -> void:
 	world.add_child(pod_light)
 	interactable(&"pod_label", Vector2(POD_X + 90, ground - 50), "Read the pod's medical label", _read_label, 1, 130)
 	# Jump teaching: a toppled locker with a cabinet on it (about 0.8 EH).
-	b.piece("prop_locker_toppled_a.png", Vector2(LOCKER_X, ground), "bl", SliceBuilder.BOTH, 0)
-	b.piece("prop_cabinet_toppled_a.png", Vector2(LOCKER_X + 6, ground - 49), "bl", SliceBuilder.BOTH, 0)
-	world.add_solid(Rect2(LOCKER_X, ground - 93, 94, 93), 3)
+	var locker := b.piece("prop_locker_toppled_a.png", Vector2(LOCKER_X, ground), "bl", SliceBuilder.BOTH, 0)
+	var cabinet := b.piece("prop_cabinet_toppled_a.png", Vector2(LOCKER_X + 6, ground - 49), "bl", SliceBuilder.BOTH, 0)
+	EnvironmentSurface.natural_prop(locker)
+	EnvironmentSurface.natural_prop(cabinet)
+	EnvironmentSurface.prop_contact_shadow(world, Vector2(LOCKER_X + 47, ground + 2), 112)
+	var locker_body := world.add_solid(Rect2(LOCKER_X, ground - 93, 94, 93), 3)
+	locker_body.set_meta("natural_prop_depth", true)
 	# Slide teaching: a hanging cable bundle, bottom 0.75 EH above the floor.
 	var cable_bottom := ground - CABLE_GAP
-	world.add_solid(Rect2(CABLE_X, ceiling, 56, cable_bottom - ceiling), 1)
-	b.piece("prop_pipe_vertical_a.png", Vector2(CABLE_X, ceiling), "tl", SliceBuilder.BOTH, 0)
-	b.piece("duct_b.png", Vector2(CABLE_X - 18, ceiling + 140), "tl", SliceBuilder.BOTH, 0)
+	var cable_body := world.add_solid(Rect2(CABLE_X, ceiling, 56, cable_bottom - ceiling), 1)
+	cable_body.set_meta("natural_prop_depth", true)
+	var pipe := b.piece("prop_pipe_vertical_a.png", Vector2(CABLE_X, ceiling), "tl", SliceBuilder.BOTH, 0)
+	var duct := b.piece("duct_b.png", Vector2(CABLE_X - 18, ceiling + 140), "tl", SliceBuilder.BOTH, 0)
+	EnvironmentSurface.natural_prop(pipe, 1)
+	EnvironmentSurface.natural_prop(duct)
 	for i in 2:
-		b.piece("prop_cables_hanging_a.png" if i == 0 else "prop_cables_hanging_b.png", Vector2(CABLE_X + 4 + i * 24, cable_bottom), "bl", SliceBuilder.PRESENT, 1)
+		var cables := b.piece("prop_cables_hanging_a.png" if i == 0 else "prop_cables_hanging_b.png", Vector2(CABLE_X + 4 + i * 24, cable_bottom), "bl", SliceBuilder.PRESENT, 1)
+		EnvironmentSurface.natural_prop(cables, 2)
 	b.piece("prop_hazard_plate_a.png", Vector2(CABLE_X - 60, ground - 150), "c", SliceBuilder.PRESENT, -1)
 	b.piece("decal_hazard_floor_a.png", Vector2(CABLE_X - 22, ground + 2), "bl", SliceBuilder.PRESENT, -1)
 	trigger(Rect2(CABLE_X - 6, cable_bottom - 8, 68, 30), _touch_cable, 1, false)
@@ -90,7 +98,8 @@ func build() -> void:
 	b.piece("prop_stool_a.png", Vector2(1040, ground), "bl", SliceBuilder.BOTH, -2)
 	b.piece("prop_cart_a.png", Vector2(1560, ground), "bl", SliceBuilder.BOTH, -2)
 	b.piece("prop_weeds_a.png", Vector2(1320, ground), "bl", SliceBuilder.PRESENT, -1)
-	b.piece("fg_heap_a.png", Vector2(x0 - 60, ground + 120), "bl", SliceBuilder.PRESENT, 30)
+	# The old foreground heap was placed 120 px below the walkable surface.
+	# Its opaque silhouette covered the foundation and looked like a hole.
 	partition(x1, ground, ceiling)
 	b.piece("prop_blast_door_open_a.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
 	world.spawn_point = Vector2(SPAWN_X, ground - 60)

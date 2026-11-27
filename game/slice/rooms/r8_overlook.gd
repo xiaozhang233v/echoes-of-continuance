@@ -34,14 +34,9 @@ func build() -> void:
 				pane.region_rect.position = Vector2(58, 111)
 	for edge in [OVERLOOK.x, OVERLOOK.y]:
 		b.pillar(edge, ground, ceiling, -6)
-	# A near silhouette and the distant inhabited ridge separate the city
-	# planes. Unshaded art keeps the kit's tiny settlement lamps readable.
-	for spec in [["far_tower_07.png", Vector2(OVERLOOK.x + 140, -74)], ["far_settlement_a.png", Vector2(OVERLOOK.x + 570, -78)]]:
-		var city := b.piece(spec[0], spec[1], "bl", SliceBuilder.BOTH, -9)
-		var unshaded := CanvasItemMaterial.new()
-		unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-		for child: CanvasItem in city.get_children():
-			child.material = unshaded
+	# The shared city planes now provide the whole outlook, including warm
+	# inhabited windows. Old flat tower/settlement stamps floated over the
+	# detailed panorama and are no longer placed inside the window.
 	b.floor_run(x0, x1, ground)
 	world.add_solid(Rect2(x1, ceiling - 400, 60, ground - ceiling + 400), 3)
 	b.piece("decal_dust_steps_a.png", Vector2(x0 + 120, ground + 1), "bl", SliceBuilder.PRESENT, -1)

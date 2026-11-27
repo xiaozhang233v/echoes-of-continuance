@@ -1,15 +1,10 @@
 class_name KitBackdrop
 extends CanvasLayer
-## Sky, far city and mid ruins from the environment kit, seen through
-## breaches and windows. Own canvas layer, so the room's CanvasModulate does
-## not darken it. Each layer has its own set: the Present's grey overcast
-## ruin, Memory's ordinary steel-blue morning over the intact city (same
-## seed, same layout). Parallax factors come from the kit manifests.
-
-const LAYERS := ["sky_a.png", "far_strip_a.png", "mid_strip_a.png"]
-## Screen y of each strip's top at a camera centre y of 360.
-const TOPS := {"sky_a.png": 0.0, "far_strip_a.png": 230.0, "mid_strip_a.png": 330.0}
-const FALLBACK_PARALLAX := {"sky_a.png": 0.0, "far_strip_a.png": 0.12, "mid_strip_a.png": 0.35}
+## Detailed city panoramas and a transparent near-city plane, registered to
+## the same camera coordinates in both worlds. Windows sample these planes
+## directly when stacked-room backing panels would hide the normal canvas.
+## The own canvas layer keeps exterior light independent of room ambient.
+const PANORAMA := preload("res://core/shaders/city_panorama.gdshader")
 
 var memory := false:
 	set(value):
@@ -21,20 +16,36 @@ var _sets: Dictionary = {&"present": [], &"memory": []}
 func _ready() -> void:
 	layer = -10
 	for kit_layer: StringName in _sets:
-		for short: String in LAYERS:
-			var file := KitCatalog.file(short, kit_layer)
-			var texture := KitCatalog.texture(file)
-			if texture == null:
-				continue
-			var sprite := Sprite2D.new()
-			sprite.texture = texture
-			sprite.centered = false
-			sprite.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-			sprite.region_enabled = true
-			sprite.region_rect = Rect2(0, 0, 1280 + texture.get_width(), texture.get_height())
-			add_child(sprite)
-			var factor: float = float(KitCatalog.info(file).get("parallax", FALLBACK_PARALLAX[short]))
-			_sets[kit_layer].append({"sprite": sprite, "factor": factor, "top": TOPS[short], "width": float(texture.get_width())})
+		# Full-height panorama, shared world coordinates across every opening.
+		var city := Sprite2D.new()
+		city.name = "CityPanorama"
+		city.texture = load("res://assets/environment/visual_v2/city_%s.png" % kit_layer)
+		city.centered = false
+		city.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		city.region_enabled = true
+		city.region_rect = Rect2(0, 128, 1280 + 3884, 1600)
+		var surface := ShaderMaterial.new()
+		surface.shader = PANORAMA
+		surface.set_shader_parameter("memory", kit_layer == &"memory")
+		city.material = surface
+		add_child(city)
+		_sets[kit_layer].append({"sprite": city, "factor": 0.12, "top": -80.0, "width": 3884.0, "vertical": 0.05})
+		# A transparent connected near-city plane extends beneath the window,
+		# rather than placing small free-floating tower stamps over the skyline.
+		var near_city := Sprite2D.new()
+		near_city.name = "NearCityPlane"
+		near_city.texture = load("res://assets/environment/visual_v2/city_near.png")
+		near_city.centered = false
+		near_city.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		near_city.region_enabled = true
+		near_city.region_rect = Rect2(0, 0, 1280 + 3884, 1600)
+		var near_surface := ShaderMaterial.new()
+		near_surface.shader = PANORAMA
+		near_surface.set_shader_parameter("memory", kit_layer == &"memory")
+		near_city.material = near_surface
+		near_city.modulate = Color(0.72, 0.77, 0.81) if kit_layer == &"present" else Color(0.88, 0.92, 0.95)
+		add_child(near_city)
+		_sets[kit_layer].append({"sprite": near_city, "factor": 0.28, "top": 220.0, "width": 3884.0, "vertical": 0.12})
 	_refresh()
 
 
@@ -49,10 +60,11 @@ func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_2d()
 	if camera:
 		centre = camera.get_screen_center_position()
+	EnvironmentSurface.update_camera(centre)
 	for entry: Dictionary in _sets[&"memory" if memory else &"present"]:
 		var sprite: Sprite2D = entry.sprite
 		var factor: float = entry.factor
 		var shift := fposmod(centre.x * factor, entry.width)
 		# Vertical drift is a fraction of the horizontal factor: planes far off.
-		var drift := (centre.y - 360.0) * factor * 0.4
+		var drift := (centre.y - 360.0) * float(entry.get("vertical", factor * 0.4))
 		sprite.position = Vector2(-roundf(shift), roundf(entry.top - drift))

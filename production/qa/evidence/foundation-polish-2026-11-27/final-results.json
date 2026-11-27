@@ -1,0 +1,50 @@
+[
+  {
+    "suite": "foundation_texture_checks",
+    "passed": true,
+    "exit_code": 0,
+    "summary": [
+      "FOUNDATION TEXTURE CHECKS PASSED (2298), failures=0"
+    ]
+  },
+  {
+    "suite": "visual_environment_checks",
+    "passed": true,
+    "exit_code": 0,
+    "summary": [
+      "VISUAL ENVIRONMENT CHECKS PASSED (156), failures=0"
+    ]
+  },
+  {
+    "suite": "r1_natural_prop_checks",
+    "passed": true,
+    "exit_code": 0,
+    "summary": [
+      "R1 NATURAL PROP CHECKS PASSED (79), failures=0"
+    ]
+  },
+  {
+    "suite": "vertical_slice_checks",
+    "passed": true,
+    "exit_code": 0,
+    "summary": [
+      "VERTICAL SLICE CHECKS PASSED (74)"
+    ]
+  },
+  {
+    "suite": "room_return_visibility_checks",
+    "passed": true,
+    "exit_code": 0,
+    "summary": [
+      "ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0"
+    ]
+  },
+  {
+    "suite": "slice_route_playthrough",
+    "passed": true,
+    "exit_code": 0,
+    "summary": [
+      "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+    ]
+  }
+]

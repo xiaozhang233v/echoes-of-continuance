@@ -32,7 +32,7 @@ func _init() -> void:
 	switch_step_up = SliceLayout.SWITCH_STEP_UP
 	# Lead 2026-10-27: the Present is cold (variant B, overrides the art
 	# bible's warm Present); Memory is an even steel-blue top light.
-	present_ambient = Color(0.44, 0.48, 0.54)
+	present_ambient = Color(0.50, 0.55, 0.61)
 	# Neutral: the Memory art shows as drawn, not washed by a tint.
 	memory_ambient = Color(1, 1, 1)
 
@@ -65,6 +65,8 @@ func build_room() -> void:
 
 func _ready() -> void:
 	super._ready()
+	EnvironmentSurface.dress_solids(self)
+	apply_layer()
 	if start_room != &"r1" or skip_intro or testing:
 		rooms[&"r1"].skip_intro()
 	if start_room != &"r1":

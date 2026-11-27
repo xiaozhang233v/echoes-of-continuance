@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+   at: RasterizerGLES3 (drivers/gles3/rasterizer_gles3.cpp:345)
+OpenGL API 3.3.0 - Build 32.0.101.7092 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+CAPTURE r1-present
+CAPTURE r1-memory
+CAPTURE r2-present
+CAPTURE r2-memory
+CAPTURE r3-present
+CAPTURE r3-memory
+CAPTURE r4-present
+CAPTURE r4-memory
+CAPTURE r5-present
+CAPTURE r5-memory
+CAPTURE r6-present
+CAPTURE r6-memory
+CAPTURE r7-present
+CAPTURE r7-memory
+CAPTURE r8-present
+CAPTURE r8-memory
+CAPTURE r5-powered-cables
+CAPTURE window-camera-a
+CAPTURE window-camera-b
+VISUAL CAPTURE PASSED

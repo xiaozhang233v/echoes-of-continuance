@@ -1,0 +1,17 @@
+Echoes of Continuance: environment visual upgrade, 2026-11-25
+
+city_present.png: generated using OpenAI's built-in image_gen tool.
+city_memory.png: edited from city_present.png using the same built-in tool.
+city_near.png: generated as a true-alpha architectural parallax layer.
+The complete prompts are stored in the sibling *-prompt.txt files.
+
+The generated originals are preserved at their original resolutions:
+Present 1942 x 809; Memory 1944 x 809; near plane 1942 x 809.
+The shaders use a canonical 1942 x 809 coordinate system to compensate the
+two-pixel width difference without modifying the original raster assets.
+Near-plane transparency is retained. New assets use versioned filenames;
+the existing environment kit and character raster files are unchanged.
+
+Arknights reference: composition, material thickness, depth and lighting
+were used as visual guidance. No reference-game artwork was copied into
+the project. Existing environment kit credits remain in their own folders.
