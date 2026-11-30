@@ -40,4 +40,4 @@
 - [狗的陷阱追击与 3D 办公区](../production/qa/cyber-office-2026-11-30.html)
 - [双世界垃圾井、做旧与场景融合](../production/qa/hatch-integration-2026-11-30.html)
 
-历史上移动桥震停恢复检查有本机偶发位移失败；本次上传验证会单独记录实时检查结果，不据单次通过宣称该问题永久解决。参见 [11 月 27 日基线与修改版对照](../production/qa/demo-upload-2026-11-27.md)。
+本次上传快照的移动桥震停检查保留了失败记录。随后已定位并修复命中时排队移动未取消的问题，也修正旧检查按渲染帧判断物理位移的误报；详见 [后续移动桥修复验证](../production/qa/hitstop-fix-2026-11-30.md)。历史结果不覆盖，参见 [上传验证](../production/qa/demo-upload-2026-11-30.md)及 [11 月 27 日对照](../production/qa/demo-upload-2026-11-27.md)。

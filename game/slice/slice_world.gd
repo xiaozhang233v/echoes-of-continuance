@@ -322,6 +322,12 @@ func _freeze_gameplay_callbacks() -> void:
 	for node in get_children():
 		if node == fx or node == camera or node is EffectSprite or node is AmberLamp or node is FlickerSprite or node is ArgusCamera:
 			continue
+		if node is AnimatableBody2D:
+			# sync_to_physics may still have a move queued by an earlier room
+			# callback this tick. Stopping callbacks alone lets that move commit
+			# after the rider freezes. Replace the pending target with the held
+			# scene pose so platform and rider stop on the same contact frame.
+			PhysicsServer2D.body_set_state(node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM,node.global_transform)
 		if node.is_physics_processing():
 			_frozen_callbacks.append(node)
 			node.set_physics_process(false)
