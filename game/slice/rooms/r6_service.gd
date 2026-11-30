@@ -32,11 +32,13 @@ var bulwark: BulwarkHound
 ## A Gun hound holds the 1 EH platform (proposed: variants into the slice).
 var gun: HoundVariant
 var hatch: HatchTrap
+var memory_hatch: HatchTrap
 var puddle: ShockPuddle
 var powered := false
 var _lights_time := -1.0
 var trap_taught := false
 var rear_taught := false
+var _c3_awake := false
 
 
 func build() -> void:
@@ -49,12 +51,23 @@ func build() -> void:
 	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.PRESENT, -10)
 	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.MEMORY, -10)
 	# Above the low corridor: a mezzanine wall band and ducts, not a black void.
-	b.tile_x("wall_upper_band_a.png", C3_X, x1, low - 252.0, SliceBuilder.BOTH, -9, Color(0.7, 0.68, 0.66))
 	b.tile_x("wall_upper_band_b.png", C3_X, x1, low - 452.0, SliceBuilder.BOTH, -9, Color(0.55, 0.53, 0.52))
+	# Reserve one continuous wall/floor for the offices, without a window band
+	# running behind their furniture or three separate pasted-on room shells.
+	b.tile_rect("wall_bay_plain_a.png",Rect2(C3_X,low-252,x1-C3_X,190),SliceBuilder.BOTH,-8,Color(0.82,0.84,0.81),38)
+	b.tile_rect("floor_slab_b.png",Rect2(C3_X,low-62,x1-C3_X,20),SliceBuilder.BOTH,-7)
+	for i in 3:
+		for layer in [SliceBuilder.PRESENT,SliceBuilder.MEMORY]:
+			var office := OfficeAlcove.new()
+			office.position=Vector2(C3_X+32+i*448,low-62)
+			office.memory=layer==SliceBuilder.MEMORY
+			office.variant=i
+			office.z_index=-6
+			office.add_to_group(layer)
+			world.add_child(office)
 	# Where the ceiling drops into the corridor: a pillar up to the mezzanine top.
 	b.pillar(C3_X, ground, low - 452.0)
 	b.floor_run(x0, HATCH.x, ground)
-	b.floor_run(HATCH.x, HATCH.y, ground, 2)
 	b.floor_run(HATCH.y, x1, ground)
 	# C2: lamps dark until power; the live puddle; the 1 EH platform.
 	for i in LAMPS.size():
@@ -67,15 +80,15 @@ func build() -> void:
 	puddle.powered = false
 	world.add_child(puddle)
 	puddle.setup(world)
-	b.tile_rect("decal_puddle_long_a.png", Rect2(PUDDLE.x, ground - 17, PUDDLE.y - PUDDLE.x, 19), SliceBuilder.PRESENT, -1)
+	# The electrified service seam is now a crack rather than a water decal.
 	# A damaged wall box feeds a cable that visibly ends in the live water.
 	b.piece("prop_junction_broken_a.png", Vector2(PUDDLE.x - 12, ground - 120), "bl", SliceBuilder.PRESENT, -1)
 	b.piece("prop_cables_hanging_a.png", Vector2(PUDDLE.x + 2, ground - 132), "tl", SliceBuilder.PRESENT, 0)
 	b.piece("decal_hazard_floor_a.png", Vector2(PUDDLE.y, ground + 2), "bl", SliceBuilder.PRESENT, 0)
 	b.block(PLATFORM, 3)
-	# C2's enemies hunt only up to C3's entry: C3 stays the Bulwark alone
-	# (lead 2026-10-28).
-	var c2_span := Vector2(x0, C3_X)
+	# The pack can follow through the service corridor. Passing it must not
+	# leave the next defender inert in front of the player.
+	var c2_span := Vector2(x0, x1-80)
 	for i in 2:
 		var at := Vector2(13060.0, ground - 40) if i == 0 else Vector2(PLATFORM.position.x - 120, ground - 40)
 		hounds.append(enemy(HOUND, at, &"c2", {"dormant": true, "chase_span": c2_span}))
@@ -84,8 +97,6 @@ func build() -> void:
 	hatch = HatchTrap.new()
 	hatch.position = Vector2(HATCH.x, ground)
 	hatch.width = HATCH.y - HATCH.x
-	# The hatch itself is Present-only: the layer toggle then leaves its
-	# open/closed art (shown one at a time by the hatch) alone.
 	hatch.add_to_group(SliceBuilder.PRESENT)
 	world.add_child(hatch)
 	hatch.setup(world, func(piece: String) -> Sprite2D:
@@ -93,19 +104,22 @@ func build() -> void:
 		art.texture = b.tex(piece)
 		art.centered = false
 		return art)
-	b.tile_rect("floor_fill_a.png", Rect2(HATCH.x, ground + 73, HATCH.y - HATCH.x, 600), SliceBuilder.PRESENT, -3, Color(0.35, 0.33, 0.31))
-	# Memory: the same hatch, closed, with its grey-white safety stripes.
-	b.piece("floor_hatch_closed_a.png", Vector2(HATCH.x, ground), "tl", SliceBuilder.MEMORY, -1)
-	interactable(&"hatch_lever", Vector2(LEVER_X, ground - 70), "Pull the hatch lever", func(_s: SliceInteractable) -> void: hatch.open(), 1, 80)
+	memory_hatch=HatchTrap.new()
+	memory_hatch.position=Vector2(HATCH.x,ground)
+	memory_hatch.width=HATCH.y-HATCH.x
+	memory_hatch.layer_id=1
+	memory_hatch.add_to_group(SliceBuilder.MEMORY)
+	world.add_child(memory_hatch)
+	memory_hatch.setup(world,Callable())
+	interactable(&"hatch_lever", Vector2(LEVER_X, ground - 70), "Open the refuse hatch", func(_s: SliceInteractable) -> void:
+		(memory_hatch if world.current_layer==1 else hatch).open(), 3, 80)
 	b.piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 30), "bc", SliceBuilder.BOTH, 0)
 	b.piece("prop_hazard_plate_b.png", Vector2(LEVER_X + 46, ground - 120), "c", SliceBuilder.PRESENT, 0)
-	b.sign("MAINTENANCE HATCH  H-01\nLOAD LIMIT 400 kg", Vector2(HATCH.x + 20, ground - 150), SliceBuilder.MEMORY, 12)
-	bulwark = enemy(BULWARK, Vector2(BULWARK_X, ground - 46), &"c3", {"dormant": true})
+	b.sign("REFUSE CHUTE  H-01\nLOAD LIMIT 400 kg", Vector2(HATCH.x + 20, ground - 150), SliceBuilder.MEMORY, 12)
+	bulwark = enemy(BULWARK, Vector2(BULWARK_X, ground - 46), &"c3", {"dormant": true,"leash":0.0,"chase_span":Vector2(C3_X+20,x1-80)})
 	bulwark.rear_hit.connect(_rear_hit)
 	bulwark.trapped.connect(_trap_hit)
-	b.piece("prop_drum_a.png", Vector2(x0 + 300, ground), "bl", SliceBuilder.BOTH, -2)
 	b.piece("prop_pipe_horizontal_a.png", Vector2(x0 + 700, ground - 140), "bl", SliceBuilder.BOTH, -3)
-	b.piece("prop_cables_floor_a.png", Vector2(PLATFORM.end.x + 40, ground), "bl", SliceBuilder.BOTH, -1)
 	partition(x1, ground, low)
 	b.piece("prop_blast_door_open_b.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void:
@@ -137,9 +151,13 @@ func power_on() -> void:
 func _physics_process(delta: float) -> void:
 	if world == null:
 		return
-	bulwark.dormant = not world.cleared_encounters.has(&"c2")
-	# A player who crossed the entry early must still get C3 after C2 clears.
-	if world.current_room == room_id and world.player.position.x >= C3_X:
+	if world.current_room==room_id:
+		var in_chute := world.player.position.x>HATCH.x and world.player.position.x<HATCH.y and world.player.hurt_rect().position.y>ground+10
+		world.camera.bounds=Rect2(frame_rect.position,frame_rect.size+Vector2(0,560 if in_chute else 0))
+	var arrived := world.current_room == room_id and world.current_layer == 0 and world.player.position.x >= C3_X
+	_c3_awake = _c3_awake or world.cleared_encounters.has(&"c2") or arrived
+	bulwark.dormant = not _c3_awake
+	if arrived:
 		_enter_c3()
 	if _lights_time < 0.0:
 		return
@@ -159,10 +177,11 @@ func _physics_process(delta: float) -> void:
 func on_respawn(checkpoint: StringName) -> void:
 	if checkpoint == &"r6_c3" and is_instance_valid(hatch):
 		hatch.close()
+		memory_hatch.close()
 
 
 func _enter_c3() -> void:
-	if not world.cleared_encounters.has(&"c2") or world.checkpoint_id == &"r6_c3":
+	if not _c3_awake or world.checkpoint_id == &"r6_c3":
 		return
 	world.set_checkpoint(&"r6_c3", Vector2(C3_X + 60, ground - 60))
 	world.enter_encounter(&"c3")

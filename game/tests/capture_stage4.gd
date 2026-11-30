@@ -30,7 +30,6 @@ func run() -> void:
 	world.set_physics_process(false)
 	world.player.set_physics_process(false)
 	world.hud.visible = false
-	world.rooms[&"r7"].engineer.set_physics_process(false)
 	var shot_id := 0
 	for id: StringName in SliceLayout.ROOMS:
 		var frame: Rect2 = world.rooms[id].frame_rect

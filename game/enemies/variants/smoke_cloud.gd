@@ -9,6 +9,7 @@ extends Node2D
 var radius := 90.0
 var seconds := 3.0
 var age := 0.0
+var layer_id := 0
 var _material: ShaderMaterial
 
 

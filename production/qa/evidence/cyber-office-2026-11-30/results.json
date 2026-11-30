@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-30",
+  "baseline_chase_failures": 7,
+  "final_chase_failures": 0,
+  "suites": [
+    {
+      "name": "bulwark_hatch_chase_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "BULWARK HATCH CHASE CHECKS PASSED (9), failures=0"
+      ]
+    },
+    {
+      "name": "office_model_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "OFFICE MODEL CHECKS PASSED (38), failures=0"
+      ],
+      "final_log": "office_model_checks.final.log"
+    },
+    {
+      "name": "refuse_hatch_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "REFUSE HATCH CHECKS PASSED (24), failures=0"
+      ]
+    },
+    {
+      "name": "encounter_activation_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ENCOUNTER ACTIVATION CHECKS PASSED (10), failures=0"
+      ]
+    },
+    {
+      "name": "enemy_body_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ENEMY BODY CHECKS PASSED (47)"
+      ]
+    },
+    {
+      "name": "hound_interaction_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "HOUND INTERACTION CHECKS PASSED (108)"
+      ]
+    },
+    {
+      "name": "variant_and_feel_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VARIANT AND FEEL CHECKS PASSED (55)"
+      ]
+    },
+    {
+      "name": "slice_route_playthrough",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+      ]
+    },
+    {
+      "name": "memory_machine_route",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "MEMORY MACHINE ROUTE PASSED (12), failures=0"
+      ]
+    },
+    {
+      "name": "independent_world_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "INDEPENDENT WORLD CHECKS PASSED (28), failures=0"
+      ]
+    },
+    {
+      "name": "layer_state_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER STATE CHECKS PASSED (2956)"
+      ]
+    },
+    {
+      "name": "layer_fx_depth_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER FX DEPTH CHECKS PASSED (38), failures=0"
+      ]
+    }
+  ]
+}

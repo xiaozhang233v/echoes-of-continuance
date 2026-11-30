@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://core/shaders/city_lights.gdshaderinc"
 render_mode unshaded;
 uniform bool memory = false;
 varying vec4 item_color;
@@ -14,6 +15,9 @@ void fragment() {
 	uv = vec2(1.0 - abs(mod(canonical_uv.x, 2.0) - 1.0), clamp(canonical_uv.y, 0.001, 0.999));
 	uv = (floor(uv * size / 2.0) * 2.0 + 0.5) / size;
 	vec4 city = texture(TEXTURE, uv);
+	vec2 px=1.0/size;
+	vec3 dark=min(min(texture(TEXTURE,uv+vec2(5.0,0.0)*px).rgb,texture(TEXTURE,uv-vec2(5.0,0.0)*px).rgb),min(texture(TEXTURE,uv+vec2(0.0,5.0)*px).rgb,texture(TEXTURE,uv-vec2(0.0,5.0)*px).rgb));
+	city=unlit_city(city,dark,uv,memory);
 	float luma = dot(city.rgb, vec3(0.2126, 0.7152, 0.0722));
 	city.rgb = mix(vec3(luma), city.rgb, memory ? 0.72 : 0.58);
 	city.rgb = city.rgb * (memory ? vec3(0.83, 0.88, 0.90) : vec3(0.63, 0.71, 0.78));

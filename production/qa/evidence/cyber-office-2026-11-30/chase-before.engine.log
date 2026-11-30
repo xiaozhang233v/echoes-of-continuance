@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: closed hatch: dog continues across the entire plate beyond the old home radius
+CLOSED HATCH dog_x=14203.533203125
+OPEN HATCH dir=-1 fell=false dog=(14203.93, 558.924) open=false
+FAIL: open hatch: real chase drops the dog from direction -1
+FAIL: dog falls vertically under gravity instead of being teleported across
+FAIL: lid cannot close under the crossing or falling dog
+OPEN HATCH dir=1 fell=false dog=(14055.97, 558.9982) open=false
+FAIL: open hatch: real chase drops the dog from direction 1
+FAIL: dog falls vertically under gravity instead of being teleported across
+FAIL: lid cannot close under the crossing or falling dog
+BULWARK HATCH CHASE CHECKS FAILED (9), failures=7

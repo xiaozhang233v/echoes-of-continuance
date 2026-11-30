@@ -227,6 +227,11 @@ func _centered_text(text: String, at: Vector2, font_size: int, color: Color, pan
 
 ## Records are human-authored, so the card is Bone with Charcoal ink.
 func _draw_card(size: Vector2) -> void:
+	if card_body=="__HYDRAULICS_BOARD__":
+		_canvas.draw_rect(Rect2(Vector2.ZERO,size),Color(0.01,0.02,0.025,0.8))
+		var guide_size:=Vector2(minf(size.x-120,1140),minf(size.x-120,1140)*0.43)
+		ChalkInstructionBoard.paint(_canvas,Rect2((size-guide_size)/2,guide_size))
+		return
 	_canvas.draw_rect(Rect2(Vector2.ZERO, size), Color(CHARCOAL, 0.55))
 	var card := Rect2(size.x / 2 - 300, size.y / 2 - 170, 600, 340)
 	_canvas.draw_rect(card, BONE)

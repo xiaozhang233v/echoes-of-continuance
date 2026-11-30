@@ -1,0 +1,155 @@
+{
+  "suites": [
+    {
+      "name": "layer_fx_depth_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER FX DEPTH CHECKS PASSED (41), failures=0"
+      ],
+      "final_log": "layer_fx_depth_checks.final.log"
+    },
+    {
+      "name": "stair_walk_layer_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "STAIR WALK LAYER CHECKS PASSED (12), failures=0"
+      ]
+    },
+    {
+      "name": "scene_revision_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SCENE REVISION CHECKS PASSED (52), failures=0"
+      ]
+    },
+    {
+      "name": "visual_environment_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VISUAL ENVIRONMENT CHECKS PASSED (138), failures=0"
+      ]
+    },
+    {
+      "name": "foundation_texture_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "FOUNDATION TEXTURE CHECKS PASSED (2298), failures=0"
+      ]
+    },
+    {
+      "name": "layer_state_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER STATE CHECKS PASSED (2836)"
+      ]
+    },
+    {
+      "name": "puzzle_feedback_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "PUZZLE FEEDBACK CHECKS PASSED (78)"
+      ]
+    },
+    {
+      "name": "vertical_slice_checks",
+      "ok": true,
+      "exit": 1,
+      "summary": [
+        "VERTICAL SLICE CHECKS PASSED (74)"
+      ],
+      "final_log": "vertical_slice_checks.final.log"
+    },
+    {
+      "name": "slice_route_playthrough",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+      ]
+    },
+    {
+      "name": "hound_interaction_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "HOUND INTERACTION CHECKS PASSED (108)"
+      ]
+    },
+    {
+      "name": "variant_and_feel_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VARIANT AND FEEL CHECKS PASSED (55)"
+      ],
+      "final_log": "variant_and_feel_checks.final.log"
+    },
+    {
+      "name": "combat_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "COMBAT CHECKS PASSED (45)"
+      ]
+    },
+    {
+      "name": "defense_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "DEFENSE CHECKS PASSED (51)"
+      ]
+    },
+    {
+      "name": "enemy_body_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ENEMY BODY CHECKS PASSED (47)"
+      ]
+    },
+    {
+      "name": "room_return_visibility_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0"
+      ]
+    }
+  ],
+  "geometry": {
+    "identical": true,
+    "count": 65
+  },
+  "probe": {
+    "before": {
+      "generic_frames": 15,
+      "memory_camera_trauma": 1,
+      "memory_drums": 1,
+      "memory_hatch_art": 1,
+      "spawned_fx": 6,
+      "visible_off_layer_fx": 6
+    },
+    "after": {
+      "generic_frames": 0,
+      "memory_camera_trauma": 0,
+      "memory_drums": 0,
+      "memory_hatch_art": 0,
+      "spawned_fx": 6,
+      "visible_off_layer_fx": 0
+    }
+  },
+  "captures": 23,
+  "moving_bridge": {
+    "before": "FAILED 2/431 (impacts 13,14)",
+    "after": "FAILED 1/435 (impact 17)",
+    "status": "pre-existing intermittent resume-position issue; not claimed fixed"
+  }
+}

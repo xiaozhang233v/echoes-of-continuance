@@ -11,6 +11,9 @@ var area := Rect2()
 var memory := false
 var top_lip := 0.0
 var source_texture: Texture2D
+var damaged_left := false
+var damaged_right := false
+var surface_y := 0.0
 
 
 func _ready() -> void:
@@ -18,6 +21,55 @@ func _ready() -> void:
 	surface.shader = preload("res://core/shaders/foundation_grain.gdshader")
 	material = surface
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	_refresh_damage()
+
+
+func break_edge(left: bool, at_y: float) -> void:
+	damaged_left = damaged_left or left
+	damaged_right = damaged_right or not left
+	surface_y = at_y
+	_refresh_damage()
+
+
+func _refresh_damage() -> void:
+	if material is ShaderMaterial:
+		material.set_shader_parameter("road_y",area.position.y)
+		material.set_shader_parameter("memory",memory)
+		material.set_shader_parameter("edge_left_x", area.position.x if damaged_left else -1000000.0)
+		material.set_shader_parameter("edge_right_x", area.end.x if damaged_right else 1000000.0)
+		material.set_shader_parameter("surface_y", surface_y)
+
+
+func _draw_road() -> void:
+	if top_lip <= 0:
+		return
+	var width := area.size.x
+	# A shallow horizontal plane, not upright wall-panel artwork behind Elias.
+	# The far edge blends into the room; only the near lip catches the light.
+	# Project original aggregate, wear and cracks into a thin horizontal
+	# plane. Compressing 56 source rows avoids another upright wall strip.
+	# One oblique projection for the whole slice: the back edge moves 18 px
+	# right and 26 px up. Junctions, hatch lids and offices use the same axis.
+	var points := road_points(width)
+	var uv := PackedVector2Array([Vector2(area.position.x/256,0.8),Vector2(area.end.x/256,0.8),Vector2(area.end.x/256,0.12),Vector2(area.position.x/256,0.12)])
+	draw_polygon(points,PackedColorArray([Color.WHITE]),uv,source_texture)
+	var first := floorf(area.position.x / 192.0) * 192.0 - area.position.x
+	for x in range(int(first),ceili(width),192):
+		if memory and x >= 0 and x <= width:
+			draw_line(Vector2(x+18,-22),Vector2(x,4),Color(0.07,0.08,0.08,0.45),1)
+	for x in range(35,ceili(width)-30,87):
+		var seed := floori(area.position.x)+x
+		var y := -17+noise(seed,29)*14
+		var shift := 18*(4-y)/26
+		var start := Vector2(x+shift,y)
+		draw_polyline(PackedVector2Array([start,start+Vector2(6,-2),start+Vector2(10,1),start+Vector2(15,0)]),Color(0.08,0.09,0.10,0.25),1)
+	draw_line(Vector2(18,-22),Vector2(width+18,-22),Color(0.26,0.29,0.30,0.6),1)
+	draw_line(Vector2(0,3),Vector2(width,3),Color(0.05,0.07,0.08,0.38),1)
+
+
+static func road_points(width: float) -> PackedVector2Array:
+	return PackedVector2Array([Vector2(0,4),Vector2(width,4),Vector2(width+18,-22),Vector2(18,-22)])
 
 
 static func noise(a: int, b: int) -> float:
@@ -61,6 +113,7 @@ func _draw() -> void:
 	var visible_area := Rect2(area.position + Vector2(0, top_lip), area.size - Vector2(0, top_lip))
 	if not visible_area.has_area() or source_texture == null:
 		return
+	_draw_road()
 	# Opaque backing keeps chipped source-alpha pixels from exposing void.
 	draw_rect(Rect2(Vector2(0, top_lip), visible_area.size), Color("41474a") if not memory else Color("747b7d"))
 	for panel in panels():

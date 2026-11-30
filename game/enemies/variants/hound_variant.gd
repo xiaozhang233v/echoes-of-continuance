@@ -203,7 +203,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0.0
 		State.GUARD:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
-			if reach and _can_see(player, scaled(detect_range)):
+			if reach and (_can_see(player, scaled(detect_range)) or EnemyBody.pack_alerted(self)):
 				_set_state(State.CHASE)
 		State.CHASE:
 			if not reach:
@@ -320,7 +320,8 @@ func _face(x: float) -> void:
 
 func _floor_ahead(direction: int) -> bool:
 	var origin := global_position + Vector2(direction * body_size.x * 0.6, body_size.y * 0.3)
-	var ray := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0, body_size.y), 1 << layer_id)
+	var drop := 140.0 if state==State.CHASE and _target_valid(world.player) and world.player.hurt_rect().end.y>global_position.y+body_size.y/2+16 else 0.0
+	var ray := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0, body_size.y+drop), 1 << layer_id)
 	ray.exclude = [get_rid()]
 	return not get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
@@ -366,7 +367,7 @@ func _take_slot_or_hold() -> void:
 
 ## Run, walk or walk back with the body's motion; idle when standing.
 func _play_locomotion() -> void:
-	if absf(velocity.x) < 1.0:
+	if absf(get_real_velocity().x) < 5.0:
 		visual.play(&"idle")
 	elif kind == Kind.GUN:
 		visual.play(&"walk" if signf(velocity.x) == facing else &"walk_back")
@@ -648,8 +649,9 @@ func stagger(from: Vector2) -> StringName:
 func _die() -> void:
 	_set_state(State.DEAD)
 	collision_layer = 0
-	world.fx.debris(global_position, Vector2.UP, 1.0 if kind == Kind.SCOUT else 1.4)
-	world.fx.sparks(global_position, Vector2.UP, 1.0)
+	world.fx.in_layer(layer_id,func() -> void:
+		world.fx.debris(global_position, Vector2.UP, 1.0 if kind == Kind.SCOUT else 1.4)
+		world.fx.sparks(global_position, Vector2.UP, 1.0))
 
 
 func _despawn() -> void:
@@ -754,7 +756,7 @@ class Slug extends Node2D:
 		var step := velocity * delta
 		var ray := PhysicsRayQueryParameters2D.create(global_position, global_position + step, 1 << layer_id)
 		if life <= 0.0 or not get_world_2d().direct_space_state.intersect_ray(ray).is_empty() or world.current_layer != layer_id:
-			world.fx.sparks(global_position, -velocity.normalized(), 0.3)
+			world.fx.in_layer(layer_id,func() -> void: world.fx.sparks(global_position, -velocity.normalized(), 0.3))
 			queue_free()
 			return
 		global_position += step
@@ -811,7 +813,7 @@ class Canister extends Node2D:
 			var at: Vector2 = hit.position if not hit.is_empty() else global_position
 			if world.current_layer == layer_id and world.has_method("add_smoke"):
 				world.add_smoke(at + Vector2(0, -20), smoke_radius, smoke_seconds)
-			world.fx.dust(at, 0.6)
+			world.fx.in_layer(layer_id,func() -> void: world.fx.dust(at, 0.6))
 			queue_free()
 			return
 		global_position += step

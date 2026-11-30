@@ -57,6 +57,10 @@ const FLOOR_DEPTH := 120.0
 const R4 := preload("res://slice/rooms/r4_transfer.gd")
 const R7 := preload("res://slice/rooms/r7_hydraulics.gd")
 const ACCEPTED := [
+	{"room": "r4", "layers": ["present"], "kind": "bays", "rect": Rect2i(int(R4.LOST_PIER_X - 19),360,38,244),
+		"why": "user 2026-11-29: the later ruined layer loses this middle pier; the intact Memory retains it, and the top mounting plate and grounded stump register the loss"},
+	{"room": "r4", "layers": ["present"], "kind": "footprint", "rect": Rect2i(int(R4.LOST_PIER_X - 19),360,38,244),
+		"why": "user 2026-11-29: only this pier's broken mounting plate is asymmetric; this is deliberate temporal damage, not an unfilled wall seam"},
 	{"room": "r4", "layers": ["memory"], "kind": "footprint", "rect": Rect2i(int(R4.FAULT.x + 70), 116, int(R4.FAULT.y - R4.FAULT.x - 110), 53),
 		"why": "stage 4 execution sheet: the roof above the fault is broken only in Present; Memory keeps its intact ceiling"},
 	{"room": "r7", "layers": ["present", "memory"], "kind": "run end", "rect": Rect2i(int(R7.BRIDGE.x - 20), 590, int(R7.BRIDGE.y - R7.BRIDGE.x + 40), 140),

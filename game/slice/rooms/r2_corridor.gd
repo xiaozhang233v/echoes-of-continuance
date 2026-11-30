@@ -19,6 +19,7 @@ var hound: PatrolHound
 var scout: HoundVariant
 var vent_intact: Node2D
 var vent_burst: Node2D
+var vent_cover: Node2D
 var sprung := false
 var _lock := 0.0
 var _hinted_tell := false
@@ -32,9 +33,16 @@ func build() -> void:
 	b.shaft(BREACH_X + 80, ground - 380, 440)
 	b.floor_run(x0, x1, ground)
 	vent_intact = b.state_piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.PRESENT, 0)
-	vent_burst = b.state_piece("prop_vent_burst_a.png", Vector2(VENT_X, ground - 230), "bc", SliceBuilder.PRESENT, 0)
+	# Keep the very same fixed frame; the old burst bitmap also contained a
+	# hanging lid, duplicating the loose grille spawned during the ambush.
+	vent_burst = b.state_piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.PRESENT, 0)
+	var opening := ShaderMaterial.new()
+	opening.shader = preload("res://core/shaders/open_vent.gdshader")
+	vent_burst.material = opening
+	vent_burst.set_meta("open_vent_frame",true)
 	vent_burst.visible = false
-	b.piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.MEMORY, 0)
+	var memory_vent := b.piece("prop_vent_a.png", Vector2(VENT_X, ground - 236), "bc", SliceBuilder.MEMORY, 0)
+	memory_vent.modulate=Color(0.82,0.84,0.80)
 	for x in [x0 + 300, x1 - 500]:
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.PRESENT, true)
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.MEMORY, true)
@@ -67,7 +75,11 @@ func _spring(_zone: SliceTrigger) -> void:
 	hound.velocity = Vector2(-120, -120)
 	world.fx.sparks(Vector2(VENT_X, ground - 210), Vector2(-1, 0.4), 1.4)
 	world.fx.debris(Vector2(VENT_X, ground - 210), Vector2(-1, 0.2), 1.0)
-	b.piece("prop_grille_a.png", Vector2(VENT_X - 120, ground), "bl", SliceBuilder.PRESENT, -1)
+	vent_cover = b.piece("prop_grille_a.png", Vector2(VENT_X - 30, ground - 190), "bl", SliceBuilder.PRESENT, -1)
+	vent_cover.set_meta("detached_vent_cover",true)
+	var fall := vent_cover.create_tween().set_parallel(true)
+	fall.tween_property(vent_cover,"position:y",vent_cover.position.y+190,0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fall.tween_property(vent_cover,"position:x",vent_cover.position.x-90,0.6)
 	world.shake(0.35)
 	world.player.controls_enabled = false
 	_lock = LOCK_SECONDS

@@ -33,10 +33,16 @@ var _spark_ramp: Gradient
 var _dust_ramp: Gradient
 var _plume_ramp: Gradient
 var _steam_ramp: Gradient
+## Optional world ownership. Old standalone callers remain unlayered.
+var layer_provider := Callable()
+var visible_layer := 0
+var _emission_layer := -1
+var _attached_effects: Array[WeakRef] = []
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	child_entered_tree.connect(_effect_added)
 	_unshaded = CanvasItemMaterial.new()
 	_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_unshaded.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -52,6 +58,49 @@ func _ready() -> void:
 	_steam_ramp = Gradient.new()
 	_steam_ramp.offsets = PackedFloat32Array([0.0, 0.15, 1.0])
 	_steam_ramp.colors = PackedColorArray([Color(STEAM, 0.0), Color(STEAM, 0.7), Color(STEAM, 0.0)])
+
+
+func in_layer(layer: int, action: Callable) -> void:
+	var previous := _emission_layer
+	_emission_layer = layer
+	action.call()
+	_emission_layer = previous
+
+
+func _effect_added(node: Node) -> void:
+	if not node is CanvasItem:
+		return
+	var layer := _emission_layer
+	if layer < 0 and layer_provider.is_valid():
+		layer = int(layer_provider.call())
+	node.set_meta("effect_layer",layer)
+	node.visible = layer < 0 or layer == visible_layer
+	if node is CPUParticles2D and node.one_shot:
+		# Hidden particles must expire too, rather than reappear after a long
+		# visit to the other world when the renderer resumes their simulation.
+		var reference: WeakRef = weakref(node)
+		get_tree().create_timer(node.lifetime + 0.25).timeout.connect(func() -> void:
+			var effect = reference.get_ref()
+			if is_instance_valid(effect): effect.queue_free())
+
+
+func show_layer(layer: int) -> void:
+	if visible_layer != layer:
+		_stop_until_usec = 0
+		_slow_until_usec = 0
+		_apply_time_scale()
+	visible_layer = layer
+	for node in get_children():
+		if node is CanvasItem:
+			var source := int(node.get_meta("effect_layer",-1))
+			node.visible = source < 0 or source == layer
+	for reference in _attached_effects.duplicate():
+		var effect = reference.get_ref()
+		if not is_instance_valid(effect):
+			_attached_effects.erase(reference)
+		else:
+			var source := int(effect.get_meta("effect_layer",-1))
+			effect.visible = source < 0 or source == layer
 
 
 ## Freezes gameplay for [param ticks] frames of real time (60 Hz).
@@ -296,6 +345,8 @@ func crackle(target: Node2D, size: Vector2, seconds: float) -> void:
 	arcs.size = size
 	arcs.seconds = seconds
 	target.add_child(arcs)
+	_effect_added(arcs)
+	_attached_effects.append(weakref(arcs))
 
 
 ## Two or three short jagged arcs between points on a body box, redrawn

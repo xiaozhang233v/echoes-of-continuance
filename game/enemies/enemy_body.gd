@@ -117,6 +117,43 @@ static func enemy_ahead(body: CharacterBody2D, direction: int, gap: float) -> bo
 	return other != null and other.is_in_group(GROUP)
 
 
+static func wall_ahead(body: CharacterBody2D, direction: int) -> bool:
+	var hit := KinematicCollision2D.new()
+	return body.test_move(body.global_transform.translated(Vector2(0,-2)),Vector2(direction*5,0),hit) and absf(hit.get_normal().x)>0.5 and not is_body(hit.get_collider())
+
+
+static func stationary_gunner_ahead(body: CharacterBody2D, direction: int) -> CharacterBody2D:
+	var hit := KinematicCollision2D.new()
+	if not body.test_move(body.global_transform.translated(Vector2(0,-1)),Vector2(direction*16,0),hit): return null
+	var other := hit.get_collider() as HoundVariant
+	if other and other.kind==HoundVariant.Kind.GUN and absf(other.get_real_velocity().x)<5: return other
+	return null
+
+
+## A pack shares detection, not an attack slot. A hurt front hound must not
+## make the remaining room enemies forget an already discovered player.
+static func pack_alerted(body: CharacterBody2D) -> bool:
+	for other in body.get_tree().get_nodes_in_group(GROUP):
+		if other==body or not is_instance_valid(other) or other.get("world")!=body.get("world") or other.get("encounter")!=body.get("encounter") or other.get("layer_id")!=body.get("layer_id"):
+			continue
+		if other.has_method("action_state") and other.action_state() in [&"chase",&"wait",&"tell",&"attack",&"hurt",&"stagger",&"recover"]:
+			return true
+	return false
+
+
+static func step_height(body: CharacterBody2D, direction: int, maximum := 145.0) -> float:
+	var feet: Vector2 = body.global_position+Vector2(0,body.body_size.y/2)
+	var x: float = feet.x+direction*(body.body_size.x/2+18)
+	var ray := PhysicsRayQueryParameters2D.create(Vector2(x,feet.y-maximum),Vector2(x,feet.y-8),1<<body.layer_id)
+	ray.exclude=[body.get_rid()]
+	var hit := body.get_world_2d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty(): return 0
+	var rise: float = feet.y-hit.position.y
+	if body.test_move(body.global_transform,Vector2(0,-rise-12)): return 0
+	if body.test_move(body.global_transform.translated(Vector2(0,-rise-12)),Vector2(direction*(body.body_size.x/2+25),0)): return 0
+	return rise
+
+
 ## Direction (-1, 1, or 0 to stand) of one prowl step around [param center]
 ## within [param radius]: keeps [param current] until an end or a blocked
 ## way ([param can_step] takes a direction), then turns.

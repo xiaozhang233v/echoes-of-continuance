@@ -159,6 +159,12 @@ func test_kit_dressing() -> void:
 			continue
 		# Stage 4: the R4 fault and R7 missing flights are ruined only in Present.
 		var x := sprite.global_position.x
+		# Intentional temporal differences: H-01 is a ruined trap only in
+		# Present, and the requested drum is absent from the intact Memory.
+		if short in ["floor_hatch_closed_a","floor_hatch_open_a"] and is_equal_approx(x,world.rooms[&"r6"].HATCH.x):
+			continue
+		if short == "prop_drum_a" and is_equal_approx(x,world.rooms[&"r6"].x0+300):
+			continue
 		var fault_far: float = world.rooms[&"r4"].FAULT.y
 		var west_stair_end: float = world.rooms[&"r7"].WEST_STAIRS.y
 		var east_stair_end: float = world.rooms[&"r7"].EAST_STAIRS.y

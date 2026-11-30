@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-30",
+  "suites": [
+    {
+      "name": "refuse_hatch_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "REFUSE HATCH CHECKS PASSED (24), failures=0"
+      ]
+    },
+    {
+      "name": "encounter_activation_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ENCOUNTER ACTIVATION CHECKS PASSED (10), failures=0"
+      ]
+    },
+    {
+      "name": "layer_state_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER STATE CHECKS PASSED (2956)"
+      ]
+    },
+    {
+      "name": "layer_fx_depth_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER FX DEPTH CHECKS PASSED (38), failures=0"
+      ]
+    },
+    {
+      "name": "room_readability_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ROOM READABILITY CHECKS PASSED (76)"
+      ]
+    },
+    {
+      "name": "puzzle_feedback_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "PUZZLE FEEDBACK CHECKS PASSED (74)"
+      ]
+    },
+    {
+      "name": "slice_route_playthrough",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+      ]
+    },
+    {
+      "name": "memory_machine_route",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "MEMORY MACHINE ROUTE PASSED (12), failures=0"
+      ]
+    },
+    {
+      "name": "foundation_texture_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "FOUNDATION TEXTURE CHECKS PASSED (2298), failures=0"
+      ]
+    },
+    {
+      "name": "visual_environment_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VISUAL ENVIRONMENT CHECKS PASSED (137), failures=0"
+      ]
+    },
+    {
+      "name": "material_registration_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "REGISTRATION AUDIT pairs=90 shared_chassis=37",
+        "MATERIAL REGISTRATION CHECKS PASSED (1492), failures=0"
+      ]
+    },
+    {
+      "name": "scene_revision_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SCENE REVISION CHECKS PASSED (54), failures=0"
+      ]
+    }
+  ]
+}

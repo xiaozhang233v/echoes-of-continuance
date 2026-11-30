@@ -197,7 +197,7 @@ func test_r5() -> void:
 func test_r7() -> void:
 	await load_slice()
 	var room = world.rooms[&"r7"]
-	await test_demo(room, room.engineer, &"r7")
+	check(not room.memory_power_on and not room.memory_latched,"R7 Memory waits for manual operation instead of an automatic demo")
 	check(room.get("power_on") == false, "R7 exposes the new initially-off power state")
 	check(not room.to_bridge and not room.latched and not room.gate_supplied(), "R7 initial gate route is interlocked without pin")
 	var power_prompt := prompt(room, &"power")
@@ -208,7 +208,8 @@ func test_r7() -> void:
 	check(room.arc.action_state() == &"dormant", "R7 Arc begins dormant")
 	world.player.position = Vector2(room.F2_EAST.x + 60, room.F2 - 60)
 	await tick_room(room, 2)
-	check(room.arc.action_state() == &"dormant", "R7 reaching F2 east before the gate supply does not wake Arc")
+	check(room.arc.action_state() != &"dormant", "R7 reaching F2 east wakes Arc even without Present gate supply")
+	room.arc.sleep()
 	world.player.position = Vector2(room.F2_WEST.x + 70, room.F2 - 60)
 	await tick_room(room, 1)
 	check(world.checkpoint_id == &"r7_f2", "R7 first arrival at F2 west records its checkpoint")

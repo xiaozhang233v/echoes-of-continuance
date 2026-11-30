@@ -35,6 +35,10 @@ var memory_lever_up: Node2D
 var memory_lever_down: Node2D
 var power_line: PowerLine
 var breaker_lines: Array[PowerLine] = []
+var breaker_indicators: Dictionary = {}
+var memory_breaker_indicators: Dictionary = {}
+var lever_indicator: FacilityIndicator
+var memory_lever_indicator: FacilityIndicator
 var door_body: StaticBody2D
 var door_closed_art: Node2D
 var door_open_art: Node2D
@@ -55,12 +59,16 @@ func build() -> void:
 		var at := Vector2(PANEL_X + BREAKERS[id][1], ground - 50)
 		breaker_art[id] = [b.state_piece("prop_breaker_off_a.png", at, "c", SliceBuilder.PRESENT, 0), b.state_piece("prop_breaker_on_a.png", at, "c", SliceBuilder.PRESENT, 0)]
 		memory_breaker_art[id] = [b.state_piece("prop_breaker_off_a.png", at, "c", SliceBuilder.MEMORY, 0), b.state_piece("prop_breaker_on_a.png", at, "c", SliceBuilder.MEMORY, 0)]
+		breaker_indicators[id] = b.indicator(Vector2(at.x,ground - 15),SliceBuilder.PRESENT)
+		memory_breaker_indicators[id] = b.indicator(Vector2(at.x,ground - 15),SliceBuilder.MEMORY)
 		interactable(StringName("breaker_" + str(id)), at, "", _operate.bind(id), 1, 60)
 		b.sign(tr("R5_BREAKER_LABEL") % [str(id).to_upper(), tr("R5_SHAPE_" + str(id).to_upper())], at + Vector2(-26, 46), SliceBuilder.PRESENT, 10)
 	lever_up = b.state_piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
 	lever_down = b.state_piece("prop_lever_down_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
 	memory_lever_up = b.state_piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.MEMORY, 0)
 	memory_lever_down = b.state_piece("prop_lever_down_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.MEMORY, 0)
+	lever_indicator = b.indicator(Vector2(LEVER_X,ground - 43),SliceBuilder.PRESENT)
+	memory_lever_indicator = b.indicator(Vector2(LEVER_X,ground - 43),SliceBuilder.MEMORY)
 	interactable(&"main_lever", Vector2(LEVER_X, ground - 100), "", _operate.bind(&"lever"), 1, 80)
 	var a := Vector2(PANEL_X + BREAKERS[&"a"][1], ground - 50)
 	var c := Vector2(PANEL_X + BREAKERS[&"c"][1], ground - 50)
@@ -72,6 +80,11 @@ func build() -> void:
 	route.append_array(PackedVector2Array([Vector2(LEVER_X, ground - 260), Vector2(DOOR_X, ground - 260), Vector2(DOOR_X, ground - 150)]))
 	power_line = b.power_line(route, SliceBuilder.PRESENT, -1)
 	breaker_lines = [b.power_line(a_to_c, SliceBuilder.PRESENT, -1), b.power_line(c_to_lever, SliceBuilder.PRESENT, -1)]
+	# Pilot lamps replace the visible routes in this room. Preserve the
+	# completion/cancellation clock so puzzle delays and recovery stay intact.
+	for line in [power_line] + breaker_lines:
+		line.modulate.a = 0.0
+		line.set_meta("logic_only",true)
 	power_line.pulse_finished.connect(func() -> void:
 		if powering:
 			_power_on())
@@ -101,8 +114,13 @@ func build() -> void:
 	for x in [PANEL_X - 260, x1 - 500]:
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.PRESENT, true)
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.MEMORY, true)
-	b.piece("prop_lockers_b.png", Vector2(x0 + 300, ground), "bl", SliceBuilder.BOTH, -2)
-	b.piece("prop_locker_open_a.png", Vector2(x0 + 380, ground), "bl", SliceBuilder.BOTH, -2)
+	# One freestanding row on the rear edge of the floor, clearly behind
+	# the walking lane; preserve identical feet/depth in both eras.
+	var lockers := b.piece("prop_lockers_b.png", Vector2(x0 + 300, ground-22), "bl", SliceBuilder.BOTH, -4)
+	lockers.position.y=0
+	lockers.modulate=Color(0.60,0.65,0.67)
+	var single := b.piece("prop_locker_open_a.png", Vector2(x0 + 380, ground-22), "bl", SliceBuilder.BOTH, -4)
+	single.modulate=Color(0.60,0.65,0.67)
 	b.piece("prop_chair_b.png", Vector2(x0 + 900, ground), "bl", SliceBuilder.BOTH, -2)
 	b.piece("prop_weeds_b.png", Vector2(x1 - 600, ground), "bl", SliceBuilder.PRESENT, -1)
 	# The service door stays shut in both layers until the power is back.
@@ -140,8 +158,10 @@ func _memory_action(action: StringName) -> void:
 	for id in memory_breaker_art:
 		memory_breaker_art[id][0].visible = not _memory_progress.has(id)
 		memory_breaker_art[id][1].visible = _memory_progress.has(id)
+		memory_breaker_indicators[id].set_state(&"on" if _memory_progress.has(id) else &"off")
 	memory_lever_up.visible = not _memory_progress.has(&"lever")
 	memory_lever_down.visible = _memory_progress.has(&"lever")
+	memory_lever_indicator.set_state(&"on" if _memory_progress.has(&"lever") else &"off")
 
 
 func _operate(_spot: SliceInteractable, id: StringName) -> void:
@@ -186,8 +206,10 @@ func _refresh_panel() -> void:
 		var closed := progress.has(id) or (is_powered and SEQUENCE.has(id))
 		breaker_art[id][0].visible = not closed
 		breaker_art[id][1].visible = closed
+		breaker_indicators[id].set_state(&"on" if closed else (&"fault" if resetting else &"off"))
 	lever_up.visible = not (is_powered or powering)
 	lever_down.visible = is_powered or powering
+	lever_indicator.set_state(&"on" if is_powered else (&"pending" if powering else (&"fault" if resetting else &"off")))
 	power_line.set_lit(is_powered)
 	breaker_lines[0].set_lit(progress.has(&"a") or is_powered)
 	breaker_lines[1].set_lit(progress.has(&"c") or is_powered)

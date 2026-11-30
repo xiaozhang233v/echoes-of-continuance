@@ -23,7 +23,7 @@ func build() -> void:
 	b.wall(OVERLOOK.y, x1, ground, ["wall_bay_plain_b.png"], ceiling, true, false)
 	b.ceiling(x0, x1, ceiling)
 	for group: StringName in [SliceBuilder.PRESENT, SliceBuilder.MEMORY]:
-		b.dark_fill(Rect2(OVERLOOK.x, ceiling - 400, OVERLOOK.y - OVERLOOK.x, 400), group, -10)
+		b.roof_fill(Rect2(OVERLOOK.x, ceiling - 400, OVERLOOK.y - OVERLOOK.x, 400), group)
 		b.tile_rect("wall_upper_band_a.png", Rect2(OVERLOOK.x, ceiling, OVERLOOK.y - OVERLOOK.x, 172), group, -9)
 		b.tile_rect("wall_upper_band_a.png", Rect2(OVERLOOK.x, -64, OVERLOOK.y - OVERLOOK.x, 68), group, -8, Color.WHITE, 132)
 		# Crop the bay's transparent pane. It retains the opening metadata used
@@ -39,9 +39,12 @@ func build() -> void:
 	# detailed panorama and are no longer placed inside the window.
 	b.floor_run(x0, x1, ground)
 	world.add_solid(Rect2(x1, ceiling - 400, 60, ground - ceiling + 400), 3)
-	b.piece("decal_dust_steps_a.png", Vector2(x0 + 120, ground + 1), "bl", SliceBuilder.PRESENT, -1)
-	b.piece("prop_weeds_a.png", Vector2(x0 + 60, ground), "bl", SliceBuilder.PRESENT, -1)
-	b.piece("prop_tree_dead_a.png", Vector2(x1 - 160, ground), "bl", SliceBuilder.PRESENT, -1)
+	var fissure:=FloorFissure.new()
+	fissure.position=Vector2(x0+120,ground)
+	fissure.width=200
+	fissure.z_index=-1
+	fissure.add_to_group(SliceBuilder.PRESENT)
+	world.add_child(fissure)
 	argus = ArgusCamera.new()
 	argus.position = Vector2(CAMERA_X, ground - 300)
 	argus.side_piece = b.tex("prop_argus_cam_side_a.png")

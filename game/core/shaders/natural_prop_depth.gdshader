@@ -22,5 +22,11 @@ void fragment() {
 	float relief = dot(upper_left - lower_right, vec3(0.2126, 0.7152, 0.0722));
 	vec3 color = clamp((original.rgb - vec3(0.28)) * 1.10 + vec3(0.29), vec3(0.0), vec3(1.0));
 	color *= light + clamp(relief, -0.15, 0.15) * 0.16;
+	// Restrained worn paint on the physical cabinet/duct face, not a border.
+	// Background furniture never uses this material or these contact cues.
+	if (form == 0 && UV.x > 0.74 && UV.x < 0.86 && UV.y > 0.42 && UV.y < 0.67) {
+		float stripe = step(0.55,fract((UV.y-UV.x*0.5)*22.0));
+		color = mix(color,vec3(0.48,0.42,0.28),stripe*0.28);
+	}
 	COLOR = vec4(color, original.a) * item_color;
 }

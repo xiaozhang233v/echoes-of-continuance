@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://core/shaders/city_lights.gdshaderinc"
 
 uniform float contrast = 1.16;
 uniform bool hide_surface = false;
@@ -22,6 +23,9 @@ vec4 city_sample(sampler2D image, vec2 pixel) {
 	vec2 size = vec2(textureSize(image, 0));
 	uv = (floor(uv * size / 2.0) * 2.0 + 0.5) / size;
 	vec4 city = texture(image, uv);
+	vec2 px=1.0/size;
+	vec3 dark=min(min(texture(image,uv+vec2(5.0,0.0)*px).rgb,texture(image,uv-vec2(5.0,0.0)*px).rgb),min(texture(image,uv+vec2(0.0,5.0)*px).rgb,texture(image,uv-vec2(0.0,5.0)*px).rgb));
+	city=unlit_city(city,dark,uv,memory);
 	float luma = dot(city.rgb, vec3(0.2126, 0.7152, 0.0722));
 	city.rgb = mix(vec3(luma), city.rgb, memory ? 0.72 : 0.58);
 	city.rgb *= memory ? vec3(0.83, 0.88, 0.90) : vec3(0.63, 0.71, 0.78);

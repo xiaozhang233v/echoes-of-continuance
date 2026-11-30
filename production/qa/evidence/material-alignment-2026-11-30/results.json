@@ -1,0 +1,157 @@
+{
+  "regression_suites": [
+    {
+      "name": "material_registration_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "REGISTRATION AUDIT pairs=90 shared_chassis=38",
+        "MATERIAL REGISTRATION CHECKS PASSED (1508), failures=0"
+      ],
+      "final_log": "material_registration_checks.final.log"
+    },
+    {
+      "name": "r1_natural_prop_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "R1 NATURAL PROP CHECKS PASSED (49), failures=0"
+      ],
+      "final_log": "r1_natural_prop_checks.final.log"
+    },
+    {
+      "name": "layer_fx_depth_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER FX DEPTH CHECKS PASSED (40), failures=0"
+      ]
+    },
+    {
+      "name": "stair_walk_layer_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "STAIR WALK LAYER CHECKS PASSED (12), failures=0"
+      ]
+    },
+    {
+      "name": "scene_revision_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SCENE REVISION CHECKS PASSED (52), failures=0"
+      ]
+    },
+    {
+      "name": "visual_environment_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VISUAL ENVIRONMENT CHECKS PASSED (138), failures=0"
+      ],
+      "final_log": "visual_environment_checks.final.log"
+    },
+    {
+      "name": "foundation_texture_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "FOUNDATION TEXTURE CHECKS PASSED (2298), failures=0"
+      ]
+    },
+    {
+      "name": "layer_state_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "LAYER STATE CHECKS PASSED (2836)"
+      ],
+      "final_log": "layer_state_checks.final.log"
+    },
+    {
+      "name": "puzzle_feedback_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "PUZZLE FEEDBACK CHECKS PASSED (78)"
+      ],
+      "final_log": "puzzle_feedback_checks.final.log"
+    },
+    {
+      "name": "vertical_slice_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VERTICAL SLICE CHECKS PASSED (74)"
+      ],
+      "final_log": "vertical_slice_checks.final.log"
+    },
+    {
+      "name": "slice_route_playthrough",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+      ],
+      "final_log": "slice_route_playthrough.final.log"
+    },
+    {
+      "name": "hound_interaction_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "HOUND INTERACTION CHECKS PASSED (108)"
+      ]
+    },
+    {
+      "name": "variant_and_feel_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VARIANT AND FEEL CHECKS PASSED (55)"
+      ]
+    },
+    {
+      "name": "combat_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "COMBAT CHECKS PASSED (45)"
+      ]
+    },
+    {
+      "name": "defense_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "DEFENSE CHECKS PASSED (51)"
+      ]
+    },
+    {
+      "name": "enemy_body_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ENEMY BODY CHECKS PASSED (47)"
+      ]
+    },
+    {
+      "name": "room_return_visibility_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0"
+      ]
+    }
+  ],
+  "paired_placements": 90,
+  "shared_chassis": 38,
+  "collision_snapshot": {
+    "identical": true,
+    "count": 65
+  },
+  "capture_pairs": 21,
+  "baseline": "Current-task before/game snapshot, including all Nov29 changes",
+  "known_issue": "Previously recorded pressure-bridge hit-stop resume jitter is not claimed fixed; no hit-stop logic changed in this task."
+}

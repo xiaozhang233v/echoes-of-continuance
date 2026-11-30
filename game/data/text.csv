@@ -185,3 +185,5 @@ R7_DISTRIBUTOR_NEEDS_PIN,Distributor · bridge — insert the pin before switchi
 R7_DISTRIBUTOR_TO_BRIDGE,Distributor · gate — switch to bridge
 R7_PIN_INSERT,Load pin · bridge raised — insert
 R7_PIN_WAIT,Load pin · waiting for the bridge to rise
+R7_LANDING_SWITCH,Operate this world's selector and pin here
+R7_EXIT_SWITCH,This world's gate opens only after its own load pin is locked

@@ -142,12 +142,16 @@ func test_existing_holders() -> void:
 	for opened in [false, true]:
 		if opened:
 			r6.hatch.open()
+			r6.memory_hatch.open()
 		else:
 			r6.hatch.close()
+			r6.memory_hatch.close()
 		for change in 20:
 			layer(change % 2)
 			pair_art([r6.hatch._closed_art, r6.hatch._open_art], 1 if opened else 0, world.current_layer == 0, "R6 hatch")
 			check(r6.hatch.lid.collision_layer == (0 if opened else 1), "R6 hatch collision matches open state")
+			pair_art([r6.memory_hatch._closed_art,r6.memory_hatch._open_art],1 if opened else 0,world.current_layer==1,"R6 Memory hatch")
+			check(r6.memory_hatch.lid.collision_layer==(0 if opened else 2),"R6 Memory hatch collision matches its own lid")
 			check(not r1.pod_closed.is_visible_in_tree() and r1.pod_open.is_visible_in_tree(), "R1 open pod survives layer changes")
 			check(r3.bench.is_visible_in_tree() and not r3.bench_empty.is_visible_in_tree(), "R3 occupied bench survives layer changes")
 			check(r7.gate_art.is_visible_in_tree() == (world.current_layer == 0), "R7 gate art follows only its layer")

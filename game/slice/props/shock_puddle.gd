@@ -1,6 +1,6 @@
 class_name ShockPuddle
 extends Node2D
-## Electrified water (level doc C2). A hound pushed or knocked into it is
+## Electrified floor fissure (legacy class/API name retained). A hound pushed into it is
 ## shocked: a 1.5 s stun with its weak point open (the push's reward).
 ## Elias standing in it is shocked too, for low damage. Present only; the
 ## Memory floor here is dry. Live only while [member powered].
@@ -84,7 +84,21 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	# The room's kit decal defines the water extent; amber arcs mark live danger.
+	# Compressed branching damage lies on the road plane; no watery highlight.
+	var crack:=PackedVector2Array()
+	var fissure_rng:=RandomNumberGenerator.new()
+	fissure_rng.seed=9412
+	for i in 24:
+		crack.append(Vector2(clampf(width*i/23.0+fissure_rng.randf_range(-3,3),0,width),-10+fissure_rng.randf_range(-4,4)))
+	for i in crack.size()-1:
+		draw_line(crack[i],crack[i+1],Color("182320"),fissure_rng.randf_range(1,2.6),true)
+		if i%4==1: draw_line(crack[i]+Vector2(0,1),crack[i+1]+Vector2(0,1),Color(0.42,0.43,0.35,0.3),1,true)
+		if fissure_rng.randf()>0.66:
+			var p:=crack[i]
+			var side:=1.0 if i%2==0 else -1.0
+			var elbow:=p+Vector2(fissure_rng.randf_range(2,7),side*3)
+			draw_polyline(PackedVector2Array([p,elbow,elbow+Vector2(-2,side*3),elbow+Vector2(4,side*6)]),Color("1c2823"),1,true)
+	# Existing electrical feedback and stun rules still mark a live service fault.
 	if powered and _arc_life > 0.0:
 		for arc in _arcs:
 			draw_polyline(arc, Color(0.91, 0.64, 0.23, 0.45), 6.0)

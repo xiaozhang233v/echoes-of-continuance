@@ -44,7 +44,7 @@ func run() -> void:
 			if node.material.shader == EnvironmentSurface.SURFACE and int(node.material.get_shader_parameter("opening_count")) > 0:
 				windows += 1
 	check(foundations > 30, "foundation variation covers the full slice, not only the sample room")
-	check(volumes >= 4, "real obstacles have dimensional edge cues")
+	check(volumes == 0, "authored props and stair ramps never acquire collision-bounds frames")
 	check(windows > 30, "both layers contain real window apertures")
 	var unique := {}
 	for x in 24:

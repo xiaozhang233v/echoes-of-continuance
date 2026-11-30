@@ -129,6 +129,7 @@ func _ready() -> void:
 	fx.z_index = 20
 	fx.hit_stop_enabled = not testing
 	fx.reduced_flash = reduced_flash
+	fx.layer_provider = func() -> int: return current_layer
 	fx.hit_stop_changed.connect(_set_gameplay_frozen)
 	add_child(fx)
 	refusal = RefusalOutline.new()
@@ -485,6 +486,13 @@ func _bodies_at_destination(mask: int, offset := Vector2.ZERO) -> Array[Object]:
 	query.exclude = [player.get_rid()]
 	query.margin = 0.0
 	for hit in get_world_2d().direct_space_state.intersect_shape(query, 8):
+		if hit.collider is Node and hit.collider.has_meta("one_way_stair"):
+			var span: Vector2=hit.collider.get_meta("stair_span")
+			var heights: Vector2=hit.collider.get_meta("stair_heights")
+			var ratio := clampf((player.global_position.x+offset.x-span.x)/(span.y-span.x),0,1)
+			var stair_y := lerpf(heights.x,heights.y,ratio)
+			if player.hurt_rect().end.y+offset.y>stair_y+5:
+				continue
 		found.append(hit.collider)
 	return found
 
@@ -503,6 +511,11 @@ func chase_span(_at: Vector2) -> Vector2:
 ## Shows the active layer's art and lights, sets its ambient.
 func apply_layer() -> void:
 	ambient.color = present_ambient if current_layer == 0 else memory_ambient
+	if is_instance_valid(fx):
+		if fx.visible_layer != current_layer and is_instance_valid(camera):
+			camera.trauma = 0.0
+			camera.offset = Vector2.ZERO
+		fx.show_layer(current_layer)
 	for node in get_tree().get_nodes_in_group(&"present_only"):
 		if is_ancestor_of(node): node.visible = current_layer == 0
 	for node in get_tree().get_nodes_in_group(&"memory_only"):
@@ -761,8 +774,11 @@ func strike_contact(hurt: Rect2) -> Vector2:
 
 ## Ray between two points on [param layer]; true when no solid is in the way.
 ## A Scout's smoke canister at [param at] (blocks sight for [param seconds]).
-func add_smoke(at: Vector2, radius: float, seconds: float) -> SmokeCloud:
+func add_smoke(at: Vector2, radius: float, seconds: float, source_layer := -1) -> SmokeCloud:
 	var cloud := SmokeCloud.new()
+	cloud.layer_id = current_layer if source_layer < 0 else source_layer
+	cloud.add_to_group(&"present_only" if cloud.layer_id == 0 else &"memory_only")
+	cloud.visible = cloud.layer_id == current_layer
 	cloud.position = at
 	cloud.radius = radius
 	cloud.seconds = seconds
@@ -780,6 +796,8 @@ func add_arc_field(at: Vector2, radius: float, seconds: float, damage: int, para
 	field.damage = damage
 	field.paralyse = paralyse
 	field.layer_id = layer
+	field.add_to_group(&"present_only" if layer == 0 else &"memory_only")
+	field.visible = layer == current_layer
 	add_child(field)
 	return field
 
@@ -787,7 +805,7 @@ func add_arc_field(at: Vector2, radius: float, seconds: float, damage: int, para
 ## Enemy bodies (a Bulwark is solid) never block sight; smoke does.
 func has_clear_line(from: Vector2, to: Vector2, layer: int) -> bool:
 	for cloud in get_children():
-		if cloud is SmokeCloud and cloud.blocks(from, to):
+		if cloud is SmokeCloud and cloud.layer_id == layer and cloud.blocks(from, to):
 			return false
 	var ray := PhysicsRayQueryParameters2D.create(from, to, 1 << layer)
 	var ignored: Array[RID] = [player.get_rid()]
@@ -800,6 +818,7 @@ func has_clear_line(from: Vector2, to: Vector2, layer: int) -> bool:
 
 ## Melee tell slot (GDD C1 rule 10): one attacker at a time.
 func claim_melee_slot(enemy: Node) -> bool:
+	_validate_melee_slot()
 	if melee_slot == null or not is_instance_valid(melee_slot) or melee_slot == enemy:
 		melee_slot = enemy
 		return true
@@ -813,10 +832,20 @@ func release_melee_slot(enemy: Node) -> void:
 
 ## True when no enemy holds the melee slot (a waiting hound closes in).
 func melee_slot_free() -> bool:
+	_validate_melee_slot()
 	return melee_slot == null or not is_instance_valid(melee_slot)
 
 
-func shake(amount: float) -> void:
+func _validate_melee_slot() -> void:
+	if not is_instance_valid(melee_slot):
+		melee_slot=null
+	elif melee_slot.has_method("action_state") and (melee_slot.get("layer_id")!=current_layer or not melee_slot.action_state() in [&"tell",&"attack",&"bash",&"pin"]):
+		melee_slot=null
+
+
+func shake(amount: float, source_layer := -1) -> void:
+	if source_layer >= 0 and source_layer != current_layer:
+		return
 	if is_instance_valid(camera) and not reduced_motion:
 		camera.add_trauma(amount)
 
@@ -843,18 +872,21 @@ func hound_exploded(source: Node, at: Vector2, radius: float, damage: int) -> vo
 		sprite.setup(effect)
 		sprite.position = at
 		sprite.z_index = 15
+		sprite.add_to_group(&"present_only" if source.layer_id == 0 else &"memory_only")
 		add_child(sprite)
-	fx.flash_light(at + Vector2(0, -20), Color("e8a23a"), 2.4, 0.45, 1.1)
-	fx.sparks(at + Vector2(0, -10), Vector2.UP, 1.8)
-	fx.debris(at + Vector2(0, -10), Vector2.UP, 1.6)
-	fx.hit_stop(4)
-	shake(explosion_trauma)
+		sprite.visible = source.layer_id == current_layer
+	fx.in_layer(source.layer_id,func() -> void:
+		fx.flash_light(at + Vector2(0, -20), Color("e8a23a"), 2.4, 0.45, 1.1)
+		fx.sparks(at + Vector2(0, -10), Vector2.UP, 1.8)
+		fx.debris(at + Vector2(0, -10), Vector2.UP, 1.6))
 	if source.layer_id != current_layer:
 		return
+	fx.hit_stop(4)
+	shake(explosion_trauma)
 	if player.hurt_rect().grow(radius).has_point(at):
 		player.knockdown(damage, at)
 	for enemy in enemies:
-		if enemy != source and is_instance_valid(enemy) and enemy.is_hittable() and enemy.hurtbox().grow(radius).has_point(at):
+		if enemy != source and is_instance_valid(enemy) and enemy.layer_id == source.layer_id and enemy.is_hittable() and enemy.hurtbox().grow(radius).has_point(at):
 			enemy.take_hit(damage, at)
 
 

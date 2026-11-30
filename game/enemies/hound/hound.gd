@@ -100,6 +100,7 @@ var last_known_x := 0.0
 ## Room x range (unshrunk), resolved on the first physics step.
 var room_span := Vector2.ZERO
 var _search_arrived := false
+var _step_hop_left := 0.0
 var _prowl_center := 0.0
 var _prowl_dir := 1
 ## Rising from dormant: it stands guard after, it does not hunt yet.
@@ -158,6 +159,7 @@ func _physics_process(delta: float) -> void:
 	if manifest == null or world == null or state == State.GONE:
 		return
 	state_time += delta
+	_step_hop_left=maxf(0,_step_hop_left-delta)
 	visible = world.current_layer == layer_id
 	var player: EchoPlayer = world.player
 	if room_span == Vector2.ZERO:
@@ -175,7 +177,7 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.GUARD:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
-			if reach and _can_see(player, scaled(detect_range)):
+			if reach and (_can_see(player, scaled(detect_range)) or EnemyBody.pack_alerted(self)):
 				_set_state(State.CHASE)
 		State.CHASE:
 			if not reach:
@@ -183,7 +185,13 @@ func _physics_process(delta: float) -> void:
 			else:
 				_face(player.global_position.x)
 				var gap := absf(player.global_position.x - global_position.x)
-				if gap <= scaled(pounce_range) and is_on_floor():
+				if _step_hop_left>0:
+					velocity.x=facing*scaled(run_speed)
+				elif _begin_pack_vault():
+					pass
+				elif _begin_step_hop():
+					pass
+				elif gap <= scaled(pounce_range) and is_on_floor():
 					if world.claim_melee_slot(self):
 						holding_slot = true
 						_start_tell(player)
@@ -221,6 +229,8 @@ func _physics_process(delta: float) -> void:
 			else:
 				_prowl()
 		State.ATTACK:
+			if airborne_attack and state_time>1.8:
+				_land_whiff()
 			if airborne_attack:
 				_try_pin(player)
 				if state == State.ATTACK and is_on_floor() and velocity.y >= 0 and state_time > 0.05:
@@ -263,6 +273,8 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		EnemyBody.after_move(self, player, hurtbox())
 		EnemyBody.keep_in(self, _span())
+		if state in [State.CHASE,State.SEARCH,State.WAIT]:
+			visual.play(&"run" if absf(get_real_velocity().x)>5 else &"idle")
 	_update_tell_light()
 	visual.facing = facing
 	visual.step()
@@ -291,6 +303,26 @@ func _span() -> Vector2:
 
 func _queued(direction: int) -> bool:
 	return EnemyBody.enemy_ahead(self, direction, queue_gap)
+
+
+func _begin_step_hop() -> bool:
+	if not is_on_floor() or not EnemyBody.wall_ahead(self,facing) or _queued(facing): return false
+	var rise := EnemyBody.step_height(self,facing)
+	if rise<=0: return false
+	velocity=Vector2(facing*scaled(run_speed),-sqrt(2*gravity*size_scale*(rise+22)))
+	_step_hop_left=0.7
+	return true
+
+
+func _begin_pack_vault() -> bool:
+	if not is_on_floor(): return false
+	var gunner := EnemyBody.stationary_gunner_ahead(self,facing)
+	if gunner==null: return false
+	var rise: float=maxf(120,gunner.body_size.y+55)
+	if test_move(global_transform,Vector2(0,-rise)): return false
+	velocity=Vector2(facing*scaled(run_speed),-sqrt(2*gravity*size_scale*rise))
+	_step_hop_left=0.9
+	return true
 
 
 ## Elias left its reach: the attack in progress is void, it goes searching
@@ -333,7 +365,8 @@ func _face(x: float) -> void:
 func _floor_ahead(direction: int = 0) -> bool:
 	var dir := direction if direction != 0 else facing
 	var origin := global_position + Vector2(dir * body_size.x * 0.6, body_size.y * 0.3)
-	var ray := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0, body_size.y), 1 << layer_id)
+	var drop := 140.0 if state in [State.CHASE,State.WAIT] and _target_valid(world.player) and world.player.hurt_rect().end.y>global_position.y+body_size.y/2+16 else 0.0
+	var ray := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0, body_size.y+drop), 1 << layer_id)
 	ray.exclude = [get_rid()]
 	return not get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
@@ -348,7 +381,8 @@ func _start_tell(player: EchoPlayer) -> void:
 
 
 func _set_state(next: State) -> void:
-	if next in [State.GUARD, State.RECOVER, State.WHIFF, State.PIN, State.HURT, State.STAGGER, State.DEAD, State.GONE, State.SHOCKED, State.DORMANT, State.SEARCH] and holding_slot:
+	if next in [State.HURT,State.STAGGER,State.DEAD,State.GONE,State.SHOCKED]: _step_hop_left=0
+	if next not in [State.TELL,State.ATTACK] and holding_slot:
 		holding_slot = false
 		world.release_melee_slot(self)
 	var unpinning := state == State.PIN and next != State.PIN

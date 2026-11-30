@@ -214,15 +214,15 @@ func test_r6() -> void:
 	var room = world.rooms[&"r6"]
 	world.current_room = &"r6"
 	layer(0)
-	var covers: Array[Rect2] = []
-	for art in art_named("decal_puddle_long"):
-		if art.is_visible_in_tree(): covers.append(art_rect(art))
-	check(union_covers(Rect2(room.PUDDLE.x, room.ground, room.PUDDLE.y - room.PUDDLE.x, 1), covers), "R6 puddle art covers PUDDLE across its full width")
+	check(art_named("decal_puddle_long").is_empty() and room.puddle.width==room.PUDDLE.y-room.PUDDLE.x, "R6 floor fissure replaces the water decal without changing the electrical fault span")
 	var bulwark: BulwarkHound = room.bulwark
-	world.player.position = Vector2(room.C3_X + 70, room.ground - 60)
+	world.player.position = Vector2(room.C3_X - 70, room.ground - 60)
 	world.cleared_encounters.erase(&"c2")
 	room._physics_process(0.0)
-	check(has_property(bulwark, &"dormant") and bool(bulwark.get("dormant")) and not bulwark.is_hittable(), "R6 Bulwark cannot fight while C2 Gun encounter is uncleared")
+	check(bulwark.dormant, "R6 Bulwark waits while player remains in the earlier encounter")
+	world.player.position.x = room.C3_X + 70
+	room._physics_process(0.0)
+	check(not bulwark.dormant and bulwark.is_hittable(), "R6 entering defender corridor wakes it even with surviving C2 enemies")
 	world.cleared_encounters[&"c2"] = true
 	room._physics_process(0.0)
 	check(has_property(bulwark, &"dormant") and not bool(bulwark.get("dormant")) and bulwark.is_hittable(), "R6 clearing C2 releases the Bulwark encounter")

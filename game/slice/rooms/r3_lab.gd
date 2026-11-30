@@ -33,6 +33,8 @@ func build() -> void:
 	world.add_solid(Rect2(EXIT_X, ceiling - 60, x1 - EXIT_X, corridor_ceiling - ceiling + 60), 3)
 	b.dark_fill(Rect2(EXIT_X, ceiling - 400, x1 - EXIT_X, corridor_ceiling - ceiling + 400), SliceBuilder.PRESENT, -10)
 	b.dark_fill(Rect2(EXIT_X, ceiling - 400, x1 - EXIT_X, corridor_ceiling - ceiling + 400), SliceBuilder.MEMORY, -10)
+	for group in [SliceBuilder.PRESENT,SliceBuilder.MEMORY]:
+		b.roof_fill(Rect2(EXIT_X,ceiling - 400,x1 - EXIT_X,corridor_ceiling - ceiling + 348),group)
 	# Above the low corridor: the upper storey's wall band, not a black void.
 	b.tile_x("wall_upper_band_b.png", EXIT_X, x1, corridor_ceiling - 252.0, SliceBuilder.BOTH, -9, Color(0.7, 0.68, 0.66))
 	# Both ends of the low corridor are steps in the ceiling: pillars up to that band.
@@ -74,6 +76,12 @@ func build() -> void:
 	# Corridor packed with slabs in the Present: the refused-switch zone.
 	b.piece("collapse_block_a.png", Vector2(SLAB_X, ground), "bl", SliceBuilder.PRESENT, 3)
 	world.add_solid(Rect2(SLAB_X, corridor_ceiling, CLEAR_X - SLAB_X, SliceLayout.CORRIDOR_HEIGHT), 1)
+	# A fixed work light and a physical warning make the blocked lower route
+	# deliberate. The upper band remains a sealed service space, not a platform.
+	var work_lamp := b.lamp(Vector2(DOORWAY_X - 70,corridor_ceiling + 62),SliceBuilder.PRESENT,true)
+	work_lamp.flicker.rhythm = []
+	b.lamp(Vector2(DOORWAY_X - 70,corridor_ceiling + 62),SliceBuilder.MEMORY,false)
+	b.sign(tr("COLLAPSE_SIGN"),Vector2(DOORWAY_X - 115,ground - 174),SliceBuilder.PRESENT,10)
 	b.memory_barrier(Rect2(SHUTTER_X, corridor_ceiling, 30, SliceLayout.CORRIDOR_HEIGHT), "SHUTTER CLOSED")
 	b.sign("EXIT  →", Vector2(EXIT_X - 90, ground - 250), SliceBuilder.MEMORY, 14)
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r3_entry", Vector2(x0 + 140, ground - 60)), 3, true)

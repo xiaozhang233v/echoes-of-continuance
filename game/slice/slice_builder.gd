@@ -17,6 +17,17 @@ const FALLBACK_MEMORY_BAY := "wall_bay_plain_a.png"
 const BAY_SINK := 4
 ## Kit columns stacked on each other lap by this much (kit readme: upper rows lap 8 px).
 const COLUMN_LAP := 8.0
+## Identical fixed chassis in both worlds; weathering is a material change.
+## This also fixes art whose pillars differ inside equal-size canvases.
+const REGISTERED_SHAPES := [
+	"gantry_frame_a.png","gantry_frame_b.png","landmark_column_a.png","landmark_column_b.png",
+	"prop_lockers_a.png","prop_lockers_b.png","prop_cabinet_a.png","prop_cabinet_b.png",
+	"prop_cart_a.png","prop_cart_b.png","prop_gurney_a.png","prop_gurney_b.png",
+	"prop_console_a.png","prop_console_b.png","prop_terminal_wall_a.png","prop_terminal_wall_b.png",
+	"prop_pipe_vertical_a.png","prop_pipe_vertical_b.png","prop_pipe_horizontal_a.png","prop_pipe_horizontal_b.png",
+	"prop_power_panel_a.png","prop_power_panel_b.png","prop_vent_a.png",
+	"tower_floor_a.png","tower_winch_a.png","tower_pin_a.png",
+]
 
 var world: SliceWorld
 ## Bay rows by "group|ground|x" of their right end: a row starting there needs no joint of its own.
@@ -69,7 +80,12 @@ func _anchor_offset(size: Vector2, anchor: String) -> Vector2:
 func _one(file: String, at: Vector2, anchor: String, group: StringName, z: int, flip: bool, tint: Color, parent: Node = null) -> Node2D:
 	var node: Node2D
 	var size := Vector2(16, 16)
-	if KitCatalog.flickers(file):
+	if "prop_junction_broken_a.png" in file:
+		var cabinet := JunctionCabinet.new()
+		cabinet.memory=file.begins_with("env_outerlab_mem_")
+		size=cabinet.size()
+		node=cabinet
+	elif KitCatalog.flickers(file):
 		var lit := FlickerSprite.new()
 		lit.setup(file, flip)
 		lit.phase = int(absf(at.x * 7.0 + at.y * 3.0)) % 997
@@ -78,15 +94,36 @@ func _one(file: String, at: Vector2, anchor: String, group: StringName, z: int, 
 	else:
 		var sprite := Sprite2D.new()
 		sprite.texture = KitCatalog.texture(file)
+		var short := file.trim_prefix("env_outerlab_pre_").trim_prefix("env_outerlab_mem_")
+		if short in REGISTERED_SHAPES:
+			sprite.texture = KitCatalog.texture(KitCatalog.file(short,&"memory"))
+			var registered := ShaderMaterial.new()
+			registered.shader = preload("res://core/shaders/registered_prop.gdshader")
+			registered.set_shader_parameter("ruined",file.begins_with("env_outerlab_pre_"))
+			if short=="prop_vent_a.png": registered.set_shader_parameter("service_wear",0.70)
+			sprite.material = registered
+			sprite.set_meta("registered_shape",short)
 		sprite.centered = false
 		sprite.flip_h = flip
-		sprite.material = EnvironmentSurface.material_for(file)
+		if sprite.material == null: sprite.material = EnvironmentSurface.material_for(file)
 		if sprite.texture: size = sprite.texture.get_size()
 		node = sprite
 	node.modulate = tint
 	if z <= -2 and ("prop_cabinet" in file or "prop_gurney" in file or "prop_stool" in file or "prop_cart" in file or "prop_lockers" in file):
-		node.self_modulate = Color(0.75, 0.78, 0.80, 1)
+		node.self_modulate = Color(0.64, 0.68, 0.71, 1)
 	node.position = (at + _anchor_offset(size, anchor)).round()
+	# Keep the centre of each placement cell fixed even when a twin's
+	# transparent canvas is wider. Broken/standing variants retain their art.
+	if file.begins_with("env_outerlab_mem_") and anchor in ["bl","tl"]:
+		var present_file := file.replace("env_outerlab_mem_","env_outerlab_pre_")
+		var reference := KitCatalog.texture(present_file)
+		if reference and not node.has_meta("registered_shape"):
+			node.position.x += roundf((reference.get_width()-size.x)/2.0)
+	node.set_meta("placement_anchor",at)
+	node.set_meta("placement_mode",anchor)
+	node.set_meta("authored_kit_file",file)
+	if z <= -2 and ("prop_cabinet" in file or "prop_gurney" in file or "prop_cart" in file or "prop_lockers" in file):
+		node.position.y -= 7
 	_grouped(node, group, z, parent)
 	return node
 
@@ -100,7 +137,8 @@ func piece(short: String, at: Vector2, anchor := "bl", group := PRESENT, z := -4
 	var holder := Node2D.new()
 	holder.z_index = z
 	if z <= -2 and ("prop_cabinet" in short or "prop_gurney" in short or "prop_stool" in short or "prop_cart" in short or "prop_lockers" in short):
-		holder.modulate = Color(0.75, 0.78, 0.80, 1)
+		holder.modulate = Color(0.64, 0.68, 0.71, 1)
+		holder.position.y = -7
 	world.add_child(holder)
 	var present := KitCatalog.file(short, &"present")
 	var twin := KitCatalog.twin(present)
@@ -126,6 +164,34 @@ func power_line(points: PackedVector2Array, layer_group := PRESENT, z := 0) -> P
 	line.points = points
 	_grouped(line, layer_group, z)
 	return line
+
+
+func indicator(at: Vector2, group: StringName) -> FacilityIndicator:
+	var lamp := FacilityIndicator.new()
+	lamp.position = at.round()
+	_grouped(lamp, group, 2)
+	return lamp
+
+
+func recess(rect: Rect2, group := PRESENT) -> void:
+	if group == BOTH:
+		recess(rect,PRESENT)
+		recess(rect,MEMORY)
+		return
+	var shaft := ShaftRecess.new()
+	shaft.position = rect.position
+	shaft.size = rect.size
+	shaft.memory = group == MEMORY
+	_grouped(shaft,group,-8)
+
+
+func roof_fill(rect: Rect2, group: StringName) -> void:
+	var roof := RoofStructure.new()
+	roof.position = rect.position
+	roof.origin = rect.position
+	roof.size = rect.size
+	roof.memory = group == MEMORY
+	_grouped(roof, group, -10)
 
 
 ## Tiles start at the texture column of their world x, so runs that meet
@@ -223,8 +289,8 @@ func _strip(x0: float, x1: float, ground: float, files: Array, group: StringName
 ## Ceiling slab: art in both layers, solid in both.
 func ceiling(x0: float, x1: float, y: float) -> void:
 	tile_x("ceiling_slab_a.png", x0, x1, y - 52.0, BOTH, -3)
-	dark_fill(Rect2(x0, y - 400.0, x1 - x0, 348.0), PRESENT, -10)
-	dark_fill(Rect2(x0, y - 400.0, x1 - x0, 348.0), MEMORY, -10)
+	roof_fill(Rect2(x0, y - 400.0, x1 - x0, 348.0), PRESENT)
+	roof_fill(Rect2(x0, y - 400.0, x1 - x0, 348.0), MEMORY)
 	world.add_solid(Rect2(x0, y - 60.0, x1 - x0, 60.0), 3)
 
 
@@ -234,8 +300,10 @@ func floor_run(x0: float, x1: float, ground: float, bits := 3, depth := 240.0) -
 	var lip := _height("floor_slab_a.png", 72.0)
 	for layer in [[1, PRESENT], [2, MEMORY]]:
 		if bits & layer[0]:
-			tile_x("floor_slab_a.png", x0, x1, ground, layer[1], -2)
-			tile_rect("floor_fill_a.png", Rect2(x0, ground + lip, x1 - x0, depth - lip), layer[1], -2)
+			var slab := tile_x("floor_slab_a.png", x0, x1, ground, layer[1], -2)
+			var fill := tile_rect("floor_fill_a.png", Rect2(x0, ground + lip, x1 - x0, depth - lip), layer[1], -2)
+			slab.set_meta("walkable_surface_y", ground)
+			fill.set_meta("walkable_surface_y", ground)
 	world.add_solid(Rect2(x0, ground, x1 - x0, depth), bits)
 
 

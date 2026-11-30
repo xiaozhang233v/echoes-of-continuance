@@ -26,11 +26,11 @@ enum State { GUARD, ADVANCE, TURN, TELL, BASH, RECOVER, STAGGER, DEAD, FALLING, 
 @export var reference_art_height := 89.0
 @export var layer_id := 0
 @export var encounter: StringName = &""
-## R6 holds C3 until the earlier encounter has cleared.
+## R6 wakes this defender on corridor arrival, even if earlier enemies live.
 @export var dormant := false
 @export var detect_range := 900.0
 @export var walk_speed := 55.0
-## It holds its stretch of corridor: never walks further than this from home.
+## Optional home radius. Zero follows targets throughout the authored room span.
 @export var leash := 360.0
 ## Seconds of the turn clip's brace: Elias stepping back in front during it
 ## cancels the turn. The rest of the clip is the slow swing.
@@ -164,7 +164,7 @@ func _physics_process(delta: float) -> void:
 				_set_state(State.ADVANCE)
 		State.ADVANCE:
 			velocity.x = facing * scaled(walk_speed)
-			if absf(global_position.x + facing * 4.0 - home.x) > scaled(leash):
+			if leash>0 and absf(global_position.x + facing * 4.0 - home.x) > scaled(leash):
 				velocity.x = 0
 			if not target_ok:
 				_set_state(State.SEARCH)
@@ -176,7 +176,7 @@ func _physics_process(delta: float) -> void:
 		State.SEARCH:
 			# Walks its stretch to where Elias vanished and stands there.
 			velocity.x = facing * scaled(walk_speed) if absf(offset_x) > search_arrive else 0.0
-			if absf(global_position.x + facing * 4.0 - home.x) > scaled(leash):
+			if leash>0 and absf(global_position.x + facing * 4.0 - home.x) > scaled(leash):
 				velocity.x = 0
 			if target_ok:
 				_set_state(State.ADVANCE)
@@ -192,7 +192,7 @@ func _physics_process(delta: float) -> void:
 			if not target_ok:
 				_set_state(State.SEARCH)
 		State.BASH:
-			velocity.x = facing * scaled(bash_speed) if absf(global_position.x - home.x) < scaled(leash) else 0.0
+			velocity.x = facing * scaled(bash_speed) if leash<=0 or absf(global_position.x - home.x) < scaled(leash) else 0.0
 			# Once the shield connects it digs in instead of ploughing through
 			# the knocked-down Elias.
 			if _bash_hit:
@@ -238,7 +238,7 @@ func _physics_process(delta: float) -> void:
 		collision_layer = 0
 		trapped.emit()
 	if state in [State.ADVANCE, State.SEARCH]:
-		visual.play(&"walk" if absf(velocity.x) > 1.0 else &"idle")
+		visual.play(&"walk" if absf(get_real_velocity().x) > 1.0 else &"idle")
 	_update_lights()
 	visual.facing = facing
 	visual.step()

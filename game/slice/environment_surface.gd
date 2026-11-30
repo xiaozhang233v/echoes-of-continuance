@@ -63,6 +63,10 @@ static func dress_solids(world: Node) -> void:
 	for body in world.get_children():
 		if not body is StaticBody2D or not body.has_meta("rect"):
 			continue
+		# Bounding rectangles are not silhouettes (especially stair ramps).
+		# Only explicitly authored solids may request this decorative treatment.
+		if not body.get_meta("needs_volume",false):
+			continue
 		if body.has_meta("natural_prop_depth"):
 			continue
 		var rect: Rect2 = body.get_meta("rect")
@@ -88,6 +92,27 @@ static func dress_solids(world: Node) -> void:
 			volume.add_to_group(spec[1])
 			volume.set_meta("collision_rect", rect)
 			world.add_child(volume)
+
+
+static func break_floor_edge(world: Node, at_x: float, ground: float, left_bank: bool) -> void:
+	for node in world.find_children("*", "", true, false):
+		if not node is FoundationFace:
+			continue
+		var face := node as FoundationFace
+		var sprite := face.get_parent() as Sprite2D
+		if not sprite or not sprite.is_in_group(&"present_only") or not sprite.has_meta("walkable_surface_y"):
+			continue
+		if not is_equal_approx(sprite.get_meta("walkable_surface_y"), ground):
+			continue
+		var edge: float = face.area.end.x if left_bank else face.area.position.x
+		if is_equal_approx(edge, at_x):
+			face.break_edge(not left_bank, ground)
+	var damage := FracturedEdge.new()
+	damage.position = Vector2(at_x,ground)
+	damage.left_bank = left_bank
+	damage.z_index = -1
+	damage.add_to_group(&"present_only")
+	world.add_child(damage)
 
 
 ## Bespoke props use the original alpha silhouette for shading and shadows.

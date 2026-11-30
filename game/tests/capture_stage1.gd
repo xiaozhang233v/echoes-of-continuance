@@ -84,12 +84,11 @@ func map_gap_states() -> void:
 	for layer in 2:
 		await shoot("r4-fault-%s" % layer_name(layer), fault_frame.get_center(), layer)
 	var r7: Node = world.rooms[&"r7"]
-	r7.engineer.set_physics_process(false)
 	var bridge_frame := Rect2(r7.DISTRIBUTOR - 140.0, r7.GATE.position.y - 60.0, r7.GATE.end.x - r7.DISTRIBUTOR + 220.0, r7.F1 + 180.0 - r7.GATE.position.y)
 	world.camera.zoom = Vector2.ONE * minf(1.0, minf(VIEW.x / bridge_frame.size.x, VIEW.y / bridge_frame.size.y))
 	await shoot("r7-bridge-present-lowered", bridge_frame.get_center(), 0)
 	# Raise through the room's real controls and moving-platform physics.
-	for id: StringName in [&"valve_a", &"valve_b", &"pump", &"distributor"]:
+	for id: StringName in [&"power", &"distributor"]:
 		r7._operate(null, id)
 	await physics(ceili((r7.F1 - r7.F2) / r7.BRIDGE_SPEED * Engine.physics_ticks_per_second) + 3)
 	assert(is_equal_approx(r7.bridge.position.y, r7.F2), "R7 bridge did not reach its upper stop")

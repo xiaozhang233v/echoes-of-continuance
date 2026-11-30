@@ -93,8 +93,9 @@ func build() -> void:
 	for bed_x in [440.0, 900.0, 1430.0]:
 		b.piece("prop_gurney_a.png", Vector2(bed_x, ground), "bl", SliceBuilder.BOTH, -2)
 		b.piece("girder_beam_a.png", Vector2(bed_x - 24, ceiling + 128), "bl", SliceBuilder.BOTH, -3)
-		b.piece("prop_terminal_wall_a.png", Vector2(bed_x + 36, ground - 130), "bl", SliceBuilder.PRESENT, -2, false, Color(1.0, 0.8, 0.68))
-		b.piece("prop_terminal_wall_a.png", Vector2(bed_x + 36, ground - 130), "bl", SliceBuilder.MEMORY, -2)
+	# Keep only the middle wall monitor in both eras.
+	b.piece("prop_terminal_wall_a.png", Vector2(936, ground - 130), "bl", SliceBuilder.PRESENT, -2, false, Color(1.0, 0.8, 0.68))
+	b.piece("prop_terminal_wall_a.png", Vector2(936, ground - 130), "bl", SliceBuilder.MEMORY, -2)
 	b.piece("prop_stool_a.png", Vector2(1040, ground), "bl", SliceBuilder.BOTH, -2)
 	b.piece("prop_cart_a.png", Vector2(1560, ground), "bl", SliceBuilder.BOTH, -2)
 	b.piece("prop_weeds_a.png", Vector2(1320, ground), "bl", SliceBuilder.PRESENT, -1)
