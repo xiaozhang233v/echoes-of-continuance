@@ -1,5 +1,6 @@
 shader_type canvas_item;
 #include "res://core/shaders/city_lights.gdshaderinc"
+#include "res://core/shaders/fractured_floor.gdshaderinc"
 
 uniform float contrast = 1.16;
 uniform bool hide_surface = false;
@@ -12,9 +13,11 @@ uniform sampler2D distant_city : filter_nearest, repeat_disable;
 uniform sampler2D near_city : filter_nearest, repeat_disable;
 uniform vec2 camera_centre = vec2(640.0, 360.0);
 varying vec4 item_color;
+varying vec2 world_pixel;
 
 void vertex() {
 	item_color = COLOR;
+	world_pixel = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
 vec4 city_sample(sampler2D image, vec2 pixel) {
@@ -50,6 +53,10 @@ void fragment() {
 	if (hide_surface && pixel.y >= keep_top) {
 		art.a = 0.0;
 	}
+	if (hide_surface && keep_top > 0.0 && fractured_floor_paving_removed(world_pixel)) {
+		// Remove the straight original pavement rim over the bare shoulder.
+		art.a = 0.0;
+	}
 	if (fill_holes && art.a < 0.02 && pixel.x > 16.0 && pixel.y > 12.0 && pixel.x < 1.0 / TEXTURE_PIXEL_SIZE.x - 16.0 && pixel.y < 1.0 / TEXTURE_PIXEL_SIZE.y - 12.0) {
 		art = vec4(exterior(screen), 1.0);
 	}
@@ -73,4 +80,7 @@ void fragment() {
 		}
 	}
 	COLOR = art * item_color;
+	if (fractured_floor_cut(world_pixel)) {
+		COLOR.a = 0.0;
+	}
 }

@@ -150,6 +150,8 @@ func _physics_process(delta: float) -> void:
 	if room_span == Vector2.ZERO:
 		room_span = EnemyBody.room(world, home, chase_span)
 	EnemyBody.sync_mask(self, layer_id, world.current_layer == layer_id)
+	var crowd_speed:=EnemyBody.separation_speed(self,delta)
+	if not is_nan(crowd_speed) and state in [State.TELL,State.BASH]: _set_state(State.ADVANCE)
 	# Elias in its layer and room; otherwise it seeks where he was last.
 	var target_ok: bool = is_instance_valid(player) and player.health > 0 and world.current_layer == layer_id and player.global_position.x >= room_span.x and player.global_position.x <= room_span.y
 	if target_ok:
@@ -170,7 +172,7 @@ func _physics_process(delta: float) -> void:
 				_set_state(State.SEARCH)
 			elif behind:
 				_start_turn()
-			elif absf(offset_x) <= scaled(bash_range) and world.claim_melee_slot(self):
+			elif absf(offset_x) <= scaled(bash_range) and not EnemyBody.enemy_between(self,player) and world.claim_melee_slot(self):
 				holding_slot = true
 				_set_state(State.TELL)
 		State.SEARCH:
@@ -226,8 +228,12 @@ func _physics_process(delta: float) -> void:
 			if state_time >= fall_seconds:
 				_explode()
 	var off := EnemyBody.head_side(self)
-	if off != 0:
+	if not is_nan(crowd_speed):
+		velocity.x=crowd_speed
+	elif off != 0:
 		velocity.x = off * head_slide_speed
+	elif is_on_floor() and state in [State.ADVANCE,State.SEARCH]:
+		velocity.x=EnemyBody.follow_speed(self,velocity.x,delta)
 	velocity.y += gravity * delta
 	move_and_slide()
 	EnemyBody.after_move(self, player, hurtbox())

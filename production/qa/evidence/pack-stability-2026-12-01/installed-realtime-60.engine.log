@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7092 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+PACK STABILITY METRICS {"blocked":{"bad_animation_frames":0,"max_drift":0.0,"max_lift":0.0,"max_simultaneous_airborne":1,"released_both":true},"following":{"head_samples":0,"maximum_speed":55.1367149353027,"minimum_speed":54.7851524353027,"overlap_samples":0,"reverse_samples":0},"recovery":{"bad_floor_samples":0,"max_horizontal_step":6.0,"max_recovery_step":5.3017578125,"overlap_samples_after_settle":0,"remaining_exceptions":0}}
+PACK STABILITY CHECKS PASSED (18), failures=0

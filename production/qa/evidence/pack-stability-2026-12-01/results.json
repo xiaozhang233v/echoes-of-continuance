@@ -1,0 +1,225 @@
+{
+  "baseline_commit": "0a9f4d00da2b4c2d0caebab908936a7a7023318a",
+  "baseline_export": "git archive HEAD game; same current regression script copied into isolated baseline project",
+  "engine": "Godot 4.7.2 / Intel Iris Xe / GL Compatibility",
+  "baseline_sha256": {
+    "game/enemies/bulwark/bulwark.gd": "1377849027504ba9c2bbe7250546a0750a029534aa7db64a76485c9943d49b74",
+    "game/enemies/enemy_body.gd": "d88415e392eeea0bc15a2a4c395e0d126b798edce8952616f80ce02f1cd9db26",
+    "game/enemies/hound/hound.gd": "04b739591310ff94b60ecb25379c5160cd11a804868b4a52a7aa3384a0ebd83d",
+    "game/enemies/variants/hound_variant.gd": "5df48b83bb253a5558bda08e8ccb07f9c103d332317fad15cf437ec95c8549c7",
+    "game/README.md": "f894b1807793562d0df4ab083fc7f6e15fac6c0803bb7c654bd7df1ee989478c"
+  },
+  "current_sha256": {
+    "game/enemies/bulwark/bulwark.gd": "1423e81d510ae1c188272ade806c5d09af296eea93f4552251032e3ecc6ec9c4",
+    "game/enemies/enemy_body.gd": "d4ae437fb181b7a8337e809abef9518e35704ca29794830f5789c61358dc27f4",
+    "game/enemies/hound/hound.gd": "7ed36d49df742e81e42163b06c6e9def0bc1920f4901900b76c2c035c9a6830a",
+    "game/enemies/variants/hound_variant.gd": "73ff22f304708adbb3e74b3fe925bf1300044cb8d7a2400b360d5415babad3d0",
+    "game/README.md": "4b261341c4d3f44ffebee628096b9c8cf8320ec2d8e310c4aac5942e3b8ee911",
+    "game/tests/pack_stability_checks.gd": "9a3242547439dd83813c2106eb7a217e76147bc03115b475b8f7a6eb4e3d8750",
+    "game/tests/pack_stability_checks.gd.uid": "68c0e4d11a98b6b4d06ecaacae502c2106bc98723e4dd81660dfbc61b1d48d50"
+  },
+  "before": {
+    "failures": 10,
+    "checks": 18,
+    "metrics": {
+      "blocked": {
+        "bad_animation_frames": 336,
+        "max_drift": 164.923828125,
+        "max_lift": 114.265502929688,
+        "max_simultaneous_airborne": 2,
+        "released_both": true
+      },
+      "following": {
+        "head_samples": 80,
+        "maximum_speed": 397.499969482422,
+        "minimum_speed": -360.058563232422,
+        "overlap_samples": 0,
+        "reverse_samples": 74
+      },
+      "recovery": {
+        "bad_floor_samples": 391,
+        "max_horizontal_step": 7.033203125,
+        "max_recovery_step": 80.663703918457,
+        "overlap_samples_after_settle": 703,
+        "remaining_exceptions": 0
+      }
+    }
+  },
+  "after": {
+    "failures": 0,
+    "checks": 18,
+    "metrics": {
+      "blocked": {
+        "bad_animation_frames": 0,
+        "max_drift": 0,
+        "max_lift": 0,
+        "max_simultaneous_airborne": 1,
+        "released_both": true
+      },
+      "following": {
+        "head_samples": 0,
+        "maximum_speed": 55.1367149353027,
+        "minimum_speed": 54.7851524353027,
+        "overlap_samples": 0,
+        "reverse_samples": 0
+      },
+      "recovery": {
+        "bad_floor_samples": 0,
+        "max_horizontal_step": 6,
+        "max_recovery_step": 5.3017578125,
+        "overlap_samples_after_settle": 0,
+        "remaining_exceptions": 0
+      }
+    }
+  },
+  "real_time_30": {
+    "passed": true,
+    "checks": 18,
+    "metrics": {
+      "blocked": {
+        "bad_animation_frames": 0,
+        "max_drift": 0,
+        "max_lift": 0,
+        "max_simultaneous_airborne": 1,
+        "released_both": true
+      },
+      "following": {
+        "head_samples": 0,
+        "maximum_speed": 55.1367149353027,
+        "minimum_speed": 54.7851524353027,
+        "overlap_samples": 0,
+        "reverse_samples": 0
+      },
+      "recovery": {
+        "bad_floor_samples": 0,
+        "max_horizontal_step": 6,
+        "max_recovery_step": 5.3017578125,
+        "overlap_samples_after_settle": 0,
+        "remaining_exceptions": 0
+      }
+    }
+  },
+  "tests": [
+    {
+      "name": "pack_stability_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "PACK STABILITY METRICS {\"blocked\":{\"bad_animation_frames\":0,\"max_drift\":0.0,\"max_lift\":0.0,\"max_simultaneous_airborne\":1,\"released_both\":true},\"following\":{\"head_samples\":0,\"maximum_speed\":55.1367149353027,\"minimum_speed\":54.7851524353027,\"overlap_samples\":0,\"reverse_samples\":0},\"recovery\":{\"bad_floor_samples\":0,\"max_horizontal_step\":6.0,\"max_recovery_step\":5.3017578125,\"overlap_samples_after_settle\":0,\"remaining_exceptions\":0}}",
+        "PACK STABILITY CHECKS PASSED (18), failures=0"
+      ]
+    },
+    {
+      "name": "hound_interaction_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "HOUND INTERACTION CHECKS PASSED (108)"
+      ]
+    },
+    {
+      "name": "pursuit_recovery_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "PURSUIT RECOVERY CHECKS PASSED (7), failures=0"
+      ]
+    },
+    {
+      "name": "encounter_activation_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ENCOUNTER ACTIVATION CHECKS PASSED (10), failures=0"
+      ]
+    },
+    {
+      "name": "bulwark_hatch_chase_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "BULWARK HATCH CHASE CHECKS PASSED (9), failures=0"
+      ]
+    },
+    {
+      "name": "variant_and_feel_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "VARIANT AND FEEL CHECKS PASSED (55)"
+      ]
+    },
+    {
+      "name": "combat_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "COMBAT CHECKS PASSED (45)"
+      ]
+    },
+    {
+      "name": "defense_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "DEFENSE CHECKS PASSED (51)"
+      ]
+    },
+    {
+      "name": "independent_world_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "INDEPENDENT WORLD CHECKS PASSED (24), failures=0"
+      ]
+    },
+    {
+      "name": "slice_route_playthrough",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+      ]
+    },
+    {
+      "name": "enemy_body_checks",
+      "ok": true,
+      "exit": 0,
+      "summary": [
+        "ENEMY BODY CHECKS PASSED (47)"
+      ]
+    }
+  ],
+  "desktop_installation": {
+    "target": "C:/Desktop/echoes-of-continuance-demo",
+    "all_47_files_hash_verified": true,
+    "import_passed": true,
+    "real_time_gpu_60": {
+      "passed": true,
+      "checks": 18,
+      "metrics": {
+        "blocked": {
+          "bad_animation_frames": 0,
+          "max_drift": 0,
+          "max_lift": 0,
+          "max_simultaneous_airborne": 1,
+          "released_both": true
+        },
+        "following": {
+          "head_samples": 0,
+          "maximum_speed": 55.1367149353027,
+          "minimum_speed": 54.7851524353027,
+          "overlap_samples": 0,
+          "reverse_samples": 0
+        },
+        "recovery": {
+          "bad_floor_samples": 0,
+          "max_horizontal_step": 6,
+          "max_recovery_step": 5.3017578125,
+          "overlap_samples_after_settle": 0,
+          "remaining_exceptions": 0
+        }
+      }
+    }
+  }
+}

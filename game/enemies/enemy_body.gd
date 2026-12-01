@@ -22,6 +22,11 @@ static func layer_bit(layer_id: int) -> int:
 ## Makes [param body] a live enemy body in [param layer_id]: it meets the
 ## world and other enemies; Elias is added per step by [method sync_mask].
 static func make_solid(body: CharacterBody2D, layer_id: int) -> void:
+	for other in body.get_collision_exceptions():
+		if is_instance_valid(other) and other.is_in_group(GROUP): unghost(body,other)
+	body.set_meta("pack_recovering",false)
+	body.set_meta("pack_clear_ticks",{})
+	if body.has_meta("pack_separation_direction"): body.remove_meta("pack_separation_direction")
 	body.collision_layer = layer_bit(layer_id)
 	body.collision_mask = (1 << layer_id) | layer_bit(layer_id)
 	# A kinematic body's move reaches the physics space only next tick, so
@@ -110,11 +115,136 @@ static func touched(body: CharacterBody2D, other: Object) -> bool:
 ## [param body] in [param direction]: a queued enemy stops instead of
 ## running in place against it (B8).
 static func enemy_ahead(body: CharacterBody2D, direction: int, gap: float) -> bool:
+	# Read this tick's scene poses as well as the physics snapshot. A follower
+	# otherwise sees a moving neighbour one tick late and presses into it.
+	var rect: Rect2=body.hurtbox()
+	for other in body.get_tree().get_nodes_in_group(GROUP):
+		if not _peer(body,other): continue
+		var his: Rect2=other.hurtbox()
+		if overlap(rect,his).y<=1 or (his.get_center().x-rect.get_center().x)*direction<=0: continue
+		var distance: float=his.position.x-rect.end.x if direction>0 else rect.position.x-his.end.x
+		if distance<=gap: return true
 	var hit := KinematicCollision2D.new()
 	if not body.test_move(body.global_transform.translated(Vector2(0, -1)), Vector2(direction * gap, 0), hit):
 		return false
 	var other := hit.get_collider() as Node
-	return other != null and other.is_in_group(GROUP)
+	return other != null and other.is_in_group(GROUP) and _peer(body,other)
+
+
+static func _peer(body: CharacterBody2D,other: Node) -> bool:
+	return body.collision_layer!=0 and other!=body and is_instance_valid(other) and other is CharacterBody2D and other.collision_layer!=0 and other.get("world")==body.get("world") and other.get("layer_id")==body.get("layer_id")
+
+
+## Recover an existing same-floor penetration without the physics solver
+## ejecting bodies vertically. Only the separating pair is temporarily
+## passable; terrain and Elias remain solid. A stable priority/direction
+## makes the rear bodies step out at <=240px/s instead of swapping sides.
+## NAN means normal AI movement; finite values are this tick's recovery.
+static func separation_speed(body: CharacterBody2D,delta: float) -> float:
+	var rect: Rect2=body.hurtbox()
+	var anchor: CharacterBody2D
+	var crowded:=false
+	var clear_ticks: Dictionary=body.get_meta("pack_clear_ticks",{})
+	var tick:=Engine.get_physics_frames()
+	for other in body.get_tree().get_nodes_in_group(GROUP):
+		if other==body or not is_instance_valid(other): continue
+		var his: Rect2=other.hurtbox()
+		var o:=overlap(rect,his)
+		var id:=other.get_instance_id()
+		if body.get_collision_exceptions().has(other):
+			if not _peer(body,other):
+				unghost(body,other)
+				clear_ticks.erase(id)
+			elif o.x<=0.25 or o.y<=0.25:
+				# The scene is already clear, but the physics snapshot may still
+				# contain last tick's overlap. Re-enable after two syncs.
+				if not clear_ticks.has(id): clear_ticks[id]=tick+2
+				elif tick>=clear_ticks[id]:
+					unghost(body,other)
+					clear_ticks.erase(id)
+			else: clear_ticks.erase(id)
+		if not _peer(body,other) or o.x<=0.75 or o.y<minf(rect.size.y,his.size.y)*0.5 or absf(rect.end.y-his.end.y)>8: continue
+		crowded=true
+		clear_ticks.erase(id)
+		ghost(body,other)
+		var fixed: bool=other.action_state() in [&"pin",&"dormant"]
+		if fixed or other.get_instance_id()>body.get_instance_id():
+			if anchor==null or fixed or other.get_instance_id()>anchor.get_instance_id(): anchor=other
+	body.set_meta("pack_recovering",crowded)
+	body.set_meta("pack_clear_ticks",clear_ticks)
+	if not crowded:
+		if body.has_meta("pack_separation_direction"): body.remove_meta("pack_separation_direction")
+		return NAN
+	if anchor==null or body.action_state() in [&"pin",&"dormant",&"dead",&"gone",&"falling"]: return 0.0
+	var his: Rect2=anchor.hurtbox()
+	var direction:=signf(rect.get_center().x-his.get_center().x)
+	if is_zero_approx(direction): direction=-1
+	var span: Vector2=body.get("room_span")
+	var left_space: float=rect.position.x-span.x if span!=Vector2.ZERO else INF
+	var right_space: float=span.y-rect.end.x if span!=Vector2.ZERO else INF
+	var needed_left: float=rect.end.x-his.position.x+1
+	var needed_right: float=his.end.x-rect.position.x+1
+	if body.has_meta("pack_separation_direction"):
+		direction=body.get_meta("pack_separation_direction")
+	else:
+		if direction<0 and left_space<needed_left and right_space>=needed_right: direction=1
+		elif direction>0 and right_space<needed_right and left_space>=needed_left: direction=-1
+		if body.test_move(body.global_transform,Vector2(direction*4,0)) and not body.test_move(body.global_transform,Vector2(-direction*4,0)): direction=-direction
+		body.set_meta("pack_separation_direction",direction)
+	var needed: float=his.end.x-rect.position.x+1 if direction>0 else rect.end.x-his.position.x+1
+	var available: float=right_space if direction>0 else left_space
+	return direction*minf(240,minf(maxf(0,needed),maxf(0,available))/maxf(delta,0.001))
+
+
+## Close only the free distance to the next body, rather than alternating
+## full-speed steps and physics recovery against a slower moving leader.
+static func follow_speed(body: CharacterBody2D,wanted: float,delta: float,gap := 10.0) -> float:
+	if is_zero_approx(wanted) or delta<=0: return wanted
+	var direction:=signf(wanted)
+	var rect: Rect2=body.hurtbox()
+	var available:=INF
+	for other in body.get_tree().get_nodes_in_group(GROUP):
+		if not _peer(body,other): continue
+		var his: Rect2=other.hurtbox()
+		if overlap(rect,his).y<=1 or (his.get_center().x-rect.get_center().x)*direction<=0: continue
+		var distance: float=his.position.x-rect.end.x if direction>0 else rect.position.x-his.end.x
+		available=minf(available,maxf(0,distance-gap))
+	return direction*minf(absf(wanted),available/delta)
+
+
+## A grounded pounce must not be launched through another live pack member.
+static func enemy_between(body: CharacterBody2D,target: Node2D) -> bool:
+	if body.get_meta("pack_recovering",false): return true
+	var rect: Rect2=body.hurtbox()
+	var direction:=signf(target.global_position.x-body.global_position.x)
+	for other in body.get_tree().get_nodes_in_group(GROUP):
+		if not _peer(body,other): continue
+		var his: Rect2=other.hurtbox()
+		var ahead: float=(his.get_center().x-body.global_position.x)*direction
+		if ahead>0 and ahead<absf(target.global_position.x-body.global_position.x) and overlap(rect,his).y>1: return true
+	return false
+
+
+## One hound may vault a stationary gunner only into a free supported slot.
+static func vault_landing_clear(body: CharacterBody2D,gunner: CharacterBody2D,direction: int) -> bool:
+	if body.get_meta("pack_recovering",false): return false
+	var gun: Rect2=gunner.hurtbox()
+	var landing_x: float=gun.end.x+body.body_size.x/2+12 if direction>0 else gun.position.x-body.body_size.x/2-12
+	var landing:=Rect2(Vector2(landing_x-body.body_size.x/2,gun.end.y-body.body_size.y),body.body_size)
+	for other in body.get_tree().get_nodes_in_group(GROUP):
+		if not _peer(body,other): continue
+		if other is PatrolHound and other._pack_vault_target==gunner and other._step_hop_left>0: return false
+		if other!=gunner and landing.grow(3).intersects(other.hurtbox()): return false
+	var query:=PhysicsShapeQueryParameters2D.new()
+	var box:=RectangleShape2D.new()
+	box.size=landing.size-Vector2(0,2)
+	query.shape=box
+	query.transform=Transform2D(0,landing.get_center()-Vector2(0,1))
+	query.collision_mask=(1<<body.layer_id)|PLAYER_LAYER
+	query.exclude=[body.get_rid(),gunner.get_rid()]
+	if not body.get_world_2d().direct_space_state.intersect_shape(query,1).is_empty(): return false
+	var ray:=PhysicsRayQueryParameters2D.create(Vector2(landing_x,gun.end.y-8),Vector2(landing_x,gun.end.y+30),1<<body.layer_id)
+	return not body.get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 static func wall_ahead(body: CharacterBody2D, direction: int) -> bool:
@@ -169,8 +299,8 @@ static func prowl_direction(x: float, center: float, radius: float, current: int
 ## Lets [param body] and Elias pass through each other: the pin's overlap,
 ## or an overlap [method separate] is undoing.
 static func ghost(body: PhysicsBody2D, player: PhysicsBody2D) -> void:
-	body.add_collision_exception_with(player)
-	player.add_collision_exception_with(body)
+	if not body.get_collision_exceptions().has(player): body.add_collision_exception_with(player)
+	if not player.get_collision_exceptions().has(body): player.add_collision_exception_with(body)
 
 
 static func unghost(body: PhysicsBody2D, player: PhysicsBody2D) -> void:

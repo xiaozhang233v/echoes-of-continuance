@@ -101,6 +101,7 @@ var last_known_x := 0.0
 var room_span := Vector2.ZERO
 var _search_arrived := false
 var _step_hop_left := 0.0
+var _pack_vault_target: CharacterBody2D
 var _prowl_center := 0.0
 var _prowl_dir := 1
 ## Rising from dormant: it stands guard after, it does not hunt yet.
@@ -160,11 +161,19 @@ func _physics_process(delta: float) -> void:
 		return
 	state_time += delta
 	_step_hop_left=maxf(0,_step_hop_left-delta)
+	if _step_hop_left<=0 or (is_on_floor() and velocity.y>=0):
+		_step_hop_left=0
+		_pack_vault_target=null
 	visible = world.current_layer == layer_id
 	var player: EchoPlayer = world.player
 	if room_span == Vector2.ZERO:
 		room_span = EnemyBody.room(world, home, chase_span)
 	EnemyBody.sync_mask(self, layer_id, world.current_layer == layer_id)
+	var crowd_speed:=EnemyBody.separation_speed(self,delta) if state!=State.PIN else NAN
+	if not is_nan(crowd_speed):
+		_step_hop_left=0
+		_pack_vault_target=null
+		if state in [State.TELL,State.ATTACK]: _set_state(State.CHASE)
 	if state != State.DEAD and position.y > world.kill_y:
 		_set_state(State.GONE)
 		hide()
@@ -191,7 +200,7 @@ func _physics_process(delta: float) -> void:
 					pass
 				elif _begin_step_hop():
 					pass
-				elif gap <= scaled(pounce_range) and is_on_floor():
+				elif gap <= scaled(pounce_range) and is_on_floor() and EnemyBody.head_side(self)==0 and not EnemyBody.enemy_between(self,player):
 					if world.claim_melee_slot(self):
 						holding_slot = true
 						_start_tell(player)
@@ -212,7 +221,7 @@ func _physics_process(delta: float) -> void:
 				elif gap > scaled(wait_distance) + 40: away = facing
 				var free_way := away != 0 and _floor_ahead(away) and not _queued(away)
 				velocity.x = away * scaled(run_speed) * 0.5 if free_way else 0.0
-				if gap <= scaled(pounce_range) and world.claim_melee_slot(self):
+				if gap <= scaled(pounce_range) and EnemyBody.head_side(self)==0 and not EnemyBody.enemy_between(self,player) and world.claim_melee_slot(self):
 					holding_slot = true
 					_start_tell(player)
 				elif world.melee_slot_free():
@@ -267,8 +276,12 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
 	if state != State.PIN:
 		var off := EnemyBody.head_side(self)
-		if off != 0:
+		if not is_nan(crowd_speed):
+			velocity.x=crowd_speed
+		elif off != 0:
 			velocity.x = off * head_slide_speed
+		elif is_on_floor() and _step_hop_left<=0 and state in [State.CHASE,State.SEARCH,State.WAIT]:
+			velocity.x=EnemyBody.follow_speed(self,velocity.x,delta,queue_gap)
 		velocity.y += gravity * size_scale * delta
 		move_and_slide()
 		EnemyBody.after_move(self, player, hurtbox())
@@ -276,7 +289,7 @@ func _physics_process(delta: float) -> void:
 		if state in [State.CHASE,State.SEARCH,State.WAIT]:
 			visual.play(&"run" if absf(get_real_velocity().x)>5 else &"idle")
 	_update_tell_light()
-	visual.facing = facing
+	visual.facing = int(signf(crowd_speed)) if not is_nan(crowd_speed) and not is_zero_approx(crowd_speed) else facing
 	visual.step()
 
 
@@ -306,7 +319,7 @@ func _queued(direction: int) -> bool:
 
 
 func _begin_step_hop() -> bool:
-	if not is_on_floor() or not EnemyBody.wall_ahead(self,facing) or _queued(facing): return false
+	if get_meta("pack_recovering",false) or not is_on_floor() or EnemyBody.head_side(self)!=0 or not EnemyBody.wall_ahead(self,facing) or _queued(facing): return false
 	var rise := EnemyBody.step_height(self,facing)
 	if rise<=0: return false
 	velocity=Vector2(facing*scaled(run_speed),-sqrt(2*gravity*size_scale*(rise+22)))
@@ -315,13 +328,15 @@ func _begin_step_hop() -> bool:
 
 
 func _begin_pack_vault() -> bool:
-	if not is_on_floor(): return false
+	if not is_on_floor() or EnemyBody.head_side(self)!=0: return false
 	var gunner := EnemyBody.stationary_gunner_ahead(self,facing)
 	if gunner==null: return false
+	if not EnemyBody.vault_landing_clear(self,gunner,facing): return false
 	var rise: float=maxf(120,gunner.body_size.y+55)
 	if test_move(global_transform,Vector2(0,-rise)): return false
 	velocity=Vector2(facing*scaled(run_speed),-sqrt(2*gravity*size_scale*rise))
 	_step_hop_left=0.9
+	_pack_vault_target=gunner
 	return true
 
 
@@ -381,7 +396,9 @@ func _start_tell(player: EchoPlayer) -> void:
 
 
 func _set_state(next: State) -> void:
-	if next in [State.HURT,State.STAGGER,State.DEAD,State.GONE,State.SHOCKED]: _step_hop_left=0
+	if next in [State.HURT,State.STAGGER,State.DEAD,State.GONE,State.SHOCKED]:
+		_step_hop_left=0
+		_pack_vault_target=null
 	if next not in [State.TELL,State.ATTACK] and holding_slot:
 		holding_slot = false
 		world.release_melee_slot(self)
@@ -681,6 +698,8 @@ func reset_enemy() -> void:
 
 ## Back to the spawn point in GUARD (encounter restart).
 func reset_hound() -> void:
+	_step_hop_left=0
+	_pack_vault_target=null
 	if holding_slot:
 		holding_slot = false
 		world.release_melee_slot(self)

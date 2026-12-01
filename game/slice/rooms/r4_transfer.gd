@@ -88,11 +88,8 @@ func build() -> void:
 	b.recess(Rect2(CRACK.x-32,ground,CRACK.y-CRACK.x+64,600),SliceBuilder.PRESENT)
 	b.recess(Rect2(FAULT.x-32,ground,FAULT.y-FAULT.x+64,600),SliceBuilder.PRESENT)
 	trigger(Rect2(CRACK.x, ground + 60, CRACK.y - CRACK.x, 60), func(_t: SliceTrigger) -> void: world.soft_respawn(), 1, false)
-	b.piece("floor_end_a.png", Vector2(CRACK.x - 360, ground + 108 - 108), "tl", SliceBuilder.PRESENT, -1)
-	b.piece("floor_end_a.png", Vector2(CRACK.y, ground), "tl", SliceBuilder.PRESENT, -1, true)
-	# Damage sits below the last standing surfaces, never over their top line.
-	b.piece("floor_end_a.png", Vector2(FAULT.x - 360, ground), "tl", SliceBuilder.PRESENT, -1)
-	b.piece("floor_end_b.png", Vector2(FAULT.y, ground), "tl", SliceBuilder.PRESENT, -1, true)
+	# Each bank gets its own textured rock section in break_floor_edge below;
+	# repeating the same 360px end stamp made all four cliffs look identical.
 	# Broken steel interrupts both roof cuts; the pit panels have no flat landing top.
 	b.piece("girder_broken_a.png", Vector2(FAULT.x + 62, ceiling - 52), "tl", SliceBuilder.PRESENT, -2)
 	b.piece("girder_broken_b.png", Vector2(FAULT.y - 88, ceiling - 52), "tl", SliceBuilder.PRESENT, -2, true)

@@ -36,9 +36,21 @@ func _refresh_damage() -> void:
 	if material is ShaderMaterial:
 		material.set_shader_parameter("road_y",area.position.y)
 		material.set_shader_parameter("memory",memory)
-		material.set_shader_parameter("edge_left_x", area.position.x if damaged_left else -1000000.0)
-		material.set_shader_parameter("edge_right_x", area.end.x if damaged_right else 1000000.0)
-		material.set_shader_parameter("surface_y", surface_y)
+	# The original slab sprite retains its first seven rows. It must be cut
+	# too, or a straight rim survives over the clipped paving and concrete.
+	var slab := get_parent() as Sprite2D
+	for surface in [material,slab.material if slab else null]:
+		if surface is ShaderMaterial:
+			surface.set_shader_parameter("edge_left_x", area.position.x if damaged_left else -1000000.0)
+			surface.set_shader_parameter("edge_right_x", area.end.x if damaged_right else 1000000.0)
+			surface.set_shader_parameter("surface_y", surface_y)
+			for left in [true,false]:
+				var edge_x: float=area.position.x if left else area.end.x
+				var profile:=fracture_profile(edge_x,left)
+				var prefix:="edge_left_" if left else "edge_right_"
+				surface.set_shader_parameter(prefix+"profile0",Vector4(profile[0],profile[1],profile[2],profile[3]))
+				surface.set_shader_parameter(prefix+"profile1",Vector4(profile[4],profile[5],profile[6],profile[7]))
+				surface.set_shader_parameter(prefix+"setback",55.0+noise(floori(edge_x),539)*25.0)
 
 
 func _draw_road() -> void:
@@ -77,6 +89,28 @@ static func noise(a: int, b: int) -> float:
 	value = ((value ^ (value >> 16)) * 73244475) & 0x7fffffff
 	value = ((value ^ (value >> 16)) * 73244475) & 0x7fffffff
 	return float((value ^ (value >> 16)) & 0x00ffffff) / 16777215.0
+
+
+## Stable per-bank geometry, shared by slab, fill, shaders and broken-face art.
+static func fracture_profile(edge_x: float,left: bool) -> PackedFloat32Array:
+	var result:=PackedFloat32Array()
+	for i in 8:
+		result.append(14.0+floorf(noise(floori(edge_x),601+i*37+(103 if left else 0))*27.0))
+	# A dominant snapped-out chunk followed by smaller chips gives the face
+	# a fracture hierarchy rather than eight equally sized serrations.
+	var bite:=1+floori(noise(floori(edge_x),727+(47 if left else 0))*4)
+	result[bite]=minf(54,result[bite]+14)
+	result[bite+1]=maxf(12,result[bite+1]-8)
+	return result
+
+
+static func fracture_inset(edge_x: float,left: bool,depth: float) -> float:
+	var profile:=fracture_profile(edge_x,left)
+	var stops:=[18.0,34.0,57.0,82.0,112.0,150.0,200.0,260.0]
+	if depth<=stops[0]: return profile[0]
+	for i in range(1,stops.size()):
+		if depth<=stops[i]: return lerpf(profile[i-1],profile[i],inverse_lerp(stops[i-1],stops[i],depth))
+	return profile[7]
 
 
 ## Whole panels are selected before clipping to an individual floor run.

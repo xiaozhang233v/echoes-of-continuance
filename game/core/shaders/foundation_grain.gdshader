@@ -1,9 +1,7 @@
 shader_type canvas_item;
+#include "res://core/shaders/fractured_floor.gdshaderinc"
 varying vec2 world_pixel;
 varying vec4 item_color;
-uniform float edge_left_x = -1000000.0;
-uniform float edge_right_x = 1000000.0;
-uniform float surface_y = 0.0;
 uniform float road_y = -1000000.0;
 uniform bool memory = false;
 
@@ -25,15 +23,19 @@ void fragment() {
 		// Concrete in the intact facility / aggregate-rich dark paving in the
 		// ruins. Wall-panel joints do not become miniature upright kerbs.
 		art.rgb = vec3(memory ? 0.57 : 0.40)+(grit-0.5)*0.10+fleck+clamp(art.rgb-vec3(0.5),vec3(-0.2),vec3(0.2))*0.12;
+		// Damage is expressed by missing geometry and fissures. Never paint a
+		// brighter rectangular shoulder over the existing road material.
 	}
 	vec2 p = floor(world_pixel / 32.0);
 	float weather = sin(p.x * 0.31 + p.y * 0.47) * 0.012;
 	COLOR = vec4(art.rgb * (1.0 + weather), art.a) * item_color;
-	float depth = max(0.0, world_pixel.y - surface_y);
-	float step_id = floor(depth / 9.0);
-	float jagged = 5.0 + fract(sin(step_id * 17.31 + 2.4) * 471.93) * 17.0;
-	float notch = jagged * smoothstep(3.0, 18.0, depth);
-	if (world_pixel.y >= surface_y+4.0 && (world_pixel.x < edge_left_x + notch || world_pixel.x > edge_right_x - notch)) {
+	if ((edge_left_x > -999999.0 || edge_right_x < 999999.0) && world_pixel.y >= surface_y + 4.0) {
+		float edge_depth = min(world_pixel.x - edge_left_x - fractured_floor_inset(world_pixel, true),
+			edge_right_x - fractured_floor_inset(world_pixel, false) - world_pixel.x);
+		// Narrow occlusion at the torn face, retaining the original palette.
+		COLOR.rgb *= 1.0 - 0.16 * (1.0 - smoothstep(0.0, 10.0, edge_depth));
+	}
+	if (fractured_floor_cut(world_pixel)) {
 		COLOR.a = 0.0;
 	}
 }
