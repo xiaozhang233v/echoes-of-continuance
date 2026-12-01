@@ -19,8 +19,12 @@ func build() -> void:
 	var ceiling := ground - SliceLayout.ROOM_HEIGHT
 	# One broad opening replaces three separate windows. All crops remain
 	# native-pixel pieces of the existing overlook bay, with no middle mullions.
-	b.wall(x0, OVERLOOK.x, ground, ["wall_bay_plain_a.png"], ceiling, true, false)
-	b.wall(OVERLOOK.y, x1, ground, ["wall_bay_plain_b.png"], ceiling, true, false)
+	# This abandoned overlook has no working wall lamps. Keep the unlit
+	# housings, but disable their emissive layers only in this Present room.
+	for run in [Vector2(x0,OVERLOOK.x),Vector2(OVERLOOK.y,x1)]:
+		var strip := b.wall(run.x,run.y,ground,["wall_bay_plain_a.png" if run.x==x0 else "wall_bay_plain_b.png"],ceiling,true,false)
+		for lamp in strip.lights:
+			lamp.set_powered(false)
 	b.ceiling(x0, x1, ceiling)
 	for group: StringName in [SliceBuilder.PRESENT, SliceBuilder.MEMORY]:
 		b.roof_fill(Rect2(OVERLOOK.x, ceiling - 400, OVERLOOK.y - OVERLOOK.x, 400), group)

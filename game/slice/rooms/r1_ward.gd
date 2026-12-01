@@ -87,7 +87,6 @@ func build() -> void:
 		lamps.append(b.lamp(Vector2(LAMPS[i], ceiling + 70), SliceBuilder.PRESENT, true, 3 + i))
 		b.lamp(Vector2(LAMPS[i], ceiling + 70), SliceBuilder.MEMORY, true)
 	_collect_lights.call_deferred(strip)
-	b.piece("prop_cabinet_a.png", Vector2(620, ground), "bl", SliceBuilder.BOTH, -2)
 	# Repeated bed stations and a suspended beam read as a ward rail. These
 	# remain background dressing; the jump/slide teaching colliders are unchanged.
 	for bed_x in [440.0, 900.0, 1430.0]:

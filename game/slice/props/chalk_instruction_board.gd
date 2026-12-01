@@ -2,38 +2,51 @@ class_name ChalkInstructionBoard
 extends Node2D
 ## Wall-mounted maintenance display; old class name retained for QA tools.
 var damaged := false
-const WALL_RECT := Rect2(-30,-35,60,70)
+const WALL_RECT := Rect2(-50,-29,100,58)
+## The physical screen and enlarged view use the same 1000 x 430 artwork.
+const SCREEN_RECT := Rect2(-44,-23,88,37.84)
 
 func _draw() -> void:
-	draw_rect(WALL_RECT.grow(2),Color(0.01,0.02,0.025,0.5))
+	# A shallow cast-metal chassis sits against the wall, with a recessed
+	# gasket, bevelled rails and captive screws rather than a flat outline.
+	draw_rect(Rect2(WALL_RECT.position+Vector2(2,3),WALL_RECT.size),Color(0.01,0.02,0.025,0.55))
 	draw_style_box(frame_style(),WALL_RECT)
-	draw_rect(WALL_RECT.grow(-4),Color("14282d") if not damaged else Color("252b2b"))
-	for p in [Vector2(-27,-32),Vector2(27,-32),Vector2(-27,32),Vector2(27,32)]: draw_circle(p,0.8,Color("b0b7af"))
+	draw_line(Vector2(-47,-27),Vector2(47,-27),Color("78837d") if not damaged else Color("4c5550"),1)
+	draw_line(Vector2(-49,-25),Vector2(-49,25),Color("687672") if not damaged else Color("414b47"),1)
+	draw_line(Vector2(-47,27),Vector2(48,27),Color("1d2a2b"),2)
+	draw_rect(SCREEN_RECT.grow(1.5),Color("0e191b"))
+	# Do not approximate the instructions with unrelated miniature icons:
+	# every label, hand pose and bolt cross-section comes from the HUD guide.
+	paint(self,SCREEN_RECT,damaged)
 	if damaged:
-		draw_polyline(PackedVector2Array([Vector2(-14,-30),Vector2(4,-9),Vector2(-2,5),Vector2(17,29)]),Color("101b1d"),2,true)
-		for i in 5: draw_line(Vector2(-22,-19+i*10),Vector2(15-i*3,-18+i*10),Color(0.5,0.58,0.55,0.1))
+		draw_rect(SCREEN_RECT,Color(0.12,0.13,0.12,0.45))
+		stroke(self,PackedVector2Array([Vector2(-27,-21),Vector2(-14,-9),Vector2(-18,0),Vector2(-7,13)]),Color("0a1517"),1)
+		stroke(self,PackedVector2Array([Vector2(-14,-9),Vector2(5,-14),Vector2(18,-5)]),Color("65736a"),0.5)
 	else:
-		draw_string(ThemeDB.fallback_font,Vector2(-22,-20),"LIFT / LOCK",HORIZONTAL_ALIGNMENT_LEFT,-1,7,Color("b9d5cf"))
-		for i in 4:
-			var at := Vector2(-21+(i%2)*25,-10+(i/2)*19)
-			draw_rect(Rect2(at,Vector2(20,15)),Color("284246"),false,0.7)
-			draw_circle(at+Vector2(5,4),1.6,Color("8fb5b3"),false,0.7,true)
-			draw_line(at+Vector2(5,6),at+Vector2(5,11),Color("8fb5b3"),0.7)
-			draw_polyline(PackedVector2Array([at+Vector2(5,7),at+Vector2(9,8),at+Vector2(12,5)]),Color("b4ccc6"),0.7,true)
-			draw_line(at+Vector2(13,11),at+Vector2(17,4),Color("8fb5b3"),0.7)
-		draw_circle(Vector2(-20,27),1.2,Color("80bdb2"))
-		draw_string(ThemeDB.fallback_font,Vector2(-15,29),"E : VIEW",HORIZONTAL_ALIGNMENT_LEFT,-1,7,Color("abc4be"))
-	# Stable paint chips, dust and tarnish follow the same chassis in both eras.
-	for i in 28:
-		var x := -28.0+fposmod(i*17.3,56)
-		var y := -33.0 if i%2==0 else 33.0
-		var tint := Color("524b3d") if damaged else Color("6c7369")
-		draw_line(Vector2(x,y),Vector2(x+2+(i%3),y-1),tint,1)
-		if damaged and i%3==0: draw_line(Vector2(x,y),Vector2(x-1,y+5),Color(0.20,0.18,0.13,0.7),1)
-	for i in 12:
-		var y := -30.0+fposmod(i*19.1,59)
-		var x := -28.0 if i%2==0 else 28.0
-		draw_line(Vector2(x,y),Vector2(x-1,y+3),Color("303e3c") if damaged else Color("78827a"),1)
+		# Faint glass reflection leaves the actual four-step drawing readable.
+		draw_colored_polygon(PackedVector2Array([Vector2(-43,-22),Vector2(-17,-22),Vector2(-34,14),Vector2(-43,14)]),Color(0.65,0.82,0.82,0.035))
+	for at in [Vector2(-47,-25),Vector2(47,-25),Vector2(-47,24),Vector2(47,24)]:
+		draw_circle(at,1.4,Color("1e2929"))
+		draw_circle(at,0.85,Color("8d9587") if not damaged else Color("696950"))
+		draw_line(at+Vector2(-0.7,0),at+Vector2(0.7,0),Color("263330"),0.6)
+	# Vented bottom rail and a flush inset status lens are part of the case.
+	for i in 5:
+		draw_line(Vector2(-39+i*3,20),Vector2(-39+i*3,24),Color("213033"),1)
+	draw_rect(Rect2(-18,19,4,4),Color("172729"))
+	draw_rect(Rect2(-17,20,2,2),Color("35413b") if damaged else Color("80bdb2"))
+	if not damaged:
+		draw_string(ThemeDB.fallback_font,Vector2(-8,24),"E : VIEW",HORIZONTAL_ALIGNMENT_LEFT,-1,7,Color("abc4be"))
+	# Fixed chips follow the same chassis in both eras; the ruined display
+	# adds oxidised fasteners, dust and broken glass without readable content.
+	for i in 24:
+		var x := -43.0+fposmod(i*17.3,86)
+		var y := -28.0 if i%2==0 else 27.0
+		draw_line(Vector2(x,y),Vector2(x+1+i%3,y),Color("524b3d") if damaged else Color("68766e"),1)
+		if damaged and i%4==0: draw_line(Vector2(x,y),Vector2(x+1,y+3),Color(0.20,0.18,0.13,0.7),1)
+	for i in 7:
+		var y := -21.0+fposmod(i*19.1,39)
+		var x := -49.0 if i%2==0 else 49.0
+		draw_line(Vector2(x,y),Vector2(x,y+2),Color("303e3c") if damaged else Color("78827a"),1)
 
 static func frame_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -108,7 +121,7 @@ static func paint(canvas: CanvasItem,rect: Rect2,broken := false) -> void:
 	var accent := Color("86b7b3")
 	var font := ThemeDB.fallback_font
 	if broken:
-		stroke(canvas,PackedVector2Array([Vector2(610,8),Vector2(580,166),Vector2(636,218),Vector2(563,364),Vector2(600,512)]),Color("0e181a"),5)
+		stroke(canvas,PackedVector2Array([Vector2(610,8),Vector2(580,166),Vector2(636,218),Vector2(563,364),Vector2(600,423)]),Color("0e181a"),5)
 	else:
 		canvas.draw_string(font,Vector2(30,47),"HYDRAULICS / OPERATING GUIDE",HORIZONTAL_ALIGNMENT_LEFT,-1,26,ink)
 		var labels := ["01   POWER","02   RAISE","03   LOCK","04   EXIT"]
