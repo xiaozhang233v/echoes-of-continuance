@@ -5,8 +5,15 @@ var width := 226.0
 var memory := false
 const DEPTH := 590.0
 var _wall: Texture2D
+var _frame: Texture2D
 func _ready() -> void:
 	_wall=KitCatalog.texture(KitCatalog.file("wall_bay_plain_b.png",&"memory" if memory else &"present"))
+	_frame=KitCatalog.texture(KitCatalog.file("floor_slab_b.png",&"memory" if memory else &"present"))
+
+## Fixed metal jambs join the cut masonry even while both lid leaves are up.
+func edge_trim_rect(left: bool) -> Rect2:
+	return Rect2(-3 if left else width-3, 0, 6, DEPTH+10)
+
 func _draw() -> void:
 	draw_texture_rect_region(_wall,Rect2(0,10,width,DEPTH),Rect2(0,0,208,252),Color(0.53,0.57,0.56) if memory else Color(0.40,0.45,0.44))
 	draw_colored_polygon(PackedVector2Array([Vector2(0,10),Vector2(24,32),Vector2(24,DEPTH),Vector2(0,DEPTH+10)]),Color("39494b") if memory else Color("293639"))
@@ -17,6 +24,12 @@ func _draw() -> void:
 		for x in [10,width-11]:
 			draw_rect(Rect2(x-3,y-7,6,14),Color("4c5b58"))
 			draw_circle(Vector2(x,y-3),1,Color("9a9e89"))
+	# Permanent textured jambs, not a horizontal quad across the opening.
+	for left in [true,false]:
+		var trim := edge_trim_rect(left)
+		draw_texture_rect_region(_frame,trim,Rect2(3,8,6,20),Color(0.76,0.80,0.78))
+		var inner_x := 3.0 if left else width-3
+		draw_line(Vector2(inner_x,0),Vector2(inner_x,DEPTH+10),Color(0.07,0.10,0.11,0.8),1)
 	for x in [28,width-30]:
 		draw_line(Vector2(x,30),Vector2(x,DEPTH-60),Color("1a2c30"),5)
 		draw_line(Vector2(x-1,30),Vector2(x-1,DEPTH-60),Color("66776f"),1)

@@ -32,7 +32,7 @@ func run() -> void:
 	for node in world.find_children("*","",true,false):
 		if node is ShaftRecess:
 			var walls := node.get_children().filter(func(child: Node) -> bool: return child is Sprite2D and child.has_meta("shaft_wall"))
-			check(walls.size()==2,"each recess has a textured backing and the room's real wall surface")
+			check(walls.size()==1,"each recess has one opaque wall without a hidden duplicate")
 			for wall in walls:
 				check(wall.texture!=null and wall.region_rect.size==node.size,"shaft texture covers the full former color block")
 		if not node.has_meta("authored_kit_file"): continue

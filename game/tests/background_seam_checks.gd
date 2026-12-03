@@ -113,6 +113,7 @@ func run() -> void:
 	audit_stacking()
 	audit_flicker_crops()
 	audit_backdrop()
+	audit_recess_rooms()
 	report()
 	if not json_path.is_empty():
 		write_json(json_path)
@@ -179,6 +180,17 @@ func collect() -> void:
 		order += 1
 		if under_canvas_layer(node):
 			continue
+		if node is OfficeGallery:
+			# Coverage is derived from the actual closed 3D building section,
+			# not an accepted-gap exemption or an obsolete hidden 2D wall.
+			var face: Rect2=node.opaque_section_rect()
+			var start:=face.position.ceil()
+			var r:=Rect2(start,face.end.floor()-start)
+			items.append({"node":node,"kind":"recess","file":"","short":"modeled_office_structure",
+				"rectf":r,"rect":Rect2i(r),"region":Rect2(),"flip":false,"tex_size":Vector2i(r.size),
+				"tiled":false,"z":z_of(node),"order":order,"structural":true,"opening":false,
+				"tint":Color.WHITE,"strip":null,"vis":[false,false],"procedural":true})
+			continue
 		if node is CollisionObject2D and node.has_meta("rect"):
 			solids.append({"rect": Rect2(node.get_meta("rect")), "bits": (node as CollisionObject2D).collision_layer})
 			continue
@@ -192,10 +204,11 @@ func collect() -> void:
 			continue
 		var sprite := node as Sprite2D
 		var path := sprite.texture.resource_path
-		if not path.contains("/kit_v1/") or path.contains("_emit") or path.get_file().contains("_light_"):
+		var shaft_wall := sprite.has_meta("shaft_wall")
+		if (not path.contains("/kit_v1/") and not shaft_wall) or path.contains("_emit") or path.get_file().contains("_light_"):
 			continue
 		var short := short_of(path.get_file())
-		var kind := kind_of(short)
+		var kind := "recess" if shaft_wall else kind_of(short)
 		var local := sprite.get_rect()
 		var rectf := Rect2(sprite.global_position + local.position * sprite.global_scale, local.size * sprite.global_scale)
 		var tex_size := Vector2i(sprite.texture.get_size())
@@ -345,6 +358,9 @@ func paint(canvas: Image, origin: Vector2i, item: Dictionary) -> void:
 		return
 	if item.kind == "dark":
 		canvas.fill_rect(clip, DARK)
+		return
+	if item.get("procedural",false):
+		if item.node.has_complete_backing(): canvas.fill_rect(clip,CLEAR)
 		return
 	var info := texture_info(item.file, item.flip)
 	if item.opening or info.solid:
@@ -547,7 +563,7 @@ func audit_repeats() -> void:
 	# Phase: abutting runs of the same strip in the same layer.
 	var runs: Dictionary = {}
 	for item in items:
-		if item.kind == "dark" or not item.structural or not item.node.region_enabled:
+		if item.kind == "dark" or item.get("procedural",false) or not item.structural or not item.node.region_enabled:
 			continue
 		if item.kind in ["bay", "joint", "column"]:
 			continue
@@ -662,10 +678,14 @@ func audit_boundaries() -> void:
 ## line joins it (kit readme: a hatch replaces a floor tile). Ends whose
 ## next column is outside every room frame are never on screen.
 func audit_run_ends() -> void:
+	var original_layer := world.current_layer
 	var frames: Array[Rect2i] = []
 	for id: StringName in SliceLayout.ROOMS:
 		frames.append(Rect2i(world.rooms[id].frame_rect))
 	for layer in 2:
+		# Authored caps have their own visibility (open hatch, temporal cuts).
+		world.current_layer = layer
+		world.apply_layer()
 		var rows: Dictionary = {}
 		for item in items:
 			if item.vis[layer] and item.kind in ["ceiling", "floor"] and item.short in ["floor_slab_a", "ceiling_slab_a", "ceiling_slab_b"] and item.node.region_enabled:
@@ -689,8 +709,31 @@ func audit_run_ends() -> void:
 					var cut := Rect2i(edge - 2 if side > 0 else edge, r.position.y, 2, r.size.y)
 					var covered := items.any(func(o: Dictionary) -> bool:
 						return o != run and o.structural and o.vis[layer] and o.z > run.z and (o.rect as Rect2i).encloses(cut))
-					if not joined and not covered:
+					if not joined and not covered and not procedural_end_finished(run, side, layer):
 						note(room_at(edge - 1 if side > 0 else edge), LAYERS[layer], "run end", cut.grow_individual(8, 0, 8, 0), "%s run %s at x %d with nothing drawn over the cut end" % [run.short, "starts" if side < 0 else "ends", edge])
+	world.current_layer = original_layer
+	world.apply_layer()
+
+
+## Check the real geometry/material state of authored cuts and fixed jambs.
+## Disabling either component must expose the unfinished end again.
+func procedural_end_finished(run: Dictionary, side: int, layer: int) -> bool:
+	if run.kind != "floor":
+		return false
+	var face := run.node.get_node_or_null("FoundationFace") as FoundationFace
+	if face and face.is_visible_in_tree() and face.has_finished_edge(side < 0):
+		return true
+	var r: Rect2i = run.rect
+	var edge := r.position.x if side < 0 else r.end.x
+	var cut := Rect2(Vector2(edge-2 if side>0 else edge, r.position.y), Vector2(2,r.size.y))
+	for hatch: HatchTrap in world.find_children("*", "HatchTrap", true, false):
+		if hatch.layer_id != layer or not hatch.is_visible_in_tree() or not is_instance_valid(hatch.chute) or not hatch.chute.is_visible_in_tree():
+			continue
+		var trim := hatch.chute.edge_trim_rect(side > 0)
+		trim.position += hatch.chute.global_position
+		if trim.encloses(cut):
+			return true
+	return false
 
 
 ## Doubled pieces and different pieces overlapping at the same z.
@@ -762,6 +805,12 @@ func audit_backdrop() -> void:
 					var sprite: Sprite2D = entry.sprite
 					if top > 0.0 or top + sprite.region_rect.size.y < 720.0 or sprite.region_rect.size.x < 1280.0 + entry.width - 1.0:
 						note(id, str(kit_layer), "backdrop", Rect2i(0, int(top), 1280, int(sprite.region_rect.size.y)), "%s leaves screen rows uncovered at camera y %d" % [sprite.texture.resource_path.get_file(), cy])
+
+
+func audit_recess_rooms() -> void:
+	for item in items:
+		if item.get("procedural",false) and not item.node.has_complete_backing():
+			note(room_at(item.rect.position.x),_layer_name(item),"backing",item.rect,"modeled service bay has no opaque oversized rear wall")
 
 
 # --- output -----------------------------------------------------------------

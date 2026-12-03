@@ -50,7 +50,7 @@ func build() -> void:
 	b.piece("prop_crate_a.png", Vector2(x0 + 1200, ground), "bl", SliceBuilder.PRESENT, -2)
 	b.piece("prop_moss_mound_a.png", Vector2(x1 - 520, ground), "bl", SliceBuilder.PRESENT, -2)
 	b.piece("prop_vines_a.png", Vector2(x0 + 1700, ceiling + 10), "tl", SliceBuilder.PRESENT, -1)
-	b.piece("fg_cables_a.png", Vector2(x0 + 900, ceiling - 30), "tl", SliceBuilder.PRESENT, 30)
+	# Keep the breach jamb visible; the solid-black foreground cable stamp obscured it.
 	partition(x1, ground, ceiling)
 	b.piece("prop_blast_door_open_b.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
 	trigger(Rect2(AMBUSH_X, ground - 300, 40, 300), _spring, 1, true)

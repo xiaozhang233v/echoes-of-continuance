@@ -36,10 +36,10 @@ func run() -> void:
 	for node in world.find_children("*","",true,false):
 		if node is OfficeAlcove:
 			displays+=1
-			check(node.viewport.own_world_3d and node.viewport.render_target_update_mode==SubViewport.UPDATE_ONCE,"static furniture renders once into its own transparent 3D world")
+			check(node.viewport.own_world_3d and node.viewport.render_target_update_mode==SubViewport.UPDATE_ONCE,"static furniture renders once into the era's shared 3D building section")
 			var camera: Camera3D=node.viewport.get_camera_3d()
-			check(camera.projection==Camera3D.PROJECTION_PERSPECTIVE and absf(camera.global_basis.z.x)<0.001 and absf(camera.global_basis.z.y)<0.001,"room is seen level from the front, retaining depth without an overhead or isometric angle")
-			check(is_equal_approx(node.global_position.y,352),"room front slab is supported by the shared mezzanine beam")
+			check(camera.projection==Camera3D.PROJECTION_PERSPECTIVE and absf(camera.global_basis.z.x)<0.001 and absf(camera.global_basis.z.y)<0.03,"long-lens front view retains depth with less than two degrees of downward pitch")
+			check(is_equal_approx(node.global_position.y,352),"room floor stays registered to the building's shared bearing slab")
 		if node is FloorFissure: cracks+=1
 		if node is Sprite2D and node.texture and "decal_dust_steps_a.png" in node.texture.resource_path: old_decal=true
 	check(displays==6,"all three spaces have both era-specific 3D versions")

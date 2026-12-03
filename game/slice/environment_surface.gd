@@ -107,6 +107,12 @@ static func break_floor_edge(world: Node, at_x: float, ground: float, left_bank:
 		var edge: float = face.area.end.x if left_bank else face.area.position.x
 		if is_equal_approx(edge, at_x):
 			face.break_edge(not left_bank, ground)
+	var depth := CliffDepth.new()
+	depth.position = Vector2(at_x,ground)
+	depth.left_bank = left_bank
+	depth.z_index = -3
+	depth.add_to_group(&"present_only")
+	world.add_child(depth)
 	var damage := FracturedEdge.new()
 	damage.position = Vector2(at_x,ground)
 	damage.left_bank = left_bank

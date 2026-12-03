@@ -32,6 +32,22 @@ func break_edge(left: bool, at_y: float) -> void:
 	_refresh_damage()
 
 
+## The visible cut is authored by both the concrete and retained-rim shaders.
+## Expose their actual state to the seam audit instead of a coordinate waiver.
+func has_finished_edge(left: bool) -> bool:
+	if not (damaged_left if left else damaged_right):
+		return false
+	var slab := get_parent() as Sprite2D
+	if not slab or not slab.material is ShaderMaterial or not material is ShaderMaterial:
+		return false
+	var key := "edge_left_x" if left else "edge_right_x"
+	var edge := area.position.x if left else area.end.x
+	for surface in [material, slab.material]:
+		if not is_equal_approx(float(surface.get_shader_parameter(key)), edge):
+			return false
+	return is_equal_approx(surface_y, area.position.y)
+
+
 func _refresh_damage() -> void:
 	if material is ShaderMaterial:
 		material.set_shader_parameter("road_y",area.position.y)

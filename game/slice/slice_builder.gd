@@ -173,16 +173,17 @@ func indicator(at: Vector2, group: StringName) -> FacilityIndicator:
 	return lamp
 
 
-func recess(rect: Rect2, group := PRESENT) -> void:
+func recess(rect: Rect2, group := PRESENT, z := -9, depth_shading := 0.0) -> void:
 	if group == BOTH:
-		recess(rect,PRESENT)
-		recess(rect,MEMORY)
+		recess(rect,PRESENT,z,depth_shading)
+		recess(rect,MEMORY,z,depth_shading)
 		return
 	var shaft := ShaftRecess.new()
 	shaft.position = rect.position
 	shaft.size = rect.size
 	shaft.memory = group == MEMORY
-	_grouped(shaft,group,-8)
+	shaft.depth_shading = depth_shading
+	_grouped(shaft,group,z)
 
 
 func roof_fill(rect: Rect2, group: StringName) -> void:

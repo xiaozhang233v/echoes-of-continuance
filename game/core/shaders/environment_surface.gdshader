@@ -5,6 +5,8 @@ shader_type canvas_item;
 uniform float contrast = 1.16;
 uniform bool hide_surface = false;
 uniform float keep_top = 0.0;
+uniform float recess_depth = 0.0;
+uniform float recess_top = 0.0;
 uniform int opening_count = 0;
 uniform vec4 openings[8];
 uniform bool memory = false;
@@ -27,8 +29,8 @@ vec4 city_sample(sampler2D image, vec2 pixel) {
 	uv = (floor(uv * size / 2.0) * 2.0 + 0.5) / size;
 	vec4 city = texture(image, uv);
 	vec2 px=1.0/size;
-	vec3 dark=min(min(texture(image,uv+vec2(5.0,0.0)*px).rgb,texture(image,uv-vec2(5.0,0.0)*px).rgb),min(texture(image,uv+vec2(0.0,5.0)*px).rgb,texture(image,uv-vec2(0.0,5.0)*px).rgb));
-	city=unlit_city(city,dark,uv,memory);
+	vec3 surround=city_surround(texture(image,uv+vec2(8.0,0.0)*px),texture(image,uv-vec2(8.0,0.0)*px),texture(image,uv+vec2(0.0,8.0)*px),texture(image,uv-vec2(0.0,8.0)*px),city);
+	city=unlit_city(city,surround,uv,memory);
 	float luma = dot(city.rgb, vec3(0.2126, 0.7152, 0.0722));
 	city.rgb = mix(vec3(luma), city.rgb, memory ? 0.72 : 0.58);
 	city.rgb *= memory ? vec3(0.83, 0.88, 0.90) : vec3(0.63, 0.71, 0.78);
@@ -50,6 +52,14 @@ void fragment() {
 	vec2 pixel = fract(UV) / TEXTURE_PIXEL_SIZE;
 	vec2 screen = SCREEN_UV / SCREEN_PIXEL_SIZE;
 	art.rgb = clamp((art.rgb - vec3(0.32)) * contrast + vec3(0.34), vec3(0.0), vec3(1.0));
+	if (recess_depth > 0.0) {
+		// The same masonry sits behind the broken foreground slab. The
+		// overhang shades its top; retain texture instead of a flat dark fill.
+		float contact = mix(0.76, 1.0, smoothstep(0.0, 52.0, world_pixel.y - recess_top));
+		float luma = dot(art.rgb, vec3(0.2126, 0.7152, 0.0722));
+		vec3 recessed = mix(art.rgb, vec3(luma), 0.10) * 0.68 * contact;
+		art.rgb = mix(art.rgb, recessed, recess_depth);
+	}
 	if (hide_surface && pixel.y >= keep_top) {
 		art.a = 0.0;
 	}

@@ -46,7 +46,10 @@ func build() -> void:
 	var low := ground - LOW_CEILING
 	var strip := b.wall(x0, C3_X, ground, ["wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png", "wall_bay_breach_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], ceiling, true, true, [x0 + 1040])
 	b.shaft(x0 + 1120, ground - 380, 440)
-	b.wall(C3_X, x1, ground, ["wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], low, false)
+	# The office's structural floor is also this corridor's ceiling. Keep its
+	# collision, but do not draw an outdoor paving/ceiling strip below the room.
+	b.wall(C3_X, x1, ground, ["wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png", "wall_bay_plain_b.png", "wall_bay_plain_a.png"], low, false, false)
+	world.add_solid(Rect2(C3_X,low-60,x1-C3_X,60),3)
 	world.add_solid(Rect2(C3_X, ceiling - 60, x1 - C3_X, low - ceiling + 60), 3)
 	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.PRESENT, -10)
 	b.dark_fill(Rect2(C3_X, ceiling - 400, x1 - C3_X, low - ceiling + 400), SliceBuilder.MEMORY, -10)
@@ -54,15 +57,27 @@ func build() -> void:
 	b.tile_x("wall_upper_band_b.png", C3_X, x1, low - 452.0, SliceBuilder.BOTH, -9, Color(0.55, 0.53, 0.52))
 	# Reserve one continuous wall/floor for the offices, without a window band
 	# running behind their furniture or three separate pasted-on room shells.
-	b.tile_rect("wall_bay_plain_a.png",Rect2(C3_X,low-252,x1-C3_X,190),SliceBuilder.BOTH,-8,Color(0.82,0.84,0.81),38)
-	b.tile_rect("floor_slab_b.png",Rect2(C3_X,low-62,x1-C3_X,20),SliceBuilder.BOTH,-7)
-	for i in 3:
-		for layer in [SliceBuilder.PRESENT,SliceBuilder.MEMORY]:
+	# Only four pixels bridge the kit band to the modeled ceiling. The former
+	# 190px backing kept drawing an entire wall hidden behind each office.
+	b.recess(Rect2(C3_X,low-252,x1-C3_X,4),SliceBuilder.BOTH,-8)
+	# OfficeGallery supplies one thick floor/beam, with no asphalt lip or gap
+	# between a floating furniture image and a separate 2D road underneath.
+	for layer in [SliceBuilder.PRESENT,SliceBuilder.MEMORY]:
+		var gallery:=OfficeGallery.new()
+		gallery.position=Vector2(C3_X,low-62)
+		gallery.width=x1-C3_X
+		gallery.lower_wall_top=ground-240.0+SliceBuilder.BAY_SINK
+		gallery.memory=layer==SliceBuilder.MEMORY
+		gallery.z_index=-5
+		gallery.add_to_group(layer)
+		world.add_child(gallery)
+		for i in 3:
 			var office := OfficeAlcove.new()
+			office.gallery=gallery
 			office.position=Vector2(C3_X+32+i*448,low-62)
 			office.memory=layer==SliceBuilder.MEMORY
 			office.variant=i
-			office.z_index=-6
+			office.z_index=-5
 			office.add_to_group(layer)
 			world.add_child(office)
 	# Where the ceiling drops into the corridor: a pillar up to the mezzanine top.

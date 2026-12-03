@@ -26,6 +26,8 @@ const CREAK_SECONDS := 2.0
 const COLUMNS := [6620.0, 7250.0, 7956.0 + EAST_SHIFT, 8200.0 + EAST_SHIFT, 9000.0 + EAST_SHIFT]
 ## The wall pier visible behind the gantry, lost in the later ruined layer.
 const LOST_PIER_X := 8736.0
+## The torn silhouette can recede by 54px. Back it past the deepest notch.
+const BANK_BACKING_LAP := 64.0
 
 var platform_body: StaticBody2D
 var platform_art: Array[Sprite2D] = []
@@ -82,11 +84,12 @@ func build() -> void:
 	b.floor_run(FAULT.y, PLATFORM.x, ground)
 	b.floor_run(PLATFORM.y, x1, ground)
 	# Shallow pit under the crack (Present); falling in sends Elias back.
-	b.floor_run(CRACK.x, CRACK.y, ground + 120, 1)
+	# Preserve the safe respawn collider without drawing a road inside the pit.
+	world.add_solid(Rect2(CRACK.x, ground + 120, CRACK.y - CRACK.x, 240), 1)
 	# Overscan behind the chipped banks too: their transparent notches must
 	# reveal the recessed wall, never narrow black rectangles below the rim.
-	b.recess(Rect2(CRACK.x-32,ground,CRACK.y-CRACK.x+64,600),SliceBuilder.PRESENT)
-	b.recess(Rect2(FAULT.x-32,ground,FAULT.y-FAULT.x+64,600),SliceBuilder.PRESENT)
+	b.recess(Rect2(CRACK.x-BANK_BACKING_LAP,ground,CRACK.y-CRACK.x+2*BANK_BACKING_LAP,600),SliceBuilder.PRESENT,-9,1.0)
+	b.recess(Rect2(FAULT.x-BANK_BACKING_LAP,ground,FAULT.y-FAULT.x+2*BANK_BACKING_LAP,600),SliceBuilder.PRESENT,-9,1.0)
 	trigger(Rect2(CRACK.x, ground + 60, CRACK.y - CRACK.x, 60), func(_t: SliceTrigger) -> void: world.soft_respawn(), 1, false)
 	# Each bank gets its own textured rock section in break_floor_edge below;
 	# repeating the same 360px end stamp made all four cliffs look identical.

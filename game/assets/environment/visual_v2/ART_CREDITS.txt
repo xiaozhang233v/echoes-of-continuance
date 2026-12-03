@@ -12,6 +12,12 @@ two-pixel width difference without modifying the original raster assets.
 Near-plane transparency is retained. New assets use versioned filenames;
 the existing environment kit and character raster files are unchanged.
 
+shaft_core_present.png and shaft_core_memory.png (2026-12-02): derived from
+the corresponding kit wall_bay_plain_a, cropped at 1:1 pixels with a narrow
+edge blend by tools/build_shaft_core.py. No AI generation or new source art.
+The crops exclude light fixtures, columns and floor plinths; matching wrap
+edges avoid hard seams in the recessed wall and office backing surfaces.
+
 Arknights reference: composition, material thickness, depth and lighting
 were used as visual guidance. No reference-game artwork was copied into
 the project. Existing environment kit credits remain in their own folders.

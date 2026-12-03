@@ -6,7 +6,12 @@ var memory:=false
 var variant:=0
 var viewport: SubViewport
 var furniture: Node3D
+var gallery: OfficeGallery
 func _ready() -> void:
+	if is_instance_valid(gallery):
+		viewport=gallery.viewport
+		furniture=gallery.add_office(variant,global_position.x-gallery.global_position.x+208)
+		return
 	var width:=416
 	viewport=SubViewport.new()
 	viewport.name="FurnitureViewport"
