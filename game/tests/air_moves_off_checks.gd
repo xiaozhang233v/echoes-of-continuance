@@ -162,5 +162,12 @@ func test_pause_help() -> void:
 	event.action = &"pause"
 	event.pressed = true
 	world._unhandled_input(event)
-	check(world.hud.card_title == "Paused" and world.hud.card_body.contains("J ground strike"), "pause help resolves its translation keys")
-	check(not world.hud.card_body.contains("plunge") and not world.hud.card_body.contains("air slash"), "pause help advertises no disabled air attacks")
+	var menu := world.pause_menu
+	check(paused and menu.is_visible_in_tree(), "pause opens the pause menu")
+	menu.get_node("%Controls").pressed.emit()
+	var help: Label = menu.get_node("%HelpText")
+	check(help.is_visible_in_tree() and help.text.contains("J ground strike"), "pause help resolves its translation keys")
+	check(not help.text.contains("plunge") and not help.text.contains("air slash"), "pause help advertises no disabled air attacks")
+	menu.get_node("%HelpBack").pressed.emit()
+	menu.get_node("%Resume").pressed.emit()
+	check(not paused and not menu.visible, "Resume unpauses the game")

@@ -196,9 +196,12 @@ func _replay_saved_session() -> void:
 		replacement.free()
 
 
-func _return_to_title() -> void:
-	var path := String(ProjectSettings.get_setting("application/run/main_scene"))
-	get_node("/root/PixelDisplay").change_scene_from(self, path)
+func checkpoint_status() -> String:
+	if _save_error != OK:
+		return tr("Autosave failed. An older checkpoint may be available.")
+	if not _last_saved.is_empty():
+		return tr("Saved at the last checkpoint.")
+	return ""
 
 
 ## The SliceLayout room around [param at]: enemies hunt only there.

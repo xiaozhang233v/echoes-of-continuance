@@ -100,7 +100,7 @@ The screenshot evidence is stored with Git LFS. Install [Git LFS](https://git-lf
 | K | Push. Press K to escape when a hound has knocked Elias down and pinned him. |
 | Q | Switch between Present and Memory. |
 | E | Interact. |
-| Esc | Pause. |
+| Esc | Open or close the pause menu. Close a reading card when one is open. |
 | F9 | Toggle pixel display mode. |
 
 ## Rooms

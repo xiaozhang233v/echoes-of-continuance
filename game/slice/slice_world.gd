@@ -21,6 +21,8 @@ signal room_changed(from: StringName, to: StringName)
 signal progress_changed
 
 const PLAYER_SCENE := preload("res://player/player_texel1.tscn")
+const PAUSE_MENU_SCENE := preload("res://ui/pause_menu.tscn")
+const PauseMenu := preload("res://ui/pause_menu.gd")
 
 @export var spawn_point := Vector2(200, 560)
 @export var bounds := Rect2(0, 0, 2560, 720)
@@ -83,6 +85,7 @@ var seam: LayerSeam
 var refusal: RefusalOutline
 var ambient: CanvasModulate
 var hud: SliceHud
+var pause_menu: PauseMenu
 var current_layer := 0
 var cooldown_remaining := 0.0
 var death_timer := -1.0
@@ -176,6 +179,14 @@ func _ready() -> void:
 	hud.name = "Hud"
 	add_child(hud)
 	hud.card_closed.connect(_on_card_closed)
+	pause_menu = PAUSE_MENU_SCENE.instantiate()
+	pause_menu.resume_requested.connect(_resume_play)
+	pause_menu.title_requested.connect(_return_to_title)
+	var pause_layer := CanvasLayer.new()
+	pause_layer.name = "PauseLayer"
+	pause_layer.layer = hud.layer + 1
+	add_child(pause_layer)
+	pause_layer.add_child(pause_menu)
 	player.pulse_refused.connect(hud.pulse_empty)
 	hud.health = player.health
 	hud.max_health = player.MAX_HEALTH
@@ -412,7 +423,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if room_wipe_active:
 		return
 	if event.is_action_pressed("pause") and not get_tree().paused:
-		open_card(tr("PAUSED"), tr("SLICE_PAUSE_BODY"))
+		_pause_play()
+		pause_menu.open()
+		pause_menu.set_checkpoint_status(checkpoint_status())
 		get_viewport().set_input_as_handled()
 		return
 	if player == null or player.health <= 0:
@@ -428,12 +441,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
-## Reading card or pause: freezes the world until E or Esc.
+## Reading cards freeze the world until E or Esc.
 func open_card(title: String, body: String) -> void:
 	hud.show_card(title, body)
 	if testing:
 		return
 	paused_by_card = true
+	_pause_play()
+
+
+func _pause_play() -> void:
 	pending_actions.clear()
 	player.synchronize_input()
 	get_tree().paused = true
@@ -443,9 +460,31 @@ func _on_card_closed() -> void:
 	if not paused_by_card:
 		return
 	paused_by_card = false
+	_resume_play()
+
+
+func _resume_play() -> void:
 	get_tree().paused = false
 	_sync_action_buttons()
 	player.synchronize_input()
+
+
+func _return_to_title() -> void:
+	var tree := get_tree()
+	var from_pause := pause_menu.visible
+	if from_pause:
+		pause_menu.close()
+	var path := String(ProjectSettings.get_setting("application/run/main_scene"))
+	var error: Error = get_node("/root/PixelDisplay").change_scene_from(self, path)
+	if error == OK:
+		tree.paused = false
+	elif from_pause:
+		pause_menu.open()
+		pause_menu.show_status(tr("Could not return to the title."))
+
+
+func checkpoint_status() -> String:
+	return ""
 
 
 func _sync_action_buttons() -> void:

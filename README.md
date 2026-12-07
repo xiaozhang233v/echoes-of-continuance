@@ -47,7 +47,7 @@ The [play guide](game/README.md) gives the portable executable name and installa
 | Shift | Slide with a brief invulnerability window. Solid enemies stop the slide. |
 | Q | Switch between Present and Memory once the Anchor is acquired. |
 | E | Use the highlighted machine, pick up an item or read a display. |
-| Esc | Pause or close a reading card. |
+| Esc | Open or close the pause menu. Close a reading card when one is open. |
 | F9 | Toggle pixel display mode. |
 
 ## How the slice works
