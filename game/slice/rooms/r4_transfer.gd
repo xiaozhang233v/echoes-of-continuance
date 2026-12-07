@@ -113,7 +113,7 @@ func build() -> void:
 	# Transfer platform: Present collapses, Memory twin intact at the same height.
 	b.piece("gantry_frame_a.png", Vector2((PLATFORM.x + PLATFORM.y) / 2.0, ground + 30), "bc", SliceBuilder.BOTH, -7)
 	for i in 2:
-		var at := Vector2(PLATFORM.x + i * 300.0, ground - 6)
+		var at := Vector2(PLATFORM.x + i * 300.0, ground - 25)
 		platform_art.append(b.piece("gantry_platform_a.png", at, "tl", SliceBuilder.PRESENT, -1))
 		b.piece("gantry_platform_a.png", at, "tl", SliceBuilder.MEMORY, -1)
 	platform_body = world.add_solid(Rect2(PLATFORM.x, ground, PLATFORM.y - PLATFORM.x, 40), 1)

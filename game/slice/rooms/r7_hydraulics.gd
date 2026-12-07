@@ -109,7 +109,7 @@ func build() -> void:
 			instructions.highlight_art.append(board)
 	# West stairs: Memory only (broken in the Present).
 	_stairs(WEST_STAIRS, F1, F2, true)
-	b.block(Rect2(F2_WEST.x, F2, F2_WEST.y - F2_WEST.x, 40), 3)
+	_landing(F2_WEST, F2)
 	var distributor := interactable(&"distributor", Vector2(DISTRIBUTOR, F2 - 60), "", _operate.bind(&"distributor"), 1, 60)
 	distributor.highlight_art.assign(controls.distributor)
 	b.piece("tower_pin_a.png", Vector2(PIN, F2), "bc", SliceBuilder.BOTH, -1)
@@ -136,11 +136,11 @@ func build() -> void:
 	memory_bridge = world.add_solid(Rect2(BRIDGE.x, F1, BRIDGE.y - BRIDGE.x, 30), 2)
 	memory_bridge.add_to_group(SliceBuilder.MEMORY)
 	_build_deck(memory_bridge, &"memory")
-	b.block(Rect2(F2_EAST.x, F2, F2_EAST.y - F2_EAST.x, 40), 3)
+	_landing(F2_EAST, F2)
 	arc = enemy(ARC, Vector2(F2_EAST.x + 220, F2 - 40), &"c4")
 	arc.sleep()
 	_stairs(EAST_STAIRS, F2, F3, true)
-	b.block(Rect2(F3_SPAN.x, F3, F3_SPAN.y - F3_SPAN.x, 40), 3)
+	_landing(F3_SPAN, F3)
 	# Exit gate: Present mover; Memory keeps its existing collision.
 	gate = AnimatableBody2D.new()
 	gate.collision_layer = 0 if gate_supplied() else 1
@@ -166,6 +166,20 @@ func build() -> void:
 	var landing := checkpoint_trigger(&"r7_f2", Vector2(DISTRIBUTOR, F2 - 60), Rect2(F2_WEST.x, F2 - 120, F2_WEST.y - F2_WEST.x, 120))
 	landing.id = &"r7_f2"
 	_refresh_facilities()
+
+
+func _landing(span: Vector2, floor_y: float) -> void:
+	var rect := Rect2(span.x, floor_y, span.y - span.x, 40)
+	b.block(rect, 1)
+	world.add_solid(rect, 2)
+	for x in range(int(span.x), int(span.y), 300):
+		# The first piece on each F2 landing crosses a hydraulic column.
+		var z := -7 if floor_y == F2 and x == span.x else -1
+		var platform := b.piece("gantry_platform_a.png", Vector2(x, floor_y - 25), "tl", SliceBuilder.MEMORY, z) as Sprite2D
+		var width := span.y - x
+		if width < platform.texture.get_width():
+			platform.region_enabled = true
+			platform.region_rect = Rect2(0, 0, width, platform.texture.get_height())
 
 
 func _build_deck(holder: Node2D, layer := &"present") -> void:

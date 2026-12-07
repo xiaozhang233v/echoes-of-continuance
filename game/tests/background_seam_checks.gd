@@ -715,7 +715,7 @@ func audit_run_ends() -> void:
 					if not frames.any(func(f: Rect2i) -> bool: return f.has_point(Vector2i(outside, r.get_center().y))):
 						continue
 					var joined := items.any(func(o: Dictionary) -> bool:
-						return o != run and o.vis[layer] and (o.kind == "floor" or o.short.begins_with("gantry_platform") or o.short.begins_with("bridge_deck")) 							and absi((o.rect.end.x if side < 0 else o.rect.position.x) - edge) <= 2 and absi(o.rect.position.y - r.position.y) <= 8)
+						return o != run and o.vis[layer] and (o.kind == "floor" or o.short.begins_with("gantry_platform") or o.short.begins_with("bridge_deck")) 							and absi((o.rect.end.x if side < 0 else o.rect.position.x) - edge) <= 2 and absi(o.rect.position.y + (25 if o.short.begins_with("gantry_platform") else 0) - r.position.y) <= 8)
 					var cut := Rect2i(edge - 2 if side > 0 else edge, r.position.y, 2, r.size.y)
 					var covered := items.any(func(o: Dictionary) -> bool:
 						return o != run and o.structural and o.vis[layer] and o.z > run.z and (o.rect as Rect2i).encloses(cut))

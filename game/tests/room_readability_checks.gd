@@ -156,18 +156,16 @@ func test_r3() -> void:
 			anchor = item
 	room._take_anchor(anchor)
 	world.hud.close_card()
-	check(has_property(room, &"trial_indicator"), "R3 safe trial has a visible instruction indicator")
-	var indicator: CanvasItem = room.get("trial_indicator") if has_property(room, &"trial_indicator") else null
-	if indicator:
-		check(indicator.is_visible_in_tree(), "R3 trial indicator appears once the Anchor is collected")
+	# The switch instruction is the head hint only; the old floor marker duplicated it.
+	check(not has_property(room, &"trial_indicator"), "R3 has no floor marker duplicating the switch hint")
+	check(world.hud.head_id() == &"switch", "R3 switch hint appears above Elias once the Anchor is collected")
 	for value in [0, 1]:
 		layer(value)
 		world.player.position = Vector2(trial_x, room.ground - world.player.body_size.y / 2.0)
 		world.cooldown_remaining = 0.0
 		await physics_frame
 		check(world.try_switch_layer() and world.current_layer == 1 - value, "R3 trial successfully switches from layer %d" % value)
-	if indicator:
-		check(not indicator.is_visible_in_tree(), "R3 trial indicator disappears after the first successful switch")
+	check(world.hud.head_id() != &"switch", "R3 switch hint clears after the first successful switch")
 
 
 func test_r2() -> void:

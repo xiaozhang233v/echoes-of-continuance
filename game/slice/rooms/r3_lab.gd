@@ -21,7 +21,6 @@ var bench_empty: Node2D
 var bench_light: PointLight2D
 var anchor_spot: SliceInteractable
 var p1_done := false
-var trial_indicator: Label
 
 
 func build() -> void:
@@ -90,16 +89,7 @@ func build() -> void:
 	world.checkpoint_positions[&"r3_anchor"] = Vector2(BENCH_X + 80, ground - 60)
 	world.checkpoint_positions[&"r3_exit"] = Vector2(CLEAR_X + 120, ground - 60)
 	trigger(Rect2(CLEAR_X + 20, ground - 300, x1 - CLEAR_X - 20, 300), _p1_complete, 1, true)
-	trial_indicator = Label.new()
-	trial_indicator.text = "Q\n↓"
-	trial_indicator.position = Vector2(TRIAL_X - 8, ground - 62)
-	trial_indicator.add_theme_color_override("font_color", Color("3fe0f5"))
-	trial_indicator.add_theme_font_size_override("font_size", 18)
-	trial_indicator.z_index = 3
-	trial_indicator.visible = false
-	add_child(trial_indicator)
 	world.layer_changed.connect(func(_layer: int) -> void:
-		trial_indicator.hide()
 		world.hud.clear_head(&"switch"))
 
 
@@ -111,7 +101,6 @@ func reset_room() -> void:
 	super()
 	set_anchor_owned(false)
 	p1_done = false
-	trial_indicator.hide()
 
 
 func set_anchor_owned(owned: bool) -> void:
@@ -126,7 +115,6 @@ func _take_anchor(_spot: SliceInteractable) -> void:
 	if world.anchor_acquired:
 		return
 	set_anchor_owned(true)
-	trial_indicator.show()
 	world.open_card("Echo Anchor · prototype", "A wrist unit clamped to the test bench. Its build notes describe a sensor for recorded process data.\n\nThey do not describe what it does when it is worn.")
 	world.hud.show_head(&"switch", "Q  switch layer")
 	world.reach_checkpoint(&"r3_anchor")

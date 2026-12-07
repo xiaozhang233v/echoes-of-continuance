@@ -98,7 +98,11 @@ func build() -> void:
 	b.piece("prop_junction_broken_a.png", Vector2(PUDDLE.x - 12, ground - 120), "bl", SliceBuilder.PRESENT, -1)
 	b.piece("prop_cables_hanging_a.png", Vector2(PUDDLE.x + 2, ground - 132), "tl", SliceBuilder.PRESENT, 0)
 	b.piece("decal_hazard_floor_a.png", Vector2(PUDDLE.y, ground + 2), "bl", SliceBuilder.PRESENT, 0)
-	b.block(PLATFORM, 3)
+	b.block(PLATFORM, 1)
+	world.add_solid(PLATFORM, 2)
+	var platform := b.piece("gantry_platform_a.png", PLATFORM.position + Vector2(0, -25), "tl", SliceBuilder.MEMORY, -1) as Sprite2D
+	platform.region_enabled = true
+	platform.region_rect = Rect2(0, 0, PLATFORM.size.x, platform.texture.get_height())
 	# The pack can follow through the service corridor. Passing it must not
 	# leave the next defender inert in front of the player.
 	var c2_span := Vector2(x0, x1-80)

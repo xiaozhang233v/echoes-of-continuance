@@ -341,7 +341,7 @@ func test_memory_gantry() -> void:
 		if art.texture and art.texture.resource_path.ends_with("env_outerlab_mem_gantry_platform_a.png") and art.is_visible_in_tree() and art.z_index == -1:
 			positions.append(art.global_position)
 	for x in [room.PLATFORM.x, room.PLATFORM.x + 300.0]:
-		check(positions.has(Vector2(x, room.ground - 6)), "R4 Memory gantry platform at x=%d" % x)
+		check(positions.has(Vector2(x, room.ground - 25)), "R4 Memory gantry platform at x=%d" % x)
 	var expected := Rect2(room.PLATFORM.x, room.ground, room.PLATFORM.y - room.PLATFORM.x, 40)
 	var body := solid_at(expected.get_center(), 2)
 	var shape: CollisionShape2D = body.get_child(0) if body else null

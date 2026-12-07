@@ -171,6 +171,48 @@ func test_existing_holders() -> void:
 		check(not r3.bench.is_visible_in_tree() and r3.bench_empty.is_visible_in_tree(), "R3 empty bench survives layer changes")
 
 
+func check_memory_platform(rect: Rect2, label: String) -> void:
+	var spans: Array[Vector2] = []
+	var has_slab := false
+	for art: Sprite2D in world.find_children("*", "Sprite2D", true, false):
+		if not art.texture or not art.is_visible_in_tree():
+			continue
+		var bounds := art.global_transform * art.get_rect()
+		if not rect.intersects(bounds):
+			continue
+		var file := art.texture.resource_path.get_file()
+		if file.ends_with("floor_slab_b.png"):
+			has_slab = true
+		elif file == "env_outerlab_mem_gantry_platform_a.png" and art.is_in_group(SliceBuilder.MEMORY):
+			check(bounds.position.y == rect.position.y - 25 and art.global_scale == Vector2.ONE, label + ": native gantry at deck height")
+			spans.append(Vector2(bounds.position.x, bounds.end.x))
+	check(not has_slab, label + ": no visible slab")
+	var has_face := false
+	for face: FoundationFace in world.find_children("FoundationFace", "", true, false):
+		if face.is_visible_in_tree() and rect.intersects(face.area):
+			has_face = true
+			break
+	check(not has_face, label + ": no visible FoundationFace")
+
+	spans.sort()
+	var pieces := ceili(rect.size.x / 300.0)
+	check(spans.size() == pieces, label + ": gantry piece count")
+	for i in mini(pieces, spans.size()):
+		var start := rect.position.x + 300 * i
+		var end := minf(start + 300, rect.end.x)
+		check(absf(spans[i].x - start) <= 2 and absf(spans[i].y - end) <= 2, label + ": gantry x span %d–%d" % [start, end])
+		if i > 0:
+			check(absf(spans[i].x - spans[i - 1].y) <= 2, label + ": adjoining gantry pieces meet")
+
+	var solid_layers: Array[int] = []
+	for shape: CollisionShape2D in world.find_children("*", "CollisionShape2D", true, false):
+		var body := shape.get_parent() as StaticBody2D
+		if body and not shape.disabled and shape.shape is RectangleShape2D and shape.global_transform * shape.shape.get_rect() == rect:
+			solid_layers.append(body.collision_layer)
+	solid_layers.sort()
+	check(solid_layers == [1, 2], label + ": original rect has exactly one solid per layer")
+
+
 func run() -> void:
 	await load_slice()
 	await test_r5()
@@ -178,6 +220,11 @@ func run() -> void:
 	await test_r5_reset_and_direct_power()
 	test_r2()
 	test_existing_holders()
+	layer(1)
+	check_memory_platform(Rect2(16335, 300, 225, 40), "R7 west F2 landing")
+	check_memory_platform(Rect2(17130, 300, 330, 40), "R7 east F2 landing")
+	check_memory_platform(Rect2(17895, 0, 281, 40), "R7 F3 span")
+	check_memory_platform(Rect2(13300, 480, 260, 120), "R6 combat platform")
 	if failures.size() > 24:
 		print("... %d further failures retained in the count" % (failures.size() - 24))
 	print("LAYER STATE CHECKS PASSED (%d)" % checks if failures.is_empty() else "LAYER STATE CHECKS FAILED %d/%d" % [failures.size(), checks])
