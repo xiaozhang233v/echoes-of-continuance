@@ -24,6 +24,54 @@ func until(condition: Callable, count := 120) -> bool:
 		await frames(1)
 	return false
 
+func brightness(item: CanvasItem) -> float:
+	var tint := item.self_modulate
+	var current := item
+	while current:
+		tint *= current.modulate
+		current = current.get_parent() as CanvasItem
+	return tint.get_luminance()
+
+func check_new_art() -> void:
+	var room: SliceRoom = world.rooms[&"r1"]
+	var depth = room.get("depth")
+	check(depth != null, "R1 props have projected volume art")
+	if not depth:
+		return
+	var obstacles := []
+	for volume in depth.volumes:
+		if not volume.front_source.is_empty():
+			obstacles.append(volume)
+	check(obstacles.size() == 2, "Present cable assembly and Memory counter have volumes")
+	for layer in 2:
+		world.current_layer = layer
+		world.player.current_layer = layer
+		world.player.collision_mask = world.body_mask(layer)
+		world.apply_layer()
+		var group := SliceBuilder.PRESENT if layer == 0 else SliceBuilder.MEMORY
+		var bed: CanvasItem
+		for piece in depth.back_wall.find_children("*", "Sprite2D", true, false):
+			if str(piece.get_meta("authored_kit_file", "")).ends_with("prop_gurney_a.png") and piece.is_visible_in_tree():
+				bed = piece
+				break
+		check(bed != null, "current era has a visible rear-row bed")
+		for volume in obstacles:
+			check(volume.is_visible_in_tree() == (volume.group == group), "volume and contact shadow follow their era")
+			if volume.group != group:
+				continue
+			var shadow: PackedVector2Array = volume.contact_shadow
+			check(shadow.size() == 4, "each obstacle casts a floor quad")
+			if shadow.size() == 4:
+				var floor_shadow := Rect2(shadow[0], Vector2.ZERO)
+				for point in shadow:
+					floor_shadow = floor_shadow.expand(point)
+				check(floor_shadow.position.y == room.ground + SliceLayout.DEPTH_OFFSET.y and floor_shadow.end.y == room.ground, "shadow spans the full floor depth")
+			for face in volume.front_source:
+				check(face.is_visible_in_tree(), "front art is visible with its projected volume")
+				if bed:
+					check(brightness(face) > brightness(bed), "obstacle front reads brighter than the rear-row bed")
+
+
 func run() -> void:
 	world = load("res://slice/vertical_slice.tscn").instantiate()
 	world.testing = true
@@ -40,22 +88,7 @@ func run() -> void:
 		for node in world.find_children("*", "", true, false):
 			if node is ObstacleVolume:
 				check(node.get_meta("collision_rect") != rect, "no decorative collision-box frame surrounds either R1 prop")
-	var sources: Array[Sprite2D] = []
-	for node in world.find_children("*", "Sprite2D", true, false):
-		if node.has_meta("natural_prop_depth"):
-			sources.append(node)
-	check(sources.size() == 10, "the two assembled R1 props are polished in their existing layers")
-	for sprite in sources:
-		var shadow := sprite.get_node_or_null("SilhouetteShadow") as Sprite2D
-		check(shadow != null and shadow.texture == sprite.texture, "shadow follows the original alpha silhouette")
-		check(sprite.material is ShaderMaterial and sprite.material.shader.resource_path.ends_with("natural_prop_depth.gdshader"), "prop uses interior material shading rather than an outline")
-	for layer in 2:
-		world.current_layer = layer
-		world.player.current_layer = layer
-		world.player.collision_mask = world.body_mask(layer)
-		world.apply_layer()
-		for sprite in sources:
-			check(sprite.is_visible_in_tree() == sprite.get_node("SilhouetteShadow").is_visible_in_tree(), "prop and shadow share layer visibility")
+	check_new_art()
 	world.current_layer = 0
 	world.player.current_layer = 0
 	world.player.collision_mask = world.body_mask(0)

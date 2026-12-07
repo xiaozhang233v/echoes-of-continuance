@@ -31,8 +31,9 @@ extends SceneTree
 const KINDS := [
 	["wall_bay_", "bay"], ["wall_joint_", "joint"], ["wall_column_", "column"],
 	["wall_upper_band_", "band"], ["wall_upper_breach_", "band"],
-	["ceiling_slab_", "ceiling"], ["floor_slab_", "floor"], ["floor_hatch_", "floor"],
-	["floor_end_", "floor"], ["floor_fill_", "fill"],
+	["ceiling_cut_", "ceiling"], ["ceiling_slab_", "ceiling"], ["floor_front_", "floor"],
+	["floor_slab_", "floor"], ["floor_hatch_", "floor"], ["floor_end_", "floor"],
+	["floor_base_", "fill"], ["floor_fill_", "fill"],
 ]
 const LAYERS := ["present", "memory"]
 const SKY := Color8(255, 0, 0)
@@ -179,6 +180,13 @@ func collect() -> void:
 	for node in world.find_children("*", "", true, false):
 		order += 1
 		if under_canvas_layer(node):
+			continue
+		if node is RoofStructure and node.is_cut:
+			var cut_rect: Rect2 = node.global_transform * Rect2(Vector2.ZERO, node.size)
+			items.append({"node": node, "kind": "ceiling", "file": node.texture.resource_path, "short": "ceiling_tiles_a",
+				"rectf": cut_rect, "rect": Rect2i(cut_rect), "region": Rect2(), "flip": false, "tex_size": node.texture.get_size(),
+				"tiled": false, "z": z_of(node), "order": order, "structural": true, "opening": false,
+				"tint": tint_of(node), "strip": null, "vis": [false, false]})
 			continue
 		if node is OfficeGallery:
 			# Coverage is derived from the actual closed 3D building section,
@@ -563,7 +571,7 @@ func audit_repeats() -> void:
 	# Phase: abutting runs of the same strip in the same layer.
 	var runs: Dictionary = {}
 	for item in items:
-		if item.kind == "dark" or item.get("procedural",false) or not item.structural or not item.node.region_enabled:
+		if not item.node is Sprite2D or not item.structural or not item.node.region_enabled:
 			continue
 		if item.kind in ["bay", "joint", "column"]:
 			continue
@@ -688,8 +696,10 @@ func audit_run_ends() -> void:
 		world.apply_layer()
 		var rows: Dictionary = {}
 		for item in items:
-			if item.vis[layer] and item.kind in ["ceiling", "floor"] and item.short in ["floor_slab_a", "ceiling_slab_a", "ceiling_slab_b"] and item.node.region_enabled:
-				var key := "%s|%d|%d" % [item.short, item.rect.position.y, item.rect.size.y]
+			# The atlas cut and the clean R4 infill form one ceiling run in Memory.
+			var run_name: String = "ceiling_cut_a" if item.node is RoofStructure else item.short
+			if item.vis[layer] and item.kind in ["ceiling", "floor"] and run_name in ["floor_front_a", "ceiling_cut_a", "ceiling_slab_b"] and (item.node is RoofStructure or item.node.region_enabled):
+				var key := "%s|%d|%d" % [run_name, item.rect.position.y, item.rect.size.y]
 				if not rows.has(key):
 					rows[key] = []
 				rows[key].append(item)

@@ -83,7 +83,7 @@ func run() -> void:
 	await test_r6_puddle_shocks_a_pushed_hound()
 	await test_r6_bulwark_front_and_rear()
 	await test_r6_hatch_drops_the_bulwark()
-	await test_r6_death_restarts_only_c3()
+	await test_r6_death_restarts_room()
 	await test_r7_pressure_bridge_rules()
 	await test_r8_ending()
 	if failures.is_empty():
@@ -98,7 +98,8 @@ func test_kit_dressing() -> void:
 	check(KitCatalog.level_at([["on", 2], ["dim", 1], ["off", 1]], 0) == 1.0 and is_equal_approx(KitCatalog.level_at([["on", 2], ["dim", 1], ["off", 1]], 2), 0.45) and KitCatalog.level_at([["on", 2], ["dim", 1], ["off", 1]], 3) == 0.0, "flicker rhythms map on / dim / off to 1 / 0.45 / 0")
 	check(KitCatalog.level_at([["on", 2], ["off", 1]], 5) == 0.0, "flicker rhythms loop")
 	await load_slice()
-	var pod: Node2D = world.rooms[&"r1"].pod_open
+	var r1 = world.rooms[&"r1"]
+	var pod: Node2D = r1.pod_open
 	var groups := []
 	for child in pod.get_children():
 		groups.append(child.get_groups())
@@ -165,6 +166,11 @@ func test_kit_dressing() -> void:
 			continue
 		if short == "prop_drum_a" and is_equal_approx(x,world.rooms[&"r6"].x0+300):
 			continue
+		# Spec §5.5: Memory shows the intact table where Present has the toppled locker and cabinet.
+		if short == "prop_locker_oblique_a" and is_equal_approx(x, r1.LOCKER_X):
+			continue
+		if short == "prop_cabinet_oblique_a" and is_equal_approx(x, r1.LOCKER_X + 18):
+			continue
 		var fault_far: float = world.rooms[&"r4"].FAULT.y
 		var west_stair_end: float = world.rooms[&"r7"].WEST_STAIRS.y
 		var east_stair_end: float = world.rooms[&"r7"].EAST_STAIRS.y
@@ -173,6 +179,10 @@ func test_kit_dressing() -> void:
 		# A twin may differ in size (an intact duct is shorter than a sagging
 		# one): it counts when it covers a third of the smaller of the two.
 		var rect := Rect2(sprite.global_position, sprite.get_rect().size)
+		# In R1 the Memory twins of the cable assembly are mounted on the back wall (§5.5).
+		if ((short == "duct_b" and is_equal_approx(x, r1.CABLE_X - 18))
+				or (short == "prop_pipe_vertical_a" and is_equal_approx(x, r1.CABLE_X))):
+			rect.position = r1.depth.back_point(rect.position)
 		var covered := func(r: Rect2) -> bool:
 			var overlap := r.intersection(rect)
 			return overlap.get_area() >= minf(r.get_area(), rect.get_area()) / 3.0
@@ -423,11 +433,13 @@ func test_r6_hatch_drops_the_bulwark() -> void:
 	check(await until(func() -> bool: return bulwark.action_state() == &"gone", 200) >= 0, "it overloads in the pit")
 
 
-func test_r6_death_restarts_only_c3() -> void:
+func test_r6_death_restarts_room() -> void:
 	await load_slice(&"r6")
 	var r6 = world.rooms[&"r6"]
 	r6.power_on()
 	await frames(150)
+	var c2_enemies := [r6.hounds[0], r6.hounds[1], r6.gun]
+	var c2_health := c2_enemies.map(func(enemy) -> int: return enemy.health)
 	for hound in r6.hounds:
 		hound.take_hit(99, Vector2.ZERO)
 	r6.gun.take_hit(99, Vector2.ZERO)
@@ -441,10 +453,12 @@ func test_r6_death_restarts_only_c3() -> void:
 	r6.bulwark.health = 1
 	world.player.invulnerability = 0.0
 	world.player.take_damage(99)
-	await until(func() -> bool: return world.death_timer < 0.0 and world.player.health == world.player.MAX_HEALTH, 200)
+	check(await until(func() -> bool: return world.player.health == world.player.MAX_HEALTH and not world.room_wipe_active, 200) >= 0, "R6 death wipe completes")
 	check(r6.bulwark.health == r6.bulwark.max_health, "dying in C3 restarts the Bulwark")
-	check(r6.hounds[0].action_state() == &"gone", "C2's hounds stay down")
-	check(absf(world.player.global_position.x - (r6.C3_X + 60)) < 2.0, "Elias returns at the C3 checkpoint")
+	for i in c2_enemies.size():
+		check(c2_enemies[i].health == c2_health[i] and c2_enemies[i].action_state() != &"gone", "R6 death revives C2 enemy %d" % i)
+	check(not world.cleared_encounters.has(&"c2"), "R6 death reopens the cleared C2 encounter")
+	check(absf(world.player.global_position.x - (r6.x0 + 140)) < 2.0, "Elias returns to the R6 entrance")
 
 
 func test_r7_pressure_bridge_rules() -> void:
@@ -466,8 +480,8 @@ func test_r7_pressure_bridge_rules() -> void:
 	check(is_equal_approx(r7.bridge.position.y, r7.F2) and r7.gate.position.y < r7.GATE.position.y - r7.GATE.size.y + 1, "with the pin in, pressure to the gate opens it and the bridge stays up")
 	world.respawn()
 	await frames(2)
-	check(r7.power_on and r7.latched and not r7.to_bridge, "recovery keeps power, distributor and pin progress")
-	check(is_equal_approx(r7.bridge.position.y, r7.F2) and r7.gate.position.y < r7.GATE.position.y - r7.GATE.size.y + 1, "recovery retains the raised bridge and supplied open gate")
+	check(not r7.power_on and not r7.latched and not r7.to_bridge, "recovery resets power, distributor and pin")
+	check(is_equal_approx(r7.bridge.position.y, r7.F1) and r7.gate.position == r7.GATE.position, "recovery lowers the bridge and closes the gate")
 
 
 func test_r8_ending() -> void:

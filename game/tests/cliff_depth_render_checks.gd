@@ -10,15 +10,7 @@ func scene_image(left_bank: bool, depth_on: bool) -> Image:
 	recess.depth_shading=1.0 if depth_on else 0.0
 	recess.z_index=-9
 	vp.add_child(recess)
-	var slab := Sprite2D.new()
-	slab.centered=false
-	slab.texture=KitCatalog.texture(KitCatalog.file("floor_slab_a.png",&"present"))
-	slab.position=Vector2(6464 if left_bank else 6720,600)
-	slab.z_index=-2
-	vp.add_child(slab)
-	EnvironmentSurface.foundation(slab,"env_outerlab_pre_floor_slab_a.png",Rect2(slab.position,Vector2(256,160)))
-	var face := slab.get_node("FoundationFace") as FoundationFace
-	face.break_edge(not left_bank,600)
+	add_bank_faces(vp, 6464 if left_bank else 6720, left_bank)
 	if depth_on:
 		var edge := CliffDepth.new()
 		edge.position=Vector2(6720,600)

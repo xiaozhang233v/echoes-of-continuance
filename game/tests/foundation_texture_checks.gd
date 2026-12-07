@@ -1,10 +1,9 @@
 extends SceneTree
-## Checks original-art sampling, complete coverage and shared floor seams.
+## Check the source pixels, registration and fracture state used by the floor runs.
 var checks := 0
 var failures: Array[String] = []
 
-func _initialize() -> void:
-	call_deferred("run")
+func _initialize() -> void: call_deferred("run")
 
 func check(ok: bool, label: String) -> void:
 	checks += 1
@@ -12,64 +11,46 @@ func check(ok: bool, label: String) -> void:
 		failures.append(label)
 		print("FAIL: ", label)
 
-func face(rect: Rect2, lip: float, memory := false) -> FoundationFace:
-	var item := FoundationFace.new()
-	item.area = rect
-	item.top_lip = lip
-	item.memory = memory
-	item.source_texture = KitCatalog.texture(KitCatalog.file("floor_slab_a.png", &"memory" if memory else &"present"))
-	return item
-
 func run() -> void:
-	var slab := face(Rect2(-40, 600, 1760, 72), 7)
-	var fill := face(Rect2(-40, 672, 1760, 168), 0)
-	var memory := face(slab.area, 7, true)
-	var first := slab.panels()
-	check(first == slab.panels(), "repeated sampling is stable")
-	var other := memory.panels()
-	check(first.size() == other.size(), "both layers use the same panel count")
-	var variants := {}
-	for item in [slab, fill, memory]:
-		var panels: Array[Dictionary] = item.panels()
-		var covered := 0.0
-		var source_bounds := Rect2(Vector2.ZERO, item.source_texture.get_size())
-		for i in panels.size():
-			var panel: Dictionary = panels[i]
-			var clip: Rect2 = panel.clip
-			var source: Rect2 = panel.source
-			covered += clip.get_area()
-			check(source_bounds.encloses(source), "original-art crop stays inside its texture")
-			check(source.size == clip.size, "source pixels are not stretched")
-			for j in range(i + 1, panels.size()):
-				check(not clip.intersects(panels[j].clip), "panels do not overlap or darken each other")
-		check(is_equal_approx(covered, item.area.size.x * (item.area.size.y - item.top_lip)), "every visible foundation pixel is covered")
-	for i in first.size():
-		check(first[i].clip == other[i].clip and first[i].source == other[i].source and first[i].flip == other[i].flip, "layer switch preserves spatial registration")
-		variants[str(first[i].source.position.x) + ":" + str(first[i].flip)] = true
-	check(variants.size() > 6, "source samples vary instead of repeating one painted block")
-	# The slab/fill boundary cuts a shared row; source x and tint must agree.
-	var seam_checks := 0
-	for a in slab.panels():
-		if not is_equal_approx(a.clip.end.y, 672):
-			continue
-		for b in fill.panels():
-			if a.world_rect == b.world_rect:
-				seam_checks += 1
-				check(a.source.position.x == b.source.position.x and a.flip == b.flip and a.tone == b.tone, "adjacent floor nodes sample one continuous panel")
-				check(is_equal_approx(a.source.end.y, b.source.position.y), "source rows meet without a gap")
-	check(seam_checks > 6, "slab/fill seam was actually exercised")
-	var world = load("res://slice/vertical_slice.tscn").instantiate()
+	var world: VerticalSlice = load("res://slice/vertical_slice.tscn").instantiate()
 	world.testing = true
 	root.add_child(world)
+	var builder := SliceBuilder.new(world)
+	for group: StringName in [SliceBuilder.PRESENT, SliceBuilder.MEMORY]:
+		var era := &"present" if group == SliceBuilder.PRESENT else &"memory"
+		var road := KitCatalog.texture(KitCatalog.file("floor_slab_a.png", era))
+		# Cross the texture origin and continue at an arbitrary split inside the strip.
+		for run: Rect2 in [Rect2(-40, 600, 1800, 72), Rect2(1760, 600, 250, 72)]:
+			var phase := 1560.0 if run.position.x == -40 else 160.0
+			for short: String in ["floor_front_a.png", "floor_base_a.png"]:
+				var front := short == "floor_front_a.png"
+				var rect := run if front else Rect2(run.position.x, 672, run.size.x, 168)
+				var sprite := builder.tile_rect(short, rect, group)
+				var face := sprite.get_node_or_null("FoundationFace") as FoundationFace
+				check(face != null, "%s %s uses the fracture-aware foundation" % [era, short])
+				if not face:
+					continue
+				check(face.source_texture == KitCatalog.texture(KitCatalog.file(short, era)), "face samples the matching era's strip")
+				check(face.get("road_texture") == road, "road keeps its original slab texture")
+				check(face.top_lip == (7 if front else 0), "front retains its rim and base begins at row zero")
+				check(face.area == rect and sprite.region_rect == Rect2(Vector2(phase, 0), rect.size), "strip coordinates tile at world x without stretching")
+				check(face.texture_repeat == CanvasItem.TEXTURE_REPEAT_ENABLED, "strip covers runs longer than one texture")
+				if not front:
+					check(face.material.get_shader_parameter("road_y") < rect.position.y - 4, "base starts with its painted panels below the road shader")
+				face.break_edge(true, 600)
+				check(face.material.get_shader_parameter("edge_left_x") == rect.position.x and sprite.material.get_shader_parameter("edge_left_x") == rect.position.x, "fracture cuts face and retained rim at the same bank")
+		var platform := builder.tile_x("floor_slab_b.png", -40, 230, 400, group)
+		var platform_face := platform.get_node_or_null("FoundationFace") as FoundationFace
+		check(platform_face != null and platform_face.source_texture == road and platform_face.top_lip == 7, "raised platform retains original concrete sampling")
+		for short: String in ["ceiling_cut_a.png", "ceiling_tiles_a.png", "floor_front_a.png", "floor_base_a.png"]:
+			var material := EnvironmentSurface.material_for(KitCatalog.file(short, era))
+			check(material.get_shader_parameter("contrast") == 1.0, "%s %s preserves authored contrast" % [era, short])
 	var misplaced_heap := false
 	for node in world.find_children("*", "Sprite2D", true, false):
 		if node.texture and node.texture.resource_path.ends_with("fg_heap_a.png") and node.global_position.x < 80 and node.global_position.y > 620:
 			misplaced_heap = true
 	check(not misplaced_heap, "R1 has no foreground heap painted over the foundation")
 	world.queue_free()
-	slab.free()
-	fill.free()
-	memory.free()
 	await process_frame
 	print("FOUNDATION TEXTURE CHECKS ", "PASSED" if failures.is_empty() else "FAILED", " (", checks, "), failures=", failures.size())
 	quit(0 if failures.is_empty() else 1)

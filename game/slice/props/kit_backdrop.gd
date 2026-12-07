@@ -14,6 +14,7 @@ var _sets: Dictionary = {&"present": [], &"memory": []}
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = -10
 	for kit_layer: StringName in _sets:
 		# Full-height panorama, shared world coordinates across every opening.

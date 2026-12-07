@@ -27,7 +27,7 @@ func build() -> void:
 			lamp.set_powered(false)
 	b.ceiling(x0, x1, ceiling)
 	for group: StringName in [SliceBuilder.PRESENT, SliceBuilder.MEMORY]:
-		b.roof_fill(Rect2(OVERLOOK.x, ceiling - 400, OVERLOOK.y - OVERLOOK.x, 400), group)
+		b.roof_fill(Rect2(OVERLOOK.x, ceiling - 452, OVERLOOK.y - OVERLOOK.x, 400), group)
 		b.tile_rect("wall_upper_band_a.png", Rect2(OVERLOOK.x, ceiling, OVERLOOK.y - OVERLOOK.x, 172), group, -9)
 		b.tile_rect("wall_upper_band_a.png", Rect2(OVERLOOK.x, -64, OVERLOOK.y - OVERLOOK.x, 68), group, -8, Color.WHITE, 132)
 		# Crop the bay's transparent pane. It retains the opening metadata used
@@ -68,6 +68,18 @@ func entered() -> void:
 	world.hud.hint = ""
 	if not world.player.animation_event.is_connected(_on_step):
 		world.player.animation_event.connect(_on_step)
+
+
+func reset_room() -> void:
+	super()
+	ended = false
+	world.hud.ending = false
+	world.hud.fade = 0.0
+	world.hud.fade_target = 0.0
+	world.player.controls_enabled = true
+	argus.aim = 0.0
+	for mark in _prints.get_children():
+		mark.queue_free()
 
 
 ## Elias's own footprints, the only ones here.

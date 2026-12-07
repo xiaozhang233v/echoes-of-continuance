@@ -19,6 +19,7 @@ const LAMP_OUT_STEP := 0.45
 const WEAK_STEPS_SECONDS := 2.5
 const WEAK_STEP_SCALE := 0.4
 const CABLE_SPARK_SECONDS := 1.1
+const BACK_ROW_TINT := Color(0.82, 0.82, 0.82)
 
 var lamps: Array[KitLamp] = []
 ## Every failing light in the ward, nearest the pod first (strip tubes + lamps).
@@ -29,22 +30,82 @@ var pod_light: PointLight2D
 var label_read := false
 var intro_time := 0.0
 var intro_done := false
+var _intro_skipped := false
 var _cable_bounce := 0.0
 var _cable_spark := 0.0
 
 
 func build() -> void:
 	var ceiling := ground - SliceLayout.ROOM_HEIGHT
-	var strip := b.wall(x0, x1, ground, ["wall_bay_plain_a.png", "wall_bay_window_a.png", "wall_bay_plain_b.png", "wall_bay_door_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png"], ceiling)
+	var locker_rect := Rect2(LOCKER_X, ground - 93, 94, 93)
+	var cable_rect := Rect2(CABLE_X, ceiling, 56, ground - CABLE_GAP - ceiling)
+	b.ceiling(x0, x1, ceiling, 1, [Vector2(cable_rect.position.x - 24, cable_rect.end.x + 24)])  # The front cut covers the hanging rods at z = 0.
 	b.floor_run(x0 - 40, x1, ground)
 	world.add_solid(Rect2(x0 - 40, ceiling - 400, 40, ground - ceiling + 400), 3)
 	b.dark_fill(Rect2(x0 - 400, ceiling - 400, 400, 1400), SliceBuilder.PRESENT, 4)
 	b.dark_fill(Rect2(x0 - 400, ceiling - 400, 400, 1400), SliceBuilder.MEMORY, 4)
-	# Pod (landmark), closed until the intro opens it.
-	pod_closed = b.piece("prop_pod_closed_a.png", Vector2(POD_X, ground), "bl", SliceBuilder.BOTH, -1)
-	pod_open = b.piece("prop_pod_open_a.png", Vector2(POD_X, ground), "bl", SliceBuilder.BOTH, -1)
-	pod_open.visible = false
-	var glow := b.piece("light_pod_a.png", Vector2(POD_X + 90, ground - 60), "c", SliceBuilder.PRESENT, -1)
+	world.add_solid(locker_rect, 3).set_meta("natural_prop_depth", true)
+	world.add_solid(cable_rect, 1).set_meta("natural_prop_depth", true)
+	b.pillar(x0, ground, ceiling, 0)
+	partition(x1, ground, ceiling, true, 3, 0)
+	b.piece("prop_blast_door_open_a.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
+	var table := b.memory_block(locker_rect, 0)
+	# The Memory table already has a projected top on its volume.
+	for tile in table:
+		tile.get_node("FoundationFace").draw_road = false
+	interactable(&"pod_label", Vector2(POD_X + 90, ground - 50), "Read the pod's medical label", _read_label, 1, 130)
+	trigger(Rect2(CABLE_X - 6, cable_rect.end.y - 8, 68, 30), _touch_cable, 1, false)
+	world.spawn_point = Vector2(SPAWN_X, ground - 60)
+	world.checkpoint_position = world.spawn_point
+	world.checkpoint_id = &"r1_start"
+
+	enable_depth()
+	_build_back_wall(ceiling)
+	_build_volumes(ceiling, locker_rect, cable_rect, table)
+	depth.set_floor_decal(SliceBuilder.PRESENT, b.tex("decal_hazard_floor_a.png"), CABLE_X - 22)
+
+
+func _build_volumes(ceiling: float, locker_rect: Rect2, cable_rect: Rect2, table: Array[CanvasItem]) -> void:
+	for era: StringName in [SliceBuilder.PRESENT, SliceBuilder.MEMORY]:
+		depth.add_volume(Rect2(x0 - SliceLayout.WALL, ceiling, SliceLayout.WALL, ground - ceiling), [], era)
+		depth.add_volume(Rect2(x1 - SliceLayout.WALL / 2, ceiling, SliceLayout.WALL, ground - ceiling), [], era, SliceLayout.DOOR_HEIGHT)
+
+	b.piece("prop_locker_oblique_a.png", Vector2(LOCKER_X, ground), "bl", SliceBuilder.PRESENT, 0)
+	b.piece("prop_cabinet_oblique_a.png", Vector2(LOCKER_X + 18, ground - 49), "bl", SliceBuilder.PRESENT, 0)
+	depth.add_volume(locker_rect, table, SliceBuilder.MEMORY)
+
+	var cable_front: Array[CanvasItem] = [
+		b.piece("prop_pipe_vertical_a.png", cable_rect.position, "tl", SliceBuilder.PRESENT, 0),
+		b.piece("duct_b.png", cable_rect.position + Vector2(-18, 140), "tl", SliceBuilder.PRESENT, 0),
+	]
+	for i in 2:
+		var short := "prop_cables_hanging_a.png" if i == 0 else "prop_cables_hanging_b.png"
+		cable_front.append(b.piece(short, Vector2(CABLE_X + 4 + i * 24, cable_rect.end.y), "bl", SliceBuilder.PRESENT, 0))
+	var pipe := b.tex("prop_pipe_vertical_a.png").get_image()
+	var hanging := b.tex("prop_cables_hanging_a.png").get_image()
+	var cable_side := Image.create_empty(pipe.get_width(), int(cable_rect.size.y), false, Image.FORMAT_RGBA8)
+	var hanging_y := cable_side.get_height() - hanging.get_height()
+	for y in range(0, hanging_y, pipe.get_height()):
+		var rows := mini(pipe.get_height(), hanging_y - y)
+		cable_side.blit_rect(pipe, Rect2i(0, 0, pipe.get_width(), rows), Vector2i(0, y))
+	var hanging_x := floori((cable_side.get_width() - hanging.get_width()) * 0.5)
+	cable_side.blit_rect(hanging, Rect2i(Vector2i.ZERO, hanging.get_size()), Vector2i(hanging_x, hanging_y))
+	depth.add_volume(cable_rect, cable_front, SliceBuilder.PRESENT, 0.0, ImageTexture.create_from_image(cable_side))
+
+
+func _build_back_wall(ceiling: float) -> void:
+	var back := SliceBuilder.new(world, depth.back_wall)
+	var strip := back.wall(x0, x1 + 40, ground, ["wall_bay_plain_a.png", "wall_bay_window_a.png", "wall_bay_plain_b.png", "wall_bay_door_b.png", "wall_bay_window_b.png", "wall_bay_plain_a.png"], ceiling, true, false)
+	# Cover the left margin exposed by the back wall's fixed offset.
+	var bay_top := ground - strip.bay_height() + strip.sink
+	back.tile_rect("wall_bay_plain_a.png", Rect2(x0 - 40, bay_top, 40, strip.bay_height()), SliceBuilder.BOTH, -8)
+	back.tile_x("wall_upper_band_a.png", x0 - 40, x0, ceiling, SliceBuilder.BOTH, -9)
+	var back_ground := depth.back_point(Vector2(x0, ground)).y
+	var lift := back_ground - ground
+	pod_closed = _back_piece(back, "prop_pod_closed_a.png", Vector2(POD_X, back_ground), -1)
+	pod_open = _back_piece(back, "prop_pod_open_a.png", Vector2(POD_X, back_ground), -1)
+	pod_open.hide()
+	var glow := back.piece("light_pod_a.png", Vector2(POD_X + 90, back_ground - 60), "c", SliceBuilder.PRESENT, -1)
 	var additive := CanvasItemMaterial.new()
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	additive.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
@@ -54,57 +115,40 @@ func build() -> void:
 	pod_light.texture_scale = 1.1
 	pod_light.color = Color("dfeff2")
 	pod_light.energy = 1.1
-	pod_light.position = Vector2(POD_X + 90, ground - 70)
+	pod_light.position = Vector2(POD_X + 90, back_ground - 70)
 	pod_light.add_to_group(SliceBuilder.PRESENT)
-	world.add_child(pod_light)
-	interactable(&"pod_label", Vector2(POD_X + 90, ground - 50), "Read the pod's medical label", _read_label, 1, 130)
-	# Jump teaching: a toppled locker with a cabinet on it (about 0.8 EH).
-	var locker := b.piece("prop_locker_toppled_a.png", Vector2(LOCKER_X, ground), "bl", SliceBuilder.BOTH, 0)
-	var cabinet := b.piece("prop_cabinet_toppled_a.png", Vector2(LOCKER_X + 6, ground - 49), "bl", SliceBuilder.BOTH, 0)
-	EnvironmentSurface.natural_prop(locker)
-	EnvironmentSurface.natural_prop(cabinet)
-	EnvironmentSurface.prop_contact_shadow(world, Vector2(LOCKER_X + 47, ground + 2), 112)
-	var locker_body := world.add_solid(Rect2(LOCKER_X, ground - 93, 94, 93), 3)
-	locker_body.set_meta("natural_prop_depth", true)
-	# Slide teaching: a hanging cable bundle, bottom 0.75 EH above the floor.
-	var cable_bottom := ground - CABLE_GAP
-	var cable_body := world.add_solid(Rect2(CABLE_X, ceiling, 56, cable_bottom - ceiling), 1)
-	cable_body.set_meta("natural_prop_depth", true)
-	var pipe := b.piece("prop_pipe_vertical_a.png", Vector2(CABLE_X, ceiling), "tl", SliceBuilder.BOTH, 0)
-	var duct := b.piece("duct_b.png", Vector2(CABLE_X - 18, ceiling + 140), "tl", SliceBuilder.BOTH, 0)
-	EnvironmentSurface.natural_prop(pipe, 1)
-	EnvironmentSurface.natural_prop(duct)
-	for i in 2:
-		var cables := b.piece("prop_cables_hanging_a.png" if i == 0 else "prop_cables_hanging_b.png", Vector2(CABLE_X + 4 + i * 24, cable_bottom), "bl", SliceBuilder.PRESENT, 1)
-		EnvironmentSurface.natural_prop(cables, 2)
-	b.piece("prop_hazard_plate_a.png", Vector2(CABLE_X - 60, ground - 150), "c", SliceBuilder.PRESENT, -1)
-	b.piece("decal_hazard_floor_a.png", Vector2(CABLE_X - 22, ground + 2), "bl", SliceBuilder.PRESENT, -1)
-	trigger(Rect2(CABLE_X - 6, cable_bottom - 8, 68, 30), _touch_cable, 1, false)
-	# Memory: the same ward intact; the cable run is in its ceiling duct.
-	b.memory_block(Rect2(LOCKER_X, ground - 93, 94, 93), 0, true)
-	# Lamps that go out in the intro (the far one stays, flickering).
+	depth.back_wall.add_child(pod_light)
+
 	for i in LAMPS.size():
-		lamps.append(b.lamp(Vector2(LAMPS[i], ceiling + 70), SliceBuilder.PRESENT, true, 3 + i))
-		b.lamp(Vector2(LAMPS[i], ceiling + 70), SliceBuilder.MEMORY, true)
+		var at := Vector2(LAMPS[i], ceiling + lift + 70)
+		var lamp := back.lamp(at, SliceBuilder.PRESENT, true, 3 + i)
+		lamp.z_index = -depth.back_wall.z_index  # Draw the fixture at room z = 0.
+		lamps.append(lamp)
+		back.lamp(at, SliceBuilder.MEMORY).z_index = lamp.z_index
 	_collect_lights.call_deferred(strip)
-	# Repeated bed stations and a suspended beam read as a ward rail. These
-	# remain background dressing; the jump/slide teaching colliders are unchanged.
-	for bed_x in [440.0, 900.0, 1430.0]:
-		b.piece("prop_gurney_a.png", Vector2(bed_x, ground), "bl", SliceBuilder.BOTH, -2)
-		b.piece("girder_beam_a.png", Vector2(bed_x - 24, ceiling + 128), "bl", SliceBuilder.BOTH, -3)
-	# Keep only the middle wall monitor in both eras.
-	b.piece("prop_terminal_wall_a.png", Vector2(936, ground - 130), "bl", SliceBuilder.PRESENT, -2, false, Color(1.0, 0.8, 0.68))
-	b.piece("prop_terminal_wall_a.png", Vector2(936, ground - 130), "bl", SliceBuilder.MEMORY, -2)
-	b.piece("prop_stool_a.png", Vector2(1040, ground), "bl", SliceBuilder.BOTH, -2)
-	b.piece("prop_cart_a.png", Vector2(1560, ground), "bl", SliceBuilder.BOTH, -2)
-	b.piece("prop_weeds_a.png", Vector2(1320, ground), "bl", SliceBuilder.PRESENT, -1)
-	# The old foreground heap was placed 120 px below the walkable surface.
-	# Its opaque silhouette covered the foundation and looked like a hole.
-	partition(x1, ground, ceiling)
-	b.piece("prop_blast_door_open_a.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
-	world.spawn_point = Vector2(SPAWN_X, ground - 60)
-	world.checkpoint_position = world.spawn_point
-	world.checkpoint_id = &"r1_start"
+
+	for bed_x: float in [440.0, 900.0, 1430.0]:
+		_back_piece(back, "prop_gurney_a.png", Vector2(bed_x, back_ground), -2)
+		_back_piece(back, "girder_beam_a.png", Vector2(bed_x - 24, ceiling + lift + 128), -3)
+	_back_piece(back, "prop_stool_a.png", Vector2(1040, back_ground), -2)
+	_back_piece(back, "prop_cart_a.png", Vector2(1560, back_ground), -2)
+	_back_piece(back, "prop_weeds_a.png", Vector2(1320, back_ground), -1, SliceBuilder.PRESENT)
+	_back_piece(back, "prop_pipe_vertical_a.png", Vector2(CABLE_X, ceiling + lift), -1, SliceBuilder.MEMORY, "tl")
+	_back_piece(back, "duct_b.png", Vector2(CABLE_X - 18, ceiling + lift + 140), -1, SliceBuilder.MEMORY, "tl")
+
+	back.piece("prop_hazard_plate_a.png", Vector2(CABLE_X - 60, back_ground - 150), "c", SliceBuilder.PRESENT, -1)
+	for era: StringName in [SliceBuilder.PRESENT, SliceBuilder.MEMORY]:
+		var tint := Color(1.0, 0.8, 0.68) if era == SliceBuilder.PRESENT else Color.WHITE
+		var monitor := back.piece("prop_terminal_wall_a.png", Vector2(936, back_ground - 130), "bl", era, -2, false, tint)
+		monitor.material.set_shader_parameter("terminal_housing_brightness", BACK_ROW_TINT.r)
+
+
+func _back_piece(back: SliceBuilder, short: String, at: Vector2, z: int, era := SliceBuilder.BOTH, anchor := "bl") -> Node2D:
+	# Place at a neutral z so legacy flat-room shading and its -7 px lift
+	# don't compound the explicit back-row tint and rear floor height.
+	var art := back.piece(short, at, anchor, era, 0, false, BACK_ROW_TINT)
+	art.z_index = z
+	return art
 
 
 func _collect_lights(strip: KitStrip) -> void:
@@ -152,6 +196,7 @@ func _physics_process(delta: float) -> void:
 
 
 func skip_intro() -> void:
+	_intro_skipped = true
 	intro_time = 99.0
 	for i in lights.size() - 1:
 		lights[i].set_powered(false)
@@ -180,6 +225,21 @@ func _read_label(_spot: SliceInteractable) -> void:
 		world.set_checkpoint(&"r1_label", Vector2(POD_X + 260, ground - 60))
 
 
-func on_respawn(_checkpoint: StringName) -> void:
-	world.player.move_speed_scale = 1.0
-	world.player.controls_enabled = true
+func reset_room() -> void:
+	super()
+	label_read = false
+	_cable_bounce = 0.0
+	_cable_spark = 0.0
+	if _intro_skipped:
+		# A skipped introduction leaves its original lighting in place.
+		world.player.controls_enabled = true
+		world.player.move_speed_scale = 1.0
+	else:
+		intro_time = 0.0
+		intro_done = false
+		for light in lights:
+			light.set_powered(true)
+		pod_closed.show()
+		pod_open.hide()
+		world.player.controls_enabled = false
+		world.player.move_speed_scale = WEAK_STEP_SCALE

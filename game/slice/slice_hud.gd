@@ -34,6 +34,12 @@ var pulse_progress := 0.0
 var pulse_empty_time := 0.0
 var fade := 0.0
 var fade_target := 0.0
+var wipe := 0.0:
+	set(value):
+		wipe = value
+		_wipe_rect.visible = wipe > 0.0
+		_wipe_rect.anchor_left = maxf(wipe - 1.0, 0.0)
+		_wipe_rect.anchor_right = minf(wipe, 1.0)
 var card_title := ""
 var card_body := ""
 var ending := false
@@ -43,6 +49,7 @@ var quit_action: Callable
 var replay_button: Button
 var quit_button: Button
 var _canvas: Control
+var _wipe_rect := ColorRect.new()
 
 
 func _ready() -> void:
@@ -57,6 +64,12 @@ func _ready() -> void:
 	quit_button = _ending_button(tr("QUIT"), 118.0, 1)
 	replay_button.focus_neighbor_bottom = replay_button.get_path_to(quit_button)
 	quit_button.focus_neighbor_top = quit_button.get_path_to(replay_button)
+	# Last child draws over the ending buttons as well as the painted HUD.
+	_wipe_rect.color = Color.BLACK
+	_wipe_rect.anchor_bottom = 1.0
+	_wipe_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wipe_rect.hide()
+	_canvas.add_child(_wipe_rect)
 
 
 func _process(delta: float) -> void:
@@ -76,6 +89,8 @@ func _process(delta: float) -> void:
 
 ## The card closes on E or Esc; the HUD keeps processing while paused.
 func _input(event: InputEvent) -> void:
+	if wipe > 0.0:
+		return
 	if ending:
 		if event is InputEventKey:
 			if fade >= 1.0 and event.pressed and not event.echo:
@@ -119,7 +134,7 @@ func _ending_button(text: String, top: float, action: int) -> Button:
 
 
 func _activate_ending(action: int) -> void:
-	if not ending or fade < 1.0:
+	if not ending or fade < 1.0 or wipe > 0.0:
 		return
 	var callback := replay_action if action == 0 else quit_action
 	if callback.is_valid():

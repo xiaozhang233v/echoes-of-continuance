@@ -1,7 +1,8 @@
 extends SliceRoom
 ## R4 Collapsed transfer: P2, space and momentum (level doc P2).
 ## 1. Safe intro: a 1.2 EH crack in the Present floor over a shallow pit (a
-##    fall only sends Elias back to this stretch); the Memory floor is whole.
+##    fall costs one hit point and returns him to the approach bank); the
+##    Memory floor is whole.
 ## 2. Normal use: a 4.75 EH fault, wider than a running coyote double jump.
 ##    Memory has a security
 ##    partition before it and a closed gate after it, so the route is: jump
@@ -64,12 +65,12 @@ func build() -> void:
 			node.size.x = FAULT.x + 70 - x0
 			b.dark_fill(Rect2(FAULT.y - 40, node.position.y, x1 - (FAULT.y - 40), node.size.y), SliceBuilder.PRESENT, -10)
 	# Split only the ruined ceiling art; retain the existing ceiling collision.
-	b.tile_x("ceiling_slab_a.png", x0, FAULT.x + 70, ceiling - 52, SliceBuilder.BOTH, -3)
-	b.tile_x("ceiling_slab_a.png", FAULT.y - 40, x1, ceiling - 52, SliceBuilder.BOTH, -3)
-	b.tile_x("ceiling_slab_a.png", FAULT.x + 70, FAULT.y - 40, ceiling - 52, SliceBuilder.MEMORY, -3)
+	b.ceiling_run(x0, FAULT.x + 70, ceiling)
+	b.ceiling_run(FAULT.y - 40, x1, ceiling)
+	b.tile_x("ceiling_cut_a.png", FAULT.x + 70, FAULT.y - 40, ceiling - 52, SliceBuilder.MEMORY, -3)
 	# Narrow slab returns close the two exposed roof cuts without filling the gap.
 	for edge in [FAULT.x + 70, FAULT.y - 40]:
-		b.tile_rect("ceiling_slab_a.png", Rect2(edge - 8, ceiling - 52, 16, 53), SliceBuilder.PRESENT, -2)
+		b.tile_rect("ceiling_cut_a.png", Rect2(edge - 8, ceiling - 52, 16, 53), SliceBuilder.PRESENT, -2)
 	world.add_solid(Rect2(x0, ceiling - 60, x1 - x0, 60), 3)
 	b.roof_fill(Rect2(x0,ceiling - 400,FAULT.x + 70 - x0,348),SliceBuilder.PRESENT)
 	b.roof_fill(Rect2(FAULT.y - 40,ceiling - 400,x1 - FAULT.y + 40,348),SliceBuilder.PRESENT)
@@ -90,7 +91,7 @@ func build() -> void:
 	# reveal the recessed wall, never narrow black rectangles below the rim.
 	b.recess(Rect2(CRACK.x-BANK_BACKING_LAP,ground,CRACK.y-CRACK.x+2*BANK_BACKING_LAP,600),SliceBuilder.PRESENT,-9,1.0)
 	b.recess(Rect2(FAULT.x-BANK_BACKING_LAP,ground,FAULT.y-FAULT.x+2*BANK_BACKING_LAP,600),SliceBuilder.PRESENT,-9,1.0)
-	trigger(Rect2(CRACK.x, ground + 60, CRACK.y - CRACK.x, 60), func(_t: SliceTrigger) -> void: world.soft_respawn(), 1, false)
+	trigger(Rect2(CRACK.x, ground + 60, CRACK.y - CRACK.x, 60), _fall_into_crack, 1, false)
 	# Each bank gets its own textured rock section in break_floor_edge below;
 	# repeating the same 360px end stamp made all four cliffs look identical.
 	# Broken steel interrupts both roof cuts; the pit panels have no flat landing top.
@@ -144,6 +145,11 @@ func entered() -> void:
 	world.active_encounter = &""
 
 
+func _fall_into_crack(_zone: SliceTrigger) -> void:
+	var bank := CRACK.x - 80 if world.player.velocity.x >= 0.0 else CRACK.y + 80
+	world.soft_respawn(Vector2(bank, ground - 60))
+
+
 func _start_creak(_zone: SliceTrigger) -> void:
 	if collapsed or creak >= 0.0:
 		return
@@ -181,7 +187,8 @@ func _collapse() -> void:
 		tween.parallel().tween_property(art, "modulate:a", 0.0, 0.9)
 
 
-func on_respawn(_checkpoint: StringName) -> void:
+func reset_room() -> void:
+	super()
 	for tween in _collapse_tweens:
 		if tween.is_valid(): tween.kill()
 	_collapse_tweens.clear()

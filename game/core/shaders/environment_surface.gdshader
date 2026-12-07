@@ -51,7 +51,9 @@ void fragment() {
 	vec4 art = texture(TEXTURE, UV);
 	vec2 pixel = fract(UV) / TEXTURE_PIXEL_SIZE;
 	vec2 screen = SCREEN_UV / SCREEN_PIXEL_SIZE;
-	art.rgb = clamp((art.rgb - vec3(0.32)) * contrast + vec3(0.34), vec3(0.0), vec3(1.0));
+	if (contrast != 1.0) {
+		art.rgb = clamp((art.rgb - vec3(0.32)) * contrast + vec3(0.34), vec3(0.0), vec3(1.0));
+	}
 	if (recess_depth > 0.0) {
 		// The same masonry sits behind the broken foreground slab. The
 		// overhang shades its top; retain texture instead of a flat dark fill.

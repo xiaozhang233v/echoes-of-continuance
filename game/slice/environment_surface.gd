@@ -11,6 +11,8 @@ static func material_for(file: String) -> ShaderMaterial:
 		return _materials[file]
 	var material := ShaderMaterial.new()
 	material.shader = SURFACE
+	if "ceiling_cut_" in file or "ceiling_tiles_" in file or "floor_front_" in file or "floor_base_" in file:
+		material.set_shader_parameter("contrast", 1.0)
 	var memory := file.begins_with("env_outerlab_mem_")
 	material.set_shader_parameter("memory", memory)
 	var apertures: Array[Rect2] = []
@@ -45,7 +47,7 @@ static func update_camera(centre: Vector2) -> void:
 
 static func foundation(sprite: Sprite2D, file: String, rect: Rect2) -> void:
 	var material := material_for(file).duplicate() as ShaderMaterial
-	var lip := 7.0 if "floor_slab" in file else 0.0
+	var lip := 7.0 if "floor_slab_" in file or "floor_front_" in file else 0.0
 	material.set_shader_parameter("hide_surface", true)
 	material.set_shader_parameter("keep_top", lip)
 	sprite.material = material
@@ -54,7 +56,9 @@ static func foundation(sprite: Sprite2D, file: String, rect: Rect2) -> void:
 	face.area = rect
 	face.top_lip = lip
 	face.memory = file.begins_with("env_outerlab_mem_")
-	face.source_texture = KitCatalog.texture(KitCatalog.file("floor_slab_a.png", &"memory" if face.memory else &"present"))
+	face.painted_strip = "floor_front_" in file or "floor_base_" in file
+	face.road_texture = KitCatalog.texture(KitCatalog.file("floor_slab_a.png", &"memory" if face.memory else &"present"))
+	face.source_texture = sprite.texture if face.painted_strip else face.road_texture
 	face.set_meta("visual_role", "foundation")
 	sprite.add_child(face)
 

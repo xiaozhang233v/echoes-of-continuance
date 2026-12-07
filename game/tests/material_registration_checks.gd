@@ -19,7 +19,7 @@ func layer_of(node: Node) -> int:
 func frames(n: int) -> void:
 	for i in n: await physics_frame
 func roof_texture_reference() -> WeakRef:
-	return weakref(KitCatalog.texture(KitCatalog.file("prop_pipe_horizontal_a.png",&"present")))
+	return weakref(KitCatalog.texture(KitCatalog.file("ceiling_tiles_a.png",&"present")))
 func run() -> void:
 	world = load("res://slice/vertical_slice.tscn").instantiate()
 	world.testing = true

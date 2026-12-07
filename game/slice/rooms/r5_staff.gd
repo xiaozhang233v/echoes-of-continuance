@@ -10,6 +10,7 @@ extends SliceRoom
 ## breaker has a shape mark and the staff's hand position shows it.
 
 signal powered
+signal unpowered
 
 const PANEL_X := 10600.0
 ## Breaker id -> [shape label, x offset on the panel].
@@ -104,13 +105,13 @@ func build() -> void:
 		{"x": PANEL_X - 700, "y": ground, "wait": 4.0, "pose": "stand", "action": &"reset"},
 	]
 	staff.acted.connect(_memory_action)
-	world.add_child(staff)
+	add_staff(staff)
 	for i in 2:
 		var other := BehaviorModel.new()
 		other.label = tr("R5_NIGHT_SHIFT") if i == 0 else tr("R5_ORDERLY")
 		other.tint = Color(0.6, 0.68, 0.76).darkened(i * 0.08)
 		other.routine = [{"x": x0 + 400 + i * 300, "y": ground, "wait": 3.0, "pose": "stand"}, {"x": x0 + 1200 + i * 200, "y": ground, "wait": 2.0, "pose": "card"}]
-		world.add_child(other)
+		add_staff(other)
 	for x in [PANEL_X - 260, x1 - 500]:
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.PRESENT, true)
 		b.lamp(Vector2(x, ceiling + 70), SliceBuilder.MEMORY, true)
@@ -243,11 +244,15 @@ func _power_on() -> void:
 	hint_camera(Vector2(DOOR_X, ground - SliceLayout.DOOR_HEIGHT / 2.0), 1.2)
 
 
-func on_respawn(_checkpoint: StringName) -> void:
+func reset_room() -> void:
+	super()
 	_operation_version += 1
 	powering = false
 	resetting = false
+	is_powered = false
+	progress.clear()
 	power_line.cancel_pulse()
-	if not is_powered:
-		progress.clear()
+	_memory_seen = false
+	_memory_action(&"reset")
 	_refresh_panel()
+	unpowered.emit()

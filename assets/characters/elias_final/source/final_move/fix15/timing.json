@@ -845,7 +845,7 @@
         "front": "vfx/vfx_elias_attack_1_front.png"
       },
       "cancel_from": 16,
-      "chain_from": 34,
+      "chain_from": 22,
       "chain_input_from": 6,
       "source_sheet": "sprites/char_elias_attack_1.png",
       "preview_only": true,
@@ -1055,7 +1055,7 @@
         "front": "vfx/vfx_elias_attack_2_front.png"
       },
       "cancel_from": 12,
-      "chain_from": 27,
+      "chain_from": 18,
       "chain_input_from": 6,
       "source_sheet": "sprites/char_elias_attack_2.png",
       "preview_only": true,

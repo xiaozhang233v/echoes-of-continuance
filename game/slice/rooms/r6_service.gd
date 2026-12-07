@@ -163,6 +163,18 @@ func power_on() -> void:
 	puddle.powered = true
 
 
+## R5 lost power: rewind only the C2 machinery and its wake-up sequence.
+func power_off() -> void:
+	powered = false
+	_lights_time = -1.0
+	puddle.powered = false
+	for light in lights:
+		light.set_powered(false)
+	for hound in hounds:
+		if hound.health > 0:
+			hound._sleep()
+
+
 func _physics_process(delta: float) -> void:
 	if world == null:
 		return
@@ -189,10 +201,18 @@ func _physics_process(delta: float) -> void:
 		_lights_time = -1.0
 
 
-func on_respawn(checkpoint: StringName) -> void:
-	if checkpoint == &"r6_c3" and is_instance_valid(hatch):
-		hatch.close()
-		memory_hatch.close()
+func reset_room() -> void:
+	super()
+	trap_taught = false
+	rear_taught = false
+	_c3_awake = false
+	bulwark.dormant = true
+	hatch.close()
+	memory_hatch.close()
+	var had_power := powered
+	power_off()
+	if had_power:
+		power_on()
 
 
 func _enter_c3() -> void:

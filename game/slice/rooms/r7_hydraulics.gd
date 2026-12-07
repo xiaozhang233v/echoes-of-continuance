@@ -76,13 +76,11 @@ func build() -> void:
 	world.add_solid(Rect2(GATE.position.x, top - 60, x1 - GATE.position.x, GATE.position.y - (top - 60)), 3)
 	b.floor_run(x0, BRIDGE.x, F1)
 	b.floor_run(BRIDGE.y, x1, F1)
-	world.add_solid(Rect2(BRIDGE.x, F1 + 40, BRIDGE.y - BRIDGE.x, 200), 3)
 	# The bridge slot in both layers: its floor at the collision height
 	# (lead 2026-10-28), the Present deck rests in it when lowered, and its
 	# back is a dark fill like R4's crack.
 	b.recess(Rect2(BRIDGE.x,F1,BRIDGE.y-BRIDGE.x,40),SliceBuilder.BOTH)
-	b.tile_x("floor_slab_a.png", BRIDGE.x, BRIDGE.y, F1 + 40, SliceBuilder.BOTH, -2)
-	b.tile_rect("floor_fill_a.png", Rect2(BRIDGE.x, F1 + 113, BRIDGE.y - BRIDGE.x, 127), SliceBuilder.BOTH, -2)
+	b.floor_run(BRIDGE.x, BRIDGE.y, F1 + 40, 3, 200)
 	# The pressure bridge tower landmark behind the bridge.
 	for i in 3:
 		b.piece("tower_floor_a.png", Vector2((BRIDGE.x + BRIDGE.y) / 2.0, F1 - i * 181.0), "bc", SliceBuilder.PRESENT, -7, false, Color(1.0, 0.8, 0.68))
@@ -467,7 +465,37 @@ func _physics_process(delta: float) -> void:
 	_refresh_facilities()
 	_refresh_memory()
 
-func on_respawn(_checkpoint: StringName) -> void:
-	if is_instance_valid(arc) and not world.cleared_encounters.has(&"c4"): arc.sleep()
+func reset_room() -> void:
+	super()
+	power_on = false
+	to_bridge = false
+	latched = false
+	memory_power_on = false
+	memory_to_bridge = false
+	memory_latched = false
+	_gate_hint_shown = false
+	_bus_pulsing = false
+	_memory_bus_pulsing = false
+	bus_line.cancel_pulse()
+	memory_bus_line.cancel_pulse()
+	for animation in [_pin_tween, _memory_pin_tween]:
+		if is_instance_valid(animation):
+			animation.kill()
+	for deck in [bridge, memory_bridge]:
+		_reset_mover(deck, Vector2(BRIDGE.x, F1))
+		deck.set_meta("rect", Rect2(deck.position, Vector2(BRIDGE.y - BRIDGE.x, 30)))
+	for door in [gate, memory_gate]:
+		_reset_mover(door, GATE.position)
+	gate_art.position.y = F3 - gate_art.texture.get_height()
+	memory_gate_art.position.y = F3 - memory_gate_art.texture.get_height()
+	arc.sleep()
 	_refresh_facilities()
 	_refresh_memory()
+
+
+## A reset teleports the mover even while the physics callbacks are frozen.
+func _reset_mover(body: AnimatableBody2D, at: Vector2) -> void:
+	body.sync_to_physics = false
+	body.position = at
+	body.reset_physics_interpolation()
+	body.sync_to_physics = true

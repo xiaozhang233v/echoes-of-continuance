@@ -157,8 +157,8 @@ func test_r5() -> void:
 	await wait_seconds(0.8)
 	check(room.is_powered and room.get("powering") == false, "R5 pulse completion restores power and ends input lock")
 	check(room.door_body.collision_layer == 0, "R5 completion opens service door collision")
-	room.on_respawn(&"r5_power")
-	check(room.is_powered, "R5 completed power survives respawn")
+	room.reset_room()
+	check(not room.is_powered and room.progress.is_empty(), "R5 respawn clears completed power")
 
 	await load_slice()
 	room = world.rooms[&"r5"]
@@ -181,14 +181,14 @@ func test_r5() -> void:
 	use(room, &"a")
 	use(room, &"c")
 	use(room, &"lever")
-	room.on_respawn(&"r5_entry")
+	room.reset_room()
 	check(room.get("powering") == false and room.get("resetting") == false, "R5 respawn clears pending power and reset flags")
 	await wait_seconds(1.25)
 	check(not room.is_powered and room.progress.is_empty(), "R5 canceled power pulse cannot complete after respawn")
 	use(room, &"a")
 	use(room, &"c")
 	use(room, &"b")
-	room.on_respawn(&"r5_entry")
+	room.reset_room()
 	use(room, &"a")
 	await wait_seconds(0.45)
 	check(room.progress == [&"a"] and room.get("resetting") == false, "R5 canceled reset cannot erase new progress after respawn")
@@ -196,6 +196,7 @@ func test_r5() -> void:
 
 func test_r7() -> void:
 	await load_slice()
+	world.begin_at(&"r7")
 	var room = world.rooms[&"r7"]
 	check(not room.memory_power_on and not room.memory_latched,"R7 Memory waits for manual operation instead of an automatic demo")
 	check(room.get("power_on") == false, "R7 exposes the new initially-off power state")
@@ -250,14 +251,18 @@ func test_r7() -> void:
 	check(room.arc.action_state() != &"dormant" and world.active_encounter == &"c4", "R7 supplied gate and F2 east arrival wake Arc and enter c4")
 	world.respawn()
 	check(room.arc.action_state() == &"dormant", "R7 respawn returns uncleared Arc to dormancy")
-	check(room.get("power_on") == true and not room.to_bridge and room.latched, "R7 respawn preserves all three solved states")
+	check(not room.power_on and not room.to_bridge and not room.latched, "R7 respawn clears all three solved states")
 	await tick_room(room, 60)
-	check(room.bridge.position == raised and is_equal_approx(room.gate.position.y, room.GATE.position.y - room.GATE.size.y), "R7 solved respawn preserves correct bridge and gate positions")
+	check(is_equal_approx(room.bridge.position.y, room.F1) and room.gate.position == room.GATE.position, "R7 respawn lowers the bridge and closes the gate")
+	use(room, &"power")
+	use(room, &"distributor")
+	await tick_room(room, 80)
+	use(room, &"pin")
+	use(room, &"distributor")
+	await tick_room(room, 60)
 	use(room, &"power")
 	await tick_room(room, 60)
 	check(room.bridge.position == raised and is_equal_approx(room.gate.position.y, room.GATE.position.y), "R7 locked power loss holds bridge and closes gate")
-	world.respawn()
-	check(room.get("power_on") == false and not room.to_bridge and room.latched, "R7 off-state respawn preserves power, route and pin")
 	use(room, &"power")
 	await tick_room(room, 60)
 	check(is_equal_approx(room.gate.position.y, room.GATE.position.y - room.GATE.size.y), "R7 restored power reopens gate")
@@ -269,16 +274,16 @@ func test_r7() -> void:
 	world.player.position = Vector2(room.F2_WEST.x + 60, room.F2 - 60)
 	await tick_room(room, 60)
 	check(is_equal_approx(room.gate.position.y, room.GATE.position.y), "R7 gate finishes closing after Elias clears it")
+	world.respawn()
+	check(not room.power_on and not room.to_bridge and not room.latched, "R7 off-state respawn also releases the pin")
 
 	await load_slice()
 	room = world.rooms[&"r7"]
-	world.current_room = &"r7"
+	world.begin_at(&"r7")
 	world.player.position = Vector2(room.F2_WEST.x + 60, room.F2 - 60)
 	use(room, &"power")
 	use(room, &"distributor")
 	await tick_room(room, 80)
-	world.respawn()
-	check(room.get("power_on") == true and room.to_bridge and not room.latched, "R7 partial progress also survives respawn")
 	use(room, &"power")
 	use(room, &"pin")
 	check(not room.latched, "R7 upper-stop pin still refuses insertion without power")
@@ -294,6 +299,11 @@ func test_r7() -> void:
 	world.player.position.x = room.F2_WEST.x + 60
 	await tick_room(room, 80)
 	check(is_equal_approx(room.bridge.position.y, room.F1), "R7 unlocked bridge resumes lowering after Elias clears it")
+	use(room, &"power")
+	await tick_room(room, 80)
+	check(room.power_on and room.to_bridge and not room.latched, "R7 partial route is set before dying")
+	world.respawn()
+	check(not room.power_on and not room.to_bridge and not room.latched, "R7 respawn clears partial progress")
 
 
 func run() -> void:

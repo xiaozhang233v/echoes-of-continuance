@@ -92,6 +92,10 @@ func test_other_triggers() -> void:
 func run() -> void:
 	world = load("res://slice/vertical_slice.tscn").instantiate()
 	world.testing = true
+	# This test probes ownership synchronously at exact coordinates. The
+	# transition suite samples the animated cover and reveal frame by frame.
+	world.room_wipe_cover = 0.0
+	world.room_wipe_reveal = 0.0
 	root.add_child(world)
 	await process_frame
 	for node in world.find_children("*", "", true, false):

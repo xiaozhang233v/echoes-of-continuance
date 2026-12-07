@@ -1,6 +1,7 @@
 shader_type canvas_item;
 uniform bool ruined = false;
 uniform float service_wear = 0.0;
+uniform float terminal_housing_brightness = 1.0;
 varying vec4 item_color;
 void vertex() { item_color = COLOR; }
 void fragment() {
@@ -15,6 +16,11 @@ void fragment() {
 		float runoff = stain * smoothstep(0.08,0.92,UV.y);
 		art.rgb *= 0.91 - runoff * 0.25 - step(0.87,grain) * 0.12;
 		art.rgb = mix(art.rgb,vec3(0.24,0.22,0.19),runoff*0.13);
+	}
+	// The ward's wall monitor keeps the lit display legible on the rear wall.
+	if (terminal_housing_brightness < 1.0) {
+		bool display = all(greaterThanEqual(pixel, vec2(24.0, 5.0))) && all(lessThan(pixel, vec2(46.0, 31.0)));
+		if (!display) { art.rgb *= terminal_housing_brightness; }
 	}
 	// Wear never changes the shared structural silhouette or anchoring.
 	COLOR = art * item_color;

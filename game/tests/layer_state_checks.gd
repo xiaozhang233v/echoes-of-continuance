@@ -93,9 +93,10 @@ func test_r5() -> void:
 			for action: StringName in [&"a", &"c"]:
 				r5._memory_action(action)
 				pair_art(r5.memory_breaker_art[action], 1, world.current_layer == 1, label + " memory action " + str(action))
-	r5.on_respawn(&"r5_power")
+	r5.reset_room()
 	layer(0)
-	r5_state("R5 powered respawn")
+	check(not r5.is_powered and r5.progress.is_empty(), "R5 respawn clears completed power")
+	r5_state("R5 respawn after completing power")
 
 
 func test_r5_reset_and_direct_power() -> void:
@@ -108,7 +109,7 @@ func test_r5_reset_and_direct_power() -> void:
 		layer(value)
 		r5_state("R5 wrong-order reset")
 	r5._operate(null, &"a")
-	r5.on_respawn(&"r5_entry")
+	r5.reset_room()
 	check(r5.progress.is_empty(), "R5 unpowered respawn clears procedure")
 	r5_state("R5 unpowered respawn")
 	r5._power_on()

@@ -106,6 +106,22 @@ func _physics_process(delta: float) -> void:
 		world.hud.show_message(tr("R2_OVERLOAD_HINT"), 2.4)
 
 
-func on_respawn(_checkpoint: StringName) -> void:
+func reset_room() -> void:
+	super()
+	sprung = false
 	_lock = 0.0
+	_hinted_tell = false
+	_hinted_pin = false
+	_hinted_blast = false
+	vent_intact.show()
+	vent_burst.hide()
+	if is_instance_valid(vent_cover):
+		vent_cover.queue_free()
+		vent_cover = null
+	# This hound only exists after the vent opens. The next ambush spawns it again.
+	if is_instance_valid(hound):
+		world.enemies.erase(hound)
+		world.hounds.erase(hound)
+		hound.queue_free()
+		hound = null
 	world.player.controls_enabled = true

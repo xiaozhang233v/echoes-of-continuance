@@ -30,14 +30,20 @@ const REGISTERED_SHAPES := [
 ]
 
 var world: SliceWorld
+## Destination for art made by the builder. Solids always belong to the world.
+var art_parent: Node2D
+var floor_spans: Array[Dictionary] = []
+var ceiling_spans: Array[Dictionary] = []
+static var _decal_material: ShaderMaterial
 ## Bay rows by "group|ground|x" of their right end: a row starting there needs no joint of its own.
 var _row_ends: Dictionary = {}
 ## Pillars by "x|ground": the y their stack reaches.
 var _pillars: Dictionary = {}
 
 
-func _init(owner_world: SliceWorld) -> void:
+func _init(owner_world: SliceWorld, parent: Node2D = null) -> void:
 	world = owner_world
+	art_parent = parent if parent else world
 
 
 ## Texture of a short piece name in a layer (Present by default).
@@ -64,7 +70,7 @@ func _grouped(node: CanvasItem, group: StringName, z: int, parent: Node = null) 
 	node.z_index = z
 	if group != BOTH:
 		node.add_to_group(group)
-	(parent if parent else world).add_child(node)
+	(parent if parent else art_parent).add_child(node)
 	return node
 
 
@@ -139,7 +145,7 @@ func piece(short: String, at: Vector2, anchor := "bl", group := PRESENT, z := -4
 	if z <= -2 and ("prop_cabinet" in short or "prop_gurney" in short or "prop_stool" in short or "prop_cart" in short or "prop_lockers" in short):
 		holder.modulate = Color(0.64, 0.68, 0.71, 1)
 		holder.position.y = -7
-	world.add_child(holder)
+	art_parent.add_child(holder)
 	var present := KitCatalog.file(short, &"present")
 	var twin := KitCatalog.twin(present)
 	if twin.is_empty():
@@ -186,13 +192,13 @@ func recess(rect: Rect2, group := PRESENT, z := -9, depth_shading := 0.0) -> voi
 	_grouped(shaft,group,z)
 
 
-func roof_fill(rect: Rect2, group: StringName) -> void:
+func roof_fill(rect: Rect2, group: StringName, z := -10, is_cut := false) -> void:
 	var roof := RoofStructure.new()
 	roof.position = rect.position
-	roof.origin = rect.position
 	roof.size = rect.size
 	roof.memory = group == MEMORY
-	_grouped(roof, group, -10)
+	roof.is_cut = is_cut
+	_grouped(roof, group, z)
 
 
 ## Tiles start at the texture column of their world x, so runs that meet
@@ -208,11 +214,18 @@ func _tile(file: String, rect: Rect2, group: StringName, z: int, tint: Color, to
 	sprite.region_rect = Rect2(Vector2(phase, top_row), rect.size)
 	sprite.modulate = tint
 	_grouped(sprite, group, z)
-	if "floor_slab_" in file or "floor_fill_" in file:
+	if "floor_slab_" in file or "floor_fill_" in file or "floor_front_" in file or "floor_base_" in file:
 		EnvironmentSurface.foundation(sprite, file, rect)
 	else:
 		sprite.material = EnvironmentSurface.material_for(file)
 	return sprite
+
+
+static func decal_material() -> ShaderMaterial:
+	if _decal_material == null:
+		_decal_material = ShaderMaterial.new()
+		_decal_material.shader = preload("res://core/shaders/decal_multiply.gdshader")
+	return _decal_material
 
 
 ## A strip repeated across [x0, x1) with its top at [param top]. BOTH tiles
@@ -288,21 +301,98 @@ func _strip(x0: float, x1: float, ground: float, files: Array, group: StringName
 
 
 ## Ceiling slab: art in both layers, solid in both.
-func ceiling(x0: float, x1: float, y: float) -> void:
-	tile_x("ceiling_slab_a.png", x0, x1, y - 52.0, BOTH, -3)
+func ceiling(x0: float, x1: float, y: float, cut_z := -3, no_lamps: Array[Vector2] = []) -> void:
+	ceiling_run(x0, x1, y, cut_z, no_lamps)
 	roof_fill(Rect2(x0, y - 400.0, x1 - x0, 348.0), PRESENT)
 	roof_fill(Rect2(x0, y - 400.0, x1 - x0, 348.0), MEMORY)
 	world.add_solid(Rect2(x0, y - 60.0, x1 - x0, 60.0), 3)
 
 
+## Continuous ceiling art. R4 builds the two runs either side of its open roof separately.
+func ceiling_run(x0: float, x1: float, y: float, cut_z := -3, no_lamps: Array[Vector2] = []) -> void:
+	ceiling_spans.append({"x0": x0, "x1": x1, "y": y})
+	var cut := Rect2(x0, y - 52.0, x1 - x0, 53)
+	for group: StringName in [PRESENT, MEMORY]:
+		roof_fill(cut, group, cut_z, true)
+	var vines := tile_x("ceiling_vines_a.png", x0, x1, y, PRESENT, maxi(cut_z, 0))
+	vines.material = null
+	_ceiling_lamps(x0, x1, y, maxi(cut_z, 0), no_lamps)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(Vector2i(int(x0), int(y)))
+	var x := x0 + rng.randf() * 130.0
+	while x < x1:
+		var plenum := rng.randf() < 0.5
+		var variant := int(rng.randi() % 4) + (4 if plenum else 0)
+		var stain := Sprite2D.new()
+		stain.texture = tex("ceiling_stain_%s.png" % "abcdefgh"[variant])
+		var center_y := y - 52.0
+		if plenum:
+			center_y -= rng.randf_range(36, 98)
+		else:
+			center_y += 4.0 + stain.texture.get_height() * 0.5
+		stain.position = Vector2(x, center_y)
+		stain.flip_h = rng.randf() < 0.5
+		stain.material = decal_material()
+		_grouped(stain, PRESENT, cut_z + 1)
+		x += 130.0 + rng.randf() * 252.0
+
+
+func _ceiling_lamps(x0: float, x1: float, y: float, z: int, no_lamps: Array[Vector2]) -> void:
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	var additive := unshaded.duplicate() as CanvasItemMaterial
+	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(Vector2i(int(x0), int(y))) + 1
+	var x := x0 + 120.0 + rng.randf() * 200.0
+	while x < x1:
+		var short := "ceiling_lamp_a" if rng.randi() % 2 == 0 else "ceiling_lamp_b"
+		var width := tex(short + ".png", &"memory").get_width()
+		if x + width > x1 - 40.0:
+			break
+		var broken := rng.randf() < 0.30
+		var housing_x := roundf(x)
+		x += 360.0 + rng.randf() * 260.0
+		if no_lamps.any(func(span: Vector2) -> bool: return maxf(housing_x, span.x) < minf(housing_x + width, span.y)):
+			continue
+		for group: StringName in [PRESENT, MEMORY]:
+			var era := &"memory" if group == MEMORY else &"present"
+			var off := broken and group == PRESENT
+			var housing := _lamp_sprite(short + ("_off" if off else ""), era)
+			# The first four rows are brackets embedded in the underside.
+			housing.position = Vector2(housing_x, y + DepthPlane.CEILING_DEPTH - 4)
+			_grouped(housing, group, z)
+			if off:
+				continue
+			var emit := _lamp_sprite(short + "_emit", era)
+			emit.position.x = (width - emit.texture.get_width()) * 0.5
+			emit.material = unshaded
+			housing.add_child(emit)
+			var cone := _lamp_sprite("light_ceiling_cone_a", era)
+			cone.scale.x = width / 88.0
+			cone.position = Vector2((width - cone.texture.get_width() * cone.scale.x) * 0.5, 12)
+			cone.material = additive
+			housing.add_child(cone)
+
+
+func _lamp_sprite(short: String, era: StringName) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.centered = false
+	sprite.texture = tex(short + ".png", era)
+	return sprite
+
+
 ## Walkable floor: kit slab and fill per layer in [param bits], collision on
 ## the same bits.
-func floor_run(x0: float, x1: float, ground: float, bits := 3, depth := 240.0) -> void:
-	var lip := _height("floor_slab_a.png", 72.0)
+func floor_run(x0: float, x1: float, ground: float, bits := 3, depth := 240.0, present_tint := Color.WHITE) -> void:
+	floor_spans.append({"x0": x0, "x1": x1, "ground": ground, "bits": bits})
+	# The 73rd front row is padding. The base begins at the next visible row.
+	var lip := 72.0
 	for layer in [[1, PRESENT], [2, MEMORY]]:
 		if bits & layer[0]:
-			var slab := tile_x("floor_slab_a.png", x0, x1, ground, layer[1], -2)
-			var fill := tile_rect("floor_fill_a.png", Rect2(x0, ground + lip, x1 - x0, depth - lip), layer[1], -2)
+			var tint := present_tint if layer[1] == PRESENT else Color.WHITE
+			var slab := tile_rect("floor_front_a.png", Rect2(x0, ground, x1 - x0, lip), layer[1], -2, tint)
+			var fill := tile_rect("floor_base_a.png", Rect2(x0, ground + lip, x1 - x0, depth - lip), layer[1], -2, tint)
 			slab.set_meta("walkable_surface_y", ground)
 			fill.set_meta("walkable_surface_y", ground)
 	world.add_solid(Rect2(x0, ground, x1 - x0, depth), bits)
@@ -322,11 +412,12 @@ func block(rect: Rect2, bits := 3) -> StaticBody2D:
 	return world.add_solid(rect, bits)
 
 
-func _block_art(rect: Rect2, group: StringName) -> void:
-	tile_x("floor_slab_b.png", rect.position.x, rect.end.x, rect.position.y, group, -2)
+func _block_art(rect: Rect2, group: StringName, z := -2) -> Array[CanvasItem]:
+	var front: Array[CanvasItem] = [tile_x("floor_slab_b.png", rect.position.x, rect.end.x, rect.position.y, group, z)]
 	var lip := _height("floor_slab_b.png", 44.0)
 	if rect.size.y > lip:
-		tile_rect("floor_fill_a.png", Rect2(rect.position.x, rect.position.y + lip, rect.size.x, rect.size.y - lip), group, -2)
+		front.append(tile_rect("floor_fill_a.png", Rect2(rect.position.x, rect.position.y + lip, rect.size.x, rect.size.y - lip), group, z))
+	return front
 
 
 ## A structural pillar centred on [param x] in both layers, from the ground
@@ -374,11 +465,10 @@ func dark_fill(rect: Rect2, group := PRESENT, z := -10) -> void:
 
 
 ## Memory-only art for a rect: a walkable slab, or a ceiling band.
-func memory_block(rect: Rect2, z := -2, walkable := true) -> void:
+func memory_block(rect: Rect2, z := -2, walkable := true) -> Array[CanvasItem]:
 	if walkable:
-		_block_art(rect, MEMORY)
-	else:
-		tile_rect("ceiling_slab_a.png", rect, MEMORY, z)
+		return _block_art(rect, MEMORY, z)
+	return [tile_rect("ceiling_cut_a.png", rect, MEMORY, z)]
 
 
 ## A Memory-only passive barrier: the kit's closed security gate (304 px)

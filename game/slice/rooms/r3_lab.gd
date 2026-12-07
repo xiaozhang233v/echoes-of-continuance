@@ -14,10 +14,12 @@ const DOORWAY_X := 5700.0
 const SLAB_X := 5877.0
 const CLEAR_X := 6151.0
 const SHUTTER_X := 6330.0
+const ANCHOR_LIGHT_ENERGY := 0.8
 
 var bench: Node2D
 var bench_empty: Node2D
 var bench_light: PointLight2D
+var anchor_spot: SliceInteractable
 var p1_done := false
 var refusal_taught := false
 var trial_indicator: Label
@@ -48,10 +50,10 @@ func build() -> void:
 	bench_light.texture = preload("res://core/feel/light_radial.tres")
 	bench_light.texture_scale = 0.35
 	bench_light.color = Color("3fe0f5")
-	bench_light.energy = 0.8
+	bench_light.energy = ANCHOR_LIGHT_ENERGY
 	bench_light.position = Vector2(BENCH_X, ground - 70)
 	world.add_child(bench_light)
-	interactable(&"anchor", Vector2(BENCH_X, ground - 50), "Take the Echo Anchor", _take_anchor, 1, 120)
+	anchor_spot = interactable(&"anchor", Vector2(BENCH_X, ground - 50), "Take the Echo Anchor", _take_anchor, 1, 120)
 	# Decorative cyan-screen devices are omitted: cyan only marks an operation.
 	for prop in [["prop_stool_a.png", 4380.0], ["prop_chair_a.png", 4960.0], ["prop_console_b.png", 5300.0], ["prop_panel_fallen_a.png", 5520.0]]:
 		var group := SliceBuilder.PRESENT if prop[0] == "prop_panel_fallen_a.png" else SliceBuilder.BOTH
@@ -63,12 +65,12 @@ func build() -> void:
 	var researcher := BehaviorModel.new()
 	researcher.label = "researcher"
 	researcher.routine = [{"x": 4200.0, "y": ground, "wait": 3.0, "pose": "reach"}, {"x": BENCH_X - 60, "y": ground, "wait": 4.0, "pose": "reach"}, {"x": 5000.0, "y": ground, "wait": 2.0, "pose": "stand"}]
-	world.add_child(researcher)
+	add_staff(researcher)
 	var tech := BehaviorModel.new()
 	tech.label = "technician"
 	tech.tint = Color(0.58, 0.66, 0.74)
 	tech.routine = [{"x": 5300.0, "y": ground, "wait": 5.0, "pose": "reach"}, {"x": 4900.0, "y": ground, "wait": 2.5, "pose": "card"}]
-	world.add_child(tech)
+	add_staff(tech)
 	# Exit: collapsed in the Present, an open doorway in Memory.
 	partition(EXIT_X, ground, ceiling)
 	b.piece("collapse_doorway_a.png", Vector2(DOORWAY_X, ground), "bl", SliceBuilder.PRESENT, 3)
@@ -104,14 +106,27 @@ func entered() -> void:
 		world.hud.hint = ""
 
 
-func _take_anchor(spot: SliceInteractable) -> void:
+func reset_room() -> void:
+	super()
+	set_anchor_owned(false)
+	p1_done = false
+	refusal_taught = false
+	trial_indicator.hide()
+	world.hud.hint = ""
+
+
+func set_anchor_owned(owned: bool) -> void:
+	world.anchor_acquired = owned
+	anchor_spot.enabled = not owned
+	bench.visible = not owned
+	bench_empty.visible = owned
+	bench_light.energy = 0.0 if owned else ANCHOR_LIGHT_ENERGY
+
+
+func _take_anchor(_spot: SliceInteractable) -> void:
 	if world.anchor_acquired:
 		return
-	world.anchor_acquired = true
-	spot.enabled = false
-	bench.visible = false
-	bench_empty.visible = true
-	bench_light.energy = 0.0
+	set_anchor_owned(true)
 	trial_indicator.show()
 	world.open_card("Echo Anchor · prototype", "A wrist unit clamped to the test bench. Its build notes describe a sensor for recorded process data.\n\nThey do not describe what it does when it is worn.")
 	world.hud.hint = "Q  switch layer"

@@ -75,17 +75,17 @@ func _physics_process(delta: float) -> void:
 		var amount := trauma * trauma
 		shake = Vector2(sin(_noise_t * 1.7) + sin(_noise_t * 3.1) * 0.5, cos(_noise_t * 2.3) + sin(_noise_t * 4.7) * 0.5) / 1.5
 		shake *= max_shake * amount
-	_apply_focus(goal.x == centre.x)
-	offset = shake.round()
+	_apply_focus(goal.x == centre.x, shake.round())
 
 
 ## Match the target's fractional x so pixel rounding keeps its screen offset stable.
-func _apply_focus(lock_x: bool) -> void:
+func _apply_focus(lock_x: bool, shake := Vector2.ZERO) -> void:
 	var camera_position := _focus
 	if lock_x:
 		var target_x := target.global_position.x
 		camera_position.x = target_x + roundf(_focus.x - target_x)
 	global_position = camera_position
+	offset = _framed(camera_position + shake) - camera_position
 
 
 ## Clamps a view centre so the 1280x720 view stays inside [member bounds].

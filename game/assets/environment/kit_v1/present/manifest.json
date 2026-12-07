@@ -3900,6 +3900,30 @@
    "plane": "playable"
   },
   {
+   "file": "env_outerlab_pre_prop_locker_oblique_a.png",
+   "size": [
+    92,
+    65
+   ],
+   "kind": "sheet",
+   "role": "侧倒的储物柜（平行透视烘焙：正面+右侧面+顶面）",
+   "raw": "pre_locker_depth_1",
+   "pitch": 4.303,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_pre_prop_cabinet_oblique_a.png",
+   "size": [
+    63,
+    57
+   ],
+   "kind": "sheet",
+   "role": "医疗柜（平行透视烘焙：正面+右侧面+顶面）",
+   "raw": "pre_locker_depth_1",
+   "pitch": 4.303,
+   "plane": "playable"
+  },
+  {
    "file": "env_outerlab_pre_far_tower_01.png",
    "size": [
     57,

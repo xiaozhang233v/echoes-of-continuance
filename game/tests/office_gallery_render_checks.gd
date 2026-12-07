@@ -142,7 +142,7 @@ func run() -> void:
 	world.current_layer=0
 	var asphalt:=false
 	for node in world.find_children("*","Sprite2D",true,false):
-		if node.texture and ("floor_slab_" in node.texture.resource_path or "ceiling_slab_" in node.texture.resource_path):
+		if node.texture and ["floor_slab_", "floor_front_", "ceiling_slab_", "ceiling_cut_"].any(func(prefix: String) -> bool: return prefix in node.texture.resource_path):
 			if node.global_position.x>=13700 and node.global_position.x<15104 and node.global_position.y>=350 and node.global_position.y<414:
 				asphalt=true
 	check(not asphalt,"no outdoor road or separate slab bitmap remains below the offices")

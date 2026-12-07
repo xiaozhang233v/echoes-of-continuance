@@ -10,7 +10,7 @@ func run() -> void:
 	await load_world(600)
 	var manifest: SpriteManifest = world.player.visual.manifest
 	var durations := [45, 38, 41]
-	var chain := [34, 27, -1]
+	var chain := [22, 18, -1]
 	var cancel := [16, 12, 30]
 	var hit_tick := [9, 5, 18]
 	var hit_length := [4, 4, 6]
@@ -68,8 +68,8 @@ func check_chain(direction: int) -> void:
 			starts.append(elapsed)
 			previous = p.combo_step
 		if p.attack_active(): active[p.combo_step] += 1
-	check(starts == [0, 34, 61], "facing %d buffered combo starts at 0/34/61, preserving holds (%s)" % [direction, starts])
-	check(elapsed == 102 and p.combo_step == 0, "facing %d full combo completes at tick 102 (%d)" % [direction, elapsed])
+	check(starts == [0, 22, 40], "facing %d buffered combo starts at 0/22/40 (%s)" % [direction, starts])
+	check(elapsed == 81 and p.combo_step == 0, "facing %d full combo completes at tick 81 (%d)" % [direction, elapsed])
 	check(active == {1: 4, 2: 4, 3: 6}, "facing %d all active hit windows retain their durations (%s)" % [direction, active])
 	check(p.facing == direction, "facing %d remains locked throughout the combo" % direction)
 
@@ -90,7 +90,7 @@ func check_first_strike_input_window(direction: int) -> void:
 		for i in input_tick: await tick_player()
 		check(p.combo_step == 1 and floori(p.attack_time / DT + 0.001) == input_tick, "facing %d first strike is still active at input tick %d" % [direction, input_tick])
 		p.request_attack(float(direction))
-		var expected_chain_tick := maxi(34, input_tick + 1)
+		var expected_chain_tick := maxi(22, input_tick + 1)
 		for i in range(input_tick, expected_chain_tick): await tick_player()
 		if input_tick >= 6:
 			check(p.combo_step == 2 and is_zero_approx(p.attack_time), "facing %d first-strike input tick %d chains to second at tick %d" % [direction, input_tick, expected_chain_tick])

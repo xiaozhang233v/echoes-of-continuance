@@ -54,6 +54,7 @@ func build_room() -> void:
 		room.setup(self, builder, id)
 		rooms[id] = room
 	rooms[&"r5"].powered.connect(rooms[&"r6"].power_on)
+	rooms[&"r5"].unpowered.connect(rooms[&"r6"].power_off)
 	# Below every floor: dark earth and shafts, never the sky backdrop.
 	for id: StringName in SliceLayout.ROOMS:
 		var data := SliceLayout.room(id)
@@ -67,10 +68,12 @@ func _ready() -> void:
 	super._ready()
 	EnvironmentSurface.dress_solids(self)
 	apply_layer()
-	if start_room != &"r1" or skip_intro or testing:
+	if skip_intro or testing:
 		rooms[&"r1"].skip_intro()
-	if start_room != &"r1":
+	if start_room != &"r1" or OS.get_cmdline_user_args().has("--start=r1"):
 		begin_at(start_room)
+	else:
+		rooms[&"r1"].enter_at_spawn()
 
 
 ## The SliceLayout room around [param at]: enemies hunt only there.
@@ -88,16 +91,50 @@ func begin_at(id: StringName) -> void:
 	var index := order.find(id)
 	if index < 0:
 		return
-	anchor_acquired = index >= 3
-	if index >= 3:
+	if room_wipe_active:
+		return
+	if rooms.has(current_room):
+		rooms[current_room]._restore_hint_camera()
+	if id != &"r1" and not rooms[&"r1"].intro_done:
+		rooms[&"r1"].skip_intro()
+	current_room = id
+	# These two rooms grant progress used elsewhere. A load earlier in the
+	# route must leave their pickups and mechanisms playable again.
+	if index < order.find(&"r3"):
+		rooms[&"r3"].reset_room()
+	elif index > order.find(&"r3"):
+		rooms[&"r3"].set_anchor_owned(true)
 		rooms[&"r3"].p1_done = true
-	if index >= 5 and not rooms[&"r5"].is_powered:
+	if index < order.find(&"r5"):
+		rooms[&"r5"].reset_room()
+	elif index > order.find(&"r5") and not rooms[&"r5"].is_powered:
 		rooms[&"r5"]._power_on()
+	respawn()
+	# Mark the entry now, so an explicit start never triggers a second door wipe.
+	rooms[id].enter_at_spawn()
+	if not testing:
+		play_room_wipe(func() -> void: pass, false)
+
+
+func room_entry(id: StringName) -> Vector2:
 	var data := SliceLayout.room(id)
-	var at := Vector2(data.x0 + 140, data.ground - player.body_size.y / 2.0)
-	set_checkpoint(StringName(str(id) + "_entry"), at)
-	player.position = at
-	player.velocity = Vector2.ZERO
-	player.reset_physics_interpolation()
-	camera.bounds = rooms[id].frame_rect
-	camera.snap_to_target()
+	return Vector2(data.x0 + 140, data.ground - player.body_size.y / 2.0)
+
+
+func respawn() -> void:
+	if rooms.has(current_room):
+		var room: SliceRoom = rooms[current_room]
+		hud.close_card()
+		hud.hint = ""
+		hud.message_time = 0.0
+		hud.ending = false
+		hud.fade = 0.0
+		player.controls_enabled = true
+		player.move_speed_scale = 1.0
+		room.reset_room()
+		checkpoint_position = room_entry(current_room)
+		set_checkpoint(StringName(str(current_room) + "_entry"), checkpoint_position)
+		camera.bounds = room.frame_rect
+	super.respawn()
+	camera.reset_physics_interpolation()
+	camera.force_update_scroll()

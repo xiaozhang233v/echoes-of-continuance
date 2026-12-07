@@ -27,6 +27,22 @@ func holes(image: Image, rect: Rect2i) -> int:
 			if image.get_pixel(x,y).a<0.95: count+=1
 	return count
 
+func add_bank_faces(vp: SubViewport, x: float, left_bank: bool) -> void:
+	for part in [["floor_front_a.png", 600, 72], ["floor_base_a.png", 672, 88]]:
+		var file := KitCatalog.file(part[0], &"present")
+		var slab := Sprite2D.new()
+		slab.centered = false
+		slab.texture = KitCatalog.texture(file)
+		slab.position = Vector2(x, part[1])
+		slab.region_enabled = true
+		slab.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		slab.region_rect = Rect2(posmod(int(x), slab.texture.get_width()), 0, 256, part[2])
+		slab.z_index = -2
+		vp.add_child(slab)
+		EnvironmentSurface.foundation(slab, file, Rect2(slab.position, slab.region_rect.size))
+		var face := slab.get_node("FoundationFace") as FoundationFace
+		face.break_edge(not left_bank, 600)
+
 func bank(edge: float, left_bank: bool, lap: float) -> int:
 	var vp := view()
 	vp.canvas_transform=Transform2D(0,Vector2(96-edge,-596))
@@ -35,15 +51,7 @@ func bank(edge: float, left_bank: bool, lap: float) -> int:
 	recess.size=Vector2(200+lap,600)
 	recess.z_index=-9
 	vp.add_child(recess)
-	var slab := Sprite2D.new()
-	slab.centered=false
-	slab.texture=KitCatalog.texture(KitCatalog.file("floor_slab_a.png",&"present"))
-	slab.position=Vector2(edge-256 if left_bank else edge,600)
-	slab.z_index=-2
-	vp.add_child(slab)
-	EnvironmentSurface.foundation(slab,"env_outerlab_pre_floor_slab_a.png",Rect2(slab.position,Vector2(256,160)))
-	var face := slab.get_node("FoundationFace") as FoundationFace
-	face.break_edge(not left_bank,600)
+	add_bank_faces(vp, edge-256 if left_bank else edge, left_bank)
 	await process_frame
 	await RenderingServer.frame_post_draw
 	var image := vp.get_texture().get_image()

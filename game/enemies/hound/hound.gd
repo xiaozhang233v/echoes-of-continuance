@@ -562,7 +562,7 @@ func weak_point_open() -> bool:
 
 ## Lying low with the visor dark until [method wake] (C2 lights-on).
 func _sleep() -> void:
-	state = State.DORMANT
+	_set_state(State.DORMANT)
 	visual.emissive_gain = 0.0
 	if manifest.has_clip(&"dormant"):
 		visual.play(&"dormant", true)

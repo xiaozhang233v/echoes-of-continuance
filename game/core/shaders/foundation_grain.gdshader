@@ -4,6 +4,7 @@ varying vec2 world_pixel;
 varying vec4 item_color;
 uniform float road_y = -1000000.0;
 uniform bool memory = false;
+uniform bool painted_strip = false;
 
 void vertex() {
 	world_pixel = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -13,7 +14,8 @@ void vertex() {
 void fragment() {
 	// Preserve the original painted cracks, chips, stains and aggregate.
 	vec4 art = texture(TEXTURE, UV);
-	if (world_pixel.y >= road_y-22.0 && world_pixel.y < road_y+4.0) {
+	bool on_road = world_pixel.y >= road_y-22.0 && world_pixel.y < road_y+4.0;
+	if (on_road) {
 		// Restrained compressed grain reads as a horizontal worn surface;
 		// suppress the source wall panel's bold mortar and bright rim.
 		float depth_axis=(road_y+4.0-world_pixel.y)/26.0;
@@ -27,7 +29,7 @@ void fragment() {
 		// brighter rectangular shoulder over the existing road material.
 	}
 	vec2 p = floor(world_pixel / 32.0);
-	float weather = sin(p.x * 0.31 + p.y * 0.47) * 0.012;
+	float weather = painted_strip && !on_road ? 0.0 : sin(p.x * 0.31 + p.y * 0.47) * 0.012;
 	COLOR = vec4(art.rgb * (1.0 + weather), art.a) * item_color;
 	if ((edge_left_x > -999999.0 || edge_right_x < 999999.0) && world_pixel.y >= surface_y + 4.0) {
 		float edge_depth = min(world_pixel.x - edge_left_x - fractured_floor_inset(world_pixel, true),

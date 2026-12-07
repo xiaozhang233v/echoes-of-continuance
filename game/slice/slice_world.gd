@@ -17,6 +17,7 @@ signal switch_rejected(reason: StringName)
 ## Elias came back at [param checkpoint]; rooms reset their stage state.
 signal respawned(checkpoint: StringName)
 signal checkpoint_reached(checkpoint: StringName)
+signal room_changed(from: StringName, to: StringName)
 
 const PLAYER_SCENE := preload("res://player/player_texel1.tscn")
 
@@ -28,6 +29,8 @@ const PLAYER_SCENE := preload("res://player/player_texel1.tscn")
 ## Q works only once the Echo Anchor is owned (the sandbox starts with it).
 @export var anchor_acquired := true
 @export var respawn_delay := 0.9
+@export var room_wipe_cover := 0.12
+@export var room_wipe_reveal := 0.12
 ## Present: warm, low-key. Memory: cool, even (art bible section 2/4).
 @export var present_ambient := Color(0.5, 0.45, 0.4)
 @export var memory_ambient := Color(0.66, 0.74, 0.82)
@@ -109,6 +112,9 @@ var elapsed := 0.0
 var paused_by_card := false
 ## Hit-stop holds gameplay callbacks without pausing feedback or removing bodies.
 var gameplay_frozen := false
+var room_wipe_active := false
+var _hit_stop_active := false
+var _wipe_owns_pause := false
 var _frozen_callbacks: Array[Node] = []
 var _focus: SliceInteractable
 
@@ -130,7 +136,7 @@ func _ready() -> void:
 	fx.hit_stop_enabled = not testing
 	fx.reduced_flash = reduced_flash
 	fx.layer_provider = func() -> int: return current_layer
-	fx.hit_stop_changed.connect(_set_gameplay_frozen)
+	fx.hit_stop_changed.connect(_on_hit_stop_changed)
 	add_child(fx)
 	refusal = RefusalOutline.new()
 	add_child(refusal)
@@ -139,9 +145,7 @@ func _ready() -> void:
 	add_child(player)
 	player.collision_mask = body_mask(current_layer)
 	checkpoint_position = spawn_point
-	player.died.connect(func() -> void:
-		death_timer = respawn_delay
-		hud.fade_target = 1.0)
+	player.died.connect(func() -> void: death_timer = respawn_delay)
 	player.animation_event.connect(_on_player_event)
 	player.landed.connect(_on_player_landed)
 	player.plunge_struck.connect(_on_plunge_struck)
@@ -241,6 +245,12 @@ func add_solid(rect: Rect2, layer_bits: int = 3) -> StaticBody2D:
 
 
 func _physics_process(delta: float) -> void:
+	if death_timer >= 0.0:
+		death_timer = maxf(0.0, death_timer - delta)
+		# A death during a door wipe waits for its reveal. Only one wipe owns the screen.
+		if death_timer == 0.0 and not room_wipe_active:
+			death_timer = -1.0
+			play_room_wipe(respawn)
 	if gameplay_frozen:
 		# Includes projectiles added later in the callback that caused the hit.
 		_freeze_gameplay_callbacks()
@@ -248,11 +258,7 @@ func _physics_process(delta: float) -> void:
 		return
 	elapsed += delta
 	cooldown_remaining = maxf(0.0, cooldown_remaining - delta)
-	if death_timer >= 0.0:
-		death_timer -= delta
-		if death_timer <= 0.0:
-			respawn()
-	elif player.position.y > kill_y and player.health > 0:
+	if player.position.y > kill_y and player.health > 0:
 		player.invulnerability = 0
 		player.cancel_dodge()
 		player.release_pin()
@@ -302,7 +308,73 @@ func _physics_process(delta: float) -> void:
 	for trigger in triggers:
 		if is_instance_valid(trigger):
 			trigger.test(body, current_layer)
+			if room_wipe_active:
+				break
 	_update_hud()
+
+
+func play_room_wipe(at_black: Callable, cover := true) -> void:
+	if room_wipe_active:
+		return
+	room_wipe_active = true
+	_set_gameplay_frozen(true)
+	# Room timers and bound tweens (power pulses, moving platforms) also
+	# stop. The HUD and hit-stop clock already process while the tree pauses.
+	var tree := get_tree()
+	_wipe_owns_pause = not tree.paused
+	tree.paused = true
+	pending_actions.clear()
+	var jump_input := player.is_processing_unhandled_input()
+	player.set_process_unhandled_input(false)
+	if cover:
+		await _advance_wipe(0.0, room_wipe_cover)
+	if is_inside_tree():
+		hud.wipe = 1.0
+		at_black.call()
+		if is_inside_tree():
+			_freeze_gameplay_callbacks()
+			await _advance_wipe(1.0, room_wipe_reveal)
+	hud.wipe = 0.0
+	player.set_process_unhandled_input(jump_input)
+	player.previous_jump = Input.is_action_pressed("jump")
+	_sync_action_buttons()
+	room_wipe_active = false
+	if _wipe_owns_pause and is_inside_tree():
+		tree.paused = false
+	_wipe_owns_pause = false
+	_set_gameplay_frozen(_hit_stop_active)
+
+
+func _exit_tree() -> void:
+	if _wipe_owns_pause:
+		get_tree().paused = false
+
+
+func _enter_tree() -> void:
+	# PixelDisplay reparents the live scene on startup, including --start.
+	if _wipe_owns_pause:
+		get_tree().paused = true
+
+
+func _advance_wipe(start: float, duration: float) -> void:
+	var elapsed_seconds := 0.0
+	hud.wipe = start
+	while elapsed_seconds < duration:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		var delta := get_process_delta_time()
+		# The world's physics callback normally counts down to the death wipe.
+		# While it is paused a pending death can still become due.
+		if death_timer >= 0.0:
+			death_timer = maxf(0.0, death_timer - delta)
+		elapsed_seconds += delta / Engine.time_scale
+		hud.wipe = start + minf(elapsed_seconds / duration, 1.0)
+
+
+func _on_hit_stop_changed(frozen: bool) -> void:
+	_hit_stop_active = frozen
+	_set_gameplay_frozen(room_wipe_active or frozen)
 
 
 func _set_gameplay_frozen(frozen: bool) -> void:
@@ -334,6 +406,8 @@ func _freeze_gameplay_callbacks() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if room_wipe_active:
+		return
 	if event.is_action_pressed("pause") and not get_tree().paused:
 		open_card(tr("PAUSED"), tr("SLICE_PAUSE_BODY"))
 		get_viewport().set_input_as_handled()
@@ -367,13 +441,17 @@ func _on_card_closed() -> void:
 		return
 	paused_by_card = false
 	get_tree().paused = false
+	_sync_action_buttons()
+	player.synchronize_input()
+
+
+func _sync_action_buttons() -> void:
 	last_interact = Input.is_action_pressed("interact")
 	last_switch = Input.is_action_pressed("switch_layer")
 	last_attack = Input.is_action_pressed("attack")
 	last_dodge = Input.is_action_pressed("dodge")
 	last_push = Input.is_action_pressed("push")
 	last_pulse = Input.is_action_pressed("pulse")
-	player.synchronize_input()
 
 
 func nearest_interactable() -> SliceInteractable:
@@ -911,15 +989,20 @@ func _check_encounter_cleared() -> void:
 	active_encounter = &""
 
 
-## A shallow fall: back to the checkpoint without losing health.
-func soft_respawn() -> void:
-	var health := player.health
-	respawn()
-	player.health = health
-	hud.health = health
+## A shallow fall costs one pip and returns Elias to the bank he came from.
+func soft_respawn(safe_at: Vector2) -> void:
+	if player.health <= 0:
+		return
+	player.health -= 1
+	player.health_changed.emit(player.health)
+	if player.health == 0:
+		player.release_pin()
+		player.died.emit()
+		return
+	_place_player(safe_at)
 
 
-## Records where Elias comes back after a death.
+## Records checkpoint progress for room scripts and HUD listeners.
 func set_checkpoint(id: StringName, at: Vector2) -> void:
 	if checkpoint_id == id:
 		return
@@ -928,37 +1011,51 @@ func set_checkpoint(id: StringName, at: Vector2) -> void:
 	checkpoint_reached.emit(id)
 
 
-func respawn() -> void:
-	death_timer = -1.0
-	current_layer = 0
+func _place_player(at: Vector2) -> void:
 	player.release_pin()
-	player.position = checkpoint_position
+	player.position = at
 	player.velocity = Vector2.ZERO
-	player.health = player.MAX_HEALTH
-	player.current_layer = 0
-	player.collision_mask = body_mask(0)
-	player.invulnerability = 1.0
 	player.cancel_attack()
 	player.cancel_dodge()
 	player.cancel_push()
 	player.cancel_plunge()
 	player.cancel_pulse()
-	player.refill_pulse()
+	player.end_reaction()
 	player.hurt_remaining = 0
+	player.recoil_remaining = 0
+	player.head_slide = 0
+	player.air_apex_y = at.y
 	player.synchronize_input()
 	player.reset_physics_interpolation()
 	if player.visual: player.visual.play(&"idle", true)
+
+
+func respawn() -> void:
+	death_timer = -1.0
+	var previous_layer := current_layer
+	current_layer = 0
+	player.current_layer = 0
+	player.collision_mask = body_mask(0)
+	_place_player(checkpoint_position)
+	player.health = player.MAX_HEALTH
+	player.invulnerability = 1.0
+	player.refill_pulse()
+	pending_actions.clear()
 	cooldown_remaining = 0
 	melee_slot = null
-	# Death restarts only the encounter Elias was in (brief: fail state).
+	# Worlds without rooms still use their active encounter checkpoint.
 	for enemy in enemies:
 		if is_instance_valid(enemy) and active_encounter != &"" and enemy.get("encounter") == active_encounter:
 			enemy.reset_enemy()
-	respawned.emit(checkpoint_id)
 	apply_layer()
+	if previous_layer != current_layer:
+		layer_changed.emit(current_layer)
 	hud.health = player.health
 	hud.fade_target = 0.0
+	_focus = null
+	_update_hud()
 	camera.snap_to_target()
+	respawned.emit(checkpoint_id)
 
 
 func _on_player_event(event: Dictionary) -> void:

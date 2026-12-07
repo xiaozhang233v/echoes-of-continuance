@@ -19,6 +19,8 @@ const ROOMS := {
 }
 ## Interior height of a standard room: wall bay (240) + upper band (200) - 8.
 const ROOM_HEIGHT := 432.0
+## Front-to-back offset on the same axis as FoundationFace._draw_road.
+const DEPTH_OFFSET := Vector2(18, -26)
 ## Corridor clearance where the kit's collapse blocks fill it (2.5 EH).
 const CORRIDOR_HEIGHT := 304.0
 ## Doorway height between rooms (1.5 EH, kit blast door ~1.6 EH).
