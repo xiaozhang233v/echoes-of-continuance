@@ -239,7 +239,7 @@ func _physics_process(delta: float) -> void:
 		State.DEAD:
 			velocity.x = move_toward(velocity.x, 0, 900 * delta)
 	if position.y > world.kill_y:
-		_despawn()
+		mark_cleared()
 		return
 	var off := EnemyBody.head_side(self)
 	if not is_nan(crowd_speed):
@@ -537,7 +537,7 @@ func _on_event(event: Dictionary) -> void:
 			if world.has_method("dust") and visible:
 				world.dust(global_position + Vector2(0, body_size.y / 2.0), 0.3)
 		&"despawn":
-			_despawn()
+			mark_cleared()
 
 
 func _on_clip_finished(clip: StringName) -> void:
@@ -662,7 +662,7 @@ func _die() -> void:
 		world.fx.sparks(global_position, Vector2.UP, 1.0))
 
 
-func _despawn() -> void:
+func mark_cleared() -> void:
 	_set_state(State.GONE)
 	hide()
 	collision_layer = 0

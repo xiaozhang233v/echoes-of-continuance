@@ -228,6 +228,11 @@ func trigger(rect: Rect2, callback: Callable, layers := 3, once := true) -> Slic
 	return zone
 
 
+func checkpoint_trigger(id: StringName, at: Vector2, area: Rect2, layers := 3) -> SliceTrigger:
+	world.checkpoint_positions[id] = at
+	return trigger(area, func(_zone: SliceTrigger) -> void: world.reach_checkpoint(id), layers)
+
+
 ## Adds an E-usable spot calling [param callback](interactable).
 func interactable(id: StringName, at: Vector2, prompt: String, callback: Callable, layers := 1, radius := 110.0) -> SliceInteractable:
 	var spot := SliceInteractable.new()

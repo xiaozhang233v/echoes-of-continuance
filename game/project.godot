@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="Echoes of Continuance"
-run/main_scene="res://slice/vertical_slice.tscn"
+run/main_scene="res://ui/main_menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 

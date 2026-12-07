@@ -86,7 +86,9 @@ func build() -> void:
 	b.sign(tr("COLLAPSE_SIGN"),Vector2(DOORWAY_X - 115,ground - 174),SliceBuilder.PRESENT,10)
 	b.memory_barrier(Rect2(SHUTTER_X, corridor_ceiling, 30, SliceLayout.CORRIDOR_HEIGHT), "SHUTTER CLOSED")
 	b.sign("EXIT  →", Vector2(EXIT_X - 90, ground - 250), SliceBuilder.MEMORY, 14)
-	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r3_entry", Vector2(x0 + 140, ground - 60)), 3, true)
+	checkpoint_trigger(&"r3_entry", Vector2(x0 + 140, ground - 60), Rect2(x0 + 60, ground - 300, 60, 300))
+	world.checkpoint_positions[&"r3_anchor"] = Vector2(BENCH_X + 80, ground - 60)
+	world.checkpoint_positions[&"r3_exit"] = Vector2(CLEAR_X + 120, ground - 60)
 	trigger(Rect2(CLEAR_X + 20, ground - 300, x1 - CLEAR_X - 20, 300), _p1_complete, 1, true)
 	trial_indicator = Label.new()
 	trial_indicator.text = "Q\n↓"
@@ -127,11 +129,11 @@ func _take_anchor(_spot: SliceInteractable) -> void:
 	trial_indicator.show()
 	world.open_card("Echo Anchor · prototype", "A wrist unit clamped to the test bench. Its build notes describe a sensor for recorded process data.\n\nThey do not describe what it does when it is worn.")
 	world.hud.show_head(&"switch", "Q  switch layer")
-	world.set_checkpoint(&"r3_anchor", Vector2(BENCH_X + 80, ground - 60))
+	world.reach_checkpoint(&"r3_anchor")
 
 
 func _p1_complete(_zone: SliceTrigger) -> void:
 	if p1_done:
 		return
 	p1_done = true
-	world.set_checkpoint(&"r3_exit", Vector2(CLEAR_X + 120, ground - 60))
+	world.reach_checkpoint(&"r3_exit")

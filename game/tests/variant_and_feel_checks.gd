@@ -215,7 +215,7 @@ func test_shadow_and_scale() -> void:
 	check(shadow._alpha < grounded and shadow._width < p.body_size.x * shadow.width_ratio, "in the air it shrinks and fades")
 	check(world.camera.zoom == Vector2.ONE, "the camera never zooms: Elias keeps one size")
 	check(p.visual.art_scale == 1.0 and p.visual.scale.y == 1.0, "Elias is drawn 1 canvas px per art px")
-	check(ProjectSettings.get_setting("application/run/main_scene") == "res://slice/vertical_slice.tscn", "the game starts in the texel-1 slice")
+	check(ProjectSettings.get_setting("application/run/main_scene") == "res://ui/main_menu/main_menu.tscn", "the game starts at the title screen")
 
 
 ## Lead 2026-10-27: effects must read real, not AI; no clean rings.

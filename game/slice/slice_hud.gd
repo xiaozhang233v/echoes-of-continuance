@@ -8,6 +8,8 @@ extends CanvasLayer
 
 signal card_closed
 
+enum EndAction { REPLAY, QUIT, TITLE }
+
 const CHARCOAL := Color("1b1b20")
 const BONE := Color("e4dccb")
 const CYAN := Color("3fe0f5")
@@ -28,6 +30,9 @@ var focus_anchor := Vector2.ZERO
 var _head_id: StringName = &""
 var _head_text := ""
 var _head_alpha := 0.0
+var save_notice := ""
+var save_notice_time := 0.0
+var save_failed := false
 var refusal_time := 0.0
 ## Pulse charges as three arcs right of the anchor ring (quick spec
 ## plunge-and-pulse P2): cyan full, dim spent, the one coming back brightens.
@@ -49,9 +54,12 @@ var card_body := ""
 var ending := false
 ## Optional end actions for embedding/testing; empty calls the SceneTree action.
 var replay_action: Callable
+var title_action: Callable
 var quit_action: Callable
 var replay_button: Button
+var title_button: Button
 var quit_button: Button
+var _ending_buttons: Array[Button]
 var _canvas: Control
 var _wipe_rect := ColorRect.new()
 
@@ -64,10 +72,11 @@ func _ready() -> void:
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.draw.connect(_draw_hud)
 	add_child(_canvas)
-	replay_button = _ending_button(tr("SLICE_REPLAY"), 64.0, 0)
-	quit_button = _ending_button(tr("QUIT"), 118.0, 1)
+	replay_button = _ending_button(tr("SLICE_REPLAY"), 64.0, EndAction.REPLAY)
+	quit_button = _ending_button(tr("QUIT"), 118.0, EndAction.QUIT)
 	replay_button.focus_neighbor_bottom = replay_button.get_path_to(quit_button)
 	quit_button.focus_neighbor_top = quit_button.get_path_to(replay_button)
+	_ending_buttons = [replay_button, quit_button]
 	# Last child draws over the ending buttons as well as the painted HUD.
 	_wipe_rect.color = Color.BLACK
 	_wipe_rect.anchor_bottom = 1.0
@@ -76,16 +85,30 @@ func _ready() -> void:
 	_canvas.add_child(_wipe_rect)
 
 
+func enable_return_to_title(action: Callable) -> void:
+	title_action = action
+	title_button = _ending_button(tr("RETURN_TITLE"), 118.0, EndAction.TITLE)
+	_canvas.move_child(title_button, _wipe_rect.get_index())
+	quit_button.offset_top = 172.0
+	quit_button.offset_bottom = 214.0
+	replay_button.focus_neighbor_bottom = replay_button.get_path_to(title_button)
+	title_button.focus_neighbor_top = title_button.get_path_to(replay_button)
+	title_button.focus_neighbor_bottom = title_button.get_path_to(quit_button)
+	quit_button.focus_neighbor_top = quit_button.get_path_to(title_button)
+	_ending_buttons.insert(1, title_button)
+
+
 func _process(delta: float) -> void:
 	_head_alpha = move_toward(_head_alpha, 0.0 if _head_id == &"" else 1.0, delta / HEAD_FADE)
 	if _head_alpha == 0.0 and _head_id == &"":
 		_head_text = ""
+	save_notice_time = maxf(0.0, save_notice_time - delta)
 	refusal_time = maxf(0.0, refusal_time - delta)
 	pulse_empty_time = maxf(0.0, pulse_empty_time - delta)
 	fade = move_toward(fade, fade_target, delta / 0.5)
 	var ready := ending and fade >= 1.0
 	var first_ready := ready and not replay_button.visible
-	for button in [replay_button, quit_button]:
+	for button in _ending_buttons:
 		button.visible = ready
 		button.disabled = not ready
 	if first_ready:
@@ -99,15 +122,17 @@ func _input(event: InputEvent) -> void:
 		return
 	if ending:
 		if event is InputEventKey:
+			get_viewport().set_input_as_handled()
 			if fade >= 1.0 and event.pressed and not event.echo:
 				var code: int = event.keycode if event.keycode != 0 else event.physical_keycode
+				var focused := _ending_buttons.find(get_viewport().gui_get_focus_owner())
+				var index := maxi(0, focused)
 				if code == KEY_UP:
-					replay_button.grab_focus()
+					_ending_buttons[maxi(0, index - 1)].grab_focus()
 				elif code == KEY_DOWN:
-					quit_button.grab_focus()
+					_ending_buttons[mini(_ending_buttons.size() - 1, index + 1)].grab_focus()
 				elif code in [KEY_ENTER, KEY_KP_ENTER]:
-					_activate_ending(1 if quit_button.has_focus() else 0)
-			get_viewport().set_input_as_handled()
+					_ending_buttons[index].pressed.emit()
 		return
 	if is_card_open() and (event.is_action_pressed("interact") or event.is_action_pressed("pause")):
 		close_card()
@@ -142,20 +167,14 @@ func _ending_button(text: String, top: float, action: int) -> Button:
 func _activate_ending(action: int) -> void:
 	if not ending or fade < 1.0 or wipe > 0.0:
 		return
-	var callback := replay_action if action == 0 else quit_action
+	var callback: Callable = [replay_action, quit_action, title_action][action]
 	if callback.is_valid():
 		callback.call()
-	elif action == 0:
-		# PixelDisplay reparents the game into a SubViewport, which clears
-		# current_scene. Restore the root scene before the standard reload.
-		var tree := get_tree()
-		var scene := get_parent()
-		if scene.get_parent() != tree.root:
-			scene.reparent(tree.root, false)
-		tree.current_scene = scene
-		tree.reload_current_scene()
-	else:
+	elif action == EndAction.QUIT:
 		get_tree().quit()
+	elif action == EndAction.REPLAY:
+		var scene := get_parent()
+		get_node("/root/PixelDisplay").change_scene_from(scene, scene.scene_file_path)
 
 
 func show_head(id: StringName, text: String) -> void:
@@ -177,6 +196,12 @@ func head_id() -> StringName:
 
 func head_text() -> String:
 	return _head_text if _head_id != &"" else ""
+
+
+func show_save_notice(text: String, failed := false) -> void:
+	save_notice = text
+	save_notice_time = 3.5 if failed else 1.8
+	save_failed = failed
 
 
 ## Two short dull pulses on the anchor ring (refused switch, art bible 2.4).
@@ -223,6 +248,9 @@ func _draw_hud() -> void:
 		_canvas.draw_string(font, centre + Vector2(-4, 5), "Q", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, BONE)
 	if pulse_shown and pulse_max > 0:
 		_draw_pulse_charges(Vector2(24 + max_health * 20 + 52, 27))
+	if save_notice_time > 0.0:
+		var width := font.get_string_size(save_notice, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		_centered_text(save_notice, Vector2(size.x - width / 2.0 - 26.0, 32.0), 14, AMBER if save_failed else BONE, true)
 	if not is_card_open():
 		var canvas := get_viewport().get_canvas_transform()
 		if _head_alpha > 0.0:

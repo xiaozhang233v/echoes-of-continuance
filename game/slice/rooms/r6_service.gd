@@ -134,8 +134,10 @@ func build() -> void:
 	b.piece("prop_pipe_horizontal_a.png", Vector2(x0 + 700, ground - 140), "bl", SliceBuilder.BOTH, -3)
 	partition(x1, ground, low)
 	sliding_door = SlidingDoor.new(self, x1, "prop_blast_door_closed_b.png", _exit_fights_cleared)
+	world.checkpoint_positions[&"r6_entry"] = Vector2(x0 + 140, ground - 60)
+	world.checkpoint_positions[&"r6_c3"] = Vector2(C3_X + 60, ground - 60)
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void:
-		world.set_checkpoint(&"r6_entry", Vector2(x0 + 140, ground - 60))
+		world.reach_checkpoint(&"r6_entry")
 		world.enter_encounter(&"c2"), 3, true)
 	trigger(Rect2(C3_X, ground - 300, 60, 300), func(_t: SliceTrigger) -> void:
 		_enter_c3(), 3, false)
@@ -223,5 +225,5 @@ func reset_room() -> void:
 func _enter_c3() -> void:
 	if not _c3_awake or world.checkpoint_id == &"r6_c3":
 		return
-	world.set_checkpoint(&"r6_c3", Vector2(C3_X + 60, ground - 60))
+	world.reach_checkpoint(&"r6_c3")
 	world.enter_encounter(&"c3")

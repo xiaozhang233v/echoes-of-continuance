@@ -126,8 +126,8 @@ func build() -> void:
 	deck_shape.shape = deck_box
 	deck_shape.position = deck_box.size / 2.0
 	bridge.add_child(deck_shape)
-	bridge.position = Vector2(BRIDGE.x, F1)
-	bridge.set_meta("rect", Rect2(BRIDGE.x, F1, BRIDGE.y - BRIDGE.x, 30))
+	bridge.position = Vector2(BRIDGE.x, F2 if bridge_supported() else F1)
+	bridge.set_meta("rect", Rect2(bridge.position, deck_box.size))
 	world.add_child(bridge)
 	bridge_art = Node2D.new()
 	bridge_art.add_to_group(SliceBuilder.PRESENT)
@@ -143,7 +143,7 @@ func build() -> void:
 	b.block(Rect2(F3_SPAN.x, F3, F3_SPAN.y - F3_SPAN.x, 40), 3)
 	# Exit gate: Present mover; Memory keeps its existing collision.
 	gate = AnimatableBody2D.new()
-	gate.collision_layer = 1
+	gate.collision_layer = 0 if gate_supplied() else 1
 	gate.collision_mask = 0
 	var gate_shape := CollisionShape2D.new()
 	var gate_box := RectangleShape2D.new()
@@ -151,10 +151,10 @@ func build() -> void:
 	gate_shape.shape = gate_box
 	gate_shape.position = GATE.size / 2.0
 	gate.add_child(gate_shape)
-	gate.position = GATE.position
+	gate.position = GATE.position - Vector2(0, GATE.size.y if gate_supplied() else 0.0)
 	world.add_child(gate)
 	gate_art = b.state_piece("prop_blast_door_closed_c.png", Vector2(GATE.get_center().x, F3), "bc", SliceBuilder.PRESENT, 3)
-	SlidingDoor.clip(gate_art, GATE.position.y, F3)
+	SlidingDoor.clip(gate_art, GATE.position.y, gate.position.y + GATE.size.y)
 	memory_gate = world.add_solid(GATE, 2)
 	memory_gate_art=b.state_piece("prop_blast_door_closed_c.png",Vector2(GATE.get_center().x,F3),"bc",SliceBuilder.MEMORY,3)
 	for i in 3:
@@ -162,10 +162,8 @@ func build() -> void:
 		b.lamp(Vector2(lamp_x, F1 - 230), SliceBuilder.PRESENT, true, 71 + i)
 		b.lamp(Vector2(lamp_x, F1 - 230), SliceBuilder.MEMORY, true)
 	b.lamp(Vector2(F3_SPAN.x + 100, F3 - 230), SliceBuilder.PRESENT, true, 75)
-	trigger(Rect2(x0 + 40, F1 - 300, 60, 300), func(_t: SliceTrigger) -> void:
-		world.set_checkpoint(&"r7_entry", Vector2(x0 + 120, F1 - 60)), 3, true)
-	var landing := trigger(Rect2(F2_WEST.x, F2 - 120, F2_WEST.y - F2_WEST.x, 120), func(_t: SliceTrigger) -> void:
-		world.set_checkpoint(&"r7_f2", Vector2(DISTRIBUTOR, F2 - 60)), 3, true)
+	checkpoint_trigger(&"r7_entry", Vector2(x0 + 120, F1 - 60), Rect2(x0 + 40, F1 - 300, 60, 300))
+	var landing := checkpoint_trigger(&"r7_f2", Vector2(DISTRIBUTOR, F2 - 60), Rect2(F2_WEST.x, F2 - 120, F2_WEST.y - F2_WEST.x, 120))
 	landing.id = &"r7_f2"
 	_refresh_facilities()
 
@@ -305,6 +303,7 @@ func _operate(_spot: SliceInteractable, id: StringName) -> void:
 	_result_origin = world.player.global_position
 	world.hud.show_head(&"r7_result", message)
 	_refresh_facilities()
+	world.progress_changed.emit()
 
 
 func _refresh_facilities() -> void:
@@ -365,6 +364,17 @@ func _advance_gate(body: AnimatableBody2D, art: Sprite2D, supplied: bool, layer:
 	body.collision_layer = 0 if supplied else 1
 	body.position.y = next_y
 	SlidingDoor.clip(art, GATE.position.y, next_y + GATE.size.y)
+
+func checkpoint_state() -> Dictionary:
+	return {"power_on": power_on, "to_bridge": to_bridge, "latched": latched}
+
+
+func restore_checkpoint_state(state: Dictionary) -> void:
+	power_on = state.power_on
+	to_bridge = state.to_bridge
+	latched = state.latched
+	_gate_hint_shown = gate_supplied()
+
 
 func _physics_process(delta: float) -> void:
 	if world==null: return

@@ -18,6 +18,7 @@ signal switch_rejected(reason: StringName)
 signal respawned(checkpoint: StringName)
 signal checkpoint_reached(checkpoint: StringName)
 signal room_changed(from: StringName, to: StringName)
+signal progress_changed
 
 const PLAYER_SCENE := preload("res://player/player_texel1.tscn")
 
@@ -96,6 +97,7 @@ var melee_slot: Node = null
 var current_room: StringName = &""
 var checkpoint_id: StringName = &"start"
 var checkpoint_position := Vector2.ZERO
+var checkpoint_positions: Dictionary[StringName, Vector2] = {}
 ## Encounter Elias is currently in; its enemies reset when he dies.
 var active_encounter: StringName = &""
 ## Encounters whose enemies are all gone; they never restart.
@@ -988,6 +990,7 @@ func _check_encounter_cleared() -> void:
 			return
 	cleared_encounters[active_encounter] = true
 	active_encounter = &""
+	progress_changed.emit()
 
 
 ## A shallow fall costs one pip and returns Elias to the bank he came from.
@@ -1010,6 +1013,10 @@ func set_checkpoint(id: StringName, at: Vector2) -> void:
 	checkpoint_id = id
 	checkpoint_position = at
 	checkpoint_reached.emit(id)
+
+
+func reach_checkpoint(id: StringName) -> void:
+	set_checkpoint(id, checkpoint_positions[id])
 
 
 func _place_player(at: Vector2) -> void:

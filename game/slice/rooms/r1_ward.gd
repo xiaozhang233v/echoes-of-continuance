@@ -61,6 +61,8 @@ func build() -> void:
 	world.spawn_point = Vector2(SPAWN_X, ground - 60)
 	world.checkpoint_position = world.spawn_point
 	world.checkpoint_id = &"r1_start"
+	world.checkpoint_positions[&"r1_start"] = world.spawn_point
+	world.checkpoint_positions[&"r1_label"] = Vector2(POD_X + 260, ground - 60)
 
 	enable_depth()
 	_build_back_wall(ceiling)
@@ -236,7 +238,8 @@ func _read_label(_spot: SliceInteractable) -> void:
 	world.open_card("Medical label · Pod 04", "Long-term care. Neural suspension.\nCognitive continuity: not assessed.\nWake protocol: manual.\n\nThe patient name field has been left blank.")
 	if not label_read:
 		label_read = true
-		world.set_checkpoint(&"r1_label", Vector2(POD_X + 260, ground - 60))
+		world.reach_checkpoint(&"r1_label")
+		world.progress_changed.emit()
 
 
 func reset_room() -> void:

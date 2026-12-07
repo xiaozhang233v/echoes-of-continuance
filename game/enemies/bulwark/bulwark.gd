@@ -425,12 +425,16 @@ func _die() -> void:
 func _explode() -> void:
 	if state == State.GONE:
 		return
+	mark_cleared()
+	if world.has_method("hound_exploded"):
+		world.hound_exploded(self, global_position + Vector2(0, body_size.y / 2.0), scaled(explosion_radius), explosion_damage)
+
+func mark_cleared() -> void:
 	_set_state(State.GONE)
 	hide()
 	collision_layer = 0
 	collision_mask = 0
-	if world.has_method("hound_exploded"):
-		world.hound_exploded(self, global_position + Vector2(0, body_size.y / 2.0), scaled(explosion_radius), explosion_damage)
+
 
 
 func action_state() -> StringName:

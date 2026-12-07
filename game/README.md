@@ -68,7 +68,7 @@ Stop the running demo in Godot and press F5 again. The new city assets import on
 Comparisons, motion demos and verification notes are in `../production/qa/visual-upgrade-2026-11-25.html`.
 The new assets and complete generation prompts are in `assets/environment/visual_v2/`.
 
-Godot 4.7.2 / GDScript. The default scene is the eight-room outer research facility slice (`slice/vertical_slice.tscn`). See the [level design](../design/levels/vertical-slice-outer-core.md).
+Godot 4.7.2 / GDScript. The title screen (`ui/main_menu/main_menu.tscn`) opens the eight-room outer research facility slice (`slice/vertical_slice.tscn`). See the [level design](../design/levels/vertical-slice-outer-core.md).
 
 The [update notes](../docs/demo-update-2026-11-26.md) list the changes in `new-demo` from the original version, with comparison screenshots and checks. This branch inherits the character and camera fixes from `demo` and adds scene depth, window parallax, physical cables, obstacle polish and the fix for visibility on room re-entry.
 
@@ -128,7 +128,7 @@ The screenshot evidence is stored with Git LFS. Install [Git LFS](https://git-lf
 - **R5 shift panel.** Enter Memory to watch the staff member operate A, C and the main lever in order. Use the terminal to replay. Return to Present and operate A → C → main lever. Wait for the power pulse to reach the service door. The earlier build showed a light traveling along the cable. In the current slice, local status lamps show the supply. The camera pans to the service door, then the door slides up into the lintel. A wrong input identifies the tripped breaker and releases the closed switches one by one. Wait for the reset to finish.
 - **R7 pressure bridge.** Turn on the power on F1 in Present. Switch to Memory and take the west stairs to F2 west, then switch back. Divert power to the bridge, wait for it to reach the top, insert the bridgehead pin, then divert power to the gate. The camera shows the Present gate sliding up into the lintel. Arc wakes when you cross the bridge and reach F2 east. After the fight, take the east stairs to F3 in Memory and switch back to Present to leave. This route requires no backtracking.
 - **R7 interlocks and retries.** Insert the pin before diverting power from the bridge to the gate. A pinned bridge stays up without power. The gate closes when power is lost and opens when power returns. The earlier build preserved power, distributor and pin progress at the F2 west checkpoint. In the current slice, death returns Elias to the room entrance and resets the hydraulics. The original F1 Memory terminal replayed the engineer's sequence. The current Memory wall display shows the four steps, and the bridge and gate operate only in Present.
-- **R8 ending.** Walk right along the observation deck. After the fade, choose `Replay` or `Quit`. Replay is selected by default. Use Up / Down and Enter, or click with the mouse. Replay reloads the slice.
+- **R8 ending.** Walk right along the observation deck. After the fade, choose `Replay`, `Return to title`, or `Quit`. Replay is selected by default. Use Up / Down and Enter, or click with the mouse. Replay reloads the slice.
 
 ## Known issues
 

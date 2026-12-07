@@ -137,9 +137,9 @@ func build() -> void:
 	b.piece("prop_rubble_a.png", Vector2(FAULT.x + 210, ground + 385), "tl", SliceBuilder.PRESENT, -2)
 	partition(x1, ground, ceiling)
 	b.piece("prop_blast_door_open_c.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
-	trigger(Rect2(x0 + 40, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r4_entry", Vector2(x0 + 120, ground - 60)), 3, true)
-	trigger(Rect2(CRACK.y + 200, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r4_fault", Vector2(CRACK.y + 230, ground - 60)), 3, true)
-	trigger(Rect2(GATE_X + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r4_collapse", Vector2(GATE_X + 120, ground - 60)), 1, true)
+	checkpoint_trigger(&"r4_entry", Vector2(x0 + 120, ground - 60), Rect2(x0 + 40, ground - 300, 60, 300))
+	checkpoint_trigger(&"r4_fault", Vector2(CRACK.y + 230, ground - 60), Rect2(CRACK.y + 200, ground - 300, 60, 300))
+	checkpoint_trigger(&"r4_collapse", Vector2(GATE_X + 120, ground - 60), Rect2(GATE_X + 60, ground - 300, 60, 300), 1)
 
 
 func entered() -> void:

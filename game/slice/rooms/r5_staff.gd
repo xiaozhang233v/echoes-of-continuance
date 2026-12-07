@@ -133,7 +133,8 @@ func build() -> void:
 	door_closed_art = sliding_door.art
 	_refresh_panel()
 	world.layer_changed.connect(_on_layer_changed)
-	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r5_entry", Vector2(x0 + 140, ground - 60)), 3, true)
+	checkpoint_trigger(&"r5_entry", Vector2(x0 + 140, ground - 60), Rect2(x0 + 60, ground - 300, 60, 300))
+	world.checkpoint_positions[&"r5_power"] = Vector2(LEVER_X + 120, ground - 60)
 
 
 func entered() -> void:
@@ -185,11 +186,13 @@ func _operate(_spot: SliceInteractable, id: StringName) -> void:
 		power_line.run_pulse(power_pulse_seconds)
 	else:
 		_refresh_panel()
+		world.progress_changed.emit()
 		world.fx.sparks(Vector2(PANEL_X + BREAKERS[id][1], ground - 50), Vector2.UP, 0.25)
 
 
 func _reset_panel() -> void:
 	resetting = true
+	world.progress_changed.emit()
 	_operation_version += 1
 	var version := _operation_version
 	_refresh_panel()
@@ -236,9 +239,25 @@ func _power_on() -> void:
 	resetting = false
 	is_powered = true
 	_refresh_panel()
-	world.set_checkpoint(&"r5_power", Vector2(LEVER_X + 120, ground - 60))
+	world.reach_checkpoint(&"r5_power")
+	world.progress_changed.emit()
 	sliding_door.open()
 	powered.emit()
+
+
+func checkpoint_step() -> int:
+	if is_powered:
+		return SEQUENCE.size()
+	return 0 if resetting else mini(progress.size(), SEQUENCE.size() - 1)
+
+
+func restore_checkpoint_step(step: int) -> void:
+	progress.assign(SEQUENCE.slice(0, step))
+	is_powered = step == SEQUENCE.size()
+	_refresh_panel()
+	if is_powered:
+		sliding_door.open(false)
+		powered.emit()
 
 
 func reset_room() -> void:

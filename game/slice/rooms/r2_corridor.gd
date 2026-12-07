@@ -52,7 +52,7 @@ func build() -> void:
 		func() -> bool: return world.cleared_encounters.has(&"c1"))
 	trigger(Rect2(AMBUSH_X, ground - 300, 40, 300), _spring, 1, true)
 	scout = enemy(SCOUT, Vector2(SCOUT_X, ground - 40), &"c1")
-	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r2_entry", Vector2(x0 + 140, ground - 60)), 3, true)
+	checkpoint_trigger(&"r2_entry", Vector2(x0 + 140, ground - 60), Rect2(x0 + 60, ground - 300, 60, 300))
 
 
 func entered() -> void:
@@ -62,10 +62,8 @@ func entered() -> void:
 func _spring(_zone: SliceTrigger) -> void:
 	if sprung:
 		return
-	sprung = true
+	_set_vent_sprung()
 	world.enter_encounter(&"c1")
-	vent_intact.visible = false
-	vent_burst.visible = true
 	hound = enemy(HOUND, Vector2(VENT_X, ground - 230), &"c1")
 	hound.home = Vector2(VENT_X, ground - 40)
 	hound.velocity = Vector2(-120, -120)
@@ -79,6 +77,19 @@ func _spring(_zone: SliceTrigger) -> void:
 	world.shake(0.35)
 	world.player.controls_enabled = false
 	_lock = LOCK_SECONDS
+
+
+func _set_vent_sprung() -> void:
+	sprung = true
+	vent_intact.visible = false
+	vent_burst.visible = true
+
+
+func restore_sprung_vent() -> void:
+	_set_vent_sprung()
+	vent_cover = b.piece("prop_grille_a.png", Vector2(VENT_X - 120, ground), "bl", SliceBuilder.PRESENT, -1)
+	vent_cover.set_meta("detached_vent_cover", true)
+	sliding_door.open(false)
 
 
 func _physics_process(delta: float) -> void:

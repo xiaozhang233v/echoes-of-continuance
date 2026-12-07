@@ -35,22 +35,35 @@ static func normalize(data: Dictionary) -> Dictionary:
 
 static func write_checkpoint(data: Dictionary, path: String = "user://checkpoint.json") -> Error:
 	if not valid(data): return ERR_INVALID_DATA
-	var temp := path + ".tmp"
+	return write_json(normalize(data), path)
+
+
+static func read_checkpoint(path: String = "user://checkpoint.json") -> Dictionary:
+	var data := read_json(path)
+	return normalize(data) if valid(data) else {}
+
+
+static func write_json(data: Dictionary, path: String) -> Error:
+	var temp := "%s.%d.%d.tmp" % [path, OS.get_process_id(), Time.get_ticks_usec()]
 	var file := FileAccess.open(temp,FileAccess.WRITE)
 	if file == null: return FileAccess.get_open_error()
-	file.store_string(JSON.stringify(normalize(data)))
+	file.store_string(JSON.stringify(data))
 	file.flush()
 	var error := file.get_error()
 	file.close()
-	if error != OK: return error
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(temp),ProjectSettings.globalize_path(path))
+	var absolute_temp := ProjectSettings.globalize_path(temp)
+	if error == OK:
+		error = DirAccess.rename_absolute(absolute_temp, ProjectSettings.globalize_path(path))
+	if error != OK:
+		DirAccess.remove_absolute(absolute_temp)
+	return error
 
-static func read_checkpoint(path: String = "user://checkpoint.json") -> Dictionary:
+
+static func read_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path): return {}
 	var file := FileAccess.open(path,FileAccess.READ)
 	if file == null or file.get_length() > 16384: return {}
 	var parser := JSON.new()
 	var error := parser.parse(file.get_as_text())
 	file.close()
-	if error != OK or not valid(parser.data): return {}
-	return normalize(parser.data)
+	return parser.data if error == OK and parser.data is Dictionary else {}

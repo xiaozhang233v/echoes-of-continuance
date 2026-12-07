@@ -1,0 +1,271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://ui/main_menu/maintenance_corridor.png" id="2"]
+[ext_resource type="PackedScene" path="res://ui/display_settings.tscn" id="3"]
+[ext_resource type="AudioStream" path="res://ui/main_menu/maintenance_corridor_theme.wav" id="4"]
+[ext_resource type="Shader" path="res://ui/main_menu/maintenance_corridor.gdshader" id="5"]
+[ext_resource type="Script" path="res://ui/main_menu/title_wordmark.gd" id="6"]
+[ext_resource type="Shader" path="res://ui/main_menu/wordmark_surface.gdshader" id="7"]
+[ext_resource type="Texture2D" path="res://ui/main_menu/corridor_puddle_mask.png" id="8"]
+[ext_resource type="Script" path="res://ui/main_menu/corridor_ripples.gd" id="9"]
+
+[sub_resource type="ShaderMaterial" id="CorridorWeather"]
+resource_local_to_scene = true
+shader = ExtResource("5")
+shader_parameter/puddle_mask = ExtResource("8")
+
+[sub_resource type="ShaderMaterial" id="WordmarkSurface"]
+shader = ExtResource("7")
+
+[sub_resource type="FontVariation" id="TitleFont"]
+variation_embolden = 0.32
+spacing_glyph = 4
+
+[sub_resource type="StyleBoxEmpty" id="Idle"]
+content_margin_left = 26.0
+content_margin_right = 18.0
+
+[sub_resource type="StyleBoxFlat" id="Active"]
+content_margin_left = 26.0
+content_margin_right = 18.0
+bg_color = Color(0.16, 0.16, 0.17, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+content_margin_left = 26.0
+content_margin_right = 18.0
+bg_color = Color(0.16, 0.16, 0.17, 0.92)
+border_width_left = 5
+border_color = Color(0.27, 0.90, 0.96, 1)
+
+[sub_resource type="StyleBoxFlat" id="Popup"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.095, 0.106, 0.123, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.33, 0.45, 0.48, 1)
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font_size = 20
+Button/colors/font_color = Color(0.92, 0.90, 0.86, 1)
+Button/colors/font_disabled_color = Color(0.53, 0.55, 0.56, 1)
+Button/colors/font_focus_color = Color(0.98, 0.96, 0.92, 1)
+Button/colors/font_hover_color = Color(0.98, 0.96, 0.92, 1)
+Button/colors/font_pressed_color = Color(0.98, 0.96, 0.92, 1)
+Button/styles/focus = SubResource("Focus")
+Button/styles/hover = SubResource("Active")
+Button/styles/normal = SubResource("Idle")
+Button/styles/disabled = SubResource("Idle")
+Button/styles/pressed = SubResource("Active")
+Label/colors/font_color = Color(0.94, 0.92, 0.88, 1)
+OptionButton/colors/font_color = Color(0.894, 0.863, 0.796, 1)
+OptionButton/colors/font_focus_color = Color(0.92, 0.98, 0.98, 1)
+OptionButton/colors/font_hover_color = Color(0.92, 0.98, 0.98, 1)
+OptionButton/colors/font_pressed_color = Color(0.92, 0.98, 0.98, 1)
+OptionButton/styles/focus = SubResource("Focus")
+OptionButton/styles/hover = SubResource("Active")
+OptionButton/styles/normal = SubResource("Popup")
+OptionButton/styles/pressed = SubResource("Active")
+PopupMenu/colors/font_color = Color(0.894, 0.863, 0.796, 1)
+PopupMenu/colors/font_hover_color = Color(0.92, 0.98, 0.98, 1)
+PopupMenu/styles/hover = SubResource("Active")
+PopupMenu/styles/panel = SubResource("Popup")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("MenuTheme")
+script = ExtResource("1")
+campaign_scene_path = "res://slice/vertical_slice.tscn"
+
+[node name="TitleMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+volume_db = -3.0
+
+[node name="MaintenanceCorridor" type="TextureRect" parent="."]
+material = SubResource("CorridorWeather")
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("9")
+
+[node name="Title" type="Control" parent="."]
+material = SubResource("WordmarkSurface")
+layout_mode = 0
+offset_left = 78.0
+offset_top = 117.0
+offset_right = 602.0
+offset_bottom = 232.0
+mouse_filter = 2
+accessibility_name = "Echoes of Continuance"
+script = ExtResource("6")
+
+[node name="TitlePrefix" type="Label" parent="Title"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 2.0
+offset_right = 425.0
+offset_bottom = 31.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.863, 0.821, 0.78, 1)
+theme_override_fonts/font = SubResource("TitleFont")
+theme_override_font_sizes/font_size = 20
+text = "ECHOES OF"
+
+[node name="MainActions" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 57.0
+offset_top = 351.0
+offset_right = 362.0
+offset_bottom = 566.0
+theme_override_constants/separation = 9
+
+[node name="ContinueGame" type="Button" parent="MainActions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 47)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../NewGame")
+theme_override_font_sizes/font_size = 30
+text = "Continue"
+alignment = 0
+
+[node name="NewGame" type="Button" parent="MainActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 47)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../Settings")
+theme_override_font_sizes/font_size = 30
+text = "New Game"
+alignment = 0
+
+[node name="Settings" type="Button" parent="MainActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 47)
+layout_mode = 2
+focus_neighbor_top = NodePath("../NewGame")
+focus_neighbor_bottom = NodePath("../Quit")
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+alignment = 0
+
+[node name="Quit" type="Button" parent="MainActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 47)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Settings")
+focus_neighbor_bottom = NodePath("../NewGame")
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+alignment = 0
+
+[node name="DisplaySettings" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 57.0
+offset_top = 342.0
+offset_right = 362.0
+offset_bottom = 555.0
+
+[node name="NewGameConfirmation" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 57.0
+offset_top = 351.0
+offset_right = 362.0
+offset_bottom = 525.0
+theme_override_constants/separation = 9
+
+[node name="ConfirmationMessage" type="Label" parent="NewGameConfirmation"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Starting a new game will replace the existing checkpoint."
+autowrap_mode = 3
+
+[node name="CancelNewGame" type="Button" parent="NewGameConfirmation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+focus_neighbor_top = NodePath("../ConfirmNewGame")
+focus_neighbor_bottom = NodePath("../ConfirmNewGame")
+text = "Cancel"
+alignment = 0
+
+[node name="ConfirmNewGame" type="Button" parent="NewGameConfirmation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+focus_neighbor_top = NodePath("../CancelNewGame")
+focus_neighbor_bottom = NodePath("../CancelNewGame")
+text = "New Game"
+alignment = 0
+
+[node name="SaveDetails" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 83.0
+offset_top = 578.0
+offset_right = 420.0
+offset_bottom = 603.0
+theme_override_colors/font_color = Color(0.79, 0.81, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="KeyboardHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 654.0
+offset_right = 550.0
+offset_bottom = 682.0
+theme_override_font_sizes/font_size = 18
+text = "W / S  Select     Enter  Confirm"
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 57.0
+offset_top = 600.0
+offset_right = 560.0
+offset_bottom = 629.0
+theme_override_colors/font_color = Color(0.9098, 0.6353, 0.2275, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.032, 0.036, 0.047, 0)
+
+[connection signal="pressed" from="MainActions/ContinueGame" to="." method="_start_game" binds=[true]]
+[connection signal="pressed" from="MainActions/NewGame" to="." method="_request_new_game"]
+[connection signal="pressed" from="MainActions/Settings" to="." method="_open_settings"]
+[connection signal="pressed" from="MainActions/Quit" to="." method="_quit_game"]
+[connection signal="pressed" from="NewGameConfirmation/CancelNewGame" to="." method="_cancel_new_game"]
+[connection signal="pressed" from="NewGameConfirmation/ConfirmNewGame" to="." method="_start_game" binds=[false]]
+[connection signal="closed" from="DisplaySettings" to="." method="_get_back"]

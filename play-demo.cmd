@@ -17,7 +17,7 @@ if not exist "game\.godot\imported" (
 )
 
 set "ARGS="
-if not "%~1"=="" set "ARGS=-- --start=%~1 --skip-intro"
+if not "%~1"=="" set "ARGS=res://slice/vertical_slice.tscn -- --start=%~1 --skip-intro"
 echo Starting the demo. Press Esc to pause or F9 to toggle pixel display mode...
 start "" "%GODOT_EXE%" --path game %ARGS%
 exit /b 0

@@ -17,12 +17,18 @@ const ROOM_SCRIPTS := {
 	&"r7": preload("res://slice/rooms/r7_hydraulics.gd"),
 	&"r8": preload("res://slice/rooms/r8_overlook.gd"),
 }
+const SliceSave := preload("res://slice/slice_save.gd")
 
 var builder: SliceBuilder
 var rooms: Dictionary = {}
 var backdrop: KitBackdrop
 var start_room: StringName = &"r1"
 var skip_intro := false
+var save_enabled := false
+var save_path := SliceSave.PATH
+var resume_data: Dictionary
+var _last_saved: Dictionary
+var _save_error := OK
 
 
 func _init() -> void:
@@ -41,6 +47,7 @@ func build_room() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--start="):
 			start_room = StringName(arg.trim_prefix("--start="))
+			save_enabled = false
 		elif arg == "--skip-intro":
 			skip_intro = true
 	builder = SliceBuilder.new(self)
@@ -50,6 +57,8 @@ func build_room() -> void:
 	for id: StringName in ROOM_SCRIPTS:
 		var room: SliceRoom = ROOM_SCRIPTS[id].new()
 		room.name = str(id).to_upper()
+		if id == &"r7" and save_enabled and not testing and not resume_data.is_empty():
+			room.restore_checkpoint_state(resume_data.r7)
 		add_child(room)
 		room.setup(self, builder, id)
 		rooms[id] = room
@@ -77,6 +86,119 @@ func _ready() -> void:
 		begin_at(start_room)
 	else:
 		rooms[&"r1"].enter_at_spawn()
+	if save_enabled and not testing:
+		_start_checkpoint_session()
+
+
+func _start_checkpoint_session() -> void:
+	if not resume_data.is_empty():
+		_restore_checkpoint(resume_data)
+		_last_saved = _checkpoint_data()
+		resume_data = {}
+	checkpoint_reached.connect(func(_id: StringName) -> void: _autosave())
+	progress_changed.connect(_autosave)
+	hud.replay_action = _replay_saved_session
+	hud.enable_return_to_title(_return_to_title)
+	_autosave()
+
+
+func _checkpoint_data() -> Dictionary:
+	var cleared: Array[String] = []
+	for id: StringName in SliceSave.ENCOUNTERS:
+		if cleared_encounters.has(id) or _saved_fight_cleared(id):
+			cleared.append(str(id))
+	return {
+		"version": SliceSave.VERSION,
+		"checkpoint": str(checkpoint_id),
+		"label_read": rooms[&"r1"].label_read,
+		"anchor_acquired": anchor_acquired,
+		"r5_step": rooms[&"r5"].checkpoint_step(),
+		"r7": rooms[&"r7"].checkpoint_state(),
+		"cleared": cleared,
+		"finished": rooms[&"r8"].ended,
+	}
+
+
+func _saved_fight_cleared(id: StringName) -> bool:
+	var service = rooms[&"r6"]
+	match id:
+		&"c1":
+			return rooms[&"r2"].sliding_door.unlocked
+		&"c2":
+			return service.sliding_door.unlocked or (service.gun.action_state() == &"gone"
+				and service.hounds.all(func(hound: PatrolHound) -> bool: return hound.action_state() == &"gone"))
+		&"c3":
+			return service.sliding_door.unlocked or service.bulwark.action_state() == &"gone"
+	return false
+
+
+func _autosave() -> void:
+	var stage := SliceSave.CHECKPOINTS.find(str(checkpoint_id))
+	if stage < 0 or stage < SliceSave.CHECKPOINTS.find(_last_saved.get("checkpoint", "")):
+		return
+	var data := _checkpoint_data()
+	if data == _last_saved:
+		return
+	_save_error = SliceSave.write(data, save_path)
+	if _save_error == OK:
+		_last_saved = data
+		hud.show_save_notice(tr("Checkpoint saved"))
+	else:
+		hud.show_save_notice(tr("Could not save progress"), true)
+
+
+func _restore_checkpoint(data: Dictionary) -> void:
+	checkpoint_id = StringName(data.checkpoint)
+	checkpoint_position = checkpoint_positions[checkpoint_id]
+	current_room = StringName(str(checkpoint_id).get_slice("_", 0))
+	if checkpoint_id != &"r1_start":
+		rooms[&"r1"].skip_intro()
+	_place_player(checkpoint_position)
+	camera.bounds = rooms[current_room].frame_rect
+	camera.snap_to_target()
+	camera.reset_physics_interpolation()
+	camera.force_update_scroll()
+	rooms[&"r1"].label_read = data.label_read
+	rooms[&"r3"].set_anchor_owned(data.anchor_acquired)
+	rooms[&"r3"].p1_done = SliceSave.CHECKPOINTS.find(data.checkpoint) >= SliceSave.CHECKPOINTS.find("r3_exit")
+	rooms[&"r5"].restore_checkpoint_step(data.r5_step)
+	for id: String in data.cleared:
+		cleared_encounters[StringName(id)] = true
+	if cleared_encounters.has(&"c1"):
+		rooms[&"r2"].restore_sprung_vent()
+	for enemy in enemies:
+		if cleared_encounters.has(enemy.get("encounter")):
+			enemy.mark_cleared()
+	rooms[&"r6"].sliding_door.check_fights(false)
+	rooms[current_room].enter_at_spawn()
+	if checkpoint_id == &"r3_anchor":
+		hud.show_head(&"switch", "Q  switch layer")
+	if checkpoint_id == &"r6_entry":
+		enter_encounter(&"c2")
+	elif checkpoint_id == &"r6_c3":
+		enter_encounter(&"c3")
+	if data.finished:
+		rooms[&"r8"].ended = true
+		player.controls_enabled = false
+		hud.ending = true
+		hud.fade_target = 1.0
+		hud.fade = 1.0
+	apply_layer()
+	_update_hud()
+
+
+func _replay_saved_session() -> void:
+	var replacement := (load(scene_file_path) as PackedScene).instantiate() as VerticalSlice
+	replacement.save_enabled = true
+	replacement.save_path = save_path
+	var error: Error = get_node("/root/PixelDisplay").change_scene_to_node_from(self, replacement)
+	if error != OK:
+		replacement.free()
+
+
+func _return_to_title() -> void:
+	var path := String(ProjectSettings.get_setting("application/run/main_scene"))
+	get_node("/root/PixelDisplay").change_scene_from(self, path)
 
 
 ## The SliceLayout room around [param at]: enemies hunt only there.

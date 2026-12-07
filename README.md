@@ -10,7 +10,7 @@ Both layers occupy the same coordinates. A floor that has fallen away in one can
 1. Install Git LFS and run `git lfs install`.
 2. Clone the repository and run `git lfs pull` in the checkout.
 3. In Godot **4.7.2**, import [game/project.godot](game/project.godot).
-4. Wait for the first asset import to finish, then press **F5**. The main scene is `res://slice/vertical_slice.tscn`.
+4. Wait for the first asset import to finish, then press **F5**. Choose **New Game** from the title screen or **Continue** if a checkpoint is available.
 
 On Windows, double-click `play-demo.cmd` to play from the opening.
 To start at a room and skip the introduction, supply its ID (`r1` through `r8`):
@@ -33,7 +33,7 @@ The [play guide](game/README.md) gives the portable executable name and installa
 | R5 · Shift change | Watch the staff demonstration in Memory, then operate breaker A, breaker C and the main lever in Present to power the service door. |
 | R6 · Service passage | Defeat the powered-up hounds, including Gun, and Bulwark to open the exit. Hit Bulwark's rear vent or lure it into the open refuse hatch. |
 | R7 · Pressure bridge | Read the guide and use the stairs in Memory. In Present, power the bridge, raise it, lock it with the pin and divert power to the exit. Arc guards the east landing. |
-| R8 · Observation deck | Walk to the far end of the overlook for the ending. Choose Replay to restart the slice or Quit to leave. |
+| R8 · Observation deck | Walk to the far end of the overlook for the ending. Choose Replay, Return to title, or Quit. |
 
 ## Controls
 

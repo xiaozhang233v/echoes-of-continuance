@@ -59,7 +59,7 @@ func build() -> void:
 	_prints.z_index = -1
 	_prints.add_to_group(SliceBuilder.PRESENT)
 	world.add_child(_prints)
-	trigger(Rect2(x0 + 40, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r8_entry", Vector2(x0 + 120, ground - 60)), 3, true)
+	checkpoint_trigger(&"r8_entry", Vector2(x0 + 120, ground - 60), Rect2(x0 + 40, ground - 300, 60, 300))
 	trigger(Rect2(END_X, ground - 300, 60, 300), _end, 3, true)
 
 
@@ -100,3 +100,4 @@ func _end(_zone: SliceTrigger) -> void:
 	world.player.controls_enabled = false
 	world.hud.ending = true
 	world.hud.fade_target = 1.0
+	world.progress_changed.emit()

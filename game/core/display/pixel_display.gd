@@ -3,8 +3,8 @@ extends Node
 ## canvas (project viewport size, 1280x720) inside a SubViewport, then scales
 ## that image to the window with the chosen filter.
 ##
-## Modes (project setting game/display/scale_mode, or "--scale=<mode>" after
-## "--" on the command line; F9 cycles them while playing):
+## Modes (Display settings, or "--scale=<mode>" after "--" on the command
+## line; F9 previews them while playing):
 ## - sharp:   fit the window, sharp-bilinear edges (even texels at x1.5)
 ## - integer: largest whole multiple, nearest, black letterbox around it
 ## - nearest: fit the window, plain nearest (uneven texels at x1.5)
@@ -15,6 +15,7 @@ signal mode_changed(mode: StringName)
 
 const MODES: Array[StringName] = [&"sharp", &"integer", &"nearest", &"linear"]
 const SHADER := preload("res://core/display/canvas_post_upscale.gdshader")
+const PREFERENCES_PATH := "user://display.cfg"
 
 var mode: StringName = &"sharp"
 var canvas_size := Vector2i(1280, 720)
@@ -28,6 +29,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	canvas_size = Vector2i(ProjectSettings.get_setting("display/window/size/viewport_width", 1280), ProjectSettings.get_setting("display/window/size/viewport_height", 720))
 	mode = StringName(ProjectSettings.get_setting("game/display/scale_mode", "sharp"))
+	var preferences := ConfigFile.new()
+	if DisplayServer.get_name() != "headless" and preferences.load(PREFERENCES_PATH) == OK:
+		var saved_mode: Variant = preferences.get_value("display", "scale", mode)
+		if saved_mode is String or saved_mode is StringName:
+			mode = StringName(saved_mode)
 	var window_size := Vector2i.ZERO
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--scale="):
@@ -43,6 +49,8 @@ func _ready() -> void:
 	if window_size != Vector2i.ZERO:
 		# Review captures at a fixed output size ("-- --window=1920x1080").
 		get_window().size = window_size
+	elif preferences.get_value("display", "fullscreen", false) == true and not OS.get_cmdline_args().has("--windowed"):
+		get_window().mode = Window.MODE_FULLSCREEN
 	_adopt_scene.call_deferred()
 
 
@@ -58,7 +66,7 @@ func adopt(scene: Node) -> void:
 		return
 	if is_instance_valid(container):
 		if scene.get_parent() != viewport:
-			scene.reparent(viewport, false)
+			_move_to_pixel_viewport(scene)
 		_layout()
 		return
 	var root := tree.root
@@ -88,7 +96,7 @@ func adopt(scene: Node) -> void:
 	container.add_child(viewport)
 	root.add_child(container)
 	root.move_child(container, scene.get_index())
-	scene.reparent(viewport, false)
+	_move_to_pixel_viewport(scene)
 	_label = Label.new()
 	_label.add_theme_font_size_override("font_size", 18)
 	_label.position = Vector2(12, 8)
@@ -98,6 +106,45 @@ func adopt(scene: Node) -> void:
 	# Replays load a new root scene; keep using the existing pixel viewport.
 	tree.scene_changed.connect(_adopt_scene, CONNECT_DEFERRED)
 	_layout()
+
+
+func _move_to_pixel_viewport(scene: Node) -> void:
+	# Control focus belongs to a Viewport and is lost when a scene moves.
+	var focused := scene.get_viewport().gui_get_focus_owner()
+	scene.reparent(viewport, false)
+	if is_instance_valid(focused) and (focused == scene or scene.is_ancestor_of(focused)):
+		focused.grab_focus()
+
+
+## Transfers from a scene inside the pixel viewport using the normal SceneTree lifecycle.
+func change_scene_from(scene: Node, path: String) -> Error:
+	var replacement := load(path) as PackedScene
+	if replacement == null:
+		return ERR_CANT_OPEN
+	var node := replacement.instantiate()
+	if node == null:
+		return ERR_CANT_CREATE
+	var error := change_scene_to_node_from(scene, node)
+	if error != OK:
+		node.free()
+	return error
+
+
+func change_scene_to_node_from(scene: Node, replacement: Node) -> Error:
+	var tree := get_tree()
+	# Reparenting into the pixel viewport clears SceneTree.current_scene.
+	if scene.get_parent() != tree.root:
+		scene.reparent(tree.root, false)
+	tree.current_scene = scene
+	return tree.change_scene_to_node(replacement)
+
+
+## Persists the display choices made in the settings screen.
+func save_preferences() -> Error:
+	var preferences := ConfigFile.new()
+	preferences.set_value("display", "scale", String(mode))
+	preferences.set_value("display", "fullscreen", get_window().mode == Window.MODE_FULLSCREEN or get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN)
+	return preferences.save(PREFERENCES_PATH)
 
 
 func _layout() -> void:
@@ -120,13 +167,14 @@ func scale_factor() -> float:
 	return container.scale.x if is_instance_valid(container) else 1.0
 
 
-func set_mode(next: StringName) -> void:
+## Updates the scaling filter, with an optional on-screen notice for F9.
+func set_mode(next: StringName, show_notice := true) -> void:
 	if not MODES.has(next):
 		return
 	mode = next
 	_layout()
 	mode_changed.emit(mode)
-	if is_instance_valid(_label):
+	if show_notice and is_instance_valid(_label):
 		_label.text = "Scale: %s  x%.2f   (F9)" % [mode, scale_factor()]
 		_label.visible = true
 		_label_time = 2.0

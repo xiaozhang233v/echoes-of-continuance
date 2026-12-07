@@ -452,10 +452,7 @@ func _on_event(event: Dictionary) -> void:
 				world.fx.hit_stop(bite_hit_stop_ticks)
 				world.shake(bite_trauma)
 		&"despawn":
-			_set_state(State.GONE)
-			hide()
-			collision_mask = 0
-			set_physics_process(false)
+			mark_cleared()
 
 
 func _on_clip_finished(clip: StringName) -> void:
@@ -694,6 +691,14 @@ func action_state() -> StringName:
 ## Common enemy interface (SliceWorld): encounter restart.
 func reset_enemy() -> void:
 	reset_hound()
+
+
+func mark_cleared() -> void:
+	_set_state(State.GONE)
+	hide()
+	collision_layer = 0
+	collision_mask = 0
+	set_physics_process(false)
 
 
 ## Back to the spawn point in GUARD (encounter restart).
