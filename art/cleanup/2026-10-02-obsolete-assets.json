@@ -1,0 +1,1330 @@
+{
+  "date": "2026-10-02",
+  "status": "deleted",
+  "scope": "obsolete 3D models and animation versions, discontinued 2D parts rig, rejected candidates and stale exports",
+  "targets": [
+    "art/animation/2026-09-25",
+    "art/animation/rig_revision_v2",
+    "art/animation/rig_revision_v3",
+    "art/character_2d/elias/actions.json",
+    "art/character_2d/elias/atlas.json",
+    "art/character_2d/elias/frames_v3/__pycache__",
+    "art/character_2d/elias/frames_v3/attack_keys_candidate.png",
+    "art/character_2d/elias/frames_v3/exports/attack/02_attack_v4i01.png",
+    "art/character_2d/elias/frames_v3/exports/attack/03_attack_k02.png",
+    "art/character_2d/elias/frames_v3/exports/attack/04_attack_i02.png",
+    "art/character_2d/elias/frames_v3/exports/attack/05_attack_k03.png",
+    "art/character_2d/elias/frames_v3/exports/attack/05_attack_v5k04.png",
+    "art/character_2d/elias/frames_v3/exports/attack/06_attack_i03.png",
+    "art/character_2d/elias/frames_v3/exports/attack/06_attack_k01.png",
+    "art/character_2d/elias/frames_v3/exports/attack/07_attack_k04.png",
+    "art/character_2d/elias/frames_v3/exports/attack/08_attack_i04.png",
+    "art/character_2d/elias/frames_v3/exports/attack/09_attack_k05.png",
+    "art/character_2d/elias/frames_v3/exports/attack/10_attack_i05.png",
+    "art/character_2d/elias/frames_v3/exports/attack/11_attack_k01.png",
+    "art/character_2d/elias/frames_v3/exports/combo/07_combo_v5k01.png",
+    "art/character_2d/elias/frames_v3/exports/combo/08_combo_v5i01.png",
+    "art/character_2d/elias/frames_v3/exports/combo/09_combo_v5k02.png",
+    "art/character_2d/elias/frames_v3/exports/combo/10_combo_v5i02.png",
+    "art/character_2d/elias/frames_v3/exports/combo/11_combo_v5k03.png",
+    "art/character_2d/elias/frames_v3/exports/combo/12_attack_v5i02.png",
+    "art/character_2d/elias/frames_v3/exports/combo/13_attack_v5i03.png",
+    "art/character_2d/elias/frames_v3/exports/combo/14_attack_k01.png",
+    "art/character_2d/elias/frames_v3/exports/dash/07_dash_k03.png",
+    "art/character_2d/elias/frames_v3/exports/hurt/02_reaction_k01.png",
+    "art/character_2d/elias/frames_v3/exports/hurt/04_reaction_k02.png",
+    "art/character_2d/elias/frames_v3/exports/hurt/06_reaction_k03.png",
+    "art/character_2d/elias/frames_v3/exports/pulse/03_utility_k04.png",
+    "art/character_2d/elias/frames_v3/exports/pulse/05_utility_k05.png",
+    "art/character_2d/elias/frames_v3/exports/push/03_utility_k01.png",
+    "art/character_2d/elias/frames_v3/exports/push/05_utility_k02.png",
+    "art/character_2d/elias/frames_v3/exports/run/01_run_v4k01.png",
+    "art/character_2d/elias/frames_v3/exports/run/01_run_v5fixed_run_v4k01.png",
+    "art/character_2d/elias/frames_v3/exports/run/02_run_v4i01.png",
+    "art/character_2d/elias/frames_v3/exports/run/02_run_v5fixed_run_v4i01.png",
+    "art/character_2d/elias/frames_v3/exports/run/03_run_v4k02.png",
+    "art/character_2d/elias/frames_v3/exports/run/04_run_v4i02.png",
+    "art/character_2d/elias/frames_v3/exports/run/04_run_v5fixed_run_v4i02.png",
+    "art/character_2d/elias/frames_v3/exports/run/04_run_v5matched_run_v5fixed_run_v4i02.png",
+    "art/character_2d/elias/frames_v3/exports/run/05_run_v4k03.png",
+    "art/character_2d/elias/frames_v3/exports/run/05_run_v5fixed_run_v4k03.png",
+    "art/character_2d/elias/frames_v3/exports/run/06_run_v4i03.png",
+    "art/character_2d/elias/frames_v3/exports/run/06_run_v5fixed_run_v4i03.png",
+    "art/character_2d/elias/frames_v3/exports/run/07_run_v4k04.png",
+    "art/character_2d/elias/frames_v3/exports/run/07_run_v5fixed_run_v4k04.png",
+    "art/character_2d/elias/frames_v3/exports/run/08_run_v4i04.png",
+    "art/character_2d/elias/frames_v3/exports/run/09_run_v4k05.png",
+    "art/character_2d/elias/frames_v3/exports/run/10_run_v4i05.png",
+    "art/character_2d/elias/frames_v3/exports/run/11_run_v4k06.png",
+    "art/character_2d/elias/frames_v3/exports/run/12_run_v4i06.png",
+    "art/character_2d/elias/frames_v3/exports/run/12_run_v5matched_run_v4i06.png",
+    "art/character_2d/elias/frames_v3/exports/run/13_run_v4k07.png",
+    "art/character_2d/elias/frames_v3/exports/run/14_run_v4i07.png",
+    "art/character_2d/elias/frames_v3/exports/run/15_run_v4k08.png",
+    "art/character_2d/elias/frames_v3/exports/run/16_run_v4i08.png",
+    "art/character_2d/elias/frames_v3/exports/walk/02_walk_v4i01.png",
+    "art/character_2d/elias/frames_v3/exports/walk/03_walk_v4k02.png",
+    "art/character_2d/elias/frames_v3/exports/walk/04_walk_v4i02.png",
+    "art/character_2d/elias/frames_v3/exports/walk/05_walk_v4k03.png",
+    "art/character_2d/elias/frames_v3/exports/walk/06_walk_v4i03.png",
+    "art/character_2d/elias/frames_v3/exports/walk/07_walk_v4k04.png",
+    "art/character_2d/elias/frames_v3/exports/walk/08_walk_v4i04.png",
+    "art/character_2d/elias/frames_v3/exports/walk/09_walk_v4k05.png",
+    "art/character_2d/elias/frames_v3/exports/walk/10_walk_v4i05.png",
+    "art/character_2d/elias/frames_v3/exports/walk/11_walk_v4k06.png",
+    "art/character_2d/elias/frames_v3/exports/walk/12_walk_v4i06.png",
+    "art/character_2d/elias/frames_v3/exports/walk/13_walk_v4k07.png",
+    "art/character_2d/elias/frames_v3/exports/walk/14_walk_v4i07.png",
+    "art/character_2d/elias/frames_v3/exports/walk/15_walk_v4k08.png",
+    "art/character_2d/elias/frames_v3/exports/walk/16_walk_v4i08.png",
+    "art/character_2d/elias/frames_v3/exports/walk/23_walk_v5q06b.png",
+    "art/character_2d/elias/frames_v3/exports/walk/24_walk_v4k07.png",
+    "art/character_2d/elias/frames_v3/exports/walk/25_walk_v5q07a.png",
+    "art/character_2d/elias/frames_v3/exports/walk/26_walk_v4i07.png",
+    "art/character_2d/elias/frames_v3/exports/walk/27_walk_v5q07b.png",
+    "art/character_2d/elias/frames_v3/exports/walk/28_walk_v4k08.png",
+    "art/character_2d/elias/frames_v3/exports/walk/29_walk_v5q08a.png",
+    "art/character_2d/elias/frames_v3/exports/walk/30_walk_v4i08.png",
+    "art/character_2d/elias/frames_v3/exports/walk/31_walk_v5q08b.png",
+    "art/character_2d/elias/frames_v3/model_candidate.png",
+    "art/character_2d/elias/frames_v3/proof/player-v4.png",
+    "art/character_2d/elias/frames_v3/proof/player_v5_attack.png",
+    "art/character_2d/elias/frames_v3/proof/walk_repair_keys_contact.png",
+    "art/character_2d/elias/frames_v3/qa_dash_k02.png",
+    "art/character_2d/elias/frames_v3/qa_utility_k08.png",
+    "art/character_2d/elias/frames_v3/qa_walk_k01.png",
+    "art/character_2d/elias/frames_v3/repair/walk_landmark_grid.png",
+    "art/character_2d/elias/frames_v3/revision_v5/__pycache__",
+    "art/character_2d/elias/frames_v3/revision_v5/arc_cutter_raw.png",
+    "art/character_2d/elias/frames_v3/revision_v5/attack_key_compare.png",
+    "art/character_2d/elias/frames_v3/revision_v5/base_key_04.png",
+    "art/character_2d/elias/frames_v3/revision_v5/idle_weapon_detail.png",
+    "art/character_2d/elias/frames_v3/revision_v5/idle_weapon_head.png",
+    "art/character_2d/elias/frames_v3/revision_v5/patch_run_weapon.py",
+    "art/character_2d/elias/frames_v3/revision_v5/run_compare_01.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_compare_02.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_compare_03.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_compare_04.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_grip_grid.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_swing_review.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_weapon_coordinates.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_weapon_patch_compare.png",
+    "art/character_2d/elias/frames_v3/revision_v5/run_weapon_patch_report.json",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_01.png",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_02.png",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_03.png",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_04.png",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_05.png",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_06.png",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_07.png",
+    "art/character_2d/elias/frames_v3/revision_v5/walk_compare_08.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_1.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_2.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_3.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_4.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_01.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_02.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_03.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_04.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_05.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_06.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_07.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_08.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_09.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_10.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_11.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_12.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_13.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_14.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_15.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_16.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_matched/run_v5matched_run_v4i06.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_matched/run_v5matched_run_v5fixed_run_v4i02.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_patches",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_size_matched_review.png",
+    "art/character_2d/elias/frames_v3/revision_v5/weapon_sources.json",
+    "art/character_2d/elias/frames_v3/walk_l_candidate.png",
+    "art/character_2d/elias/frames_v3/walk_mids_rejected.png",
+    "art/character_2d/elias/frames_v3/walk_r_candidate.png",
+    "art/character_2d/elias/frames_v3/walk_rejected.png",
+    "art/character_2d/elias/keyframes_v2/review-check.png",
+    "art/character_2d/elias/keyframes_v2/review.json",
+    "art/character_2d/elias/keyframes_v2/verification.json",
+    "art/character_2d/elias/master.png",
+    "art/character_2d/elias/motion.mjs",
+    "art/character_2d/elias/motion.test.mjs",
+    "art/character_2d/elias/parts.png",
+    "art/character_2d/elias/preview-check.png",
+    "art/character_2d/elias/preview.mjs",
+    "art/character_2d/elias/prompts.json",
+    "art/character_2d/elias/rig.json",
+    "art/character_refinement",
+    "docs/elias-animation-astra-production-prompts.zh-CN.md",
+    "glb_model",
+    "godot/assets/elias/run/04_run_v5matched_run_v5fixed_run_v4i02.png",
+    "godot/assets/elias/run/04_run_v5matched_run_v5fixed_run_v4i02.png.import",
+    "godot/assets/elias/run/12_run_v5matched_run_v4i06.png",
+    "godot/assets/elias/run/12_run_v5matched_run_v4i06.png.import",
+    "output/meshy/elias-v1",
+    "output/meshy/elias-v1-meshy-inputs.zip",
+    "output/meshy/elias-v2-four-views.zip",
+    "output/tools/godot-4.5.zip"
+  ],
+  "files": [
+    {
+      "path": "art/animation/2026-09-25/__pycache__/create_actions.cpython-313.pyc",
+      "bytes": 32137
+    },
+    {
+      "path": "art/animation/2026-09-25/__pycache__/motion_lib.cpython-313.pyc",
+      "bytes": 18286
+    },
+    {
+      "path": "art/animation/2026-09-25/analyze_topology.py",
+      "bytes": 1461
+    },
+    {
+      "path": "art/animation/2026-09-25/animation_manifest.json",
+      "bytes": 17212
+    },
+    {
+      "path": "art/animation/2026-09-25/animation_review.json",
+      "bytes": 4025
+    },
+    {
+      "path": "art/animation/2026-09-25/build_rig.py",
+      "bytes": 16294
+    },
+    {
+      "path": "art/animation/2026-09-25/character_back.png",
+      "bytes": 1133309
+    },
+    {
+      "path": "art/animation/2026-09-25/character_front.png",
+      "bytes": 1137298
+    },
+    {
+      "path": "art/animation/2026-09-25/character_side.png",
+      "bytes": 1055215
+    },
+    {
+      "path": "art/animation/2026-09-25/character_tripo_node_73729847-f2a6-4be5-a7e0-e0a044b25347.npz",
+      "bytes": 577221
+    },
+    {
+      "path": "art/animation/2026-09-25/character_welded.npz",
+      "bytes": 768965
+    },
+    {
+      "path": "art/animation/2026-09-25/contact_sheets.py",
+      "bytes": 777
+    },
+    {
+      "path": "art/animation/2026-09-25/create_actions.py",
+      "bytes": 16437
+    },
+    {
+      "path": "art/animation/2026-09-25/geometry_qa.json",
+      "bytes": 106951
+    },
+    {
+      "path": "art/animation/2026-09-25/inspect_sources.py",
+      "bytes": 4425
+    },
+    {
+      "path": "art/animation/2026-09-25/motion_lib.py",
+      "bytes": 7740
+    },
+    {
+      "path": "art/animation/2026-09-25/pose_checks.py",
+      "bytes": 950
+    },
+    {
+      "path": "art/animation/2026-09-25/qa_geometry.py",
+      "bytes": 2227
+    },
+    {
+      "path": "art/animation/2026-09-25/review_actions.py",
+      "bytes": 2473
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_parts.json",
+      "bytes": 2088
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_rest.json",
+      "bytes": 13328
+    },
+    {
+      "path": "art/animation/2026-09-25/source_inspection.json",
+      "bytes": 26019
+    },
+    {
+      "path": "art/animation/2026-09-25/STATUS.zh-CN.md",
+      "bytes": 1021
+    },
+    {
+      "path": "art/animation/2026-09-25/weapon_back.png",
+      "bytes": 999417
+    },
+    {
+      "path": "art/animation/2026-09-25/weapon_front.png",
+      "bytes": 992428
+    },
+    {
+      "path": "art/animation/2026-09-25/weapon_Mesh_0.npz",
+      "bytes": 101830
+    },
+    {
+      "path": "art/animation/2026-09-25/weapon_side.png",
+      "bytes": 888721
+    },
+    {
+      "path": "art/animation/2026-09-25/welded_topology.json",
+      "bytes": 9683
+    },
+    {
+      "path": "art/animation/rig_revision_v2/__pycache__/action_definitions.cpython-313.pyc",
+      "bytes": 28526
+    },
+    {
+      "path": "art/animation/rig_revision_v2/__pycache__/contact.cpython-313.pyc",
+      "bytes": 4154
+    },
+    {
+      "path": "art/animation/rig_revision_v2/__pycache__/pose_core.cpython-313.pyc",
+      "bytes": 15743
+    },
+    {
+      "path": "art/animation/rig_revision_v2/action_definitions.py",
+      "bytes": 14768
+    },
+    {
+      "path": "art/animation/rig_revision_v2/arm_connectivity.py",
+      "bytes": 816
+    },
+    {
+      "path": "art/animation/rig_revision_v2/arm_weight_repair.json",
+      "bytes": 55
+    },
+    {
+      "path": "art/animation/rig_revision_v2/authored_overrides.py",
+      "bytes": 6352
+    },
+    {
+      "path": "art/animation/rig_revision_v2/calibrate_contacts.py",
+      "bytes": 1671
+    },
+    {
+      "path": "art/animation/rig_revision_v2/connected_arm_regions.json",
+      "bytes": 169
+    },
+    {
+      "path": "art/animation/rig_revision_v2/contact.py",
+      "bytes": 1615
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose.py",
+      "bytes": 1664
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnosis.json",
+      "bytes": 3756
+    },
+    {
+      "path": "art/animation/rig_revision_v2/inspect_left_shell.py",
+      "bytes": 787
+    },
+    {
+      "path": "art/animation/rig_revision_v2/kneel_calibration.json",
+      "bytes": 5752
+    },
+    {
+      "path": "art/animation/rig_revision_v2/mesh_repair.json",
+      "bytes": 107
+    },
+    {
+      "path": "art/animation/rig_revision_v2/pickup_calibration.json",
+      "bytes": 1860
+    },
+    {
+      "path": "art/animation/rig_revision_v2/pose_core.py",
+      "bytes": 7136
+    },
+    {
+      "path": "art/animation/rig_revision_v2/pose_diagnostics.json",
+      "bytes": 2290
+    },
+    {
+      "path": "art/animation/rig_revision_v2/project_armor_materials.py",
+      "bytes": 2449
+    },
+    {
+      "path": "art/animation/rig_revision_v2/rebuild_closed_armor.py",
+      "bytes": 7562
+    },
+    {
+      "path": "art/animation/rig_revision_v2/repair_accessories.py",
+      "bytes": 4497
+    },
+    {
+      "path": "art/animation/rig_revision_v2/repair_arm_weights.py",
+      "bytes": 1888
+    },
+    {
+      "path": "art/animation/rig_revision_v2/repair_connected_weights.py",
+      "bytes": 2954
+    },
+    {
+      "path": "art/animation/rig_revision_v2/repair_rig.py",
+      "bytes": 2085
+    },
+    {
+      "path": "art/animation/rig_revision_v2/restore_shell.py",
+      "bytes": 691
+    },
+    {
+      "path": "art/animation/rig_revision_v2/review_authored.py",
+      "bytes": 854
+    },
+    {
+      "path": "art/animation/rig_revision_v2/review_foundation.py",
+      "bytes": 1461
+    },
+    {
+      "path": "art/animation/rig_revision_v2/weight_diagnostics.json",
+      "bytes": 16207
+    },
+    {
+      "path": "art/animation/rig_revision_v2/weight_diagnostics.py",
+      "bytes": 1422
+    },
+    {
+      "path": "art/animation/rig_revision_v3/__pycache__/action_definitions.cpython-313.pyc",
+      "bytes": 29277
+    },
+    {
+      "path": "art/animation/rig_revision_v3/__pycache__/contact.cpython-313.pyc",
+      "bytes": 4333
+    },
+    {
+      "path": "art/animation/rig_revision_v3/__pycache__/pose_core.cpython-313.pyc",
+      "bytes": 15845
+    },
+    {
+      "path": "art/animation/rig_revision_v3/action_definitions.py",
+      "bytes": 14972
+    },
+    {
+      "path": "art/animation/rig_revision_v3/animation_manifest.json",
+      "bytes": 17258
+    },
+    {
+      "path": "art/animation/rig_revision_v3/animation_validation.json",
+      "bytes": 71486
+    },
+    {
+      "path": "art/animation/rig_revision_v3/authored_overrides.py",
+      "bytes": 7149
+    },
+    {
+      "path": "art/animation/rig_revision_v3/bake_actions.py",
+      "bytes": 5700
+    },
+    {
+      "path": "art/animation/rig_revision_v3/check_collisions.py",
+      "bytes": 2182
+    },
+    {
+      "path": "art/animation/rig_revision_v3/combo.gif",
+      "bytes": 3854962
+    },
+    {
+      "path": "art/animation/rig_revision_v3/combo_sheet.jpg",
+      "bytes": 131376
+    },
+    {
+      "path": "art/animation/rig_revision_v3/contact.py",
+      "bytes": 1740
+    },
+    {
+      "path": "art/animation/rig_revision_v3/delivery_verification.json",
+      "bytes": 1774
+    },
+    {
+      "path": "art/animation/rig_revision_v3/dodge.gif",
+      "bytes": 1130199
+    },
+    {
+      "path": "art/animation/rig_revision_v3/dodge_sheet.jpg",
+      "bytes": 108375
+    },
+    {
+      "path": "art/animation/rig_revision_v3/getup.gif",
+      "bytes": 2551494
+    },
+    {
+      "path": "art/animation/rig_revision_v3/getup_sheet.jpg",
+      "bytes": 126273
+    },
+    {
+      "path": "art/animation/rig_revision_v3/guard_candidates.json",
+      "bytes": 5010
+    },
+    {
+      "path": "art/animation/rig_revision_v3/inspect_baked.py",
+      "bytes": 1136
+    },
+    {
+      "path": "art/animation/rig_revision_v3/kneewalk.gif",
+      "bytes": 2469138
+    },
+    {
+      "path": "art/animation/rig_revision_v3/kneewalk_sheet.jpg",
+      "bytes": 125227
+    },
+    {
+      "path": "art/animation/rig_revision_v3/original_geometry_restored.json",
+      "bytes": 400
+    },
+    {
+      "path": "art/animation/rig_revision_v3/package_previews.py",
+      "bytes": 2464
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pickup.gif",
+      "bytes": 5488321
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pickup_calibration.json",
+      "bytes": 2146
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pickup_sheet.jpg",
+      "bytes": 130608
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_index.json",
+      "bytes": 35718
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pose_core.py",
+      "bytes": 7272
+    },
+    {
+      "path": "art/animation/rig_revision_v3/README.zh-CN.md",
+      "bytes": 5715
+    },
+    {
+      "path": "art/animation/rig_revision_v3/refine_guard.py",
+      "bytes": 1556
+    },
+    {
+      "path": "art/animation/rig_revision_v3/render_playblasts.py",
+      "bytes": 1946
+    },
+    {
+      "path": "art/animation/rig_revision_v3/restore_integrated_body.py",
+      "bytes": 5727
+    },
+    {
+      "path": "art/animation/rig_revision_v3/review.html",
+      "bytes": 1788
+    },
+    {
+      "path": "art/animation/rig_revision_v3/review_authored.py",
+      "bytes": 868
+    },
+    {
+      "path": "art/animation/rig_revision_v3/review_integrated.py",
+      "bytes": 945
+    },
+    {
+      "path": "art/animation/rig_revision_v3/run.gif",
+      "bytes": 1242077
+    },
+    {
+      "path": "art/animation/rig_revision_v3/run_sheet.jpg",
+      "bytes": 119003
+    },
+    {
+      "path": "art/animation/rig_revision_v3/verify_delivery.py",
+      "bytes": 3183
+    },
+    {
+      "path": "art/animation/rig_revision_v3/visual_review.json",
+      "bytes": 1221
+    },
+    {
+      "path": "art/animation/rig_revision_v3/walk.gif",
+      "bytes": 1921533
+    },
+    {
+      "path": "art/animation/rig_revision_v3/walk_sheet.jpg",
+      "bytes": 127542
+    },
+    {
+      "path": "art/animation/rig_revision_v3/weapon_body_review.json",
+      "bytes": 4429
+    },
+    {
+      "path": "art/character_2d/elias/actions.json",
+      "bytes": 1161
+    },
+    {
+      "path": "art/character_2d/elias/atlas.json",
+      "bytes": 2112
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/__pycache__/extract_color.cpython-313.pyc",
+      "bytes": 2065
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/attack_keys_candidate.png",
+      "bytes": 2014348
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/02_attack_v4i01.png",
+      "bytes": 86467
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/03_attack_k02.png",
+      "bytes": 95519
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/04_attack_i02.png",
+      "bytes": 94956
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/05_attack_k03.png",
+      "bytes": 88499
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/05_attack_v5k04.png",
+      "bytes": 87790
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/06_attack_i03.png",
+      "bytes": 94333
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/06_attack_k01.png",
+      "bytes": 87439
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/07_attack_k04.png",
+      "bytes": 88833
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/08_attack_i04.png",
+      "bytes": 96058
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/09_attack_k05.png",
+      "bytes": 89954
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/10_attack_i05.png",
+      "bytes": 93282
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/attack/11_attack_k01.png",
+      "bytes": 87439
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/07_combo_v5k01.png",
+      "bytes": 81871
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/08_combo_v5i01.png",
+      "bytes": 96886
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/09_combo_v5k02.png",
+      "bytes": 97533
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/10_combo_v5i02.png",
+      "bytes": 89829
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/11_combo_v5k03.png",
+      "bytes": 67435
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/12_attack_v5i02.png",
+      "bytes": 80058
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/13_attack_v5i03.png",
+      "bytes": 72977
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/combo/14_attack_k01.png",
+      "bytes": 87439
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/dash/07_dash_k03.png",
+      "bytes": 78006
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/hurt/02_reaction_k01.png",
+      "bytes": 80394
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/hurt/04_reaction_k02.png",
+      "bytes": 80799
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/hurt/06_reaction_k03.png",
+      "bytes": 81166
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/pulse/03_utility_k04.png",
+      "bytes": 78502
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/pulse/05_utility_k05.png",
+      "bytes": 77292
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/push/03_utility_k01.png",
+      "bytes": 79106
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/push/05_utility_k02.png",
+      "bytes": 78851
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/01_run_v4k01.png",
+      "bytes": 77541
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/01_run_v5fixed_run_v4k01.png",
+      "bytes": 76000
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/02_run_v4i01.png",
+      "bytes": 73936
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/02_run_v5fixed_run_v4i01.png",
+      "bytes": 72518
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/03_run_v4k02.png",
+      "bytes": 66816
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/04_run_v4i02.png",
+      "bytes": 72448
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/04_run_v5fixed_run_v4i02.png",
+      "bytes": 72894
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/04_run_v5matched_run_v5fixed_run_v4i02.png",
+      "bytes": 80910
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/05_run_v4k03.png",
+      "bytes": 77438
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/05_run_v5fixed_run_v4k03.png",
+      "bytes": 78302
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/06_run_v4i03.png",
+      "bytes": 86723
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/06_run_v5fixed_run_v4i03.png",
+      "bytes": 86901
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/07_run_v4k04.png",
+      "bytes": 81802
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/07_run_v5fixed_run_v4k04.png",
+      "bytes": 82788
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/08_run_v4i04.png",
+      "bytes": 80776
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/09_run_v4k05.png",
+      "bytes": 74004
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/10_run_v4i05.png",
+      "bytes": 72029
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/11_run_v4k06.png",
+      "bytes": 72655
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/12_run_v4i06.png",
+      "bytes": 80796
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/12_run_v5matched_run_v4i06.png",
+      "bytes": 84542
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/13_run_v4k07.png",
+      "bytes": 81738
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/14_run_v4i07.png",
+      "bytes": 93049
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/15_run_v4k08.png",
+      "bytes": 87172
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/run/16_run_v4i08.png",
+      "bytes": 83794
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/02_walk_v4i01.png",
+      "bytes": 71116
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/03_walk_v4k02.png",
+      "bytes": 62718
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/04_walk_v4i02.png",
+      "bytes": 65027
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/05_walk_v4k03.png",
+      "bytes": 64471
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/06_walk_v4i03.png",
+      "bytes": 70678
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/07_walk_v4k04.png",
+      "bytes": 69554
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/08_walk_v4i04.png",
+      "bytes": 73764
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/09_walk_v4k05.png",
+      "bytes": 72001
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/10_walk_v4i05.png",
+      "bytes": 66905
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/11_walk_v4k06.png",
+      "bytes": 60993
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/12_walk_v4i06.png",
+      "bytes": 64741
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/13_walk_v4k07.png",
+      "bytes": 62264
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/14_walk_v4i07.png",
+      "bytes": 75563
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/15_walk_v4k08.png",
+      "bytes": 74933
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/16_walk_v4i08.png",
+      "bytes": 75565
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/23_walk_v5q06b.png",
+      "bytes": 76008
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/24_walk_v4k07.png",
+      "bytes": 62264
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/25_walk_v5q07a.png",
+      "bytes": 82135
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/26_walk_v4i07.png",
+      "bytes": 75563
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/27_walk_v5q07b.png",
+      "bytes": 79577
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/28_walk_v4k08.png",
+      "bytes": 74933
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/29_walk_v5q08a.png",
+      "bytes": 80897
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/30_walk_v4i08.png",
+      "bytes": 75565
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/exports/walk/31_walk_v5q08b.png",
+      "bytes": 80214
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/model_candidate.png",
+      "bytes": 1579208
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/proof/player-v4.png",
+      "bytes": 17917
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/proof/player_v5_attack.png",
+      "bytes": 66538
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/proof/walk_repair_keys_contact.png",
+      "bytes": 445049
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/qa_dash_k02.png",
+      "bytes": 116079
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/qa_utility_k08.png",
+      "bytes": 102169
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/qa_walk_k01.png",
+      "bytes": 105760
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/repair/walk_landmark_grid.png",
+      "bytes": 533202
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/__pycache__/register_quarters.cpython-313.pyc",
+      "bytes": 8067
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/arc_cutter_raw.png",
+      "bytes": 1571368
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/attack_key_compare.png",
+      "bytes": 363703
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/base_key_04.png",
+      "bytes": 1576742
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/idle_weapon_detail.png",
+      "bytes": 577794
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/idle_weapon_head.png",
+      "bytes": 168675
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/patch_run_weapon.py",
+      "bytes": 3518
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_compare_01.png",
+      "bytes": 304232
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_compare_02.png",
+      "bytes": 286499
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_compare_03.png",
+      "bytes": 329801
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_compare_04.png",
+      "bytes": 333416
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_grip_grid.png",
+      "bytes": 1461281
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_swing_review.png",
+      "bytes": 395795
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_weapon_coordinates.png",
+      "bytes": 1235537
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_weapon_patch_compare.png",
+      "bytes": 407492
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/run_weapon_patch_report.json",
+      "bytes": 1356
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_01.png",
+      "bytes": 280068
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_02.png",
+      "bytes": 255583
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_03.png",
+      "bytes": 276840
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_04.png",
+      "bytes": 289673
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_05.png",
+      "bytes": 275575
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_06.png",
+      "bytes": 259730
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_07.png",
+      "bytes": 288871
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/walk_compare_08.png",
+      "bytes": 299127
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_1.png",
+      "bytes": 560277
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_2.png",
+      "bytes": 576921
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_3.png",
+      "bytes": 743186
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_audit_4.png",
+      "bytes": 427091
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_01.png",
+      "bytes": 79458
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_02.png",
+      "bytes": 76159
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_03.png",
+      "bytes": 69463
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_04.png",
+      "bytes": 78209
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_05.png",
+      "bytes": 83621
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_06.png",
+      "bytes": 91692
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_07.png",
+      "bytes": 89498
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_08.png",
+      "bytes": 87448
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_09.png",
+      "bytes": 80779
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_10.png",
+      "bytes": 78449
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_11.png",
+      "bytes": 79624
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_12.png",
+      "bytes": 83115
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_13.png",
+      "bytes": 84151
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_14.png",
+      "bytes": 93906
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_15.png",
+      "bytes": 89384
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_fit_16.png",
+      "bytes": 84757
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_matched/run_v5matched_run_v4i06.png",
+      "bytes": 1054656
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_matched/run_v5matched_run_v5fixed_run_v4i02.png",
+      "bytes": 1173987
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_patches/run_v4i02.png",
+      "bytes": 944715
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_patches/run_v4i03.png",
+      "bytes": 808849
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_patches/run_v4k03.png",
+      "bytes": 951127
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_patches/run_v4k04.png",
+      "bytes": 983922
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_size_matched_review.png",
+      "bytes": 698155
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/revision_v5/weapon_sources.json",
+      "bytes": 19223
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/walk_l_candidate.png",
+      "bytes": 1542277
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/walk_mids_rejected.png",
+      "bytes": 1850927
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/walk_r_candidate.png",
+      "bytes": 1540020
+    },
+    {
+      "path": "art/character_2d/elias/frames_v3/walk_rejected.png",
+      "bytes": 2073268
+    },
+    {
+      "path": "art/character_2d/elias/keyframes_v2/review-check.png",
+      "bytes": 54019
+    },
+    {
+      "path": "art/character_2d/elias/keyframes_v2/review.json",
+      "bytes": 11250
+    },
+    {
+      "path": "art/character_2d/elias/keyframes_v2/verification.json",
+      "bytes": 3018
+    },
+    {
+      "path": "art/character_2d/elias/master.png",
+      "bytes": 1631420
+    },
+    {
+      "path": "art/character_2d/elias/motion.mjs",
+      "bytes": 5054
+    },
+    {
+      "path": "art/character_2d/elias/motion.test.mjs",
+      "bytes": 3147
+    },
+    {
+      "path": "art/character_2d/elias/parts.png",
+      "bytes": 1198035
+    },
+    {
+      "path": "art/character_2d/elias/preview-check.png",
+      "bytes": 23616
+    },
+    {
+      "path": "art/character_2d/elias/preview.mjs",
+      "bytes": 6351
+    },
+    {
+      "path": "art/character_2d/elias/prompts.json",
+      "bytes": 9827
+    },
+    {
+      "path": "art/character_2d/elias/rig.json",
+      "bytes": 1362
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/inspect_geometry.py",
+      "bytes": 802
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/mesh_inspection.npz",
+      "bytes": 1652188
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/new_character/head_refinement_masks.npz",
+      "bytes": 8428149
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/new_character/present_new_original.blend",
+      "bytes": 85708595
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/new_character/refine_head.py",
+      "bytes": 6599
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/new_character/source_vertices.npz",
+      "bytes": 7462784
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/present_before_refinement.blend",
+      "bytes": 58299710
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/refine_present.py",
+      "bytes": 7833
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/repair_forehead.py",
+      "bytes": 4536
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/surface_inspection.npz",
+      "bytes": 3538227
+    },
+    {
+      "path": "docs/elias-animation-astra-production-prompts.zh-CN.md",
+      "bytes": 22763
+    },
+    {
+      "path": "glb_model/arc_cutter_high_white.glb",
+      "bytes": 254252
+    },
+    {
+      "path": "glb_model/arc_cutter_texture.glb",
+      "bytes": 12141712
+    },
+    {
+      "path": "glb_model/arc_cutter_v01.blend",
+      "bytes": 24259020
+    },
+    {
+      "path": "glb_model/master_feature_with_bones.glb",
+      "bytes": 9240052
+    },
+    {
+      "path": "glb_model/master_main_feature_textured.blend",
+      "bytes": 7059392
+    },
+    {
+      "path": "glb_model/master_main_feature_textured.glb",
+      "bytes": 7678036
+    },
+    {
+      "path": "glb_model/master_with_weapon.blend",
+      "bytes": 24028000
+    },
+    {
+      "path": "glb_model/master_with_weapon.blend1",
+      "bytes": 21848617
+    },
+    {
+      "path": "glb_model/master_with_weapon_v2.blend",
+      "bytes": 28178264
+    },
+    {
+      "path": "glb_model/master_with_weapon_v2.blend1",
+      "bytes": 23353996
+    },
+    {
+      "path": "glb_model/master_with_weapon_v3.blend",
+      "bytes": 23016614
+    },
+    {
+      "path": "glb_model/master_with_weapon_v3.blend1",
+      "bytes": 23016452
+    },
+    {
+      "path": "godot/assets/elias/run/04_run_v5matched_run_v5fixed_run_v4i02.png",
+      "bytes": 80910
+    },
+    {
+      "path": "godot/assets/elias/run/04_run_v5matched_run_v5fixed_run_v4i02.png.import",
+      "bytes": 1035
+    },
+    {
+      "path": "godot/assets/elias/run/12_run_v5matched_run_v4i06.png",
+      "bytes": 84542
+    },
+    {
+      "path": "godot/assets/elias/run/12_run_v5matched_run_v4i06.png.import",
+      "bytes": 999
+    },
+    {
+      "path": "output/meshy/elias-v1/prompts.json",
+      "bytes": 11486
+    },
+    {
+      "path": "output/meshy/elias-v1/README.zh-CN.md",
+      "bytes": 2987
+    },
+    {
+      "path": "output/meshy/elias-v1-meshy-inputs.zip",
+      "bytes": 12774162
+    },
+    {
+      "path": "output/meshy/elias-v2-four-views.zip",
+      "bytes": 16095249
+    },
+    {
+      "path": "output/tools/godot-4.5.zip",
+      "bytes": 76130638
+    }
+  ],
+  "file_count": 286,
+  "total_bytes": 544720696,
+  "protected_asset_count": 612,
+  "retained": [
+    "current frames_v3 runtime and source drawings",
+    "keyframes_v2 source sheets required by extraction",
+    "revision_v5 active sources",
+    "revision_v6 pending drawings",
+    "godot project and engine runtime",
+    "original 2D pose studies and Meshy V2 character reference sheets"
+  ]
+}

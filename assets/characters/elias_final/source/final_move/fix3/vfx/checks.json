@@ -1,0 +1,423 @@
+{
+  "attack_1": {
+    "front": {
+      "opaque_pixels": [
+        0,
+        0,
+        991,
+        474,
+        1132,
+        225,
+        84,
+        0
+      ],
+      "colors": [
+        [
+          40,
+          122,
+          140,
+          255
+        ],
+        [
+          120,
+          236,
+          255,
+          255
+        ],
+        [
+          235,
+          250,
+          255,
+          255
+        ]
+      ]
+    }
+  },
+  "attack_2": {
+    "front": {
+      "opaque_pixels": [
+        0,
+        778,
+        426,
+        522,
+        92,
+        50,
+        0
+      ],
+      "colors": [
+        [
+          40,
+          122,
+          140,
+          255
+        ],
+        [
+          120,
+          236,
+          255,
+          255
+        ],
+        [
+          235,
+          250,
+          255,
+          255
+        ]
+      ]
+    }
+  },
+  "attack_3": {
+    "front": {
+      "opaque_pixels": [
+        0,
+        0,
+        0,
+        0,
+        636,
+        1679,
+        389,
+        120
+      ],
+      "colors": [
+        [
+          40,
+          122,
+          140,
+          255
+        ],
+        [
+          120,
+          236,
+          255,
+          255
+        ],
+        [
+          235,
+          250,
+          255,
+          255
+        ]
+      ]
+    },
+    "back": {
+      "opaque_pixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        176,
+        108,
+        56
+      ],
+      "colors": [
+        [
+          124,
+          116,
+          102,
+          255
+        ],
+        [
+          176,
+          166,
+          148,
+          255
+        ],
+        [
+          234,
+          227,
+          210,
+          255
+        ]
+      ]
+    }
+  },
+  "jump_takeoff": {
+    "back": {
+      "opaque_pixels": [
+        202,
+        146,
+        88,
+        58,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "colors": [
+        [
+          124,
+          116,
+          102,
+          255
+        ],
+        [
+          176,
+          166,
+          148,
+          255
+        ],
+        [
+          234,
+          227,
+          210,
+          255
+        ]
+      ]
+    }
+  },
+  "jump_land": {
+    "back": {
+      "opaque_pixels": [
+        202,
+        146,
+        88,
+        58,
+        0,
+        0,
+        0
+      ],
+      "colors": [
+        [
+          124,
+          116,
+          102,
+          255
+        ],
+        [
+          176,
+          166,
+          148,
+          255
+        ],
+        [
+          234,
+          227,
+          210,
+          255
+        ]
+      ]
+    }
+  },
+  "design": {
+    "arc_births": {
+      "attack_1": [
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "attack_2": [
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "attack_3": [
+        "c3",
+        "c4"
+      ]
+    },
+    "midpoint_levels": 4,
+    "roughness": 0.28,
+    "anchors": [
+      3,
+      5
+    ],
+    "max_path_deviation_px": 7,
+    "forks_per_arc": [
+      1,
+      2
+    ],
+    "fork_length_px": [
+      8,
+      16
+    ],
+    "arc_life_frames": 3,
+    "retained_segments": [
+      1,
+      0.5,
+      0.25
+    ],
+    "ground_arc_frames": [
+      "c4",
+      "c5"
+    ],
+    "ground_arcs": 4,
+    "ground_extent_px": 40,
+    "ground_height_px": [
+      2,
+      10
+    ],
+    "impact_dust_clouds": 2,
+    "dust_visible_frames": 4,
+    "dust_third_color": "#7C7466",
+    "seed": "SHA-256 of clip, displayed frame, birth / kind",
+    "c4_tip_y": -21.78641466182831
+  },
+  "previews": [
+    {
+      "file": "combo_fixed.gif",
+      "tick_count": 110,
+      "duration_ms": 1830,
+      "speed_divisor": 1
+    },
+    {
+      "file": "combo_fixed_slow4.gif",
+      "tick_count": 110,
+      "duration_ms": 7320,
+      "speed_divisor": 4
+    },
+    {
+      "file": "attack_1_slow8.gif",
+      "tick_count": 31,
+      "duration_ms": 4160,
+      "speed_divisor": 8
+    }
+  ],
+  "head_clearance_boxes_on_vfx_canvas": {
+    "a1": [
+      256,
+      169,
+      283,
+      190
+    ],
+    "a3": [
+      260,
+      172,
+      287,
+      193
+    ],
+    "a4": [
+      259,
+      174,
+      286,
+      196
+    ],
+    "a5": [
+      250,
+      175,
+      277,
+      196
+    ],
+    "a6": [
+      253,
+      175,
+      280,
+      196
+    ],
+    "h1a": [
+      255,
+      176,
+      282,
+      197
+    ],
+    "b2": [
+      254,
+      174,
+      281,
+      195
+    ],
+    "b3": [
+      259,
+      174,
+      286,
+      196
+    ],
+    "b4": [
+      252,
+      175,
+      279,
+      196
+    ],
+    "b5": [
+      253,
+      175,
+      281,
+      196
+    ],
+    "b6": [
+      260,
+      175,
+      287,
+      197
+    ],
+    "h2a": [
+      259,
+      176,
+      286,
+      197
+    ],
+    "t2": [
+      246,
+      173,
+      273,
+      194
+    ],
+    "t3": [
+      229,
+      171,
+      256,
+      192
+    ],
+    "t4": [
+      227,
+      169,
+      254,
+      190
+    ],
+    "c2": [
+      239,
+      172,
+      266,
+      193
+    ],
+    "c3": [
+      260,
+      178,
+      287,
+      200
+    ],
+    "c4": [
+      273,
+      187,
+      301,
+      209
+    ],
+    "c5": [
+      268,
+      184,
+      295,
+      205
+    ],
+    "c6": [
+      259,
+      174,
+      286,
+      195
+    ]
+  },
+  "frames_sha256": {
+    "combo_a1.png": "844dcc9da94fe67dc5070453d3aeabf0413c0316a237c6ffb8a02a529853f176",
+    "combo_a2.png": "f585238c56aed5a17bc2a2c56f5bb7c37898e0636b82bdc9f22ae969ac02fd08",
+    "combo_a3.png": "daba9b16da20afe90a4ac7532ddf2a78a4744d7b63ef4a31be2f76a7767c8569",
+    "combo_a4.png": "1b025074275b895a4ccb365486511ac58a77db9626f02084664c6542bb769798",
+    "combo_a5.png": "aafaeca2ad44853e4f208d2aabd54d192e8f2415aac0c7bd2c8e1a0757beda5a",
+    "combo_a6.png": "763a333e214cfdf31daa0d87e62d85ef7b4d9b5f034653546e5c7b2876315f19",
+    "combo_b2.png": "f946d5c90271b35367e1524080329d683eed517cfa6909d0cafbddce90e79cd9",
+    "combo_b3.png": "5798faae5c864d054a3b2d92499da701bde9d123277b7806fc65698193392acf",
+    "combo_b4.png": "89e3a7a97ad69c23b7d2e4ab101a41a9ae4d857ac1415c9d6a6064bc4b45cdd8",
+    "combo_b5.png": "db6a90839bb910e8c99fdda6ac660b8f51f82efad07e7bf0377c7bba01ea22a0",
+    "combo_b6.png": "09868a05fcca21dee7af30786430fa26246d3cf188d993e73fa9e1b427c734b4",
+    "combo_c2.png": "78ba4ea2d2d34048cf97442b7cb4d00a44c3dc1f972109c66825d5c7300d56cd",
+    "combo_c3.png": "d7bd29243e8786e771a607e3497044a10c2062cc8efcdc558f7b84548a52c0b9",
+    "combo_c4.png": "4bd893d912d4432fb717a02c892a6344e47b614b0821fd33050a50ab70acddc8",
+    "combo_c5.png": "2e0f04241e1bde93eb3c7d3a7d7cab9487e5128b248e19d7bfd2cdaac49d5568",
+    "combo_c6.png": "9d5fe6c616ecfc2da762996f46038cd482094d2207e4981048d82a054f22e037",
+    "combo_h1a.png": "40e90825bb900b4dc53c5e7c951cefa430f7abce1a6421f44092b9014793b75b",
+    "combo_h2a.png": "54bf68fa1416f5cd88176688a41e43706a84e20d6847175e9904a9a0a0fe4f7e",
+    "combo_t2.png": "dba2de5ffb90d5e94424356ebdeb6de24ae0ae9cfacf6491b032a8a1e5b5ae03",
+    "combo_t3.png": "47a9c7c21c7fe51bf482d7706475d059a8ffcdd9a0f06a7a5acf5352af3db128",
+    "combo_t4.png": "e2b240ee6f876970fcd76202e67004f380297bac007c4127354ccba34a2582cf",
+    "j5.png": "bf0553701158d388b8be07751ef9df124488abd877c652b1d108a56ff5f351c0"
+  }
+}

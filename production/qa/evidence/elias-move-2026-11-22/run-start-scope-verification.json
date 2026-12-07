@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "baseline_file_count": 11886,
+  "changed_existing_files": [
+    "assets/characters/elias_final/source/check_move_pixels.py",
+    "assets/characters/elias_final/source/retime_final.py",
+    "game/assets/characters/elias/manifest.json",
+    "game/assets/characters/elias/sprites/char_elias_run_start.png",
+    "production/qa/elias-move-2026-11-22.md"
+  ],
+  "deleted_files": [],
+  "new_evidence_files": [
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-camera_pixel_checks.engine.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-camera_pixel_checks.stdout.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-capture.engine.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-capture.stdout.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-export.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-import.engine.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-import.stdout.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-motion_feel_checks.engine.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-motion_feel_checks.stdout.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-pixel-checks.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-slice_foundation_checks.engine.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-slice_foundation_checks.stdout.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-variant_and_feel_checks.engine.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-variant_and_feel_checks.stdout.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-vertical_slice_checks.engine.log",
+    "production/qa/evidence/elias-move-2026-11-22/logs/run-start-vertical_slice_checks.stdout.log",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-capture-result.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-capture-verification.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-evidence-inventory.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-export-verification.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-import-result.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-pixel-checks.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-retime-right-1x.gif",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-retime-right-4x-slow.gif",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-review-result.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-samples.csv",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-scope-verification.json",
+    "production/qa/evidence/elias-move-2026-11-22/run-start-test-results.json"
+  ],
+  "game_gd_unchanged_count": 169,
+  "source_png_unchanged_count": 3650,
+  "preexisting_evidence_unchanged_count": 62,
+  "qa_append_only": true,
+  "branch_and_head_unchanged": {
+    "branch": "fix/slice-review-2026-11-03",
+    "head": "7819e43f4fe02e2911e18dc2962a7ecbb6feb0ff"
+  },
+  "source_baseline": ".scratch/run-start-retime-baseline/workspace-sha256.json",
+  "note": "Ignores existing git-ignored caches and .scratch temporary verification/capture artifacts.",
+  "changed_existing_sha256": {
+    "assets/characters/elias_final/source/check_move_pixels.py": "5c41ffc6f6debe1afcf9ce23fd2462de76bc9ecd3a71e2ee2cd053156b02c0a2",
+    "assets/characters/elias_final/source/retime_final.py": "5fc43ca0d45268d27253b10bd3f2447cdccbd75105966da5837de1dfe21a665b",
+    "game/assets/characters/elias/manifest.json": "ddedaaf0e41078de0c7b89b8cb1962132639725e598aee90d860b8482b86af33",
+    "game/assets/characters/elias/sprites/char_elias_run_start.png": "17ad9a820ff64da5aa068397419394f0f8a80d39b65ef95eeaa96e4e6ce3abb0",
+    "production/qa/elias-move-2026-11-22.md": "c824b029d67ffd5d5418d4343c9c2a8c0bc659bad55f79f37f4a63f4428ac419"
+  },
+  "qa_utf8_validated": true,
+  "qa_original_prefix_byte_identical": true
+}

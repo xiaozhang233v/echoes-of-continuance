@@ -2,5 +2,7 @@
 .superpowers/
 builds/
 .proposal-preview/
-game/.godot/
-.release-staging/
+.scratch/
+.godot/
+CODEX_TASK_*.md
+assets/**/*.log

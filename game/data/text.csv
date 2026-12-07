@@ -1,4 +1,9 @@
 keys,en
+PAST_HINT,The past may hold the answer
+R1_SLIDE_HINT,Shift  slide through
+R2_PIN_HINT,K  shake it off
+SLICE_REPLAY,Replay
+SLICE_END,End of the vertical slice
 TITLE,Echoes of Continuance
 TITLE_BODY,"The Patient Who Woke\n\nA ruined research facility. A device that should not work. Two realities occupying the same space. Find a way outside."
 MODAL_EYEBROW,CONTINUANCE / OUTER RESEARCH FACILITY
@@ -6,6 +11,7 @@ NEW_GAME,Begin / New game
 CONTINUE,Continue from checkpoint
 QUIT,Quit
 PAUSED,Paused
+SLICE_PAUSE_BODY,"A / D move    Space jump (again in the air)    Shift slide\nJ ground strike, press again to chain\nK push (breaks a pin)    L pulse (3 charges, they come back)\nQ switch Present / Memory    E use"
 PAUSE_BODY,"The world and all cooldowns are paused. Progress is saved at checkpoints.\n\nA / D or Left / Right: move    Space: jump\nSpace: jump onto stairs; A / D follows the flights\nS / Down: drop through stairs to the ground\nQ: switch layer    E: interact / close record\nJ: attack; press again to chain hits\nShift: short ground dodge    K: push enemies away\nT: show / hide objectives    Esc: pause / resume"
 RESUME,Resume
 RETURN_TITLE,Return to title
@@ -135,3 +141,40 @@ TASK_GATE,Redirect pressure to the outer gate.
 TASK_LEAVE,Leave the research facility.
 STAIRS_ENTER,SPACE: jump onto stairs    A / D: walk past
 STAIRS_WALK,A / D: walk along stairs    S / DOWN: drop
+PUZZLE_REPLAY,Watch again
+R5_BREAKER_LABEL,%s %s
+R5_BREAKER_PROMPT,Breaker %s · %s · %s
+R5_SHAPE_A,circle
+R5_SHAPE_B,triangle
+R5_SHAPE_C,square
+R5_SHAPE_D,diamond
+R5_CLOSED,closed
+R5_OPEN,open
+R5_SHIFT_LEAD,shift lead
+R5_NIGHT_SHIFT,night shift
+R5_ORDERLY,orderly
+R5_LEVER_POWERED,Main lever · power restored
+R5_LEVER_PULL,Main lever · pull
+R5_LEVER_POWERING,Main lever · current travelling
+R5_LEVER_RESETTING,Main lever · panel resetting
+R7_REPLAY,Watch again
+R7_MEMORY_BARRIER,BRIDGE SERVICE · CLOSED
+R7_ENGINEER,engineer
+R7_LABEL_BRIDGE,BRIDGE ↑
+R7_LABEL_GATE,GATE ↓
+R7_FIX_BRIDGE_FIRST,Fix the bridge first — insert the load pin
+R7_PIN_LOCKED,Load pin · locked in place
+R7_BRIDGE_NOT_RAISED,Bridge not raised — power it to its upper stop first
+R7_PIN_INSERTED,Load pin inserted — the bridge is held
+R7_POWER_OFF_LOCKED,Power off — the locked bridge holds; the gate closes
+R7_POWER_OFF,Power off — the unpinned bridge lowers
+R7_SUPPLY_BRIDGE,"Power to the bridge — raise it, then insert the pin"
+R7_SUPPLY_GATE,Power to the gate — cross the fixed bridge
+R7_GATE_INTERLOCKED,Gate supply locked — raise and pin the bridge first
+R7_POWER_STOP,Power · on — switch off
+R7_POWER_START,Power · off — switch on
+R7_DISTRIBUTOR_TO_GATE,Distributor · bridge — switch to gate
+R7_DISTRIBUTOR_NEEDS_PIN,Distributor · bridge — insert the pin before switching
+R7_DISTRIBUTOR_TO_BRIDGE,Distributor · gate — switch to bridge
+R7_PIN_INSERT,Load pin · bridge raised — insert
+R7_PIN_WAIT,Load pin · waiting for the bridge to rise

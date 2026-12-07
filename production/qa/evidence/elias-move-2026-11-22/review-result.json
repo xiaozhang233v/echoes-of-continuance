@@ -1,0 +1,15 @@
+{
+  "independent_review": true,
+  "pixel_export_timing_behavior_regressions_found": [],
+  "verified": [
+    "exact4RGBAchanges",
+    "48exportcells",
+    "134exportfiles",
+    "cameraandretimeunchanged",
+    "capturemethodprovenance",
+    "120runtickseachway",
+    "GIFdurations"
+  ],
+  "documentation_finding": "Stage A historical-versus-current wording clarified in builder and regenerated report",
+  "unresolved_findings": []
+}

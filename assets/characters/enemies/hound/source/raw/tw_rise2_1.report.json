@@ -1,0 +1,78 @@
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 and image 2 are two key poses of our robot hound game sprite (about 47 px tall when standing), each shown enlarged 15x on grey.\nDraw the single in-between pose described below as one game sprite at exactly the same resolution and scale: every pixel is one 15x15 block, the same body size, head size, leg thickness, colours and design as images 1 and 2 (olive-gunmetal plates over a charcoal frame, one horizontal visor slit with no eyes, flank battery strip, cable tail with an amber tip, small muted purple neck stripe).\nRendering: a 1-pixel dark outline (#181615), only the colours of images 1 and 2, crisp square blocks, no anti-aliasing, no gradients, no motion blur, no speed lines, no shadow, no floor line, no text. One sprite, centred.\nIn-between, two thirds of the way from image 1 (off-balance landing) to image 2 (standing idle): almost standing, the body nearly level, the legs nearly straight, the head rising, the battery plate closing. The visor slit is relighting to image 2's glow. All four paws on one flat ground line.\n\nSeen from the exact side, facing left.\n\nThe subject must be facing left (toward the left edge of the image), regardless of the reference image's orientation. Preserve the subject's design.\n\nThe entire background is one perfectly flat, uniform pure green chroma-key fill (#00FF00) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_rise2_1.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_rise2_1.png.raw.png",
+  "raw_bytes": 1289672,
+  "elapsed_seconds": 105.636,
+  "model": null,
+  "session_id": "01a14094-7757-7a81-a21f-1687dbbb59d9",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\refs\\ref_key_whiff_x15.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\refs\\ref_key_idle_x15.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "green"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_rise2_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1607x979",
+    "key": "green",
+    "keyed_pixels": 1126631,
+    "fringe_pixels": 0,
+    "cleaned_transparent_rgb_pixels": 5564,
+    "alpha_zero_pct": 71.61,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_rise2_1.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1607x979",
+    "key": "green",
+    "keyed_pixels": 1126631,
+    "fringe_pixels": 0,
+    "cleaned_transparent_rgb_pixels": 5564,
+    "alpha_zero_pct": 71.61,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false,
+    "facing": {
+      "transport": "codex-exec",
+      "auth_source": "codex-login",
+      "direction": "left",
+      "confidence": 0.99,
+      "confidence_source": "model-self-report",
+      "model": null,
+      "requested": "left",
+      "fix": "none",
+      "action": "none",
+      "final_direction": "left",
+      "final_direction_source": "observation",
+      "reason": "already-matched"
+    },
+    "view": {
+      "direction": "side",
+      "facing": "left",
+      "handed": []
+    }
+  },
+  "provider_resolved_from": "explicit"
+}

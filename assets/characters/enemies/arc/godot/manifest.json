@@ -1,0 +1,301 @@
+{
+  "schema": "echoes-enemy-sprites/2",
+  "enemy": "arc",
+  "tick_rate": 60,
+  "art_height_px": 68,
+  "display_scale": 1,
+  "world_canvas": {
+    "size": [
+      1280,
+      720
+    ],
+    "art_px_per_canvas_px": 1,
+    "note": "node scale 1; the lead's 2026-10-26 look-dev pass"
+  },
+  "scaled_from": {
+    "elias_art_height_px": 88,
+    "elias_art_height_px_now": 120,
+    "factor": 1.3636,
+    "note": "the 2026-10-15 set re-sampled from the same generations at this factor, same colours and ticks; ELIAS_BH unset rebuilds the 2026-10-15 set"
+  },
+  "texture_filter": "nearest",
+  "facing": "left (mirror for right)",
+  "frame_size": [
+    142,
+    98
+  ],
+  "pivot": [
+    64,
+    97
+  ],
+  "timing_status": {
+    "locked_2026-10-27": [
+      "idle",
+      "run",
+      "charge",
+      "discharge",
+      "recover",
+      "hurt",
+      "death"
+    ]
+  },
+  "weak_point": null,
+  "note": "no weak point; finish it from range",
+  "clips": {
+    "idle": {
+      "strip": "sprites/enemy_arc_idle.png",
+      "frames": [
+        {
+          "drawing": "idle",
+          "ticks": 32,
+          "phase": "hold"
+        },
+        {
+          "drawing": "idle_sink",
+          "ticks": 32,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 64,
+      "loop": true,
+      "events": []
+    },
+    "run": {
+      "strip": "sprites/enemy_arc_run.png",
+      "frames": [
+        {
+          "drawing": "run_1",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_2",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_3",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_4",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_5",
+          "ticks": 4,
+          "phase": "move"
+        },
+        {
+          "drawing": "run_6",
+          "ticks": 4,
+          "phase": "move"
+        }
+      ],
+      "ticks": 24,
+      "loop": true,
+      "events": [
+        {
+          "type": "footstep",
+          "tick": 0,
+          "feet": "hind"
+        },
+        {
+          "type": "footstep",
+          "tick": 12,
+          "feet": "front"
+        }
+      ]
+    },
+    "charge": {
+      "strip": "sprites/enemy_arc_charge.png",
+      "frames": [
+        {
+          "drawing": "charge",
+          "ticks": 10,
+          "phase": "startup"
+        },
+        {
+          "drawing": "charge_up1",
+          "ticks": 10,
+          "phase": "startup"
+        },
+        {
+          "drawing": "charge_up2",
+          "ticks": 10,
+          "phase": "startup"
+        }
+      ],
+      "ticks": 30,
+      "loop": false,
+      "events": [
+        {
+          "type": "tell",
+          "tick": 0,
+          "ticks": 30
+        },
+        {
+          "type": "flash_amber",
+          "tick": 20,
+          "ticks": 10
+        }
+      ],
+      "next": "discharge"
+    },
+    "discharge": {
+      "strip": "sprites/enemy_arc_discharge.png",
+      "frames": [
+        {
+          "drawing": "discharge",
+          "ticks": 18,
+          "phase": "active"
+        }
+      ],
+      "ticks": 18,
+      "loop": false,
+      "events": [
+        {
+          "type": "vfx",
+          "tick": 0,
+          "vfx": "discharge_ring"
+        },
+        {
+          "type": "hit",
+          "tick": 2,
+          "ticks": 10,
+          "shape": "circle",
+          "radius_art_px": 76,
+          "on_hit": "paralyse"
+        }
+      ],
+      "next": "recover"
+    },
+    "recover": {
+      "strip": "sprites/enemy_arc_recover.png",
+      "frames": [
+        {
+          "drawing": "charge",
+          "ticks": 12,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 12,
+      "loop": false,
+      "events": [],
+      "next": "idle"
+    },
+    "hurt": {
+      "strip": "sprites/enemy_arc_hurt.png",
+      "frames": [
+        {
+          "drawing": "hurt_1",
+          "ticks": 4,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "hurt_2",
+          "ticks": 8,
+          "phase": "recovery"
+        }
+      ],
+      "ticks": 12,
+      "loop": false,
+      "events": [
+        {
+          "type": "flash_white",
+          "tick": 0,
+          "ticks": 4
+        },
+        {
+          "type": "knockback",
+          "tick": 0
+        }
+      ],
+      "next": "idle"
+    },
+    "death": {
+      "strip": "sprites/enemy_arc_death.png",
+      "frames": [
+        {
+          "drawing": "collapse",
+          "ticks": 6,
+          "phase": "recovery"
+        },
+        {
+          "drawing": "down",
+          "ticks": 66,
+          "phase": "hold"
+        }
+      ],
+      "ticks": 72,
+      "loop": false,
+      "events": [
+        {
+          "type": "death",
+          "tick": 0
+        },
+        {
+          "type": "vfx",
+          "tick": 12,
+          "vfx": "arc_field",
+          "lifetime_ticks": 300,
+          "note": "5 s field on the floor: hurts and paralyses Elias and other enemies; i-frames apply"
+        },
+        {
+          "type": "despawn",
+          "tick": 72
+        }
+      ]
+    }
+  },
+  "source": "assets/characters/enemies/arc/source (see readme.md)",
+  "palette_colours": 37,
+  "vfx": {
+    "discharge_ring": {
+      "strip": "vfx/vfx_arc_discharge_ring.png",
+      "frame_size": [
+        161,
+        100
+      ],
+      "pivot": [
+        80,
+        50
+      ],
+      "frame_ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "loop": false,
+      "offset_from_pivot": [
+        0,
+        -41
+      ],
+      "note": "ring centre on the body; reaches 76 art px"
+    },
+    "arc_field": {
+      "strip": "vfx/vfx_arc_arc_field.png",
+      "frame_size": [
+        109,
+        25
+      ],
+      "pivot": [
+        54,
+        24
+      ],
+      "frame_ticks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "loop": true,
+      "note": "lies on the floor at the pivot; loops for lifetime_ticks of the death clip's event"
+    }
+  }
+}

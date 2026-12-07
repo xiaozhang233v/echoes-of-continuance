@@ -1,0 +1,15 @@
+# Present batch C: pieces the slice level doc adds (2 candidates each)
+pre_props_power_1|0_common_present.txt,pre_props_power.txt|refs/style_pre_props_lookdev.png
+pre_floor_hatch_1|0_common_present.txt,fam_floor.txt,pre_floor_hatch.txt|refs/family_pre_floor.png
+pre_gantry_1|0_common_present.txt,pre_gantry.txt|refs/style_pre_wall_lookdev.png
+pre_tower_1|0_common_present.txt,pre_tower.txt|refs/style_pre_wall_lookdev.png
+pre_wall_bay_overlook_1|0_common_present.txt,pre_wall_bay_common.txt,fam_bays.txt,pre_overlook.txt|refs/family_pre_bays.png
+pre_props_argus_1|0_common_present.txt,pre_argus.txt|refs/style_pre_props_lookdev.png
+pre_decals_b_1|0_common_present.txt,pre_decals_b.txt|refs/style_pre_props_lookdev.png
+pre_props_power_2|0_common_present.txt,pre_props_power.txt|refs/style_pre_props_lookdev.png
+pre_floor_hatch_2|0_common_present.txt,fam_floor.txt,pre_floor_hatch.txt|refs/family_pre_floor.png
+pre_gantry_2|0_common_present.txt,pre_gantry.txt|refs/style_pre_wall_lookdev.png
+pre_tower_2|0_common_present.txt,pre_tower.txt|refs/style_pre_wall_lookdev.png
+pre_wall_bay_overlook_2|0_common_present.txt,pre_wall_bay_common.txt,fam_bays.txt,pre_overlook.txt|refs/family_pre_bays.png
+pre_props_argus_2|0_common_present.txt,pre_argus.txt|refs/style_pre_props_lookdev.png
+pre_decals_b_2|0_common_present.txt,pre_decals_b.txt|refs/style_pre_props_lookdev.png

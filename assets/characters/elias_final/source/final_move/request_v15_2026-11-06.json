@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "fall3_body": {
+   "frames": 2,
+   "fps": 12,
+   "loop": false,
+   "action": "Two mid-air falling frames, facing right. Two pose references are attached: in the row labelled wide the arms are spread across the picture, too far forward and back; in the row labelled low the arms hang down by the waist, far too low. Draw the pose between them. Same man, same head, same legs, same feet, same scarf, same size and rendering, nothing in his hands and nothing on his back. Both arms are clearly RAISED in a lateral raise to his own left and right: the upper arms lift up to just below shoulder height, about 65 degrees out from hanging, not fully level. The chest turns about 20 degrees toward the viewer so both arms can be read. The near arm comes out toward the camera: its elbow sits at chest height just in front of the near shoulder, its hand is at shoulder height, close to the chest. The far arm goes out on the other side of the body: its forearm and hand show above and beyond the far shoulder line at the same height as the near hand. Both hands are clearly above the belt and above the elbows of the low row, at shoulder height, relaxed and simple. Neither arm reaches far forward or backward on screen: each hand stays within about one head width of the torso. Frame 2 has the arms slightly higher than frame 1."
+  }
+ }
+}

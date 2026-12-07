@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: r1/r2 layer=0 repeat=0 touch next room: room follows body centre
+FAIL: r1/r2 layer=0 repeat=0 touch next room: camera bounds follow room
+FAIL: r1/r2 layer=0 repeat=0 turn back before crossing: room follows body centre
+FAIL: r1/r2 layer=0 repeat=0 turn back before crossing: camera bounds follow room
+FAIL: r1/r2 layer=0 repeat=0: player stays in viewport after return
+FAIL: r1/r2 layer=0 repeat=0 touch previous room: room follows body centre
+FAIL: r1/r2 layer=0 repeat=0 touch previous room: camera bounds follow room
+FAIL: r1/r2 layer=0 repeat=0 exact boundary belongs to right room: room follows body centre
+FAIL: r1/r2 layer=0 repeat=0 exact boundary belongs to right room: camera bounds follow room
+FAIL: r1/r2 layer=0 repeat=1 touch next room: room follows body centre
+FAIL: r1/r2 layer=0 repeat=1 touch next room: camera bounds follow room
+FAIL: r1/r2 layer=0 repeat=1 turn back before crossing: room follows body centre
+FAIL: r1/r2 layer=0 repeat=1 turn back before crossing: camera bounds follow room
+FAIL: r1/r2 layer=0 repeat=1: player stays in viewport after return
+FAIL: r1/r2 layer=0 repeat=1 touch previous room: room follows body centre
+FAIL: r1/r2 layer=0 repeat=1 touch previous room: camera bounds follow room
+ROOM RETURN VISIBILITY CHECKS FAILED (10080), failures=2544

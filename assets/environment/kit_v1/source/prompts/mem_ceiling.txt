@@ -1,0 +1,1 @@
+Piece - the same ceiling slab strip as image 2 (a strip that repeats left and right), in the simulation: clean painted concrete with regular steel ribs and flush rectangular light panels glowing a soft cool white, its bottom edge one perfectly straight horizontal line with a 1-pixel dark outline (#181615). Even along its whole length.

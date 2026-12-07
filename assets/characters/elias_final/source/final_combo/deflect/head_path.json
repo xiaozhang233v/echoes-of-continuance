@@ -1,0 +1,12 @@
+{
+  "max_dy_art_px": 5,
+  "coordinate_space": "Composed canvas art pixels, y positive down, ground=158. Upper body is translated rigidly; only legs between hip and ankle absorb dy; boots stay fixed.",
+  "curve": "Impact forward, rebound up/back, settle lower through d3 to minimum height d4, recover to idle height at d5. Two intended vertical reversals, no extra oscillation.",
+  "frames": [
+    {"id": "d1", "target_center_y_art_px": 61},
+    {"id": "d2", "target_center_y_art_px": 56},
+    {"id": "d3", "target_center_y_art_px": 59},
+    {"id": "d4", "target_center_y_art_px": 64},
+    {"id": "d5", "target_center_y_art_px": 47.4375, "note": "Measured idle height; source proportions require -9.536 art px, so adjustment is capped at 5. See report for the remaining error."}
+  ]
+}

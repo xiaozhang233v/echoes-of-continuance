@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "fall15_body": {
+   "frames": 2,
+   "fps": 12,
+   "loop": false,
+   "action": "Two mid-air falling frames, facing right. The second attached image gives the man: same head, torso, legs, feet, scarf, size, rendering, and the same glove and sleeve cuff design, nothing on his back. Redraw BOTH arms so that they match the first attached image, a 3D model render of this exact pose from the game camera (upper body close-up, left panel is frame 1, right panel is frame 2). The model is the authority for where each arm and hand sits, how long it looks and what overlaps what. He raises both arms out sideways, the right arm toward the camera and the left arm away from the camera, so on screen both arms look short. NEAR ARM, his right, toward the camera: it must not stick out behind his back the way it does in the second image. Upper arm and forearm lie over the torso, pointing at the viewer and slightly down and left. The pale cuff ring sits over the back edge of the torso. The hand is IN FRONT of its cuff ring: the dark glove band on top, the curled fingers hanging just below it as a short row, the thumb at the right. FAR ARM, his left, away from the camera: a short piece of dark sleeve comes out from behind the front of the chest, then the pale cuff ring. Here the cuff ring is IN FRONT of the hand and hides most of it, because the hand points away from us. The hand is BEHIND the ring: only the end of the dark glove with the thumb pointing right and slightly down shows past the right side of the ring, and the curled fingertips show below the ring. Never draw the far hand in front of its cuff. The far hand is at the same height as the near hand, mirrored about his body, and nothing of the far arm reaches more than half a head width past the chest. Frame 2: both arms a little higher, both hands level with each other just below shoulder height. Paint everything in the man's own style; do not copy the model's plain colours, bald head or body shape."
+  }
+ }
+}

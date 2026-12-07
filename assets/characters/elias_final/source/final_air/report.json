@@ -1,0 +1,48 @@
+{
+ "jump_1b": {
+  "kind": "flutter of jump_1",
+  "offset": [
+   0,
+   0
+  ],
+  "size": [
+   82,
+   53
+  ],
+  "changed_outside_zone": 0,
+  "changed_inside_zone": 348
+ },
+ "jump_3b": {
+  "kind": "flutter of jump_3",
+  "offset": [
+   2,
+   10
+  ],
+  "size": [
+   85,
+   52
+  ],
+  "changed_outside_zone": 0,
+  "changed_inside_zone": 286
+ },
+ "fall_long_0": {
+  "kind": "new pose",
+  "size": [
+   99,
+   53
+  ]
+ },
+ "fall_long_1": {
+  "kind": "flutter of fall_long_0",
+  "offset": [
+   0,
+   -1
+  ],
+  "size": [
+   98,
+   53
+  ],
+  "changed_outside_zone": 0,
+  "changed_inside_zone": 309
+ }
+}

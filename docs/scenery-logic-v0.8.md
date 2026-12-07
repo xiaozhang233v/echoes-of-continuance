@@ -1,44 +1,44 @@
-# 场景逻辑与美术核对：v0.8.0
+# Scene logic and art review: v0.8.0
 
-本轮以已确认故事设定为依据，重做现有短试玩路线的室内空间和画面逻辑。主角从独立治疗舱中被低电量唤醒，仍在外层核心区的废弃研究设施内；城市与聚居地在接近出口后才进入视野。记忆层是正在运行的重建环境，不能当作历史录像。
+This pass rebuilt interior spaces and visual logic along the existing short demo route from the confirmed story. A low-power condition wakes the protagonist from his independent treatment pod. He is still inside an abandoned research facility in the outer core. The city and settlement come into view only near the exit. Memory is a live reconstruction, not historical footage.
 
-## 空间顺序
+## Spatial sequence
 
-封闭治疗室 → 原型实验区 → 内部转运通道 → 研究走廊 → 检修井 → 液压维修井 → 出口观察窗。
+Enclosed treatment room → prototype lab → internal transfer passage → research corridor → inspection shaft → hydraulic service shaft → exit observation window.
 
-两层使用同一套房间、壁龛、观察窗、建筑楼基和设备坐标。变化来自材质、运行状态、破损和缺失，而不是另换一张地点布局。房间外壳固定在世界坐标；内部深处设备、远城和人物前景产生不同的景深。
+Both layers use the same rooms, alcoves, observation windows, building foundations and equipment coordinates. Differences come from materials, operating states, damage and missing parts within that shared layout. Room shells stay fixed in world space. Equipment deep inside, the distant city and foreground around the character convey different depths.
 
-## 三轮自查与修改记录
+## Three rounds of inspection and revision
 
-| 发现的问题 | 已完成的修改 | 核对依据 |
+| Finding | Change made | Verification |
 |---|---|---|
-| 医疗室直接看到楼群，所有区域像一条露天长廊 | 实体墙封闭医疗、实验、走廊和维修井；只有出口有对外观察窗 | 实机外景颜色探针，沿路线检查两个时间层 |
-| 重复楼群过密，街道与天际线缺乏留白 | 改为单一构图的 21 个楼址，近景楼之间至少保留 70 px 空隙 | 楼址检查、出口成对截图 |
-| 楼房换层像移动了位置 | 两层共用楼基、横向位置和占地，现实保留完好、残损和拆除三种情况 | 配对坐标与多机位检查 |
-| 医疗舱仍像封闭设备，不能解释人物已经醒来 | 现实侧盖退出，露出空治疗座；记忆保持完整外壳 | 开局成对截图 |
-| 所有设备似乎接同一电源 | 医疗备用电池独立且保持低电量；配电柜只恢复后续维修照明；原型区不会随之通电 | 电柜通电前后与两层对照 |
-| 室内普遍长草，无法解释光照和侵入路径 | 移除封闭区植被，漏水与湿痕集中在破管、井底和损伤区 | 开局、泵房、检修井截图 |
-| 坍塌堆没有来源，尖顶高于真实碰撞 | 增加对应上方破断梁与断筋；倒塌壁块的顶面和轮廓限制在真实阻挡范围 | 转运区截图、真实输入通关 |
-| 记忆层独有的地洞被误当作现代损坏 | 明确为原有检修井，现实以坠落的顶部检修盖板覆盖其部分范围 | 检修井成对截图 |
-| 记忆检修井像一片积水 | 改为干燥的设备深井和向下结构，现实破损坑才保留积水 | 检修井成对截图 |
-| 透明工作人员像幽灵或可能站在洞上 | 放进内部观察玻璃后，采用工作服、合适尺度的设备和不响应玩家的循环动作 | 多个时刻的站位检查与走廊截图 |
-| 记忆层桥面亮边穿过实体隔墙，误示通路 | 记忆显示封闭检修隔舱，不再绘制现实桥面 | 维修井成对截图与既有碰撞检查 |
-| 桥与承重销缺少可读的承力关系 | 增加导轨、斜撑、固定支架；保留与实体运动同步的联动杆与对位孔 | 升桥、插销和通关检查 |
-| 分流器出口悬空，缺少管路去向 | 两路细管分别连接桥机构和门机构，亮灯由各路实际供压决定 | 压力分流状态检查与实机图 |
-| 前景石块被判定为“在实体内”而浮在高台侧壁 | 支撑判断改为对应地面的顶面，侧壁不再允许瓦砾落脚 | 先复现失败，再通过新增回归 |
-| 前景柱或断梁遮住标识 | 去掉重复标牌；信息区域加入前景淡出；压力区不再使用遮挡机构的高柱 | 独立审查和最终截图 |
-| 未按 Q，领取文本已经宣称进入记忆 | 领取只描述异常响应和操作提示，首次切层仍由玩家主动完成 | 文本检查与原有交互流程 |
-| ARCHIVE 容易让场景被读成历史录像 | HUD 明确为 LIVE RECONSTRUCTION；设备使用 REFERENCE STATE | 文本核对 |
-| 恢复配电柜时提前声称看到聚居地 | 移除提前揭示；出口窗口内才呈现远处屋顶灯光、近处积灰窗台 | 电柜文本与出口画面 |
-| 远处有人居住的屋顶缺少基础 | 为屋顶群加入连续承托平台，保留小灯和低层体量 | 出口现实层截图 |
-| 结尾调查路线术语不一致 | 统一为 medical / energy / security | 与主设计稿三调查线核对 |
+| Buildings visible from the medical room made every area look like one open-air corridor | Solid walls enclose the medical room, lab, corridor and service shaft. Only the exit has an outside observation window | In-game exterior-color probe and checks along the route in both layers |
+| Dense repeating buildings left no negative space in streets or skyline | A single composition of 21 building sites leaves at least 70 px between near buildings | Site checks and paired exit screenshots |
+| Buildings seemed to move on switching | Both layers share foundations, horizontal positions and footprints. Present includes intact, damaged and demolished sites | Paired coordinates and multiple viewpoints |
+| The medical pod still appeared sealed after the character woke | Retracted the side cover in Present to reveal the empty treatment seat. Memory retains the intact shell | Paired opening screenshots |
+| All equipment appeared to share one power supply | The independent medical backup battery remains low. The cabinet restores only downstream maintenance lighting. The prototype area stays unpowered | Both layers before and after restoring cabinet power |
+| Grass grew throughout the interior with no plausible light or entry route | Removed vegetation from enclosed areas. Leaks and damp marks cluster near burst pipes, shaft bottoms and damaged areas | Opening, pump room and inspection shaft screenshots |
+| The collapse pile had no source and its tip rose above actual collision | Added broken overhead beams and rebar. The tops and silhouettes of fallen wall sections stay within actual obstruction bounds | Transfer area screenshots and real-input playthrough |
+| A Memory-only floor opening looked like present-day damage | Made the original inspection shaft explicit. In Present a fallen overhead inspection cover partly spans it | Paired inspection shaft screenshots |
+| The Memory inspection shaft looked like standing water | Changed it into a dry, deep equipment shaft with descending structures. Only the damaged Present pit holds water | Paired inspection shaft screenshots |
+| Translucent workers resembled ghosts or seemed able to stand on a hole | Placed them behind interior observation glass with work clothes, appropriately scaled equipment and loops that do not react to the player | Position checks at multiple times and corridor screenshots |
+| A bright Memory bridge edge crossed a solid partition and implied a route | Memory now shows a sealed service compartment and omits the Present bridge deck | Paired service shaft screenshots and existing collision checks |
+| The bridge and load-bearing pin had no legible load path | Added guide rails, diagonal bracing and fixed supports. Retained the linkage and alignment holes synchronized with physical movement | Raising, pinning and playthrough checks |
+| The diverter outlets floated without visible destinations | Two narrow pipes connect to the bridge and gate mechanisms. Their lights reflect actual pressure in each route | Pressure-routing state check and gameplay image |
+| Foreground stones counted as "inside a solid" floated against raised platform sidewalls | Support checks now use the top of the corresponding floor. Rubble cannot rest on a sidewall | Reproduced the failure and passed a new regression |
+| Foreground posts or broken beams obscured signs | Removed duplicate signs and added foreground fading over information areas. The pressure area no longer has tall posts obscuring mechanisms | Independent review and final screenshots |
+| Pickup text claimed entry into Memory before Q was pressed | Pickup now describes only an anomalous response and the controls. The player initiates the first switch | Text check and existing interaction sequence |
+| ARCHIVE suggested historical footage | HUD now reads LIVE RECONSTRUCTION. Equipment uses REFERENCE STATE | Text review |
+| Restoring the cabinet revealed the settlement prematurely | Removed the early reveal. Distant rooftop lights and a dusty near sill appear only at the exit window | Cabinet text and exit image |
+| Distant inhabited roofs lacked support | Added a continuous supporting platform under the roofs, retaining small lights and low building volumes | Exit screenshot in Present |
+| Ending investigation terms were inconsistent | Standardized on medical / energy / security | Cross-check against the main design's three investigation threads |
 
-## 验证
+## Verification
 
-- 439 项逻辑断言：玩法 358、场景 52、两层对应 17、设施逻辑 12。
-- 30 项真实渲染断言：15 组机位、时间层与供压状态，检查室内遮挡和出口正向揭示。
-- 源码与 Windows 导出包分别运行从开场到出口的真实按键通关。
-- 九组同机位场景对照、配电柜通电后的额外画面，以及三张独立景深检查图。
-- 独立只读审查；反馈的两处次要遮挡已修复并复核。
+- 439 logic assertions: 358 gameplay, 52 scenery, 17 layer correspondence and 12 facility logic.
+- 30 real-render assertions across 15 combinations of viewpoints, layers and pressure states, checking interior occlusion and the reveal facing the exit.
+- Both source and Windows export ran a real-key-input playthrough from the opening to the exit.
+- Nine matched-view scene pairs, extra views after cabinet power restoration and three independent depth-check images.
+- Independent read-only review. Both minor occlusion findings were fixed and rechecked.
 
-当前仍是已实现的短试玩路线。完整序章的教学顺序、额外观察谜题及三条调查区域属于既有后续范围，本轮没有把这些尚未实现的内容写成已完成。审查记录也不表示场景永远不会出现新的问题；后续新增空间应继续沿用这些空间、视线与状态约束。
+The implemented route remains a short demo. The full prologue's tutorial sequence, additional observation puzzles and three investigation areas remain planned work and are excluded from the completed scope. Future spaces still require review under the same constraints on space, sight lines and state.

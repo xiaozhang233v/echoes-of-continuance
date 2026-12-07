@@ -1,0 +1,104 @@
+[
+  {
+    "suite": "scene_revision_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "SCENE REVISION CHECKS PASSED (52), failures=0"
+    ]
+  },
+  {
+    "suite": "puzzle_feedback_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "PUZZLE FEEDBACK CHECKS PASSED (78)"
+    ]
+  },
+  {
+    "suite": "layer_state_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "LAYER STATE CHECKS PASSED (2836)"
+    ]
+  },
+  {
+    "suite": "foundation_texture_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "FOUNDATION TEXTURE CHECKS PASSED (2298), failures=0"
+    ]
+  },
+  {
+    "suite": "visual_environment_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "VISUAL ENVIRONMENT CHECKS PASSED (156), failures=0"
+    ]
+  },
+  {
+    "suite": "vertical_slice_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "VERTICAL SLICE CHECKS PASSED (74)"
+    ]
+  },
+  {
+    "suite": "slice_route_playthrough",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+    ]
+  },
+  {
+    "suite": "room_return_visibility_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0"
+    ]
+  },
+  {
+    "suite": "r1_natural_prop_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "R1 NATURAL PROP CHECKS PASSED (79), failures=0"
+    ]
+  },
+  {
+    "suite": "room_readability_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "ROOM READABILITY CHECKS PASSED (75)"
+    ]
+  },
+  {
+    "suite": "background_seam_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "summary": [
+      "BACKGROUND SEAM AUDIT: 0 observations {  }, 11 accepted"
+    ],
+    "initial_summary": [
+      "BACKGROUND SEAM AUDIT: 2 observations { \"bays\": 1, \"footprint\": 1 }, 9 accepted"
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+C:\Users\<user>\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py:212: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  (0, bottom, 304, bottom + 1)).getdata()) if alpha]
+{
+  "passed": true,
+  "changed_exported_pngs": [
+    "sprites/char_elias_run.png"
+  ],
+  "checked_cell_count": 81,
+  "unchanged_exported_pngs": 65,
+  "non_target_manifest_byte_identical": true,
+  "approved_sources_byte_identical": true,
+  "known_pelvis_exceptions": [
+    {
+      "clip": "attack_1",
+      "a": "combo_c6",
+      "b": "armed_b00",
+      "right_delta_x": -8.968365806594093,
+      "left_delta_x": 8.968365806594093
+    },
+    {
+      "clip": "attack_2",
+      "a": "combo_c6",
+      "b": "armed_b00",
+      "right_delta_x": -8.968365806594093,
+      "left_delta_x": 8.968365806594093
+    },
+    {
+      "clip": "attack_3",
+      "a": "combo_c6",
+      "b": "armed_b00",
+      "right_delta_x": -8.968365806594093,
+      "left_delta_x": 8.968365806594093
+    }
+  ],
+  "pelvis_method": "Existing attack fix3 landmarks checked unchanged; target move cells use exact approved pixels, with no new landmark estimates.",
+  "mirrored_pivot": "Parent scale.x=-1 negates pivot-relative x; anchor remains fixed."
+}

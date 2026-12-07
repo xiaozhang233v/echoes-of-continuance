@@ -1,0 +1,15 @@
+{
+ "character": {
+  "id": "hound_explosion",
+  "description": "Small ground-level explosion of an overloaded robot dog battery: a white-hot core, amber fire, dark grey smoke and small dark metal debris. No red, no blue, no green, no magenta."
+ },
+ "style": "pixel art matching the reference's pixel size and outline: crisp square pixels, a 1-pixel dark outline (#181615) on the smoke and debris, a limited palette of amber, white-hot yellow and dark smoke greys, no anti-aliasing, no gradients, no motion blur; side view, the burst sits on the ground line",
+ "states": {
+  "explode": {
+   "frames": 5,
+   "fps": 15,
+   "loop": false,
+   "action": "A short, small explosion in 5 frames. Frame 1: a bright white-hot flash core on the ground, small. Frame 2: an expanding amber fireball with a white core, first metal debris flying out. Frame 3: the largest burst, amber fire ringed by dark smoke, debris flying up and sideways. Frame 4: the fire collapsing into rolling dark smoke with amber embers. Frame 5: thin drifting smoke and a few falling embers."
+  }
+ }
+}

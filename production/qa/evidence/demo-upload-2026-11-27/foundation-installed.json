@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-27",
+  "desktop": "C:\\Desktop\\echoes-of-continuance-demo",
+  "files": [
+    "game/slice/props/foundation_face.gd",
+    "game/core/shaders/foundation_grain.gdshader",
+    "game/slice/environment_surface.gd",
+    "game/slice/rooms/r1_ward.gd",
+    "game/tests/foundation_texture_checks.gd",
+    "game/tests/capture_foundation_floor.gd",
+    "game/tests/foundation_texture_checks.gd.uid",
+    "game/tests/capture_foundation_floor.gd.uid"
+  ],
+  "backups": "foundation-desktop-backup",
+  "hashes_verified": true
+}

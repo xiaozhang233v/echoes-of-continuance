@@ -1,27 +1,27 @@
-# 任务栏完成状态与收放 v0.16.0
+# Objective completion states and folding v0.16.0
 
-任务栏仍在游戏画面最左侧偏中上（16, 164），不改变场景或镜头。宽度由 240 缩至 216 px，字号由 18 缩至 16 px。底板为 42% 不透明的近黑色，使用细金色边线、切角轮廓与暗色文字描边，减少与场景标牌的混读。面板随文本增高，最高 416 px，长文本可滚动。
+The objective panel remains toward the upper middle of the far left edge at (16, 164), with the scene and camera fixed. Width decreased from 240 to 216 px and text from 18 to 16 px. A near-black backing at 42% opacity, thin gold border, clipped corners and dark text outlines distinguish it from scene signage. The panel grows with text to 416 px and supports scrolling for longer text.
 
-每项任务左侧都有状态圆点：未完成为空心，完成后填满，并有短促的扩散光环。如果其他并行任务尚未完成，该项保留在原位并变为 46% 不透明；全部必要条件满足后，完成项先短暂停留，再淡出、滑入下一阶段，总过渡时间约 0.68 秒。
+Each entry has a status dot on its left. It starts hollow, then fills and emits a short expanding ring on completion. While parallel objectives remain, the completed entry stays in place at 46% opacity. When all required conditions are satisfied, completed entries hold briefly, fade and slide to the next stage in a total transition of about 0.68 seconds.
 
-按 T 收起或展开任务栏，也可点击右上角 T +/-。收起后保留一个 64×28 px 的小标签，动画持续 0.22 秒。任务进度在收起期间仍更新，展开后显示最新目标；不会移动角色或镜头。长按产生的键盘重复事件不会反复收放，暂停与阅读记录时忽略该按键。
+Press T to fold or unfold the panel, or click T +/- at the upper right. Folding leaves a 64×28 px tab and takes 0.22 seconds. Objectives continue updating while folded. Reopening shows the latest objective without moving the character or camera. Key repeat cannot toggle repeatedly. The key is ignored while paused or reading a record.
 
-## 已接入的实际任务状态
+## Connected objective states
 
-开局沿用原有流程：寻找原型装置、恢复局部供电、抵达维护井、建立液压供应、固定桥梁、供给外门、离开设施。液压供应阶段将隔离破损主线、打开旁路、启动泵作为三项并行条件。圆点和文字读取已有阀门/泵/销锁状态，不授予进度，也不改变谜题操作规则。
+The opening follows the existing sequence: find the prototype, restore local power, reach the service shaft, establish hydraulic pressure, secure the bridge, supply the outer gate and leave the facility. Hydraulic supply has three parallel conditions: isolate the broken main, open the bypass and start the pump. Dots and text read existing valve, pump and locking-pin state. They do not grant progress or change puzzle operation.
 
-如果重新打开漏水主线、关闭旁路或停止泵，任务会恢复为未完成。读档时泵依照原有规则停止，任务栏会同步显示实际状态并清除旧过渡。未来医疗、能源、安全三条故事支线仍需随相应章节接入，当前三支线预览仅用于检查排版容量。
+Reopening the leaking main, closing the bypass or stopping the pump returns objectives to incomplete. Loading stops the pump under existing rules. The panel mirrors the actual state and clears old transitions. Future medical, energy and security threads still require integration with their respective chapters. The current three-branch preview only tests layout capacity.
 
-## 核对与预览
+## Checks and previews
 
-核心检查 88 项、角色输入 38 项、冷却圆环 14 项、长文本布局 11 项、任务状态/收放 21 项、液压系统 136 项，共 308 项通过。覆盖实际任务更新、等待透明度、后继过渡、暂停、读档、反向操作、快速连续完成/撤回、T 键与滚轮输入。
+All 308 checks passed: 88 core, 38 character input, 14 cooldown ring, 11 long-text layout, 21 objective state/folding and 136 hydraulics. Coverage includes actual objective updates, waiting opacity, successor transitions, pausing, loading, reversal, rapid consecutive completion/revocation, T and mouse-wheel input.
 
-独立复核发现的圆点脉冲残留已复现并修复：新任务完成或反向操作中断旧动画后，旧光环也会正确归零。针对两种连变情况的新增检查均通过。背景和字体描边也根据截图核对加强。
+Independent review found a lingering dot pulse, which was reproduced and fixed. When a new completion or reversal interrupts an old animation, the old ring now resets to zero. Added checks for both consecutive-change cases passed. Screenshot inspection also led to stronger background and text outlines.
 
-previews/task-tracker-flow.webp 为 8 秒、50 FPS 的原生游戏录像：从液压检查点测试场景开始，通过实际移动和三次 E 交互完成 A/B/P，再用两次 T 收放任务栏。完整开局至出口的独立导出程序验证结果记录在 VERIFICATION.txt。
+previews/task-tracker-flow.webp is an eight-second, 50 FPS native gameplay recording. Starting in the hydraulic checkpoint test scene, real movement and three E interactions complete A/B/P, then two T presses fold and unfold the panel. VERIFICATION.txt records the independent exported-build verification from opening to exit.
 
-静态图：tasks-parallel-active 为三项未完成；tasks-one-complete-waiting 为完成一项后等待；tasks-group-complete 为整组完成；tasks-next-objective 为下一阶段；tasks-collapsed 为收起状态。hud-three-branches-layout 为未来三条故事分支的排版样例。
+Static images: tasks-parallel-active shows three incomplete tasks, tasks-one-complete-waiting shows one complete and waiting, tasks-group-complete shows the whole group complete, tasks-next-objective shows the next stage and tasks-collapsed shows the folded state. hud-three-branches-layout is a layout sample for three future story threads.
 
-## 视觉参考
+## Visual references
 
-参考了 [《全境封锁 2》任务 HUD 截图](https://www.actugaming.net/soluce-magasin-odea-the-division-2-253435/) 与 [《赛博朋克 2077》任务 HUD 截图](https://steamcommunity.com/sharedfiles/filedetails/?id=2980204002) 的紧凑任务分组与边框处理。最终形状、圆点和动画均为原生 Godot 绘制，没有导入参考游戏的图片素材。
+The compact objective grouping and borders reference [a The Division 2 objective HUD screenshot](https://www.actugaming.net/soluce-magasin-odea-the-division-2-253435/) and [a Cyberpunk 2077 objective HUD screenshot](https://steamcommunity.com/sharedfiles/filedetails/?id=2980204002). The final shapes, dots and animations are drawn natively in Godot. No image assets from those games were imported.

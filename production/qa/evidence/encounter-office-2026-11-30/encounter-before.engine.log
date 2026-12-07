@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: bypassing living C2 enemies wakes the defender and makes it advance
+FAIL: defender autonomously tells and shield-bashes without being hit first
+FAIL: defender reached its bash phase for the slot check
+FAIL: switching beside the Arc starts its local encounter without gate-power prerequisites
+FAIL: Arc pursues, charges and discharges without requiring a player hit
+ENCOUNTER ACTIVATION CHECKS FAILED (10), failures=5

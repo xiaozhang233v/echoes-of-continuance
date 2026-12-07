@@ -1,9 +1,9 @@
-# 任务栏上下收缩 v0.16.1
+# Vertical objective panel folding v0.16.1
 
-任务栏改为向上收起、向下展开，宽度始终为 216 px。收起后保留 216×28 px 的完整标题栏，OBJECTIVES 与 T 按钮在整个动画中保持可见和原位。
+The panel folds upward and unfolds downward at a constant width of 216 px. A full 216×28 px header remains when folded. OBJECTIVES and the T button stay visible and stationary throughout the animation.
 
-按 T 或点击标题栏右侧按钮收放。任务内容仍在收起期间更新，展开后显示最新进度；完成圆点、并行等待状态和后继任务过渡沿用 v0.16。
+Press T or click the button on the right of the header to fold or unfold. Objectives continue updating while folded. Unfolding displays current progress. Completion dots, parallel waiting states and successor transitions follow v0.16.
 
-任务状态与收放检查 21 项、长文本布局检查 11 项，共 32 项通过。核对了收缩中间帧、完整收起状态及实际 T 键动画。
+All 32 checks passed: 21 objective state/folding and 11 long-text layout. Checks covered mid-fold frames, the fully folded state and animation triggered with an actual T press.
 
-previews/vertical-objectives-fold.webp 为原生游戏录像中的三秒收放片段，包含两次 T 输入；tasks-folding-vertical.png 为动画中间帧，tasks-collapsed-parallel.png 为保留标题后的收起状态。
+previews/vertical-objectives-fold.webp is a three-second folding sequence from native gameplay with two T inputs. tasks-folding-vertical.png shows an intermediate frame, and tasks-collapsed-parallel.png shows the folded state with the header retained.

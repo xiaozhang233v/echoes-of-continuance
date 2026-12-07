@@ -1,0 +1,5260 @@
+{
+ "character": "elias",
+ "exported": "2026-10-28",
+ "set": "final",
+ "source": "assets/characters/elias_final/source (sprite-gen rows -> build_all.py -> export_godot.py)",
+ "art_height_px": 120,
+ "display_scale": 1,
+ "world_canvas": {
+  "size": [
+   1280,
+   720
+  ],
+  "art_px_per_canvas_px": 1,
+  "note": "node scale 1; the lead's 2026-10-26 look-dev pass"
+ },
+ "scaled_from": {
+  "art_height_px": 88,
+  "factor": 1.3636,
+  "note": "the 88 set re-sampled from the same high-res drawings: same drawings, clips and ticks; every art-px length, height and speed x factor. ELIAS_BH unset rebuilds the 88 set."
+ },
+ "texture_filter": "nearest",
+ "tick_rate": 60,
+ "facing": "right",
+ "units": {
+  "ticks": "1/60 s",
+  "vx": "art px/s x 2: the unit of the 88 set (screen px/s at display_scale 2), scaled by 120/88; on the world canvas canvas px/s = vx / 2, and a frame moves vx / 120 art px per tick",
+  "dx": "art px moved during the frame",
+  "y_ref": "art px above the ground in the preview (jumps are physics-driven in game)",
+  "points": "art px from the pivot, +x forward, +y down",
+  "physics_reference": "speeds and gravity in the vx unit (2 x art px/s, 2 x art px/s^2); *_art_px in art px",
+  "cancel_from": "first tick at which move/jump/dodge may interrupt the clip; null: it cannot be",
+  "chain_from": "attacks: tick at which a buffered next attack starts; input buffered from chain_input_from"
+ },
+ "character_canvas": {
+  "size": [
+   228,
+   135
+  ],
+  "pivot": [
+   114,
+   133
+  ],
+  "note": "pivot = body centre line on the ground; flip around it to face left"
+ },
+ "physics_reference": {
+  "run_speed": 736.36,
+  "jump_apex_art_px": 107.73,
+  "double_jump_extra_art_px": 72.27,
+  "fall_gravity_screen_px_s2": 5045.45,
+  "plunge_fall_speed": 2045.45,
+  "pulse_bolt_speed": 1636.36,
+  "armed_idle_max_ticks": 90,
+  "fall_long_after_body_heights": 1.5,
+  "heavy_land_drop_body_heights": 3
+ },
+ "clips": {
+  "idle": {
+   "sheet": "sprites/char_elias_idle.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b00"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b01"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b02"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b03"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b04"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b05"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b06"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b07"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b08"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b09"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b10"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "idle_b11"
+    }
+   ],
+   "ticks": 144,
+   "loop": true,
+   "next": null,
+   "note": "Idle with blade sheathed, 12-drawing breathing loop",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0
+  },
+  "idle_armed": {
+   "sheet": "sprites/char_elias_idle_armed.png",
+   "frame_size": [
+    210,
+    151
+   ],
+   "frames": [
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b00"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b01"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b02"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b03"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b04"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b05"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b06"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b07"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b08"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b09"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b10"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "armed_b11"
+    }
+   ],
+   "ticks": 144,
+   "loop": true,
+   "next": "stow",
+   "note": "Armed idle. Sheathe the blade after at most 90 ticks following an attack",
+   "hold_last": false,
+   "events": [],
+   "pivot": [
+    105,
+    149
+   ],
+   "cancel_from": 0
+  },
+  "run_start": {
+   "sheet": "sprites/char_elias_run_start.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "ticks": 3,
+     "phase": "startup",
+     "vx": [
+      174.0,
+      174.0
+     ],
+     "dx": 4.35,
+     "y_ref": 0.0,
+     "drawing": "move_rs1"
+    },
+    {
+     "ticks": 3,
+     "phase": "startup",
+     "vx": [
+      438.8,
+      438.8
+     ],
+     "dx": 10.97,
+     "y_ref": 0.0,
+     "drawing": "move_rs2"
+    },
+    {
+     "ticks": 3,
+     "phase": "startup",
+     "vx": [
+      672.8,
+      672.8
+     ],
+     "dx": 16.82,
+     "y_ref": 0.0,
+     "drawing": "move_rs3"
+    }
+   ],
+   "ticks": 9,
+   "loop": false,
+   "next": "run",
+   "note": "Start running",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0,
+   "retime": "CODEX_TASK_run-start-retime-2026-11-22.md",
+   "pivot": [
+    100,
+    158
+   ]
+  },
+  "run": {
+   "sheet": "sprites/char_elias_run.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_3"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_4"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_5"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_6"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_7"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_8"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_9"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_10"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_11"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_12"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_13"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_14"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_15"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_16"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_17"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_18"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_19"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_20"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_21"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_22"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_23"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_24"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_25"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_26"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_27"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_28"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_29"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_30"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_31"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_32"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_33"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_34"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_35"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_36"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_37"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_38"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_39"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_40"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_41"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_42"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_43"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_44"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_45"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_46"
+    },
+    {
+     "ticks": 1,
+     "phase": "move",
+     "vx": [
+      736.36,
+      736.36
+     ],
+     "dx": 6.14,
+     "y_ref": 0.0,
+     "drawing": "run48_47"
+    }
+   ],
+   "ticks": 48,
+   "loop": true,
+   "next": null,
+   "note": "Run cycle, 48 drawings (1 tick each), vx 736.36 (368.2 px/s on canvas)",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "footstep",
+     "tick": 0
+    },
+    {
+     "type": "footstep",
+     "tick": 24
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     102,
+     17
+    ],
+    "pivot": [
+     55,
+     13
+    ],
+    "frame_ticks": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ticks": 48,
+    "tail_frames": 0,
+    "back": "vfx/vfx_elias_run_back.png"
+   },
+   "cancel_from": 0
+  },
+  "run_stop": {
+   "sheet": "sprites/char_elias_run_stop.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "drawing": "move_st1",
+     "ticks": 3,
+     "dx": 10.22,
+     "vx": [
+      408.8,
+      408.8
+     ],
+     "phase": "recovery",
+     "y_ref": 0.0
+    },
+    {
+     "drawing": "move_st2",
+     "ticks": 2,
+     "dx": 2.04,
+     "vx": [
+      122.4,
+      122.4
+     ],
+     "phase": "recovery",
+     "y_ref": 0.0
+    },
+    {
+     "drawing": "move_st3",
+     "ticks": 3,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0.0
+    }
+   ],
+   "ticks": 8,
+   "loop": false,
+   "next": "idle",
+   "note": "Braking to a stop",
+   "hold_last": false,
+   "events": [],
+   "vfx": {
+    "frame_size": [
+     126,
+     27
+    ],
+    "pivot": [
+     30,
+     23
+    ],
+    "frame_ticks": [
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    "ticks": 14,
+    "tail_frames": 0,
+    "back": "vfx/vfx_elias_run_stop_back.png"
+   },
+   "cancel_from": 0,
+   "retime": "CODEX_TASK_run-stop-retime-2026-11-22.md",
+   "pivot": [
+    100,
+    158
+   ]
+  },
+  "turn": {
+   "sheet": "sprites/char_elias_turn.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 1,
+     "phase": "startup",
+     "vx": [
+      736.36,
+      621.82
+     ],
+     "dx": 5.18,
+     "y_ref": 0.0,
+     "drawing": "tw_run48_47__turn_0_m"
+    },
+    {
+     "ticks": 2,
+     "phase": "startup",
+     "vx": [
+      621.82,
+      278.18
+     ],
+     "dx": 6.07,
+     "y_ref": 0.0,
+     "drawing": "turn_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "startup",
+     "vx": [
+      278.18,
+      163.64
+     ],
+     "dx": 1.36,
+     "y_ref": 0.0,
+     "drawing": "tw_turn_0__turn_1_m"
+    },
+    {
+     "ticks": 4,
+     "phase": "startup",
+     "vx": [
+      163.64,
+      -272.73
+     ],
+     "dx": -3.64,
+     "y_ref": 0.0,
+     "drawing": "turn_1"
+    }
+   ],
+   "ticks": 8,
+   "loop": false,
+   "next": "run",
+   "note": "Turn: flip the character's facing direction at the end, then play run",
+   "hold_last": false,
+   "events": [],
+   "vfx": {
+    "frame_size": [
+     122,
+     27
+    ],
+    "pivot": [
+     -9,
+     23
+    ],
+    "frame_ticks": [
+     1,
+     2,
+     1,
+     4,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ticks": 12,
+    "tail_frames": 4,
+    "back": "vfx/vfx_elias_turn_back.png"
+   },
+   "cancel_from": null,
+   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+  },
+  "crouch_enter": {
+   "sheet": "sprites/char_elias_crouch_enter.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__crouch_0_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__crouch_0_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "crouch_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_crouch_0__crouch_1_m"
+    }
+   ],
+   "ticks": 7,
+   "loop": false,
+   "next": "crouch",
+   "note": "Crouch",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0
+  },
+  "crouch": {
+   "sheet": "sprites/char_elias_crouch.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 36,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "crouch_1"
+    }
+   ],
+   "ticks": 36,
+   "loop": true,
+   "next": null,
+   "note": "Hold crouch",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0
+  },
+  "crouch_exit": {
+   "sheet": "sprites/char_elias_crouch_exit.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_crouch_1__crouch_0_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_crouch_1__crouch_0_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "crouch_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_crouch_0__idle_m"
+    }
+   ],
+   "ticks": 7,
+   "loop": false,
+   "next": "idle",
+   "note": "Stand up",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 4
+  },
+  "slide": {
+   "sheet": "sprites/char_elias_slide.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 1,
+     "phase": "startup",
+     "vx": [
+      736.36,
+      812.73
+     ],
+     "dx": 6.77,
+     "y_ref": 0.0,
+     "drawing": "tw_run48_47__slide_0_m"
+    },
+    {
+     "ticks": 3,
+     "phase": "startup",
+     "vx": [
+      812.73,
+      1118.18
+     ],
+     "dx": 25.41,
+     "y_ref": 0.0,
+     "drawing": "slide_0"
+    },
+    {
+     "ticks": 7,
+     "phase": "active",
+     "vx": [
+      1118.18,
+      1036.36
+     ],
+     "dx": 62.5,
+     "y_ref": 0.0,
+     "drawing": "slide_1"
+    },
+    {
+     "ticks": 5,
+     "phase": "active",
+     "vx": [
+      1036.36,
+      654.55
+     ],
+     "dx": 33.64,
+     "y_ref": 0.0,
+     "drawing": "slide_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "recovery",
+     "vx": [
+      654.55,
+      436.36
+     ],
+     "dx": 12.73,
+     "y_ref": 0.0,
+     "drawing": "slide_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      436.36,
+      327.27
+     ],
+     "dx": 2.73,
+     "y_ref": 0.0,
+     "drawing": "tw_slide_2__slide_3_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      327.27,
+      218.18
+     ],
+     "dx": 1.82,
+     "y_ref": 0.0,
+     "drawing": "tw_slide_2__slide_3_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      218.18,
+      101.3
+     ],
+     "dx": 4.84,
+     "y_ref": 0.0,
+     "drawing": "slide_3"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      101.3,
+      77.92
+     ],
+     "dx": 0.65,
+     "y_ref": 0.0,
+     "drawing": "tw_slide_3__slide_4_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      77.92,
+      54.55
+     ],
+     "dx": 0.45,
+     "y_ref": 0.0,
+     "drawing": "tw_slide_3__slide_4_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      54.55,
+      13.64
+     ],
+     "dx": 0.97,
+     "y_ref": 0.0,
+     "drawing": "slide_4"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      13.64,
+      6.82
+     ],
+     "dx": 0.06,
+     "y_ref": 0.0,
+     "drawing": "tw_slide_4__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      6.82,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_slide_4__idle_2"
+    }
+   ],
+   "ticks": 33,
+   "loop": false,
+   "next": "idle",
+   "note": "Slide (dodge), invulnerable during the active phase",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "iframes",
+     "tick": 4,
+     "ticks": 7
+    },
+    {
+     "type": "iframes",
+     "tick": 11,
+     "ticks": 5
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     101,
+     23
+    ],
+    "pivot": [
+     26,
+     19
+    ],
+    "frame_ticks": [
+     1,
+     3,
+     7,
+     5,
+     3,
+     1,
+     1,
+     4,
+     1,
+     1,
+     4,
+     1,
+     1
+    ],
+    "ticks": 33,
+    "tail_frames": 0,
+    "back": "vfx/vfx_elias_slide_back.png"
+   },
+   "cancel_from": 19,
+   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+  },
+  "jump_takeoff": {
+   "sheet": "sprites/char_elias_jump_takeoff.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "drawing": "move_j1",
+     "ticks": 2,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_jt",
+     "ticks": 1,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_L1",
+     "ticks": 2,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    }
+   ],
+   "ticks": 5,
+   "loop": false,
+   "next": "jump_rise",
+   "note": "Jump takeoff",
+   "hold_last": false,
+   "events": [],
+   "vfx": {
+    "frame_ticks": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "ticks": 14,
+    "tail_frames": 5,
+    "frame_size": [
+     61,
+     9
+    ],
+    "pivot": [
+     30,
+     7
+    ],
+    "back": "vfx/vfx_elias_jump_takeoff_back.png"
+   },
+   "cancel_from": 0,
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md",
+   "pivot": [
+    100,
+    158
+   ]
+  },
+  "jump_rise": {
+   "sheet": "sprites/char_elias_jump_rise.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "drawing": "move_jr1",
+     "ticks": 3,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "y_ref": 26.9
+    },
+    {
+     "drawing": "move_L2",
+     "ticks": 5,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "y_ref": 26.9
+    },
+    {
+     "drawing": "move_jr2",
+     "ticks": 1,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "y_ref": 26.9
+    }
+   ],
+   "ticks": 9,
+   "loop": false,
+   "next": null,
+   "note": "Ascent (duration set by physics)",
+   "hold_last": true,
+   "events": [],
+   "cancel_from": 0,
+   "pivot": [
+    100,
+    158
+   ],
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md"
+  },
+  "jump_apex": {
+   "sheet": "sprites/char_elias_jump_apex.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "ticks": 9,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 105.0,
+     "drawing": "move_L3"
+    }
+   ],
+   "ticks": 9,
+   "loop": true,
+   "next": null,
+   "note": "Apex",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0,
+   "pivot": [
+    100,
+    158
+   ],
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md"
+  },
+  "jump_fall": {
+   "sheet": "sprites/char_elias_jump_fall.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "drawing": "move_ja1",
+     "ticks": 1,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 23.787022236739627,
+     "baked_shift_y_px": -24,
+     "y_ref": 103.6
+    },
+    {
+     "drawing": "move_ja1",
+     "ticks": 1,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 21.822518530616357,
+     "baked_shift_y_px": -22,
+     "y_ref": 103.6
+    },
+    {
+     "drawing": "move_ja1",
+     "ticks": 1,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 19.858014824493083,
+     "baked_shift_y_px": -20,
+     "y_ref": 103.6
+    },
+    {
+     "drawing": "move_ja1",
+     "ticks": 1,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 17.893511118369815,
+     "baked_shift_y_px": -18,
+     "y_ref": 103.6
+    },
+    {
+     "drawing": "move_ja1",
+     "ticks": 1,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 15.929007412246543,
+     "baked_shift_y_px": -16,
+     "y_ref": 103.6
+    },
+    {
+     "drawing": "move_ja1",
+     "ticks": 1,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 13.96450370612327,
+     "baked_shift_y_px": -14,
+     "y_ref": 103.6
+    },
+    {
+     "drawing": "move_ja1",
+     "ticks": 8,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 12.0,
+     "baked_shift_y_px": -12,
+     "y_ref": 103.6
+    }
+   ],
+   "ticks": 14,
+   "loop": false,
+   "next": null,
+   "note": "Descent (duration set by physics)",
+   "hold_last": true,
+   "events": [],
+   "cancel_from": 0,
+   "pivot": [
+    100,
+    158
+   ],
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md"
+  },
+  "jump_land": {
+   "sheet": "sprites/char_elias_jump_land.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "drawing": "move_j6",
+     "ticks": 2,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_jl",
+     "ticks": 2,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_jl2",
+     "ticks": 2,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    }
+   ],
+   "ticks": 6,
+   "loop": false,
+   "next": "idle",
+   "note": "Landing",
+   "hold_last": false,
+   "events": [],
+   "vfx": {
+    "frame_ticks": [
+     2,
+     2,
+     4,
+     1,
+     1,
+     4,
+     4
+    ],
+    "ticks": 18,
+    "tail_frames": 2,
+    "frame_size": [
+     61,
+     9
+    ],
+    "pivot": [
+     30,
+     7
+    ],
+    "back": "vfx/vfx_elias_jump_land_back.png"
+   },
+   "cancel_from": 4,
+   "pivot": [
+    100,
+    158
+   ],
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md"
+  },
+  "double_jump": {
+   "sheet": "sprites/char_elias_double_jump.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "drawing": "move_R1",
+     "ticks": 2,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_R2",
+     "ticks": 2,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_R3",
+     "ticks": 2,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_R4",
+     "ticks": 2,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_R5",
+     "ticks": 2,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_R6",
+     "ticks": 2,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_R7",
+     "ticks": 3,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    },
+    {
+     "drawing": "move_R8",
+     "ticks": 3,
+     "dx": 0,
+     "vx": [
+      0,
+      0
+     ],
+     "phase": "hold",
+     "y_ref": 0
+    }
+   ],
+   "ticks": 18,
+   "loop": false,
+   "next": "double_jump_rise",
+   "note": "Double-jump kick off the air (bone-white air cone)",
+   "hold_last": false,
+   "events": [],
+   "vfx": {
+    "frame_size": [
+     89,
+     120
+    ],
+    "pivot": [
+     46,
+     2
+    ],
+    "frame_ticks": [
+     5,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     4,
+     1,
+     1
+    ],
+    "ticks": 19,
+    "tail_frames": 7,
+    "back": "vfx/vfx_elias_double_jump_back.png"
+   },
+   "cancel_from": 0,
+   "pivot": [
+    100,
+    158
+   ],
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md"
+  },
+  "double_jump_rise": {
+   "sheet": "sprites/char_elias_double_jump_rise.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "ticks": 6,
+     "phase": "move",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 166.7,
+     "drawing": "move_D5"
+    }
+   ],
+   "ticks": 6,
+   "loop": true,
+   "next": null,
+   "note": "Double-jump ascent",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0,
+   "pivot": [
+    100,
+    158
+   ],
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md"
+  },
+  "double_jump_apex": {
+   "sheet": "sprites/char_elias_double_jump_apex.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "frames": [
+    {
+     "ticks": 6,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 177.3,
+     "drawing": "move_D5"
+    }
+   ],
+   "ticks": 6,
+   "loop": true,
+   "next": null,
+   "note": "Double-jump apex",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0,
+   "pivot": [
+    100,
+    158
+   ],
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md"
+  },
+  "heavy_land": {
+   "sheet": "sprites/char_elias_heavy_land.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_0"
+    },
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_0"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_0__heavy_land_1_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_0__heavy_land_1_2"
+    },
+    {
+     "ticks": 5,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_1__heavy_land_2_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_1__heavy_land_2_2"
+    },
+    {
+     "ticks": 5,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_2__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_2__idle_2"
+    }
+   ],
+   "ticks": 23,
+   "loop": false,
+   "next": "idle",
+   "note": "Heavy landing (drop of at least 3 body heights)",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "land_impact",
+     "tick": 0,
+     "ticks": 2,
+     "point": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "camera_shake",
+     "tick": 0,
+     "amount": 1
+    },
+    {
+     "type": "camera_shake",
+     "tick": 2,
+     "amount": -1
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     219,
+     34
+    ],
+    "pivot": [
+     89,
+     26
+    ],
+    "frame_ticks": [
+     2,
+     2,
+     3,
+     1,
+     1,
+     5,
+     1,
+     1,
+     5,
+     1,
+     1
+    ],
+    "ticks": 23,
+    "tail_frames": 0,
+    "back": "vfx/vfx_elias_heavy_land_back.png"
+   },
+   "cancel_from": 16,
+   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+  },
+  "attack_1": {
+   "sheet": "sprites/char_elias_attack_1.png",
+   "frame_size": [
+    304,
+    151
+   ],
+   "frames": [
+    {
+     "drawing": "combo_a1",
+     "ticks": 2,
+     "phase": "startup",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_a2",
+     "ticks": 2,
+     "phase": "startup",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_m1",
+     "ticks": 2,
+     "phase": "startup",
+     "dx": 4.8,
+     "vx": [
+      288.0,
+      288.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_m2",
+     "ticks": 1,
+     "phase": "startup",
+     "dx": 2.4,
+     "vx": [
+      288.0,
+      288.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_a3",
+     "ticks": 2,
+     "phase": "startup",
+     "dx": 4.8,
+     "vx": [
+      288.0,
+      288.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_a4",
+     "ticks": 2,
+     "phase": "active",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_m3",
+     "ticks": 2,
+     "phase": "active",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_a5",
+     "ticks": 3,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_a6",
+     "ticks": 4,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_h1a",
+     "ticks": 14,
+     "phase": "hold",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_r1",
+     "ticks": 3,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_c6",
+     "ticks": 8,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    }
+   ],
+   "ticks": 45,
+   "loop": false,
+   "next": "idle_armed",
+   "note": "Hit 1: diagonal slash from upper right to lower left",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "hit",
+     "tick": 9,
+     "ticks": 4,
+     "point": [
+      101.1,
+      -38.0
+     ]
+    }
+   ],
+   "pivot": [
+    152,
+    149
+   ],
+   "vfx": {
+    "frame_ticks": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ticks": 45,
+    "tail_frames": 0,
+    "frame_size": [
+     115,
+     162
+    ],
+    "pivot": [
+     31,
+     154
+    ],
+    "front": "vfx/vfx_elias_attack_1_front.png"
+   },
+   "cancel_from": 16,
+   "chain_from": 22,
+   "chain_input_from": 6,
+   "retime": "CODEX_TASK_combo-integration-2026-11-04.md"
+  },
+  "attack_2": {
+   "sheet": "sprites/char_elias_attack_2.png",
+   "frame_size": [
+    304,
+    151
+   ],
+   "frames": [
+    {
+     "drawing": "combo_b2",
+     "ticks": 2,
+     "phase": "startup",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_bm1",
+     "ticks": 1,
+     "phase": "startup",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_b3",
+     "ticks": 2,
+     "phase": "startup",
+     "dx": 5.0,
+     "vx": [
+      300.0,
+      300.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_b4",
+     "ticks": 2,
+     "phase": "active",
+     "dx": 5.0,
+     "vx": [
+      300.0,
+      300.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_b5",
+     "ticks": 2,
+     "phase": "active",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_bm2",
+     "ticks": 2,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_b6",
+     "ticks": 3,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_h2a",
+     "ticks": 13,
+     "phase": "hold",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_r1",
+     "ticks": 3,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_c6",
+     "ticks": 8,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    }
+   ],
+   "ticks": 38,
+   "loop": false,
+   "next": "idle_armed",
+   "note": "Hit 2: horizontal slash across the chest",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "hit",
+     "tick": 5,
+     "ticks": 4,
+     "point": [
+      101.1,
+      -72.5
+     ]
+    }
+   ],
+   "pivot": [
+    152,
+    149
+   ],
+   "vfx": {
+    "frame_ticks": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ticks": 38,
+    "tail_frames": 0,
+    "frame_size": [
+     67,
+     28
+    ],
+    "pivot": [
+     -23,
+     86
+    ],
+    "front": "vfx/vfx_elias_attack_2_front.png"
+   },
+   "cancel_from": 12,
+   "chain_from": 18,
+   "chain_input_from": 6,
+   "retime": "CODEX_TASK_combo-integration-2026-11-04.md"
+  },
+  "attack_3": {
+   "sheet": "sprites/char_elias_attack_3.png",
+   "frame_size": [
+    304,
+    151
+   ],
+   "frames": [
+    {
+     "drawing": "combo_t2",
+     "ticks": 3,
+     "phase": "startup",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_t3",
+     "ticks": 3,
+     "phase": "startup",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_t4",
+     "ticks": 6,
+     "phase": "startup",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_c2",
+     "ticks": 4,
+     "phase": "startup",
+     "dx": 9.33,
+     "vx": [
+      280.0,
+      280.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_c3",
+     "ticks": 1,
+     "phase": "startup",
+     "dx": 2.335,
+     "vx": [
+      280.0,
+      280.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_cm1",
+     "ticks": 1,
+     "phase": "startup",
+     "dx": 2.335,
+     "vx": [
+      280.0,
+      280.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_c4",
+     "ticks": 6,
+     "phase": "active",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_c5",
+     "ticks": 8,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    },
+    {
+     "drawing": "combo_c6",
+     "ticks": 9,
+     "phase": "recovery",
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "y_ref": 0
+    }
+   ],
+   "ticks": 41,
+   "loop": false,
+   "next": "idle_armed",
+   "note": "Hit 3: raise the blade high, then cleave vertically",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "hit",
+     "tick": 18,
+     "ticks": 6,
+     "point": [
+      98.1,
+      -24.5
+     ]
+    },
+    {
+     "type": "camera_shake",
+     "tick": 18,
+     "amount": 1
+    }
+   ],
+   "pivot": [
+    152,
+    149
+   ],
+   "vfx": {
+    "frame_ticks": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ticks": 41,
+    "tail_frames": 0,
+    "frame_size": [
+     129,
+     156
+    ],
+    "pivot": [
+     9,
+     151
+    ],
+    "front": "vfx/vfx_elias_attack_3_front.png",
+    "back": "vfx/vfx_elias_attack_3_back.png"
+   },
+   "cancel_from": 30,
+   "chain_input_from": 6,
+   "retime": "CODEX_TASK_combo-integration-2026-11-04.md"
+  },
+  "stow": {
+   "sheet": "sprites/char_elias_stow.png",
+   "frame_size": [
+    210,
+    151
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_armed__stow_0_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_armed__stow_0_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "stow_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_stow_0__stow_1_m"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "stow_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_stow_1__stow_2_m"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "stow_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_stow_2__stow_3_m"
+    },
+    {
+     "ticks": 3,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "stow_3"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_stow_3__stow_4_m"
+    },
+    {
+     "ticks": 3,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "stow_4"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_stow_4__idle_m"
+    }
+   ],
+   "ticks": 26,
+   "loop": false,
+   "next": "idle",
+   "note": "Sheathe the blade",
+   "hold_last": false,
+   "events": [],
+   "pivot": [
+    105,
+    149
+   ],
+   "cancel_from": 4
+  },
+  "air_slash": {
+   "sheet": "sprites/char_elias_air_slash.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 4,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 107.7,
+     "drawing": "air_slash_0"
+    },
+    {
+     "ticks": 7,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 107.7,
+     "drawing": "air_slash_1"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 105.0,
+     "drawing": "air_slash_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 105.0,
+     "drawing": "tw_air_slash_2__air_slash_3_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 105.0,
+     "drawing": "tw_air_slash_2__air_slash_3_2"
+    },
+    {
+     "ticks": 5,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 100.9,
+     "drawing": "air_slash_3"
+    }
+   ],
+   "ticks": 22,
+   "loop": false,
+   "next": "jump_fall",
+   "note": "Air slash",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "hit",
+     "tick": 4,
+     "ticks": 7,
+     "point": [
+      50.4,
+      -49.0
+     ]
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     124,
+     26
+    ],
+    "pivot": [
+     61,
+     63
+    ],
+    "frame_ticks": [
+     4,
+     7,
+     4,
+     1,
+     1,
+     5
+    ],
+    "ticks": 22,
+    "tail_frames": 0,
+    "front": "vfx/vfx_elias_air_slash_front.png"
+   },
+   "cancel_from": 11
+  },
+  "plunge_start": {
+   "sheet": "sprites/char_elias_plunge_start.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 8,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 115.9,
+     "drawing": "plunge_0"
+    }
+   ],
+   "ticks": 8,
+   "loop": false,
+   "next": "plunge_fall",
+   "note": "Plunge startup",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": null
+  },
+  "plunge_fall": {
+   "sheet": "sprites/char_elias_plunge_fall.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 81.8,
+     "drawing": "plunge_1"
+    }
+   ],
+   "ticks": 2,
+   "loop": true,
+   "next": null,
+   "note": "Straight plunge, vx 2045.45 (1022.7 px/s on canvas)",
+   "hold_last": false,
+   "events": [],
+   "vfx": {
+    "frame_size": [
+     9,
+     33
+    ],
+    "pivot": [
+     4,
+     156
+    ],
+    "frame_ticks": [
+     2
+    ],
+    "ticks": 2,
+    "tail_frames": 0,
+    "back": "vfx/vfx_elias_plunge_fall_back.png"
+   },
+   "cancel_from": null
+  },
+  "plunge_land": {
+   "sheet": "sprites/char_elias_plunge_land.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "plunge_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "plunge_2"
+    },
+    {
+     "ticks": 6,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "plunge_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_plunge_2__plunge_3_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_plunge_2__plunge_3_2"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "plunge_3"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_plunge_3__idle_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_plunge_3__idle_2"
+    }
+   ],
+   "ticks": 26,
+   "loop": false,
+   "next": "idle",
+   "note": "Plunge impact and recovery to standing",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "hit",
+     "tick": 0,
+     "ticks": 2,
+     "point": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "camera_shake",
+     "tick": 0,
+     "amount": 1
+    },
+    {
+     "type": "camera_shake",
+     "tick": 2,
+     "amount": -1
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     186,
+     124
+    ],
+    "pivot": [
+     91,
+     116
+    ],
+    "frame_ticks": [
+     2,
+     2,
+     6,
+     2,
+     2,
+     8,
+     2,
+     2
+    ],
+    "ticks": 26,
+    "tail_frames": 0,
+    "back": "vfx/vfx_elias_plunge_land_back.png"
+   },
+   "cancel_from": 14
+  },
+  "push": {
+   "sheet": "sprites/char_elias_push.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 1,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__push_0_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__push_0_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "push_0"
+    },
+    {
+     "ticks": 4,
+     "phase": "active",
+     "vx": [
+      0.0,
+      300.0
+     ],
+     "dx": 6.25,
+     "y_ref": 0.0,
+     "drawing": "push_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      300.0,
+      262.5
+     ],
+     "dx": 2.19,
+     "y_ref": 0.0,
+     "drawing": "tw_push_1__push_2_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      262.5,
+      225.0
+     ],
+     "dx": 1.88,
+     "y_ref": 0.0,
+     "drawing": "tw_push_1__push_2_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "recovery",
+     "vx": [
+      225.0,
+      75.0
+     ],
+     "dx": 3.12,
+     "y_ref": 0.0,
+     "drawing": "push_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      75.0,
+      37.5
+     ],
+     "dx": 0.31,
+     "y_ref": 0.0,
+     "drawing": "tw_push_2__push_3_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      37.5,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_push_2__push_3_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "push_3"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_push_3__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_push_3__idle_2"
+    }
+   ],
+   "ticks": 23,
+   "loop": false,
+   "next": "idle",
+   "note": "Bracer shove",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "hit",
+     "tick": 6,
+     "ticks": 4,
+     "point": [
+      73.8,
+      -90.0
+     ]
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     39,
+     105
+    ],
+    "pivot": [
+     -74,
+     142
+    ],
+    "frame_ticks": [
+     1,
+     1,
+     4,
+     4,
+     1,
+     1,
+     3,
+     1,
+     1,
+     4,
+     1,
+     1
+    ],
+    "ticks": 23,
+    "tail_frames": 0,
+    "front": "vfx/vfx_elias_push_front.png"
+   },
+   "cancel_from": 19,
+   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+  },
+  "pulse": {
+   "sheet": "sprites/char_elias_pulse.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 1,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__pulse_0_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__pulse_0_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pulse_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_pulse_0__pulse_1_m"
+    },
+    {
+     "ticks": 4,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pulse_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pulse_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_pulse_2__pulse_3_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_pulse_2__pulse_3_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pulse_3"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_pulse_3__pulse_4_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_pulse_3__pulse_4_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pulse_4"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_pulse_4__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_pulse_4__idle_2"
+    }
+   ],
+   "ticks": 25,
+   "loop": false,
+   "next": "idle",
+   "note": "Bracer pulse. The fire event spawns a bolt",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "fire",
+     "tick": 9,
+     "projectile": "pulse_bolt",
+     "point": [
+      66.1,
+      -96.0
+     ]
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     42,
+     37
+    ],
+    "pivot": [
+     -41,
+     109
+    ],
+    "frame_ticks": [
+     1,
+     1,
+     2,
+     1,
+     4,
+     3,
+     1,
+     1,
+     3,
+     1,
+     1,
+     4,
+     1,
+     1
+    ],
+    "ticks": 25,
+    "tail_frames": 0,
+    "front": "vfx/vfx_elias_pulse_front.png"
+   },
+   "cancel_from": 14,
+   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+  },
+  "hurt": {
+   "sheet": "sprites/char_elias_hurt.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "hurt_0"
+    },
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      -436.36
+     ],
+     "dx": -5.45,
+     "y_ref": 0.0,
+     "drawing": "hurt_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -436.36,
+      -381.82
+     ],
+     "dx": -3.18,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_0__hurt_1_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -381.82,
+      -327.27
+     ],
+     "dx": -2.73,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_0__hurt_1_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      -327.27,
+      -109.09
+     ],
+     "dx": -2.73,
+     "y_ref": 0.0,
+     "drawing": "hurt_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -109.09,
+      -54.55
+     ],
+     "dx": -0.45,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_1__hurt_2_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -54.55,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_1__hurt_2_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "hurt_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_2__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_2__idle_2"
+    }
+   ],
+   "ticks": 14,
+   "loop": false,
+   "next": "idle",
+   "note": "Hit reaction (white flash on the first frame)",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "cancel_from": 11,
+   "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md"
+  },
+  "death": {
+   "sheet": "sprites/char_elias_death.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "hurt_0"
+    },
+    {
+     "ticks": 9,
+     "phase": "active",
+     "vx": [
+      0.0,
+      -218.18
+     ],
+     "dx": -9.09,
+     "y_ref": 0.0,
+     "drawing": "death_0"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      -218.18,
+      -184.62
+     ],
+     "dx": -3.22,
+     "y_ref": 0.0,
+     "drawing": "tw_death_0__death_1_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      -184.62,
+      -151.05
+     ],
+     "dx": -2.66,
+     "y_ref": 0.0,
+     "drawing": "tw_death_0__death_1_2"
+    },
+    {
+     "ticks": 5,
+     "phase": "recovery",
+     "vx": [
+      -151.05,
+      -67.13
+     ],
+     "dx": -4.2,
+     "y_ref": 0.0,
+     "drawing": "death_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      -67.13,
+      -33.57
+     ],
+     "dx": -0.7,
+     "y_ref": 0.0,
+     "drawing": "tw_death_1__death_2_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      -33.57,
+      0.0
+     ],
+     "dx": -0.14,
+     "y_ref": 0.0,
+     "drawing": "tw_death_1__death_2_2"
+    },
+    {
+     "ticks": 11,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      40.0
+     ],
+     "dx": 2.0,
+     "y_ref": 0.0,
+     "drawing": "death_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      40.0,
+      47.27
+     ],
+     "dx": 0.76,
+     "y_ref": 0.0,
+     "drawing": "tw_death_2__death_3_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      47.27,
+      54.55
+     ],
+     "dx": 0.88,
+     "y_ref": 0.0,
+     "drawing": "tw_death_2__death_3_2"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      54.55,
+      72.73
+     ],
+     "dx": 4.32,
+     "y_ref": 0.0,
+     "drawing": "death_3"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      72.73,
+      77.27
+     ],
+     "dx": 1.27,
+     "y_ref": 0.0,
+     "drawing": "tw_death_3__death_4_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      77.27,
+      81.82
+     ],
+     "dx": 1.34,
+     "y_ref": 0.0,
+     "drawing": "tw_death_3__death_4_2"
+    },
+    {
+     "ticks": 12,
+     "phase": "recovery",
+     "vx": [
+      81.82,
+      20.45
+     ],
+     "dx": 4.86,
+     "y_ref": 0.0,
+     "drawing": "death_4"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      20.45,
+      10.23
+     ],
+     "dx": 0.21,
+     "y_ref": 0.0,
+     "drawing": "tw_death_4__death_5_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "recovery",
+     "vx": [
+      10.23,
+      0.0
+     ],
+     "dx": 0.04,
+     "y_ref": 0.0,
+     "drawing": "tw_death_4__death_5_2"
+    },
+    {
+     "ticks": 70,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "death_5"
+    }
+   ],
+   "ticks": 137,
+   "loop": false,
+   "next": null,
+   "note": "Death, holding the last frame",
+   "hold_last": true,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     163,
+     30
+    ],
+    "pivot": [
+     88,
+     26
+    ],
+    "frame_ticks": [
+     2,
+     9,
+     2,
+     2,
+     5,
+     2,
+     2,
+     11,
+     2,
+     2,
+     8,
+     2,
+     2,
+     12,
+     2,
+     2,
+     70
+    ],
+    "ticks": 137,
+    "tail_frames": 0,
+    "back": "vfx/vfx_elias_death_back.png"
+   },
+   "cancel_from": null
+  },
+  "interact_enter": {
+   "sheet": "sprites/char_elias_interact_enter.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__interact_0_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_idle__interact_0_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "interact_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_0__interact_1_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "startup",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_0__interact_1_2"
+    }
+   ],
+   "ticks": 10,
+   "loop": false,
+   "next": "interact",
+   "note": "Raise the bracer",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0
+  },
+  "interact": {
+   "sheet": "sprites/char_elias_interact.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 16,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "interact_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_1__interact_2_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_1__interact_2_2"
+    },
+    {
+     "ticks": 16,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "interact_2"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_2__interact_1_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_2__interact_1_2"
+    }
+   ],
+   "ticks": 40,
+   "loop": true,
+   "next": null,
+   "note": "Terminal reading loop",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 0
+  },
+  "interact_exit": {
+   "sheet": "sprites/char_elias_interact_exit.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_1__interact_0_1"
+    },
+    {
+     "ticks": 2,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_1__interact_0_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "interact_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_0__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_interact_0__idle_2"
+    }
+   ],
+   "ticks": 10,
+   "loop": false,
+   "next": "idle",
+   "note": "Lower the bracer",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": 4
+  },
+  "pinned": {
+   "sheet": "sprites/char_elias_pinned.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pinned_0"
+    },
+    {
+     "ticks": 12,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pinned_1"
+    }
+   ],
+   "ticks": 24,
+   "loop": true,
+   "next": null,
+   "note": "Pinned by a pouncing patrol hound (loop). Press K to transition to pin_break",
+   "hold_last": false,
+   "events": [],
+   "cancel_from": null
+  },
+  "pin_break": {
+   "sheet": "sprites/char_elias_pin_break.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 6,
+     "phase": "active",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "pinned_2"
+    },
+    {
+     "ticks": 5,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_1__heavy_land_2_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_1__heavy_land_2_2"
+    },
+    {
+     "ticks": 5,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_2__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_2__idle_2"
+    }
+   ],
+   "ticks": 20,
+   "loop": false,
+   "next": "idle",
+   "note": "Push the pinning enemy away with the bracer, then get up",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "hit",
+     "tick": 0,
+     "ticks": 6,
+     "point": [
+      60.8,
+      -7.0
+     ]
+    }
+   ],
+   "vfx": {
+    "frame_size": [
+     47,
+     82
+    ],
+    "pivot": [
+     -62,
+     59
+    ],
+    "frame_ticks": [
+     6,
+     5,
+     1,
+     1,
+     5,
+     1,
+     1
+    ],
+    "ticks": 20,
+    "tail_frames": 0,
+    "front": "vfx/vfx_elias_pin_break_front.png"
+   },
+   "cancel_from": 13
+  },
+  "deflect": {
+   "sheet": "sprites/char_elias_deflect.png",
+   "frame_size": [
+    228,
+    139
+   ],
+   "frames": [
+    {
+     "drawing": "deflect_d1",
+     "ticks": 2,
+     "dx": -2.0,
+     "vx": [
+      -120.0,
+      -120.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_dm1",
+     "ticks": 2,
+     "dx": -2.0,
+     "vx": [
+      -120.0,
+      -120.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_dm1b",
+     "ticks": 2,
+     "dx": -2.0,
+     "vx": [
+      -120.0,
+      -120.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_d2",
+     "ticks": 3,
+     "dx": -2.6,
+     "vx": [
+      -104.0,
+      -104.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_d3",
+     "ticks": 3,
+     "dx": -1.7999999999999998,
+     "vx": [
+      -72.0,
+      -72.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_dm2",
+     "ticks": 2,
+     "dx": -0.6,
+     "vx": [
+      -36.0,
+      -36.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_dm2b",
+     "ticks": 2,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_d4",
+     "ticks": 3,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    },
+    {
+     "drawing": "deflect_d5",
+     "ticks": 7,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "recovery",
+     "y_ref": 0
+    }
+   ],
+   "ticks": 26,
+   "loop": false,
+   "next": "idle_armed",
+   "note": "Recoil when a slash hits the Bulwark shield: five new poses, no health loss or white flash",
+   "hold_last": false,
+   "events": [],
+   "pivot": [
+    114,
+    137
+   ],
+   "cancel_from": 16,
+   "retime": "CODEX_TASK_deflect-integration-2026-11-04.md"
+  },
+  "knockdown": {
+   "sheet": "sprites/char_elias_knockdown.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      0.0,
+      -327.27
+     ],
+     "dx": -4.09,
+     "y_ref": 0.0,
+     "drawing": "hurt_0"
+    },
+    {
+     "ticks": 8,
+     "phase": "active",
+     "vx": [
+      -409.09,
+      -81.82
+     ],
+     "dx": -15.0,
+     "y_ref": 0.0,
+     "drawing": "death_0"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -81.82,
+      -71.59
+     ],
+     "dx": -0.6,
+     "y_ref": 0.0,
+     "drawing": "tw_death_0__death_1_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -71.59,
+      -61.36
+     ],
+     "dx": -0.51,
+     "y_ref": 0.0,
+     "drawing": "tw_death_0__death_1_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      -61.36,
+      -20.45
+     ],
+     "dx": -1.19,
+     "y_ref": 0.0,
+     "drawing": "death_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -20.45,
+      -10.23
+     ],
+     "dx": -0.09,
+     "y_ref": 0.0,
+     "drawing": "tw_death_1__death_2_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      -10.23,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_death_1__death_2_2"
+    },
+    {
+     "ticks": 14,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "death_2"
+    },
+    {
+     "ticks": 6,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_1__heavy_land_2_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_1__heavy_land_2_2"
+    },
+    {
+     "ticks": 6,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "heavy_land_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_2__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_heavy_land_2__idle_2"
+    }
+   ],
+   "ticks": 48,
+   "loop": false,
+   "next": "idle",
+   "note": "Thrown back by the Bulwark shield bash: white flash, recoil, drop to knees, stand up. Invulnerable throughout",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    },
+    {
+     "type": "iframes",
+     "tick": 0,
+     "ticks": 48
+    }
+   ],
+   "cancel_from": 40
+  },
+  "shot_hit": {
+   "sheet": "sprites/char_elias_shot_hit.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      -600.0,
+      -545.45
+     ],
+     "dx": -9.32,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_0"
+    },
+    {
+     "ticks": 4,
+     "phase": "active",
+     "vx": [
+      -545.45,
+      -399.55
+     ],
+     "dx": -15.14,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_0"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      -399.55,
+      0.0
+     ],
+     "dx": -11.65,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_1"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shot_hit_2"
+    }
+   ],
+   "ticks": 22,
+   "loop": false,
+   "next": "idle",
+   "note": "Gun hound projectile hit (ground): white flash, upper body bends back, stagger, regain balance. Knockback comes from root motion",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "cancel_from": 16
+  },
+  "shot_hit_air": {
+   "sheet": "sprites/char_elias_shot_hit_air.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      -519.55,
+      -490.91
+     ],
+     "dx": -8.3,
+     "y_ref": 107.7,
+     "drawing": "shot_hit_air_0"
+    },
+    {
+     "ticks": 4,
+     "phase": "active",
+     "vx": [
+      -490.91,
+      -409.09
+     ],
+     "dx": -14.66,
+     "y_ref": 111.8,
+     "drawing": "shot_hit_air_0"
+    },
+    {
+     "ticks": 8,
+     "phase": "recovery",
+     "vx": [
+      -409.09,
+      -272.73
+     ],
+     "dx": -22.16,
+     "y_ref": 113.2,
+     "drawing": "shot_hit_air_1"
+    },
+    {
+     "ticks": 6,
+     "phase": "recovery",
+     "vx": [
+      -272.73,
+      -204.55
+     ],
+     "dx": -11.65,
+     "y_ref": 110.5,
+     "drawing": "shot_hit_air_2"
+    }
+   ],
+   "ticks": 20,
+   "loop": false,
+   "next": "jump_fall",
+   "note": "Gun hound projectile hit (air): white flash, lean back, straighten. Physics supplies the knockback",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "cancel_from": 14
+  },
+  "shocked": {
+   "sheet": "sprites/char_elias_shocked.png",
+   "frame_size": [
+    228,
+    135
+   ],
+   "frames": [
+    {
+     "ticks": 2,
+     "phase": "active",
+     "vx": [
+      -600.0,
+      -466.36
+     ],
+     "dx": -8.33,
+     "y_ref": 0.0,
+     "drawing": "shocked_0"
+    },
+    {
+     "ticks": 4,
+     "phase": "active",
+     "vx": [
+      -466.36,
+      -200.45
+     ],
+     "dx": -10.01,
+     "y_ref": 0.0,
+     "drawing": "shocked_0"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_1"
+    },
+    {
+     "ticks": 3,
+     "phase": "hold",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "shocked_2"
+    },
+    {
+     "ticks": 4,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "hurt_2"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_2__idle_1"
+    },
+    {
+     "ticks": 1,
+     "phase": "recovery",
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "dx": 0.0,
+     "y_ref": 0.0,
+     "drawing": "tw_hurt_2__idle_2"
+    }
+   ],
+   "ticks": 42,
+   "loop": false,
+   "next": "idle",
+   "note": "Arc hound discharge or arc-field paralysis: white flash, jolt, rigid trembling, release. Controls are locked until cancel_from",
+   "hold_last": false,
+   "events": [
+    {
+     "type": "flash_white",
+     "tick": 0,
+     "ticks": 2
+    }
+   ],
+   "cancel_from": 36
+  },
+  "jump_fall_long": {
+   "sheet": "sprites/char_elias_jump_fall_long.png",
+   "frame_size": [
+    200,
+    175
+   ],
+   "ticks": 6,
+   "loop": false,
+   "next": null,
+   "note": "Long fall (more than 1.5 body heights below the apex)",
+   "hold_last": true,
+   "events": [],
+   "frames": [
+    {
+     "drawing": "move_ja1",
+     "ticks": 6,
+     "dx": 0.0,
+     "vx": [
+      0.0,
+      0.0
+     ],
+     "phase": "move",
+     "pose_lift_px": 12.0,
+     "baked_shift_y_px": -12,
+     "y_ref": 103.6
+    }
+   ],
+   "cancel_from": 0,
+   "retime": "CODEX_TASK_move-integration2-2026-11-05.md",
+   "pivot": [
+    100,
+    158
+   ]
+  }
+ },
+ "projectiles": {
+  "pulse_bolt": {
+   "sheet": "vfx/vfx_elias_pulse_bolt.png",
+   "frame_size": [
+    44,
+    11
+   ],
+   "pivot": [
+    35,
+    4
+   ],
+   "speed": 1636.36,
+   "lifetime_ticks": 30,
+   "note": "same unit as vx (canvas px/s = speed / 2); spawned by the pulse clip fire event"
+  }
+ },
+ "retime": "design/quick-specs/elias-motion-feel-tweak-2026-10-14.md",
+ "vfx": {
+  "shot_impact": {
+   "strip": "vfx/vfx_elias_shot_impact.png",
+   "light": "unshaded",
+   "frame_size": [
+    60,
+    46
+   ],
+   "pivot": [
+    16,
+    24
+   ],
+   "frame_ticks": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "loop": false,
+   "note": "where a Gun shell hits Elias; sprays toward +x (back at the shooter), flip only; pivot = contact"
+  },
+  "shot_impact_smoke": {
+   "strip": "vfx/vfx_elias_shot_impact_smoke.png",
+   "light": "lit",
+   "frame_size": [
+    60,
+    46
+   ],
+   "pivot": [
+    16,
+    24
+   ],
+   "frame_ticks": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "loop": false,
+   "note": "smoke under shot_impact, same timing and pivot"
+  },
+  "double_jump_cloud": {
+   "strip": "vfx/vfx_elias_double_jump_air.png",
+   "frame_size": [
+    120,
+    60
+   ],
+   "pivot": [
+    60,
+    8
+   ],
+   "frame_ticks": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "loop": false
+  }
+ }
+}

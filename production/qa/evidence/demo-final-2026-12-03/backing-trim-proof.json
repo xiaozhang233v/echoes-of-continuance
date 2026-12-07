@@ -1,0 +1,35 @@
+{
+  "backings": 2,
+  "views": [
+    {
+      "camera_x": 13700.0,
+      "changed_pixels": 0,
+      "era": 0
+    },
+    {
+      "camera_x": 14402.0,
+      "changed_pixels": 0,
+      "era": 0
+    },
+    {
+      "camera_x": 15104.0,
+      "changed_pixels": 0,
+      "era": 0
+    },
+    {
+      "camera_x": 13700.0,
+      "changed_pixels": 0,
+      "era": 1
+    },
+    {
+      "camera_x": 14402.0,
+      "changed_pixels": 0,
+      "era": 1
+    },
+    {
+      "camera_x": 15104.0,
+      "changed_pixels": 0,
+      "era": 1
+    }
+  ]
+}

@@ -1,0 +1,2126 @@
+{
+  "date": "2026-09-28",
+  "status": "all_candidates_deleted_and_verified",
+  "workspace": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main",
+  "count": 295,
+  "bytes": 182667382.0,
+  "files": [
+    {
+      "path": "art/animation/2026-09-25/contact_sheet_1.jpg",
+      "bytes": 137583,
+      "sha256": "EF5EBBD4E9E38FC1BCB1F5B397AB1F861FF50E6243EE833CF02CD0AF5CDAFFF2",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/contact_sheet_2.jpg",
+      "bytes": 133943,
+      "sha256": "AB5BD829DE8628A326DA8A408D7344BEE6B7DF243D1503AA187590DF4AD0CF63",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/contact_sheet_3.jpg",
+      "bytes": 135499,
+      "sha256": "8482257B1D4AC03BF599179A42D28235A38A5F4FE8CEDDB56FFD0A3A112B175A",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/contact_sheet_4.jpg",
+      "bytes": 139461,
+      "sha256": "D635AB57118414E4D27543A045A23D9BD1AB4F96A068EA62C5389A54183F44CA",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_idle_front.png",
+      "bytes": 768993,
+      "sha256": "82159670CAEB960BF024EB450E943D7B78482AD1D71897FA25F1FBF56112D95A",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_idle_side.png",
+      "bytes": 735265,
+      "sha256": "D69BA1264EC486CA180AF73200017DE9FCB352177E7417541B4F5CDA902B137F",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_idle_threequarter.png",
+      "bytes": 1156861,
+      "sha256": "4B0FA48B8E12D0FB8FE39E5A01D013E1C01B211E2525F277231F1A8B8D3BFB0A",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_kneel_front.png",
+      "bytes": 738014,
+      "sha256": "2DC13731A358D386AFE3FDE20345402C0CB0D4FAF75F1B49B0E1213ACAF6100D",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_kneel_side.png",
+      "bytes": 746390,
+      "sha256": "DC2F2BB6B3AEC9B0C3D9A204857A5B751CBD89F13E5D5382B32E812E6D1C6288",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_kneel_threequarter.png",
+      "bytes": 1162947,
+      "sha256": "E026595AB3882C9AEF2D666C5E6CD865EC9CC8CE984558F01B8C19A2AAA688DF",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_raised_front.png",
+      "bytes": 771587,
+      "sha256": "788308087F13882EC857CDEF406CD0351B80370B406BA71107F582D56876FDB1",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_raised_side.png",
+      "bytes": 740258,
+      "sha256": "FE4A0DB6F7604A258253AD2DFC95C0DF5641E24F58BF90DC9FEC808A2B78B7C5",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/rig_raised_threequarter.png",
+      "bytes": 1095852,
+      "sha256": "AD25423F4FB2DD3B508977D4BB513F25C7A5DFD27DB7278BB96C14B55A21BBDF",
+      "reason": "Rejected original rig diagnostic/contact sheet",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A02_Idle_Unarmed.png",
+      "bytes": 413135,
+      "sha256": "C2526273139F7B9234366573A285CBBCE4474A838EA33CE8C0238170BEB31387",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A03_Idle_Armed.png",
+      "bytes": 415846,
+      "sha256": "16FEC92E06FFAD4A1A90ED471880781A9823CECFA0BA7B8A00A72379ED00BF8E",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A04_PickupWeapon_f42_side.png",
+      "bytes": 955854,
+      "sha256": "5A86AAB1A69BC32116093929254C29EB7BFB0A9B035048592C2D6E76A629E3C7",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A04_PickupWeapon_f49_side.png",
+      "bytes": 956327,
+      "sha256": "824688AF959A77FA055FB73F9EE7D21557D88F05E7D55415121E0ACDECA03EE3",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A04_PickupWeapon_f69_side.png",
+      "bytes": 997382,
+      "sha256": "C076D6928740D3D232EEFAD452237BB7F85CCB9E1E732FEAEDDD7457D2D00861",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A04_PickupWeapon.png",
+      "bytes": 392240,
+      "sha256": "9C04CAA9F6AF4B97225D2D0B8F5BFB58857CA1D759C4575CA60E432816A2F469",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A05_CombatReady.png",
+      "bytes": 412837,
+      "sha256": "52F828E73401FBDB48038ACA6BE86E48CFB5AFCF5188512F5388051425CBE4AC",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A06_TurnAround.png",
+      "bytes": 419687,
+      "sha256": "BCE53205E45D7DE05F599DF8AB91C70E5AA6AA0BB69C3E476FDFB1888D12E61B",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A07_WalkStart.png",
+      "bytes": 415150,
+      "sha256": "36D69D882E47403C917D11763EDD62A6E16CC505754381B13E42226E4AD33C10",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A08_Walk_Loop.png",
+      "bytes": 417252,
+      "sha256": "AF785892EE4CB3F00237AEE4065F1B139671F134215EEABD7AEE4CC09981DF34",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A09_WalkStop.png",
+      "bytes": 414274,
+      "sha256": "F3D71FC6DA666AD857CB02EE0EFB754AD83A5C375CC4B6D7008E577EB70AB666",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A10_RunStart.png",
+      "bytes": 418508,
+      "sha256": "6E861501BA460EAC91DF5E2F95934D75CC92586D8CE122CE124896229D780989",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A11_Run_Loop_f12_side.png",
+      "bytes": 1006078,
+      "sha256": "5D59F9D8AF57E98A53422A14F22741C3C0E0950EFF4AE36C77D3ABCE7C3CAC4B",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A11_Run_Loop_f6_side.png",
+      "bytes": 994143,
+      "sha256": "4BE08E9433EA663BE410E69F5593220EE1CF514C7565A2C58B817D1D7798441D",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A11_Run_Loop.png",
+      "bytes": 413307,
+      "sha256": "BF7D02E29072EB3BFF3C78FA59A46D661B3226A928BC17D33F2825CA6DDDE0F8",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A12_RunStop.png",
+      "bytes": 409331,
+      "sha256": "DD2909ADA83B9A6F3043624130F3DD00C8C36C69775B1E3B4BEC928DFA220C66",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A13_SingleKneeDown_f28_side.png",
+      "bytes": 997592,
+      "sha256": "F9FA67C0C6B1ED0A69762D55B42F792D5FEA3AF48C77393B82AB6C542C83DD5E",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A13_SingleKneeDown.png",
+      "bytes": 406951,
+      "sha256": "859960125EBFAA7A7B7FB62BBC7AAABCF073A49FB575C306B026A8AE3233A803",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A14_KneeWalk_Loop.png",
+      "bytes": 406463,
+      "sha256": "22EF98C5C33D65B93FC9726756C8FB81693B7B4E6EC478898831BAB978C25378",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A15_SingleKneeUp.png",
+      "bytes": 406951,
+      "sha256": "8F24802B00C3D732E84CC4325604E458BCCF6A9601AF30896D3C2152277EE03C",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A16_Dodge.png",
+      "bytes": 411684,
+      "sha256": "C6256C15B91097E9D53624FD726605076B6F476CF8641061AC769BA8EBC570EB",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A17_JumpStart.png",
+      "bytes": 407296,
+      "sha256": "0DB764BF31696CDA5A4F888E8CE9741687C99B219846D631DCA27F468A05AD0A",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A18_JumpAir.png",
+      "bytes": 405916,
+      "sha256": "3E80631EF38BA017C121F9559478C799E95A761013F3506F5EA6E50FC75C2C40",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A19_JumpLand.png",
+      "bytes": 407812,
+      "sha256": "1D2A1479D286676E8834AF8A3DD2BA6A1410F36183452B1BC5D46C94E3D03C87",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A20_DropThrough.png",
+      "bytes": 413707,
+      "sha256": "FE3C63535A799A24DF95E64E4C57EF0E2A626EB88FD88C90A613275127514D0B",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A21_HardLand.png",
+      "bytes": 404905,
+      "sha256": "6329B1AAAF475BF010280D90D1CE5D2F0E7A39FF4B8F936A179A56B1A16B6B24",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A22_Combo1_Thrust_f7_side.png",
+      "bytes": 1011735,
+      "sha256": "C50B453EA1E4A186A1C7A2C66E2B9DB807E1E0C634E4DFE8F27D5AA81CEA708D",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A22_Combo1_Thrust.png",
+      "bytes": 408954,
+      "sha256": "C037846B94E1072DF9424C59ECB9019C4994A4990AB99F568047750DC77936FB",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A23_Combo2_Sweep.png",
+      "bytes": 408069,
+      "sha256": "FD90947495575B2DB0FB59614485CA543A3D1BEEA9FC6614E9FBBF469D90D2F9",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A24_Combo3_Slam_f13_side.png",
+      "bytes": 1015200,
+      "sha256": "EE8A083D9FA6FFE2E27B727B3C3C9F119E3B6B74939FF005856528011848E549",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A24_Combo3_Slam_f6_side.png",
+      "bytes": 1020095,
+      "sha256": "CDBC51BA02AA9E032301347B0BF918155C5AAB50C5C66F5D1C286B88DF98FCD4",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A24_Combo3_Slam.png",
+      "bytes": 405574,
+      "sha256": "D4E16A7A51E4D65A62D242A85FF23C7DFF46E4F742B6B433CAE4E837D969832B",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A25_ComboRecover.png",
+      "bytes": 408986,
+      "sha256": "15194BB6B884B88D74BFBDF33ABA7F233EBF410597E0BC4792CE4D9BBFE55257",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A26_ChargedArmorBreak.png",
+      "bytes": 406156,
+      "sha256": "0FA446626697D0A6AB0DBF0C7A4124E55E7156CCDEE0A6FF0D6F0D912782046A",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A27_DefensivePush.png",
+      "bytes": 412038,
+      "sha256": "EF685F18BC9693F46E213DD87EF25A2540A2DC9F10D0BA34863F7B399CA85FC4",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A28_PulseFire.png",
+      "bytes": 410841,
+      "sha256": "7FC60E6B385DF807E495A03C9696C3B3F329CDDE14D05D16F99A15CA09BC8CC6",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A29_HitLight.png",
+      "bytes": 417249,
+      "sha256": "EF3EF7FAEC84DBF5BD9528C0B99AAE51C8D8E03BF630222EB8AB558358892FB7",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A30_HitKnockdown.png",
+      "bytes": 392246,
+      "sha256": "A20C6C606616E6A605E985245547C8F7F12BE71D7EF071F678C65C2CE31A4EFA",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A31_GetUp.png",
+      "bytes": 406951,
+      "sha256": "4CD9E5B05335F79D58B68C187438B56C7D1395AE6F675635E5DF1C4D035FB59A",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A32_Death_f52_side.png",
+      "bytes": 948358,
+      "sha256": "17924CBA444E30F3B828EA54FC850AB4443B8E528D580989DE85EF87A0C29642",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A32_Death.png",
+      "bytes": 392246,
+      "sha256": "53CC6C47ED813B7D34DAA98AE72B24687EA4365809D7E9EC3C94DC19E78E1136",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A33_AnchorActivate.png",
+      "bytes": 417291,
+      "sha256": "5BB81BF4D49CE0E925CA8FE73EEEACF9F3F4BE72D80D6A65AC055E21BED49E99",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A34_LayerSwitchSuccess.png",
+      "bytes": 415874,
+      "sha256": "DF20F6F01800CD66E9AA0F64B7B8D5BA09149B75362187A785085941C3875FCA",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A35_LayerSwitchDenied.png",
+      "bytes": 416115,
+      "sha256": "1126D54F8AE7C6EEE31FBF9C3AD2C335F63FF5E5D884C53BF0E33B622D4FDABC",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A36_TerminalUse.png",
+      "bytes": 415324,
+      "sha256": "A426791E67AFE54C34796F625E62076A121F08CE4937D825DCFACD41127C18AB",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A37_EvidenceInspect.png",
+      "bytes": 415752,
+      "sha256": "BDD3A3E81856AE0437F95955697A9F9E1767B53983DD707B0AB3D6D89AA05E80",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A38_PickupSmallItem.png",
+      "bytes": 397102,
+      "sha256": "833B28A98AD8EC9CEFBFF4D2C4EA903DECBA5F361DD6AE7E57297FE486F148B4",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A39_InterlockDisconnect_f52_side.png",
+      "bytes": 1017504,
+      "sha256": "C2DBA09D7C1B8D208F22B136CFCE1534F854AAE0E0CF97E398F3FF8C4B0ECD83",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A39_InterlockDisconnect_f78_side.png",
+      "bytes": 1002623,
+      "sha256": "4D4957FF5F0F2F7A5D709B540FF4F5B23E31A9A01702ED42891031C9DC4F6076",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A39_InterlockDisconnect.png",
+      "bytes": 408158,
+      "sha256": "6F4C70879C49C336831759F765271A0D2F418F76AA9B10E3235C746E72E512C3",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A40_InterlockRestore.png",
+      "bytes": 407832,
+      "sha256": "09DA1768A1F182D2C5F3101D12E058EEB6278E5CF038E51F6AC37CD70CFF2630",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2026-09-25/previews/A41_HeavyDoorPush.png",
+      "bytes": 411544,
+      "sha256": "CB4AD731540A404FB4B4904ECBF9F11B123E2961ECCD00A0522765EEE6F65CAD",
+      "reason": "Rejected original animation preview, superseded by V3 summary",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/2d_pose_reference_v1/02_combo_draft.png",
+      "bytes": 2144239,
+      "sha256": "F6EE2F7596AF448B22D15ADC2806FB0EDB1EF0D534F3BC50A9835629E816CE4B",
+      "reason": "Explicitly discarded draft; 02_combo_review.png retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_old_idle_L_front.png",
+      "bytes": 1411441,
+      "sha256": "5AF37FA1F9BCE0507F5570F384DC81A1D5383A326D3BC5385470C7E44296E03E",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_old_idle_L_side.png",
+      "bytes": 1417837,
+      "sha256": "78ACC39FBD0A3F748A03A1B5D2369E9A37CDC1A0D1DD96E848595E684409B3F3",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_old_idle_R_front.png",
+      "bytes": 1414738,
+      "sha256": "3E26F52BE1C9468829BBF37BC99B492022F43C9E2F2CE50834F09507ABA06B87",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_old_idle_R_side.png",
+      "bytes": 1408844,
+      "sha256": "C960908E8DAC691B7C571B4FB562C4C0D72CA5B5E7BBDA63739B190940D1BEA2",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_rest_L_front.png",
+      "bytes": 1418565,
+      "sha256": "58DCC658F79FA5331EA558ED6C02C72DDCA78B5D1E339DAC8E970F960D60B48E",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_rest_L_side.png",
+      "bytes": 1358480,
+      "sha256": "4F6F3DEAB4D0C3FC79215DACB289CD0EC8C784403343C033DC692953D9A911BE",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_rest_R_front.png",
+      "bytes": 1404726,
+      "sha256": "BF9FC04222C35079E715646E8C41C81BC00C85CDED25E712AE4710DD7810C9D6",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/diagnose_rest_R_side.png",
+      "bytes": 1342297,
+      "sha256": "92F55D7709EEC22930EBFD8974509B421BB76F2C24B1961802299C445FA86A5A",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/key_pickup_contact.png",
+      "bytes": 806239,
+      "sha256": "67A52BB7A5E8EFA2B741BE41511C0FCFC65322469DCF06F082EDB7D1D028BCE4",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/key_pickup_side.png",
+      "bytes": 929182,
+      "sha256": "01B969E9A60EFD5577B99C337469D83910CBA6928B73B81584453433C7D8E6E9",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/key_run_flight.png",
+      "bytes": 848253,
+      "sha256": "33802F8B6288355F428FF21E0F68667368A5C80638D81116B60E1BD8BE640F46",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/key_slam.png",
+      "bytes": 848447,
+      "sha256": "41C14050B253C5ACA904A82F4CCCD78C2BFE3BF96EA0154E5A543269CF55FDE6",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/key_sweep.png",
+      "bytes": 844942,
+      "sha256": "13EBC8C01CDC433B4D4BBBEBD4CFE4E75B66574327E556BE97D347D81EC9509D",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/key_thrust.png",
+      "bytes": 849326,
+      "sha256": "2B9E4964D9F4E931D1CF87B5D04752FE1D0C32166DF5E72E6D2A533671C71EF8",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/key_walk_contact.png",
+      "bytes": 839895,
+      "sha256": "2E25AE06AEED00BDCEF0B68EA3B15CC071583C3C686B43424B36923EE6C85163",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/kneel_calibration_side.png",
+      "bytes": 861909,
+      "sha256": "1806B93C20C9DCF0A6C7ABB7332823AC0D551EE57D4B9974D269EC6E49E34505",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/kneel_calibration_threequarter.png",
+      "bytes": 861025,
+      "sha256": "7A71267F8370BCFD2E59541CD57D0DDBB10B8F5A78F44316C1711CA6C208BD19",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/left_repaired_close.png",
+      "bytes": 1059301,
+      "sha256": "08A5949C942DA7D46D1E881535695490A2689966816B6AC5EB0CA7D9FB5FC854",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/left_shell_only.png",
+      "bytes": 845515,
+      "sha256": "27C48A01040CDD4EBD2A769AB26FC3D11F79E108D3A723735BD0AECD306145CA",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/left_without_shell.png",
+      "bytes": 1167409,
+      "sha256": "F73F5D0A33971D7C466C4D4A8DBE2F9A82575B79E5436CA7FB0ED1E0FF35135C",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_idle_L_close.png",
+      "bytes": 1447754,
+      "sha256": "32E397519D2DC542595289040C402D3567204A1EAA4186CC2D241136572B4EBD",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_idle_R_close.png",
+      "bytes": 1401348,
+      "sha256": "C81DD62BBCB1E96D9ED26447973B8C818D7DD3F09EC91E677DEB57B8BF6BA451",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_idle_side.png",
+      "bytes": 1110883,
+      "sha256": "9030A0F4D912ED57E011F84FAB7F9FF589D2B4993BEB88BC38B81E07F3AD9D4B",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_idle_threequarter.png",
+      "bytes": 1138411,
+      "sha256": "6DDDA43E3D36C3474D4E7FB742811019D1288A7A7C2C0B6AF081C6E09E8744A7",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_raised_side.png",
+      "bytes": 1111180,
+      "sha256": "C6DB934B51791E4B6DDCFA4FE4F6299E5D2DF283D3F49AF9A755FFC125117C22",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_raised_threequarter.png",
+      "bytes": 1153192,
+      "sha256": "C76152967863A18E0DDC2C4C8403D420699E84A28B7987F72A973B4FE8441B75",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_ready_side.png",
+      "bytes": 1141284,
+      "sha256": "9A08F2A4B25D47D67683E3F7E02A7CD226A5D5A9E66AC6CF3B5EFF624FEADE9F",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v2/v2_ready_threequarter.png",
+      "bytes": 1142876,
+      "sha256": "6242A79565C427EF42BA9C0A5765F8DACF44752650ED7046C0B4E463ACBFF41C",
+      "reason": "Superseded V2 diagnostic render; editable project and diagnostics retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/fallen.png",
+      "bytes": 510630,
+      "sha256": "57D0BC404E027468120656124CCD1D082AD78F59D1388DFDA69FA6D2764853DA",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/getup_middle.png",
+      "bytes": 532103,
+      "sha256": "E21497916272A7E43C7C17E47AB7ACA44323BCD670CCF7EC34649D1C874312FF",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/guard_option_0.png",
+      "bytes": 458985,
+      "sha256": "F9306F0E5C295C5DCBAE80571147A8C044EBD1F8B0957600FAAFE7ABB6AB06B4",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/guard_option_1.png",
+      "bytes": 457940,
+      "sha256": "AA58B8DB99A65323D17411EDA56D188CA3CE2645141C8F9BD926707888466E02",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/guard_option_2.png",
+      "bytes": 460767,
+      "sha256": "75C3381F8D4C199A42C381F69080BD06C6301D68366FCB3F98C4531E5E22ED88",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/highguard_side.png",
+      "bytes": 551394,
+      "sha256": "9DBAAC948A84FA94930C2B7873BE0CCE0A84F32B8B5DF0252482F9AC1A5FE9C4",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/highguard.png",
+      "bytes": 543634,
+      "sha256": "76B621EDB96C51EE37DEDAF4239AE91AEDEA3318EA7305C39BA13F86742191A6",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/idle_side.png",
+      "bytes": 998150,
+      "sha256": "4EA483C5F2B4639B64772A2D9B5FACEDE56E94293D7B58EE338827785888D371",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/idle_threequarter.png",
+      "bytes": 1029509,
+      "sha256": "40345FCE5567C0BB3593DB2A12D76EC39919FD4715076A7E882B298240E7755F",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/kneel_side.png",
+      "bytes": 1005408,
+      "sha256": "09899BA2ABE570F5C5D31D502ADD220DE55953F4F290918B0F404CDF06EEBF9F",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/kneel_threequarter.png",
+      "bytes": 1025590,
+      "sha256": "694E9CE05382595999C74EBA1530B3918F21FE275EC79ACEFA1C78B503F4FDAF",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/left_arm_restored.png",
+      "bytes": 1315000,
+      "sha256": "67F223C171204D9E2E2C61EEA98AA16ABA312FDB48DB0094E7533E1274D14EC9",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pickup_contact.png",
+      "bytes": 518405,
+      "sha256": "9EE3D84100DD34B67EBB6225110DAA87F4AE289DFB80EC3B34B9EE64F264F1D9",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pickup_corrected.png",
+      "bytes": 519206,
+      "sha256": "D68E0F4D1B188EE6444539F1BB4E8FC68C14221458F8CD6855B0B075F68B45A6",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pickup_side.png",
+      "bytes": 979718,
+      "sha256": "E6D03A50F4E88CFDA091625040A1A5A339F8A99322DC1C3EFD3E69F129918398",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/pickup_threequarter.png",
+      "bytes": 980208,
+      "sha256": "5310262BA11FE9B902EAF9991C7D96FA18EAD6C9580989D175248EFFF1E20FDF",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/raised_side.png",
+      "bytes": 1017658,
+      "sha256": "D02CAFE4E5D0BE2F14A722B2090EA939045CC85E780EDA91B234334864F4018D",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/ready_side.png",
+      "bytes": 1019401,
+      "sha256": "E08E8E23BF3E2E9BF44BD194A6C32B0C4034919C676502DA507AB8C83D4332EE",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/run_side.png",
+      "bytes": 1012670,
+      "sha256": "52C81E4F78CAD55A042500A010FFE656DAC8118D13D4032EB5121C9769B7D436",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/small_contact.png",
+      "bytes": 513190,
+      "sha256": "E9DF649B08F652264BDF33242F925B2B1997227DD55AA6AE8B5678BD3AFDD2C3",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/small_corrected.png",
+      "bytes": 528859,
+      "sha256": "3F821329A0B9112D46ABCD882F54270DF127AC5A340D656EC582822F61811673",
+      "reason": "V3 intermediate diagnostic image; current GIF and contact sheet summaries retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0000.png",
+      "bytes": 348888,
+      "sha256": "9D6158444B178043C8F3FA3965EE350492E935E48E40E9E57743CF786D1D037B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0001.png",
+      "bytes": 347940,
+      "sha256": "0F7E7CF01CF08E685EF9B1D3EBDF77D671EB854AC51B573507E963AB882C6874",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0002.png",
+      "bytes": 347605,
+      "sha256": "6149387942347D8326890D2E0DFBD9F23FEB1707E662843BC014A71759C27AD0",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0003.png",
+      "bytes": 348184,
+      "sha256": "1313EF9BFFD0C61DFF7802DE4B63F6A8CB1E67D8BD6018B666B21B3C80CC0EC6",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0004.png",
+      "bytes": 348184,
+      "sha256": "C33BE4EFE94FD64F8C86949975EF9B04DF3244C5A7A6644A92407C0FF4F2A4FC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0005.png",
+      "bytes": 346232,
+      "sha256": "1067BB22CED8A3871FE917EE58144AD79A89347C8004E6081FAF462884758FE8",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0006.png",
+      "bytes": 347512,
+      "sha256": "49D490829AE95F069D4119F94753070358D481EFEEF84D4C99765D3B8A740CEE",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0007.png",
+      "bytes": 347834,
+      "sha256": "46BDE5F94175EA7F8ECA520A5288AEB097CD9CB4CD958092A571784ABED6EA5F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0008.png",
+      "bytes": 347834,
+      "sha256": "B9BB2C9F01B464859DB52157E631422878F979FD5CFFF1EC5CF0E0DA3A4E4269",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0009.png",
+      "bytes": 347834,
+      "sha256": "D2745D41E3DC4C8E0EEEF3C9A19EC6883FC4DA09B2C4B24919485015F72F6AE9",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0010.png",
+      "bytes": 348169,
+      "sha256": "D14F3CF4BC9089DB1A0AC0BEE626B87EB3B1A78643DC6B9C3F0E6A8B6CDF863F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0011.png",
+      "bytes": 345371,
+      "sha256": "05D0D750C72279C2E78E070DCFB0032D3C8B2A7FEB991AF80ABA3F51B89A4C71",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0012.png",
+      "bytes": 345390,
+      "sha256": "4C1FDCB60EFB85978C9B1C6CE3A4E3407962B9629D747D431646951E599890B0",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0013.png",
+      "bytes": 345390,
+      "sha256": "507F52BD47F9511CC7E92E69816B06AAE7D1D510630C722631BA2863D4A976F0",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0014.png",
+      "bytes": 345781,
+      "sha256": "E6A4F969D7E9B1FC9646CD8457F3A78ABA0ACE9BD01E97C75435EEDD54B3C49E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0015.png",
+      "bytes": 346883,
+      "sha256": "EE783DFF6006591E1A18C383016593EED07A69C1EA3183CE536183B478684218",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0016.png",
+      "bytes": 349333,
+      "sha256": "276698A2E6193AB89DED468D4DAA4F71F77C0F111FCEA41C2B7FF9C3DD227AE8",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0017.png",
+      "bytes": 349333,
+      "sha256": "2AD1191290E2A5FA9A66A8516DB10687B38EAC7A3FE3F30C2356B1095721F3DD",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0018.png",
+      "bytes": 349310,
+      "sha256": "57E4C107F4732F18D7F4097BCD555F389B229EC5EF0928A46952F58C01C16129",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0019.png",
+      "bytes": 348646,
+      "sha256": "D1FD3BC12926C35F9731D27E6279D2AEDC58C660326F3A5B5077476EACCF194F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0020.png",
+      "bytes": 348358,
+      "sha256": "DED31B5C7C0C892BD1DA0F9009C11972739C3F0D98F6A28753449D219A5B55E6",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0021.png",
+      "bytes": 348659,
+      "sha256": "05A96283EAED6C73C37A746FF7BAF32551BC86AE205EE70AD043049D5F9D41CD",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0022.png",
+      "bytes": 349136,
+      "sha256": "3DD1C9E71C9F1FBA35134280EA9094123C22C74081E242BD39090D123FDBE9C3",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0023.png",
+      "bytes": 348946,
+      "sha256": "0ECC321A22996C95C85430186C73CEB451FFA1CB842D6A48EF5562A747C62589",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0024.png",
+      "bytes": 348946,
+      "sha256": "284FB0437F13EC6CADDFA0C0C2D2DFE86A8D4AEF5731CCA5515E4D8DE0C064B0",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0025.png",
+      "bytes": 348946,
+      "sha256": "FA936BAB53EC8B688A56633A611C837F7FA8906DABA7B0F572F50DC69FD8F401",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0026.png",
+      "bytes": 348946,
+      "sha256": "338E993E75846820A909FCD6CE3E8395475A8F7A8206BB7C94C2FBDFB909DC7C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0027.png",
+      "bytes": 348946,
+      "sha256": "3D03523D81B721736E0EFD941488CEAA45FAAD104F47778FBC1D8BD04955D611",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0028.png",
+      "bytes": 348946,
+      "sha256": "9434FF7AA262E558D098079D0D40F877EECF7D872E4CE7D4ECBE608157073DC4",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0029.png",
+      "bytes": 348946,
+      "sha256": "3A64EB804DCABF2D00D67FE12171BDC9307684C7855982CF46F4064A3D3FA93F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0030.png",
+      "bytes": 348319,
+      "sha256": "86678FDEF2B93C8E29725C63A2078D6AA101CA1558214F9A0FE777164C3B48FF",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0031.png",
+      "bytes": 346282,
+      "sha256": "01F6FAE818C2E7A1B18307776D85496496D9EB73169AF1E51BAE66A50901D60E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0032.png",
+      "bytes": 346789,
+      "sha256": "5B798F9618DA1A0084AF831DD50100EF26D8D16178EBB373670CB22E62D6510E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0033.png",
+      "bytes": 346218,
+      "sha256": "38F18CDA13C053C08238A6AA431C2380E6EA6F54FB83ABFD6C015EEBBBF8CDFF",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0034.png",
+      "bytes": 346218,
+      "sha256": "C8FF8724680B87E24F60973A6826DC96796EDC1187191117DBAEE5CB9DA84EE5",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0035.png",
+      "bytes": 341895,
+      "sha256": "117A8C6CD23101B824C24C40975FD7CE9137D3685FBF3DB0CC565E273862434A",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/combo/0036.png",
+      "bytes": 340163,
+      "sha256": "4C69504B1E8B20A944A3E69B5F358AC830A50F59354E9B76382E826BABA2AFC6",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0000.png",
+      "bytes": 348888,
+      "sha256": "6EAD00207B2E5B85616CCE4C0FAFE25F9920034199EB7C465FD21B1ED5719E7B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0001.png",
+      "bytes": 345434,
+      "sha256": "C4BA91BA96965AC9E55D07055A75B9C11754E5A3CA274F972FD7CD6594D068E9",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0002.png",
+      "bytes": 346175,
+      "sha256": "52109F69B1429BC80C20B7CB3FB9A28EAFE738EEE1D5930BBB6ED213A0DA53D4",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0003.png",
+      "bytes": 344011,
+      "sha256": "1689AFFD12692407FD0A74C9B5D50CD004A7D689EAFF1169AD4E9EE2B8C86178",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0004.png",
+      "bytes": 342393,
+      "sha256": "CF446B294EAEA37BC95257D131E308D05A93872FEDAA300012B7DF00CD458051",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0005.png",
+      "bytes": 344720,
+      "sha256": "6653F9DFA780F2F22F94D2610CC64F21DE3E0EA6DCFFCEEC76D1331F76806350",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0006.png",
+      "bytes": 343820,
+      "sha256": "807134F1A0FB937ADE2C5178C3CBF4E676E9F49F9149AB3082231D6B67556CA7",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0007.png",
+      "bytes": 347490,
+      "sha256": "A36657770ABB95C234D1A1F994F9C6F81F18D9391B0FC7F8BCC66AAC12F4A794",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0008.png",
+      "bytes": 348140,
+      "sha256": "C875E2DC98370B29414F2FEB8115E32CFAA06513F007C6CA7A61405EFDC457B9",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/dodge/0009.png",
+      "bytes": 348888,
+      "sha256": "61F24812D03025B80A8C32F70DB5A81CD4F23BA314D3D5A82B1FFB0FD5199CC8",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0000.png",
+      "bytes": 333936,
+      "sha256": "10F9720A02240E549D16D5B0C4C4274F3829AF846C0E4A36B23B8EE562BAD3A9",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0001.png",
+      "bytes": 334632,
+      "sha256": "15BF5BBA88E8F406BDE9B8D5407EEBFDA6614FF92CBFBCCB6241EF8B3D3945B9",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0002.png",
+      "bytes": 337642,
+      "sha256": "E0159E9AADA4C4F379303F4210072F4056B1F3EB1C81B388EBFBE9E4BAE580A7",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0003.png",
+      "bytes": 340189,
+      "sha256": "40152261D244AECFFD59433DBAD7ADE2A1F48FBE986E84D835D4621B9A96050C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0004.png",
+      "bytes": 341798,
+      "sha256": "DBCED40CBB6DF418AABAD552CECD8997A1BD3E0A69891830957F7FBB23F7B6F8",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0005.png",
+      "bytes": 342158,
+      "sha256": "4BA311FFDC265B186D0746047A02B42940BC38033D10B801241E9CDAC20B7731",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0006.png",
+      "bytes": 342039,
+      "sha256": "AF10D59AB797CC1EF138620475562B23FF0042BB9452347E830B369D71427C67",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0007.png",
+      "bytes": 343323,
+      "sha256": "7E2904B46F749DEBCE62FFE356AB47A7639633F86AFC9B545981A359F44D99E3",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0008.png",
+      "bytes": 345952,
+      "sha256": "C7529B76799D9B9FED580358E2E4140A3555330D77E25B007F79EE20FFA2A34F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0009.png",
+      "bytes": 346192,
+      "sha256": "0E79EE10641A40E4A4D9D90B831E1DAEF9C01CF57D128AD8CC2C2E7AB33BD074",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0010.png",
+      "bytes": 346289,
+      "sha256": "7E67496F6AAD4B16CEB2E446B4CAFD56E859E7B467E872BEB718D57A9B445793",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0011.png",
+      "bytes": 344494,
+      "sha256": "8353B823B32CADB73EA06B3F7EB45AD5144D9EF76B30EB878BD234BC5E3369ED",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0012.png",
+      "bytes": 345839,
+      "sha256": "503BE4F73B8D5B80C5E7D087B5E78F5813EA051BE7C219224737663AD48F1A3C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0013.png",
+      "bytes": 346312,
+      "sha256": "A8DB9E9FF41B77D25AC77809292AED459522A4348CF454319B85A115BD790974",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0014.png",
+      "bytes": 346312,
+      "sha256": "C53311BA04390BDF31D5ABE83D6E64AB22A9195B2259E1D499540FC8EC383C31",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0015.png",
+      "bytes": 346312,
+      "sha256": "A85AE8B51B966676B69A96774DE92448A5D280EA2C1CFF8A176DF4EA5C7BFA1B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0016.png",
+      "bytes": 346312,
+      "sha256": "8B7822E03D58A002809D6F21B21156BAF03DD3657BA9B5EB6D91554462BD621C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0017.png",
+      "bytes": 346312,
+      "sha256": "03B87A6A33CAB0BF0A3CAF0CCDB6E43C3B13FF09428B4F013C8781FC5EC4F118",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0018.png",
+      "bytes": 346397,
+      "sha256": "2C01869AA7B54698EEBBDFD8141E47E3CF39D413AB8DF1B5F37E4A5D89A69E79",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0019.png",
+      "bytes": 345731,
+      "sha256": "676705CD5A9AA297622BFF555546BF9A46A61476EE50E590A5D2705F072B36DD",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0020.png",
+      "bytes": 347268,
+      "sha256": "3D75DD9094BAFE2B62F3D96BC83B3B48D1B5AE0CD4F4D1883DAA21A1850FE600",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0021.png",
+      "bytes": 348616,
+      "sha256": "BF69723EF37D0AAFD06F0CA3B7700B6E9384ACE015F9FB1F4B9B0ECB733C87B4",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0022.png",
+      "bytes": 348642,
+      "sha256": "B356C00C9D0B0340EFD51245561A11BE48A16C63E1743E4327B44837073E36A6",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/getup/0023.png",
+      "bytes": 347457,
+      "sha256": "7ABDC2360DBE84CE7F8E6A8CA4D80E725CACB6526789632045E799E6CF467D66",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0000.png",
+      "bytes": 346312,
+      "sha256": "91CEA5BB1FD0B05F01CF31C9C7A90124C6062DB989B6DF9516128F3F5DBADF37",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0001.png",
+      "bytes": 346090,
+      "sha256": "7E39E028F9724938D65A442FA955436F3F16678B8C9B86305D0BA87739ADE442",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0002.png",
+      "bytes": 345025,
+      "sha256": "6D0A04DEE6B206BD79356822AD542D96667955677E33BF6544FFFE70244FCE2E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0003.png",
+      "bytes": 345215,
+      "sha256": "8DE5D3B20E21893CC6FE2EF96F29AE392C4EDD3625B2B8860043FD39B7B88E7D",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0004.png",
+      "bytes": 344131,
+      "sha256": "CF878476459DB877C7234766A74A3BC737C459BB4848C5CC77AE2F428A301D8E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0005.png",
+      "bytes": 343508,
+      "sha256": "377A431ACB58D7C562CA89BE0BCAD3AC652EF22776A367DBC15E7C125558FB56",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0006.png",
+      "bytes": 343654,
+      "sha256": "47FDE04A688431E546C2DDDD0C02AB008B20CEF6CF3352DCE4CCB0A9951C3764",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0007.png",
+      "bytes": 340175,
+      "sha256": "6D4E72726D8938E103C6FC54FF20528B8EC3B000C0D470B972EE3A8DE4AD936E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0008.png",
+      "bytes": 337069,
+      "sha256": "0FF8AB59CB59C86EFB6ACD8EF78FD37831E76E1A81E08E404BC3247F2F20F81D",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0009.png",
+      "bytes": 339420,
+      "sha256": "79F864E1CE32B7FBAE175E739EA168C5E8E54BB19D0B3C483C8CB6867530F7AC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0010.png",
+      "bytes": 339846,
+      "sha256": "843BD405AC82485E9E5D1E910E29CF2949C5367E36F77EC900BD9F3A55939C7D",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0011.png",
+      "bytes": 338543,
+      "sha256": "34F560786CCCC9B9AEF0BD4D04C8CA20FAED0D4BE8303F26E258A11BE25ADC30",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0012.png",
+      "bytes": 339950,
+      "sha256": "29B496D4B3BEC73411D28A1DF061489514BCF9F39B530A07444A6BC2AC62DC17",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0013.png",
+      "bytes": 340275,
+      "sha256": "E237CAD8AB1F09C0D2CE145A55A82FE1A78F788CB72461413A23F280EF37C1AE",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0014.png",
+      "bytes": 338235,
+      "sha256": "5C47C1D3F00ECE24A17ADA9A565D9F58D6937D9DEB70688641FA853E0E20E3C6",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0015.png",
+      "bytes": 338847,
+      "sha256": "132AB51463F9EEBEC57C06A797938FDCA30CB3E4D29F9CD015BFFF6992D1AD06",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0016.png",
+      "bytes": 339443,
+      "sha256": "57679545FD935AAC3B02B69C62CABCA9409899A5D60B152DD27C206C5487E4E3",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0017.png",
+      "bytes": 339537,
+      "sha256": "754565575EDB729E102B483733D284A97DF7D05A65364B7AB05C10AA73C30A76",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0018.png",
+      "bytes": 341443,
+      "sha256": "8AE5BD3E3B7BBD67479844D9BC7C2FC7A3492793118A9F60C5286633101A5AFC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0019.png",
+      "bytes": 342816,
+      "sha256": "36682793156054E4A6462E0FD0D433D2C14EACE8CCFE69D40A60FECCC15CA762",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0020.png",
+      "bytes": 344889,
+      "sha256": "6963B5C07C5D684D1B4DD61D0FD1A46D09AC328E363C52C0F6A0A852A1424CD5",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/kneewalk/0021.png",
+      "bytes": 346165,
+      "sha256": "0B3994487A48F6CBC085EE714E8CAB8D66F0B4DC2593E2F672AE6446FDDA75E6",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0000.png",
+      "bytes": 339946,
+      "sha256": "A310A11BD6115EE27194234DC9095A0861E18D55721D24665C0CAF474B5C2BDC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0001.png",
+      "bytes": 340471,
+      "sha256": "C2588185CAA6E2209DE8BF70C4F5219C60E4D0B58197E0823FAC67E03368812C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0002.png",
+      "bytes": 341388,
+      "sha256": "506E83D2D44254FEB196263D2CA53C056388B063AE24FA81BEB589CD296AC72D",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0003.png",
+      "bytes": 343083,
+      "sha256": "C086446066E21BAC6EBDA97D8A2AD608D492F0F735FF6B5DC4A38949A9776771",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0004.png",
+      "bytes": 345036,
+      "sha256": "F4C27599B3C9A76152901E476213400087EB683669D2428B98329E694F125041",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0005.png",
+      "bytes": 345804,
+      "sha256": "C42E857D01EEDE04F6DEFE4A01E3CB56BE23FB10A051E3127F6F45765266088F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0006.png",
+      "bytes": 346394,
+      "sha256": "B0047C7DCB0CFC65905E5E1F5E00C4143781242AC0AA0A5682503B6EC4473485",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0007.png",
+      "bytes": 345041,
+      "sha256": "E9B1972E904052B835FB4AF525BBE8BB09F014FE66DA6756674FE02556FCE1BB",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0008.png",
+      "bytes": 344497,
+      "sha256": "E05AF8251FB748149CBCDD58D08D9A6C358A13D2F3E8D9F6947550B93B32C40E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0009.png",
+      "bytes": 343627,
+      "sha256": "869C5DB50210E259489BBCAFD9F9D659CEA6BB20CE0B3EBD005FCF84B7C92121",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0010.png",
+      "bytes": 343895,
+      "sha256": "8783DCFBD4728D04EB45E36781496168190AEF6A46E19DBB51716EC53A3EDE2B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0011.png",
+      "bytes": 344995,
+      "sha256": "6BA1720F1C5D5AF8EBDFBAB8E682196E41A2C0EA9354B16D10BE8AA7DE0108D0",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0012.png",
+      "bytes": 345143,
+      "sha256": "C9E8F481797D001A2BDB63688BAFEB8B315D165F0265937124ECFA9AA60BCB64",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0013.png",
+      "bytes": 344202,
+      "sha256": "CC06159693F7249693E5B4F4E4537A51D88FC5BC9504ADBF3D746C5678AE21A8",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0014.png",
+      "bytes": 343052,
+      "sha256": "8605C1FED0B917E79E968AC45C8C24DDDF47E229A95050C5389A5C859C488C0E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0015.png",
+      "bytes": 342112,
+      "sha256": "9469C172BDC9508A31CC908FA0A67262AB71DD97AD49BB6FB384CBCD645AE923",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0016.png",
+      "bytes": 340564,
+      "sha256": "F4A892FCE8C33CF685B74E06C2907EDA3712071F37D5FC3B253ECD761E26DAE7",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0017.png",
+      "bytes": 337813,
+      "sha256": "456D73794814B9AE84449FBA5DB1CCE24108A8FDF265596DCAA8F5042F6506AD",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0018.png",
+      "bytes": 334372,
+      "sha256": "C49C4195DCE7909EB23D65FD11700340FE51B3F2DA0596E0CBAB57A65D7EB8CA",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0019.png",
+      "bytes": 333401,
+      "sha256": "E8FF7AC9DABA3627064AB2C3F689421EDF69AC02C5617A87754D7C110A2387B3",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0020.png",
+      "bytes": 332727,
+      "sha256": "C0797A203E4E10A3752365EFA7F62A9C52EFC9FEEE9A762CA0450E006D74E4ED",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0021.png",
+      "bytes": 332957,
+      "sha256": "62D606AB179E29E4C21E552C73830B344FBA58C01E43EBBD2B843E09E252F185",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0022.png",
+      "bytes": 332861,
+      "sha256": "D601E66EF422ED15D36838F265E49EDE2C408CE3BFE7FFF087270D91C0A1D5D6",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0023.png",
+      "bytes": 332726,
+      "sha256": "FB9A0FDF5AFE39E41367B184876408B453EBA9597E30337C7BA24FFBC99DE2CC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0024.png",
+      "bytes": 333130,
+      "sha256": "5B095D20B58FF9EB099BB17C3FB9EEED68B26EFE5EF29E3AB27C15EC79CE2AD5",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0025.png",
+      "bytes": 332691,
+      "sha256": "FEC317CD254C579FF238E939C2E216BF9A5EDDF7E73198BBE36477AFE5076F38",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0026.png",
+      "bytes": 332611,
+      "sha256": "703B0E640DCF495BD92A4BFBF12C5A735C4744C06BF7F3158EB81BE5B16665A3",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0027.png",
+      "bytes": 333196,
+      "sha256": "DCFB58AA6F8013F4BF2C5C70D7D51C1B68E4581389D94A7510D0E94A6AAB6CC1",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0028.png",
+      "bytes": 336386,
+      "sha256": "96603A5642749860F17B7B5CD840D1FA9B115D99C893E2A2938305BD9919394A",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0029.png",
+      "bytes": 339943,
+      "sha256": "12B77963A8C9C8F9218A5DD2BD89C50BBB694B68FEBD702CFF5E7D01E2269C52",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0030.png",
+      "bytes": 341822,
+      "sha256": "71223E42133C63BCBD93B0C54400A7610D9D30556EACFF111B3EE97EE650C030",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0031.png",
+      "bytes": 343733,
+      "sha256": "0056835FA3E2F4AFB567947E4A1F5779BBC40027EABF56E9E22A2FC6AF47FB26",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0032.png",
+      "bytes": 342778,
+      "sha256": "FDDB6886D45CC2D4AFCBC2CBCD4FB0ED019CA0F90CA868ABD280D56C4AF9375C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0033.png",
+      "bytes": 342810,
+      "sha256": "FADA4BB379157C29EFF66050C119CD04F6187A45E404918CDA473A4BC74BCCFC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0034.png",
+      "bytes": 342069,
+      "sha256": "1C396B77482A7CEE3D36085AAF1DECD4FDBF75AFC24DB8F0BBC8696FD6C92D4B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0035.png",
+      "bytes": 341960,
+      "sha256": "3E7CF08B40D51D0218E78F625A88D3DA97AAB6D2B4625E5510F406E08485F1BB",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0036.png",
+      "bytes": 341834,
+      "sha256": "1520771AF83C561D1F805BBAF9D84EB9665A7FEB535AEDD544645AB84688D7C0",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0037.png",
+      "bytes": 341306,
+      "sha256": "08D3301862F224C7650D5347CD2B7B32E9FF7D243460ACBFB08049EDC3E2AA0D",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0038.png",
+      "bytes": 342418,
+      "sha256": "F099D7019A71CCA91EDA82EFB49BF84D6813A4A10E337463E24AB29744F82751",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0039.png",
+      "bytes": 343259,
+      "sha256": "535C26823CD1DB61C4EE6EA913F8E8E926FD80B37AD0585EAC20CE64341BC781",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0040.png",
+      "bytes": 345188,
+      "sha256": "D9FA3DE857F7794760204DF3A13C85DAAE2D0D27B1D24EC7DBFE1B18C76AF44E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0041.png",
+      "bytes": 344477,
+      "sha256": "321BA01F30D388C27149D74868B6742F64F347A6376916FAA1C063A51010604A",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0042.png",
+      "bytes": 345211,
+      "sha256": "7F59B09A7BB786919117AE9AF7CA342EB43E1E2E8B78DF1EF0D609666439DA53",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0043.png",
+      "bytes": 343808,
+      "sha256": "A6C8C14827D53ADCF818757FB7E0492CFF79F70DA3582C04DDC9D0B70A588D16",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0044.png",
+      "bytes": 343486,
+      "sha256": "7A13E4C6EC058FF2A762F4B772F7A9515E7CC36FC4ACBEF1038E672A56E8CEFB",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0045.png",
+      "bytes": 341910,
+      "sha256": "32BD6664B1E7291C231AE3E4A384DA442B2C168585C4D1E332B50BF8AC999A1D",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0046.png",
+      "bytes": 341331,
+      "sha256": "379C4A2B82C67D16ADB3AC15C623789F14A309F3C354AFAA708F9EA5C7AC9852",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0047.png",
+      "bytes": 340486,
+      "sha256": "B43D35FA06BF0B4C0036FC8129075F160FEEC64B3081FEF61064A5A77107B141",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/pickup/0048.png",
+      "bytes": 340163,
+      "sha256": "6CEA63EC44544E9D78B2A9D135017947D8562E3AC0053CE6A691E38B06CFC30E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0000.png",
+      "bytes": 348564,
+      "sha256": "8C5FFF6C29EDB90F2B68194E09947CE02121E009D85386087C7CC453E40937AB",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0001.png",
+      "bytes": 346477,
+      "sha256": "F928ABA639F445E5C7A56EED0D43E7EA2D42F813C6B06E5F7EC160EAE25CDA4B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0002.png",
+      "bytes": 343835,
+      "sha256": "57DCB326C8F8AF358A81DD833D857F8B3B77DF745522218395B516711BA0D1A9",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0003.png",
+      "bytes": 346398,
+      "sha256": "B2153BBAA9360CACC196D20D263E0839C360F6B56526FD5A3C57359BDF65F745",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0004.png",
+      "bytes": 347614,
+      "sha256": "1076CCD24CA8C5D4C263E1C30BD0E4C58C3F75BBE10CA7568AC2DA00B4AB524A",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0005.png",
+      "bytes": 348598,
+      "sha256": "7EE5D7A2F7AD93958F3297656591BE74E50E12F93E61D98E6679D3DA88E54ED0",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0006.png",
+      "bytes": 347306,
+      "sha256": "EA38E29AA220BDF736B8575B01570732809B082EC1E262B326F0F8727748280C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0007.png",
+      "bytes": 343526,
+      "sha256": "6A9290D190896DF44D0EF890A4B37699E3D201C92FD58DD3D74C9C7B62EC8E8F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0008.png",
+      "bytes": 342510,
+      "sha256": "704B41D9B9F1A62810B2710C4DBFFE451434E1E62D8E25F6512575D3547C6AF4",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0009.png",
+      "bytes": 346551,
+      "sha256": "1F513D7128B88819E6DAC4A7947F7C4F8A5CAA97F1BFDE8DF2B1A778C0E4664A",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/run/0010.png",
+      "bytes": 347167,
+      "sha256": "A2ECE9856A95836881908A4EA3E2AB2E967FA68B1AC1A39B4B6A2FB434E0F46A",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0000.png",
+      "bytes": 346999,
+      "sha256": "5A2C7CDBD271AC7EDB236C818E65CCF5B2BB1C7D08909AD4E5D86728B4654875",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0001.png",
+      "bytes": 347397,
+      "sha256": "34C19BC1BC247252560E112AFF1E00C40ADD926CBC31C513326A0516640249CC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0002.png",
+      "bytes": 347599,
+      "sha256": "0DF5E925830F90D7E2AC7417DEE818018A52A9A62E9B058EA7103B32C0EED19B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0003.png",
+      "bytes": 346951,
+      "sha256": "3BF46592FA1969EF525231F950C4B8FD2D6308A39AE8A3F358B7CFFF8841F054",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0004.png",
+      "bytes": 343899,
+      "sha256": "08692891B92D9D5D37718F8B2186D2C0D21532D48BA6FF698D1B5110316A409C",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0005.png",
+      "bytes": 341401,
+      "sha256": "683056536BA5FF56868DC5B11AFD4DEF6D727AE1B5F2B322BC49B35725F83B4F",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0006.png",
+      "bytes": 345645,
+      "sha256": "C8EAADA76757B9E86B185A92F1376C365737922EB55EF49BE352A2AE12018CDF",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0007.png",
+      "bytes": 347991,
+      "sha256": "C79AD761936FAC24B65D32D1B1666E8658733B867B7702D478E954503D4B8E41",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0008.png",
+      "bytes": 348788,
+      "sha256": "ABB9205D0BFE8B0ED1A28CC8C90DCA994BDA3C84FA82DF3E55856045A19D75AC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0009.png",
+      "bytes": 347380,
+      "sha256": "030B82662E76401E1DA23A6860D73184A6F702452C7B06C8D2E62D7A884A3D1E",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0010.png",
+      "bytes": 348103,
+      "sha256": "05079BFFAB1D919B193BA41E9B00FD479A3D20E771A16E91E1777E91AEC678F4",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0011.png",
+      "bytes": 346893,
+      "sha256": "EDD11EC7842117C67BE97D2E2BF1AC189C4EDB67CE3F42435C6004C765043981",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0012.png",
+      "bytes": 345962,
+      "sha256": "EB3970EAF124C13D343769245671D84C3D0613F3F5F3C88B169D9D0B6BB696EC",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0013.png",
+      "bytes": 340497,
+      "sha256": "A1A348195AD91F3CE291DF94FB3E1EB0BD0CACC6A8728089F8DF07AD8FEA3E80",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0014.png",
+      "bytes": 339717,
+      "sha256": "F9440D6CA678639D306FE0C20FD28E006EB4FFD24C856AFE3701331DD42B93AD",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0015.png",
+      "bytes": 345020,
+      "sha256": "E01F18E9C41063D0A42D598E3DC861CC26DAC77B6C28B67414CF9863C579619B",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/animation/rig_revision_v3/playblast_frames/walk/0016.png",
+      "bytes": 346683,
+      "sha256": "C3117C3F76F7E67FEA8A5D77DA83A175845DE9676503E4D9B6B202D9164089D2",
+      "reason": "Intermediate rendered frame; GIF, contact sheet and render script retained",
+      "canonical": null
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/geometry_head_analysis.png",
+      "bytes": 648996,
+      "sha256": "3835CD5F09BD0303E78014A15D77181A3D47956AA100D4121906651A6DC4E37C",
+      "reason": "Historical model diagnostics; source geometry, masks and scripts retained",
+      "canonical": null
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/head_working.png",
+      "bytes": 1122503,
+      "sha256": "22D680870B4319054B117B8F6D985B829780B9278363C488B03D419E0157C39E",
+      "reason": "Historical model diagnostics; source geometry, masks and scripts retained",
+      "canonical": null
+    },
+    {
+      "path": "art/character_refinement/2026-09-24/original_texture_inspection.png",
+      "bytes": 22180802,
+      "sha256": "D415F573AD7D0BB3A298699C16929AC4FC3020641FFA8268BE51BC56D3C7ACA5",
+      "reason": "Historical model diagnostics; source geometry, masks and scripts retained",
+      "canonical": null
+    },
+    {
+      "path": "output/meshy/elias-v1/echo/elias_echo_back.png",
+      "bytes": 2064526,
+      "sha256": "C87CABCDE96ED159E9E07E3629F65B2E35C797C6280ECD5C93AE9F81C3A01A2E",
+      "reason": "Exact duplicate; canonical file retained in elias-v2",
+      "canonical": "output/meshy/elias-v2/echo/elias_echo_back.png"
+    },
+    {
+      "path": "output/meshy/elias-v1/echo/elias_echo_front.png",
+      "bytes": 2120279,
+      "sha256": "10EDADDB2DCF4DF7F4A486B80F5CC3358D12A00467039EBE763F8C938E646D4C",
+      "reason": "Exact duplicate; canonical file retained in elias-v2",
+      "canonical": "output/meshy/elias-v2/echo/elias_echo_front.png"
+    },
+    {
+      "path": "output/meshy/elias-v1/echo/elias_echo_left.png",
+      "bytes": 1856108,
+      "sha256": "F331876B90F5A2787B0FC1C021A8E6F9F4BE77D756273FB360914AEE68B01CB4",
+      "reason": "Exact duplicate; canonical file retained in elias-v2",
+      "canonical": "output/meshy/elias-v2/echo/elias_echo_left.png"
+    },
+    {
+      "path": "output/meshy/elias-v1/present/elias_present_back.png",
+      "bytes": 2032850,
+      "sha256": "F78881F606E34FCF47EAEC3E642A38A845A14799F1A6FE80C0EBAA84F44B6CCE",
+      "reason": "Exact duplicate; canonical file retained in elias-v2",
+      "canonical": "output/meshy/elias-v2/present/elias_present_back.png"
+    },
+    {
+      "path": "output/meshy/elias-v1/present/elias_present_front.png",
+      "bytes": 2069611,
+      "sha256": "DF73F0D0F579E961B10AE5C50A24EA3D4A06593C5A54A678CDEBC7C544C7CCBF",
+      "reason": "Exact duplicate; canonical file retained in elias-v2",
+      "canonical": "output/meshy/elias-v2/present/elias_present_front.png"
+    },
+    {
+      "path": "output/meshy/elias-v1/present/elias_present_left.png",
+      "bytes": 1876596,
+      "sha256": "7AE2A89F7AD9A336321FFE2B1B19150B20B3073AA504FCF79F7FF7C6CFB8F7C7",
+      "reason": "Exact duplicate; canonical file retained in elias-v2",
+      "canonical": "output/meshy/elias-v2/present/elias_present_left.png"
+    },
+    {
+      "path": "output/meshy/elias-v1/weapon/arc_cutter.png",
+      "bytes": 1737453,
+      "sha256": "7000088FFC5D74FD11F97926B7D329D963A6D556AFCBAEBB0EB86594CDFB5B5D",
+      "reason": "Exact duplicate; canonical file retained in elias-v2",
+      "canonical": "output/meshy/elias-v2/weapon/arc_cutter.png"
+    }
+  ],
+  "deleted_count": 295,
+  "approval": "User explicitly approved deletion of remaining 288 outdated preview images on 2026-09-28",
+  "preserved_models": [
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_high_white.glb",
+      "hash": "EF571FE4AC1158928152AFFC886CBD7FC4B6F35E82AB066A860E83DA8D72C936"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_texture.glb",
+      "hash": "EF7B611A9699D1F1F7A8C77CC32817E09CE981AFFBFBB2A6CF785DDB2FACAB9E"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_v01.blend",
+      "hash": "C78136DAC12DED3CBEB9A6334C9678F653EAEBD01E8B2384E79AD5ADA39303F1"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_feature_with_bones.glb",
+      "hash": "09EB9D35D567A83803836908F3A9D71C207B1DDF6B606EE525F2CE87137DE1E7"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_main_feature_textured.blend",
+      "hash": "90BAB07923108EC93F30B33654B175C4C62E0997A1155D02AB0036ECEF4CF45D"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_main_feature_textured.glb",
+      "hash": "F4CDF36F8F83EEFC4865AFF72227166D3C00DB255F4991B81ECB690D866644AB"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v2.blend",
+      "hash": "C66D28E8F76DD7861E0559C19826061D10CB7793DAEB4083759FCE9E0CC47763"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v2.blend1",
+      "hash": "56742D7352A2C68741090AD83E405111430DB2EB7A98BEA994E1785C8CA99A64"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v3.blend",
+      "hash": "AC8EE062F6C4BF6F675E66A02C035B024957A374C8554846BEE0445C87555950"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v3.blend1",
+      "hash": "184528C43C084AB90251E0BB6BBAC93E043C53719BB6BE48B3A444A473A18D91"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon.blend",
+      "hash": "21659E559CC2119D36B4DC22EDE63737ADF40BA76E2AE330B4667125738FCD07"
+    },
+    {
+      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon.blend1",
+      "hash": "29DA83660DB1B83FB45D3496E6B9CC504183445E48EE7A3B751E7332445CC2A3"
+    }
+  ]
+}

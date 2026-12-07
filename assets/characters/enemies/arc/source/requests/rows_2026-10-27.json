@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "kind": "sprite-gen-request",
+  "engine": "component-row",
+  "character": {
+    "id": "arc",
+    "description": "Arc Hound: a robot guard dog from a ruined facility, the same size as the patrol hound: olive-gunmetal plates over a charcoal frame, a wedge muzzle with two sharp ear fins, one horizontal amber visor slit and no eyes, one small muted orchid-purple stripe on the neck, a horizontal amber battery strip on the flank, two upright copper Tesla coils on its back (stacked copper windings with grey caps) with insulated cables along the spine, a jagged electric arc between the coil tops in white and amber only, never blue, a cable tail with an amber tip. Only the visor slit, the battery strip, the arc and the tail tip glow, and only in amber or white.",
+    "base_image": "base-source.png"
+  },
+  "states": {
+    "run": {
+      "frames": 6,
+      "fps": 15,
+      "loop": true,
+      "action": "A fast rotary gallop in 6 frames, facing left. Frame 1, gathered: all four legs bunched under the body, back arched up. Frame 2, hind push: the hind legs drive back and straighten, the front legs lift and reach forward. Frame 3, extended flight: the body stretched long and flat, front legs far forward, hind legs far back, no paw on the ground. Frame 4, front landing: the leading front paw lands far forward, the hind legs swing forward under the belly. Frame 5, front support: weight on the front legs sweeping back, hind legs swinging forward past the belly. Frame 6, collection: the hind legs reach forward to land under the belly next to the front legs; the next frame is frame 1 again. The arc between the coil tops keeps crackling."
+    },
+    "actions": {
+      "frames": 6,
+      "fps": 6,
+      "loop": false,
+      "action": "Six separate poses, facing left. Frame 1, charging: legs braced wide and low, back arched up to lift the coils, head down, a thick bright arc crackling between the coil tops. Frame 2, discharge: the whole body locked stiff and arched, head thrown up, the coils blazing white-hot with short white-and-amber arcs running down its legs to the ground. Frame 3, hit recoil: jolted backward to the right, head snapped up, front paws off the ground, amber-white sparks bursting from a dented plate. Frame 4, stagger: back on all four paws, legs splayed and braced, head low. Frame 5, collapse: legs buckling, falling over onto its side. Frame 6, down: lying on its side on the ground, legs limp, the visor slit dark. In frames 5 and 6 the arc is gone and the coils are dim."
+    }
+  },
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "green",
+    "hex": "#00FF00",
+    "rgb": [
+      0,
+      255,
+      0
+    ],
+    "selection": "manual"
+  },
+  "style": "pixel art exactly like the reference: crisp square pixels at the reference's pixel size, a 1-pixel dark outline (#181615), only the reference's colours, no anti-aliasing, no gradients, no motion blur, no speed lines; strict side view facing left in every frame unless the action says otherwise; the same body size in every frame; motion shown by the body, legs, head and tail only",
+  "layout": "taxonomy/v1",
+  "fit": {
+    "align_x": "foot-centroid",
+    "align_y": "bottom"
+  },
+  "chroma": {
+    "mode": "rgb",
+    "unmix_reach": 4,
+    "spill_max_fraction": 0.005
+  }
+}

@@ -1,0 +1,41 @@
+Opening obstacle polish: remove added rectangular borders from two obstacles
+2026-11-25
+
+The user noted that rectangular trim on the cabinet pile and hanging cables looked unnatural. The objects themselves
+should convey volume, without tracing their collision boxes.
+
+Changes
+- Marked the existing R1 cabinet pile and hanging cable colliders with natural_prop_depth.
+  EnvironmentSurface skips generic ObstacleVolume rectangular decorations for these two objects.
+- Added natural_prop_depth.gdshader to shade only inside the existing alpha silhouette of the original textures,
+  adding lit and dark broad faces and slight material variation. The cabinet's right side darkens. Vertical pipes use
+  cylindrical shading and thin cables use subtler directional shading.
+- The original texture alpha casts a silhouette offset down and right. The cabinet has
+  three layers of contact shadows beneath it. No new collision outlines were drawn and no PNG was generated or rewritten.
+- Original pixel silhouettes, damage, openings, cable branches and transparent areas remain.
+
+Scope
+Only environment_surface.gd and r1_ward.gd changed in existing runtime code.
+Obstacle visuals in other rooms, character moves, cabinet size, hanging height, slide clearance and
+existing collision positions are preserved. The R1 geometry snapshot matches the baseline.
+
+Verification
+New R1 checks verify both rectangular decorations are absent, original collision rectangles remain,
+silhouette shadows inherit source transparency and both layers display consistently. Actual inputs check obstruction,
+jump clearance and landing. Existing level checks separately confirm that walking into the cable blocks movement and sliding passes.
+Final results are in final-results.json in the evidence directory of the same name.
+
+Visuals
+The before/after folders retain actual 1280×720 viewports for Present and Memory,
+plus corresponding detail crops. No game image was composited or character pose replaced.
+Original pixel outlines remain part of the object textures. This change removes the previous pass's
+rectangular frames and large side surfaces that did not match the objects.
+
+Log limitations
+Window captures retain the existing user:// shader-cache write diagnostic, which did not affect screenshots.
+First material compilation exposed that TEXTURE cannot be used directly in a custom function.
+The final shader reads the texture directly in fragment, avoiding a custom sampler compatibility issue
+in this engine version. Final window and startup checks had no shader/script errors.
+
+Backups, collision snapshots, scope verification and logs are under evidence with this report.
+This pass made no pause menu/settings changes and no commit or GitHub push.

@@ -1,0 +1,190 @@
+[
+  {
+    "suite": "room_return_visibility_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 1.71,
+    "summary": [
+      "ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0"
+    ]
+  },
+  {
+    "suite": "room_return_input_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 15.12,
+    "summary": [
+      "ROOM RETURN INPUT CHECKS PASSED (302), failures=0"
+    ]
+  },
+  {
+    "suite": "r1_natural_prop_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 1.82,
+    "summary": [
+      "R1 NATURAL PROP CHECKS PASSED (79), failures=0"
+    ]
+  },
+  {
+    "suite": "visual_environment_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 1.6,
+    "summary": [
+      "VISUAL ENVIRONMENT CHECKS PASSED (156), failures=0"
+    ]
+  },
+  {
+    "suite": "camera_pixel_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 0.23,
+    "summary": [
+      "CAMERA PIXEL CHECKS PASSED (4)"
+    ]
+  },
+  {
+    "suite": "motion_feel_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 2.91,
+    "summary": [
+      "MOTION FEEL CHECKS PASSED (575)"
+    ]
+  },
+  {
+    "suite": "vertical_slice_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 29.33,
+    "summary": [
+      "VERTICAL SLICE CHECKS PASSED (74)"
+    ]
+  },
+  {
+    "suite": "slice_route_playthrough",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 11.9,
+    "summary": [
+      "SLICE ROUTE PLAYTHROUGH PASSED (52)"
+    ]
+  },
+  {
+    "suite": "layer_state_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 2.81,
+    "summary": [
+      "LAYER STATE CHECKS PASSED (2836)"
+    ]
+  },
+  {
+    "suite": "puzzle_feedback_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 7.02,
+    "summary": [
+      "PUZZLE FEEDBACK CHECKS PASSED (78)"
+    ]
+  },
+  {
+    "suite": "room_readability_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 5.24,
+    "summary": [
+      "ROOM READABILITY CHECKS PASSED (75)"
+    ]
+  },
+  {
+    "suite": "reachability_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 43.82,
+    "summary": [
+      "REACHABILITY CHECKS PASSED (2818; 561 attempts)"
+    ]
+  },
+  {
+    "suite": "enemy_body_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 11.1,
+    "summary": [
+      "ENEMY BODY CHECKS PASSED (47)"
+    ]
+  },
+  {
+    "suite": "combat_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 6.74,
+    "summary": [
+      "COMBAT CHECKS PASSED (45)"
+    ]
+  },
+  {
+    "suite": "variant_and_feel_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 3.14,
+    "summary": [
+      "VARIANT AND FEEL CHECKS PASSED (55)"
+    ]
+  },
+  {
+    "suite": "background_seam_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timing": "--fixed-fps 60",
+    "seconds": 2.73,
+    "summary": [
+      "BACKGROUND SEAM AUDIT: 0 observations {  }, 9 accepted"
+    ]
+  },
+  {
+    "suite": "moving_bridge_hitstop_checks",
+    "passed": false,
+    "exit_code": 1,
+    "timed_out": false,
+    "timing": "--max-fps 60",
+    "seconds": 3.91,
+    "summary": [
+      "FAIL: impact 20 resumes without a jump",
+      "MOVING BRIDGE HITSTOP CHECKS FAILED 1/415"
+    ]
+  }
+]

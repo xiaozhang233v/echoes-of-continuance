@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "coordinate_space": "target_center_y_art_px: composed canvas y in 120px art units, positive down; ground=158. hip/ankle/polygons: baseline high-resolution canvas pixels.",
+  "max_dy_art_px": 5,
+  "curve": "Per-frame editable samples along actual tick starts. One descent in each of the first two strikes; monotonic rise to t4; descent through c2/c3 to c4; recovery c5/c6.",
+  "annotation_method": "Visually reviewed all 21 composed frames. hip_y_px follows the belt bottom. ankle_y_px is a conservative horizontal boundary above the earliest visible boot cuff, including lifted boots. upper_body_polygons_px protects hanging arms and hands below the belt; intersect polygons with body alpha, never with the composed weapon.",
+  "frames": [
+    {
+      "id": "a1",
+      "target_center_y_art_px": 58.4,
+      "hip_y_px": 575,
+      "ankle_y_px": 790,
+      "upper_body_polygons_px": [
+        [
+          [
+            655,
+            485
+          ],
+          [
+            725,
+            485
+          ],
+          [
+            805,
+            570
+          ],
+          [
+            815,
+            650
+          ],
+          [
+            745,
+            650
+          ],
+          [
+            705,
+            590
+          ],
+          [
+            670,
+            555
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a2",
+      "target_center_y_art_px": 58.5,
+      "hip_y_px": 590,
+      "ankle_y_px": 770,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "a3",
+      "target_center_y_art_px": 61.5,
+      "hip_y_px": 620,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "a4",
+      "target_center_y_art_px": 64.0,
+      "hip_y_px": 650,
+      "ankle_y_px": 790,
+      "upper_body_polygons_px": [
+        [
+          [
+            665,
+            550
+          ],
+          [
+            720,
+            550
+          ],
+          [
+            785,
+            620
+          ],
+          [
+            815,
+            660
+          ],
+          [
+            810,
+            710
+          ],
+          [
+            750,
+            710
+          ],
+          [
+            720,
+            660
+          ],
+          [
+            680,
+            620
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a5",
+      "target_center_y_art_px": 64.4,
+      "hip_y_px": 615,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "a6",
+      "target_center_y_art_px": 64.8,
+      "hip_y_px": 620,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "h1a",
+      "target_center_y_art_px": 65.4,
+      "hip_y_px": 650,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "b2",
+      "target_center_y_art_px": 63.8,
+      "hip_y_px": 620,
+      "ankle_y_px": 735,
+      "upper_body_polygons_px": [
+        [
+          [
+            585,
+            570
+          ],
+          [
+            640,
+            565
+          ],
+          [
+            665,
+            585
+          ],
+          [
+            665,
+            635
+          ],
+          [
+            590,
+            635
+          ]
+        ]
+      ],
+      "note": "Raised rear boot begins high on the diagonal lower leg; keep both boots fixed."
+    },
+    {
+      "id": "b3",
+      "target_center_y_art_px": 64.0,
+      "hip_y_px": 630,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": [
+        [
+          [
+            375,
+            570
+          ],
+          [
+            425,
+            565
+          ],
+          [
+            420,
+            635
+          ],
+          [
+            375,
+            650
+          ],
+          [
+            360,
+            620
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "b4",
+      "target_center_y_art_px": 64.4,
+      "hip_y_px": 650,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "b5",
+      "target_center_y_art_px": 64.6,
+      "hip_y_px": 620,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": [
+        [
+          [
+            465,
+            565
+          ],
+          [
+            505,
+            565
+          ],
+          [
+            500,
+            630
+          ],
+          [
+            465,
+            650
+          ],
+          [
+            445,
+            625
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "b6",
+      "target_center_y_art_px": 64.8,
+      "hip_y_px": 605,
+      "ankle_y_px": 800,
+      "upper_body_polygons_px": [
+        [
+          [
+            660,
+            540
+          ],
+          [
+            700,
+            530
+          ],
+          [
+            795,
+            600
+          ],
+          [
+            815,
+            655
+          ],
+          [
+            775,
+            675
+          ],
+          [
+            735,
+            640
+          ],
+          [
+            680,
+            600
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "h2a",
+      "target_center_y_art_px": 64.0,
+      "hip_y_px": 620,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": [
+        [
+          [
+            625,
+            545
+          ],
+          [
+            665,
+            530
+          ],
+          [
+            745,
+            610
+          ],
+          [
+            775,
+            665
+          ],
+          [
+            765,
+            715
+          ],
+          [
+            720,
+            710
+          ],
+          [
+            680,
+            640
+          ],
+          [
+            635,
+            590
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "t2",
+      "target_center_y_art_px": 62.5,
+      "hip_y_px": 620,
+      "ankle_y_px": 790,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "t3",
+      "target_center_y_art_px": 60.2,
+      "hip_y_px": 610,
+      "ankle_y_px": 765,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "t4",
+      "target_center_y_art_px": 58.2,
+      "hip_y_px": 610,
+      "ankle_y_px": 700,
+      "upper_body_polygons_px": [],
+      "note": "Raised front boot cuff is above the planted rear boot; a conservative y=700 also freezes the raised lower shin."
+    },
+    {
+      "id": "c2",
+      "target_center_y_art_px": 61.0,
+      "hip_y_px": 590,
+      "ankle_y_px": 740,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "c3",
+      "target_center_y_art_px": 68.0,
+      "hip_y_px": 630,
+      "ankle_y_px": 800,
+      "upper_body_polygons_px": []
+    },
+    {
+      "id": "c4",
+      "target_center_y_art_px": 77.0772837713523,
+      "hip_y_px": 670,
+      "ankle_y_px": 800,
+      "upper_body_polygons_px": [
+        [
+          [
+            625,
+            605
+          ],
+          [
+            690,
+            590
+          ],
+          [
+            725,
+            625
+          ],
+          [
+            755,
+            680
+          ],
+          [
+            780,
+            745
+          ],
+          [
+            795,
+            775
+          ],
+          [
+            795,
+            820
+          ],
+          [
+            715,
+            830
+          ],
+          [
+            700,
+            795
+          ],
+          [
+            700,
+            755
+          ],
+          [
+            670,
+            710
+          ],
+          [
+            645,
+            670
+          ]
+        ]
+      ],
+      "note": "Keep dy=0 to retain the original forearm/thigh seam and the deepest third-strike pose."
+    },
+    {
+      "id": "c5",
+      "target_center_y_art_px": 73.65718784643299,
+      "hip_y_px": 680,
+      "ankle_y_px": 805,
+      "upper_body_polygons_px": [
+        [
+          [
+            575,
+            610
+          ],
+          [
+            630,
+            610
+          ],
+          [
+            640,
+            660
+          ],
+          [
+            656,
+            748
+          ],
+          [
+            668,
+            762
+          ],
+          [
+            681,
+            779
+          ],
+          [
+            688,
+            794
+          ],
+          [
+            684,
+            808
+          ],
+          [
+            671,
+            824
+          ],
+          [
+            643,
+            820
+          ],
+          [
+            625,
+            809
+          ],
+          [
+            619,
+            788
+          ],
+          [
+            623,
+            755
+          ],
+          [
+            600,
+            711
+          ],
+          [
+            585,
+            670
+          ]
+        ],
+        [
+          [
+            645,
+            580
+          ],
+          [
+            675,
+            580
+          ],
+          [
+            725,
+            640
+          ],
+          [
+            756,
+            675
+          ],
+          [
+            765,
+            695
+          ],
+          [
+            759,
+            710
+          ],
+          [
+            742,
+            721
+          ],
+          [
+            723,
+            719
+          ],
+          [
+            714,
+            705
+          ],
+          [
+            704,
+            685
+          ],
+          [
+            690,
+            670
+          ],
+          [
+            650,
+            640
+          ]
+        ]
+      ],
+      "note": "Keep dy=0: moving this occluding forearm upward reveals missing thigh pixels. Tighter far-arm polygon excludes white kneepad."
+    },
+    {
+      "id": "c6",
+      "target_center_y_art_px": 63.7,
+      "hip_y_px": 610,
+      "ankle_y_px": 810,
+      "upper_body_polygons_px": [
+        [
+          [
+            480,
+            535
+          ],
+          [
+            535,
+            530
+          ],
+          [
+            550,
+            580
+          ],
+          [
+            560,
+            635
+          ],
+          [
+            580,
+            655
+          ],
+          [
+            585,
+            695
+          ],
+          [
+            565,
+            720
+          ],
+          [
+            520,
+            710
+          ],
+          [
+            510,
+            665
+          ],
+          [
+            510,
+            635
+          ],
+          [
+            490,
+            600
+          ]
+        ],
+        [
+          [
+            605,
+            560
+          ],
+          [
+            630,
+            560
+          ],
+          [
+            660,
+            600
+          ],
+          [
+            690,
+            630
+          ],
+          [
+            700,
+            675
+          ],
+          [
+            660,
+            680
+          ],
+          [
+            640,
+            650
+          ],
+          [
+            610,
+            630
+          ]
+        ]
+      ],
+      "note": "Protect both low forearms. The near fist overlaps the upper thigh and needs visual seam review after moving."
+    }
+  ],
+  "visual_review": "???????????????????????????????????????? t4 ???????????? 1.233????????????c4/c5 ?? dy=0??????????????????????c5 ?????????????????"
+}

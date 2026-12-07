@@ -1,0 +1,77 @@
+Echoes of Continuance — Scene visual upgrade and verification record
+Date: 2026-11-25
+
+Scope
+Completed the agreed foundation, obstacle readability, background architecture, window parallax, physical power cables and
+integration in both layers of R1–R8. Retained the stage-one room-return character visibility fix.
+
+Implementation
+1. FoundationFace / foundation_grain: stable concrete blocks generated from
+   world coordinates. Variations include row height, width, staggered joints, shading, missing corners, cracks and grain. This does not consume
+   the global game RNG or regenerate every frame. Both layers share the structural layout.
+2. ObstacleVolume: adds tops, sides, contact shadows
+   and edges only to suitable existing collision rectangles. Decorative furniture uses lower contrast to keep solid obstacles legible.
+3. EnvironmentSurface: adjusted material contrast, replaced previously baked window interiors,
+   and added recessed window frames and glass reflections. R7 multilevel windows and openings composite the exterior at matching coordinates,
+   avoiding occlusion by floor backboards.
+4. KitBackdrop: added Present/Memory city views and near-building layers with actual transparency.
+   Horizontal camera movement ratios are 0.12 / 0.28 respectively; measured displacement over 240 px of movement was about
+   29 / 67 px. A mirrored two-image-width period and sufficient coverage prevent visible loop edges.
+   The edited Memory asset is 2 px wider than the original. The shader maps both to 1942×809.
+5. PowerLine: retains original power and pulse_finished behavior, adding sheathing, side lighting,
+   wall clips, curved corners and equipment terminals. The cable body stays visible without power. Power still comes from
+   existing R5/R7 mechanism states. No cable colliders were added.
+6. R8: removed the old tower and settlement silhouettes that floated in front of the new scene. The continuous city
+   view and its warm window lights replace them. The ending screen and completion trigger are retained.
+
+Asset sources
+All three new PNGs were generated/edited with OpenAI's built-in image_gen tool, retaining the original pixel
+and alpha output. Assets, complete prompts and ART_CREDITS.txt are in
+game/assets/environment/visual_v2/. No existing character/environment atlases were overwritten.
+Arknights provided references for spatial composition, object thickness and lighting. No screenshots
+from the reference game were copied into the project as textures.
+
+Verification
+Final suite results: evidence/visual-upgrade-2026-11-25/final-results.json.
+Coverage includes the full R1→R8 route, mechanism states in both layers, room readability, movement values, moving-bridge
+hitstop and character room-return regression. New environment checks cover stable seeds, correspondence between obstacles and actual
+collision, exterior parallax, layer registration, transparency, viewport coverage and power cable pulse semantics.
+Background seam audit remained at 0 observations / 9 accepted.
+
+Protected scope
+Static collision rectangle and layer-bit snapshots match exactly before and after.
+Player and enemy implementation, character PNGs/manifest, global level dimensions and R1–R7 room
+scripts are byte-identical. Pre-change SHA-256 inventory and replaced-file backups are under evidence.
+No commit or GitHub push.
+
+Visual and motion evidence
+before/ and final/ contain actual 1280×720 game-window viewports at matching locations and layers:
+19 pairs covering both worlds of all eight rooms, cable power-up and parallax views.
+all-rooms.png is the final visual review overview.
+motion/window-parallax.png and power-cable.png are animated APNG previews
+with 60 / 40 frames and 3 / 2 seconds of encoded playback respectively. Frame-by-frame decoded pixels
+match capture sources. Previews are reduced to 640×360 and sample after every three physics-frame signals
+to show depth in motion, without assessing exact timing or human control feel.
+To show the environment the capture script positions the player, disables enemy AI and invokes the existing controls
+in the correct order for mechanism demos. These capture conditions are not part of normal game behavior.
+
+Short performance samples on the same machine
+r1: mean 36.218 -> 36.500 ms; delta +0.281 ms; p95 38.377 -> 39.655 ms
+r4: mean 35.226 -> 36.317 ms; delta +1.091 ms; p95 38.326 -> 39.436 ms
+r7: mean 36.517 -> 37.166 ms; delta +0.649 ms; p95 38.986 -> 39.786 ms
+
+Hardware: Intel Iris Xe, OpenGL Compatibility, 1280×720. Each location includes
+120 presentation intervals. Data includes driver, window and frame-cap effects for same-environment comparison.
+It does not measure isolated GPU time or establish stable 60 FPS.
+
+Issues and limitations retained during verification
+- As in stage one the window log has a user:// shader-cache write diagnostic. Rendering,
+  screenshots and final scripts completed normally without changing system permissions to address it.
+- One moving-bridge timing assertion failed during concurrent graphics capture and testing. After closing
+  other captures, both the original and new versions passed 20 impacts under the same real-time frame cap.
+  The original check and assertions were left intact. Final acceptance used isolated runs.
+- Numerical checks and image review do not replace personal art preferences, extended human testing or target
+  hardware coverage. Changes to existing gameplay, character moves and expansion of full-game content were outside this pass.
+
+Open production/qa/visual-upgrade-2026-11-25.html to switch layers, compare
+all rooms before and after, and play the window and cable demos.

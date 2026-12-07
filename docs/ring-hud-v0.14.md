@@ -1,11 +1,11 @@
-# 左下角环形冷却与任务框 · v0.14
+# Lower-left cooldown ring and objective box · v0.14
 
-血量和 Q 切层冷却移到左下角。血量继续用五格表示，冷却改为圆环，从顶部顺时针逐渐补满，仍然使用游戏原有的一秒冷却数据。
+Health and the Q layer-switch cooldown moved to the lower left. Health still has five segments. The cooldown ring refills clockwise from the top using the game's existing one-second cooldown.
 
-每次成功切层，圆环在 0.11 秒内轻微扩张到 112%，随后用 0.24 秒收回；伴随一圈很淡的外沿光。被阻挡或冷却中拒绝的切换不会误播成功效果。暂停会冻结动画，读档或恢复检查点会清除旧动画状态。圆环中间的 Q 保持稳定。
+On each successful switch the ring expands slightly to 112% over 0.11 seconds, retracts over 0.24 seconds and shows a faint outer glow. Blocked switches and cooldown refusals do not trigger the success effect. Pausing freezes the animation. Loading or restoring a checkpoint clears old animation state. The Q in the center remains steady.
 
-任务指引放到左上偏中间，左缘 x=236、上缘 y=28（1280×720 基准）。文字从 15 增至 18，改为黄色；局部黑底不透明度 62%，围住文字并留内边距，长文本按上限换行。初次显示的尺寸初始化已核对，不会把任务背景撑到场景中央。
+The objective sits toward the upper left of center, with its left edge at x=236 and top at y=28 at the 1280×720 reference resolution. The text is yellow and increased from 15 to 18. A local black background at 62% opacity wraps the text with padding. Long text wraps at the width limit. Initial sizing was checked to ensure that the background does not extend into the center of the scene when it first appears.
 
-游戏名、章节名、时间层名、底部按键栏等保持隐藏。操作说明仍在暂停菜单，必要的 E 提示和失败反馈按需显示。
+The game title, chapter name, layer name and bottom controls remain hidden. Controls are still in the pause menu. Necessary E prompts and failure feedback appear on demand.
 
-核对包括：现实与记忆场景、受伤与冷却中的界面、暂停与记录面板、成功与失败切层、连续切层、检查点恢复，以及导出程序中的完整通关。实机动画用真实 Q 输入录制了三次切层。
+Checks covered Present and Memory, damage and cooldown UI, pause and record panels, successful and failed layer switches, repeated switching, checkpoint restoration and a full exported-build playthrough. The live animation recording shows three switches using actual Q input.

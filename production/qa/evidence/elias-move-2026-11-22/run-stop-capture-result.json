@@ -1,0 +1,28 @@
+{
+  "command": [
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+    "--windowed",
+    "--resolution",
+    "1280x720",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\game",
+    "--log-file",
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\.scratch\\run-stop-validation\\run-stop-capture.engine.log",
+    "-s",
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\.scratch\\capture_run_stop_retime.gd"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 15.219,
+  "summary": [
+    "CAPTURE_RUN_STOP_RETIME 120 rendered frames; failures=[] -> C:/Users/<user>/Documents/ChatGPT/CAO_Final/game/../.scratch/run-stop-retime-capture"
+  ],
+  "diagnostics": [
+    "ERROR: Failed to read the root certificate store.",
+    "ERROR: Condition \"f.is_null()\" is true.",
+    "WARNING: 1 RID of type \"CanvasItem\" was leaked.",
+    "WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+  ]
+}

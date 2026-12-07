@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "kind": "sprite-gen-request",
+  "engine": "component-row",
+  "character": {
+    "id": "bulwark",
+    "description": "Bulwark Hound: a heavy armoured robot guard dog from a ruined facility, about 1.4 times the patrol hound's height and bulk. A thick front shield plate covering the chest and the front of the neck with diagonal amber-and-black hazard stripes; above it a wedge muzzle, two sharp ear fins and one horizontal amber visor slit, no eyes; a huge rounded shoulder pauldron with one muted orchid-purple stripe; thick armoured legs with heavy feet; olive-gunmetal plates over a charcoal frame with rust; a rear heat-vent box on the hindquarters with glowing amber vent slits, its weak point; a cable tail with an amber tip. Only the visor slit, the vent slits and the tail tip glow, and only in amber.",
+    "base_image": "base-source.png"
+  },
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "green",
+    "hex": "#00FF00",
+    "rgb": [
+      0,
+      255,
+      0
+    ],
+    "selection": "manual"
+  },
+  "states": {
+    "walk": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "action": "A slow, heavy advance in 6 frames, facing left, the shield held square to the front and the head steady behind it. A four-beat walk: in every frame three heavy feet are on the ground and one leg swings forward low, in the order near hind, near front, far hind, far front, so every frame shows a clearly different leg position. The body stays low and level with a slight heavy sway. The visor slit and the vent slits glow amber."
+    },
+    "turn": {
+      "frames": 3,
+      "fps": 4,
+      "loop": false,
+      "action": "Turning around on the spot, slow and heavy, from facing left to facing right, in 3 frames. Frame 1: still facing left, the head and shield swinging back to the right over its shoulder to look behind it, the front legs stepping round, the rear vent box in full view. Frame 2: the body curled into a U, the head and shield now turned to face right while the hindquarters still point left, the vent box glowing at the side. Frame 3: almost fully turned, now facing right in three-quarter view from slightly behind, the hindquarters with the vent box swinging round to the left."
+    },
+    "attack": {
+      "frames": 4,
+      "fps": 6,
+      "loop": false,
+      "action": "Four separate poses of the shield bash, facing left. Frame 1, warning: rearing up a little on braced hind legs, the shield plate lifted and angled forward like a battering ram with the hazard stripes to the front, the head lowered behind the shield, the visor slit blazing bright amber. Frame 2, launch: lunging forward, the hind legs fully extended back pushing off, the body stretched long and low, the shield leading. Frame 3, impact: at full extension, the front feet planted far forward, the shield thrust forward at chest height with the shoulders driven into it, the body low. Frame 4, recover: settling back, the legs braced square, the shield lowered back to its normal place, the head up, the visor slit at normal brightness."
+    },
+    "damage": {
+      "frames": 5,
+      "fps": 6,
+      "loop": false,
+      "action": "Five separate poses, facing left. Frame 1, struck from behind: the hindquarters jolted forward and up, the rear heat-vent box cracked open with amber-white sparks bursting from it, the head flung up. Frame 2, stagger: legs splayed and braced, head low, the vent box hanging open and glowing. Frame 3, collapse: the legs buckling, sagging over onto its side, the visor slit flickering dim. Frame 4, down: lying on its side on the ground, legs limp, the visor slit dark, the vent box blazing bright amber as it overloads. Frame 5, falling: dropping through a hole in the floor, the body tilted nose-down, all four legs scrabbling in the air."
+    }
+  },
+  "style": "pixel art exactly like the reference: crisp square pixels at the reference's pixel size, a 1-pixel dark outline (#181615), only the reference's colours, no anti-aliasing, no gradients, no motion blur, no speed lines; strict side view facing left in every frame unless the action says otherwise; the same body size in every frame; motion shown by the body, legs, head and tail only",
+  "layout": "taxonomy/v1",
+  "fit": {
+    "align_x": "foot-centroid",
+    "align_y": "bottom"
+  },
+  "chroma": {
+    "mode": "rgb",
+    "unmix_reach": 4,
+    "spill_max_fraction": 0.005
+  }
+}

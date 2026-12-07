@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "kind": "sprite-gen-request",
+ "engine": "component-row",
+ "character": {
+  "id": "elias",
+  "description": "Elias Venn: a lean, tired middle-aged engineer about 7.3 heads tall, short messy dark-brown hair with a grey streak, stubble, charcoal industrial work suit, short beige scarf with one tail, off-white shoulder pad and knee pads, brown belt with a back-hip pouch and one diagonal harness strap, dark work boots, fingerless dark gloves, a small cyan chest module and a mechanical bracer with one cyan light strip on the far forearm. His tool-weapon is the Arc Cutter: wrapped grip with an end cap, round metal hub, slotted C-shaped cutting head, one cyan strip, about 2.7 head-heights long, always rigid and the same size, held in his near (right) hand.",
+  "base_image": "base-source.png"
+ },
+ "cell": {
+  "shape": "rect",
+  "width": 1000,
+  "height": 800,
+  "safe_margin_x": 94,
+  "safe_margin_y": 75
+ },
+ "chroma_key": {
+  "name": "magenta",
+  "hex": "#FF00FF",
+  "rgb": [
+   255,
+   0,
+   255
+  ],
+  "selection": "manual"
+ },
+ "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+ "layout": "taxonomy/v1",
+ "fit": {
+  "align_x": "foot-centroid",
+  "align_y": "bottom"
+ },
+ "chroma": {
+  "mode": "rgb",
+  "unmix_reach": 4,
+  "spill_max_fraction": 0.005
+ },
+ "states": {
+  "fall16_body": {
+   "frames": 2,
+   "fps": 12,
+   "loop": false,
+   "action": "Two mid-air falling frames, facing right. Three references are attached. FIRST image, pose only: it fixes where both arms and both hands are, which way each hand points and what overlaps what. Keep all of that exactly: the near arm comes toward the camera with its hand in front, the far arm goes away from the camera and comes out from behind the chest with its hand furthest away, both hands level with each other, frame 2 slightly higher than frame 1. But its hands and sleeves are drawn wrongly and must NOT be copied: the hands are too big with thick separate fingers, and the pale band was put at the wrist. SECOND image, the approved sprite row of this man, and FOURTH image, his design sheet: these are the authority for how he is drawn. Paint the hands and clothing exactly as there. Hands: the same small size as in the second image, each a compact loosely closed fist in his dark fingerless glove with the wrist strap, short bare fingertips barely showing, simple, no spread or dangling fingers. Arms: dark sleeve on the upper arm, the pale rolled sleeve band just ABOVE THE ELBOW and nowhere else, then a bare skin forearm, then the glove. There is no pale ring at the wrist. On the far arm, his left, the forearm wears his grey mechanical bracer with a thin cyan light strip, so what shows past the chest is a short piece of that bracer and then the small gloved fist seen from behind. Because the near arm points at the camera, its forearm is foreshortened: the band above the elbow, a short stretch of bare forearm, and the gloved fist in front, seen from its knuckle side. Everything else, head, scarf, torso, harness, chest light, belt, legs and boots, stays exactly as in the first image, nothing on his back."
+  }
+ }
+}

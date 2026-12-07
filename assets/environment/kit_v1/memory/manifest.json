@@ -1,0 +1,2384 @@
+{
+ "layer": "memory",
+ "canvas": [
+  1280,
+  720
+ ],
+ "texel": "1 art px = 1 canvas px",
+ "elias_px": 120,
+ "pieces": [
+  {
+   "file": "env_outerlab_mem_wall_bay_plain_a.png",
+   "size": [
+    208,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: plain wall bay (matches the pre piece of the same name)",
+   "raw": "memb_wall_bay_plain_a_1",
+   "pitch": 4.235,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_plain_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_plain_b.png",
+   "size": [
+    208,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: plain wall bay (variant)",
+   "raw": "memb_wall_bay_plain_b_1",
+   "pitch": 4.319,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_plain_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_window_a.png",
+   "size": [
+    304,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: wall bay with an intact observation window looking into a lit laboratory",
+   "raw": "memb_wall_bay_window_a_1",
+   "pitch": 3.714,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_window_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_door_a.png",
+   "size": [
+    256,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: wall bay with an intact sliding door and a cyan line on the door control panel",
+   "raw": "memb_wall_bay_door_a_1",
+   "pitch": 3.95,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_door_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_breach_a.png",
+   "size": [
+    272,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: wall bay with an intact window the size of the Present breach, with transparent panes",
+   "raw": "memb_wall_bay_breach_a_1",
+   "pitch": 3.815,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_breach_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_joint_a.png",
+   "size": [
+    38,
+    240
+   ],
+   "kind": "joint",
+   "role": "Memory: seam pilaster",
+   "plane": "background",
+   "anchor": "centred on the joint, bottom on the ground line",
+   "twin_of": "env_outerlab_pre_wall_joint_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_band_a.png",
+   "size": [
+    384,
+    200
+   ],
+   "kind": "band",
+   "role": "Memory: upper wall band with clean high windows, tiles horizontally",
+   "raw": "memb_wall_upper_band_a_1",
+   "pitch": 3.513,
+   "plane": "background",
+   "repeat": "x",
+   "twin_of": "env_outerlab_pre_wall_upper_band_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_band_b.png",
+   "size": [
+    384,
+    200
+   ],
+   "kind": "band",
+   "role": "Memory: upper wall band (variant)",
+   "raw": "memb_wall_upper_band_b_1",
+   "pitch": 3.521,
+   "plane": "background",
+   "repeat": "x",
+   "twin_of": "env_outerlab_pre_wall_upper_band_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_breach_a.png",
+   "size": [
+    400,
+    200
+   ],
+   "kind": "bay",
+   "role": "Memory: a full-sized intact window with transparent panes replaces the large Present breach",
+   "raw": "memb_wall_upper_breach_a_1",
+   "pitch": 3.361,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_upper_breach_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_upper_breach_b.png",
+   "size": [
+    432,
+    200
+   ],
+   "kind": "bay",
+   "role": "Memory: large window (variant)",
+   "raw": "memb_wall_upper_breach_b_1",
+   "pitch": 3.63,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_upper_breach_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_a.png",
+   "size": [
+    60,
+    240
+   ],
+   "kind": "piece",
+   "role": "Memory: structural column in painted concrete with corner guards",
+   "raw": "memb_column_a_1",
+   "pitch": 3.697,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_wall_column_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_upper_a.png",
+   "size": [
+    60,
+    200
+   ],
+   "kind": "derive",
+   "role": "Memory: upper column",
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_wall_column_upper_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_ceiling_slab_a.png",
+   "size": [
+    240,
+    53
+   ],
+   "kind": "strip",
+   "role": "Memory: ceiling with recessed light panels, tiles horizontally",
+   "raw": "memb_ceiling_slab_a_1",
+   "pitch": 4.933,
+   "plane": "playable",
+   "repeat": "x",
+   "collision_bottom_y": 52,
+   "twin_of": "env_outerlab_pre_ceiling_slab_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_broken_a.png",
+   "size": [
+    118,
+    44
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact crossbeam where the Present beam is broken",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_broken_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_beam_a.png",
+   "size": [
+    140,
+    44
+   ],
+   "kind": "sheet",
+   "role": "Memory: steel I-beam",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_beam_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_truss_a.png",
+   "size": [
+    116,
+    46
+   ],
+   "kind": "sheet",
+   "role": "Memory: truss",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_truss_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_duct_a.png",
+   "size": [
+    64,
+    42
+   ],
+   "kind": "sheet",
+   "role": "Memory: air duct",
+   "raw": "memb_girders_a_1",
+   "pitch": 3.748,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_duct_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_slab_a.png",
+   "size": [
+    256,
+    73
+   ],
+   "kind": "strip",
+   "role": "Memory: polished dark floor that tiles horizontally, with the standing surface at y=0, the same height as pre",
+   "raw": "memb_floor_slab_a_1",
+   "pitch": 5.303,
+   "plane": "playable",
+   "repeat": "x",
+   "surface_y": 0,
+   "twin_of": "env_outerlab_pre_floor_slab_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_fill_a.png",
+   "size": [
+    16,
+    16
+   ],
+   "kind": "fill",
+   "role": "Memory: underfloor fill tile",
+   "plane": "playable",
+   "repeat": "xy",
+   "twin_of": "env_outerlab_pre_floor_fill_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pod_open_a.png",
+   "size": [
+    194,
+    131
+   ],
+   "kind": "sheet",
+   "role": "R1 landmark (Memory): clean, working treatment pod with a cyan indicator",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pod_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_console_a.png",
+   "size": [
+    65,
+    97
+   ],
+   "kind": "sheet",
+   "role": "Memory: working console with a cyan line on the screen (interactive)",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_console_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_locker_open_a.png",
+   "size": [
+    51,
+    124
+   ],
+   "kind": "sheet",
+   "role": "Memory: clean, securely closed locker",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_locker_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_a.png",
+   "size": [
+    141,
+    91
+   ],
+   "kind": "sheet",
+   "role": "R3 landmark (Memory): tidy workbench with an empty test stand (Elias has the prototype)",
+   "raw": "memb_props_floor_a_1",
+   "pitch": 3.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_cage_a.png",
+   "size": [
+    45,
+    64
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact, unlit wall lamp (no emergency lighting in Memory)",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_cage_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_off_a.png",
+   "size": [
+    40,
+    93
+   ],
+   "kind": "sheet",
+   "role": "Memory: junction box with a cyan indicator line (interactive)",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_off_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_terminal_wall_a.png",
+   "size": [
+    53,
+    76
+   ],
+   "kind": "sheet",
+   "role": "Memory: working wall terminal with a cyan line",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_terminal_wall_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_hanging_a.png",
+   "size": [
+    50,
+    92
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact, unlit hanging lamp",
+   "raw": "memb_props_wall_a_1",
+   "pitch": 5.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_hanging_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_01.png",
+   "size": [
+    57,
+    113
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_01.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_02.png",
+   "size": [
+    58,
+    160
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_02.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_03.png",
+   "size": [
+    60,
+    81
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_03.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_04.png",
+   "size": [
+    58,
+    128
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_04.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_05.png",
+   "size": [
+    77,
+    102
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_05.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_06.png",
+   "size": [
+    51,
+    126
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_a_1",
+   "pitch": 2.714,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_06.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_07.png",
+   "size": [
+    88,
+    176
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_07.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_08.png",
+   "size": [
+    83,
+    130
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_08.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_09.png",
+   "size": [
+    83,
+    219
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_09.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_10.png",
+   "size": [
+    86,
+    166
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_10.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_11.png",
+   "size": [
+    54,
+    163
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_11.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_tower_12.png",
+   "size": [
+    111,
+    166
+   ],
+   "kind": "sheet",
+   "role": "",
+   "raw": "memb_far_b_1",
+   "pitch": 3.0,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_tower_12.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_overpass_a.png",
+   "size": [
+    301,
+    142
+   ],
+   "kind": "sheet",
+   "role": "Memory: distant scenery: intact elevated railway with an automated train",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_overpass_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_settlement_a.png",
+   "size": [
+    154,
+    125
+   ],
+   "kind": "sheet",
+   "role": "Memory: distant scenery: a tidy low building where the Present has the settlement",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_settlement_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_crane_a.png",
+   "size": [
+    97,
+    166
+   ],
+   "kind": "sheet",
+   "role": "Memory: distant scenery: upright tower crane",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_crane_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_rubble_a.png",
+   "size": [
+    181,
+    59
+   ],
+   "kind": "sheet",
+   "role": "Memory: distant scenery: row of intact low buildings",
+   "raw": "memb_far_c_1",
+   "pitch": 2.437,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_rubble_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_block_a.png",
+   "size": [
+    275,
+    304
+   ],
+   "kind": "sheet",
+   "role": "Memory: midground: intact office building",
+   "raw": "memb_mid_a_1",
+   "pitch": 2.244,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_block_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_works_a.png",
+   "size": [
+    267,
+    243
+   ],
+   "kind": "sheet",
+   "role": "Memory: midground: intact factory",
+   "raw": "memb_mid_a_1",
+   "pitch": 2.244,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_works_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_watertower_a.png",
+   "size": [
+    200,
+    224
+   ],
+   "kind": "sheet",
+   "role": "Memory: midground: upright water tower",
+   "raw": "memb_mid_a_1",
+   "pitch": 2.244,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_watertower_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_block_b.png",
+   "size": [
+    339,
+    338
+   ],
+   "kind": "sheet",
+   "role": "Memory: midground office building (variant)",
+   "raw": "memb_mid_b_1",
+   "pitch": 2.151,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_block_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_works_b.png",
+   "size": [
+    279,
+    265
+   ],
+   "kind": "sheet",
+   "role": "Memory: midground factory (variant)",
+   "raw": "memb_mid_b_1",
+   "pitch": 2.151,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_works_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_watertower_b.png",
+   "size": [
+    213,
+    233
+   ],
+   "kind": "sheet",
+   "role": "Memory: midground water tower (variant)",
+   "raw": "memb_mid_b_1",
+   "pitch": 2.151,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_mid_watertower_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_window_b.png",
+   "size": [
+    240,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: wall bay with an intact observation window (variant)",
+   "raw": "memb_bay_window_b_1",
+   "pitch": 4.151,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_window_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_door_b.png",
+   "size": [
+    256,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: wall bay with an intact sliding door (variant)",
+   "raw": "memb_bay_door_b_1",
+   "pitch": 4.025,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": false,
+   "twin_of": "env_outerlab_pre_wall_bay_door_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_breach_b.png",
+   "size": [
+    240,
+    240
+   ],
+   "kind": "bay",
+   "role": "Memory: wall bay with an intact window where the Present has a breach (variant)",
+   "raw": "memb_bay_breach_b_1",
+   "pitch": 3.899,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_breach_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_overlook_a.png",
+   "size": [
+    288,
+    240
+   ],
+   "kind": "bay",
+   "role": "R8 landmark (Memory): intact observation window with transparent panes",
+   "raw": "memb_bay_overlook_a_1",
+   "pitch": 3.84,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_overlook_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_bay_overlook_b.png",
+   "size": [
+    304,
+    240
+   ],
+   "kind": "bay",
+   "role": "R8 observation window (Memory, variant)",
+   "raw": "memb_bay_overlook_b_1",
+   "pitch": 3.815,
+   "plane": "background",
+   "anchor": "bottom-left on the ground line",
+   "opening": true,
+   "twin_of": "env_outerlab_pre_wall_bay_overlook_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_b.png",
+   "size": [
+    44,
+    240
+   ],
+   "kind": "piece",
+   "role": "Memory: column (slender variant)",
+   "raw": "memb_column_b_1",
+   "pitch": 6.462,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_wall_column_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_broken_a.png",
+   "size": [
+    60,
+    240
+   ],
+   "kind": "derive",
+   "role": "Memory: full-height intact column where the Present column is broken (240 tall, taller than the broken column)",
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_mem_wall_column_broken_b.png",
+   "size": [
+    44,
+    240
+   ],
+   "kind": "derive",
+   "role": "Memory: intact column where the broken column stands (variant)",
+   "plane": "background"
+  },
+  {
+   "file": "env_outerlab_mem_ceiling_slab_b.png",
+   "size": [
+    304,
+    47
+   ],
+   "kind": "strip",
+   "role": "Memory: ceiling (variant), tiles horizontally",
+   "raw": "memb_ceiling_slab_b_1",
+   "pitch": 4.983,
+   "plane": "playable",
+   "repeat": "x",
+   "collision_bottom_y": 46,
+   "twin_of": "env_outerlab_pre_ceiling_slab_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_broken_b.png",
+   "size": [
+    107,
+    42
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact crossbeam where the broken beam hangs",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_broken_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_girder_truss_b.png",
+   "size": [
+    106,
+    41
+   ],
+   "kind": "sheet",
+   "role": "Memory: truss (variant)",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_girder_truss_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_duct_b.png",
+   "size": [
+    90,
+    44
+   ],
+   "kind": "sheet",
+   "role": "Memory: air duct (variant)",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_duct_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_fixture_amber_b.png",
+   "size": [
+    82,
+    73
+   ],
+   "kind": "sheet",
+   "role": "Memory: hanging fixture with a tube emitting even white light",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_fixture_amber_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_fixture_dead_a.png",
+   "size": [
+    87,
+    65
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact, unlit hanging light fixture",
+   "raw": "memb_girders_b_1",
+   "pitch": 3.429,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_fixture_dead_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_slab_b.png",
+   "size": [
+    256,
+    46
+   ],
+   "kind": "strip",
+   "role": "Memory: floor (thin slab variant), tiles horizontally",
+   "raw": "memb_floor_slab_b_1",
+   "pitch": 5.353,
+   "plane": "playable",
+   "repeat": "x",
+   "surface_y": 0,
+   "twin_of": "env_outerlab_pre_floor_slab_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_end_a.png",
+   "size": [
+    416,
+    98
+   ],
+   "kind": "piece",
+   "role": "Memory: intact floor at the break in the Present floor (P2)",
+   "raw": "memb_floor_end_a_1",
+   "pitch": 4.193,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_end_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_end_b.png",
+   "size": [
+    486,
+    88
+   ],
+   "kind": "piece",
+   "role": "Memory: intact floor (variant)",
+   "raw": "memb_floor_end_b_1",
+   "pitch": 3.714,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_end_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_chain_a.png",
+   "size": [
+    193,
+    162
+   ],
+   "kind": "sheet",
+   "role": "Memory: precast concrete platform suspended on steel cables",
+   "raw": "memb_platforms_a_1",
+   "pitch": 3.529,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_chain_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_catwalk_a.png",
+   "size": [
+    182,
+    58
+   ],
+   "kind": "sheet",
+   "role": "Memory: steel walkway platform",
+   "raw": "memb_platforms_a_1",
+   "pitch": 3.529,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_catwalk_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_ledge_a.png",
+   "size": [
+    84,
+    112
+   ],
+   "kind": "sheet",
+   "role": "Memory: short ledge",
+   "raw": "memb_platforms_a_1",
+   "pitch": 3.529,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_ledge_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_chain_b.png",
+   "size": [
+    205,
+    160
+   ],
+   "kind": "sheet",
+   "role": "Memory: suspended platform (variant)",
+   "raw": "memb_platforms_b_1",
+   "pitch": 3.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_chain_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_catwalk_b.png",
+   "size": [
+    191,
+    63
+   ],
+   "kind": "sheet",
+   "role": "Memory: steel walkway (variant)",
+   "raw": "memb_platforms_b_1",
+   "pitch": 3.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_catwalk_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_platform_ledge_b.png",
+   "size": [
+    88,
+    72
+   ],
+   "kind": "sheet",
+   "role": "Memory: short ledge (variant)",
+   "raw": "memb_platforms_b_1",
+   "pitch": 3.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_platform_ledge_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_grating_a.png",
+   "size": [
+    259,
+    62
+   ],
+   "kind": "sheet",
+   "role": "Memory: one-way steel grating platform",
+   "raw": "memb_oneway_a_1",
+   "pitch": 3.908,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_grating_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_scaffold_a.png",
+   "size": [
+    174,
+    80
+   ],
+   "kind": "sheet",
+   "role": "Memory: one-way aluminum maintenance walkway",
+   "raw": "memb_oneway_a_1",
+   "pitch": 3.908,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_scaffold_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_grating_b.png",
+   "size": [
+    211,
+    42
+   ],
+   "kind": "sheet",
+   "role": "Memory: one-way steel grating platform (variant)",
+   "raw": "memb_oneway_b_1",
+   "pitch": 4.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_grating_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_oneway_scaffold_b.png",
+   "size": [
+    173,
+    56
+   ],
+   "kind": "sheet",
+   "role": "Memory: one-way maintenance walkway (variant)",
+   "raw": "memb_oneway_b_1",
+   "pitch": 4.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_oneway_scaffold_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_concrete_a.png",
+   "size": [
+    174,
+    144
+   ],
+   "kind": "sheet",
+   "role": "Memory: concrete stairs",
+   "raw": "memb_stairs_a_1",
+   "pitch": 3.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_concrete_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_steel_a.png",
+   "size": [
+    167,
+    145
+   ],
+   "kind": "sheet",
+   "role": "Memory: steel maintenance stairs",
+   "raw": "memb_stairs_a_1",
+   "pitch": 3.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_steel_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_ramp_slab_a.png",
+   "size": [
+    180,
+    106
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact ramp with the same slope as the collapsed slab",
+   "raw": "memb_stairs_a_1",
+   "pitch": 3.303,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_ramp_slab_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_concrete_b.png",
+   "size": [
+    170,
+    126
+   ],
+   "kind": "sheet",
+   "role": "Memory: stairs (variant)",
+   "raw": "memb_stairs_b_1",
+   "pitch": 3.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_concrete_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_stairs_steel_b.png",
+   "size": [
+    155,
+    127
+   ],
+   "kind": "sheet",
+   "role": "Memory: steel stairs (variant)",
+   "raw": "memb_stairs_b_1",
+   "pitch": 3.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_stairs_steel_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_ramp_slab_b.png",
+   "size": [
+    204,
+    75
+   ],
+   "kind": "sheet",
+   "role": "Memory: ramp (variant)",
+   "raw": "memb_stairs_b_1",
+   "pitch": 3.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_ramp_slab_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pod_closed_a.png",
+   "size": [
+    185,
+    94
+   ],
+   "kind": "piece",
+   "role": "R1 landmark (Memory): clean, closed treatment pod with a cyan indicator",
+   "raw": "memb_pod_b_1",
+   "pitch": 6.353,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pod_closed_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_empty_a.png",
+   "size": [
+    149,
+    87
+   ],
+   "kind": "sheet",
+   "role": "Memory: tidy workbench with an empty test stand",
+   "raw": "memb_anchor_a_1",
+   "pitch": 5.697,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_empty_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_stool_a.png",
+   "size": [
+    56,
+    52
+   ],
+   "kind": "sheet",
+   "role": "Memory: upright lab stool",
+   "raw": "memb_anchor_a_1",
+   "pitch": 5.697,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_stool_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_b.png",
+   "size": [
+    125,
+    85
+   ],
+   "kind": "sheet",
+   "role": "R3 landmark (Memory, variant): workbench with an empty test stand",
+   "raw": "memb_anchor_b_1",
+   "pitch": 5.21,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_anchor_bench_empty_b.png",
+   "size": [
+    117,
+    82
+   ],
+   "kind": "sheet",
+   "role": "Memory: workbench (variant)",
+   "raw": "memb_anchor_b_1",
+   "pitch": 5.21,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_anchor_bench_empty_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_stool_b.png",
+   "size": [
+    49,
+    50
+   ],
+   "kind": "sheet",
+   "role": "Memory: lab stool (variant)",
+   "raw": "memb_anchor_b_1",
+   "pitch": 5.21,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_stool_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_on_a.png",
+   "size": [
+    41,
+    92
+   ],
+   "kind": "sheet",
+   "role": "Memory: junction box with lever down and a cyan line",
+   "raw": "memb_terminals_a_1",
+   "pitch": 6.353,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_on_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_broken_a.png",
+   "size": [
+    57,
+    92
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact junction box where the damaged one stands",
+   "raw": "memb_terminals_a_1",
+   "pitch": 6.353,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_broken_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_console_b.png",
+   "size": [
+    59,
+    91
+   ],
+   "kind": "sheet",
+   "role": "Memory: console (variant)",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_console_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_terminal_wall_b.png",
+   "size": [
+    53,
+    82
+   ],
+   "kind": "sheet",
+   "role": "Memory: wall terminal (variant)",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_terminal_wall_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_off_b.png",
+   "size": [
+    39,
+    90
+   ],
+   "kind": "sheet",
+   "role": "Memory: junction box (variant)",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_off_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_on_b.png",
+   "size": [
+    44,
+    90
+   ],
+   "kind": "sheet",
+   "role": "Memory: junction box with lever down (variant)",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_on_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_junction_broken_b.png",
+   "size": [
+    43,
+    90
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact junction box (variant)",
+   "raw": "memb_terminals_b_1",
+   "pitch": 5.361,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_junction_broken_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_broken_a.png",
+   "size": [
+    46,
+    100
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact, unlit pendant light where the broken one hangs",
+   "raw": "memb_lights_a_1",
+   "pitch": 5.647,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_broken_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_beacon_a.png",
+   "size": [
+    42,
+    55
+   ],
+   "kind": "sheet",
+   "role": "Memory: unlit warning light",
+   "raw": "memb_lights_a_1",
+   "pitch": 5.647,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_beacon_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_tube_a.png",
+   "size": [
+    93,
+    42
+   ],
+   "kind": "sheet",
+   "role": "Memory: tube light fixture giving off even white light",
+   "raw": "memb_lights_a_1",
+   "pitch": 5.647,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_tube_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_cage_b.png",
+   "size": [
+    42,
+    71
+   ],
+   "kind": "sheet",
+   "role": "Memory: wall lamp (variant)",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_cage_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_hanging_b.png",
+   "size": [
+    53,
+    82
+   ],
+   "kind": "sheet",
+   "role": "Memory: hanging lamp (variant)",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_hanging_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_broken_b.png",
+   "size": [
+    45,
+    96
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact hanging lamp (variant)",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_broken_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_beacon_b.png",
+   "size": [
+    35,
+    52
+   ],
+   "kind": "sheet",
+   "role": "Memory: warning light (variant)",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_beacon_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lamp_tube_b.png",
+   "size": [
+    94,
+    57
+   ],
+   "kind": "sheet",
+   "role": "Memory: tube light fixture (variant)",
+   "raw": "memb_lights_b_1",
+   "pitch": 4.924,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lamp_tube_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lockers_a.png",
+   "size": [
+    66,
+    124
+   ],
+   "kind": "sheet",
+   "role": "Memory: pair of lockers",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lockers_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cart_a.png",
+   "size": [
+    81,
+    54
+   ],
+   "kind": "sheet",
+   "role": "Memory: upright cart where the overturned cart lies",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cart_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_gurney_a.png",
+   "size": [
+    110,
+    60
+   ],
+   "kind": "sheet",
+   "role": "Memory: hospital gurney with clean sheets",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_gurney_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cabinet_a.png",
+   "size": [
+    40,
+    78
+   ],
+   "kind": "sheet",
+   "role": "Memory: filing cabinet with all drawers closed",
+   "raw": "memb_storage_a_1",
+   "pitch": 4.504,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cabinet_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_locker_open_b.png",
+   "size": [
+    41,
+    124
+   ],
+   "kind": "sheet",
+   "role": "Memory: closed lockers (variant)",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_locker_open_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lockers_b.png",
+   "size": [
+    69,
+    124
+   ],
+   "kind": "sheet",
+   "role": "Memory: lockers (variant)",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lockers_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cart_b.png",
+   "size": [
+    88,
+    58
+   ],
+   "kind": "sheet",
+   "role": "Memory: cart (variant)",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cart_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_gurney_b.png",
+   "size": [
+    129,
+    66
+   ],
+   "kind": "sheet",
+   "role": "Memory: hospital bed (variant)",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_gurney_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cabinet_b.png",
+   "size": [
+    46,
+    91
+   ],
+   "kind": "sheet",
+   "role": "Memory: filing cabinet (variant)",
+   "raw": "memb_storage_b_1",
+   "pitch": 3.975,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cabinet_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_vertical_a.png",
+   "size": [
+    59,
+    166
+   ],
+   "kind": "sheet",
+   "role": "Memory: vertical pipe",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_vertical_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_horizontal_a.png",
+   "size": [
+    115,
+    59
+   ],
+   "kind": "sheet",
+   "role": "Memory: horizontal pipe",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_horizontal_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cables_floor_a.png",
+   "size": [
+    130,
+    16
+   ],
+   "kind": "sheet",
+   "role": "Memory: cable duct cover where cables lie on the floor",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cables_floor_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_drum_a.png",
+   "size": [
+    45,
+    71
+   ],
+   "kind": "sheet",
+   "role": "Memory: metal drum",
+   "raw": "memb_industrial_a_1",
+   "pitch": 4.092,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_drum_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_vertical_b.png",
+   "size": [
+    59,
+    153
+   ],
+   "kind": "sheet",
+   "role": "Memory: vertical pipe (variant)",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_vertical_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_pipe_horizontal_b.png",
+   "size": [
+    115,
+    57
+   ],
+   "kind": "sheet",
+   "role": "Memory: horizontal pipe (variant)",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_pipe_horizontal_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cables_floor_b.png",
+   "size": [
+    104,
+    19
+   ],
+   "kind": "sheet",
+   "role": "Memory: cable duct (variant)",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cables_floor_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_drum_b.png",
+   "size": [
+    41,
+    67
+   ],
+   "kind": "sheet",
+   "role": "Memory: metal drum (variant)",
+   "raw": "memb_industrial_b_1",
+   "pitch": 4.395,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_drum_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_chair_a.png",
+   "size": [
+    49,
+    68
+   ],
+   "kind": "sheet",
+   "role": "Memory: upright lab chair",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_chair_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_chair_b.png",
+   "size": [
+    50,
+    74
+   ],
+   "kind": "sheet",
+   "role": "Memory: chair (variant)",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_chair_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_locker_toppled_a.png",
+   "size": [
+    97,
+    51
+   ],
+   "kind": "sheet",
+   "role": "Memory: low storage bench where the locker lies on its side",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_locker_toppled_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_cabinet_toppled_a.png",
+   "size": [
+    87,
+    56
+   ],
+   "kind": "sheet",
+   "role": "Memory: low cart where the medical cabinet lies on its back",
+   "raw": "memb_chairs_1",
+   "pitch": 4.849,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_cabinet_toppled_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_closed_a.png",
+   "size": [
+    143,
+    228
+   ],
+   "kind": "sheet",
+   "role": "Memory: blast door, closed",
+   "raw": "memb_doors_a_1",
+   "pitch": 3.471,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_closed_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_open_a.png",
+   "size": [
+    143,
+    228
+   ],
+   "kind": "sheet",
+   "role": "Memory: blast door, open",
+   "raw": "memb_doors_a_1",
+   "pitch": 3.471,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_door_panel_a.png",
+   "size": [
+    48,
+    102
+   ],
+   "kind": "sheet",
+   "role": "Memory: door control panel with a cyan line",
+   "raw": "memb_doors_a_1",
+   "pitch": 3.471,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_door_panel_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_closed_b.png",
+   "size": [
+    121,
+    190
+   ],
+   "kind": "sheet",
+   "role": "Memory: blast door, closed (variant)",
+   "raw": "memb_doors_b_1",
+   "pitch": 4.277,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_closed_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_open_b.png",
+   "size": [
+    120,
+    190
+   ],
+   "kind": "sheet",
+   "role": "Memory: blast door, open (variant)",
+   "raw": "memb_doors_b_1",
+   "pitch": 4.277,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_open_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_door_panel_b.png",
+   "size": [
+    25,
+    102
+   ],
+   "kind": "sheet",
+   "role": "Memory: door control panel (variant)",
+   "raw": "memb_doors_b_1",
+   "pitch": 4.277,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_door_panel_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_closed_c.png",
+   "size": [
+    109,
+    200
+   ],
+   "kind": "sheet",
+   "role": "Memory: blast door, closed (third version)",
+   "raw": "memb_doors_c_2",
+   "pitch": 4.42,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_closed_c.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_blast_door_open_c.png",
+   "size": [
+    109,
+    200
+   ],
+   "kind": "sheet",
+   "role": "Memory: blast door, open (third version)",
+   "raw": "memb_doors_c_2",
+   "pitch": 4.42,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_blast_door_open_c.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_power_panel_a.png",
+   "size": [
+    143,
+    125
+   ],
+   "kind": "sheet",
+   "role": "R5 landmark (Memory): intact distribution panel with the same shape marks on all four breakers",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_power_panel_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_off_a.png",
+   "size": [
+    31,
+    68
+   ],
+   "kind": "sheet",
+   "role": "Memory: breaker, off",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_off_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_on_a.png",
+   "size": [
+    31,
+    68
+   ],
+   "kind": "sheet",
+   "role": "Memory: breaker, on",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_on_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_up_a.png",
+   "size": [
+    33,
+    81
+   ],
+   "kind": "sheet",
+   "role": "Memory: lever, unpulled",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_up_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_down_a.png",
+   "size": [
+    31,
+    78
+   ],
+   "kind": "sheet",
+   "role": "Memory: lever, pulled down",
+   "raw": "memb_power_a_1",
+   "pitch": 5.042,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_down_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_power_panel_b.png",
+   "size": [
+    149,
+    117
+   ],
+   "kind": "sheet",
+   "role": "Memory: distribution panel (variant)",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_power_panel_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_off_b.png",
+   "size": [
+    28,
+    78
+   ],
+   "kind": "sheet",
+   "role": "Memory: breaker, off (variant)",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_off_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_breaker_on_b.png",
+   "size": [
+    30,
+    82
+   ],
+   "kind": "sheet",
+   "role": "Memory: breaker, on (variant)",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_breaker_on_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_up_b.png",
+   "size": [
+    41,
+    99
+   ],
+   "kind": "sheet",
+   "role": "Memory: lever, unpulled (variant)",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_up_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_lever_down_b.png",
+   "size": [
+    41,
+    101
+   ],
+   "kind": "sheet",
+   "role": "Memory: lever, pulled down (variant)",
+   "raw": "memb_power_b_1",
+   "pitch": 4.765,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_lever_down_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_closed_a.png",
+   "size": [
+    226,
+    73
+   ],
+   "kind": "sheet",
+   "role": "R6 landmark (Memory): closed maintenance hatch with gray and white safety stripes",
+   "raw": "memb_hatch_a_1",
+   "pitch": 3.672,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_closed_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_open_a.png",
+   "size": [
+    226,
+    73
+   ],
+   "kind": "sheet",
+   "role": "Memory: maintenance hatch, open",
+   "raw": "memb_hatch_a_1",
+   "pitch": 3.672,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_open_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_closed_b.png",
+   "size": [
+    247,
+    73
+   ],
+   "kind": "sheet",
+   "role": "Memory: maintenance hatch, closed (variant)",
+   "raw": "memb_hatch_b_1",
+   "pitch": 3.345,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_closed_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_floor_hatch_open_b.png",
+   "size": [
+    248,
+    73
+   ],
+   "kind": "sheet",
+   "role": "Memory: maintenance hatch, open (variant)",
+   "raw": "memb_hatch_b_1",
+   "pitch": 3.345,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_floor_hatch_open_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_frame_a.png",
+   "size": [
+    406,
+    341
+   ],
+   "kind": "sheet",
+   "role": "R4 landmark (Memory): intact transfer gantry",
+   "raw": "memb_gantry_a_1",
+   "pitch": 2.109,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_gantry_frame_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_platform_a.png",
+   "size": [
+    299,
+    144
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact transfer platform (the final Present section collapses, but the Memory floor stays intact)",
+   "raw": "memb_gantry_a_1",
+   "pitch": 2.109,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_gantry_platform_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_landmark_column_a.png",
+   "size": [
+    88,
+    343
+   ],
+   "kind": "sheet",
+   "role": "R4 landmark column (Memory) with the same colored band",
+   "raw": "memb_gantry_a_1",
+   "pitch": 2.109,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_landmark_column_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_frame_b.png",
+   "size": [
+    430,
+    306
+   ],
+   "kind": "sheet",
+   "role": "Memory: transfer gantry (variant, the left leg is still slightly bent. R4 primarily uses version a)",
+   "raw": "memb_gantry_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_gantry_frame_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_gantry_platform_b.png",
+   "size": [
+    204,
+    112
+   ],
+   "kind": "sheet",
+   "role": "Memory: transfer platform (variant)",
+   "raw": "memb_gantry_b_1",
+   "pitch": 2.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_gantry_platform_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_landmark_column_b.png",
+   "size": [
+    92,
+    306
+   ],
+   "kind": "sheet",
+   "role": "Memory: landmark column (variant)",
+   "raw": "memb_gantry_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_landmark_column_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_floor_a.png",
+   "size": [
+    132,
+    181
+   ],
+   "kind": "sheet",
+   "role": "R7 landmark (Memory): one pressure bridge tower level, stackable three high",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_floor_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_bridge_deck_a.png",
+   "size": [
+    247,
+    71
+   ],
+   "kind": "sheet",
+   "role": "Memory: hydraulic bridge deck",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_bridge_deck_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_winch_a.png",
+   "size": [
+    184,
+    88
+   ],
+   "kind": "sheet",
+   "role": "Memory: tower-top winch",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_winch_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_pin_a.png",
+   "size": [
+    66,
+    88
+   ],
+   "kind": "sheet",
+   "role": "Memory: locking pin mechanism with a cyan status line (P4 engineer demonstration)",
+   "raw": "memb_tower_a_1",
+   "pitch": 2.773,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_tower_pin_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_floor_b.png",
+   "size": [
+    147,
+    218
+   ],
+   "kind": "sheet",
+   "role": "Memory: one pressure bridge tower level (variant)",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_floor_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_winch_b.png",
+   "size": [
+    200,
+    121
+   ],
+   "kind": "sheet",
+   "role": "Memory: tower-top winch (variant)",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_tower_winch_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_bridge_deck_b.png",
+   "size": [
+    327,
+    94
+   ],
+   "kind": "sheet",
+   "role": "Memory: hydraulic bridge deck (variant)",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_bridge_deck_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_tower_pin_b.png",
+   "size": [
+    83,
+    92
+   ],
+   "kind": "sheet",
+   "role": "Memory: locking pin mechanism (variant)",
+   "raw": "memb_tower_b_1",
+   "pitch": 2.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_tower_pin_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_side_a.png",
+   "size": [
+    72,
+    49
+   ],
+   "kind": "sheet",
+   "role": "Memory ARGUS camera in profile, lens dark",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_side_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_turned_a.png",
+   "size": [
+    53,
+    49
+   ],
+   "kind": "sheet",
+   "role": "Memory ARGUS camera turning",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_turned_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_a.png",
+   "size": [
+    56,
+    55
+   ],
+   "kind": "sheet",
+   "role": "Memory: vent grille",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_burst_a.png",
+   "size": [
+    57,
+    69
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact vent where the vent was broken open by impact",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_burst_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_ceiling_a.png",
+   "size": [
+    89,
+    41
+   ],
+   "kind": "sheet",
+   "role": "Memory: closed overhead vent",
+   "raw": "memb_argus_a_1",
+   "pitch": 4.378,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_ceiling_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_side_b.png",
+   "size": [
+    59,
+    38
+   ],
+   "kind": "sheet",
+   "role": "Memory: camera in profile (variant)",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_side_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_argus_cam_turned_b.png",
+   "size": [
+    50,
+    39
+   ],
+   "kind": "sheet",
+   "role": "Memory: camera turning (variant)",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_argus_cam_turned_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_b.png",
+   "size": [
+    55,
+    51
+   ],
+   "kind": "sheet",
+   "role": "Memory: vent grille (variant)",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_burst_b.png",
+   "size": [
+    59,
+    56
+   ],
+   "kind": "sheet",
+   "role": "Memory: intact vent (variant)",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_burst_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_vent_ceiling_b.png",
+   "size": [
+    70,
+    39
+   ],
+   "kind": "sheet",
+   "role": "Memory: overhead vent (variant)",
+   "raw": "memb_argus_b_1",
+   "pitch": 4.479,
+   "plane": "playable",
+   "twin_of": "env_outerlab_pre_prop_vent_ceiling_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_overpass_b.png",
+   "size": [
+    330,
+    143
+   ],
+   "kind": "sheet",
+   "role": "Memory: distant elevated railway (variant)",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_overpass_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_settlement_b.png",
+   "size": [
+    164,
+    133
+   ],
+   "kind": "sheet",
+   "role": "Memory: ordinary low building at the settlement site (variant)",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_settlement_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_crane_b.png",
+   "size": [
+    159,
+    151
+   ],
+   "kind": "sheet",
+   "role": "Memory: tower crane (variant)",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_crane_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_rubble_b.png",
+   "size": [
+    247,
+    99
+   ],
+   "kind": "sheet",
+   "role": "Memory: row of low buildings (variant)",
+   "raw": "memb_far_d_1",
+   "pitch": 2.05,
+   "plane": "background",
+   "twin_of": "env_outerlab_pre_far_rubble_b.png"
+  },
+  {
+   "file": "env_outerlab_mem_prop_security_gate_closed_a.png",
+   "size": [
+    117,
+    304
+   ],
+   "kind": "sheet",
+   "role": "Memory only: closed R4 security gate, 304 px tall, blocks the corridor (passive boundary)",
+   "raw": "memb_only_gate_1",
+   "pitch": 4.697,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_prop_security_gate_open_a.png",
+   "size": [
+    117,
+    304
+   ],
+   "kind": "sheet",
+   "role": "Memory only: open security gate",
+   "raw": "memb_only_gate_1",
+   "pitch": 4.697,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_platform_side_a.png",
+   "size": [
+    267,
+    86
+   ],
+   "kind": "sheet",
+   "role": "Memory only: upper R7 side platform (requires a double jump and a layer switch)",
+   "raw": "memb_only_platforms_1",
+   "pitch": 4.151,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_platform_balcony_a.png",
+   "size": [
+    134,
+    83
+   ],
+   "kind": "sheet",
+   "role": "Memory only: small wall-mounted maintenance platform",
+   "raw": "memb_only_platforms_1",
+   "pitch": 4.151,
+   "plane": "playable"
+  },
+  {
+   "file": "env_outerlab_mem_sky_a.png",
+   "size": [
+    1280,
+    720
+   ],
+   "kind": "sky",
+   "role": "Memory: sky on an ordinary day with clear, cool gray-blue daylight and no fog, tiles horizontally (clouds match their Present positions through a shared seed)",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.0,
+   "twin_of": "env_outerlab_pre_sky_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_far_strip_a.png",
+   "size": [
+    1792,
+    360
+   ],
+   "kind": "arrange",
+   "role": "Memory: distant skyline strip showing the intact city with the same layout as in the Present",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.12,
+   "twin_of": "env_outerlab_pre_far_strip_a.png"
+  },
+  {
+   "file": "env_outerlab_mem_mid_strip_a.png",
+   "size": [
+    2304,
+    420
+   ],
+   "kind": "arrange",
+   "role": "Memory: midground strip with the same layout as in the Present",
+   "plane": "background",
+   "repeat": "x",
+   "parallax": 0.35,
+   "twin_of": "env_outerlab_pre_mid_strip_a.png"
+  }
+ ]
+}

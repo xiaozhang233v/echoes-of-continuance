@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\<user>\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py", line 265, in <module>
+    check(args.baseline)
+  File "C:\Users\<user>\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py", line 183, in check
+    same_pixels(actual, expected, name + '/' + str(i))
+  File "C:\Users\<user>\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py", line 78, in same_pixels
+    assert actual.tobytes() == expected.tobytes(), label + ': RGBA mismatch'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: run/0: RGBA mismatch

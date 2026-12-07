@@ -1,0 +1,16 @@
+{
+  "reviewer": "independent read-only final_review",
+  "code_asset_issues": [],
+  "documentation_issue": "Initial appended Chinese became literal question marks through a PowerShell-to-Python pipe.",
+  "documentation_fix": "Replaced only appended section using apply_patch UTF-8 file and byte concatenation with preserved original report.",
+  "fix_verified": true,
+  "qa_utf8_chinese_character_count": 819,
+  "qa_original_prefix_byte_identical": true,
+  "qa_append_sha256": "0679cedade0eb016d0c924ba90e27fc1f9c7279e73d0b029f85aa118763dccf2",
+  "remaining_issues": [],
+  "not_assessed": [
+    "subjective hand-feel",
+    "full regression reserved for Claude",
+    "unrelated pre-existing edits"
+  ]
+}

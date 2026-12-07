@@ -1,0 +1,974 @@
+{
+ "tw_idle__run_start_0_m": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_idle__run_start_0_1": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_idle__run_start_0_2": {
+  "ax": 8.0,
+  "lift": 0.0
+ },
+ "tw_run_start_0__run_start_1_m": {
+  "ax": 28.9,
+  "lift": 0.0
+ },
+ "tw_run_start_0__run_start_1_1": {
+  "ax": 30.4,
+  "lift": 0.0
+ },
+ "tw_run_start_0__run_start_1_2": {
+  "ax": 27.7,
+  "lift": 0.0
+ },
+ "tw_run_start_1__run_start_2_m": {
+  "ax": 31.1,
+  "lift": 0.0
+ },
+ "tw_run_start_1__run_start_2_1": {
+  "ax": 29.3,
+  "lift": 0.0
+ },
+ "tw_run_start_1__run_start_2_2": {
+  "ax": 31.9,
+  "lift": 0.0
+ },
+ "tw_run_start_2__run48_0_m": {
+  "ax": 26.6,
+  "lift": 0.0
+ },
+ "tw_run_start_2__run48_0_1": {
+  "ax": 29.7,
+  "lift": 0.0
+ },
+ "tw_run_start_2__run48_0_2": {
+  "ax": 23.9,
+  "lift": 0.0
+ },
+ "tw_run48_47__run_stop_0_m": {
+  "ax": 21.8,
+  "lift": 0.0
+ },
+ "tw_run48_47__run_stop_0_1": {
+  "ax": 19.8,
+  "lift": 0.0
+ },
+ "tw_run48_47__run_stop_0_2": {
+  "ax": 20.8,
+  "lift": 0.0
+ },
+ "tw_run_stop_0__run_stop_1_m": {
+  "ax": 19.8,
+  "lift": 0.0
+ },
+ "tw_run_stop_0__run_stop_1_1": {
+  "ax": 19.0,
+  "lift": 0.0
+ },
+ "tw_run_stop_0__run_stop_1_2": {
+  "ax": 19.8,
+  "lift": 0.0
+ },
+ "tw_run_stop_1__run_stop_2_m": {
+  "ax": 15.7,
+  "lift": 0.0
+ },
+ "tw_run_stop_1__run_stop_2_1": {
+  "ax": 17.8,
+  "lift": 0.0
+ },
+ "tw_run_stop_1__run_stop_2_2": {
+  "ax": 14.7,
+  "lift": 0.0
+ },
+ "tw_run_stop_2__run_stop_3_m": {
+  "ax": 8.5,
+  "lift": 0.0
+ },
+ "tw_run_stop_2__run_stop_3_1": {
+  "ax": 9.9,
+  "lift": 0.0
+ },
+ "tw_run_stop_2__run_stop_3_2": {
+  "ax": 8.5,
+  "lift": 0.0
+ },
+ "tw_run_stop_3__idle_m": {
+  "ax": 4.7,
+  "lift": 0.0
+ },
+ "tw_run_stop_3__idle_1": {
+  "ax": 5.8,
+  "lift": 0.0
+ },
+ "tw_run_stop_3__idle_2": {
+  "ax": 4.8,
+  "lift": 0.0
+ },
+ "tw_run48_47__turn_0_m": {
+  "ax": 22.0,
+  "lift": 0.0
+ },
+ "tw_run48_47__turn_0_1": {
+  "ax": 17.8,
+  "lift": 0.0
+ },
+ "tw_run48_47__turn_0_2": {
+  "ax": 22.9,
+  "lift": 0.0
+ },
+ "tw_turn_0__turn_1_m": {
+  "ax": 17.8,
+  "lift": 0.0
+ },
+ "tw_turn_0__turn_1_1": {
+  "ax": 18.5,
+  "lift": 0.0
+ },
+ "tw_turn_0__turn_1_2": {
+  "ax": 18.3,
+  "lift": 0.0
+ },
+ "tw_idle__crouch_0_m": {
+  "ax": 8.0,
+  "lift": 0.0
+ },
+ "tw_idle__crouch_0_1": {
+  "ax": 7.0,
+  "lift": 0.0
+ },
+ "tw_idle__crouch_0_2": {
+  "ax": 7.0,
+  "lift": 0.0
+ },
+ "tw_crouch_0__crouch_1_m": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_crouch_0__crouch_1_1": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_crouch_0__crouch_1_2": {
+  "ax": 8.0,
+  "lift": 0.0
+ },
+ "tw_crouch_1__crouch_0_m": {
+  "ax": 8.0,
+  "lift": 0.0
+ },
+ "tw_crouch_1__crouch_0_1": {
+  "ax": 7.0,
+  "lift": 0.0
+ },
+ "tw_crouch_1__crouch_0_2": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_crouch_0__idle_m": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_crouch_0__idle_1": {
+  "ax": 10.0,
+  "lift": 0.0
+ },
+ "tw_crouch_0__idle_2": {
+  "ax": 7.0,
+  "lift": 0.0
+ },
+ "tw_run48_47__slide_0_m": {
+  "ax": 15.2,
+  "lift": 0.0
+ },
+ "tw_run48_47__slide_0_1": {
+  "ax": 17.1,
+  "lift": 0.0
+ },
+ "tw_run48_47__slide_0_2": {
+  "ax": 14.1,
+  "lift": 0.0
+ },
+ "tw_slide_1__slide_2_m": {
+  "ax": 15.5,
+  "lift": 0.0
+ },
+ "tw_slide_1__slide_2_1": {
+  "ax": 14.4,
+  "lift": 0.0
+ },
+ "tw_slide_1__slide_2_2": {
+  "ax": 15.4,
+  "lift": 0.0
+ },
+ "tw_slide_2__slide_3_m": {
+  "ax": 14.7,
+  "lift": 0.0
+ },
+ "tw_slide_2__slide_3_1": {
+  "ax": 15.6,
+  "lift": 0.0
+ },
+ "tw_slide_2__slide_3_2": {
+  "ax": 14.6,
+  "lift": 0.0
+ },
+ "tw_slide_3__slide_4_m": {
+  "ax": 17.1,
+  "lift": 0.0
+ },
+ "tw_slide_3__slide_4_1": {
+  "ax": 17.0,
+  "lift": 0.0
+ },
+ "tw_slide_3__slide_4_2": {
+  "ax": 17.1,
+  "lift": 0.0
+ },
+ "tw_slide_4__idle_m": {
+  "ax": 13.5,
+  "lift": 0.0
+ },
+ "tw_slide_4__idle_1": {
+  "ax": 13.5,
+  "lift": 0.0
+ },
+ "tw_slide_4__idle_2": {
+  "ax": 10.4,
+  "lift": 0.0
+ },
+ "tw_idle__jump_0_m": {
+  "ax": 10.0,
+  "lift": 0.0
+ },
+ "tw_idle__jump_0_1": {
+  "ax": 7.0,
+  "lift": 0.0
+ },
+ "tw_idle__jump_0_2": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_jump_0__jump_1_m": {
+  "ax": 22.0,
+  "lift": 0.0
+ },
+ "tw_jump_0__jump_1_1": {
+  "ax": 21.0,
+  "lift": 0.0
+ },
+ "tw_jump_0__jump_1_2": {
+  "ax": 17.9,
+  "lift": 0.0
+ },
+ "tw_jump_1__jump_2_m": {
+  "ax": 17.0,
+  "lift": 0.0
+ },
+ "tw_jump_1__jump_2_1": {
+  "ax": 16.3,
+  "lift": 0.0
+ },
+ "tw_jump_1__jump_2_2": {
+  "ax": 17.5,
+  "lift": 0.0
+ },
+ "tw_jump_2__jump_3_m": {
+  "ax": 16.2,
+  "lift": 0.0
+ },
+ "tw_jump_2__jump_3_1": {
+  "ax": 18.3,
+  "lift": 0.0
+ },
+ "tw_jump_2__jump_3_2": {
+  "ax": 15.3,
+  "lift": 0.0
+ },
+ "tw_jump_3__jump_4_m": {
+  "ax": 11.4,
+  "lift": 0.0
+ },
+ "tw_jump_3__jump_4_1": {
+  "ax": 11.7,
+  "lift": 0.0
+ },
+ "tw_jump_3__jump_4_2": {
+  "ax": 11.0,
+  "lift": 0.0
+ },
+ "tw_jump_4__idle_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_jump_4__idle_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_jump_4__idle_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_double_jump_0__double_jump_1_m": {
+  "ax": 13.4,
+  "lift": 0.0
+ },
+ "tw_double_jump_0__double_jump_1_1": {
+  "ax": 12.3,
+  "lift": 0.0
+ },
+ "tw_double_jump_0__double_jump_1_2": {
+  "ax": 14.3,
+  "lift": 0.0
+ },
+ "tw_double_jump_1__double_jump_2_m": {
+  "ax": 14.4,
+  "lift": 0.0
+ },
+ "tw_double_jump_1__double_jump_2_1": {
+  "ax": 15.5,
+  "lift": 0.0
+ },
+ "tw_double_jump_1__double_jump_2_2": {
+  "ax": 14.5,
+  "lift": 0.0
+ },
+ "tw_double_jump_2__double_jump_3_m": {
+  "ax": 14.1,
+  "lift": 0.0
+ },
+ "tw_double_jump_2__double_jump_3_1": {
+  "ax": 14.1,
+  "lift": 0.0
+ },
+ "tw_double_jump_2__double_jump_3_2": {
+  "ax": 14.1,
+  "lift": 0.0
+ },
+ "tw_double_jump_3__jump_4_m": {
+  "ax": 12.1,
+  "lift": 0.0
+ },
+ "tw_double_jump_3__jump_4_1": {
+  "ax": 12.4,
+  "lift": 0.0
+ },
+ "tw_double_jump_3__jump_4_2": {
+  "ax": 10.6,
+  "lift": 0.0
+ },
+ "tw_heavy_land_0__heavy_land_1_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_0__heavy_land_1_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_0__heavy_land_1_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_1__heavy_land_2_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_1__heavy_land_2_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_1__heavy_land_2_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_2__idle_m": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_2__idle_1": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_heavy_land_2__idle_2": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_idle__draw_slash_0_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_idle__draw_slash_0_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_idle__draw_slash_0_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_0__draw_slash_1_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_0__draw_slash_1_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_0__draw_slash_1_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_1__draw_slash_2_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_1__draw_slash_2_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_1__draw_slash_2_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_3__draw_slash_4_m": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_3__draw_slash_4_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_3__draw_slash_4_2": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_5__slash2a_0_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_5__slash2a_0_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_draw_slash_5__slash2a_0_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_slash2a_0__slash2a_1_m": {
+  "ax": 11.0,
+  "lift": 0.0
+ },
+ "tw_slash2a_0__slash2a_1_1": {
+  "ax": 10.0,
+  "lift": 0.0
+ },
+ "tw_slash2a_0__slash2a_1_2": {
+  "ax": 13.0,
+  "lift": 0.0
+ },
+ "tw_slash2a_3__slash2b_0_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_slash2a_3__slash2b_0_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_slash2a_3__slash2b_0_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_slash2b_0__slash2b_1_m": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_slash2b_0__slash2b_1_1": {
+  "ax": 8.0,
+  "lift": 0.0
+ },
+ "tw_slash2b_0__slash2b_1_2": {
+  "ax": 13.0,
+  "lift": 0.0
+ },
+ "tw_slash2b_1__slash2b_2_m": {
+  "ax": 18.0,
+  "lift": 0.0
+ },
+ "tw_slash2b_1__slash2b_2_1": {
+  "ax": 20.0,
+  "lift": 0.0
+ },
+ "tw_slash2b_1__slash2b_2_2": {
+  "ax": 13.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_0__thrust3_1_m": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_0__thrust3_1_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_0__thrust3_1_2": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_2__thrust3_3_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_2__thrust3_3_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_2__thrust3_3_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_3__thrust3_4_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_3__thrust3_4_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_3__thrust3_4_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_4__thrust3_5_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_4__thrust3_5_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_4__thrust3_5_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_5__armed_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_5__armed_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_thrust3_5__armed_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_armed__stow_0_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_armed__stow_0_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_armed__stow_0_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_stow_0__stow_1_m": {
+  "ax": 9.0,
+  "lift": 0.0
+ },
+ "tw_stow_0__stow_1_1": {
+  "ax": 7.0,
+  "lift": 0.0
+ },
+ "tw_stow_0__stow_1_2": {
+  "ax": 12.0,
+  "lift": 0.0
+ },
+ "tw_stow_1__stow_2_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_stow_1__stow_2_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_stow_1__stow_2_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_stow_2__stow_3_m": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_stow_2__stow_3_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_stow_2__stow_3_2": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_stow_3__stow_4_m": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_stow_3__stow_4_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_stow_3__stow_4_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_stow_4__idle_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_stow_4__idle_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_stow_4__idle_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_air_slash_2__air_slash_3_m": {
+  "ax": 12.5,
+  "lift": 0.0
+ },
+ "tw_air_slash_2__air_slash_3_1": {
+  "ax": 12.7,
+  "lift": 0.0
+ },
+ "tw_air_slash_2__air_slash_3_2": {
+  "ax": 12.5,
+  "lift": 0.0
+ },
+ "tw_plunge_1__plunge_2_m": {
+  "ax": 9.5,
+  "lift": 0.0
+ },
+ "tw_plunge_1__plunge_2_1": {
+  "ax": 9.6,
+  "lift": 0.0
+ },
+ "tw_plunge_1__plunge_2_2": {
+  "ax": 10.5,
+  "lift": 0.0
+ },
+ "tw_plunge_2__plunge_3_m": {
+  "ax": 32.0,
+  "lift": 0.0
+ },
+ "tw_plunge_2__plunge_3_1": {
+  "ax": 30.0,
+  "lift": 0.0
+ },
+ "tw_plunge_2__plunge_3_2": {
+  "ax": 35.0,
+  "lift": 0.0
+ },
+ "tw_plunge_3__idle_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_plunge_3__idle_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_plunge_3__idle_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_idle__push_0_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_idle__push_0_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_idle__push_0_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_push_1__push_2_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_push_1__push_2_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_push_1__push_2_2": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_push_2__push_3_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_push_2__push_3_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_push_2__push_3_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_push_3__idle_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_push_3__idle_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_push_3__idle_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_idle__pulse_0_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_idle__pulse_0_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_idle__pulse_0_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_pulse_0__pulse_1_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_pulse_0__pulse_1_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_pulse_0__pulse_1_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_pulse_2__pulse_3_m": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_pulse_2__pulse_3_1": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_pulse_2__pulse_3_2": {
+  "ax": 3.0,
+  "lift": 0.0
+ },
+ "tw_pulse_3__pulse_4_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_pulse_3__pulse_4_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_pulse_3__pulse_4_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_pulse_4__idle_m": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_pulse_4__idle_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_pulse_4__idle_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_hurt_0__hurt_1_m": {
+  "ax": 9.8,
+  "lift": 0.0
+ },
+ "tw_hurt_0__hurt_1_1": {
+  "ax": 10.7,
+  "lift": 0.0
+ },
+ "tw_hurt_0__hurt_1_2": {
+  "ax": 9.8,
+  "lift": 0.0
+ },
+ "tw_hurt_1__hurt_2_m": {
+  "ax": 12.9,
+  "lift": 0.0
+ },
+ "tw_hurt_1__hurt_2_1": {
+  "ax": 12.4,
+  "lift": 0.0
+ },
+ "tw_hurt_1__hurt_2_2": {
+  "ax": 13.7,
+  "lift": 0.0
+ },
+ "tw_hurt_2__idle_m": {
+  "ax": 10.7,
+  "lift": 0.0
+ },
+ "tw_hurt_2__idle_1": {
+  "ax": 12.5,
+  "lift": 0.0
+ },
+ "tw_hurt_2__idle_2": {
+  "ax": 8.7,
+  "lift": 0.0
+ },
+ "tw_hurt_0__death_0_m": {
+  "ax": 12.7,
+  "lift": 0.0
+ },
+ "tw_hurt_0__death_0_1": {
+  "ax": 11.6,
+  "lift": 0.0
+ },
+ "tw_hurt_0__death_0_2": {
+  "ax": 12.7,
+  "lift": 0.0
+ },
+ "tw_death_0__death_1_m": {
+  "ax": 8.2,
+  "lift": 0.0
+ },
+ "tw_death_0__death_1_1": {
+  "ax": 9.4,
+  "lift": 0.0
+ },
+ "tw_death_0__death_1_2": {
+  "ax": 7.5,
+  "lift": 0.0
+ },
+ "tw_death_1__death_2_m": {
+  "ax": 17.3,
+  "lift": 0.0
+ },
+ "tw_death_1__death_2_1": {
+  "ax": 14.3,
+  "lift": 0.0
+ },
+ "tw_death_1__death_2_2": {
+  "ax": 20.2,
+  "lift": 0.0
+ },
+ "tw_death_2__death_3_m": {
+  "ax": 30.1,
+  "lift": 0.0
+ },
+ "tw_death_2__death_3_1": {
+  "ax": 29.0,
+  "lift": 0.0
+ },
+ "tw_death_2__death_3_2": {
+  "ax": 31.9,
+  "lift": 0.0
+ },
+ "tw_death_3__death_4_m": {
+  "ax": 35.1,
+  "lift": 0.0
+ },
+ "tw_death_3__death_4_1": {
+  "ax": 34.7,
+  "lift": 0.0
+ },
+ "tw_death_3__death_4_2": {
+  "ax": 34.6,
+  "lift": 0.0
+ },
+ "tw_death_4__death_5_m": {
+  "ax": 27.4,
+  "lift": 0.0
+ },
+ "tw_death_4__death_5_1": {
+  "ax": 28.4,
+  "lift": 0.0
+ },
+ "tw_death_4__death_5_2": {
+  "ax": 27.7,
+  "lift": 0.0
+ },
+ "tw_idle__interact_0_m": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_idle__interact_0_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_idle__interact_0_2": {
+  "ax": 7.0,
+  "lift": 0.0
+ },
+ "tw_interact_0__interact_1_m": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_interact_0__interact_1_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_interact_0__interact_1_2": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_interact_1__interact_2_m": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_1__interact_2_1": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_1__interact_2_2": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_2__interact_1_m": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_2__interact_1_1": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_2__interact_1_2": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_1__interact_0_m": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_1__interact_0_1": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_interact_1__interact_0_2": {
+  "ax": 5.0,
+  "lift": 0.0
+ },
+ "tw_interact_0__idle_m": {
+  "ax": 6.0,
+  "lift": 0.0
+ },
+ "tw_interact_0__idle_1": {
+  "ax": 4.0,
+  "lift": 0.0
+ },
+ "tw_interact_0__idle_2": {
+  "ax": 5.0,
+  "lift": 0.0
+ }
+}

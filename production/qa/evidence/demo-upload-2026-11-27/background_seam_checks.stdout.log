@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+r4     memory   footprint  rect(7470,116 460x53)  ceiling_slab_a has no ceiling piece of the same kind and rect in present  [accepted: stage 4 execution sheet: the roof above the fault is broken only in Present; Memory keeps its intact ceiling]
+r7     present  run end    rect(16550,600 18x73)  floor_slab_a run ends at x 16560 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+r7     present  run end    rect(17122,600 18x73)  floor_slab_a run starts at x 17130 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+r7     present  run end    rect(16552,640 18x73)  floor_slab_a run starts at x 16560 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+r7     present  run end    rect(17120,640 18x73)  floor_slab_a run ends at x 17130 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+r7     memory   run end    rect(16550,600 18x73)  floor_slab_a run ends at x 16560 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+r7     memory   run end    rect(17122,600 18x73)  floor_slab_a run starts at x 17130 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+r7     memory   run end    rect(16552,640 18x73)  floor_slab_a run starts at x 16560 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+r7     memory   run end    rect(17120,640 18x73)  floor_slab_a run ends at x 17130 with nothing drawn over the cut end  [accepted: lead 2026-10-28: the bridge slot floor is drawn at its collision height (F1 + 40); the slot walls are the slab's cut ends]
+BACKGROUND SEAM AUDIT: 0 observations {  }, 9 accepted

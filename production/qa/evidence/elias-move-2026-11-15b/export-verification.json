@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "command": [
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\sprite-gen\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\.scratch\\run_selected_export4.py",
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\.scratch\\move-integration4-export-replay"
+  ],
+  "exit_code": 0,
+  "idempotent_manifest_and_png": true,
+  "changed_exported_files": [
+    "manifest.json",
+    "sprites/char_elias_deflect.png",
+    "sprites/char_elias_jump_fall.png",
+    "sprites/char_elias_jump_fall_long.png",
+    "sprites/char_elias_jump_land.png",
+    "sprites/char_elias_jump_rise.png",
+    "sprites/char_elias_run.png",
+    "sprites/char_elias_run_start.png",
+    "sprites/char_elias_run_stop.png"
+  ],
+  "unchanged_exported_png_count": 58,
+  "approved_source_count": 668,
+  "approved_sources_byte_identical": true,
+  "offline_dependency_note": "Existing selected exporter invoked with fail-on-use scipy.ndimage / skimage.feature.match_template stubs because local environments lack scipy/skimage; no stub function called. No network or install.",
+  "source_mapping": {
+    "new_mids": "fix17/frames",
+    "L2": "fix8/frames/L2.png",
+    "retained_run_start_stop": "pixel (identical to prior cached registered frames)",
+    "retained_land_deflect": "fix15/frames",
+    "fall": "fix18/frames/ja1-fall-0..6.png, already baked, no second translation",
+    "run": "fix21/frames/run48_0..47.png"
+  },
+  "metadata_note": "Gameplay phase/y_ref retained; run_start/stop reference dx repartitioned by ticks with trailing zero distance for extra stop tick; deflect approved dx/vx unchanged, preview per-tick metadata omitted; run entire manifest unchanged."
+}

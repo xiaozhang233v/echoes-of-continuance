@@ -1,0 +1,1341 @@
+{
+ "layer": "memory",
+ "prefix": "env_outerlab_mem_",
+ "rule": "memory_b",
+ "rule_note": "lead 2026-10-27: look B \"working laboratory (neutral gray and off-white)\" from the Memory concept frames; v2 picks kept in memory_v2.json",
+ "mood": {
+  "tint": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "band": false,
+  "reflection": 46,
+  "vignette": 40
+ },
+ "bay_h": 240,
+ "pieces": [
+  {
+   "name": "wall_bay_plain_a",
+   "raw": "memb_wall_bay_plain_a_1",
+   "kind": "bay",
+   "w": 208,
+   "role": "Memory: plain wall bay (matches the pre piece of the same name)"
+  },
+  {
+   "name": "wall_bay_plain_b",
+   "raw": "memb_wall_bay_plain_b_1",
+   "kind": "bay",
+   "w": 208,
+   "role": "Memory: plain wall bay (variant)"
+  },
+  {
+   "name": "wall_bay_window_a",
+   "raw": "memb_wall_bay_window_a_1",
+   "kind": "bay",
+   "w": 304,
+   "role": "Memory: wall bay with an intact observation window looking into a lit laboratory"
+  },
+  {
+   "name": "wall_bay_door_a",
+   "raw": "memb_wall_bay_door_a_1",
+   "kind": "bay",
+   "w": 256,
+   "cyan": true,
+   "role": "Memory: wall bay with an intact sliding door and a cyan line on the door control panel"
+  },
+  {
+   "name": "wall_bay_breach_a",
+   "raw": "memb_wall_bay_breach_a_1",
+   "kind": "bay",
+   "w": 272,
+   "keep_holes": 400,
+   "role": "Memory: wall bay with an intact window the size of the Present breach, with transparent panes"
+  },
+  {
+   "name": "wall_joint_a",
+   "kind": "joint",
+   "from": "wall_bay_plain_a",
+   "edge": 19,
+   "role": "Memory: seam pilaster"
+  },
+  {
+   "name": "wall_upper_band_a",
+   "raw": "memb_wall_upper_band_a_1",
+   "kind": "band",
+   "w": 384,
+   "h": 200,
+   "anchor_y": "bottom",
+   "role": "Memory: upper wall band with clean high windows, tiles horizontally"
+  },
+  {
+   "name": "wall_upper_band_b",
+   "raw": "memb_wall_upper_band_b_1",
+   "kind": "band",
+   "w": 384,
+   "h": 200,
+   "anchor_y": "bottom",
+   "role": "Memory: upper wall band (variant)"
+  },
+  {
+   "name": "wall_upper_breach_a",
+   "raw": "memb_wall_upper_breach_a_1",
+   "kind": "bay",
+   "solid": false,
+   "w": 400,
+   "h": 200,
+   "keep_holes": 400,
+   "role": "Memory: a full-sized intact window with transparent panes replaces the large Present breach"
+  },
+  {
+   "name": "wall_upper_breach_b",
+   "raw": "memb_wall_upper_breach_b_1",
+   "kind": "bay",
+   "solid": false,
+   "w": 432,
+   "h": 200,
+   "keep_holes": 400,
+   "role": "Memory: large window (variant)"
+  },
+  {
+   "name": "wall_column_a",
+   "raw": "memb_column_a_1",
+   "kind": "piece",
+   "plane": "background",
+   "twin_fit": true,
+   "role": "Memory: structural column in painted concrete with corner guards"
+  },
+  {
+   "name": "wall_column_upper_a",
+   "kind": "derive",
+   "from": "wall_column_a",
+   "h": 200,
+   "rows": [
+    50,
+    190
+   ],
+   "role": "Memory: upper column"
+  },
+  {
+   "name": "ceiling_slab_a",
+   "raw": "memb_ceiling_slab_a_1",
+   "kind": "strip",
+   "w": 240,
+   "outline": "bottom",
+   "role": "Memory: ceiling with recessed light panels, tiles horizontally"
+  },
+  {
+   "name": "girder_sheet_a",
+   "raw": "memb_girders_a_1",
+   "kind": "sheet",
+   "plane": "background",
+   "parts": [
+    {
+     "name": "girder_broken_a",
+     "role": "Memory: intact crossbeam where the Present beam is broken"
+    },
+    {
+     "name": "girder_beam_a",
+     "role": "Memory: steel I-beam"
+    },
+    {
+     "name": "girder_truss_a",
+     "role": "Memory: truss"
+    },
+    {
+     "name": "duct_a",
+     "role": "Memory: air duct"
+    }
+   ]
+  },
+  {
+   "name": "floor_slab_a",
+   "raw": "memb_floor_slab_a_1",
+   "kind": "strip",
+   "w": 256,
+   "role": "Memory: polished dark floor that tiles horizontally, with the standing surface at y=0, the same height as pre"
+  },
+  {
+   "name": "floor_fill_a",
+   "kind": "fill",
+   "w": 16,
+   "h": 16,
+   "colour": [
+    24,
+    25,
+    28
+   ],
+   "role": "Memory: underfloor fill tile"
+  },
+  {
+   "name": "props_floor_sheet_a",
+   "raw": "memb_props_floor_a_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_pod_open_a",
+     "role": "R1 landmark (Memory): clean, working treatment pod with a cyan indicator"
+    },
+    {
+     "name": "prop_console_a",
+     "role": "Memory: working console with a cyan line on the screen (interactive)"
+    },
+    {
+     "name": "prop_locker_open_a",
+     "role": "Memory: clean, securely closed locker",
+     "h": 124,
+     "rows": [
+      60,
+      74
+     ]
+    },
+    {
+     "name": "prop_anchor_bench_a",
+     "role": "R3 landmark (Memory): tidy workbench with an empty test stand (Elias has the prototype)"
+    }
+   ]
+  },
+  {
+   "name": "props_wall_sheet_a",
+   "raw": "memb_props_wall_a_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_lamp_cage_a",
+     "role": "Memory: intact, unlit wall lamp (no emergency lighting in Memory)"
+    },
+    {
+     "name": "prop_junction_off_a",
+     "role": "Memory: junction box with a cyan indicator line (interactive)"
+    },
+    {
+     "name": "prop_terminal_wall_a",
+     "role": "Memory: working wall terminal with a cyan line"
+    },
+    {
+     "name": "prop_lamp_hanging_a",
+     "role": "Memory: intact, unlit hanging lamp"
+    }
+   ]
+  },
+  {
+   "name": "far_sheet_a",
+   "twin_fit": true,
+   "sat_max": 0.22,
+   "raw": "memb_far_a_1",
+   "kind": "sheet",
+   "plane": "background",
+   "colours": 20,
+   "parts": [
+    {
+     "name": "far_tower_01"
+    },
+    {
+     "name": "far_tower_02"
+    },
+    {
+     "name": "far_tower_03"
+    },
+    {
+     "name": "far_tower_04"
+    },
+    {
+     "name": "far_tower_05"
+    },
+    {
+     "name": "far_tower_06"
+    }
+   ]
+  },
+  {
+   "name": "far_sheet_b",
+   "twin_fit": true,
+   "sat_max": 0.22,
+   "raw": "memb_far_b_1",
+   "kind": "sheet",
+   "plane": "background",
+   "colours": 20,
+   "parts": [
+    {
+     "name": "far_tower_07"
+    },
+    {
+     "name": "far_tower_08"
+    },
+    {
+     "name": "far_tower_09"
+    },
+    {
+     "name": "far_tower_10"
+    },
+    {
+     "name": "far_tower_11"
+    },
+    {
+     "name": "far_tower_12"
+    }
+   ]
+  },
+  {
+   "name": "far_c_sheet_a",
+   "twin_fit": true,
+   "sat_max": 0.22,
+   "raw": "memb_far_c_1",
+   "kind": "sheet",
+   "plane": "background",
+   "colours": 20,
+   "parts": [
+    {
+     "name": "far_overpass_a",
+     "role": "Memory: distant scenery: intact elevated railway with an automated train"
+    },
+    {
+     "name": "far_settlement_a",
+     "role": "Memory: distant scenery: a tidy low building where the Present has the settlement"
+    },
+    {
+     "name": "far_crane_a",
+     "role": "Memory: distant scenery: upright tower crane"
+    },
+    {
+     "name": "far_rubble_a",
+     "role": "Memory: distant scenery: row of intact low buildings"
+    }
+   ]
+  },
+  {
+   "name": "mid_sheet_a",
+   "twin_fit": true,
+   "raw": "memb_mid_a_1",
+   "kind": "sheet",
+   "plane": "background",
+   "parts": [
+    {
+     "name": "mid_block_a",
+     "role": "Memory: midground: intact office building"
+    },
+    {
+     "name": "mid_works_a",
+     "role": "Memory: midground: intact factory"
+    },
+    {
+     "name": "mid_watertower_a",
+     "role": "Memory: midground: upright water tower"
+    }
+   ]
+  },
+  {
+   "name": "mid_sheet_b",
+   "twin_fit": true,
+   "raw": "memb_mid_b_1",
+   "kind": "sheet",
+   "plane": "background",
+   "parts": [
+    {
+     "name": "mid_block_b",
+     "role": "Memory: midground office building (variant)"
+    },
+    {
+     "name": "mid_works_b",
+     "role": "Memory: midground factory (variant)"
+    },
+    {
+     "name": "mid_watertower_b",
+     "role": "Memory: midground water tower (variant)"
+    }
+   ]
+  },
+  {
+   "name": "wall_bay_window_b",
+   "raw": "memb_bay_window_b_1",
+   "kind": "bay",
+   "w": 240,
+   "role": "Memory: wall bay with an intact observation window (variant)"
+  },
+  {
+   "name": "wall_bay_door_b",
+   "raw": "memb_bay_door_b_1",
+   "kind": "bay",
+   "w": 256,
+   "role": "Memory: wall bay with an intact sliding door (variant)",
+   "cyan": true
+  },
+  {
+   "name": "wall_bay_breach_b",
+   "raw": "memb_bay_breach_b_1",
+   "kind": "bay",
+   "w": 240,
+   "role": "Memory: wall bay with an intact window where the Present has a breach (variant)",
+   "keep_holes": 400
+  },
+  {
+   "name": "wall_bay_overlook_a",
+   "raw": "memb_bay_overlook_a_1",
+   "kind": "bay",
+   "w": 288,
+   "role": "R8 landmark (Memory): intact observation window with transparent panes",
+   "keep_holes": 400
+  },
+  {
+   "name": "wall_bay_overlook_b",
+   "raw": "memb_bay_overlook_b_1",
+   "kind": "bay",
+   "w": 304,
+   "role": "R8 observation window (Memory, variant)",
+   "keep_holes": 400
+  },
+  {
+   "name": "wall_column_b",
+   "raw": "memb_column_b_1",
+   "kind": "piece",
+   "plane": "background",
+   "twin_fit": true,
+   "role": "Memory: column (slender variant)"
+  },
+  {
+   "name": "wall_column_broken_a",
+   "kind": "derive",
+   "from": "wall_column_a",
+   "twin": false,
+   "squeeze": false,
+   "role": "Memory: full-height intact column where the Present column is broken (240 tall, taller than the broken column)"
+  },
+  {
+   "name": "wall_column_broken_b",
+   "kind": "derive",
+   "from": "wall_column_b",
+   "twin": false,
+   "squeeze": false,
+   "role": "Memory: intact column where the broken column stands (variant)"
+  },
+  {
+   "name": "ceiling_slab_b",
+   "raw": "memb_ceiling_slab_b_1",
+   "kind": "strip",
+   "w": 304,
+   "outline": "bottom",
+   "role": "Memory: ceiling (variant), tiles horizontally"
+  },
+  {
+   "name": "girder_sheet_b",
+   "raw": "memb_girders_b_1",
+   "kind": "sheet",
+   "plane": "background",
+   "parts": [
+    {
+     "name": "girder_broken_b",
+     "role": "Memory: intact crossbeam where the broken beam hangs"
+    },
+    {
+     "name": "girder_truss_b",
+     "role": "Memory: truss (variant)"
+    },
+    {
+     "name": "duct_b",
+     "role": "Memory: air duct (variant)"
+    },
+    {
+     "name": "fixture_amber_b",
+     "role": "Memory: hanging fixture with a tube emitting even white light"
+    },
+    {
+     "name": "fixture_dead_a",
+     "role": "Memory: intact, unlit hanging light fixture"
+    }
+   ]
+  },
+  {
+   "name": "floor_slab_b",
+   "raw": "memb_floor_slab_b_1",
+   "kind": "strip",
+   "w": 256,
+   "role": "Memory: floor (thin slab variant), tiles horizontally"
+  },
+  {
+   "name": "floor_end_a",
+   "raw": "memb_floor_end_a_1",
+   "kind": "piece",
+   "role": "Memory: intact floor at the break in the Present floor (P2)"
+  },
+  {
+   "name": "floor_end_b",
+   "raw": "memb_floor_end_b_1",
+   "kind": "piece",
+   "role": "Memory: intact floor (variant)"
+  },
+  {
+   "name": "platform_sheet_a",
+   "raw": "memb_platforms_a_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "platform_chain_a",
+     "role": "Memory: precast concrete platform suspended on steel cables"
+    },
+    {
+     "name": "platform_catwalk_a",
+     "role": "Memory: steel walkway platform"
+    },
+    {
+     "name": "platform_ledge_a",
+     "role": "Memory: short ledge"
+    }
+   ]
+  },
+  {
+   "name": "platform_sheet_b",
+   "raw": "memb_platforms_b_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "platform_chain_b",
+     "role": "Memory: suspended platform (variant)"
+    },
+    {
+     "name": "platform_catwalk_b",
+     "role": "Memory: steel walkway (variant)"
+    },
+    {
+     "name": "platform_ledge_b",
+     "role": "Memory: short ledge (variant)"
+    }
+   ]
+  },
+  {
+   "name": "oneway_sheet_a",
+   "raw": "memb_oneway_a_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "oneway_grating_a",
+     "role": "Memory: one-way steel grating platform"
+    },
+    {
+     "name": "oneway_scaffold_a",
+     "role": "Memory: one-way aluminum maintenance walkway"
+    }
+   ]
+  },
+  {
+   "name": "oneway_sheet_b",
+   "raw": "memb_oneway_b_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "oneway_grating_b",
+     "role": "Memory: one-way steel grating platform (variant)"
+    },
+    {
+     "name": "oneway_scaffold_b",
+     "role": "Memory: one-way maintenance walkway (variant)"
+    }
+   ]
+  },
+  {
+   "name": "stairs_sheet_a",
+   "raw": "memb_stairs_a_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "stairs_concrete_a",
+     "role": "Memory: concrete stairs"
+    },
+    {
+     "name": "stairs_steel_a",
+     "role": "Memory: steel maintenance stairs"
+    },
+    {
+     "name": "ramp_slab_a",
+     "role": "Memory: intact ramp with the same slope as the collapsed slab"
+    }
+   ]
+  },
+  {
+   "name": "stairs_sheet_b",
+   "raw": "memb_stairs_b_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "stairs_concrete_b",
+     "role": "Memory: stairs (variant)"
+    },
+    {
+     "name": "stairs_steel_b",
+     "role": "Memory: steel stairs (variant)"
+    },
+    {
+     "name": "ramp_slab_b",
+     "role": "Memory: ramp (variant)"
+    }
+   ]
+  },
+  {
+   "name": "prop_pod_closed_a",
+   "raw": "memb_pod_b_1",
+   "kind": "piece",
+   "cyan": true,
+   "role": "R1 landmark (Memory): clean, closed treatment pod with a cyan indicator"
+  },
+  {
+   "name": "anchor_sheet_a",
+   "raw": "memb_anchor_a_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_anchor_bench_empty_a",
+     "role": "Memory: tidy workbench with an empty test stand"
+    },
+    {
+     "name": "prop_stool_a",
+     "role": "Memory: upright lab stool"
+    }
+   ]
+  },
+  {
+   "name": "anchor_sheet_b",
+   "raw": "memb_anchor_b_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_anchor_bench_b",
+     "role": "R3 landmark (Memory, variant): workbench with an empty test stand"
+    },
+    {
+     "name": "prop_anchor_bench_empty_b",
+     "role": "Memory: workbench (variant)"
+    },
+    {
+     "name": "prop_stool_b",
+     "role": "Memory: lab stool (variant)"
+    }
+   ]
+  },
+  {
+   "name": "terminal_sheet_a",
+   "raw": "memb_terminals_a_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_junction_on_a",
+     "role": "Memory: junction box with lever down and a cyan line"
+    },
+    {
+     "name": "prop_junction_broken_a",
+     "role": "Memory: intact junction box where the damaged one stands"
+    }
+   ]
+  },
+  {
+   "name": "terminal_sheet_b",
+   "raw": "memb_terminals_b_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_console_b",
+     "role": "Memory: console (variant)"
+    },
+    {
+     "name": "prop_terminal_wall_b",
+     "role": "Memory: wall terminal (variant)"
+    },
+    {
+     "name": "prop_junction_off_b",
+     "role": "Memory: junction box (variant)"
+    },
+    {
+     "name": "prop_junction_on_b",
+     "role": "Memory: junction box with lever down (variant)"
+    },
+    {
+     "name": "prop_junction_broken_b",
+     "role": "Memory: intact junction box (variant)"
+    }
+   ]
+  },
+  {
+   "name": "light_sheet_a",
+   "raw": "memb_lights_a_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_lamp_broken_a",
+     "role": "Memory: intact, unlit pendant light where the broken one hangs"
+    },
+    {
+     "name": "prop_beacon_a",
+     "role": "Memory: unlit warning light"
+    },
+    {
+     "name": "prop_lamp_tube_a",
+     "role": "Memory: tube light fixture giving off even white light"
+    }
+   ]
+  },
+  {
+   "name": "light_sheet_b",
+   "raw": "memb_lights_b_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_lamp_cage_b",
+     "role": "Memory: wall lamp (variant)"
+    },
+    {
+     "name": "prop_lamp_hanging_b",
+     "role": "Memory: hanging lamp (variant)"
+    },
+    {
+     "name": "prop_lamp_broken_b",
+     "role": "Memory: intact hanging lamp (variant)"
+    },
+    {
+     "name": "prop_beacon_b",
+     "role": "Memory: warning light (variant)"
+    },
+    {
+     "name": "prop_lamp_tube_b",
+     "role": "Memory: tube light fixture (variant)"
+    }
+   ]
+  },
+  {
+   "name": "storage_sheet_a",
+   "raw": "memb_storage_a_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_lockers_a",
+     "role": "Memory: pair of lockers",
+     "h": 124,
+     "rows": [
+      62,
+      76
+     ]
+    },
+    {
+     "name": "prop_cart_a",
+     "role": "Memory: upright cart where the overturned cart lies"
+    },
+    {
+     "name": "prop_gurney_a",
+     "role": "Memory: hospital gurney with clean sheets"
+    },
+    {
+     "name": "prop_cabinet_a",
+     "role": "Memory: filing cabinet with all drawers closed"
+    }
+   ]
+  },
+  {
+   "name": "storage_sheet_b",
+   "raw": "memb_storage_b_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_locker_open_b",
+     "role": "Memory: closed lockers (variant)",
+     "h": 124,
+     "rows": [
+      56,
+      70
+     ]
+    },
+    {
+     "name": "prop_lockers_b",
+     "role": "Memory: lockers (variant)",
+     "h": 124,
+     "rows": [
+      40,
+      58
+     ]
+    },
+    {
+     "name": "prop_cart_b",
+     "role": "Memory: cart (variant)"
+    },
+    {
+     "name": "prop_gurney_b",
+     "role": "Memory: hospital bed (variant)"
+    },
+    {
+     "name": "prop_cabinet_b",
+     "role": "Memory: filing cabinet (variant)"
+    }
+   ]
+  },
+  {
+   "name": "industrial_sheet_a",
+   "raw": "memb_industrial_a_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_pipe_vertical_a",
+     "role": "Memory: vertical pipe"
+    },
+    {
+     "name": "prop_pipe_horizontal_a",
+     "role": "Memory: horizontal pipe"
+    },
+    {
+     "name": "prop_cables_floor_a",
+     "role": "Memory: cable duct cover where cables lie on the floor"
+    },
+    {
+     "name": "prop_drum_a",
+     "role": "Memory: metal drum"
+    }
+   ]
+  },
+  {
+   "name": "industrial_sheet_b",
+   "raw": "memb_industrial_b_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_pipe_vertical_b",
+     "role": "Memory: vertical pipe (variant)"
+    },
+    {
+     "name": "prop_pipe_horizontal_b",
+     "role": "Memory: horizontal pipe (variant)"
+    },
+    {
+     "name": "prop_cables_floor_b",
+     "role": "Memory: cable duct (variant)"
+    },
+    {
+     "name": "prop_drum_b",
+     "role": "Memory: metal drum (variant)"
+    }
+   ]
+  },
+  {
+   "name": "chair_sheet_a",
+   "raw": "memb_chairs_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_chair_a",
+     "role": "Memory: upright lab chair"
+    },
+    {
+     "name": "prop_chair_b",
+     "role": "Memory: chair (variant)"
+    },
+    {
+     "name": "prop_locker_toppled_a",
+     "role": "Memory: low storage bench where the locker lies on its side"
+    },
+    {
+     "name": "prop_cabinet_toppled_a",
+     "role": "Memory: low cart where the medical cabinet lies on its back"
+    }
+   ]
+  },
+  {
+   "name": "exit_sheet_a",
+   "raw": "memb_doors_a_1",
+   "kind": "sheet",
+   "cyan": true,
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "prop_blast_door_closed_a",
+     "role": "Memory: blast door, closed"
+    },
+    {
+     "name": "prop_blast_door_open_a",
+     "role": "Memory: blast door, open"
+    },
+    {
+     "name": "prop_door_panel_a",
+     "role": "Memory: door control panel with a cyan line"
+    }
+   ]
+  },
+  {
+   "name": "exit_sheet_b",
+   "raw": "memb_doors_b_1",
+   "kind": "sheet",
+   "cyan": true,
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "prop_blast_door_closed_b",
+     "role": "Memory: blast door, closed (variant)"
+    },
+    {
+     "name": "prop_blast_door_open_b",
+     "role": "Memory: blast door, open (variant)"
+    },
+    {
+     "name": "prop_door_panel_b",
+     "role": "Memory: door control panel (variant)"
+    }
+   ]
+  },
+  {
+   "name": "toppled_sheet_a",
+   "raw": "memb_doors_c_2",
+   "kind": "sheet",
+   "cyan": true,
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "prop_blast_door_closed_c",
+     "role": "Memory: blast door, closed (third version)"
+    },
+    {
+     "name": "prop_blast_door_open_c",
+     "role": "Memory: blast door, open (third version)"
+    }
+   ]
+  },
+  {
+   "name": "power_sheet_a",
+   "raw": "memb_power_a_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_power_panel_a",
+     "role": "R5 landmark (Memory): intact distribution panel with the same shape marks on all four breakers"
+    },
+    {
+     "name": "prop_breaker_off_a",
+     "role": "Memory: breaker, off"
+    },
+    {
+     "name": "prop_breaker_on_a",
+     "role": "Memory: breaker, on"
+    },
+    {
+     "name": "prop_lever_up_a",
+     "role": "Memory: lever, unpulled"
+    },
+    {
+     "name": "prop_lever_down_a",
+     "role": "Memory: lever, pulled down"
+    }
+   ]
+  },
+  {
+   "name": "power_sheet_b",
+   "raw": "memb_power_b_1",
+   "kind": "sheet",
+   "cyan": true,
+   "parts": [
+    {
+     "name": "prop_power_panel_b",
+     "role": "Memory: distribution panel (variant)"
+    },
+    {
+     "name": "prop_breaker_off_b",
+     "role": "Memory: breaker, off (variant)"
+    },
+    {
+     "name": "prop_breaker_on_b",
+     "role": "Memory: breaker, on (variant)"
+    },
+    {
+     "name": "prop_lever_up_b",
+     "role": "Memory: lever, unpulled (variant)"
+    },
+    {
+     "name": "prop_lever_down_b",
+     "role": "Memory: lever, pulled down (variant)"
+    }
+   ]
+  },
+  {
+   "name": "hatch_sheet_a",
+   "raw": "memb_hatch_a_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "floor_hatch_closed_a",
+     "outline": "top",
+     "seal_top": true,
+     "match_h": "floor_slab_a",
+     "role": "R6 landmark (Memory): closed maintenance hatch with gray and white safety stripes"
+    },
+    {
+     "name": "floor_hatch_open_a",
+     "outline": "top",
+     "match_h": "floor_slab_a",
+     "role": "Memory: maintenance hatch, open"
+    }
+   ]
+  },
+  {
+   "name": "hatch_sheet_b",
+   "raw": "memb_hatch_b_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "floor_hatch_closed_b",
+     "outline": "top",
+     "match_h": "floor_slab_a",
+     "role": "Memory: maintenance hatch, closed (variant)"
+    },
+    {
+     "name": "floor_hatch_open_b",
+     "outline": "top",
+     "match_h": "floor_slab_a",
+     "role": "Memory: maintenance hatch, open (variant)"
+    }
+   ]
+  },
+  {
+   "name": "gantry_sheet_a",
+   "raw": "memb_gantry_a_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "gantry_frame_a",
+     "plane": "background",
+     "role": "R4 landmark (Memory): intact transfer gantry"
+    },
+    {
+     "name": "gantry_platform_a",
+     "role": "Memory: intact transfer platform (the final Present section collapses, but the Memory floor stays intact)"
+    },
+    {
+     "name": "landmark_column_a",
+     "plane": "background",
+     "role": "R4 landmark column (Memory) with the same colored band"
+    }
+   ]
+  },
+  {
+   "name": "gantry_sheet_b",
+   "raw": "memb_gantry_b_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "parts": [
+    {
+     "name": "gantry_frame_b",
+     "plane": "background",
+     "role": "Memory: transfer gantry (variant, the left leg is still slightly bent. R4 primarily uses version a)"
+    },
+    {
+     "name": "gantry_platform_b",
+     "role": "Memory: transfer platform (variant)"
+    },
+    {
+     "name": "landmark_column_b",
+     "plane": "background",
+     "role": "Memory: landmark column (variant)"
+    }
+   ]
+  },
+  {
+   "name": "tower_sheet_a",
+   "raw": "memb_tower_a_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "cyan": true,
+   "parts": [
+    {
+     "name": "tower_floor_a",
+     "plane": "background",
+     "role": "R7 landmark (Memory): one pressure bridge tower level, stackable three high"
+    },
+    {
+     "name": "bridge_deck_a",
+     "role": "Memory: hydraulic bridge deck"
+    },
+    {
+     "name": "tower_winch_a",
+     "plane": "background",
+     "role": "Memory: tower-top winch"
+    },
+    {
+     "name": "tower_pin_a",
+     "role": "Memory: locking pin mechanism with a cyan status line (P4 engineer demonstration)"
+    }
+   ]
+  },
+  {
+   "name": "tower_sheet_b",
+   "raw": "memb_tower_b_1",
+   "kind": "sheet",
+   "twin_fit": true,
+   "cyan": true,
+   "parts": [
+    {
+     "name": "tower_floor_b",
+     "plane": "background",
+     "role": "Memory: one pressure bridge tower level (variant)"
+    },
+    {
+     "name": "tower_winch_b",
+     "plane": "background",
+     "role": "Memory: tower-top winch (variant)"
+    },
+    {
+     "name": "bridge_deck_b",
+     "role": "Memory: hydraulic bridge deck (variant)"
+    },
+    {
+     "name": "tower_pin_b",
+     "role": "Memory: locking pin mechanism (variant)"
+    }
+   ]
+  },
+  {
+   "name": "argus_sheet_a",
+   "raw": "memb_argus_a_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_argus_cam_side_a",
+     "role": "Memory ARGUS camera in profile, lens dark"
+    },
+    {
+     "name": "prop_argus_cam_turned_a",
+     "role": "Memory ARGUS camera turning"
+    },
+    {
+     "name": "prop_vent_a",
+     "role": "Memory: vent grille"
+    },
+    {
+     "name": "prop_vent_burst_a",
+     "role": "Memory: intact vent where the vent was broken open by impact"
+    },
+    {
+     "name": "prop_vent_ceiling_a",
+     "role": "Memory: closed overhead vent"
+    }
+   ]
+  },
+  {
+   "name": "argus_sheet_b",
+   "raw": "memb_argus_b_1",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "prop_argus_cam_side_b",
+     "role": "Memory: camera in profile (variant)"
+    },
+    {
+     "name": "prop_argus_cam_turned_b",
+     "role": "Memory: camera turning (variant)"
+    },
+    {
+     "name": "prop_vent_b",
+     "role": "Memory: vent grille (variant)"
+    },
+    {
+     "name": "prop_vent_burst_b",
+     "role": "Memory: intact vent (variant)"
+    },
+    {
+     "name": "prop_vent_ceiling_b",
+     "role": "Memory: overhead vent (variant)"
+    }
+   ]
+  },
+  {
+   "name": "far_d_sheet_a",
+   "raw": "memb_far_d_1",
+   "kind": "sheet",
+   "plane": "background",
+   "colours": 20,
+   "twin_fit": true,
+   "sat_max": 0.22,
+   "parts": [
+    {
+     "name": "far_overpass_b",
+     "role": "Memory: distant elevated railway (variant)"
+    },
+    {
+     "name": "far_settlement_b",
+     "role": "Memory: ordinary low building at the settlement site (variant)"
+    },
+    {
+     "name": "far_crane_b",
+     "role": "Memory: tower crane (variant)"
+    },
+    {
+     "name": "far_rubble_b",
+     "role": "Memory: row of low buildings (variant)"
+    }
+   ]
+  },
+  {
+   "name": "gate_sheet_a",
+   "raw": "memb_only_gate_1",
+   "kind": "sheet",
+   "cyan": true,
+   "twin": false,
+   "parts": [
+    {
+     "name": "prop_security_gate_closed_a",
+     "role": "Memory only: closed R4 security gate, 304 px tall, blocks the corridor (passive boundary)",
+     "h": 304,
+     "rows": [
+      20,
+      40
+     ],
+     "step": 44
+    },
+    {
+     "name": "prop_security_gate_open_a",
+     "role": "Memory only: open security gate",
+     "h": 304,
+     "rows": [
+      20,
+      40
+     ],
+     "step": 44
+    }
+   ]
+  },
+  {
+   "name": "mem_platform_sheet_a",
+   "raw": "memb_only_platforms_1",
+   "kind": "sheet",
+   "twin": false,
+   "parts": [
+    {
+     "name": "platform_side_a",
+     "role": "Memory only: upper R7 side platform (requires a double jump and a layer switch)"
+    },
+    {
+     "name": "platform_balcony_a",
+     "role": "Memory only: small wall-mounted maintenance platform"
+    }
+   ]
+  },
+  {
+   "name": "sky_a",
+   "kind": "sky",
+   "w": 1280,
+   "h": 720,
+   "seed": 11,
+   "parallax": 0.0,
+   "cloud": 0.18,
+   "palette": [
+    [
+     112,
+     132,
+     144
+    ],
+    [
+     122,
+     141,
+     152
+    ],
+    [
+     132,
+     150,
+     160
+    ],
+    [
+     142,
+     159,
+     168
+    ],
+    [
+     152,
+     168,
+     176
+    ],
+    [
+     162,
+     177,
+     184
+    ],
+    [
+     172,
+     186,
+     192
+    ]
+   ],
+   "role": "Memory: sky on an ordinary day with clear, cool gray-blue daylight and no fog, tiles horizontally (clouds match their Present positions through a shared seed)"
+  },
+  {
+   "name": "far_strip_a",
+   "kind": "arrange",
+   "w": 1792,
+   "h": 360,
+   "ground": 330,
+   "seed": 3,
+   "parallax": 0.12,
+   "from": [
+    "far_tower_02",
+    "far_tower_09",
+    "far_rubble_a",
+    "far_tower_04",
+    "far_settlement_a",
+    "far_tower_07",
+    "far_tower_01",
+    "far_overpass_a",
+    "far_tower_10",
+    "far_tower_06",
+    "far_crane_a",
+    "far_tower_12",
+    "far_tower_03",
+    "far_tower_08"
+   ],
+   "fog": [
+    170,
+    180,
+    186
+   ],
+   "fog_amount": 0.16,
+   "fog_h": 64,
+   "gap": [
+    -30,
+    10
+   ],
+   "role": "Memory: distant skyline strip showing the intact city with the same layout as in the Present"
+  },
+  {
+   "name": "mid_strip_a",
+   "kind": "arrange",
+   "w": 2304,
+   "h": 420,
+   "ground": 404,
+   "seed": 5,
+   "parallax": 0.35,
+   "from": [
+    "mid_block_a",
+    "mid_watertower_b",
+    "mid_works_a",
+    "mid_block_b",
+    "mid_watertower_a",
+    "mid_works_b"
+   ],
+   "fog": [
+    146,
+    156,
+    162
+   ],
+   "fog_amount": 0.08,
+   "fog_h": 44,
+   "gap": [
+    30,
+    140
+   ],
+   "role": "Memory: midground strip with the same layout as in the Present"
+  }
+ ]
+}

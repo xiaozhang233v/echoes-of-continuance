@@ -1,0 +1,1061 @@
+{
+  "density": 5.993983926191674,
+  "coordinate_mapping": "raw source x/density + 1 + (tone bbox.x-meta crop.x); offset is padded sampler canvas. Raw y uses build_all.combo_point exact bottom-aligned sampling.",
+  "rows": {
+    "combo_a1": {
+      "bbox": [
+        89,
+        16,
+        158,
+        149
+      ],
+      "crop": [
+        67,
+        29,
+        136,
+        162
+      ],
+      "old_sampler_offset": [
+        22,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": 0,
+      "hip_before": [
+        113.0525651645927,
+        98.29363406129991
+      ],
+      "hip_after": [
+        113.0525651645927,
+        98.29363406129991
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        89,
+        16,
+        158,
+        149
+      ]
+    },
+    "combo_a2": {
+      "bbox": [
+        89,
+        29,
+        156,
+        149
+      ],
+      "crop": [
+        61,
+        42,
+        128,
+        162
+      ],
+      "old_sampler_offset": [
+        28,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -6,
+      "hip_before": [
+        118.93643590424607,
+        98.80222788213526
+      ],
+      "hip_after": [
+        112.93643590424607,
+        98.80222788213526
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        83,
+        29,
+        150,
+        149
+      ]
+    },
+    "combo_a3": {
+      "bbox": [
+        31,
+        43,
+        120,
+        149
+      ],
+      "crop": [
+        50,
+        56,
+        139,
+        162
+      ],
+      "old_sampler_offset": [
+        -19,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": 41,
+      "hip_before": [
+        71.93263886889098,
+        98.12035033682052
+      ],
+      "hip_after": [
+        112.93263886889098,
+        98.12035033682052
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        72,
+        43,
+        161,
+        149
+      ]
+    },
+    "combo_a4": {
+      "bbox": [
+        89,
+        45,
+        207,
+        149
+      ],
+      "crop": [
+        44,
+        58,
+        162,
+        162
+      ],
+      "old_sampler_offset": [
+        45,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -23,
+      "hip_before": [
+        136.0667526720886,
+        101.4856676529654
+      ],
+      "hip_after": [
+        113.0667526720886,
+        101.4856676529654
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        66,
+        45,
+        184,
+        149
+      ]
+    },
+    "combo_a5": {
+      "bbox": [
+        26,
+        45,
+        115,
+        149
+      ],
+      "crop": [
+        51,
+        58,
+        140,
+        162
+      ],
+      "old_sampler_offset": [
+        -25,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": 47,
+      "hip_before": [
+        65.95713491337412,
+        104.78661715291496
+      ],
+      "hip_after": [
+        112.95713491337412,
+        104.78661715291496
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        73,
+        45,
+        162,
+        149
+      ]
+    },
+    "combo_a6": {
+      "bbox": [
+        80,
+        46,
+        158,
+        149
+      ],
+      "crop": [
+        51,
+        59,
+        129,
+        162
+      ],
+      "old_sampler_offset": [
+        29,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -7,
+      "hip_before": [
+        120.02398990573629,
+        103.06996648507507
+      ],
+      "hip_after": [
+        113.02398990573629,
+        103.06996648507507
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        73,
+        46,
+        151,
+        149
+      ]
+    },
+    "combo_h1a": {
+      "bbox": [
+        79,
+        46,
+        159,
+        149
+      ],
+      "crop": [
+        49,
+        59,
+        129,
+        162
+      ],
+      "old_sampler_offset": [
+        30,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -8,
+      "hip_before": [
+        121,
+        101
+      ],
+      "hip_after": [
+        113,
+        101
+      ],
+      "hip_method": "manual native atlas pixel annotation; uncertainty +/-2 px; review pelvis-audit.png",
+      "shifted_bbox": [
+        71,
+        46,
+        151,
+        149
+      ]
+    },
+    "combo_b2": {
+      "bbox": [
+        52,
+        45,
+        116,
+        149
+      ],
+      "crop": [
+        54,
+        58,
+        118,
+        162
+      ],
+      "old_sampler_offset": [
+        -2,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": 24,
+      "hip_before": [
+        94,
+        102
+      ],
+      "hip_after": [
+        118,
+        102
+      ],
+      "hip_method": "manual native atlas pixel annotation; uncertainty +/-2 px; review pelvis-audit.png",
+      "shifted_bbox": [
+        76,
+        45,
+        140,
+        149
+      ]
+    },
+    "combo_b3": {
+      "bbox": [
+        89,
+        45,
+        199,
+        149
+      ],
+      "crop": [
+        48,
+        58,
+        158,
+        162
+      ],
+      "old_sampler_offset": [
+        41,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -19,
+      "hip_before": [
+        132.00656050536355,
+        102.53441750193012
+      ],
+      "hip_after": [
+        113.00656050536355,
+        102.53441750193012
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        70,
+        45,
+        180,
+        149
+      ]
+    },
+    "combo_b4": {
+      "bbox": [
+        89,
+        45,
+        207,
+        149
+      ],
+      "crop": [
+        47,
+        58,
+        165,
+        162
+      ],
+      "old_sampler_offset": [
+        42,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -20,
+      "hip_before": [
+        132.92211969061236,
+        102.01017872600079
+      ],
+      "hip_after": [
+        112.92211969061236,
+        102.01017872600079
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        69,
+        45,
+        187,
+        149
+      ]
+    },
+    "combo_b5": {
+      "bbox": [
+        89,
+        45,
+        171,
+        149
+      ],
+      "crop": [
+        59,
+        58,
+        141,
+        162
+      ],
+      "old_sampler_offset": [
+        30,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -8,
+      "hip_before": [
+        121.03643156332792,
+        103.68774085765416
+      ],
+      "hip_after": [
+        113.03643156332792,
+        103.68774085765416
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        81,
+        45,
+        163,
+        149
+      ]
+    },
+    "combo_b6": {
+      "bbox": [
+        66,
+        45,
+        170,
+        149
+      ],
+      "crop": [
+        37,
+        58,
+        141,
+        162
+      ],
+      "old_sampler_offset": [
+        29,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -7,
+      "hip_before": [
+        119.96104592281104,
+        106.33535481141728
+      ],
+      "hip_after": [
+        112.96104592281104,
+        106.33535481141728
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        59,
+        45,
+        163,
+        149
+      ]
+    },
+    "combo_h2a": {
+      "bbox": [
+        56,
+        46,
+        169,
+        149
+      ],
+      "crop": [
+        28,
+        58,
+        141,
+        161
+      ],
+      "old_sampler_offset": [
+        28,
+        -12
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -6,
+      "hip_before": [
+        124,
+        103
+      ],
+      "hip_after": [
+        118,
+        103
+      ],
+      "hip_method": "manual native atlas pixel annotation; uncertainty +/-2 px; review pelvis-audit.png",
+      "shifted_bbox": [
+        50,
+        46,
+        163,
+        149
+      ]
+    },
+    "combo_t2": {
+      "bbox": [
+        62,
+        39,
+        151,
+        149
+      ],
+      "crop": [
+        37,
+        52,
+        126,
+        162
+      ],
+      "old_sampler_offset": [
+        25,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -3,
+      "hip_before": [
+        116.03200301356682,
+        100.75105414931221
+      ],
+      "hip_after": [
+        113.03200301356682,
+        100.75105414931221
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        59,
+        39,
+        148,
+        149
+      ]
+    },
+    "combo_t3": {
+      "bbox": [
+        82,
+        20,
+        148,
+        149
+      ],
+      "crop": [
+        59,
+        33,
+        125,
+        162
+      ],
+      "old_sampler_offset": [
+        23,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -1,
+      "hip_before": [
+        113.93861001914065,
+        97.80433436655822
+      ],
+      "hip_after": [
+        112.93861001914065,
+        97.80433436655822
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        81,
+        20,
+        147,
+        149
+      ]
+    },
+    "combo_t4": {
+      "bbox": [
+        87,
+        20,
+        151,
+        149
+      ],
+      "crop": [
+        62,
+        33,
+        126,
+        162
+      ],
+      "old_sampler_offset": [
+        25,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -3,
+      "hip_before": [
+        116.05383371808652,
+        91.65412310613179
+      ],
+      "hip_after": [
+        113.05383371808652,
+        91.65412310613179
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        84,
+        20,
+        148,
+        149
+      ]
+    },
+    "combo_c2": {
+      "bbox": [
+        88,
+        2,
+        178,
+        149
+      ],
+      "crop": [
+        52,
+        15,
+        142,
+        162
+      ],
+      "old_sampler_offset": [
+        36,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -14,
+      "hip_before": [
+        127.02297558139637,
+        89.77121145810801
+      ],
+      "hip_after": [
+        113.02297558139637,
+        89.77121145810801
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        74,
+        2,
+        164,
+        149
+      ]
+    },
+    "combo_c3": {
+      "bbox": [
+        89,
+        19,
+        180,
+        149
+      ],
+      "crop": [
+        56,
+        32,
+        147,
+        162
+      ],
+      "old_sampler_offset": [
+        33,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -11,
+      "hip_before": [
+        124.04525754153278,
+        101.49257524406049
+      ],
+      "hip_after": [
+        113.04525754153278,
+        101.49257524406049
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        78,
+        19,
+        169,
+        149
+      ]
+    },
+    "combo_c4": {
+      "bbox": [
+        89,
+        58,
+        204,
+        149
+      ],
+      "crop": [
+        45,
+        71,
+        160,
+        162
+      ],
+      "old_sampler_offset": [
+        44,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": -22,
+      "hip_before": [
+        134.99293214436324,
+        107.05771115886152
+      ],
+      "hip_after": [
+        112.99293214436324,
+        107.05771115886152
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        67,
+        58,
+        182,
+        149
+      ]
+    },
+    "combo_c5": {
+      "bbox": [
+        89,
+        55,
+        166,
+        149
+      ],
+      "crop": [
+        69,
+        68,
+        146,
+        162
+      ],
+      "old_sampler_offset": [
+        20,
+        -13
+      ],
+      "target_sampler_x": 22,
+      "translation_x": 2,
+      "hip_before": [
+        111.01143216108017,
+        109.03141937992652
+      ],
+      "hip_after": [
+        113.01143216108017,
+        109.03141937992652
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        91,
+        55,
+        168,
+        149
+      ]
+    },
+    "combo_c6": {
+      "bbox": [
+        89,
+        45,
+        155,
+        149
+      ],
+      "crop": [
+        63,
+        58,
+        129,
+        162
+      ],
+      "old_sampler_offset": [
+        26,
+        -13
+      ],
+      "target_sampler_x": 26,
+      "translation_x": 0,
+      "hip_before": [
+        116.9683658065941,
+        106.76902595326419
+      ],
+      "hip_after": [
+        116.9683658065941,
+        106.76902595326419
+      ],
+      "hip_method": "existing normalized shoulder-to-hip landmark transformed by actual body factor/offset plus sampler mapping; c2 uses body_hip",
+      "shifted_bbox": [
+        89,
+        45,
+        155,
+        149
+      ]
+    }
+  },
+  "manual_idle_hip": [
+    108,
+    99
+  ],
+  "manual_uncertainty_px": 2,
+  "transitions": [
+    {
+      "a": "armed_b00",
+      "b": "combo_a1",
+      "delta_x": 5.052565164592707
+    },
+    {
+      "a": "combo_a1",
+      "b": "combo_a2",
+      "delta_x": -0.11612926034663928
+    },
+    {
+      "a": "combo_a2",
+      "b": "combo_a3",
+      "delta_x": -0.0037970353550917935
+    },
+    {
+      "a": "combo_a3",
+      "b": "combo_a4",
+      "delta_x": 0.13411380319762145
+    },
+    {
+      "a": "combo_a4",
+      "b": "combo_a5",
+      "delta_x": -0.10961775871447799
+    },
+    {
+      "a": "combo_a5",
+      "b": "combo_a6",
+      "delta_x": 0.06685499236216685
+    },
+    {
+      "a": "combo_a6",
+      "b": "combo_h1a",
+      "delta_x": -0.023989905736286232
+    },
+    {
+      "a": "combo_h1a",
+      "b": "combo_c6",
+      "delta_x": 3.968365806594093
+    },
+    {
+      "a": "combo_c6",
+      "b": "combo_b2",
+      "delta_x": 1.0316341934059068
+    },
+    {
+      "a": "combo_b2",
+      "b": "combo_b3",
+      "delta_x": -4.993439494636448
+    },
+    {
+      "a": "combo_b3",
+      "b": "combo_b4",
+      "delta_x": -0.08444081475118992
+    },
+    {
+      "a": "combo_b4",
+      "b": "combo_b5",
+      "delta_x": 0.11431187271556098
+    },
+    {
+      "a": "combo_b5",
+      "b": "combo_b6",
+      "delta_x": -0.07538564051688468
+    },
+    {
+      "a": "combo_b6",
+      "b": "combo_h2a",
+      "delta_x": 5.038954077188961
+    },
+    {
+      "a": "combo_h2a",
+      "b": "combo_c6",
+      "delta_x": -1.0316341934059068
+    },
+    {
+      "a": "combo_c6",
+      "b": "combo_t2",
+      "delta_x": -3.9363627930272713
+    },
+    {
+      "a": "combo_t2",
+      "b": "combo_t3",
+      "delta_x": -0.09339299442616777
+    },
+    {
+      "a": "combo_t3",
+      "b": "combo_t4",
+      "delta_x": 0.11522369894586859
+    },
+    {
+      "a": "combo_t4",
+      "b": "combo_c2",
+      "delta_x": -0.030858136690156357
+    },
+    {
+      "a": "combo_c2",
+      "b": "combo_c3",
+      "delta_x": 0.022281960136410817
+    },
+    {
+      "a": "combo_c3",
+      "b": "combo_c4",
+      "delta_x": -0.052325397169539656
+    },
+    {
+      "a": "combo_c4",
+      "b": "combo_c5",
+      "delta_x": 0.018500016716927803
+    },
+    {
+      "a": "combo_c5",
+      "b": "combo_c6",
+      "delta_x": 3.956933645513928
+    },
+    {
+      "a": "combo_c6",
+      "b": "armed_b00",
+      "delta_x": -8.968365806594093
+    }
+  ],
+  "max_pelvis_jump": 8.968365806594093,
+  "deflect": {
+    "rows": [
+      {
+        "id": "deflect_d1",
+        "sampler_offset": [
+          48,
+          -25
+        ],
+        "rear_toe_source": [
+          396,
+          946
+        ],
+        "rear_toe_atlas_x": 115.06624323258768
+      },
+      {
+        "id": "deflect_d2",
+        "sampler_offset": [
+          47,
+          -25
+        ],
+        "rear_toe_source": [
+          396,
+          946
+        ],
+        "rear_toe_atlas_x": 114.06624323258768
+      },
+      {
+        "id": "deflect_d3",
+        "sampler_offset": [
+          52,
+          -25
+        ],
+        "rear_toe_source": [
+          396,
+          946
+        ],
+        "rear_toe_atlas_x": 119.06624323258768
+      },
+      {
+        "id": "deflect_d4",
+        "sampler_offset": [
+          53,
+          -25
+        ],
+        "rear_toe_source": [
+          396,
+          946
+        ],
+        "rear_toe_atlas_x": 120.06624323258768
+      },
+      {
+        "id": "deflect_d5",
+        "sampler_offset": [
+          50,
+          -25
+        ],
+        "rear_toe_source": [
+          396,
+          946
+        ],
+        "rear_toe_atlas_x": 117.06624323258768
+      }
+    ],
+    "max_adjacent_rear_toe_jump": 5.0,
+    "change_required": false
+  },
+  "live_task_discrepancy": "Task cites a4+44,b2+1; live bbox-minus-sampler-crop is a4+45,b2-2. These are live measured offsets, not silently copied task estimates.",
+  "limitations": [
+    "Manual b2/hold/idle hip points need visual review; no explicit original hip annotation exists for them.",
+    "c6 to idle manual pelvis shift is about 9 px despite aligned rear heel; cannot certify <=6 without changing prescribed offset/pose or a better authoritative idle landmark."
+  ],
+  "source_geometry_check": {
+    "a1": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "a2": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "a3": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "a4": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "a5": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "a6": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "h1a": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "b2": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "b3": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "b4": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "b5": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "b6": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "h2a": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "t2": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "t3": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "t4": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "c2": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "c3": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "c4": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "c5": {
+      "crop_matches": true,
+      "alpha_matches": true
+    },
+    "c6": {
+      "crop_matches": true,
+      "alpha_matches": true
+    }
+  },
+  "independent_review": {
+    "game_inventory_unchanged": true,
+    "game_file_count": 2833,
+    "game_sha256_unchanged": true,
+    "jump_gifs": {
+      "jump_preview": {
+        "stored_frames": 42,
+        "duration_ms": 1220,
+        "slow4_exact_pixels_and_durations": true
+      },
+      "double_jump_preview": {
+        "stored_frames": 58,
+        "duration_ms": 1470,
+        "slow4_exact_pixels_and_durations": true
+      }
+    },
+    "new_j5_source_frame": 1,
+    "jump_timelines_exclude_j2_d2": true,
+    "reviewed_visuals": [
+      "frames/j5.png",
+      "jump-poses.png",
+      "jump-transitions.png",
+      "double_jump-transitions.png"
+    ],
+    "reviewed_code": [
+      "compose_move.py --fix3",
+      "make_move_previews.py --fix3",
+      "build_fix3.py"
+    ],
+    "notes": [
+      "Jump uses existing extraction/calibration/area_sharp/tone functions; only new j5 and preview timing differ.",
+      "Root combo timeline preserves 26/19/41 chain ticks, 36 px root dx, fixed ground and pivot-relative registration.",
+      "Known c6-to-idle pelvis threshold failure remains explicit; not treated as passing."
+    ]
+  }
+}

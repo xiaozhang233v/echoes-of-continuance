@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOVING BRIDGE HITSTOP: staging actual R7 room
+MOVING BRIDGE HITSTOP: testing 20 impacts
+FAIL: physics 175: rider has no single-tick teleport (64.000 px)
+FAIL: late-physics impact holds rider at the contact pose
+FAIL: late-physics impact holds rider at the contact pose
+FAIL: late-physics impact holds rider at the contact pose
+FAIL: late-physics impact holds rider at the contact pose
+FAIL: late-physics impact holds rider at the contact pose
+FAIL: late-physics impact holds rider at the contact pose
+FAIL: late hit 0 resumes safely in world 0, rising=true
+FAIL: late hit 1 resumes safely in world 0, rising=true
+FAIL: late hit 2 resumes safely in world 0, rising=true
+LATE IMPACT CASE world=0 rising=true final_y=300.0
+LATE IMPACT CASE world=0 rising=false final_y=600.0
+LATE IMPACT CASE world=1 rising=true final_y=300.0
+LATE IMPACT CASE world=1 rising=false final_y=600.0
+PHYSICS STEP AUDIT max_rider=64.000 max_body=5.000 late_hold_samples=257
+MOVING BRIDGE HITSTOP CHECKS FAILED 10/5111

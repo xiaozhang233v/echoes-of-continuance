@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "sprite-gen-request",
+  "engine": "component-row",
+  "character": {
+    "id": "elias",
+    "description": "",
+    "base_image": "base-source.png"
+  },
+  "cell": {
+    "shape": "rect",
+    "width": 1000,
+    "height": 800,
+    "safe_margin_x": 94,
+    "safe_margin_y": 75
+  },
+  "chroma_key": {
+    "name": "magenta",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ],
+    "selection": "manual"
+  },
+  "states": {
+    "combo_ahold_body": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "action": "Four frames of the same man with no tool, nothing in his hands and nothing on his back. Keep the exact character, size, rendering and foot positions of the attached row. The feet stay planted on the ground in every frame. This is the settle after a hard swing: the motion keeps going and slows down, it does not freeze. Small changes only, but every frame must differ. Frame 1: copy the last pose of the attached row exactly: upper back toward the viewer, fist hidden at his left hip. Frame 2, overshoot: the torso twists a little further away from the viewer, the knees sink a little, the scarf tail swings out behind him from the momentum. Frame 3, ease back: the torso eases back slightly, the weight settles, the scarf tail falls. Frame 4, ready: the shoulders lift slightly, the torso coiled and ready, the scarf hanging, almost the same as frame 1."
+    },
+    "combo_bhold_body": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "action": "Four frames of the same man with no tool, nothing in his hands and nothing on his back. Keep the exact character, size, rendering and foot positions of the attached row. The feet stay planted on the ground in every frame. This is the settle after a hard swing: the motion keeps going and slows down, it does not freeze. Small changes only, but every frame must differ. Frame 1: copy the last pose of the attached row exactly: chest three-quarter toward the viewer, the right arm out behind him on the near side at chest height, fist closed. Frame 2, overshoot: the arm carries a little further back and the chest turns a little more toward the viewer, the knees sink a little, the scarf tail swings across from the momentum. Frame 3, ease back: the arm drops slightly and the torso eases back, the weight settles, the scarf falls. Frame 4, ready: the elbow begins to bend, the shoulders lift slightly, the scarf hanging, ready to raise the arm."
+    }
+  },
+  "style": "same painted rendering as the reference: clean dark outline, cel shading with one shadow step and a small highlight; side-scrolling game view facing right in every frame, legs in side view, the torso may twist as the action describes; the same body size in every frame; motion shown by the body, limbs and scarf only",
+  "layout": "taxonomy/v1",
+  "fit": {
+    "align_x": "foot-centroid",
+    "align_y": "bottom"
+  }
+}

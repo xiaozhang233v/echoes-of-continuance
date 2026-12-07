@@ -1,0 +1,59 @@
+{
+  "kind": "sprite-gen-image-report",
+  "provider": "codex",
+  "prompt": "Image 1 is our player character, a pixel-art game sprite 120 px tall, shown enlarged 3x on grey (every pixel is a 3x3 block). Image 2 is an approved sample of this location's art style: match its materials, palette, pixel size, shading and level of detail exactly, but do not copy its layout.\nGame: a 2D side-scrolling action-puzzle game set years after civilisation collapsed. This location is an abandoned research facility at the edge of a ruined city, left untouched for years: decayed industry being reclaimed by nature, failing emergency lights in a sealed space, the scale of what was lost.\nDraw one image: on the LEFT an exact, unchanged copy of image 1 as a size reference, then a clear empty gap, then on the RIGHT the environment piece described below, at exactly image 1's pixel size (every pixel one 3x3 block) and at the correct real-world scale next to the character, strict side view (flat 2D side-scroller elevation, no perspective floor, no visible top or side faces).\nPixel-art rules: crisp square blocks, deliberate pixel clusters, hand-placed shading with 3-4 value steps per material, no anti-aliasing, no gradients, no noise texture, no blur.\nColour rules: desaturated earth tones - rust brown, dust and sand, damp grey concrete, charcoal, muted moss green for overgrowth. Light is warm and failing: the only glowing colour is sodium amber from broken emergency lamps. No cyan, no blue light, no magenta, no pink, no red, no bright white. Shadows are warm brown-black, never blue.\nDecay shapes show years, not one explosion: sagging slabs, long vertical water stains, rust streaks, moss and vines growing through cracks, standing water. No blast craters, no fire, no people, no text, no letters, no numbers, no logos, no frame or border.\nPieces - a row of three separate pieces of a collapsed cargo transfer bay, each standing on its own with a clear empty gap between them: (1) a large overhead transfer gantry (background plane: no dark outline, lower contrast): two tall steel lattice legs about 3 times the character's height tall joined by a heavy top girder about 3 times his height long, a trolley with a hook block hanging on chains under the girder, one leg buckled and the girder sagging, rust and vines; (2) a cargo transfer platform the character can stand on (the playable plane, 1-pixel dark outline #181615): a steel deck about 3 times the character's height long and 0.3 times his height thick, a perfectly straight flat top edge with a lighter top lip, cracked and sagging underneath, rails and broken support struts below; (3) a tall square structural steel column about 3 times the character's height tall (background plane, no outline), painted with one broad faded band near its middle, bolted base plate, rust streaks - a landmark you would recognise again.\n\nThe entire background is one perfectly flat, uniform pure magenta chroma-key fill (#FF00FF) with no gradient, no texture, no shadow and no ground line.",
+  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_gantry_2.png",
+  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_gantry_2.png.raw.png",
+  "raw_bytes": 1950704,
+  "elapsed_seconds": 64.507,
+  "model": null,
+  "session_id": "01a17ac0-2d0b-7313-82e8-5eceb243ee9b",
+  "refs": [
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\ref_elias120_x3.png",
+    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\style_pre_wall_lookdev.png"
+  ],
+  "transparent": true,
+  "alpha": {
+    "strategy": "chroma",
+    "strategy_source": "refs-attached",
+    "key_background": {
+      "injected": true,
+      "key": "magenta"
+    },
+    "raw_alpha": {
+      "mode": "RGB",
+      "has_alpha_band": false,
+      "verdict": "no-alpha",
+      "alpha_zero_pct": 0.0,
+      "border_alpha_zero_pct": 0.0
+    },
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_gantry_2.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1904x826",
+    "key": "magenta",
+    "keyed_pixels": 1031895,
+    "fringe_pixels": 5775,
+    "cleaned_transparent_rgb_pixels": 14354,
+    "alpha_zero_pct": 65.61,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "chroma": {
+    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_gantry_2.png",
+    "mode": "RGBA",
+    "method": "ycbcr",
+    "size": "1904x826",
+    "key": "magenta",
+    "keyed_pixels": 1031895,
+    "fringe_pixels": 5775,
+    "cleaned_transparent_rgb_pixels": 14354,
+    "alpha_zero_pct": 65.61,
+    "stale_transparent_rgb_pixels": 0
+  },
+  "extra": {
+    "inline_results": 1,
+    "rollout_cleaned": true,
+    "transparent_background_reported": false
+  },
+  "provider_resolved_from": "explicit"
+}

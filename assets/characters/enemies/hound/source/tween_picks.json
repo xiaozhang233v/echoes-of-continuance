@@ -1,0 +1,10 @@
+{
+  "note": "Chosen in-between candidates (2026-10-15). key_a/key_b are the colour-fixed key poses the in-between sits between.",
+  "picks": {
+    "idle_windup": {"candidate": 2, "key_a": "idle",   "key_b": "windup"},
+    "launch":      {"candidate": 1, "key_a": "windup", "key_b": "pounce"},
+    "touchdown":   {"candidate": 1, "key_a": "pounce", "key_b": "whiff"},
+    "rise1":       {"candidate": 1, "key_a": "whiff",  "key_b": "idle"},
+    "rise2":       {"candidate": 1, "key_a": "whiff",  "key_b": "idle"}
+  }
+}

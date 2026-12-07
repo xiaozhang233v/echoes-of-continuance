@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "changed_tracked_files": [
+    "assets/characters/elias_final/source/check_move_pixels.py",
+    "assets/characters/elias_final/source/retime_final.py",
+    "game/assets/characters/elias/manifest.json",
+    "game/assets/characters/elias/sprites/char_elias_run_stop.png"
+  ],
+  "unchanged_other_tracked_files": 7821,
+  "game_gd_file_count": 169,
+  "all_game_gd_byte_identical": true,
+  "all_original_pixel_files_byte_identical": true,
+  "qa_original_bytes_preserved": true,
+  "qa_append_utf8": true,
+  "original_evidence_file_count": 90,
+  "all_original_evidence_byte_identical": true,
+  "branch_unchanged": true,
+  "head_unchanged": true,
+  "baseline": ".scratch/run-stop-retime-baseline/scope.json"
+}

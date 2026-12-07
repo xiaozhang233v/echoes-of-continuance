@@ -1,0 +1,32 @@
+[
+  {
+    "suite": "room_return_visibility_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 2.45,
+    "summary": [
+      "ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0"
+    ]
+  },
+  {
+    "suite": "room_return_input_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 21.49,
+    "summary": [
+      "ROOM RETURN INPUT CHECKS PASSED (297), failures=0"
+    ]
+  },
+  {
+    "suite": "motion_feel_checks",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 4.96,
+    "summary": [
+      "MOTION FEEL CHECKS PASSED (575)"
+    ]
+  }
+]

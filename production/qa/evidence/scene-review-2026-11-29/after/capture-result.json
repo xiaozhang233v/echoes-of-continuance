@@ -1,0 +1,78 @@
+[
+	{
+		"label": "r1-present",
+		"roof_luminance": 0.138708344947497
+	},
+	{
+		"label": "r1-memory",
+		"roof_luminance": 0.10119221135358
+	},
+	{
+		"label": "r3-present",
+		"roof_luminance": 0.138708344947497
+	},
+	{
+		"label": "r3-memory",
+		"roof_luminance": 0.10119221135358
+	},
+	{
+		"label": "r3-blocked-present",
+		"roof_luminance": 0.0962196635442227
+	},
+	{
+		"label": "r3-blocked-memory",
+		"roof_luminance": 0.302371532146037
+	},
+	{
+		"label": "r4-fault-present",
+		"roof_luminance": 0.202803508729587
+	},
+	{
+		"label": "r4-fault-memory",
+		"roof_luminance": 0.100950695009182
+	},
+	{
+		"label": "r4-platform-present",
+		"roof_luminance": 0.120606644868553
+	},
+	{
+		"label": "r4-platform-memory",
+		"roof_luminance": 0.10119221135358
+	},
+	{
+		"label": "r5-present",
+		"roof_luminance": 0.12312737679854
+	},
+	{
+		"label": "r5-memory",
+		"roof_luminance": 0.0999038977218171
+	},
+	{
+		"label": "r7-power-present",
+		"roof_luminance": 0.156762907359749
+	},
+	{
+		"label": "r7-power-memory",
+		"roof_luminance": 0.638605773174763
+	},
+	{
+		"label": "r7-deck-present",
+		"roof_luminance": 0.242571951908022
+	},
+	{
+		"label": "r7-deck-memory",
+		"roof_luminance": 0.610601426142852
+	},
+	{
+		"label": "r5-powered",
+		"roof_luminance": 0.12312737679854
+	},
+	{
+		"label": "r5-memory-connected",
+		"roof_luminance": 0.0999038977218171
+	},
+	{
+		"label": "r7-power-on",
+		"roof_luminance": 0.156762907359749
+	}
+]

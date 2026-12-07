@@ -1,13 +1,13 @@
-# 首个谜题与前景运输修订 · v0.12
+# First puzzle and foreground freight revision · v0.12
 
-前景 FRT-01 货运从 320 降为 200 px/s，连续向左。左右机罩分别承担出料和进料，循环复位藏在机罩内；滚轮与指示箭头同向。它没有碰撞，也不能搭乘。现实层的停运货物和断轨仍保留。
+Foreground freight FRT-01 now moves continuously left at 200 px/s, down from 320. One end housing dispenses cargo and the other receives it, hiding each loop reset inside. Rollers and direction arrows point the same way. The freight has no collision and cannot carry the player. Present retains its stalled cargo and broken rails.
 
-首谜题原来可以直接沿记忆层地板走到电柜，因此 TR-02 虽然能搭乘，却没有解决实际通路问题。
+The original first puzzle let the player walk straight to the cabinet along the Memory floor. TR-02 could carry passengers, but it served no purpose on the route.
 
-现在电柜位于 E-01 高架检修台，位置为 (1820,435)，平台顶部 y=465。两层共用同一块实体检修台、墙面支架、供电线缆和柜体基座。电柜抬离地面的布置，也解释它为什么没有随地板塌落一起毁坏。记忆层为完好的通电柜；现实层保留损坏的门板、露出的线路和可修复断路器。
+The cabinet now stands at (1820,435) on the elevated E-01 service platform, whose top is at y=465. Both layers share the same solid platform, wall brackets, power cables and cabinet base. Its elevation explains how the cabinet survived the floor collapse. Memory has an intact, powered cabinet. Present retains a damaged door panel, exposed wiring and a repairable circuit breaker.
 
-路线：R-01 斜坡 → 跳上记忆层 TR-02 → 搭乘至右端 → 跳上 E-01 → Q 回现实 → E 恢复供电。TR-02 右端延伸到 x=1618，轨道末端与 E-01 左侧对应。修复后可在平台上再次切回记忆，向右落到走廊继续通行。
+Route: climb ramp R-01 → jump onto TR-02 in Memory → ride to the right end → jump onto E-01 → press Q to return to Present → press E to restore power. TR-02 extends right to x=1618, where the end of its track lines up with the left edge of E-01. After the repair, switch back to Memory on the platform and drop right into the corridor.
 
-原 F-02、H-01 楼板边缘与两层位置关系保持一致。记忆层 F-02 完整盖板承担失误后的返回路线；不需要增设一个为了强迫搭乘而挖的坑。检修台比地面高 145 px，高于玩家约 82 px 的正常跳跃高度；实体平台和互动视线检查防止从正下方跳起隔空修柜。目标文字和现场标牌提示检修台与搭乘路线。
+The original F-02 and H-01 floor edges retain their positions relative to both layers. The intact F-02 cover in Memory offers a return route after a missed jump, without an artificial pit to force the player to ride. The platform stands 145 px above the floor, beyond the normal jump height of about 82 px. The solid platform and interaction line-of-sight check prevent repairs by jumping directly underneath. The objective and local signs point to the platform and the ride.
 
-核对要点：从地面中央及两侧跳跃不能操作电柜；台上只可在现实层恢复供电；真实搭乘和跳台能完成谜题并打开后续门；漏跳后记忆层地板可安全站立；暂停、转向、跳离、Q 和检查点恢复继续按原机制工作。完整通关输入仍从医疗舱开始，包含后续液压桥谜题。
+Checks: a jump from the center or either side at ground level cannot operate the cabinet. Power can be restored only in Present on the platform. Riding and jumping across completes the puzzle and opens the next door. The Memory floor provides safe footing after a miss. Pause, reversal, jumping off, Q and checkpoint recovery retain their original behavior. The full input-driven playthrough starts at the medical pod and includes the later hydraulic bridge puzzle.

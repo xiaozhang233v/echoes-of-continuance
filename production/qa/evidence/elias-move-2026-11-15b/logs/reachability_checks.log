@@ -1,0 +1,13 @@
+COMMAND: C:\Users\<user>\Documents\ChatGPT\CAO_Final\output\tools\godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe --headless --fixed-fps 60 --path C:\Users\<user>\Documents\ChatGPT\CAO_Final\game --log-file C:\Users\<user>\Documents\ChatGPT\CAO_Final\production\qa\evidence\elias-move-2026-11-15b\logs\reachability_checks.engine.log -s res://tests/reachability_checks.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+REACHABILITY CLOCK: physics 60 Hz, time_scale 1.00; --fixed-fps 60 removes real-time waiting
+REACHABILITY SCAN: 187 cases/room-layer (16 double timings x 11 takeoffs + singles), 561 total attempts; farthest landable x follows each scan
+REACHABILITY r7 layer 0: 176 double combinations + 11 single jumps; coyote 80; actual double jumps 176; farthest x 17086.69 (526.69 after edge), far ledge 17130.00
+REACHABILITY r7 layer 1: 176 double combinations + 11 single jumps; coyote 80; actual double jumps 176; farthest x 16798.93 (238.93 after edge), far ledge 17130.00
+REACHABILITY r4 layer 0: 176 double combinations + 11 single jumps; coyote 80; actual double jumps 176; farthest x 7926.64 (526.64 after edge), far ledge 7970.00
+REACHABILITY R4 positive route ends at (8110.526, 545.924), layer 0
+REACHABILITY elapsed 35.022 s
+REACHABILITY CHECKS PASSED (2818; 561 attempts)
