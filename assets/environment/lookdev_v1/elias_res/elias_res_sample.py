@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SRC = Path(r'C:/Users/jstzl/Desktop/echoes-of-continuance-main/assets/characters/elias_final/source')
+SRC = Path(r'C:/Users/<user>/Desktop/echoes-of-continuance-main/assets/characters/elias_final/source')
 OUT = Path(__file__).parent
 sys.path.insert(0, str(SRC))
 import pix_rows as PR  # noqa: E402

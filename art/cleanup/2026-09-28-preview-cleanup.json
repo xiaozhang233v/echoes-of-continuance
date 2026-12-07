@@ -1,7 +1,7 @@
 {
   "date": "2026-09-28",
   "status": "all_candidates_deleted_and_verified",
-  "workspace": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main",
+  "workspace": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main",
   "count": 295,
   "bytes": 182667382.0,
   "files": [
@@ -2075,51 +2075,51 @@
   "approval": "User explicitly approved deletion of remaining 288 outdated preview images on 2026-09-28",
   "preserved_models": [
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_high_white.glb",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_high_white.glb",
       "hash": "EF571FE4AC1158928152AFFC886CBD7FC4B6F35E82AB066A860E83DA8D72C936"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_texture.glb",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_texture.glb",
       "hash": "EF7B611A9699D1F1F7A8C77CC32817E09CE981AFFBFBB2A6CF785DDB2FACAB9E"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_v01.blend",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\arc_cutter_v01.blend",
       "hash": "C78136DAC12DED3CBEB9A6334C9678F653EAEBD01E8B2384E79AD5ADA39303F1"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_feature_with_bones.glb",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_feature_with_bones.glb",
       "hash": "09EB9D35D567A83803836908F3A9D71C207B1DDF6B606EE525F2CE87137DE1E7"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_main_feature_textured.blend",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_main_feature_textured.blend",
       "hash": "90BAB07923108EC93F30B33654B175C4C62E0997A1155D02AB0036ECEF4CF45D"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_main_feature_textured.glb",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_main_feature_textured.glb",
       "hash": "F4CDF36F8F83EEFC4865AFF72227166D3C00DB255F4991B81ECB690D866644AB"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v2.blend",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v2.blend",
       "hash": "C66D28E8F76DD7861E0559C19826061D10CB7793DAEB4083759FCE9E0CC47763"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v2.blend1",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v2.blend1",
       "hash": "56742D7352A2C68741090AD83E405111430DB2EB7A98BEA994E1785C8CA99A64"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v3.blend",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v3.blend",
       "hash": "AC8EE062F6C4BF6F675E66A02C035B024957A374C8554846BEE0445C87555950"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v3.blend1",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon_v3.blend1",
       "hash": "184528C43C084AB90251E0BB6BBAC93E043C53719BB6BE48B3A444A473A18D91"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon.blend",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon.blend",
       "hash": "21659E559CC2119D36B4DC22EDE63737ADF40BA76E2AE330B4667125738FCD07"
     },
     {
-      "path": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon.blend1",
+      "path": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\glb_model\\master_with_weapon.blend1",
       "hash": "29DA83660DB1B83FB45D3496E6B9CC504183445E48EE7A3B751E7332445CC2A3"
     }
   ]

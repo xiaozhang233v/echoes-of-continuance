@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -u
-R="C:/Users/jstzl/.claude/skills/sprite-gen"; SG="$R/.venv/Scripts/sprite-gen"
+R="C:/Users/<user>/.claude/skills/sprite-gen"; SG="$R/.venv/Scripts/sprite-gen"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 for p in wall floor props; do for n in 1 2; do
   "$SG" gen --provider codex --prompt-file prompts/$p.txt --ref refs/ref_elias120_x3.png --transparent --chroma-key magenta \

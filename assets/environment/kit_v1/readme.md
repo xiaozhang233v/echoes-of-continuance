@@ -109,7 +109,7 @@ The `light_*` pieces use additive blending (`CanvasItemMaterial` in Godot, blend
 
 ```bash
 cd assets/environment/kit_v1/source
-C:/Users/jstzl/.claude/skills/sprite-gen/.venv/Scripts/python scripts/build_kit.py
+C:/Users/<user>/.claude/skills/sprite-gen/.venv/Scripts/python scripts/build_kit.py
 ```
 
 - The `present/`, `memory/` and `previews/` outputs and this readme are generated from `raw/` and `picks/*.json`. The same inputs produce byte-identical output.

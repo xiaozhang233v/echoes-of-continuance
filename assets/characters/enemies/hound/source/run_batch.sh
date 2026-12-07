@@ -3,7 +3,7 @@
 # Uses the ChatGPT quota of whoever is logged in to codex. Outputs land in raw/ (overwrites k_*).
 # Run from this folder: bash run_batch.sh
 set -u
-R="${SPRITE_GEN_ROOT:-C:/Users/jstzl/.claude/skills/sprite-gen}"
+R="${SPRITE_GEN_ROOT:-C:/Users/<user>/.claude/skills/sprite-gen}"
 SG="$R/.venv/Scripts/sprite-gen"; [ -x "$SG" ] || SG="$R/.venv/bin/sprite-gen"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 CONCEPT=../../design/concepts/concept_hound_sheet_a2.png

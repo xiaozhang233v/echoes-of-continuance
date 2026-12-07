@@ -2,15 +2,15 @@
   "kind": "sprite-gen-image-report",
   "provider": "codex",
   "prompt": "Image 1 is our player character, a pixel-art game sprite 120 px tall, shown enlarged 3x on grey (every pixel is a 3x3 block). Image 2 is an approved sample of this location's art style: match its materials, palette, pixel size, shading and level of detail exactly, but do not copy its layout.\nGame: a 2D side-scrolling action-puzzle game set years after civilisation collapsed. This location is an abandoned research facility at the edge of a ruined city, left untouched for years: decayed industry being reclaimed by nature, failing emergency lights in a sealed space, the scale of what was lost.\nDraw one image: on the LEFT an exact, unchanged copy of image 1 as a size reference, then a clear empty gap, then on the RIGHT the environment piece described below, at exactly image 1's pixel size (every pixel one 3x3 block) and at the correct real-world scale next to the character, strict side view (flat 2D side-scroller elevation, no perspective floor, no visible top or side faces).\nPixel-art rules: crisp square blocks, deliberate pixel clusters, hand-placed shading with 3-4 value steps per material, no anti-aliasing, no gradients, no noise texture, no blur.\nColour rules: desaturated earth tones - rust brown, dust and sand, damp grey concrete, charcoal, muted moss green for overgrowth. Light is warm and failing: the only glowing colour is sodium amber from broken emergency lamps. No cyan, no blue light, no magenta, no pink, no red, no bright white. Shadows are warm brown-black, never blue.\nDecay shapes show years, not one explosion: sagging slabs, long vertical water stains, rust streaks, moss and vines growing through cracks, standing water. No blast craters, no fire, no people, no text, no letters, no numbers, no logos, no frame or border.\nPieces - a row of six separate distant ruined tower silhouettes, each standing on its own with a clear empty gap between them, seen very far away through haze (background plane: no dark outline): skyscrapers and apartment towers years after the collapse, broken tops, exposed girders, missing floors, a few draped in vines, drawn simple with large soft shapes and very little detail, low contrast, pale cold grey with a hint of warm dust. In the image each tower appears between 1.5 and 3 times the character's height tall. Each tower has a flat bottom edge (it fades into fog there). All in the same flat side view.\n\nThe entire background is one perfectly flat, uniform pure magenta chroma-key fill (#FF00FF) with no gradient, no texture, no shadow and no ground line.",
-  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png",
-  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png.raw.png",
+  "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png",
+  "raw": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png.raw.png",
   "raw_bytes": 1504509,
   "elapsed_seconds": 81.681,
   "model": null,
   "session_id": "01a1797c-7f21-7141-b119-cb6dc4863211",
   "refs": [
-    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\ref_elias120_x3.png",
-    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\style_pre_far_lookdev.png"
+    "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\ref_elias120_x3.png",
+    "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\refs\\style_pre_far_lookdev.png"
   ],
   "transparent": true,
   "alpha": {
@@ -27,7 +27,7 @@
       "alpha_zero_pct": 0.0,
       "border_alpha_zero_pct": 0.0
     },
-    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png",
+    "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png",
     "mode": "RGBA",
     "method": "ycbcr",
     "size": "2149x732",
@@ -39,7 +39,7 @@
     "stale_transparent_rgb_pixels": 0
   },
   "chroma": {
-    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png",
+    "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\environment\\kit_v1\\source\\raw\\pre_far_city_1.png",
     "mode": "RGBA",
     "method": "ycbcr",
     "size": "2149x732",

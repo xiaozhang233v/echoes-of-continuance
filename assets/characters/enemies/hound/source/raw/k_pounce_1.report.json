@@ -2,15 +2,15 @@
   "kind": "sprite-gen-image-report",
   "provider": "codex",
   "prompt": "Image 1 is our robot hound game sprite, 48 px tall in its idle stance, shown enlarged 18x on grey. Image 2 is its concept sheet; the small pose thumbnails along its bottom row show the action.\nDraw the same hound in a new pose as one game sprite at exactly image 1's resolution: every pixel is one 18x18 block, the same body size, head size, leg thickness, colours and design as image 1 (wedge muzzle, ear fins, one horizontal visor slit with no eyes, olive-gunmetal plates over a charcoal frame, flank battery strip, cable tail with amber tip, small muted purple neck stripe). Only the pose changes.\nRendering: a 1-pixel dark outline (#181615), image 1's colours only, crisp square blocks, no anti-aliasing, no gradients, no motion blur, no speed lines, no shadow, no floor line, no text. One sprite, centred.\nPose - mid-air pounce: the whole body stretched out horizontally in flight, front legs reaching forward with claws spread, hind legs extended straight back, jaw wide open showing alloy pins, ears pinned back, cable tail streaming straight behind. No paw touches the ground. The visor slit and battery strip stay bright amber.\n\nSeen from the exact side, facing left.\n\nThe subject must be facing left (toward the left edge of the image), regardless of the reference image's orientation. Preserve the subject's design.\n\nThe entire background is one perfectly flat, uniform pure green chroma-key fill (#00FF00) with no gradient, no texture, no shadow and no ground line.",
-  "out": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png",
-  "raw": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png.raw.png",
+  "out": "C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\C--Users-<user>-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png",
+  "raw": "C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\C--Users-<user>-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png.raw.png",
   "raw_bytes": 1332838,
   "elapsed_seconds": 48.766,
   "model": null,
   "session_id": "01a13ffe-70f4-76f0-b4c0-6c11c68b7d17",
   "refs": [
-    "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\ref_j48_x18.png",
-    "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\concepts\\A_2.png"
+    "C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\C--Users-<user>-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\ref_j48_x18.png",
+    "C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\C--Users-<user>-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\concepts\\A_2.png"
   ],
   "transparent": true,
   "alpha": {
@@ -27,7 +27,7 @@
       "alpha_zero_pct": 0.0,
       "border_alpha_zero_pct": 0.0
     },
-    "out": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png",
+    "out": "C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\C--Users-<user>-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png",
     "mode": "RGBA",
     "method": "ycbcr",
     "size": "1583x994",
@@ -39,7 +39,7 @@
     "stale_transparent_rgb_pixels": 0
   },
   "chroma": {
-    "out": "C:\\Users\\jstzl\\AppData\\Local\\Temp\\claude\\C--Users-jstzl-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png",
+    "out": "C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\C--Users-<user>-Desktop-echoes-of-continuance-main\\bec966b8-57fb-42f7-bf06-cdecefe230e7\\scratchpad\\enemies\\pixel\\k_pounce_1.png",
     "mode": "RGBA",
     "method": "ycbcr",
     "size": "1583x994",
