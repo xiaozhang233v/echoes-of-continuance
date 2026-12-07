@@ -48,7 +48,8 @@ func build() -> void:
 	b.piece("prop_vines_a.png", Vector2(x0 + 1700, ceiling + 10), "tl", SliceBuilder.PRESENT, -1)
 	# Keep the breach jamb visible; the solid-black foreground cable stamp obscured it.
 	partition(x1, ground, ceiling)
-	b.piece("prop_blast_door_open_b.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
+	sliding_door = SlidingDoor.new(self, x1, "prop_blast_door_closed_b.png",
+		func() -> bool: return world.cleared_encounters.has(&"c1"))
 	trigger(Rect2(AMBUSH_X, ground - 300, 40, 300), _spring, 1, true)
 	scout = enemy(SCOUT, Vector2(SCOUT_X, ground - 40), &"c1")
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r2_entry", Vector2(x0 + 140, ground - 60)), 3, true)
@@ -81,7 +82,10 @@ func _spring(_zone: SliceTrigger) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if world == null or not sprung:
+	if world == null:
+		return
+	sliding_door.check_fights()
+	if not sprung:
 		return
 	if _lock > 0.0:
 		_lock -= delta

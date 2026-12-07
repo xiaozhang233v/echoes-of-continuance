@@ -108,11 +108,11 @@ The screenshot evidence is stored with Git LFS. Install [Git LFS](https://git-lf
 | Room | Contents |
 |---|---|
 | R1 | Waking pod |
-| R2 | Hound ambush (C1, including Scout) |
+| R2 | Defeat Scout and the ambush hound (C1) to open the exit. |
 | R3 | First layer switch |
 | R4 | Collapsed transfer area |
 | R5 | Shift-change puzzle |
-| R6 | Fight after power is restored (C2, including Gun), then Bulwark (C3) |
+| R6 | Defeat the powered-up hounds (C2, including Gun) and Bulwark (C3) to open the exit. |
 | R7 | Pressure bridge, including Arc |
 | R8 | Observation deck |
 
@@ -125,8 +125,8 @@ The screenshot evidence is stored with Git LFS. Install [Git LFS](https://git-lf
 ## Puzzle walkthroughs
 
 - **R4 fracture.** Cross the small crack in Memory. For the 510 px gap, jump in Present. Once past the west Memory divider, switch in midair, land on the intact floor and return to Present before the east gate. The final platform collapses about 2 seconds after you step onto it. Switch to Memory in time to catch yourself, continue in Memory past the blockage that fills the Present corridor, then switch back before the gate at the end of Memory. A full room respawn restores the collapsed platform. A shallow fall costs one health point and returns Elias to the near bank if he survives.
-- **R5 shift panel.** Enter Memory to watch the staff member operate A, C and the main lever in order. Use the terminal to replay. Return to Present and operate A → C → main lever. Wait for the power pulse to reach the service door. The earlier build showed a light traveling along the cable. In the current slice, local status lamps show the supply and the camera reveals the door opening. A wrong input identifies the tripped breaker and releases the closed switches one by one. Wait for the reset to finish.
-- **R7 pressure bridge.** Turn on the power on F1 in Present. Switch to Memory and take the west stairs to F2 west, then switch back. Divert power to the bridge, wait for it to reach the top, insert the bridgehead pin, then divert power to the gate. Arc wakes when you cross the bridge and reach F2 east. After the fight, take the east stairs to F3 in Memory and switch back to Present to leave. This route requires no backtracking.
+- **R5 shift panel.** Enter Memory to watch the staff member operate A, C and the main lever in order. Use the terminal to replay. Return to Present and operate A → C → main lever. Wait for the power pulse to reach the service door. The earlier build showed a light traveling along the cable. In the current slice, local status lamps show the supply. The camera pans to the service door, then the door slides up into the lintel. A wrong input identifies the tripped breaker and releases the closed switches one by one. Wait for the reset to finish.
+- **R7 pressure bridge.** Turn on the power on F1 in Present. Switch to Memory and take the west stairs to F2 west, then switch back. Divert power to the bridge, wait for it to reach the top, insert the bridgehead pin, then divert power to the gate. The camera shows the Present gate sliding up into the lintel. Arc wakes when you cross the bridge and reach F2 east. After the fight, take the east stairs to F3 in Memory and switch back to Present to leave. This route requires no backtracking.
 - **R7 interlocks and retries.** Insert the pin before diverting power from the bridge to the gate. A pinned bridge stays up without power. The gate closes when power is lost and opens when power returns. The earlier build preserved power, distributor and pin progress at the F2 west checkpoint. In the current slice, death returns Elias to the room entrance and resets the hydraulics. The original F1 Memory terminal replayed the engineer's sequence. The current Memory wall display shows the four steps, and the bridge and gate operate only in Present.
 - **R8 ending.** Walk right along the observation deck. After the fade, choose `Replay` or `Quit`. Replay is selected by default. Use Up / Down and Enter, or click with the mouse. Replay reloads the slice.
 

@@ -5,6 +5,9 @@ extends Node2D
 ## respawns at its entry. Entering the room's x range frames the
 ## camera on [member frame_rect].
 
+const SlidingDoor := preload("res://slice/props/sliding_door.gd")
+
+var sliding_door: SlidingDoor
 var world: SliceWorld
 var b: SliceBuilder
 var room_id: StringName
@@ -34,6 +37,9 @@ func setup(owner_world: SliceWorld, builder: SliceBuilder, id: StringName) -> vo
 	ground = data.ground
 	frame_rect = SliceLayout.frame(id)
 	build()
+	if sliding_door:
+		sliding_door.check_fights(false)
+		world.ready.connect(func() -> void: world.player.died.connect(_restore_hint_camera), CONNECT_ONE_SHOT)
 	if depth == null:
 		enable_depth()
 	_entry_trigger = trigger(Rect2(x0, -2000, x1 - x0, 4000), _on_entered, 3, false)
@@ -92,6 +98,9 @@ func update_past_hint() -> void:
 
 ## Rewind only this room's triggers, actors and encounter progress.
 func reset_room() -> void:
+	# Latch cleared fights before their enemies and encounter flags reset.
+	if sliding_door:
+		sliding_door.check_fights(false)
 	_restore_hint_camera()
 	for zone in world.triggers:
 		if zone != _entry_trigger and is_ancestor_of(zone):
@@ -127,6 +136,8 @@ func enter_at_spawn() -> void:
 func _on_entered(_trigger: SliceTrigger) -> void:
 	if world.room_wipe_active or world.death_timer >= 0.0 or world.player.health <= 0:
 		return
+	if sliding_door:
+		sliding_door.check_fights(false)
 	var from := world.current_room
 	if from == &"" or from == room_id:
 		world.camera.bounds = frame_rect
@@ -196,6 +207,8 @@ func _restore_hint_camera() -> void:
 		return
 	# Leaving mid-pan must still release the powered door.
 	_finish_hint_pan()
+	if sliding_door:
+		sliding_door.finish_opening()
 	world.camera.target = _hint_previous_target if is_instance_valid(_hint_previous_target) else world.player
 	world.camera.bounds = _hint_previous_bounds
 	world.player.move_speed_scale = _hint_move_scale

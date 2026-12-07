@@ -226,7 +226,7 @@ def main():
     assert track['mandatory_failures'] == failures and timing['weapon_acceptance_failures'] == failures
     expected_notes = {item['id']: f"TOOL VISIBLE < {item['required']}" for item in failures}
     assert timing['review_notes'] == expected_notes, 'Unreported or incorrect artwork acceptance warnings'
-    assert any('\u4e00' <= c <= '\u9fff' for c in (OUT / 'report.md').read_text(encoding='utf-8')), 'Chinese report missing'
+    assert any(0x4E00 <= ord(c) <= 0x9FFF for c in (OUT / 'report.md').read_text(encoding='utf-8')), 'Chinese report missing'
     for warning in warnings:
         print('WARNING:', warning)
     print(f'Integrity passed: {len(baseline)} protected files, 7 byte-identical reused images, 10 pose/tone/weapon-connection checks, exact fix4 timelines and all 6 decoded GIFs. Visual pose review remains separate.')

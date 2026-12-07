@@ -21,11 +21,11 @@ PALETTE = np.array(Image.open(HERE.parent / 'final_air/pal_v6.png').getpalette()
 LUMA = np.array([.299, .587, .114])
 OUTLINE = (24, 22, 21)
 CYAN = (120, 236, 255)
-NAMES = {1: '\u6df1\u8272\u8863\u88e4', 2: '\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272', 3: '\u9774\u5b50', 4: '\u56f4\u5dfe\u6d45\u5e03', 5: '\u76ae\u80a4'}
+NAMES = {1: 'dark_clothes', 2: 'brown_belts_and_wraps', 3: 'boots', 4: 'light_scarf_cloth', 5: 'skin'}
 NEUTRAL = [7, 12, 14, 17, 19, 20, 21, 22, 25, 27]
 BROWN = [5, 6, 8, 9, 10, 11, 13, 15, 16, 18, 23, 24, 26, 28]
 RAMPS = {1: NEUTRAL, 2: BROWN, 3: NEUTRAL + BROWN, 4: [0, 2, 3, 4, 5, 6], 5: [1, 2, 4, 5, 8, 9]}
-HAIR = {6: '\u6696\u68d5\u5934\u53d1', 7: '\u4e2d\u6027\u7070\u53d1\u7f15'}
+HAIR = {6: 'warm_brown_hair', 7: 'neutral_gray_hair_strands'}
 HAIR_RAMPS = {6: BROWN, 7: [3] + NEUTRAL}
 
 # The saved statistics use these original material IDs as dictionary keys.

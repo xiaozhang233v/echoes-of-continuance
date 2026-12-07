@@ -137,33 +137,215 @@ func test_demo(room: SliceRoom, actor: BehaviorModel, id: StringName) -> void:
 	layer(0)
 
 
-func check_door_reveal(id: String, focus: Vector2, started: Callable, fully_open: Callable) -> void:
+func visible_rect(art: Sprite2D) -> Rect2:
+	if not art.is_visible_in_tree():
+		return Rect2()
+	return art.global_transform * art.get_rect()
+
+
+func check_door_reveal(id: String, focus: Vector2, head: float, art: Sprite2D, body: CollisionObject2D) -> void:
 	var rate := Engine.physics_ticks_per_second
 	var arrived := -1
 	var opening := -1
 	var opened := -1
 	var returned := -1
+	var closed := visible_rect(art)
+	var clipped := true
+	var released := -1
+	var intermediate_heights := {}
+	var quarter_travel := -1.0
+	var three_quarter_travel := -1.0
 	for frame in range(rate * 3):
 		await physics_frame
 		if arrived < 0 and world.camera.get_screen_center_position().distance_to(focus) <= 8.0:
 			arrived = frame
-		if opening < 0 and started.call():
+		var rect := visible_rect(art)
+		clipped = clipped and (not rect.has_area() or rect.position.y >= head - 0.01)
+		if body.collision_layer == 0 and released < 0:
+			released = frame
+		if rect != closed and opening < 0:
 			opening = frame
-		if opened < 0 and fully_open.call():
+		if rect.has_area() and rect != closed:
+			intermediate_heights[snappedf(rect.end.y, 0.1)] = true
+			var travel := (closed.end.y - rect.end.y) / (closed.end.y - head)
+			if frame - opening == roundi(rate * 0.25):
+				quarter_travel = travel
+			if frame - opening == roundi(rate * 0.75):
+				three_quarter_travel = travel
+		if not rect.has_area() and opened < 0:
 			opened = frame
-		if frame > 0 and world.camera.target == world.player:
+		if opening >= 0 and world.camera.target == world.player:
 			returned = frame
 			break
 	var timeout := ceili(0.8 * rate)
 	var due := mini(arrived, timeout) if arrived >= 0 else timeout
 	# A physics observer can see the camera callback and a committed gate transform on adjacent ticks.
 	check(opening >= due - 1 and opening <= due + 2, id + " door starts at camera arrival or the 0.8 s timeout")
-	if id == "R5":
-		check(arrived >= 0 and arrived < timeout - 2, "R5 camera reaches the door before the timeout")
-		check(opened == opening and opening >= 0, "R5 swaps both door sprites and releases collision together")
+	if id != "R7":
+		check(arrived >= 0 and arrived < timeout - 2, id + " camera reaches the door before the timeout")
+		check(quarter_travel > 0.0 and quarter_travel < 0.23 and three_quarter_travel > 0.77 and three_quarter_travel < 1.0, id + " eases into and out of the slide")
 	else:
-		check(opening >= 0 and opened - opening >= ceili(0.95 * rate), "R7 gate takes at least 0.95 s to rise")
-	check(opened >= 0 and returned - opened >= ceili(0.8 * rate), id + " camera returns to Elias after holding the fully open door for 0.8 s")
+		check((arrived < 0 or arrived >= timeout) and absi(opening - timeout) <= 2, "R7 starts at the timeout when the camera stays outside the arrival radius")
+	check(released >= due - 1 and absi(released - opening) <= 2, id + " releases collision as the slide starts")
+	check(clipped, id + " visible art stays below the head throughout opening")
+	check(intermediate_heights.size() >= 10 and opening >= 0 and opened - opening >= ceili(0.95 * rate), id + " shows a continuous slide lasting at least 0.95 s")
+	check(opened >= 0 and returned - opened >= ceili(0.8 * rate), "%s camera holds the fully open door for 0.8 s (open frame %d, return %d)" % [id, opened, returned])
+
+
+func centre_camera() -> void:
+	world.camera.look_ahead = 0.0
+	world.camera.frame_offset = Vector2.ZERO
+	world.camera.vertical_dead_zone = 0.0
+	world.camera.snap_to_target()
+	world.camera.set_physics_process(true)
+
+
+func door_sprite(at_x: float) -> Sprite2D:
+	for art: Sprite2D in world.find_children("*", "Sprite2D", true, false):
+		if art.texture and "prop_blast_door_closed_" in art.texture.resource_path and art.is_visible_in_tree():
+			var rect := visible_rect(art)
+			if rect.position.x <= at_x and at_x < rect.end.x:
+				return art
+	return null
+
+
+func solid_at(at: Vector2, bits: int) -> StaticBody2D:
+	for body: StaticBody2D in world.find_children("*", "StaticBody2D", true, false):
+		if body.collision_layer == bits:
+			for child in body.get_children():
+				if child is CollisionShape2D and child.shape is RectangleShape2D:
+					var bounds: Rect2 = child.global_transform * child.shape.get_rect()
+					if bounds.has_point(at):
+						return body
+	return null
+
+
+func test_combat_door(id: StringName) -> void:
+	await load_slice()
+	world.begin_at(id)
+	var room = world.rooms[id]
+	var head: float = room.ground - SliceLayout.DOOR_HEIGHT
+	var focus := Vector2(room.x1, (room.ground + head) / 2.0)
+	var body := solid_at(focus, 3)
+	var art := door_sprite(room.x1)
+	check(body != null and art != null, str(id) + " starts with closed art and a solid two-layer exit")
+	if not body or not art:
+		return
+	world.player.position = focus - Vector2(220, 0)
+	centre_camera()
+	world.testing = false
+	world.reduced_motion = false
+	room.set_physics_process(true)
+	if id == &"r2":
+		room._spring(null)
+		room.scout.state = HoundVariant.State.GONE
+		world._check_encounter_cleared()
+		await physics_frame
+		check(body.collision_layer == 3 and not world.cleared_encounters.has(&"c1"), "R2 remains locked while the ambush hound survives")
+		room.hound.state = PatrolHound.State.GONE
+		world._check_encounter_cleared()
+	else:
+		world.cleared_encounters[&"c2"] = true
+		await physics_frame
+		await physics_frame
+		check(body.collision_layer == 3 and visible_rect(art).has_area() and world.camera.target == world.player, "R6 remains shut with only c2 cleared")
+		world.cleared_encounters[&"c3"] = true
+	await check_door_reveal(str(id).to_upper(), focus, head, art, body)
+	world.respawn()
+	check(body.collision_layer == 0 and not visible_rect(art).has_area(), str(id) + " exit remains open after respawn")
+	world.testing = true
+	world.begin_at(&"r3")
+	world.begin_at(id)
+	check(body.collision_layer == 0 and not visible_rect(art).has_area() and world.camera.target == world.player, str(id) + " re-entry preserves the open exit")
+
+
+func test_combat_door_interruptions() -> void:
+	for id: StringName in [&"r2", &"r6"]:
+		await load_slice()
+		world.begin_at(id)
+		var room = world.rooms[id]
+		var focus := Vector2(room.x1, room.ground - SliceLayout.DOOR_HEIGHT / 2.0)
+		var body := solid_at(focus, 3)
+		var art := door_sprite(room.x1)
+		if not body or not art:
+			continue
+		var closed := visible_rect(art)
+		room.set_physics_process(true)
+		world.testing = false
+		world.reduced_motion = false
+		centre_camera()
+		if id == &"r2":
+			world.cleared_encounters[&"c1"] = true
+			await physics_frame
+			await physics_frame
+			check(world.camera.target != world.player and body.collision_layer == 3, "R2 interrupted pan starts with the door shut")
+			world.player.health = 0
+			world.player.died.emit()
+			await physics_frame
+			await physics_frame
+			check(body.collision_layer == 0 and not visible_rect(art).has_area(), "Death during the R2 pan immediately finishes the exit")
+			world.respawn()
+		else:
+			world.cleared_encounters[&"c2"] = true
+			world.cleared_encounters[&"c3"] = true
+			for frame in range(Engine.physics_ticks_per_second * 2):
+				await physics_frame
+				if body.collision_layer == 0 and visible_rect(art) != closed:
+					break
+			check(body.collision_layer == 0 and visible_rect(art).has_area(), "R6 interruption occurs during the slide")
+			world.begin_at(&"r7")
+			check(body.collision_layer == 0 and not visible_rect(art).has_area() and world.camera.target == world.player, "Leaving R6 during the slide finishes the exit and restores the camera")
+
+
+func test_combat_door_shortcuts() -> void:
+	await load_slice()
+	var r2 = world.rooms[&"r2"]
+	var focus := Vector2(r2.x1, r2.ground - SliceLayout.DOOR_HEIGHT / 2.0)
+	var art := door_sprite(r2.x1)
+	var body := solid_at(focus, 3)
+	if art and body:
+		world.cleared_encounters[&"c1"] = true
+		world.begin_at(&"r2")
+		check(body.collision_layer == 0 and not visible_rect(art).has_area() and world.camera.target == world.player, "R2 loads open when c1 is already cleared")
+	await load_slice()
+	world.begin_at(&"r6")
+	var r6 = world.rooms[&"r6"]
+	focus = Vector2(r6.x1, r6.ground - SliceLayout.DOOR_HEIGHT / 2.0)
+	body = solid_at(focus, 3)
+	art = door_sprite(r6.x1)
+	if not art or not body:
+		return
+	world.testing = false
+	world.reduced_motion = true
+	r6.set_physics_process(true)
+	world.enter_encounter(&"c3")
+	r6.bulwark.state = BulwarkHound.State.GONE
+	world._check_encounter_cleared()
+	await physics_frame
+	await physics_frame
+	check(body.collision_layer == 3 and world.camera.target == world.player, "Clearing c3 first leaves the exit shut")
+	r6.gun.state = HoundVariant.State.GONE
+	for hound in r6.hounds:
+		hound.state = PatrolHound.State.GONE
+	await physics_frame
+	await physics_frame
+	check(body.collision_layer == 0 and not visible_rect(art).has_area() and world.camera.target == world.player, "Reduced motion opens R6 immediately when the remaining c2 fighters are gone")
+
+
+func test_memory_gantry() -> void:
+	await load_slice()
+	var room = world.rooms[&"r4"]
+	var positions: Array[Vector2] = []
+	layer(1)
+	for art: Sprite2D in world.find_children("*", "Sprite2D", true, false):
+		if art.texture and art.texture.resource_path.ends_with("env_outerlab_mem_gantry_platform_a.png") and art.is_visible_in_tree() and art.z_index == -1:
+			positions.append(art.global_position)
+	for x in [room.PLATFORM.x, room.PLATFORM.x + 300.0]:
+		check(positions.has(Vector2(x, room.ground - 6)), "R4 Memory gantry platform at x=%d" % x)
+	var expected := Rect2(room.PLATFORM.x, room.ground, room.PLATFORM.y - room.PLATFORM.x, 40)
+	var body := solid_at(expected.get_center(), 2)
+	var shape: CollisionShape2D = body.get_child(0) if body else null
+	check(shape != null and shape.global_transform * shape.shape.get_rect() == expected, "R4 Memory gantry retains its original collider")
 
 
 func test_machine_door_reveals() -> void:
@@ -174,21 +356,17 @@ func test_machine_door_reveals() -> void:
 	world.reduced_motion = false
 	world.player.position = Vector2(room.LEVER_X, room.ground - 60)
 	# Centre this pan on its target to exercise arrival before the timeout.
-	world.camera.look_ahead = 0.0
-	world.camera.frame_offset = Vector2.ZERO
-	world.camera.vertical_dead_zone = 0.0
-	world.camera.snap_to_target()
-	world.camera.set_physics_process(true)
+	centre_camera()
 	use(room, &"a")
 	use(room, &"c")
 	use(room, &"lever")
 	await room.powered
 	check(room.is_powered and world.rooms[&"r6"].powered and world.checkpoint_id == &"r5_power", "R5 restores R6 power and the checkpoint on the powered signal")
-	check(room.door_closed_art.visible and not room.door_open_art.visible and room.door_body.collision_layer == 3, "R5 door is shut and solid on the powered signal")
+	var art := door_sprite(room.DOOR_X)
+	check(art != null and room.door_body.collision_layer == 3, "R5 door is shut and solid on the powered signal")
 	var focus := Vector2(room.DOOR_X, room.ground - SliceLayout.DOOR_HEIGHT / 2.0)
-	await check_door_reveal("R5", focus,
-		func() -> bool: return not room.door_closed_art.visible or room.door_open_art.visible or room.door_body.collision_layer != 3,
-		func() -> bool: return not room.door_closed_art.visible and room.door_open_art.visible and room.door_body.collision_layer == 0)
+	if art:
+		await check_door_reveal("R5", focus, room.ground - SliceLayout.DOOR_HEIGHT, art, room.door_body)
 
 	await load_slice()
 	world.begin_at(&"r7")
@@ -204,9 +382,14 @@ func test_machine_door_reveals() -> void:
 	world.camera.set_physics_process(true)
 	room.set_physics_process(true)
 	use(room, &"distributor")
-	await check_door_reveal("R7", room.GATE.get_center(),
-		func() -> bool: return room.gate.position.y < room.GATE.position.y,
-		func() -> bool: return is_equal_approx(room.gate.position.y, room.GATE.position.y - room.GATE.size.y))
+	await check_door_reveal("R7", room.GATE.get_center(), room.GATE.position.y, room.gate_art, room.gate)
+	use(room, &"power")
+	var clipped := true
+	for frame in range(Engine.physics_ticks_per_second + 2):
+		await physics_frame
+		var rect := visible_rect(room.gate_art)
+		clipped = clipped and (not rect.has_area() or rect.position.y >= room.GATE.position.y - 0.01)
+	check(clipped and visible_rect(room.gate_art).has_area(), "R7 visible art stays below the head throughout closing")
 
 
 func test_r5() -> void:
@@ -384,6 +567,11 @@ func test_r7() -> void:
 func run() -> void:
 	TranslationServer.set_locale("en")
 	print("PUZZLE FEEDBACK: real-room interaction and timing checks")
+	await test_combat_door(&"r2")
+	await test_combat_door(&"r6")
+	await test_combat_door_interruptions()
+	await test_combat_door_shortcuts()
+	await test_memory_gantry()
 	await test_machine_door_reveals()
 	await test_r5()
 	await test_r7()

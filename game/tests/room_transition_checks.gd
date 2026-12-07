@@ -215,6 +215,8 @@ func test_inputs_ignored_during_wipe() -> void:
 
 
 func test_enemy_stays_behind() -> void:
+	# Reload a cleared room: the exit stays open while its scout respawns.
+	slice.cleared_encounters[&"c1"] = true
 	slice.begin_at(&"r2")
 	await frames(4)
 	var scout: HoundVariant = slice.rooms[&"r2"].scout

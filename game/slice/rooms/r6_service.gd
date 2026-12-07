@@ -133,7 +133,7 @@ func build() -> void:
 	bulwark = enemy(BULWARK, Vector2(BULWARK_X, ground - 46), &"c3", {"dormant": true,"leash":0.0,"chase_span":Vector2(C3_X+20,x1-80)})
 	b.piece("prop_pipe_horizontal_a.png", Vector2(x0 + 700, ground - 140), "bl", SliceBuilder.BOTH, -3)
 	partition(x1, ground, low)
-	b.piece("prop_blast_door_open_b.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
+	sliding_door = SlidingDoor.new(self, x1, "prop_blast_door_closed_b.png", _exit_fights_cleared)
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void:
 		world.set_checkpoint(&"r6_entry", Vector2(x0 + 140, ground - 60))
 		world.enter_encounter(&"c2"), 3, true)
@@ -172,10 +172,20 @@ func power_off() -> void:
 			hound._sleep()
 
 
+func _exit_fights_cleared() -> bool:
+	# Only the active encounter gets a clear flag. A player can reach C3
+	# first, leaving a defeated group without a flag.
+	if not world.cleared_encounters.has(&"c3") and bulwark.action_state() != &"gone":
+		return false
+	return world.cleared_encounters.has(&"c2") or (gun.action_state() == &"gone"
+		and hounds.all(func(hound: PatrolHound) -> bool: return hound.action_state() == &"gone"))
+
+
 func _physics_process(delta: float) -> void:
 	if world == null:
 		return
-	if world.current_room==room_id:
+	sliding_door.check_fights()
+	if world.current_room==room_id and not is_instance_valid(_hint_target):
 		var in_chute := world.player.position.x>HATCH.x and world.player.position.x<HATCH.y and world.player.hurt_rect().position.y>ground+10
 		world.camera.bounds=Rect2(frame_rect.position,frame_rect.size+Vector2(0,560 if in_chute else 0))
 	var arrived := world.current_room == room_id and world.current_layer == 0 and world.player.position.x >= C3_X

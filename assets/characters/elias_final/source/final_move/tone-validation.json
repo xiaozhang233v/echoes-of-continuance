@@ -1,7 +1,7 @@
 {
   "task": "move-polish-v3-2026-11-04",
   "target": {
-    "\u6df1\u8272\u8863\u88e4": {
+    "dark_clothes": {
       "n": 1027,
       "p10": 36.37,
       "median": 55.141999999999996,
@@ -22,7 +22,7 @@
       "std": 14.99158289947299,
       "blue_red": -6.474196689386563
     },
-    "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+    "brown_belts_and_wraps": {
       "n": 567,
       "p10": 27.153,
       "median": 66.35199999999999,
@@ -47,7 +47,7 @@
       "std": 23.723533012727685,
       "blue_red": -33.41269841269841
     },
-    "\u9774\u5b50": {
+    "boots": {
       "n": 428,
       "p10": 39.605,
       "median": 64.028,
@@ -79,7 +79,7 @@
       "std": 16.83046671952735,
       "blue_red": -24.502336448598133
     },
-    "\u56f4\u5dfe\u6d45\u5e03": {
+    "light_scarf_cloth": {
       "n": 295,
       "p10": 125.412,
       "median": 175.42199999999997,
@@ -96,7 +96,7 @@
       "std": 31.405479877895264,
       "blue_red": -55.29491525423729
     },
-    "\u76ae\u80a4": {
+    "skin": {
       "n": 152,
       "p10": 101.131,
       "median": 191.93499999999997,
@@ -113,7 +113,7 @@
       "std": 33.6079437682262,
       "blue_red": -87.38157894736842
     },
-    "\u6696\u68d5\u5934\u53d1": {
+    "warm_brown_hair": {
       "n": 129,
       "p10": 27.153,
       "median": 48.007,
@@ -133,7 +133,7 @@
       "std": 13.802078572882976,
       "blue_red": -20.426356589147286
     },
-    "\u4e2d\u6027\u7070\u53d1\u7f15": {
+    "neutral_gray_hair_strands": {
       "n": 24,
       "p10": 36.37,
       "median": 71.213,
@@ -167,7 +167,7 @@
   "new_frames": {
     "rs1": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 921,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -188,7 +188,7 @@
           "std": 15.602110432247468,
           "blue_red": -8.758957654723128
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 693,
           "p10": 27.153,
           "median": 90.341,
@@ -213,7 +213,7 @@
           "std": 30.306547848642072,
           "blue_red": -41.58008658008658
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 457,
           "p10": 39.605,
           "median": 83.448,
@@ -248,7 +248,7 @@
           "std": 29.20612848130249,
           "blue_red": -31.286652078774615
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 387,
           "p10": 125.412,
           "median": 190.23,
@@ -265,7 +265,7 @@
           "std": 31.982482132323053,
           "blue_red": -57.361757105943155
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 204,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -284,7 +284,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 921,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -305,7 +305,7 @@
           "std": 14.420826375180834,
           "blue_red": -5.947882736156352
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 693,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -326,7 +326,7 @@
           "std": 19.660411994784862,
           "blue_red": -32.01875901875902
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 457,
           "p10": 39.605,
           "median": 64.028,
@@ -353,7 +353,7 @@
           "std": 17.7362562931973,
           "blue_red": -24.601750547045953
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 387,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -370,7 +370,7 @@
           "std": 31.406669993541517,
           "blue_red": -55.299741602067186
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 204,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -389,7 +389,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -405,7 +405,7 @@
             "pixels": 157
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             90.341,
@@ -417,7 +417,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             39.605,
             83.448,
@@ -429,7 +429,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -440,7 +440,7 @@
           "source_pixels": 387,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             191.93499999999997,
@@ -452,7 +452,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.09395973154362416,
@@ -517,7 +517,7 @@
             "8": 11
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.07692307692307693,
@@ -560,7 +560,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 149,
           "p10": 39.605,
           "median": 66.35199999999999,
@@ -582,7 +582,7 @@
           "std": 20.74800987337771,
           "blue_red": -32.25503355704698
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 13,
           "p10": 64.028,
           "median": 113.90299999999999,
@@ -599,7 +599,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 149,
           "p10": 27.153,
           "median": 48.007,
@@ -617,7 +617,7 @@
           "std": 13.857370705400713,
           "blue_red": -20.140939597315437
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 13,
           "p10": 36.37,
           "median": 83.448,
@@ -676,11 +676,11 @@
           "isolated": 163
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0010413726242695653,
             "blue_red": 0.009484420114032943
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.001480313581220194,
             "blue_red": -0.00482634782989777
           }
@@ -702,11 +702,11 @@
         "isolated": 163
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0010413726242695653,
           "blue_red": 0.009484420114032943
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.001480313581220194,
           "blue_red": -0.00482634782989777
         }
@@ -727,35 +727,35 @@
       "previous_rgba_sha256": "511a52eff8dbe5fd6e0c3349342d718f5f249402075843f64f9c52f23e39f85a",
       "rgba_sha256": "5df5a55f4b4dda5af753314e6c3fbadc4e4042bec832f996d563b23ecbc0b8a4",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.9719881379740869
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": 12.235,
           "p90": -30.455,
@@ -763,11 +763,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.03872426038755977,
           "blue_red": 0.5263139532302112
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.001480313581220194,
           "blue_red": -0.00482634782989777
         }
@@ -775,7 +775,7 @@
     },
     "rs2": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 934,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -796,7 +796,7 @@
           "std": 13.540153354159974,
           "blue_red": -8.386509635974305
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 705,
           "p10": 27.153,
           "median": 81.163,
@@ -821,7 +821,7 @@
           "std": 31.093836610535632,
           "blue_red": -40.56028368794326
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 442,
           "p10": 45.25599999999999,
           "median": 83.448,
@@ -856,7 +856,7 @@
           "std": 28.91512066503412,
           "blue_red": -30.929864253393664
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 423,
           "p10": 125.412,
           "median": 190.23,
@@ -873,7 +873,7 @@
           "std": 32.032112387313155,
           "blue_red": -56.59101654846336
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 194,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -892,7 +892,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 934,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -912,7 +912,7 @@
           "std": 12.405279356023833,
           "blue_red": -5.962526766595289
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 705,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -934,7 +934,7 @@
           "std": 21.22545738192821,
           "blue_red": -35.1531914893617
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 442,
           "p10": 36.6935,
           "median": 64.028,
@@ -961,7 +961,7 @@
           "std": 18.12656437384665,
           "blue_red": -25.099547511312217
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 423,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -978,7 +978,7 @@
           "std": 31.426667152388696,
           "blue_red": -55.2033096926714
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 194,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -997,7 +997,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -1013,7 +1013,7 @@
             "pixels": 130
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -1025,7 +1025,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             45.25599999999999,
             83.448,
@@ -1037,7 +1037,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -1048,7 +1048,7 @@
           "source_pixels": 423,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             191.93499999999997,
@@ -1060,7 +1060,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.10135135135135136,
@@ -1125,7 +1125,7 @@
             "8": 11
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.058823529411764705,
@@ -1168,7 +1168,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 148,
           "p10": 35.86940000000001,
           "median": 61.601,
@@ -1190,7 +1190,7 @@
           "std": 20.849060342072264,
           "blue_red": -32.729729729729726
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 17,
           "p10": 78.554,
           "median": 83.448,
@@ -1207,7 +1207,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 148,
           "p10": 27.153,
           "median": 48.007,
@@ -1225,7 +1225,7 @@
           "std": 14.693017401620303,
           "blue_red": -20.993243243243242
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 17,
           "p10": 46.0744,
           "median": 52.544,
@@ -1284,11 +1284,11 @@
           "isolated": 184
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0007923120708744,
             "blue_red": 0.004175276110331971
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0019233080899146437,
             "blue_red": 0.09160556156589195
           }
@@ -1310,11 +1310,11 @@
         "isolated": 184
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0007923120708744,
           "blue_red": 0.004175276110331971
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0019233080899146437,
           "blue_red": 0.09160556156589195
         }
@@ -1335,35 +1335,35 @@
       "previous_rgba_sha256": "710246ac17cd7157474e323a77a65f2b790749af9d83fec9b8497a3cb340c5b2",
       "rgba_sha256": "81d1831ff66380359e76d2504fcd631caa2baac65527ead950140581e8a2dc87",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": -2.9114999999999966,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.03571433060967877
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 9.7044,
           "median": -18.668999999999997,
           "p90": -30.455,
@@ -1371,11 +1371,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.05001782702159467,
           "blue_red": 0.511669922791274
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0019233080899146437,
           "blue_red": 0.09160556156589195
         }
@@ -1383,7 +1383,7 @@
     },
     "rs3": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 870,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -1404,7 +1404,7 @@
           "std": 14.614052887159763,
           "blue_red": -8.437931034482759
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 766,
           "p10": 27.153,
           "median": 81.163,
@@ -1429,7 +1429,7 @@
           "std": 32.37419891340783,
           "blue_red": -40.79242819843342
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 358,
           "p10": 39.605,
           "median": 83.448,
@@ -1463,7 +1463,7 @@
           "std": 27.792179647576987,
           "blue_red": -29.12849162011173
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 471,
           "p10": 125.412,
           "median": 190.23,
@@ -1480,7 +1480,7 @@
           "std": 30.926395162398755,
           "blue_red": -57.64755838641189
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 212,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -1499,7 +1499,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 870,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -1519,7 +1519,7 @@
           "std": 13.49434769002038,
           "blue_red": -5.932183908045977
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 766,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -1541,7 +1541,7 @@
           "std": 22.171628297933967,
           "blue_red": -35.231070496083554
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 358,
           "p10": 39.605,
           "median": 64.028,
@@ -1567,7 +1567,7 @@
           "std": 17.991074154724206,
           "blue_red": -23.405027932960895
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 471,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -1584,7 +1584,7 @@
           "std": 31.409492715478752,
           "blue_red": -55.16135881104034
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 212,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -1603,7 +1603,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -1619,7 +1619,7 @@
             "pixels": 147
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -1631,7 +1631,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             39.605,
             83.448,
@@ -1643,7 +1643,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -1654,7 +1654,7 @@
           "source_pixels": 471,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             191.93499999999997,
@@ -1666,7 +1666,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.11643835616438356,
@@ -1734,7 +1734,7 @@
             "6": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.1111111111111111,
@@ -1777,7 +1777,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 146,
           "p10": 27.153,
           "median": 61.601,
@@ -1800,7 +1800,7 @@
           "std": 21.91525253724671,
           "blue_red": -32.13013698630137
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 18,
           "p10": 79.77749999999999,
           "median": 113.90299999999999,
@@ -1817,7 +1817,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 146,
           "p10": 27.153,
           "median": 48.007,
@@ -1836,7 +1836,7 @@
           "std": 13.281164561570364,
           "blue_red": -20.82191780821918
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 18,
           "p10": 42.590199999999996,
           "median": 83.448,
@@ -1896,11 +1896,11 @@
           "isolated": 183
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.000902080605266975,
             "blue_red": -0.005113655441022935
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0023750404836446054,
             "blue_red": 0.1335564431969516
           }
@@ -1922,11 +1922,11 @@
         "isolated": 183
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.000902080605266975,
           "blue_red": -0.005113655441022935
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0023750404836446054,
           "blue_red": 0.1335564431969516
         }
@@ -1947,35 +1947,35 @@
       "previous_rgba_sha256": "4972a545644ef1dbf215a57dbe63e9859ce691a68fd7f586773ea0eb07bc2294",
       "rgba_sha256": "73af1fa7b317b53fd150e26c3305a97d0e4b6bd192dfb914c7069e6a5c805eaa",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": 0.503111659764258
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 6.220199999999998,
           "median": 12.235,
           "p90": -30.455,
@@ -1983,11 +1983,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.048949624506150036,
           "blue_red": 0.5420127813405857
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0023750404836446054,
           "blue_red": 0.1335564431969516
         }
@@ -1995,7 +1995,7 @@
     },
     "st1": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 977,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -2016,7 +2016,7 @@
           "std": 17.873588714790515,
           "blue_red": -13.328556806550665
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 740,
           "p10": 27.153,
           "median": 90.341,
@@ -2041,7 +2041,7 @@
           "std": 33.985082821942314,
           "blue_red": -42.5
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 469,
           "p10": 44.12580000000002,
           "median": 91.615,
@@ -2076,7 +2076,7 @@
           "std": 32.949682126143244,
           "blue_red": -36.134328358208954
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 484,
           "p10": 125.412,
           "median": 190.23,
@@ -2093,7 +2093,7 @@
           "std": 31.526551081532187,
           "blue_red": -58.90495867768595
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 196,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -2112,7 +2112,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 977,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -2133,7 +2133,7 @@
           "std": 14.717558706115074,
           "blue_red": -6.299897645854657
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 740,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -2154,7 +2154,7 @@
           "std": 19.7195214860174,
           "blue_red": -32.932432432432435
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 469,
           "p10": 39.605,
           "median": 66.35199999999999,
@@ -2178,7 +2178,7 @@
           "std": 15.676268406042993,
           "blue_red": -25.99147121535181
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 484,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -2195,7 +2195,7 @@
           "std": 31.414895509133416,
           "blue_red": -55.252066115702476
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 196,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -2214,7 +2214,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -2230,7 +2230,7 @@
             "pixels": 109
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             90.341,
@@ -2242,7 +2242,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             44.12580000000002,
             91.615,
@@ -2254,7 +2254,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -2265,7 +2265,7 @@
           "source_pixels": 484,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             191.93499999999997,
@@ -2277,7 +2277,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.1619718309859155,
@@ -2342,7 +2342,7 @@
             "8": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.0625,
@@ -2388,7 +2388,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 142,
           "p10": 27.153,
           "median": 61.601,
@@ -2410,7 +2410,7 @@
           "std": 21.009425886372647,
           "blue_red": -30.119718309859156
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 16,
           "p10": 70.094,
           "median": 113.90299999999999,
@@ -2428,7 +2428,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 142,
           "p10": 27.153,
           "median": 48.007,
@@ -2446,7 +2446,7 @@
           "std": 14.354480454617631,
           "blue_red": -19.549295774647888
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 16,
           "p10": 40.812999999999995,
           "median": 83.448,
@@ -2506,11 +2506,11 @@
           "isolated": 161
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0007703968291144225,
             "blue_red": 0.0013205379024281427
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0011906429471914837,
             "blue_red": 0.042849138534812425
           }
@@ -2532,11 +2532,11 @@
         "isolated": 161
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0007703968291144225,
           "blue_red": 0.0013205379024281427
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0011906429471914837,
           "blue_red": 0.042849138534812425
         }
@@ -2557,35 +2557,35 @@
       "previous_rgba_sha256": "779dcf1bfff46b320a4cc59e248a77270fdbd46c2a6fea2fc55f9027ba812f18",
       "rgba_sha256": "e046e48ed70bc59232b435dc3d31b75bea62df46104711bf1261f40ab68eefe7",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 2.323999999999984
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.19597641663936827
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 4.442999999999998,
           "median": 12.235,
           "p90": -30.455,
@@ -2593,11 +2593,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.013260193805132457,
           "blue_red": 0.17429904353190562
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0011906429471914837,
           "blue_red": 0.042849138534812425
         }
@@ -2605,7 +2605,7 @@
     },
     "st2": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 876,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -2626,7 +2626,7 @@
           "std": 15.112173988593842,
           "blue_red": -12.154109589041095
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 750,
           "p10": 27.153,
           "median": 81.163,
@@ -2651,7 +2651,7 @@
           "std": 34.24792541860592,
           "blue_red": -41.49333333333333
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 479,
           "p10": 45.25599999999999,
           "median": 91.615,
@@ -2686,7 +2686,7 @@
           "std": 32.100383122914295,
           "blue_red": -35.92901878914405
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 403,
           "p10": 125.412,
           "median": 190.23,
@@ -2703,7 +2703,7 @@
           "std": 31.170481959050534,
           "blue_red": -59.1439205955335
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 231,
           "p10": 101.131,
           "median": 190.23,
@@ -2722,7 +2722,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 876,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -2742,7 +2742,7 @@
           "std": 11.830109298840526,
           "blue_red": -5.997716894977169
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 750,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -2763,7 +2763,7 @@
           "std": 20.305519098923973,
           "blue_red": -32.53333333333333
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 479,
           "p10": 38.95800000000001,
           "median": 66.35199999999999,
@@ -2787,7 +2787,7 @@
           "std": 15.143035506722589,
           "blue_red": -25.23382045929019
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 403,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -2804,7 +2804,7 @@
           "std": 31.36020873591838,
           "blue_red": -55.32009925558312
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 231,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -2822,7 +2822,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -2838,7 +2838,7 @@
             "pixels": 114
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -2850,7 +2850,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             45.25599999999999,
             91.615,
@@ -2862,7 +2862,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -2873,7 +2873,7 @@
           "source_pixels": 403,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -2885,7 +2885,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.10810810810810811,
@@ -2950,7 +2950,7 @@
             "8": 11
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.1111111111111111,
@@ -2996,7 +2996,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 148,
           "p10": 27.153,
           "median": 61.601,
@@ -3018,7 +3018,7 @@
           "std": 20.874267150880563,
           "blue_red": -31.344594594594593
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 18,
           "p10": 50.629,
           "median": 83.448,
@@ -3036,7 +3036,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 148,
           "p10": 27.153,
           "median": 48.007,
@@ -3054,7 +3054,7 @@
           "std": 12.967995397129737,
           "blue_red": -20.5472972972973
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 18,
           "p10": 36.37,
           "median": 60.141999999999996,
@@ -3113,11 +3113,11 @@
           "isolated": 153
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0008069786984300636,
             "blue_red": -0.002972260385126546
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0023299827564453035,
             "blue_red": -0.025184001345834872
           }
@@ -3139,11 +3139,11 @@
         "isolated": 153
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0008069786984300636,
           "blue_red": -0.002972260385126546
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0023299827564453035,
           "blue_red": -0.025184001345834872
         }
@@ -3164,35 +3164,35 @@
       "previous_rgba_sha256": "ed1b5b113a6aab7d395b314208120a31d578ecbadb5c1ef4a91ff5a7e200a9e9",
       "rgba_sha256": "bd61ebda2b4e1bc0d1865fb0289517c26e152063117b7554372b669bdb3fd9fa",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": -0.6469999999999843,
           "median": 2.323999999999984
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.02247108736643355
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": -11.070999999999998,
           "p90": -30.455,
@@ -3200,11 +3200,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.059829800856331106,
           "blue_red": 0.4764797944093937
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0023299827564453035,
           "blue_red": -0.025184001345834872
         }
@@ -3212,7 +3212,7 @@
     },
     "st3": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 777,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -3233,7 +3233,7 @@
           "std": 15.392605950372237,
           "blue_red": -12.065637065637066
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 689,
           "p10": 27.153,
           "median": 81.163,
@@ -3258,7 +3258,7 @@
           "std": 33.2389882937337,
           "blue_red": -41.66182873730043
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 450,
           "p10": 45.25599999999999,
           "median": 91.615,
@@ -3293,7 +3293,7 @@
           "std": 31.924977275583124,
           "blue_red": -35.34444444444444
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 370,
           "p10": 125.412,
           "median": 190.23,
@@ -3310,7 +3310,7 @@
           "std": 31.498687983345278,
           "blue_red": -58.34054054054054
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 212,
           "p10": 101.131,
           "median": 190.23,
@@ -3329,7 +3329,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 777,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -3349,7 +3349,7 @@
           "std": 12.10596712511642,
           "blue_red": -5.988416988416988
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 689,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -3370,7 +3370,7 @@
           "std": 19.748440157014358,
           "blue_red": -32.39767779390421
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 450,
           "p10": 39.605,
           "median": 66.35199999999999,
@@ -3394,7 +3394,7 @@
           "std": 14.955921719362493,
           "blue_red": -24.824444444444445
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 370,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -3411,7 +3411,7 @@
           "std": 31.40625562573597,
           "blue_red": -55.2972972972973
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 212,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -3429,7 +3429,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -3445,7 +3445,7 @@
             "pixels": 106
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -3457,7 +3457,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             45.25599999999999,
             91.615,
@@ -3469,7 +3469,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -3480,7 +3480,7 @@
           "source_pixels": 370,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -3492,7 +3492,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.14189189189189189,
@@ -3560,7 +3560,7 @@
             "6": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.07692307692307693,
@@ -3600,7 +3600,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 148,
           "p10": 27.153,
           "median": 61.601,
@@ -3623,7 +3623,7 @@
           "std": 24.02250192552062,
           "blue_red": -30.37837837837838
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 13,
           "p10": 83.448,
           "median": 83.448,
@@ -3639,7 +3639,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 148,
           "p10": 27.153,
           "median": 48.007,
@@ -3658,7 +3658,7 @@
           "std": 14.137470930806321,
           "blue_red": -20.31081081081081
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 13,
           "p10": 52.544,
           "median": 52.544,
@@ -3717,11 +3717,11 @@
           "isolated": 153
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0010764694308997846,
             "blue_red": 0.0005802157700891541
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0013284470911589519,
             "blue_red": -0.0023820430600096643
           }
@@ -3743,11 +3743,11 @@
         "isolated": 153
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0010764694308997846,
           "blue_red": 0.0005802157700891541
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0013284470911589519,
           "blue_red": -0.0023820430600096643
         }
@@ -3768,35 +3768,35 @@
       "previous_rgba_sha256": "e2bf6082c7087658f15c6b57d97da75e6a3a84e6c305de69dbe61102f51acfcc",
       "rgba_sha256": "a1f4531bcdfc1a469b4516c2b33a0c4dddf8ff0353a01c66aeca66f042bc3918",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 2.323999999999984
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.056903519798858326
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 16.174,
           "median": -18.668999999999997,
           "p90": -30.455,
@@ -3804,11 +3804,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.057017791195006384,
           "blue_red": 0.4857797009695748
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0013284470911589519,
           "blue_red": -0.0023820430600096643
         }
@@ -3816,7 +3816,7 @@
     },
     "j1": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 759,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -3837,7 +3837,7 @@
           "std": 17.4239991971597,
           "blue_red": -11.769433465085639
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 790,
           "p10": 27.153,
           "median": 81.163,
@@ -3862,7 +3862,7 @@
           "std": 31.876614852970953,
           "blue_red": -39.04683544303798
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 498,
           "p10": 39.605,
           "median": 83.448,
@@ -3897,7 +3897,7 @@
           "std": 31.100130959973015,
           "blue_red": -33.102409638554214
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 346,
           "p10": 125.412,
           "median": 190.23,
@@ -3914,7 +3914,7 @@
           "std": 32.48147396804984,
           "blue_red": -57.88150289017341
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 224,
           "p10": 101.131,
           "median": 191.08249999999998,
@@ -3933,7 +3933,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 759,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -3954,7 +3954,7 @@
           "std": 14.400848160806397,
           "blue_red": -6.031620553359684
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 790,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -3975,7 +3975,7 @@
           "std": 28.74648507021258,
           "blue_red": -33.67974683544304
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 498,
           "p10": 39.605,
           "median": 64.028,
@@ -4002,7 +4002,7 @@
           "std": 19.006269709695086,
           "blue_red": -25.57429718875502
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 346,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -4019,7 +4019,7 @@
           "std": 31.366492155612363,
           "blue_red": -55.26300578034682
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 224,
           "p10": 101.131,
           "median": 191.08249999999998,
@@ -4038,7 +4038,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -4054,7 +4054,7 @@
             "pixels": 118
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -4066,7 +4066,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             39.605,
             83.448,
@@ -4078,7 +4078,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -4089,7 +4089,7 @@
           "source_pixels": 346,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             191.08249999999998,
@@ -4101,7 +4101,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.13636363636363635,
@@ -4172,7 +4172,7 @@
             "6": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.06666666666666667,
@@ -4212,7 +4212,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 154,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -4236,7 +4236,7 @@
           "std": 24.252849463364875,
           "blue_red": -33.22727272727273
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 15,
           "p10": 83.448,
           "median": 83.448,
@@ -4252,7 +4252,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 154,
           "p10": 27.153,
           "median": 48.007,
@@ -4270,7 +4270,7 @@
           "std": 11.508446429094334,
           "blue_red": -19.084415584415584
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 15,
           "p10": 52.544,
           "median": 52.544,
@@ -4329,11 +4329,11 @@
           "isolated": 178
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0011597281822928462,
             "blue_red": 0.001205912047959501
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0033114529244636093,
             "blue_red": 0.03190947389046528
           }
@@ -4355,11 +4355,11 @@
         "isolated": 178
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0011597281822928462,
           "blue_red": 0.001205912047959501
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0033114529244636093,
           "blue_red": 0.03190947389046528
         }
@@ -4380,35 +4380,35 @@
       "previous_rgba_sha256": "77f6de11627d72cd718733ec70fdaf45dfa91c5917aa05a9995cabb1bd18aa9d",
       "rgba_sha256": "651bdbd2d2e41e79d3c01f112d084d35a6929bcda357bfa2004f37abf02eb2da",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": -0.852499999999992
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -1.3377843551797
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 16.174,
           "median": -18.668999999999997,
           "p90": -30.455,
@@ -4416,11 +4416,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.03299067470779084,
           "blue_red": 0.4425761360268794
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0033114529244636093,
           "blue_red": 0.03190947389046528
         }
@@ -4428,7 +4428,7 @@
     },
     "j2": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 1008,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -4449,7 +4449,7 @@
           "std": 17.203847558695866,
           "blue_red": -11.823412698412698
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 840,
           "p10": 27.153,
           "median": 81.163,
@@ -4474,7 +4474,7 @@
           "std": 33.58828235793633,
           "blue_red": -39.891666666666666
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 177,
           "p10": 36.37,
           "median": 74.12400000000001,
@@ -4509,7 +4509,7 @@
           "std": 32.71220193545409,
           "blue_red": -27.717514124293785
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 335,
           "p10": 125.412,
           "median": 158.654,
@@ -4526,7 +4526,7 @@
           "std": 35.93065892927112,
           "blue_red": -57.75223880597015
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 246,
           "p10": 101.131,
           "median": 190.23,
@@ -4545,7 +4545,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 1008,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -4566,7 +4566,7 @@
           "std": 14.478205615402352,
           "blue_red": -6.090277777777778
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 840,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -4588,7 +4588,7 @@
           "std": 22.89976212384547,
           "blue_red": -33.80238095238095
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 177,
           "p10": 36.37,
           "median": 64.028,
@@ -4615,7 +4615,7 @@
           "std": 20.010909308419837,
           "blue_red": -23.570621468926554
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 335,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -4632,7 +4632,7 @@
           "std": 31.380133330943654,
           "blue_red": -55.24776119402985
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 246,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -4650,7 +4650,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -4666,7 +4666,7 @@
             "pixels": 130
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -4678,7 +4678,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             36.37,
             74.12400000000001,
@@ -4690,7 +4690,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -4701,7 +4701,7 @@
           "source_pixels": 335,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -4713,7 +4713,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.12582781456953643,
@@ -4787,7 +4787,7 @@
             "5": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.06666666666666667,
@@ -4836,7 +4836,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 151,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -4861,7 +4861,7 @@
           "std": 25.17775979528056,
           "blue_red": -34.06622516556291
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 15,
           "p10": 66.902,
           "median": 83.448,
@@ -4880,7 +4880,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 151,
           "p10": 27.153,
           "median": 48.007,
@@ -4898,7 +4898,7 @@
           "std": 12.673089145147529,
           "blue_red": -19.43708609271523
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 15,
           "p10": 36.37,
           "median": 56.739999999999995,
@@ -4958,11 +4958,11 @@
           "isolated": 147
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0006800513129627053,
             "blue_red": 0.002966530656403954
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.002023779408044518,
             "blue_red": 0.04715406020743984
           }
@@ -4984,11 +4984,11 @@
         "isolated": 147
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0006800513129627053,
           "blue_red": 0.002966530656403954
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.002023779408044518,
           "blue_red": 0.04715406020743984
         }
@@ -5009,35 +5009,35 @@
       "previous_rgba_sha256": "5e27941d6ab351e6295d8d9772c41fac8167eabbafc961176bc31f983c82919a",
       "rgba_sha256": "d7ea3ffb3dfead1561e1a4f6af53ace63e49e2ba30b112640a24670267e2f1fd",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": -3.2349999999999994,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.6713858000924091
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": -14.472999999999999,
           "p90": -30.455,
@@ -5045,11 +5045,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.029320450997666187,
           "blue_red": 0.38391891160878533
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.002023779408044518,
           "blue_red": 0.04715406020743984
         }
@@ -5057,7 +5057,7 @@
     },
     "j3": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 839,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -5078,7 +5078,7 @@
           "std": 19.145798554812263,
           "blue_red": -11.744934445768772
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 837,
           "p10": 27.153,
           "median": 81.163,
@@ -5103,7 +5103,7 @@
           "std": 33.2267681682903,
           "blue_red": -38.256869772998805
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 200,
           "p10": 36.37,
           "median": 83.448,
@@ -5137,7 +5137,7 @@
           "std": 30.289821033824218,
           "blue_red": -29.625
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 395,
           "p10": 125.412,
           "median": 190.23,
@@ -5154,7 +5154,7 @@
           "std": 32.69929054956549,
           "blue_red": -58.35443037974684
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 292,
           "p10": 101.131,
           "median": 190.23,
@@ -5173,7 +5173,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 839,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -5194,7 +5194,7 @@
           "std": 15.168051465075147,
           "blue_red": -6.259833134684148
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 837,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -5216,7 +5216,7 @@
           "std": 22.88852665553208,
           "blue_red": -32.412186379928315
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 200,
           "p10": 36.37,
           "median": 64.028,
@@ -5244,7 +5244,7 @@
           "std": 18.861411624249524,
           "blue_red": -24.41
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 395,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -5261,7 +5261,7 @@
           "std": 31.4052753981531,
           "blue_red": -55.265822784810126
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 292,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -5279,7 +5279,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -5295,7 +5295,7 @@
             "pixels": 149
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -5307,7 +5307,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             36.37,
             83.448,
@@ -5319,7 +5319,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -5330,7 +5330,7 @@
           "source_pixels": 395,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -5342,7 +5342,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.14473684210526316,
@@ -5413,7 +5413,7 @@
             "6": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.2727272727272727,
@@ -5450,7 +5450,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 152,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -5474,7 +5474,7 @@
           "std": 23.29613036894163,
           "blue_red": -33.078947368421055
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 11,
           "p10": 83.448,
           "median": 113.90299999999999,
@@ -5489,7 +5489,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 152,
           "p10": 27.153,
           "median": 50.82899999999999,
@@ -5507,7 +5507,7 @@
           "std": 11.897763127569428,
           "blue_red": -20.67763157894737
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 11,
           "p10": 36.37,
           "median": 83.448,
@@ -5565,11 +5565,11 @@
           "isolated": 178
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0010154899942320106,
             "blue_red": 0.004590014773929063
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.001759279124651375,
             "blue_red": 0.02909246942716237
           }
@@ -5591,11 +5591,11 @@
         "isolated": 178
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0010154899942320106,
           "blue_red": 0.004590014773929063
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.001759279124651375,
           "blue_red": 0.02909246942716237
         }
@@ -5616,35 +5616,35 @@
       "previous_rgba_sha256": "79d1ba01758126e723bf193678e338e7f1c224429f0a6ccfc18639c3c5337bde",
       "rgba_sha256": "ceb97419ba2bc431230da35df483ab26d28f34704457061448e88b9f5db49b03",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": -3.2349999999999994,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 2.8219999999999956,
           "p90": 0.0,
           "mean": -0.8256958384332904
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": 12.235,
           "p90": -30.455,
@@ -5652,11 +5652,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.05490493272813998,
           "blue_red": 0.2143635547024152
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.001759279124651375,
           "blue_red": 0.02909246942716237
         }
@@ -5664,7 +5664,7 @@
     },
     "j4": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 669,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -5685,7 +5685,7 @@
           "std": 17.64896227128791,
           "blue_red": -11.952167414050821
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 745,
           "p10": 27.153,
           "median": 74.12400000000001,
@@ -5710,7 +5710,7 @@
           "std": 31.652287251608385,
           "blue_red": -38.74630872483222
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 298,
           "p10": 39.605,
           "median": 83.448,
@@ -5744,7 +5744,7 @@
           "std": 29.31913102558409,
           "blue_red": -33.033557046979865
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 292,
           "p10": 125.412,
           "median": 190.23,
@@ -5761,7 +5761,7 @@
           "std": 34.55278906689867,
           "blue_red": -56.32534246575342
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 283,
           "p10": 101.131,
           "median": 190.23,
@@ -5780,7 +5780,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 669,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -5801,7 +5801,7 @@
           "std": 14.561495508918627,
           "blue_red": -5.988041853512706
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 745,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -5822,7 +5822,7 @@
           "std": 28.407241954972967,
           "blue_red": -33.96241610738255
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 298,
           "p10": 39.605,
           "median": 64.028,
@@ -5848,7 +5848,7 @@
           "std": 18.91569439708454,
           "blue_red": -25.90268456375839
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 292,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -5865,7 +5865,7 @@
           "std": 31.412974264962333,
           "blue_red": -55.23972602739726
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 283,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -5883,7 +5883,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -5899,7 +5899,7 @@
             "pixels": 120
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             74.12400000000001,
@@ -5911,7 +5911,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             39.605,
             83.448,
@@ -5923,7 +5923,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -5934,7 +5934,7 @@
           "source_pixels": 292,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -5946,7 +5946,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.1476510067114094,
@@ -6011,7 +6011,7 @@
             "6": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.4,
@@ -6051,7 +6051,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 149,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -6073,7 +6073,7 @@
           "std": 24.116195969872503,
           "blue_red": -33.013422818791945
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 5,
           "p10": 36.37,
           "median": 83.448,
@@ -6089,7 +6089,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 149,
           "p10": 27.153,
           "median": 48.007,
@@ -6107,7 +6107,7 @@
           "std": 12.27960431798953,
           "blue_red": -19.23489932885906
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 5,
           "p10": 36.37,
           "median": 71.213,
@@ -6166,11 +6166,11 @@
           "isolated": 173
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.00137833066254478,
             "blue_red": 0.00483943976025536
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0018806593916879388,
             "blue_red": 0.05518922684002803
           }
@@ -6192,11 +6192,11 @@
         "isolated": 173
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.00137833066254478,
           "blue_red": 0.00483943976025536
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0018806593916879388,
           "blue_red": 0.05518922684002803
         }
@@ -6217,35 +6217,35 @@
       "previous_rgba_sha256": "44c037068b267be65ad35c4d01649677bf969e363d85915550bbd750c776e1c1",
       "rgba_sha256": "3886c9a08816090226dc58152c2b8a37fbdd8b61e8ab17961403830fbfa5914b",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -1.4563639769002634
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
@@ -6253,11 +6253,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.03575800181351638,
           "blue_red": 0.4861548358738572
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0018806593916879388,
           "blue_red": 0.05518922684002803
         }
@@ -6265,7 +6265,7 @@
     },
     "j6": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 631,
           "p10": 45.25599999999999,
           "median": 64.028,
@@ -6286,7 +6286,7 @@
           "std": 16.524666560874042,
           "blue_red": -10.001584786053883
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 748,
           "p10": 27.153,
           "median": 74.12400000000001,
@@ -6311,7 +6311,7 @@
           "std": 33.93973306783783,
           "blue_red": -37.836898395721924
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 476,
           "p10": 36.37,
           "median": 81.163,
@@ -6346,7 +6346,7 @@
           "std": 31.26218760681453,
           "blue_red": -32.516806722689076
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 355,
           "p10": 125.412,
           "median": 190.23,
@@ -6363,7 +6363,7 @@
           "std": 33.33409640558088,
           "blue_red": -58.47042253521127
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 298,
           "p10": 101.131,
           "median": 190.23,
@@ -6382,7 +6382,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 631,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -6402,7 +6402,7 @@
           "std": 14.083778473339848,
           "blue_red": -5.971473851030111
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 748,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -6423,7 +6423,7 @@
           "std": 22.961413825374738,
           "blue_red": -31.709893048128343
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 476,
           "p10": 36.37,
           "median": 66.35199999999999,
@@ -6451,7 +6451,7 @@
           "std": 19.062124752963257,
           "blue_red": -26.506302521008404
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 355,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -6468,7 +6468,7 @@
           "std": 31.33352292334059,
           "blue_red": -55.371830985915494
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 298,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -6486,7 +6486,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -6502,7 +6502,7 @@
             "pixels": 152
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             74.12400000000001,
@@ -6514,7 +6514,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             36.37,
             81.163,
@@ -6526,7 +6526,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -6537,7 +6537,7 @@
           "source_pixels": 355,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -6549,7 +6549,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.13245033112582782,
@@ -6620,7 +6620,7 @@
             "6": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.09090909090909091,
@@ -6669,7 +6669,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 151,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -6693,7 +6693,7 @@
           "std": 24.701080147540985,
           "blue_red": -34.41059602649007
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 11,
           "p10": 45.25599999999999,
           "median": 83.448,
@@ -6712,7 +6712,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 151,
           "p10": 27.153,
           "median": 48.007,
@@ -6730,7 +6730,7 @@
           "std": 12.573667961151223,
           "blue_red": -19.576158940397352
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 11,
           "p10": 36.37,
           "median": 71.213,
@@ -6790,11 +6790,11 @@
           "isolated": 169
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.002510659113599989,
             "blue_red": 0.0193630919222203
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0027214132251133782,
             "blue_red": -0.07691573167820565
           }
@@ -6816,11 +6816,11 @@
         "isolated": 169
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.002510659113599989,
           "blue_red": 0.0193630919222203
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0027214132251133782,
           "blue_red": -0.07691573167820565
         }
@@ -6841,35 +6841,35 @@
       "previous_rgba_sha256": "cdf9f1d3c935037b58af2499bc207ca7c615061ba1bd5d9cbd9ce14c44642c5e",
       "rgba_sha256": "c9b87f7787ee9e2aff7cbd52dd4f4c8477d128d89abdc7100dea11c8480d358c",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": -3.2349999999999994,
           "median": 2.323999999999984
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -1.0938096411520135
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
@@ -6877,11 +6877,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.051352006135452155,
           "blue_red": 0.5027228383564522
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0027214132251133782,
           "blue_red": -0.07691573167820565
         }
@@ -6889,7 +6889,7 @@
     },
     "j5": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 812,
           "p10": 52.544,
           "median": 83.448,
@@ -6910,7 +6910,7 @@
           "std": 21.73325336229018,
           "blue_red": -11.976600985221674
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 855,
           "p10": 27.153,
           "median": 90.341,
@@ -6935,7 +6935,7 @@
           "std": 34.350537816358205,
           "blue_red": -42.394152046783624
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 199,
           "p10": 50.82899999999999,
           "median": 101.131,
@@ -6968,7 +6968,7 @@
           "std": 32.694884677348995,
           "blue_red": -35.5678391959799
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 396,
           "p10": 125.412,
           "median": 190.23,
@@ -6985,7 +6985,7 @@
           "std": 34.37869358410623,
           "blue_red": -57.7979797979798
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 253,
           "p10": 101.131,
           "median": 190.23,
@@ -7004,7 +7004,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 812,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -7025,7 +7025,7 @@
           "std": 14.928121051530246,
           "blue_red": -6.469211822660099
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 855,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -7046,7 +7046,7 @@
           "std": 19.937082584256316,
           "blue_red": -33.0093567251462
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 199,
           "p10": 36.37,
           "median": 66.35199999999999,
@@ -7070,7 +7070,7 @@
           "std": 15.723734966090483,
           "blue_red": -25.155778894472363
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 396,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -7087,7 +7087,7 @@
           "std": 31.3728875543937,
           "blue_red": -55.30050505050505
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 253,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -7105,7 +7105,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -7121,7 +7121,7 @@
             "pixels": 70
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             90.341,
@@ -7133,7 +7133,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             50.82899999999999,
             101.131,
@@ -7145,7 +7145,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -7156,7 +7156,7 @@
           "source_pixels": 396,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -7168,7 +7168,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.09154929577464789,
@@ -7239,7 +7239,7 @@
             "6": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.07142857142857142,
@@ -7285,7 +7285,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 142,
           "p10": 39.605,
           "median": 66.35199999999999,
@@ -7309,7 +7309,7 @@
           "std": 24.723479601188,
           "blue_red": -35.63380281690141
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 14,
           "p10": 66.18350000000001,
           "median": 83.448,
@@ -7327,7 +7327,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 142,
           "p10": 27.153,
           "median": 48.007,
@@ -7345,7 +7345,7 @@
           "std": 14.416909134652476,
           "blue_red": -19.429577464788732
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 14,
           "p10": 36.37,
           "median": 64.028,
@@ -7404,11 +7404,11 @@
           "isolated": 209
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.000904159132007254,
             "blue_red": 0.004984866726464254
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.001960280773840084,
             "blue_red": -0.005589796267763347
           }
@@ -7430,11 +7430,11 @@
         "isolated": 209
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.000904159132007254,
           "blue_red": 0.004984866726464254
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.001960280773840084,
           "blue_red": -0.005589796267763347
         }
@@ -7455,35 +7455,35 @@
       "previous_rgba_sha256": "1166baf25086293372052efc39dd633f51084f43244aac335c8d2cc2e0f24154",
       "rgba_sha256": "fde61998e4c6de7f7ee521d1793d00ad1738d3f19ff3843485fff9a52664c42c",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": -3.2349999999999994,
           "median": 2.323999999999984
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.5154552898788154
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": -7.184999999999988,
           "p90": -30.455,
@@ -7491,11 +7491,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.000904159132007254,
           "blue_red": 0.004984866726464254
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.001960280773840084,
           "blue_red": -0.005589796267763347
         }
@@ -7503,7 +7503,7 @@
     },
     "d1": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 546,
           "p10": 45.25599999999999,
           "median": 71.213,
@@ -7524,7 +7524,7 @@
           "std": 19.63545101820555,
           "blue_red": -12.373626373626374
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 660,
           "p10": 27.153,
           "median": 81.163,
@@ -7549,7 +7549,7 @@
           "std": 35.084600449287976,
           "blue_red": -41.99393939393939
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 270,
           "p10": 45.25599999999999,
           "median": 91.615,
@@ -7583,7 +7583,7 @@
           "std": 31.87511426815614,
           "blue_red": -36.022222222222226
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 214,
           "p10": 125.412,
           "median": 190.23,
@@ -7600,7 +7600,7 @@
           "std": 36.58433480926132,
           "blue_red": -55.05140186915888
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 291,
           "p10": 101.131,
           "median": 190.23,
@@ -7619,7 +7619,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 546,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -7640,7 +7640,7 @@
           "std": 14.949732707814222,
           "blue_red": -6.465201465201465
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 660,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -7661,7 +7661,7 @@
           "std": 20.757784914750495,
           "blue_red": -33.39848484848485
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 270,
           "p10": 39.605,
           "median": 66.35199999999999,
@@ -7685,7 +7685,7 @@
           "std": 15.032802589961907,
           "blue_red": -26.237037037037037
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 214,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -7702,7 +7702,7 @@
           "std": 31.448059820495935,
           "blue_red": -55.308411214953274
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 291,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -7720,7 +7720,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -7736,7 +7736,7 @@
             "pixels": 54
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             81.163,
@@ -7748,7 +7748,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             45.25599999999999,
             91.615,
@@ -7760,7 +7760,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -7771,7 +7771,7 @@
           "source_pixels": 214,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -7783,7 +7783,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.10062893081761007,
@@ -7851,7 +7851,7 @@
             "6": 13
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.06666666666666667,
@@ -7897,7 +7897,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 159,
           "p10": 37.1146,
           "median": 74.12400000000001,
@@ -7920,7 +7920,7 @@
           "std": 27.415827309988227,
           "blue_red": -37.477987421383645
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 15,
           "p10": 71.213,
           "median": 113.90299999999999,
@@ -7938,7 +7938,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 159,
           "p10": 27.153,
           "median": 48.007,
@@ -7956,7 +7956,7 @@
           "std": 13.562932565455306,
           "blue_red": -20.836477987421382
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 15,
           "p10": 36.37,
           "median": 71.213,
@@ -8016,11 +8016,11 @@
           "isolated": 186
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.000904159132007254,
             "blue_red": 0.008995224185097683
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0038650403928401633,
             "blue_red": -0.013495960715985689
           }
@@ -8042,11 +8042,11 @@
         "isolated": 186
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.000904159132007254,
           "blue_red": 0.008995224185097683
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0038650403928401633,
           "blue_red": -0.013495960715985689
         }
@@ -8067,35 +8067,35 @@
       "previous_rgba_sha256": "6708cc42d98372b8f5dc2be97b750e312ae3087dd89ed0fefcc4bc6bcbbebea3",
       "rgba_sha256": "9d7dbe8e34b4b8c6301a1ff42a07bc39110dc83770a352ccaa03352032e0f088",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 2.323999999999984
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": 0.03655755448296105
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
@@ -8103,11 +8103,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.000904159132007254,
           "blue_red": 0.008995224185097683
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0038650403928401633,
           "blue_red": -0.013495960715985689
         }
@@ -8115,7 +8115,7 @@
     },
     "d2": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 1085,
           "p10": 52.544,
           "median": 83.448,
@@ -8136,7 +8136,7 @@
           "std": 20.138043808049726,
           "blue_red": -12.915207373271889
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 844,
           "p10": 27.153,
           "median": 90.341,
@@ -8161,7 +8161,7 @@
           "std": 33.9512526216868,
           "blue_red": -42.84123222748815
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 177,
           "p10": 45.25599999999999,
           "median": 83.448,
@@ -8195,7 +8195,7 @@
           "std": 32.89538061941823,
           "blue_red": -30.480225988700564
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 574,
           "p10": 125.412,
           "median": 158.654,
@@ -8212,7 +8212,7 @@
           "std": 34.73789086456588,
           "blue_red": -59.83797909407666
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 273,
           "p10": 101.131,
           "median": 190.23,
@@ -8231,7 +8231,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 1085,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -8252,7 +8252,7 @@
           "std": 14.988473099211149,
           "blue_red": -6.467281105990783
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 844,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -8273,7 +8273,7 @@
           "std": 19.835310410347528,
           "blue_red": -33.36848341232228
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 177,
           "p10": 39.605,
           "median": 64.028,
@@ -8298,7 +8298,7 @@
           "std": 16.15901867678936,
           "blue_red": -23.88135593220339
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 574,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -8315,7 +8315,7 @@
           "std": 31.47218586166938,
           "blue_red": -55.34320557491289
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 273,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -8333,7 +8333,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -8349,7 +8349,7 @@
             "pixels": 75
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             90.341,
@@ -8361,7 +8361,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             45.25599999999999,
             83.448,
@@ -8373,7 +8373,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -8384,7 +8384,7 @@
           "source_pixels": 574,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -8396,7 +8396,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.08333333333333333,
@@ -8470,7 +8470,7 @@
             "5": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.1,
@@ -8513,7 +8513,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 144,
           "p10": 39.605,
           "median": 74.12400000000001,
@@ -8538,7 +8538,7 @@
           "std": 27.14722273816236,
           "blue_red": -37.486111111111114
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 10,
           "p10": 69.34609999999999,
           "median": 83.448,
@@ -8555,7 +8555,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 144,
           "p10": 27.153,
           "median": 48.007,
@@ -8574,7 +8574,7 @@
           "std": 13.93628780850591,
           "blue_red": -20.5
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 10,
           "p10": 36.37,
           "median": 60.141999999999996,
@@ -8633,11 +8633,11 @@
           "isolated": 184
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0008148650043300898,
             "blue_red": 0.006915583395779912
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0019193291206519858,
             "blue_red": -0.0482903206756049
           }
@@ -8659,11 +8659,11 @@
         "isolated": 184
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0008148650043300898,
           "blue_red": 0.006915583395779912
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0019193291206519858,
           "blue_red": -0.0482903206756049
         }
@@ -8684,35 +8684,35 @@
       "previous_rgba_sha256": "4a27c0d13b2a994551a59c51dc7a95757f1d0732799e056e7b72eda8dcff4ea2",
       "rgba_sha256": "22fed08733b90e97a410d26c9243cae76007d528a7e7e94f355a347e5800a2d4",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": 0.030509205426362485
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": -11.070999999999998,
           "p90": 0.0,
@@ -8720,11 +8720,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0008148650043300898,
           "blue_red": 0.006915583395779912
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0019193291206519858,
           "blue_red": -0.0482903206756049
         }
@@ -8732,7 +8732,7 @@
     },
     "d3": {
       "before": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 863,
           "p10": 52.544,
           "median": 83.448,
@@ -8753,7 +8753,7 @@
           "std": 23.296033230265834,
           "blue_red": -11.258400926998842
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 746,
           "p10": 27.153,
           "median": 90.341,
@@ -8778,7 +8778,7 @@
           "std": 35.13278712198622,
           "blue_red": -43.72117962466488
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 196,
           "p10": 48.007,
           "median": 101.131,
@@ -8812,7 +8812,7 @@
           "std": 32.96639510136939,
           "blue_red": -34.98979591836735
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 487,
           "p10": 125.412,
           "median": 190.23,
@@ -8829,7 +8829,7 @@
           "std": 32.52191159500006,
           "blue_red": -60.04312114989733
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 244,
           "p10": 101.131,
           "median": 190.23,
@@ -8848,7 +8848,7 @@
         }
       },
       "after": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "n": 863,
           "p10": 36.37,
           "median": 55.141999999999996,
@@ -8869,7 +8869,7 @@
           "std": 14.953137910901757,
           "blue_red": -6.469293163383546
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "n": 746,
           "p10": 27.153,
           "median": 66.35199999999999,
@@ -8890,7 +8890,7 @@
           "std": 20.309237298346034,
           "blue_red": -34.80160857908847
         },
-        "\u9774\u5b50": {
+        "boots": {
           "n": 196,
           "p10": 39.605,
           "median": 66.35199999999999,
@@ -8914,7 +8914,7 @@
           "std": 15.773469534815867,
           "blue_red": -24.489795918367346
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "n": 487,
           "p10": 125.412,
           "median": 175.42199999999997,
@@ -8931,7 +8931,7 @@
           "std": 31.376782796182297,
           "blue_red": -55.26078028747433
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "n": 244,
           "p10": 101.131,
           "median": 191.93499999999997,
@@ -8949,7 +8949,7 @@
         }
       },
       "curves": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -8965,7 +8965,7 @@
             "pixels": 71
           }
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "source_quantiles": [
             27.153,
             90.341,
@@ -8977,7 +8977,7 @@
             91.615
           ]
         },
-        "\u9774\u5b50": {
+        "boots": {
           "source_quantiles": [
             48.007,
             101.131,
@@ -8989,7 +8989,7 @@
             83.448
           ]
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "method": "exact_histogram",
           "sort_keys": [
             "luma",
@@ -9000,7 +9000,7 @@
           "source_pixels": 487,
           "target_pixels": 295
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "source_quantiles": [
             101.131,
             190.23,
@@ -9012,7 +9012,7 @@
             191.93499999999997
           ]
         },
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "source_cdf": [
             0.0,
             0.08275862068965517,
@@ -9083,7 +9083,7 @@
             "5": 10
           }
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "source_cdf": [
             0.0,
             0.25,
@@ -9123,7 +9123,7 @@
         }
       },
       "hair_before": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 145,
           "p10": 39.605,
           "median": 74.12400000000001,
@@ -9147,7 +9147,7 @@
           "std": 26.975016203958155,
           "blue_red": -36.95862068965517
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 4,
           "p10": 50.493399999999994,
           "median": 98.6755,
@@ -9163,7 +9163,7 @@
         }
       },
       "hair_after": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "n": 145,
           "p10": 27.153,
           "median": 48.007,
@@ -9182,7 +9182,7 @@
           "std": 13.93121049348353,
           "blue_red": -20.075862068965517
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "n": 4,
           "p10": 36.37,
           "median": 75.1365,
@@ -9240,11 +9240,11 @@
           "isolated": 153
         },
         "distribution_errors": {
-          "\u6df1\u8272\u8863\u88e4": {
+          "dark_clothes": {
             "palette_max": 0.0009308350097765872,
             "blue_red": 0.0049035260030168
           },
-          "\u56f4\u5dfe\u6d45\u5e03": {
+          "light_scarf_cloth": {
             "palette_max": 0.0018306476873281574,
             "blue_red": 0.0341349667629558
           }
@@ -9266,11 +9266,11 @@
         "isolated": 153
       },
       "previous_distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0009308350097765872,
           "blue_red": 0.0049035260030168
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0018306476873281574,
           "blue_red": 0.0341349667629558
         }
@@ -9291,35 +9291,35 @@
       "previous_rgba_sha256": "55bed7ab159665cdd5a0ed6e6189fb8bda6d25d6bc809937e584fc2b4646c8de",
       "rgba_sha256": "b6bc677149beb57a328b8b0572fedc00e56713d0a5a954fd72c53661cf741bf2",
       "errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
+        "brown_belts_and_wraps": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u9774\u5b50": {
+        "boots": {
           "p10": 0.0,
           "median": 2.323999999999984
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "p10": 0.0,
           "median": 0.0
         },
-        "\u76ae\u80a4": {
+        "skin": {
           "p10": 0.0,
           "median": 0.0
         }
       },
       "hair_errors": {
-        "\u6696\u68d5\u5934\u53d1": {
+        "warm_brown_hair": {
           "p10": 0.0,
           "median": 0.0,
           "p90": 0.0,
           "mean": -0.7935047313552488
         },
-        "\u4e2d\u6027\u7070\u53d1\u7f15": {
+        "neutral_gray_hair_strands": {
           "p10": 0.0,
           "median": 3.923500000000004,
           "p90": 0.0,
@@ -9327,11 +9327,11 @@
         }
       },
       "distribution_errors": {
-        "\u6df1\u8272\u8863\u88e4": {
+        "dark_clothes": {
           "palette_max": 0.0009308350097765872,
           "blue_red": 0.0049035260030168
         },
-        "\u56f4\u5dfe\u6d45\u5e03": {
+        "light_scarf_cloth": {
           "palette_max": 0.0018306476873281574,
           "blue_red": 0.0341349667629558
         }

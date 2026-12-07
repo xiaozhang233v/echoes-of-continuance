@@ -113,11 +113,12 @@ func build() -> void:
 	# Transfer platform: Present collapses, Memory twin intact at the same height.
 	b.piece("gantry_frame_a.png", Vector2((PLATFORM.x + PLATFORM.y) / 2.0, ground + 30), "bc", SliceBuilder.BOTH, -7)
 	for i in 2:
-		platform_art.append(b.piece("gantry_platform_a.png", Vector2(PLATFORM.x + i * 300.0, ground - 6), "tl", SliceBuilder.PRESENT, -1))
+		var at := Vector2(PLATFORM.x + i * 300.0, ground - 6)
+		platform_art.append(b.piece("gantry_platform_a.png", at, "tl", SliceBuilder.PRESENT, -1))
+		b.piece("gantry_platform_a.png", at, "tl", SliceBuilder.MEMORY, -1)
 	platform_body = world.add_solid(Rect2(PLATFORM.x, ground, PLATFORM.y - PLATFORM.x, 40), 1)
 	platform_remains = b.state_piece("collapse_heap_a.png", Vector2((PLATFORM.x + PLATFORM.y) / 2.0, ground + 235), "bc", SliceBuilder.PRESENT, -1)
 	platform_remains.visible = false
-	b.memory_block(Rect2(PLATFORM.x, ground, PLATFORM.y - PLATFORM.x, 40), -2, true)
 	b.recess(Rect2(PLATFORM.x,ground+40,PLATFORM.y-PLATFORM.x,600),SliceBuilder.BOTH)
 	world.add_solid(Rect2(PLATFORM.x, ground, PLATFORM.y - PLATFORM.x, 40), 2)
 	b.memory_barrier(Rect2(ENTRY_BARRIER_X, ceiling, 38, ground - ceiling), "PLATFORM LOCKED")

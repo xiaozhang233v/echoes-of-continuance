@@ -63,8 +63,12 @@ func r5_state(label: String) -> void:
 		check(spot(r5, StringName("breaker_" + str(id))).prompt == expected, label + ": breaker prompt " + str(id))
 	pair_art([r5.lever_up, r5.lever_down], 1 if r5.is_powered or r5.powering else 0, world.current_layer == 0, label + " lever")
 	check(r5.door_body.collision_layer == (0 if r5.is_powered else 3), label + ": service door collision")
-	check(r5.door_closed_art.visible == not r5.is_powered and r5.door_open_art.visible == r5.is_powered, label + ": service door state")
-	check(r5.door_closed_art.is_visible_in_tree() == not r5.is_powered and r5.door_open_art.is_visible_in_tree() == r5.is_powered, label + ": service door visible in either layer")
+	check(r5.door_closed_art.visible == not r5.is_powered, label + ": service door is hidden when fully retracted")
+	var visible_panels := 0
+	for panel in r5.door_closed_art.get_children():
+		if panel.is_visible_in_tree():
+			visible_panels += 1
+	check(visible_panels == (0 if r5.is_powered else 1), label + ": one closed panel is visible in the active layer")
 	check(spot(r5, &"main_lever").prompt == ("Main lever · power restored" if r5.is_powered else "Main lever · pull"), label + ": lever prompt")
 
 

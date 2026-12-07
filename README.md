@@ -27,11 +27,11 @@ The [play guide](game/README.md) gives the portable executable name and installa
 | Room | What to do |
 |---|---|
 | R1 · Treatment pod | Wake up, learn to move and jump, clear the fallen locker and slide under the hanging cable. |
-| R2 · Research corridor | A vent ambush introduces the patrol hound and Scout. Read the pounce, punish a miss and use K to break a pin. |
+| R2 · Research corridor | Read the pounce, punish a miss and use K to break a pin. The exit opens when you defeat both Scout and the ambush hound. |
 | R3 · Anchor workshop | Pick up the Echo Anchor, pass the collapsed slabs in Memory, then find enough clearance to switch back before the shutter. |
 | R4 · Transfer hall | Read the two versions of the broken floor. Jump in Present, switch in midair and use the intact Memory floor when the final platform gives way. |
 | R5 · Shift change | Watch the staff demonstration in Memory, then operate breaker A, breaker C and the main lever in Present to power the service door. |
-| R6 · Service passage | Fight the powered-up hounds, including Gun. Get behind Bulwark to hit its rear vent or lure it into the open refuse hatch. |
+| R6 · Service passage | Defeat the powered-up hounds, including Gun, and Bulwark to open the exit. Hit Bulwark's rear vent or lure it into the open refuse hatch. |
 | R7 · Pressure bridge | Read the guide and use the stairs in Memory. In Present, power the bridge, raise it, lock it with the pin and divert power to the exit. Arc guards the east landing. |
 | R8 · Observation deck | Walk to the far end of the overlook for the ending. Choose Replay to restart the slice or Quit to leave. |
 
@@ -58,7 +58,7 @@ The [play guide](game/README.md) gives the portable executable name and installa
 - **Hints and interaction.** Tutorial text follows Elias's head and clears when its condition is met. In range, the focused machine highlights and an E prompt appears directly above it.
 - **Room depth.** The eight rooms use shallow floor and ceiling surfaces, rear walls and partitions. Background fittings sit behind solid obstacles, and the city scrolls in parallax through windows and breaches. Movement stays on the side-scrolling plane.
 - **Ceilings.** Both layers share a sequence of varied ceiling panels. In Present, edge-matched Wang tiles carry cracks across panel boundaries. Tube lights are placed separately.
-- **Transitions.** Crossing a room boundary briefly covers the scene while the room and camera change together. Solving R5 or R7 gives the camera time to show the exit opening before control returns.
+- **Transitions.** Crossing a room boundary briefly covers the scene while the room and camera change together. After the fights in R2 and R6, the camera shows the exit door slide up. It also follows the R5 service door and the R7 Present gate as they slide open when powered.
 
 ## Run the checks
 

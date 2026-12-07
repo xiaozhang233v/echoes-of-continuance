@@ -360,7 +360,7 @@ def main():
     check_pose_sheet(drawings, track, timing)
     check_timelines(timing, origin, drawings, vfx, frames)
     report = OUT / 'report.md'
-    assert any('\u4e00' <= c <= '\u9fff' for c in report.read_text(encoding='utf-8')), 'Chinese report missing'
+    assert any(0x4E00 <= ord(c) <= 0x9FFF for c in report.read_text(encoding='utf-8')), 'Chinese report missing'
     print(f'Integrity passed: {len(baseline)} protected files; 11 unchanged bodies and one new D3; 12 fixed weapon anchors; 7 airflow frames; exact fix6 timelines and all four decoded GIFs. Visual design review remains separate.')
 
 

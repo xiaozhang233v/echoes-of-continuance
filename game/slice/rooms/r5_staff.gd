@@ -42,7 +42,6 @@ var lever_indicator: FacilityIndicator
 var memory_lever_indicator: FacilityIndicator
 var door_body: StaticBody2D
 var door_closed_art: Node2D
-var door_open_art: Node2D
 var staff: BehaviorModel
 var _memory_seen := false
 var _memory_progress: Array[StringName] = []
@@ -129,10 +128,9 @@ func build() -> void:
 	b.piece("prop_weeds_b.png", Vector2(x1 - 600, ground), "bl", SliceBuilder.PRESENT, -1)
 	# The service door stays shut in both layers until the power is back.
 	partition(DOOR_X, ground, ceiling)
-	door_body = world.add_solid(Rect2(DOOR_X - 20, ground - SliceLayout.DOOR_HEIGHT, 40, SliceLayout.DOOR_HEIGHT), 3)
-	door_closed_art = b.piece("prop_blast_door_closed_a.png", Vector2(DOOR_X, ground), "bc", SliceBuilder.BOTH, 3)
-	door_open_art = b.piece("prop_blast_door_open_a.png", Vector2(DOOR_X, ground), "bc", SliceBuilder.BOTH, 3)
-	_set_door_open(false)
+	sliding_door = SlidingDoor.new(self, DOOR_X, "prop_blast_door_closed_a.png")
+	door_body = sliding_door.body
+	door_closed_art = sliding_door.art
 	_refresh_panel()
 	world.layer_changed.connect(_on_layer_changed)
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r5_entry", Vector2(x0 + 140, ground - 60)), 3, true)
@@ -232,12 +230,6 @@ func _refresh_panel() -> void:
 			spot.prompt = tr("R5_BREAKER_PROMPT") % [str(id).to_upper(), tr("R5_SHAPE_" + str(id).to_upper()), tr("R5_CLOSED") if closed else tr("R5_OPEN")]
 
 
-func _set_door_open(open: bool) -> void:
-	door_body.collision_layer = 0 if open else 3
-	door_closed_art.visible = not open
-	door_open_art.visible = open
-
-
 func _power_on() -> void:
 	_operation_version += 1
 	powering = false
@@ -245,7 +237,7 @@ func _power_on() -> void:
 	is_powered = true
 	_refresh_panel()
 	world.set_checkpoint(&"r5_power", Vector2(LEVER_X + 120, ground - 60))
-	hint_camera(Vector2(DOOR_X, ground - SliceLayout.DOOR_HEIGHT / 2.0), 0.8, _set_door_open.bind(true))
+	sliding_door.open()
 	powered.emit()
 
 
@@ -255,7 +247,7 @@ func reset_room() -> void:
 	powering = false
 	resetting = false
 	is_powered = false
-	_set_door_open(false)
+	sliding_door.reset_closed()
 	progress.clear()
 	power_line.cancel_pulse()
 	_memory_seen = false

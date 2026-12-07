@@ -265,7 +265,7 @@ def main():
     assert not timing['weapon_acceptance_failures'] and not timing['review_notes']
     assert (OUT / 'report.md').is_file(), 'Missing fix5 output: report.md'
     report = (OUT / 'report.md').read_text(encoding='utf-8')
-    assert any('\u4e00' <= char <= '\u9fff' for char in report), 'Chinese report missing'
+    assert any(0x4E00 <= ord(char) <= 0x9FFF for char in report), 'Chinese report missing'
     for warning in warnings:
         print('WARNING:', warning)
     print(f'Passed: {len(baseline)} protected files, 11 byte-identical reused images, 16 pose/tone/weapon checks, 3 physics timelines and all 6 decoded GIFs. Visual pose review remains separate.')

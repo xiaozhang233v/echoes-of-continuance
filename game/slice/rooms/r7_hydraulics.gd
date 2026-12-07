@@ -154,6 +154,7 @@ func build() -> void:
 	gate.position = GATE.position
 	world.add_child(gate)
 	gate_art = b.state_piece("prop_blast_door_closed_c.png", Vector2(GATE.get_center().x, F3), "bc", SliceBuilder.PRESENT, 3)
+	SlidingDoor.clip(gate_art, GATE.position.y, F3)
 	memory_gate = world.add_solid(GATE, 2)
 	memory_gate_art=b.state_piece("prop_blast_door_closed_c.png",Vector2(GATE.get_center().x,F3),"bc",SliceBuilder.MEMORY,3)
 	for i in 3:
@@ -359,8 +360,11 @@ func _advance_deck(body: AnimatableBody2D, goal: float, layer: int, delta: float
 func _advance_gate(body: AnimatableBody2D, art: Sprite2D, supplied: bool, layer: int, delta: float) -> void:
 	var goal := GATE.position.y-GATE.size.y if supplied else GATE.position.y
 	var next_y := move_toward(body.position.y,goal,GATE_SPEED*delta)
-	if not (world.current_layer==layer and next_y>body.position.y and Rect2(Vector2(GATE.position.x,next_y),GATE.size).intersects(world.player.hurt_rect())): body.position.y=next_y
-	art.position.y=body.position.y-GATE.position.y+F3-art.texture.get_height()
+	if world.current_layer == layer and next_y > body.position.y and Rect2(Vector2(GATE.position.x, next_y), GATE.size).intersects(world.player.hurt_rect()):
+		return
+	body.collision_layer = 0 if supplied else 1
+	body.position.y = next_y
+	SlidingDoor.clip(art, GATE.position.y, next_y + GATE.size.y)
 
 func _physics_process(delta: float) -> void:
 	if world==null: return
@@ -394,7 +398,8 @@ func reset_room() -> void:
 	_reset_mover(bridge, Vector2(BRIDGE.x, F1))
 	bridge.set_meta("rect", Rect2(bridge.position, Vector2(BRIDGE.y - BRIDGE.x, 30)))
 	_reset_mover(gate, GATE.position)
-	gate_art.position.y = F3 - gate_art.texture.get_height()
+	gate.collision_layer = 1
+	SlidingDoor.clip(gate_art, GATE.position.y, F3)
 	arc.sleep()
 	_refresh_facilities()
 
