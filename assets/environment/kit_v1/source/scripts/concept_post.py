@@ -165,7 +165,7 @@ def board(out, names, labels=None):
     for i, (name, present, concept, strip) in enumerate(rows):
         y = gap + i * (ph + head + gap)
         label = (labels or {}).get(name, name)
-        titles = ('现实层（引擎截图）', f'记忆层概念 {label}', '对齐检查：现实 / 概念 交替竖条')
+        titles = ('Present (engine capture)', f'Memory concept {label}', 'Alignment check: alternating Present / concept strips')
         for j, (t, im) in enumerate(zip(titles, (present, concept, strip))):
             x = gap + j * (pw + gap)
             d.text((x, y + 4), t, font=font, fill=(225, 225, 225))
@@ -175,11 +175,11 @@ def board(out, names, labels=None):
 
 
 LOOKS = {
-    'a': 'A 钢蓝写实',
-    'b': 'B 真实实验室（中性灰白）',
-    'c': 'C 下班前（室内暖白、窗外冷光）',
+    'a': 'A Steel-blue realism',
+    'b': 'B working laboratory (neutral gray and off-white)',
+    'c': 'C Before closing (warm white indoors, cool light outside)',
 }
-ROOM_NAMES = {'r2': 'R2 研究长廊', 'r6': 'R6 检修通道', 'r8': 'R8 观景台'}
+ROOM_NAMES = {'r2': 'R2 Research Corridor', 'r6': 'R6 Maintenance Passage', 'r8': 'R8 Observation Deck'}
 CROP = (0, 100, 1920, 1020)   # drop the empty void above the ceiling and below the floor
 
 
@@ -192,8 +192,8 @@ def grid(out, rooms, looks):
     d = ImageDraw.Draw(img)
     for i, room in enumerate(rooms):
         y = gap + i * (ph + head + gap)
-        panels = [(f'{ROOM_NAMES[room]} · 现实层（引擎截图）', REFS / f'{room}_present.png')]
-        panels += [(f'{ROOM_NAMES[room]} · 记忆层 {LOOKS[k]}', OUT / f'mem_{room}_{k}.png') for k in looks]
+        panels = [(f'{ROOM_NAMES[room]} · Present (engine capture)', REFS / f'{room}_present.png')]
+        panels += [(f'{ROOM_NAMES[room]} · Memory {LOOKS[k]}', OUT / f'mem_{room}_{k}.png') for k in looks]
         for j, (title, path) in enumerate(panels):
             x = gap + j * (pw + gap)
             d.text((x, y + 4), title, font=font, fill=(225, 225, 225))

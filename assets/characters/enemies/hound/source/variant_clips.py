@@ -63,7 +63,7 @@ def assemble(enemy, d, clips, grounded, godot_dir, prev_dir, head, shift=None, p
         'schema': 'echoes-enemy-sprites/2', 'enemy': enemy, 'tick_rate': 60,
         'art_height_px': int(crops['idle'].shape[0]), 'display_scale': 2, 'texture_filter': 'nearest',
         'facing': 'left (mirror for right)', 'frame_size': [W, H], 'pivot': [px, py], **head,
-        'clips': {}, 'source': f'assets/characters/enemies/{enemy}/source (see readme_zh_cn.md)'}
+        'clips': {}, 'source': f'assets/characters/enemies/{enemy}/source (see readme.md)'}
     if ES.SC != 1:
         manifest = ES.for_world_canvas(manifest)
     colours = set()

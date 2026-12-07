@@ -1,77 +1,77 @@
-Echoes of Continuance — 场景视觉升级与验证记录
-日期：2026-11-25
+Echoes of Continuance — Scene visual upgrade and verification record
+Date: 2026-11-25
 
-范围
-完成本轮约定的地基、障碍可读性、背景建筑、窗户视差、实体光缆与
-R1–R8 两层统一接入。第一阶段的房间往返人物显示修复保留。
+Scope
+Completed the agreed foundation, obstacle readability, background architecture, window parallax, physical power cables and
+integration in both layers of R1–R8. Retained the stage-one room-return character visibility fix.
 
-实现内容
-1. FoundationFace / foundation_grain：根据世界坐标生成稳定的混凝土
-   砌块。变化包括行高、宽度、错缝、明暗、缺角、裂纹和颗粒；不调用
-   游戏全局 RNG，也不在游戏每帧重新生成。两层共用结构布局。
-2. ObstacleVolume：仅对已存在的合适碰撞矩形添加顶面、侧面、接触
-   阴影与边缘。装饰家具降低对比，避免与真实障碍抢夺轮廓。
-3. EnvironmentSurface：调整材质对比，替换窗户中原先烘焙的内部画面，
-   补充凹入窗框与玻璃反光。R7 多层窗和破洞直接合成相同坐标的外景，
-   避免被楼层后方的填充板挡住。
-4. KitBackdrop：新增现实／记忆城市景观及真实透明的近景建筑层。
-   镜头水平位移比例分别为 0.12 / 0.28；移动 240 px 时实测约为
-   29 / 67 px。采用两张图宽的镜像周期和足够覆盖范围，避免循环断边。
-   编辑得到的记忆素材比原图宽 2 px，着色器统一映射到 1942×809。
-5. PowerLine：保留原供电与 pulse_finished 语义，添加护套、侧光、
-   墙面卡扣、弯曲转角和设备端子。关闭供电时实体仍可见，通电仍由
-   R5／R7 的现有机关状态驱动。没有增加线缆碰撞体。
-6. R8：移除会浮在新景观前方的旧塔楼与聚集地剪影，使用连续城市
-   景观和其中的暖色窗灯。结束画面与通关触发保持。
+Implementation
+1. FoundationFace / foundation_grain: stable concrete blocks generated from
+   world coordinates. Variations include row height, width, staggered joints, shading, missing corners, cracks and grain. This does not consume
+   the global game RNG or regenerate every frame. Both layers share the structural layout.
+2. ObstacleVolume: adds tops, sides, contact shadows
+   and edges only to suitable existing collision rectangles. Decorative furniture uses lower contrast to keep solid obstacles legible.
+3. EnvironmentSurface: adjusted material contrast, replaced previously baked window interiors,
+   and added recessed window frames and glass reflections. R7 multilevel windows and openings composite the exterior at matching coordinates,
+   avoiding occlusion by floor backboards.
+4. KitBackdrop: added Present/Memory city views and near-building layers with actual transparency.
+   Horizontal camera movement ratios are 0.12 / 0.28 respectively; measured displacement over 240 px of movement was about
+   29 / 67 px. A mirrored two-image-width period and sufficient coverage prevent visible loop edges.
+   The edited Memory asset is 2 px wider than the original. The shader maps both to 1942×809.
+5. PowerLine: retains original power and pulse_finished behavior, adding sheathing, side lighting,
+   wall clips, curved corners and equipment terminals. The cable body stays visible without power. Power still comes from
+   existing R5/R7 mechanism states. No cable colliders were added.
+6. R8: removed the old tower and settlement silhouettes that floated in front of the new scene. The continuous city
+   view and its warm window lights replace them. The ending screen and completion trigger are retained.
 
-素材来源
-三张新 PNG 均由 OpenAI 内置 image_gen 工具生成／编辑，保留生成
-结果的原始像素与透明度。素材、完整提示词和 ART_CREDITS.txt 位于
-game/assets/environment/visual_v2/。没有覆盖原有角色／环境图集。
-参考《明日方舟》的空间组织、物体厚度和照明，未将参考游戏画面
-作为贴图复制到工程。
+Asset sources
+All three new PNGs were generated/edited with OpenAI's built-in image_gen tool, retaining the original pixel
+and alpha output. Assets, complete prompts and ART_CREDITS.txt are in
+game/assets/environment/visual_v2/. No existing character/environment atlases were overwritten.
+Arknights provided references for spatial composition, object thickness and lighting. No screenshots
+from the reference game were copied into the project as textures.
 
-验证
-最终各套结果：evidence/visual-upgrade-2026-11-25/final-results.json。
-包括完整 R1→R8 路线、两层机关状态、房间可读性、动作数值、移动桥
-顿帧，以及人物往返回归。新增环境检查覆盖稳定种子、障碍与真实
-碰撞对应、外景视差、图层注册、透明度、视口覆盖和光缆脉冲语义。
-背景接缝审计结果保持 0 observations / 9 accepted。
+Verification
+Final suite results: evidence/visual-upgrade-2026-11-25/final-results.json.
+Coverage includes the full R1→R8 route, mechanism states in both layers, room readability, movement values, moving-bridge
+hitstop and character room-return regression. New environment checks cover stable seeds, correspondence between obstacles and actual
+collision, exterior parallax, layer registration, transparency, viewport coverage and power cable pulse semantics.
+Background seam audit remained at 0 observations / 9 accepted.
 
-保护范围
-修改前后静态碰撞矩形及图层位快照完全一致。
-玩家与敌人实现、角色 PNG／manifest、全局关卡尺寸和 R1–R7 房间
-脚本字节不变；修改前 SHA-256 清单和替换文件备份在 evidence 下。
-没有提交或推送 GitHub。
+Protected scope
+Static collision rectangle and layer-bit snapshots match exactly before and after.
+Player and enemy implementation, character PNGs/manifest, global level dimensions and R1–R7 room
+scripts are byte-identical. Pre-change SHA-256 inventory and replaced-file backups are under evidence.
+No commit or GitHub push.
 
-画面与动态证据
-before/ 与 final/ 是同位置、同层的真实 1280×720 游戏窗口视口，
-共 19 组配对截图；覆盖全部八房间的两个世界、光缆供电与视差取景。
-all-rooms.png 为最终画面的检查总览。
-motion/window-parallax.png 与 power-cable.png 为 APNG 动态预览，
-分别包含 60 / 40 帧，编码播放长度为 3 / 2 秒；逐帧像素解码与
-采集源一致。预览缩为 640×360，脚本每次等待三次物理帧信号采样，
-供观察动态层次，不作为精确时序或真人手感验收。
-为展示环境，采集脚本会放置角色、停用敌人 AI，并为机关演示按
-正确顺序调用现有操作入口；没有把这些采集条件写进游戏行为。
+Visual and motion evidence
+before/ and final/ contain actual 1280×720 game-window viewports at matching locations and layers:
+19 pairs covering both worlds of all eight rooms, cable power-up and parallax views.
+all-rooms.png is the final visual review overview.
+motion/window-parallax.png and power-cable.png are animated APNG previews
+with 60 / 40 frames and 3 / 2 seconds of encoded playback respectively. Frame-by-frame decoded pixels
+match capture sources. Previews are reduced to 640×360 and sample after every three physics-frame signals
+to show depth in motion, without assessing exact timing or human control feel.
+To show the environment the capture script positions the player, disables enemy AI and invokes the existing controls
+in the correct order for mechanism demos. These capture conditions are not part of normal game behavior.
 
-同机性能短样本
+Short performance samples on the same machine
 r1: mean 36.218 -> 36.500 ms; delta +0.281 ms; p95 38.377 -> 39.655 ms
 r4: mean 35.226 -> 36.317 ms; delta +1.091 ms; p95 38.326 -> 39.436 ms
 r7: mean 36.517 -> 37.166 ms; delta +0.649 ms; p95 38.986 -> 39.786 ms
 
-硬件为 Intel Iris Xe，OpenGL Compatibility，1280×720；每处记录
-120 次呈现间隔。数据含驱动、窗口和限帧影响，用于同环境比较，
-不是单独的 GPU 耗时，也不表示已达到稳定 60 FPS。
+Hardware: Intel Iris Xe, OpenGL Compatibility, 1280×720. Each location includes
+120 presentation intervals. Data includes driver, window and frame-cap effects for same-environment comparison.
+It does not measure isolated GPU time or establish stable 60 FPS.
 
-验证过程中保留的问题与限制
-- 与第一阶段相同，窗口日志有 user:// 着色器缓存写入提示；画面、
-  截图和最终脚本正常运行。没有通过修改系统权限处理这个提示。
-- 图形采集与测试并行的一次移动桥检查有一项时序断言失败；关闭
-  其他采集后，原版和新版使用相同实时限帧方式均通过 20 次冲击。
-  未修改原检查或放宽断言；最终验收使用隔离运行的结果。
-- 数字检查和逐图查看不能替代个人美术偏好、长时真人试玩与目标
-  硬件覆盖。现有玩法、角色动作与完整游戏内容扩展不在本轮范围。
+Issues and limitations retained during verification
+- As in stage one the window log has a user:// shader-cache write diagnostic. Rendering,
+  screenshots and final scripts completed normally without changing system permissions to address it.
+- One moving-bridge timing assertion failed during concurrent graphics capture and testing. After closing
+  other captures, both the original and new versions passed 20 impacts under the same real-time frame cap.
+  The original check and assertions were left intact. Final acceptance used isolated runs.
+- Numerical checks and image review do not replace personal art preferences, extended human testing or target
+  hardware coverage. Changes to existing gameplay, character moves and expansion of full-game content were outside this pass.
 
-查看 production/qa/visual-upgrade-2026-11-25.html 可切换图层，比较
-全部房间的修改前后画面，并播放窗口与光缆演示。
+Open production/qa/visual-upgrade-2026-11-25.html to switch layers, compare
+all rooms before and after, and play the window and cable demos.

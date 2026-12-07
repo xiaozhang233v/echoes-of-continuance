@@ -1,100 +1,100 @@
-# 阶段 4：场景结构与美术逻辑
+# Stage 4: scene structure and art logic
 
-执行依据：根目录 `CODEX_TASK_slice-review-stage4-2026-11-04.md`。仅完成阶段 4，未提交、推送或切换分支；当前分支仍为 `fix/slice-review-2026-11-03`。
+Work followed `CODEX_TASK_slice-review-stage4-2026-11-04.md` in the repository root and covered only stage 4. There was no commit, push or branch switch. The branch remains `fix/slice-review-2026-11-03`.
 
-## 改动范围与件数
+## Scope and piece counts
 
-按执行单口径，同一部件重复摆放计 1 件；替换、移位不计新增。全部复用 `kit_v1`，没有生成素材、增加系统、类或配置文件。美术改动没有增加碰撞；R4 屋顶仅拆分贴图，原碰撞矩形及层位保持。
+Under the task's counting rules, repeated placements of a piece count once. Replacements and moves do not count as additions. All pieces reuse `kit_v1`. No assets were generated and no systems, classes or configuration files were added. The art changes add no collision. R4 only splits the roof texture, retaining the original collision rectangle and layer.
 
-| 房间 | 本阶段改动 | 新增计数 |
+| Room | Changes this stage | Additions |
 |---|---|---:|
-| R1 | 三处推床工位，配现有梁轨、墙终端、凳子，移动推车；装饰终端暖灰化；电缆保留危险牌和地面斜纹，增加周期小火花；提示改为 `Shift  slide through` 并走翻译表 | 4 |
-| R2 | 确认先观察预警、躲避、等扑空再反击；K 仍只在被压住时提示。提示走翻译表。死亡预警从首帧开始，死亡到爆炸仍为原来的 192 tick，未改伤害、范围和爆炸时刻 | 0 |
-| R3 | 现实层拒绝切层时显示 `Blocked here — walk a few steps to open floor`，沿用同次拒绝的轮廓及 HUD 脉冲；工作台右侧 `TRIAL_X=5120` 设青色 Q 指示，拿到 Anchor 后显示，第一次成功切层后消失；移除两件带青色屏幕的装饰设备，将装饰门墙段换为普通墙段 | 1 |
-| R4 | 现实层增加屋顶断口、悬断梁、落下的大块楼板、东侧外露断梁、坑底堆积和最后落脚边亮边；屋顶裁切端用现有楼板片收口；平台塌陷后显示状态残骸并扬尘，重生终止旧坍塌 Tween、复原平台并隐藏残骸；`FAR_BURIED` 贴图堆至屋顶；移除根系及遮挡前景梁、将碎石移入坑中；记忆层地面和屋顶保持完整 | 8（断层链 6，平台残骸 1，埋堵补片 1） |
-| R5 | 不修改，保留阶段 3 结果 | 0 |
-| R6 | 水洼原贴图铺满 220 px 全宽，补破接线盒、垂缆和末端危险斜纹；水面显示多段琥珀电弧，判定未改。原实现没有 C2/C3 门控，现使重装犬在 C2 清场前休眠且不可受击；首次实际背击和实际落入陷阱各提示一次。检修盖板已有边框、螺栓及铰链，未额外堆件 | 3 |
-| R7 | 桥槽两侧增加塔架、竖管液压柱；用陡落板、断梁替换两处浅坡贴图；记忆层楼梯完整。中央及侧塔静态青色点用暖灰 tint 中和，真正控制指示与线路保留青色。机关规则、线路和碰撞不改 | 4（其中桥槽支撑 2 种部件） |
-| R8 | 三扇小窗改为 960 px 框架跨度、两柱之间净宽 900 px 的连续观景开口；组合现有墙带、观景窗裁片、结构柱、城市塔与聚集地；地面及外侧封闭碰撞保持 | 6（保守计入结构组合；新增远景摆件 2） |
+| R1 | Three gurney stations with existing overhead rails, wall terminals and stools. Moved the cart and tinted decorative terminals warm gray. The cable keeps its hazard sign and floor hatching and now emits intermittent small sparks. The prompt now uses `Shift  slide through` through the translation table. | 4 |
+| R2 | Confirmed the sequence of watching the tell, dodging, waiting for the miss and counterattacking. K is prompted only when pinned. Prompts use the translation table. The death warning begins on frame one. The original 192 ticks from death to explosion, damage, radius and blast timing are unchanged. | 0 |
+| R3 | A refused Present switch displays `Blocked here — walk a few steps to open floor` with the existing outline and HUD pulse for that refusal. At `TRIAL_X=5120` to the right of the bench, a cyan Q indicator appears after taking the Anchor and disappears on the first successful switch. Removed two decorative cyan-screen machines and replaced the decorative door bay with a plain wall bay. | 1 |
+| R4 | Present gains a roof break, hanging broken beam, large fallen slab, exposed broken beam on the east side, debris at the pit bottom and a highlight on the last standable edge. Existing slab pieces finish the roof cut. After collapse, the platform shows wreckage and emits dust. Respawn ends the old collapse Tween, restores the platform and hides the wreckage. `FAR_BURIED` textures stack to the roof. Removed roots and an obscuring foreground beam, and moved rubble into the pit. The Memory floor and roof remain intact. | 8 (6 for the fracture sequence, 1 platform wreck and 1 blockage patch) |
+| R5 | Stage 3 work retained without changes. | 0 |
+| R6 | The existing puddle texture spans the full 220 px, with a broken junction box, hanging cable and hazard hatching at the end. Segmented amber arcs appear on the water with unchanged hit detection. The original implementation lacked C2/C3 gating. Bulwark is now dormant and invulnerable until C2 is cleared. The first actual rear hit and first actual fall into the trap each show a prompt once. The hatch already has a rim, bolts and hinges, so no more pieces were added there. | 3 |
+| R7 | Tower frames and vertical hydraulic pipes flank the bridge slot. Steep fallen slabs and broken beams replace two shallow ramp textures. The Memory stairs are intact. A warm gray tint neutralizes static cyan points on the center and side towers. Working control indicators and wiring stay cyan. Mechanism rules, wiring and collision are unchanged. | 4 (including 2 types of bridge-slot support) |
+| R8 | Three small windows became a continuous observation opening with a 960 px frame span and 900 px clear between columns. The assembly reuses wall bands, observation window crops, structural columns, city towers and settlement art. The floor and outer boundary collision are unchanged. | 6 (conservative count including the structural assembly, with 2 new distant placements) |
 
-R1 的 4 件为重复推床、梁轨、墙终端、凳子；推车只是移位。R4 的亮边共四段，分别位于 CRACK、FAULT 两侧，按同一部件计 1 件；没有跨入空隙。R7 的 4 件为塔层、竖管、落板、断梁，重复实例不另计。全部在执行单上限内。
+The four R1 pieces are the repeated gurney, rail, wall terminal and stool. The cart only moved. Four short R4 edge highlights, one on either side of CRACK and FAULT, count as one piece. None project into the void. The four R7 pieces are the tower level, vertical pipe, fallen slab and broken beam, counting repeated instances once. All counts fall within the task limits.
 
-结束卡片新增 `Replay`（重玩）和 `Quit`（退出）：淡入完成前隐藏并禁用，完成后默认聚焦重玩，支持上下键、回车及鼠标。文本走 `tr()`，动作支持注入回调。独立审查发现 PixelDisplay 将场景移入 SubViewport 后 `current_scene` 为空，直接重载会失败；因此重玩前恢复根场景，再调用 `reload_current_scene()`，并让现有 PixelDisplay 在 `scene_changed` 后复用原视口接管新场景。实际连续重玩两次已验证，没有引入新的显示系统。
+The ending card gained `Replay` (replay) and `Quit` (quit). Both stay hidden and disabled until the fade completes. Replay then receives default focus. Up/Down, Enter and the mouse are supported. Text comes from `tr()` and actions accept injected callbacks. Independent review found that `current_scene` was empty after PixelDisplay moved the scene into a SubViewport, so a direct reload failed. Replay now restores the root scene before calling `reload_current_scene()`, and the existing PixelDisplay reuses its viewport to take over the new scene after `scene_changed`. Two consecutive actual replays were verified without introducing a new display system.
 
-## 视觉语言核查
+## Visual language review
 
-| 信号 | 核查与处理 |
+| Cue | Review and action |
 |---|---|
-| 能站 | R4 仅在真实地板终点放短亮边，破损放在侧面及坑下。原 glint 的中心 alpha 只有 40/255，窗口观察发现过淡后，固定裁取中心并提高节点透明度倍率；最终细节图能看到东西两侧浅色短边 |
-| 能操作 | R1 装饰终端及 R7 静态塔体接线点去青色；R3 移除装饰青屏设备。Anchor、试切指示、R5 操作终端与线路、R7 控制指示及有效线路保留青色。R2、R4、R8 未新增装饰青灯 |
-| 危险 | R1 电缆为火花配斜纹；R6 水洼为琥珀电弧配末端斜纹，检修盖板保留危险牌。没有把危险斜纹用作普通装饰 |
+| Standable | R4 places short highlights only at the ends of actual floor. Damage sits on the sides and down in the pit. The original glint had center alpha of only 40/255 and looked too faint in the window. A fixed center crop and increased node opacity multiplier make short pale edges visible on both banks in the final detail shot. |
+| Interactive | Removed cyan from decorative R1 terminals and static R7 tower connections. Removed decorative cyan screens in R3. The Anchor, switch indicator, R5 terminal/wiring, R7 control indicators and active wires retain cyan. No decorative cyan lamps were added in R2, R4 or R8. |
+| Hazard | The R1 cable pairs sparks with hatching. The R6 puddle pairs amber arcs with hatching at the end, and the maintenance hatch keeps its hazard sign. Hazard hatching is reserved for hazards. |
 
-R5 源文件本阶段无差异。对比图中的 R5 青色线路来自阶段 3，不属于本阶段新增。
+The R5 source has no changes in this stage. The cyan wiring visible in its comparison comes from stage 3.
 
-## 检查结果
+## Check results
 
-先写 `game/tests/room_readability_checks.gd`，在未修改生产代码时保存 **14/40 失败**的红灯，记录于 `.scratch/stage4-red.txt`。之后补充真实重玩回归：`.scratch/stage4-replay-red.txt` 记录空 `current_scene` 导致的 **2/68 失败**，修复后完整可读性套件 **69 项通过**。
+Wrote `game/tests/room_readability_checks.gd` first and recorded **14/40 failures** against unmodified production code at `.scratch/stage4-red.txt`. A real replay regression was then added: `.scratch/stage4-replay-red.txt` records **2/68 failures** caused by empty `current_scene`. After the fix the full readability suite **passed 69 checks**.
 
-最终仅运行执行单列出的八套检查；汇总输出保存在 `.scratch/stage4-green.txt`，各套退出码均为 0：
+Only the eight specified suites ran in final verification. Combined output is at `.scratch/stage4-green.txt`. Every suite exited 0:
 
-| 检查 | 最终结果 |
+| Check | Final result |
 |---|---|
-| `room_readability_checks` | 69 项通过：覆盖贴图矩形并集、塌陷显隐/重生、柱位、试切点双向切换、预警连续性、C2/C3 门控、两类一次性提示、R8 地面、按钮淡入门控与键鼠、两次真实重玩 |
-| `slice_collision_checks` | 35 项通过 |
-| `layer_state_checks` | 2836 项通过 |
-| `puzzle_feedback_checks` | 78 项通过 |
-| `background_seam_checks` | 0 个未接受观察，9 个已有/设计要求的差异 |
-| `vertical_slice_checks` | 74 项通过 |
-| `slice_route_playthrough` | 52 项通过；已等待完整运行至 R8；剩余生命 4，死亡 0 |
-| `reachability_checks --fixed-fps 60` | 2818 项通过，561 次尝试；R4 正向路线成功；扫描约 30.6 秒 |
+| `room_readability_checks` | 69 passed: texture rectangle unions, collapse visibility/respawn, column positions, bidirectional switching at the practice point, continuous warning, C2/C3 gating, two one-time hints, R8 floor, button fade gating and keyboard/mouse input, and two actual replays |
+| `slice_collision_checks` | 35 passed |
+| `layer_state_checks` | 2836 passed |
+| `puzzle_feedback_checks` | 78 passed |
+| `background_seam_checks` | 0 unaccepted observations, 9 existing or design-required differences |
+| `vertical_slice_checks` | 74 passed |
+| `slice_route_playthrough` | 52 passed after the complete run to R8, 4 health remaining, 0 deaths |
+| `reachability_checks --fixed-fps 60` | 2818 passed in 561 attempts. R4 forward route passed. Sweep took about 30.6 seconds. |
 
-接缝检查新增的一项明确差异仅为 R4 记忆层 `Rect(7470,116,400,53)` 的完整屋顶，对应执行单要求的现实层缺口；其余 8 项为原有 R7 桥槽差异。实际断口未收边的问题已修，没有把它们加入豁免。双层美术检查仅对 R4/R7 指定坐标的现实层断梁和断面做窄范围例外；R2 文案断言更新为新教学语句；两项独立 C3 测试补上 C2 已清场的前置条件，保留原战斗断言。
+The only newly accepted seam difference is the intact roof at `Rect(7470,116,400,53)` in R4 Memory, corresponding to the required Present opening. The other 8 are existing R7 bridge-slot differences. The unfinished edges of the actual break were fixed and received no exemption. The dual-layer art check allows narrow exceptions only at the specified R4/R7 coordinates for Present broken beams and cut faces. The R2 text assertion was updated to the new lesson. Two standalone C3 tests now establish that C2 has cleared, preserving the original combat assertions.
 
-`git diff --check` 通过。受保护文件、`exports/` 及 `production/session-logs/` 与开始时保存的 SHA256 对比为 **0 个变化**；开始时已有的用户改动保留。根目录 `project.godot` 未改。
+`git diff --check` passed. Comparing protected files, `exports/` and `production/session-logs/` with the starting SHA256 snapshot found **0 changes**. Pre-existing user changes were preserved. The root `project.godot` was unchanged.
 
-环境提示仍存在：Godot 在沙箱内无法读取系统证书库，窗口渲染无法写部分着色器缓存；若干原有套件退出时仍报告 RID/ObjectDB/资源未释放。翻译导入还记录了用户目录下编辑器缓存/设置写入失败，但 `text.csv` 已成功导入并由实际提示断言验证。最终指定检查无脚本解析/运行错误；上述引擎提示未隐藏，也未通过绕过沙箱处理。全量回归按执行单留给 Claude 在沙箱外运行。
+Environment messages remain: Godot could not read the system certificate store inside the sandbox, the windowed renderer could not write some shader caches, and several existing suites still reported unreleased RID/ObjectDB/resources at exit. Translation import also reported editor cache/settings write failures in the user directory. `text.csv` imported successfully and assertions verified the actual prompts. Final required checks had no script parse/runtime errors. The engine messages were retained and the sandbox was not bypassed. The task assigns full regression to Claude outside the sandbox.
 
-## 窗口证据与实际观察
+## Windowed evidence and observations
 
-目录：[stage-4](evidence/slice-review-2026-11-03/stage-4/)。同一份 `game/tests/capture_stage4.gd` 分别运行于 `game/` 与 `.scratch/stage2-old/game`，使用真实 Windows / OpenGL 窗口、1280×720 渲染；两次最终捕获退出码均为 0。
+Directory: [stage-4](evidence/slice-review-2026-11-03/stage-4/). The same `game/tests/capture_stage4.gd` ran on `game/` and `.scratch/stage2-old/game` in real Windows / OpenGL windows rendering at 1280×720. Both final capture runs exited 0.
 
-- `old/01…16`：旧版 R1–R8 两层全景。
-- `new/01…16`：新版 R1–R8 两层全景。
-- `compare-01…16`：2560×720 并排图，**左旧、右新**，不缩放源截图像素。
-- `new/17-r4-fault-chain.png`：屋顶至坑底的完整断层链及两端亮边。
-- `new/18-r4-platform-collapsed.png`、`new/19-r4-far-buried.png`：平台残骸及通顶埋堵。
-- `new/20-r6-puddle-powered.png`：漏电来源、琥珀电弧及末端斜纹。
-- `new/21-r8-overlook.png`、`new/22-ending-card.png`：观景开口及结束按钮。
-- `new/23-replay-restored.png`：通过真实重玩按钮重载后回到 R1。
+- `old/01…16`: old R1–R8 panoramas in both layers.
+- `new/01…16`: new R1–R8 panoramas in both layers.
+- `compare-01…16`: 2560×720 side-by-side images, **old on the left and new on the right**, at the source capture's original pixel scale.
+- `new/17-r4-fault-chain.png`: the complete fracture sequence from roof to pit bottom, with highlights on both edges.
+- `new/18-r4-platform-collapsed.png` and `new/19-r4-far-buried.png`: platform wreckage and the blockage reaching the roof.
+- `new/20-r6-puddle-powered.png`: source of the electrical leak, amber arcs and end hatching.
+- `new/21-r8-overlook.png` and `new/22-ending-card.png`: observation opening and ending buttons.
+- `new/23-replay-restored.png`: return to R1 after reloading with the actual Replay button.
 
-合计 16 张对比图、39 张原始截图。全部对比图与细节图已打开查看，观察如下；这不是美术签核：
+There are 16 comparisons and 39 original captures. Every comparison and detail shot was opened. These observations await art sign-off:
 
-| 房间/画面 | 实际看到的情况 |
+| Room/view | Observed |
 |---|---|
-| R1 | 新版三组床位与墙上终端形成重复工位；记忆层的梁轨、凳子和推车容易辨认；现实层仍整体偏暗 |
-| R2 | 场地和敌人位置基本一致。单张全景不能证明教学顺序和预警时长，这两项由运行检查覆盖 |
-| R3 | 两处装饰青屏位置已清空，Anchor 工作台仍有青光；全景采用未领取 Anchor 的摆设状态，没有展示领取后的 Q 指示，显隐及双向试切由测试验证 |
-| R4 | 屋顶缺口、斜悬钢梁、下方大板与坑底堆积同框；亮边位于实际地板终点。塌陷后坑中残骸可见，记忆层屋顶/地面完整。埋堵一直到屋顶，但上下重复的板纹仍能看出 |
-| R5 | 两层房间陈设保持，现实层阶段 3 的配电线路可见 |
-| R6 | 水面底色较暗，但连续琥珀弧线、漏电盒和垂缆清楚；右端能看到斜纹；记忆层没有电水效果 |
-| R7 | 中央塔及两侧液压柱构成机械组，静态塔体偏暖灰；现实层原浅坡换成破碎小落板与断梁，记忆层楼梯完整 |
-| R8 | 三个小窗变成一条无中间窗梃的宽开口；城市有前后层次，右侧聚集地可见微小奶黄色灯点；地面连续。暖灯在全景缩图中仍弱，开口呈较低的横向观景带 |
-| 结束/重玩 | 两个按钮完整显示，Replay 默认有青色焦点框；重玩后实际出现 R1 的 Elias、治疗舱及 HUD |
+| R1 | Three bed groups and wall terminals now read as repeating workstations. Rails, stools and the cart are easy to identify in Memory. Present is still dark overall. |
+| R2 | Arena and enemy positions look essentially the same. One panorama cannot establish lesson order or warning duration. Runtime checks cover both. |
+| R3 | The two decorative cyan screen locations are clear. The Anchor bench still glows cyan. The overview stages the room before pickup, so it does not show the post-pickup Q indicator. Tests verify visibility and switching in both directions. |
+| R4 | The roof break, angled hanging steel beam, large fallen slab and pit debris fit together in frame. Highlights mark the actual floor ends. Wreckage is visible in the pit after collapse. Memory has an intact roof and floor. The blockage reaches the roof but vertically repeated slab patterns remain visible. |
+| R5 | Furnishings in both layers are preserved and the stage 3 distribution wiring is visible in Present. |
+| R6 | The water base color is dark, but the continuous amber arcs, leaking junction box and hanging cable are clear. Hatching is visible at the right end. Memory has no electrified water effect. |
+| R7 | The center tower and hydraulic columns on either side form a mechanical assembly. The static tower appears warm gray. Small broken fallen slabs and beams replace the original shallow Present ramps. The Memory stairs remain intact. |
+| R8 | Three small windows now form one wide opening without a center mullion. The city has depth and tiny cream-colored lights mark the settlement on the right. The floor is continuous. The warm lights remain weak in the thumbnail and the opening reads as a low horizontal viewing band. |
+| Ending/replay | Both buttons are fully visible. Replay has the default cyan focus border. Replaying visibly returns to Elias, the treatment pod and HUD in R1. |
 
-旧版工程是 `98c5274`，并非阶段 3 提交：R7 的桥宽、楼梯、控制器和线路差异含前阶段结果；R5 线路反馈也含阶段 3 差异。报告中的本阶段修改以工作区 diff 为准，不能将对比图全部差异归入阶段 4。
+The older project is `98c5274` and predates the stage 3 commit. Differences in R7 bridge width, stairs, controls and wiring include earlier stages, as does R5 wiring feedback. Use the worktree diff to identify changes specific to stage 4. The comparison images span multiple stages.
 
-## 缺件与待主程检查
+## Missing pieces and lead programmer review
 
-- 现有套件未找到医疗布帘/专用隔断件，本阶段用现有 `girder_beam_a` 表达床位上方轨道；没有生成替代素材。
-- 没有阻塞本阶段实现的缺件。R8 使用已有城市和聚集地，暖灯像素较少；R4 通顶埋堵的重复板纹也保留在证据中，供主程判断是否需后续美术补件。
-- 本阶段要求的实现、指定检查和窗口证据均已完成；未执行其他阶段及全量回归。美术效果、首次盲玩理解度和最终可读性仍待主程查看与确认。
+- The existing kit had no medical curtain or dedicated divider piece. This stage used existing `girder_beam_a` for the rail above the beds. No replacement asset was generated.
+- No missing pieces blocked implementation. R8 uses the existing city and settlement with few pixels of warm light. The evidence also retains the R4 blockage's repeating slab texture for the lead programmer to judge whether further art is needed.
+- Implementation, specified suites and windowed evidence for this stage are complete. Other stages and the full regression were not run. Art quality, what first-time players understand without guidance, and final readability remain for the lead programmer to review.
 
-Run result: OBSERVED — 已查看两层全景、R4 完整断层与残骸、R6 通电水洼、R8 观景口、结束卡片及真实重玩回到 R1；证据见上述目录。
+Run result: OBSERVED — Inspected panoramas in both layers, the complete R4 fracture and wreckage, the powered R6 puddle, the R8 viewing opening, the ending card and the real replay returning to R1. See the evidence directory above.
 
-## 2026-11-04 返工复核
+## 2026-11-04 Rework verification
 
-按 `CODEX_TASK_slice-review-stage4-fix-2026-11-04.md` 仅修三项：R4 平顶 `collapse_block_a` 换为两块现有斜落板，连同断梁、堆积和碎石下沉；五处坑内贴图顶边为 `ground + 100/165/100/200/385`，底边均在正常地面镜头下缘之外。屋顶同时裁开现实层深色背板，直接透出原天空，切口两端用现有断梁打散；连收口、亮边、深色填充保守计 11 件（重复部件计一次），未超过 14 件。R1 墙终端及 R7 中央/侧塔拆成现实层暖色与记忆层原色，后者使用记忆层专属贴图。碰撞、玩法及其他阶段代码未改，无新素材。
+Following `CODEX_TASK_slice-review-stage4-fix-2026-11-04.md`, only three items were fixed. In R4, two existing angled fallen slabs replaced the flat-topped `collapse_block_a` and were lowered with the broken beam, debris and rubble. The top edges of the five pit textures are at `ground + 100/165/100/200/385`, and all bottom edges fall below the normal ground-level camera view. The roof cut now also opens the dark Present backing, revealing the original sky directly, with existing broken beams breaking up both ends. A conservative count including the end caps, highlights and dark fill gives 11 pieces (repeated pieces count once), within the limit of 14. The R1 wall terminals and R7 center/side towers use warm Present colors and the original Memory colors, with Memory-specific textures. Collision, gameplay and other stages' code were unchanged. No new assets.
 
-新增碎块顶边断言先在返工前代码上得到 **2/74 失败**（顶边 y=621、618，要求至少 690），修后仅运行指定三套：`room_readability_checks` **75 通过**、`layer_state_checks` **2836 通过**、`background_seam_checks` **0 个未接受观察、9 个原有接受项**，退出码均为 0；日志在 `.scratch/stage4-fix/`。`git diff --check` 通过。系统证书读取、窗口着色器缓存及接缝检查退出资源释放提示仍存在，无脚本解析/运行错误；未跑全量回归。
+The new debris-top assertion first recorded **2/74 failures** before rework (tops at y=621, 618, required minimum 690). After the fix, only the three required suites ran: `room_readability_checks` **75 passed**, `layer_state_checks` **2836 passed**, `background_seam_checks` **0 unaccepted observations, 9 previously accepted items**, all exit 0. Logs are at `.scratch/stage4-fix/`. `git diff --check` passed. Certificate store reads, windowed shader cache writes and seam-check exit cleanup still produced messages. No script parse/runtime errors occurred. Full regression was not run.
 
-窗口重拍 `new/01、02、07、08、13、14、17、19` 并更新八张对应 `compare-*`，全部已打开查看；六张全景仍以原 `old/` 为左侧，新增 `compare-17/19` 左侧为本次保存的 `before-fix/`，右侧均为返工后。另存 [24-r4-fault-gameplay-view.png](evidence/slice-review-2026-11-03/stage-4/new/24-r4-fault-gameplay-view.png)：Elias 位于西缘 `(7350,546)`，实际落地 `grounded=true`，跟随镜头中心 `(7460,360)`、缩放 1、视口 1280×720。实际观察：地板边缘清楚，坑中无近地平顶，碎块底边退出正常视野；屋顶露出与破口相同的天空；R1/R7 记忆层无锈色，现实层锈色保留。`capture_stage4.gd -- --fix-only` 可复拍本次九张并更新对比。保留原分支，未提交、推送或切换分支。
+Recaptured `new/01, 02, 07, 08, 13, 14, 17, 19` in a window and updated the eight corresponding `compare-*` images. All were opened. The six panoramas keep original `old/` on the left. The added `compare-17/19` shows this round's saved `before-fix/` on the left. The right-hand image always shows the rework. Also saved [24-r4-fault-gameplay-view.png](evidence/slice-review-2026-11-03/stage-4/new/24-r4-fault-gameplay-view.png): Elias is at west edge `(7350,546)`, landed at `grounded=true`, follow camera center `(7460,360)`, zoom 1, viewport 1280×720. The floor edge is clear, the pit has no flat top near floor level and the bottom edges of the debris fall outside normal view. The roof shows the same sky as the breach. R1/R7 Memory is free of rust color while Present retains it. `capture_stage4.gd -- --fix-only` can recapture these nine images and update the comparisons. The original branch was retained without commit, push or branch switch.

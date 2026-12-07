@@ -539,68 +539,68 @@ def new_sheet(drawings):
 
 def report(timing):
     integrity=timing['integrity'];audit=timing['motion']
-    lines=['# 翻滚、中间帧和慢连击预览 — fix10','',
-        '本轮只生成离线预览，未接入游戏，未确认实际手感。未联网、出图、使用浏览器或 computer-use，未提交、推送或切换分支。',
-        '只新增 fix10/build_fix10.py，复用 fix9、compose_move、tone_correct、vfx_combo 和 final_combo 放置函数；所有产物均在 fix10。','',
-        '## 对比口径与时序','',
-        'NOW 使用本轮开始时 game/manifest 的动作与现有电弧；NEW 使用任务指定帧序。m1/m2/m3 从 fix9 直接复制，字节相同。',
-        '两列同时开始；前两击在 chain_from 接下一击，最后一击完整播完后接 idle_armed；较短的 NOW 列以 idle_armed 补齐。','',
-        '| 动作 | NOW tick | NEW tick | NEW chain_from | cancel_from |','|---|---:|---:|---:|---:|']
+    lines=['# Roll, in-betweens and slower combo preview — fix10','',
+        'Offline previews only. No game integration or confirmation of actual feel. No network, image generation, browser, computer-use, commits, pushes or branch switches.',
+        'The only new script is fix10/build_fix10.py. It reuses fix9, compose_move, tone_correct, vfx_combo and final_combo placement functions. All outputs are under fix10.','',
+        '## Comparison method and timing','',
+        'NOW uses the game/manifest actions and existing arcs at the start of this pass. NEW uses the requested frame order. m1/m2/m3 are byte-identical copies from fix9.',
+        'The columns start together. The first two strikes chain at chain_from. The last strike plays fully, then enters idle_armed. The shorter NOW column is padded with idle_armed.','',
+        '| Action | NOW ticks | NEW ticks | NEW chain_from | cancel_from |','|---|---:|---:|---:|---:|']
     for name in SEQUENCES:
         c=timing['new_clips'][name]
         lines.append(f"| {name} | {timing['old_clips'][name]['ticks']} | {c['ticks']} | {c.get('chain_from','—')} | {c.get('cancel_from','—')} |")
-    lines+=['','- NOW 命中 tick 为 9、31、63，间隔 22、32；NEW 为 9、39、79，间隔 30、40（均零基）。',
-        '- 新第一、二击完整长度为45、38 tick，输入窗口端点按任务扩展；这里只记录预览配置，没有运行游戏输入测试。',
-        '- 第一击 a2 前冲0，m1/m2/a3 为4.8/2.4/4.8，vx288，总12；第二击 b3/b4 各5；第三击 c3/cm1 各2.335，总前冲14。',
-        '- 闪避保留26 tick及原逐tick位移。旧姿势图本身已含退步，预览不重复叠加退步根位移。',
-        '- 起跳 j1×2、jt×1、L1×2；落地 j6×3、jl×2。单跳与二跳逐tick高度、vy、水平位置全部复用 fix8，不改物理。',
-        '- 二跳 R1–R6各2、R7/R8各3，随后D5保持至vy≥100，接L4×6、L5至落地。沿用fix9跑跳轨迹与第2 tick出生、固定世界坐标的15 tick云团。',
-        '- 电弧只修改SWINGS，完整保留随机种子、形状、颜色、宽度、分叉、衰减和头部遮挡；复用fix9逐tick真实root评估。','',
-        '## 新帧脚点、头比例和完整修色','',
-        '原图标注、头部匹配、握点、手掩膜、武器矩阵、修色统计均保存于 mid-audit.json。攻击/闪避脚点是后脚最右脚尖x与全身脚底y。跳跃两靴重叠，采用源图后脚标记；参考j1/j6在y154的左侧alpha段右端x105/111，轮廓分界约±1px误差。',
-        '| 帧 | 参考帧 | 后脚x / 脚底y | 头比例误差 |','|---|---|---|---:|']
+    lines+=['','- NOW hits on ticks 9, 31, 63 with gaps 22, 32. NEW hits on 9, 39, 79 with gaps 30, 40 (all zero-based).',
+        '- New strikes one and two last 45 and 38 ticks. Input windows were extended as requested. These are preview settings; game input tests were not run.',
+        '- First strike: a2 advances 0, m1/m2/a3 advance 4.8/2.4/4.8 at vx288, total 12. Second strike: b3/b4 advance 5 each. Third: c3/cm1 advance 2.335 each, total lunge 14.',
+        '- Dodge retains 26 ticks and the original per-tick displacement. The older pose art already includes the backward step, so the preview applies no additional backward root displacement.',
+        '- Takeoff j1×2, jt×1, L1×2; landing j6×3, jl×2. Single- and double-jump per-tick height, vy and horizontal positions come from fix8 with identical physics.',
+        '- Double jump uses R1–R6 for 2 each, R7/R8 for 3 each, then holds D5 until vy≥100, then L4×6 and L5 until landing. Reuse the fix9 running jump path and its 15-tick cloud spawned on tick 2 at fixed world coordinates.',
+        '- Only SWINGS changed for arcs. Seeds, shape, colors, width, branches, decay and head occlusion remain intact. Evaluate actual root motion per tick as in fix9.','',
+        '## Foot points, head proportion and full color correction for new frames','',
+        'mid-audit.json records source annotations, head match, grip, hand mask, weapon matrix and color statistics. For attack/dodge, the rear foot x is the rightmost rear toe and y the lowest sole on the body. Jump boots overlap, so use the source rear-foot landmark. In reference j1/j6 at y154 the left alpha segment ends at x105/111, with about ±1px uncertainty at the silhouette boundary.',
+        '| Frame | Reference | Rear foot x / sole y | Head scale error |','|---|---|---|---:|']
     for fid,row in timing['mids'].items():
         lines.append(f"| {fid} | {row['reference']} | {row['foot']} | {row['head_error_pct']:+.3f}% |")
-    lines+=['','jt/jl 背武器采用头发质心加(-21,-8)，最近整数放置，lift_px=0。jl按该固定位置仍有1个截断端外露像素，连接检查通过；保留指定位置并明确报告，未把该项标为通过。','',
-        '## 翻滚武器验收','',
-        '| 帧 | 顺时针角 | 平移 | 裁掉外露截断端像素 | 剩余外露 | 连接 | 身体像素 |','|---|---:|---|---:|---:|---|---|']
+    lines+=['','Place the jt/jl back weapon at hair centroid +(-21,-8), rounded to the nearest integer, lift_px=0. At this fixed position jl still exposes 1 cut-end pixel but passes connectivity. Keep the specified position and report the exposure as unmet.','',
+        '## Roll weapon checks','',
+        '| Frame | Clockwise angle | Translation | Exposed cut pixels removed | Still exposed | Connected | Body pixels |','|---|---:|---|---:|---:|---|---|']
     for fid,row in timing['roll']['frames'].items():
-        lines.append(f"| {fid} | {row['clockwise_angle_degrees']} | {row['local_adjustment_px']} | {row['cut_pixels_removed']} | {row['weapon_cut_exposed_pixels']} | {'通过' if row['weapon_connected'] else '失败'} | 与fix9相同 |")
-    lines+=['','## 相邻姿势武器转角与刀尖位移','',
-        '下表列全部姿势切换及连击边界，按前一姿势末tick到后一姿势首tick计算，包含世界前冲；motion-audit.json另存全部逐tick列表（含保持帧）。闪避使用已经含退步的图内位置。背武器跟踪同一C形头顶部刀缘，翻滚使用母版旋转几何；idle无武器，相关刀尖项不适用。motion-audit.png为每姿势结束位置的三击轨迹。超过90°或75px标为超标，不修改指定旧帧来掩盖。',
-        '| 版本 | 动作 | 相邻帧 | 转角° | 刀尖位移px | 目标 |','|---|---|---|---:|---:|---|']
+        lines.append(f"| {fid} | {row['clockwise_angle_degrees']} | {row['local_adjustment_px']} | {row['cut_pixels_removed']} | {row['weapon_cut_exposed_pixels']} | {'Pass' if row['weapon_connected'] else 'Fail'} | Same as fix9 |")
+    lines+=['','## Weapon rotation and tip movement between poses','',
+        'All pose transitions and combo boundaries below measure from the previous final tick to the next first tick, including world-space forward motion. motion-audit.json also records all ticks including holds. Dodge uses the backward step already in the art. For the back weapon track the same upper edge of the C-shaped head; rolls use rotated master geometry. Idle has no weapon and tip metrics do not apply. motion-audit.png shows the three strike paths at pose endpoints. Values over 90° or 75px are flagged. Specified original frames remain as supplied.',
+        '| Version | Action | Adjacent frames | Rotation ° | Tip distance px | Target |','|---|---|---|---:|---:|---|']
     for r in audit['transitions']:
-        lines.append(f"| {r['version']} | {r['clip']} | {r['previous']}→{r['current']} | {r['angle_degrees']:.3f} | {r['tip_distance_px']:.3f} | {'超标' if r['over'] else '范围内'} |")
-    lines+=['','## 胯部x观察','',
-        '使用相同pivot下的局部胯x；比较新帧两侧变化与原来的直接跳变。仅作观察，不作为失败。攻击胯点来自既有alignment；d1来自既有pelvis标记；d2/d3/d4与未持械idle胯点为源图目视标注，约±2px，跳跃既有变换有不超过1px采样误差。',
-        '| 插帧 | 原相邻帧 | 原跳变 | 前→新 | 新→后 | 不大于原值 |','|---|---|---:|---:|---:|---|']
+        lines.append(f"| {r['version']} | {r['clip']} | {r['previous']}→{r['current']} | {r['angle_degrees']:.3f} | {r['tip_distance_px']:.3f} | {'Over limit' if r['over'] else 'Within limit'} |")
+    lines+=['','## Hip x observations','',
+        'Use local hip x with a common pivot. Compare each side of the new frame with the old direct jump as an observation only. Attack hip points come from existing alignment and d1 from the existing pelvis mark. d2/d3/d4 and unarmed idle hips were visually marked on source art (about ±2px). Existing jump transforms introduce at most 1px sampling error.',
+        '| Insert | Original adjacent frames | Original jump | Previous→new | New→next | Within original |','|---|---|---:|---:|---:|---|']
     for r in audit['hips']:
-        lines.append(f"| {r['id']} | {r['previous']}→{r['next']} | {r['old_delta']:.3f} | {r['before_delta']:.3f} | {r['after_delta']:.3f} | {'是' if r['within_original'] else '否'} |")
-    lines+=['','## 逐帧审阅与仍不理想处','',
-        '逐tick分帧图在review/，new-frames.png覆盖全部新增/复用中间帧及修过武器的R1–R8。',
-        '规定的原帧和中间帧不能保证所有过渡达标；上表列出真实超标，未声称全部动作已流畅或手感已确认。','',
-        '## 文件完整性与复现','',
-        f"game/共{integrity['game_files']}个文件，文件集合及SHA-256与本轮开始一致；全部{integrity['protected_files']}个受保护输入哈希不变。旧fix9输出不变。",
-        'GIF均为2倍最近邻、深灰背景、英文顶部标签；保存时逐格解码对比RGB并核对累计时长。正常速度按60Hz累计舍入到GIF的10ms单位，slow4严格放慢4倍。','',
-        '| GIF | 逻辑tick | 时长ms |','|---|---:|---:|']
+        lines.append(f"| {r['id']} | {r['previous']}→{r['next']} | {r['old_delta']:.3f} | {r['before_delta']:.3f} | {r['after_delta']:.3f} | {'Yes' if r['within_original'] else 'No'} |")
+    lines+=['','## Frame review and outstanding issues','',
+        'Per-tick sheets are in review/. new-frames.png covers all new/reused in-betweens and R1–R8 with corrected weapons.',
+        'The prescribed original and intermediate frames still exceed some transition limits, as listed above. Smoothness and game feel remain unconfirmed.','',
+        '## File integrity and reproduction','',
+        f"The set of {integrity['game_files']} game/ files and their SHA-256 match the start of the pass. All {integrity['protected_files']} protected inputs and previous fix9 outputs retain their hashes.",
+        'GIFs use 2× nearest-neighbor, dark gray backgrounds and English top labels. Saving decodes all frames to compare RGB and cumulative duration. Normal playback rounds cumulative 60Hz timing to 10ms GIF units. slow4 lasts exactly four times as long.','',
+        '| GIF | Logical ticks | Duration ms |','|---|---:|---:|']
     for f in timing['files']:lines.append(f"| {f['file']} | {f['tick_count']} | {f['duration_ms']} |")
     lines+=['','```powershell','& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix10/build_fix10.py','```',
-            '`--previews` 复用已经保存的新帧/测量数据重建预览；`--check` 验证现有输出。','']
-    index=lines.index('## 逐帧审阅与仍不理想处')+2
+            '`--previews` rebuilds previews from saved frames/measurements. `--check` validates existing outputs.','']
+    index=lines.index('## Frame review and outstanding issues')+2
     lines[index:index]=[
-        '已实际打开审阅：combo_compare全部120 tick（001–012至109–120，共10页）；deflect_compare全部44 tick（4页）；jump_compare全部69 tick（6页）；dj_final全部91 tick（8页）；全部新增帧与R1–R8。分帧图与GIF保存前的逐tick渲染相同，GIF另经过逐格解码RGB校验。', '',
-        '- 新增握武器帧的手与武器连接，未见画布截断或空白帧；方向按规定过渡，但上表的超标仍存在，不能称为全部连续。',
-        '- 第一击m1→m2仍有明显头/躯干前跳；m1/m2字节按要求保留。第二击bm1→b3有腿部展开，bm2使躯干暂时右摆；r1→c6仍有直起变化。',
-        '- bm1/bm2/r1/jt的胯部偏移大于旧帧直接跳变，见观察表。这些来自指定源图站姿与后脚锁定的组合，没有擅自更换源图或横向扭曲身体。',
-        '- r1属于不接下一击时的收招；在本次chain_from立即连击的GIF中被取消，单帧图和完整clip几何审计仍覆盖它。',
-        '- dm1比d1/d2低头，tick3–5出现下沉再抬头；dm2有较轻的同类起伏。闪避未见重复叠加退步造成的整体跳动。',
-        '- 单跳jt在tick15有约5.8px胯部右移，tick16接L1回归；落地jl在tick56–57提供起身中间姿势，但tick58接idle仍突然挺直。',
-        '- 翻滚八帧武器均连接，R1不再悬于头顶。R3/R8遮挡较多，R4/R6的武器受身体/围巾遮挡较难辨认。未见整体水平瞬移。',
-        '- 二跳轮廓仍在L3→R1（33→34）、R7→R8（48→49）、R8→D5（51→52）明显切换；落地77→78→80仍是离散起身。',
-        '- 云团tick35出生并固定于世界位置，人物继续向右，tick49后消失。',
-        '- 电弧沿用按姿势计龄的算法；加长hold时，其残留电弧也会停留更久。没有另改衰减参数。',
-        '- jl固定背武器锚点仍有1像素截断端外露；本轮0外露的强制验收仅R1–R8全部通过。',
-        '- 上述仅为离线视觉和数值审阅；没有运行游戏或确认输入手感。', '']
+        'Opened and reviewed all 120 combo_compare ticks (001–012 through 109–120, 10 pages), all 44 deflect_compare ticks (4 pages), all 69 jump_compare ticks (6 pages), all 91 dj_final ticks (8 pages), all new frames and R1–R8. The sheets match the per-tick render before GIF encoding; each GIF also passed decoded RGB checks.', '',
+        '- New weapon grips remain connected, without canvas clipping or blank frames. Orientations follow the specified transition but the limits above still prevent a claim of full continuity.',
+        '- Strike one still has a visible head/torso jump from m1→m2. m1/m2 retain their required bytes. In strike two, bm1→b3 opens the legs and bm2 briefly shifts the torso right. r1→c6 still straightens abruptly.',
+        '- Hip shifts for bm1/bm2/r1/jt exceed the original direct jumps (see observations). They arise from the prescribed source stances and rear-foot lock, without substituting art or warping the body horizontally.',
+        '- r1 is the recovery when no strike follows. In the GIF that chains immediately at chain_from it is canceled, but the individual sheet and full clip geometry audit cover it.',
+        '- dm1 holds the head lower than d1/d2, dipping and rising on ticks 3–5. dm2 has a milder dip. Dodge showed no whole-body jump from duplicated backward displacement.',
+        '- Single-jump jt moves the hip about 5.8px right on tick 15, returning at L1 on tick 16. Landing jl provides an intermediate rising pose on ticks 56–57, but idle still straightens abruptly on tick 58.',
+        '- All eight roll frames keep the weapon connected and R1 no longer floats above the head. R3/R8 have considerable occlusion. In R4/R6 the body/scarf makes the weapon hard to read. No whole-body horizontal teleport was observed.',
+        '- The double-jump silhouette still changes visibly at L3→R1 (33→34), R7→R8 (48→49) and R8→D5 (51→52). Landing 77→78→80 still rises in discrete poses.',
+        '- The cloud spawns on tick 35 and stays fixed in world space as the character moves right, disappearing after tick 49.',
+        '- Arcs retain pose-based aging. Longer holds keep residual arcs visible longer. Decay parameters were unchanged.',
+        '- The fixed jl back weapon anchor still exposes 1 cut-end pixel. The mandatory zero-exposure check applied only to R1–R8 and passed for all eight.',
+        '- Offline visual and numerical review only. The game was not run and input feel remains unconfirmed.', '']
     (OUT/'report.md').write_text('\n'.join(lines),encoding='utf-8')
 
 

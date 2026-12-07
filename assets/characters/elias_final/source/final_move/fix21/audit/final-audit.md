@@ -1,14 +1,14 @@
-# 独立终审
+# Independent final review
 
-仅审查任务范围、生成脚本和本轮产物；未改生成脚本或游戏文件。
+Reviewed only the task scope, generator and outputs for this pass. No changes to generator or game files.
 
-- 48张原生帧完整。独立逐RGBA比较：仅索引5、27、28、29变化，分别61、58、59、98像素，共276；其余44张PNG与fix18文件字节完全相同。
-- 实际差异坐标与edits.json逐项吻合，每个差异均在记录的多边形内；新RGB逐像素等于记录的原图同腿取色点。全部平移量为零。
-- 全部48帧alpha完全相同；y<80和y>=105的RGBA完全相同。另打开5/27/28/29完整角色对照，确认改动位于护垫，未触及上身、手臂、武器或脚，未出现空洞或接缝变化。
-- 独立计算可见相邻亮斑：修前93组可测相邻对、最大10.235493 px、4组超过5；修后85组可测相邻对、最大4.910507 px、0组超过5。不可见点仍为null；这些数字不证明隐藏膝盖的逐tick物理轨迹，也不证明交叠后的解剖身份。
-- game/全部2,837个文件清单和SHA-256独立重算，与开始时快照完全一致。当前分支和HEAD与initial-git.json一致。
-- 4个GIF均48帧；常速2180 ms、slow4为8720 ms。每帧重解码RGB哈希和30/40 ms交替、末帧额外500 ms的时长检查通过。
-- 地面位移代码为round(tick*6.14)，左右列相同，tick0–94两循环内不重置。地面高度使用当前manifest支点133加粘贴偏移24，为y=157；重解码核对地面像素位置并打开ground-final-check.png，确认地面在靴底下方。
-- 曾发现预览地面穿过靴子及review裁掉脚底，主代理已修正并重建。现review裁剪框(60,18,160,135)包含全部48帧完整alpha边界，48张review尺寸均为800×496；另打开最终frame-15和frame-29确认后脚趾和脚底完整。
+- All 48 native frames are present. Independent RGBA comparison found only indices 5, 27, 28 and 29 changed, by 61, 58, 59 and 98 pixels respectively, 276 total. The other 44 PNGs match fix18 byte for byte.
+- All changed coordinates match edits.json and lie in the recorded polygons. Each new RGB matches its recorded same-leg donor pixel in the original. All translations are zero.
+- All 48 alpha planes are identical. RGBA is identical for y<80 and y>=105. Full-character comparisons for 5/27/28/29 confirmed edits remain in the pads without touching the upper body, arms, weapon or feet. No new holes or seam changes.
+- Independent visible-spot measurements before: 93 measurable adjacent pairs, maximum 10.235493 px, 4 exceed 5. After: 85 pairs, maximum 4.910507 px, 0 exceed 5. Invisible points remain null. These measurements establish neither per-tick hidden knee motion nor anatomical identity after overlap.
+- Independently recomputed inventory and SHA-256 for all 2,837 game/ files. Exact match with the starting snapshot. Current branch and HEAD match initial-git.json.
+- All 4 GIFs contain 48 frames. Normal lasts 2180 ms, slow4 lasts 8720 ms. Decoded RGB hashes and timing checks passed for alternating 30/40 ms plus an extra 500 ms on the final frame.
+- Ground displacement uses round(tick*6.14), identical in both columns with no reset across the two loops at ticks 0–94. Ground y=157 uses current manifest pivot 133 plus paste offset 24. Decoded ground pixels and ground-final-check.png confirm the ground is below the boots.
+- An earlier preview put the ground through the boots and cropped soles in review. The primary reviewer fixed and rebuilt it. Review crop (60,18,160,135) now contains all 48 alpha bounds and each of the 48 review images is 800×496. Opening final frame-15 and frame-29 confirmed intact rear toes and soles.
 
-结论：未发现剩余文件范围、像素保留或预览格式问题。报告应继续保留“可见护垫检查”和“隐藏膝盖未量测”的区分；未进行运行手感验证。
+Conclusion: no remaining file-scope, pixel preservation or preview-format issues found. Keep visible-pad checks distinct from unmeasured hidden knees. Runtime feel was not tested.

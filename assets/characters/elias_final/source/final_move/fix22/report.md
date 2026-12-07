@@ -1,70 +1,70 @@
-# fix22：固定跑步头部离线预览
+# fix22: offline fixed-head run preview
 
-日期：2026-11-22。依据根目录 `CODEX_TASK_run-head-fix2-2026-11-22.md` 及其继承的两份任务文件。
+Date: 2026-11-22. Based on root `CODEX_TASK_run-head-fix2-2026-11-22.md` and its two inherited task files.
 
-**已按接入任务补齐 4 个透明点；其余已接受的严格检查失败照实保留，没有放宽检查。**
+**Filled 4 transparent pixels as required for integration. Other accepted strict failures are recorded without relaxing checks.**
 
-## Stage A 结果
+## Stage A results
 
-仅修改 `game/core/feel/game_camera.gd`，新增 `game/tests/camera_pixel_checks.gd`。
+Changed only `game/core/feel/game_camera.gd` and added `game/tests/camera_pixel_checks.gd`.
 
-- `_focus` 的原有计算保留，不对平滑状态取整。
-- `_physics_process()` 与 `snap_to_target()` 均比较取景目标的夹紧前后 x；未夹紧时输出 `target.x + roundf(_focus.x - target.x)`，夹紧时仍输出 `_focus.x`。
-- y 仍为 `_focus.y`，震动仍使用 `shake.round()`。
-- 新测试修复前失败 3 项，修复后 4 项通过。左右各移动 180 tick，整数偏移最大误差均为 0.000061 px；snap 误差为 0。右边界理想值 1140，收敛值 1139.999634，随后 8 tick 完全不变，且未锁定到角色小数部分。
+- Retained the original `_focus` calculation without rounding the smoothing state.
+- Both `_physics_process()` and `snap_to_target()` compare target x before and after clamping. When unclamped, output `target.x + roundf(_focus.x - target.x)`. When clamped, retain `_focus.x`.
+- y remains `_focus.y` and shake still uses `shake.round()`.
+- Three new checks failed before the fix and four passed afterward. Moving for 180 ticks in each direction gave maximum integral-offset error of 0.000061 px and snap error 0. At the right boundary, the ideal is 1140 and the converged value 1139.999634. It then stayed unchanged for 8 ticks without locking to the character's fractional position.
 
-使用任务指定的便携版 Godot 4.7.2，以 `--headless --path game -s res://tests/<suite>.gd` 运行；额外用 `--log-file` 将日志写入系统临时目录。
+Used the specified portable Godot 4.7.2 with `--headless --path game -s res://tests/<suite>.gd` and added `--log-file` to write logs in the system temp directory.
 
-| 套件 | 通过数 | 退出码 |
+| Suite | Pass count | Exit code |
 |---|---:|---:|
 | camera_pixel_checks.gd | 4 | 0 |
 | motion_feel_checks.gd | 575 | 0 |
 | slice_foundation_checks.gd | 44 | 0 |
 | vertical_slice_checks.gd | 74 | 0 |
 
-合计 697 项。相机代码另经只读审查，未发现问题。未运行任何 `*_render_checks.gd`，未声称已在 180 Hz 屏幕上验证实际渲染效果。Godot 启动时报告读取 Windows 根证书库失败；后两个套件退出时另有 CanvasItem/ObjectDB/resource 清理诊断，但测试退出码均为 0。
+697 checks total. Independent read-only review found no camera code issues. No `*_render_checks.gd` ran, and actual rendering on a 180 Hz display was not verified. Godot reported a Windows root-certificate-store read failure at startup. The last two suites also logged CanvasItem/ObjectDB/resource cleanup diagnostics on exit. All test exit codes were 0.
 
-## Stage B 结果
+## Stage B results
 
-以下路径均相对 `assets/characters/elias_final/source/final_move/fix22/`。
+Paths below are relative to `assets/characters/elias_final/source/final_move/fix22/`.
 
-- 参考头：`run48_31`。48×48 配对，在 ±3 px 整数平移内计 RGBA 不同像素数；总分最小者为 medoid。全部得分在 `verification.json`。
-- 头部语义轮廓经原始像素与总览核对，显式保存在 `edits.json`；轮廓排除了工具、围巾和拳头，下颌阴影的归属是人工边界判断。
-- 横移统一采用配准 dx 的中位数；纵移同步去除单帧尖峰，含 47→0 循环。逐帧原始及最终偏移见下表和 `verification.json`。
-- 原盒 `[98, 27, 138, 48]`。将 48 帧旧头轮廓及原盒内非前景上部工具去偏移取并集，再向四边各扩 1 px，得到半开联合盒 `[99, 25, 140, 49]`；画布 228×135，pivot `[114,133]` 不变。
-- 前景先从该帧盒下方采样围巾、手套/袖子颜色类，再按同类四连通向上扩展。共享颜色的误分使用 `edits.json` 中逐帧 include/exclude 像素列表纠正；前景始终取该帧原始 RGBA。
-- 清空盒内非前景，粘贴参考块，再恢复本帧前景；盒外完整 RGBA 不变，因此腿、护膝、脚和下方工具均受保护。
-- 然后仅对盒内“输出透明、fix21 不透明”的点，先执行 2a（参考原图不透明则取参考色），再执行 2b（邻接前景或新块则取 fix21 原色）。补点加入新块，重复至不变。补点仍属于非前景，没有为了通过检查重新分类。
-- 2a 共补 507 点，2b 共补 518 点；逐帧补点来源及迭代次数见 `verification.json`。
-- 所有手工分类调整帧号：0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47。没有生成式绘图。
+- Reference head: `run48_31`. Compare 48×48 pairs using integer translations within ±3 px and count differing RGBA pixels. The lowest total score selects the medoid. All scores are in `verification.json`.
+- The semantic head outline was checked against original pixels and the overview and saved explicitly in `edits.json`. It excludes the tool, scarf and fist. Assignment of the jaw shadow is a manual boundary decision.
+- Horizontal translation uses the median registration dx. Vertical translation removes isolated single-frame spikes synchronously, including the 47→0 loop. Original and final per-frame offsets are in the following table and `verification.json`.
+- Original box `[98, 27, 138, 48]`. Remove offsets from the 48 old head silhouettes and the non-foreground upper tool inside the original box, take their union and expand by 1 px on each side to obtain half-open union box `[99, 25, 140, 49]`. Canvas 228×135 and pivot `[114,133]` remain unchanged.
+- Foreground samples scarf and glove/sleeve color classes below each frame's box, then expands upward through four-connected pixels of the same class. Per-frame include/exclude lists in `edits.json` correct mistaken classifications of shared colors. Foreground always retains the frame's original RGBA.
+- Clear non-foreground pixels in the box, paste the reference block and restore the current foreground. All RGBA outside the box is unchanged, protecting legs, knee pads, feet and the lower tool.
+- For pixels inside the box that are transparent in output but opaque in fix21, run 2a first (take reference color if the original reference is opaque), then 2b (take original fix21 color if adjacent to foreground or the new block). Add filled pixels to the new block and repeat until stable. Filled pixels remain non-foreground without reclassification to pass checks.
+- 2a filled 507 points and 2b filled 518. Per-frame repair sources and iteration counts are in `verification.json`.
+- All manually adjusted classification frame numbers: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47. No generative drawing.
 
-## 验收结果
+## Acceptance results
 
-| 检查 | 结果 |
+| Check | Result |
 |---|---|
-| 48 帧，228×135 | 通过 |
-| 去偏移后实际输出的盒内非前景跨帧一致（含透明 RGBA 和补点） | 未通过 |
-| 前景保留各帧原始 RGBA | 通过 |
-| 盒外逐像素 RGBA 与 fix21 一致 | 通过 |
-| 联合盒外原头像素为 0 | 通过 |
-| 固定参考头外没有原头 RGBA 残留 | 未通过 |
-| 无新增封闭透明像素（八邻域） | 通过 |
-| 无新增封闭透明像素（另测四邻域） | 通过 |
-| 无同时四邻接头块和前景（围巾或手臂）的透明像素 | 未通过 |
-| 从输出测量头顶 y26–28 | 通过 |
-| 循环相邻头顶差 ≤1 px | 通过 |
-| 可见头部 x 质心跨度 ≤0.5 px | 未通过 |
-| 独立顶部 16 行 x 质心跨度 ≤0.5 px | 未通过 |
-| 工具接缝最大阶差 ≤1 px | 通过 |
-| 工具没有未经遮挡解释的单侧断口 | 通过 |
+| 48 frames, 228×135 | Pass |
+| Actual non-foreground inside the box matches across frames after offset removal (including transparent RGBA and filled pixels) | Fail |
+| Foreground retains original per-frame RGBA | Pass |
+| Outside the box, RGBA matches fix21 pixel for pixel | Pass |
+| 0 original head pixels outside the union box | Pass |
+| No original head RGBA remnants outside the fixed reference head | Fail |
+| No newly enclosed transparent pixels (eight-connected) | Pass |
+| No newly enclosed transparent pixels (separate four-connected test) | Pass |
+| No transparent pixel four-connected to both the head block and foreground (scarf or arm) | Fail |
+| Measured head top within y26–28 | Pass |
+| Neighboring head tops in the loop differ by ≤1 px | Pass |
+| Visible head x-centroid span ≤0.5 px | Fail |
+| Independent top 16 rows x-centroid span ≤0.5 px | Fail |
+| Maximum tool seam step ≤1 px | Pass |
+| No one-sided tool break unexplained by occlusion | Pass |
 
-实际头顶范围 26–28；可见头部 x 质心跨度 0.508848 px；顶部 16 行跨度 0.583609 px。
+Actual head top range 26–28; visible head x-centroid span 0.508848 px; top 16 rows span 0.583609 px.
 
-孔洞按坐标集合比较，不能以总数抵销；保留 fix21 原有下方孔洞。四邻域与八邻域均记录。缺口使用任务明确的四邻接定义，包含盒外接缝，不排除原有缺口。
+Holes are compared as coordinate sets so totals cannot cancel differences. Existing lower holes in fix21 are preserved. Four- and eight-connected results are both recorded. The gap check uses the specified four-neighbor definition, including seams outside the box and pre-existing gaps.
 
-工具阶差比较盒底相邻行及盒左相邻列的露出轮廓端点；围巾挡住的端点标为遮挡，不把身体宽度误当工具。端点坐标及每边状态保存在 `verification.json`。
+Tool step measurements compare exposed endpoints in adjacent rows at the bottom and adjacent columns at the left of the box. Scarf-covered endpoints are marked occluded so body width is not mistaken for tool width. Endpoint coordinates and the status of each side are in `verification.json`.
 
-| 帧 | 原始 dx,dy | 最终 dx,dy | 前景(围巾/手臂) | 头顶 y | 工具最大阶差 | 新孔 8/4 | 缺口 |
+| Frame | Original dx,dy | Final dx,dy | Foreground (scarf/arm) | Head top y | Maximum tool step | New holes 8/4 | Gaps |
 |---|---|---|---:|---:|---:|---:|---:|
 | 0 | [0, 1] | [0, 1] | 136 (112/24) | 28 | 0 | 0/0 | 4 |
 | 1 | [0, 2] | [0, 1] | 108 (96/12) | 28 | 0 | 0/0 | 1 |
@@ -115,49 +115,49 @@
 | 46 | [0, 1] | [0, 1] | 131 (121/10) | 28 | 0 | 0/0 | 3 |
 | 47 | [0, 1] | [0, 1] | 129 (114/15) | 28 | 0 | 0/0 | 2 |
 
-## 本轮规则冲突与未通过项
+## Conflicts and failed checks this pass
 
-联合盒外旧头为 0 点；固定参考头外仍呈原头 RGBA 的像素共 358 点，其中可确定由 2b 复制回来的旧头为 295 点。后一个来源统计避免将参考围巾与原头恰好同色误认为旧头复制。
-非前景一致性以每个去偏移坐标的首个非前景输出为基准，比较其他帧的实际 RGBA；补缝像素也参加比较。
+There are 0 old head pixels outside the union box. Outside the fixed reference head, 358 pixels still match original head RGBA, including 295 confirmed old head pixels copied back by 2b. Source tracing prevents reference scarf pixels coincidentally matching old head colors from being counted as copied old head.
+For each coordinate after offset removal, compare actual RGBA across frames against the first non-foreground output at that coordinate. Seam repairs are included.
 
-**冲突 1：2b 必须恢复与新头四邻接的旧发梢，但参考对应位置透明。**
+**Conflict 1: 2b must restore old hair tips four-connected to the new head, while the corresponding reference points are transparent.**
 
-| 帧 | 输出坐标 | 参考坐标 | fix21 RGBA | 参考 RGBA | fix22 RGBA |
+| Frame | Output coordinate | Reference coordinate | fix21 RGBA | Reference RGBA | fix22 RGBA |
 |---|---|---|---|---|---|
 | 4 | [125, 27] | [125, 26] | [24, 22, 21, 255] | [0, 0, 0, 0] | [24, 22, 21, 255] |
 | 35 | [138, 32] | [138, 33] | [24, 22, 21, 255] | [0, 0, 0, 0] | [24, 22, 21, 255] |
 | 40 | [126, 26] | [126, 26] | [24, 22, 21, 255] | [0, 0, 0, 0] | [24, 22, 21, 255] |
 
-这些点不是前景，而且直接邻接初始参考头块，所以不依赖多轮传播的解释。不能自行禁止 2b 恢复它们，也不能将其从一致性检查中排除。
-非前景跨帧差异帧号：1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47。
-2b 恢复旧头的帧号：0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47。
+These points are outside the foreground and directly adjacent to the original reference head block, independently of multistep propagation. 2b cannot be arbitrarily prevented from restoring them, and they cannot be excluded from the consistency check.
+Frames with non-foreground differences across frames: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47.
+Frames where 2b restored old head pixels: 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47.
 
-**原冲突 2：这些 fix21 透明点原不允许填充；接入任务现明确授权只补 4 点，结果如下。**
+**Original conflict 2: these transparent fix21 pixels previously could not be filled. The integration task now explicitly authorizes only these 4 repairs. Results follow.**
 
-八邻域新增孔为 0；四邻域新增孔为 0，不能只测八邻域。
+New eight-connected holes: 0. New four-connected holes: 0. Checking only eight neighbors is insufficient.
 
-**冲突 3：严格四邻接缺口仍有 91 点，分布于 46 帧。**
-帧号：0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47。
-例如参考帧 31 的 `(129,47)` 原本透明，却同时四邻接头块与围巾；要求所有此类缺口为 0，与只填 fix21 原本不透明的点不能同时满足。
-实际头部质心计入 2b 恢复的旧头像素；其跨度与保留的顶部 16 行独立质心跨度均超过 0.5 px，数值见前表。没有仅测参考头掩模而漏算恢复的发梢，也没有删除既有检查。
+**Conflict 3: 91 strict four-connected gap pixels remain across 46 frames.**
+Frame numbers: 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47.
+For example, reference frame 31 pixel `(129,47)` was originally transparent but is four-connected to both head and scarf. Requiring zero such gaps conflicts with filling only points originally opaque in fix21.
+The actual head centroid includes old head pixels restored by 2b. Both its span and the retained independent top 16-row centroid span exceed 0.5 px, as reported above. The measurements include restored hair tips outside the reference head mask and retain all existing checks.
 
-## 指定工具帧处理
+## Specified tool frames
 
-| 帧 | 联合盒底（半开） | 最终盒底 | 处理 | 最大阶差 |
+| Frame | Union box bottom (half-open) | Final box bottom | Treatment | Maximum step |
 |---|---:|---:|---|---:|
-| 1 | 50 | 50 | 无断口，无需延伸 | 0 |
-| 2 | 50 | 50 | 无断口，无需延伸 | 0 |
-| 35 | 48 | 48 | 无断口，无需延伸 | 0 |
-| 36 | 48 | 48 | 无断口，无需延伸 | 0 |
-| 37 | 48 | 48 | 无断口，无需延伸 | 0 |
-| 42 | 49 | 49 | 无断口，无需延伸 | 0 |
-| 43 | 49 | 49 | 无断口，无需延伸 | 0 |
+| 1 | 50 | 50 | No break; no extension needed | 0 |
+| 2 | 50 | 50 | No break; no extension needed | 0 |
+| 35 | 48 | 48 | No break; no extension needed | 0 |
+| 36 | 48 | 48 | No break; no extension needed | 0 |
+| 37 | 48 | 48 | No break; no extension needed | 0 |
+| 42 | 49 | 49 | No break; no extension needed | 0 |
+| 43 | 49 | 49 | No break; no extension needed | 0 |
 
-本轮新增手工像素：4 个；既有 `edits.json` 分类表保持不变。
+New manual pixels this pass: 4. Existing classification table in `edits.json` is unchanged.
 
-## 补缝与残留逐帧统计
+## Seam repairs and remnants per frame
 
-| 帧 | 2a/2b 补点 | 迭代数 | 非前景差异 | 盒外旧头 | 固定头外原头 RGBA | 其中 2b 旧头 |
+| Frame | 2a/2b repairs | Iterations | Non-foreground differences | Old head outside box | Original head RGBA outside fixed head | 2b old head subset |
 |---|---:|---:|---:|---:|---:|---:|
 | 0 | 18/12 | 1 | 0 | 0 | 9 | 6 |
 | 1 | 29/12 | 1 | 6 | 0 | 5 | 4 |
@@ -208,42 +208,42 @@
 | 46 | 9/14 | 1 | 9 | 0 | 6 | 4 |
 | 47 | 14/14 | 2 | 10 | 0 | 10 | 9 |
 
-未通过项：去偏移后实际输出的盒内非前景跨帧一致（含透明 RGBA 和补点）、固定参考头外没有原头 RGBA 残留、无同时四邻接头块和前景（围巾或手臂）的透明像素、可见头部 x 质心跨度 ≤0.5 px、独立顶部 16 行 x 质心跨度 ≤0.5 px。
-具体帧号、像素坐标和接缝端点全部保留在 `verification.json`。`--check` 对这些失败返回非零，不把预览生成等同于验收通过。
+Failed: cross-frame equality of actual non-foreground within the box after offset removal (including transparent RGBA and repairs); no original head RGBA outside the fixed reference head; no transparent pixel four-connected to both the head and foreground (scarf or arm); visible head x-centroid span ≤0.5 px; independent top 16-row x-centroid span ≤0.5 px.
+All affected frame numbers, pixel coordinates and seam endpoints are retained in `verification.json`. `--check` returns nonzero for these failures. Preview generation alone does not establish acceptance.
 
-## 预览及复现
+## Previews and reproduction
 
-- `frames/`：48 个完整 RGBA PNG。
-- `run_compare.gif`：左 fix21、右 fix22，最近邻 ×4，采样 tick 1、3…47，24 帧交替 30/40 ms，共 840 ms，无额外末帧停留。
-- `run_compare_slow4.gif`：相同画面，时长 ×4，共 3360 ms。
-- `head_compare.gif`：48 帧头部对比，最近邻 ×6，100 ms/帧，共 4800 ms。
-- `contact.png`：48 帧完整画布，最近邻 ×3，灰底编号。
-- `seam_check.png`：x98–146、y20–64（含端点），最近邻 ×8，#FF00FF 洋红底；48 帧各自 fix21 在上、fix22 在下，均有帧号。4 列×12 行，1568×9120。
-- 历史视觉复核（补点前）：48 帧逐行查看发现 4/7/11/40 帧封闭透明点；接入任务已批准只修这 4 点，其他预览表现已由主程接受。补后查看记录见本轮 QA 报告。
-- 复用 fix21 的加载函数与 fix16 的无损调色板编码方式；fix16 原函数固定添加 500 ms 停顿，因此本脚本保留其编码算法并显式设置任务时序。
-- GIF 解码后逐帧核对尺寸、RGB、时序、循环；contact 和 seam_check 也逐像素核对。
+- `frames/`: 48 complete RGBA PNGs.
+- `run_compare.gif`: fix21 left, fix22 right, nearest neighbor ×4, ticks 1, 3…47 sampled, 24 frames alternating 30/40 ms, 840 ms total without extra hold on the final frame.
+- `run_compare_slow4.gif`: same images, duration ×4, 3360 ms total.
+- `head_compare.gif`: 48-frame head comparison, nearest neighbor ×6, 100 ms/frame, 4800 ms total.
+- `contact.png`: 48 full canvases, nearest neighbor ×3, numbered on gray.
+- `seam_check.png`: x98–146, y20–64 inclusive, nearest neighbor ×8 on #FF00FF magenta. Each of 48 frames has fix21 above and fix22 below, both numbered. 4 columns × 12 rows, 1568×9120.
+- Historical visual review (before repairs): inspecting all 48 frames row by row found enclosed transparent pixels on frames 4/7/11/40. Integration authorized only these 4 repairs. The lead accepted the remaining preview behavior. See this pass's QA report for post-repair review.
+- Reused fix21's loading function and fix16's lossless palette encoding. The original fix16 function adds a fixed 500 ms pause, so this script retains its encoder but sets the task timing explicitly.
+- Decoded each GIF frame to check dimensions, RGB, timing and looping. contact and seam_check were checked pixel by pixel.
 
-在仓库根目录执行：
+Run from the repository root:
 
 ```powershell
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix22/build_fix22.py
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix22/build_fix22.py --check
 ```
 
-`--check` 只读，重新计算参考帧、配准、遮挡、完整 PNG 与 GIF 验收；输入 SHA-256 固定在 `edits.json`，不读取旧 verification 作为通过依据。
+`--check` is read-only and recalculates the reference, registration, occlusion and full PNG/GIF acceptance checks. Input SHA-256 hashes are fixed in `edits.json`. Old verification results are not used as evidence of passing.
 
-本脚本仅制作离线预览；Stage A 表格保留前一阶段结果，镜头实现未改。本轮重新运行的测试及游戏接入记录见 `production/qa/elias-move-2026-11-22.md`。
+This script generates offline previews only. The Stage A table retains the preceding stage's results. Camera implementation is unchanged. For this pass's rerun tests and game integration see `production/qa/elias-move-2026-11-22.md`.
 
-## 2026-11-22 接入前四点补洞
+## 2026-11-22 four-pixel repair before integration
 
-依据 `CODEX_TASK_run-head-integration-2026-11-22.md`，只应用 `edits.json` 的 `pixel_fills`；不改分类、偏移、时序或其他帧像素。
+Under `CODEX_TASK_run-head-integration-2026-11-22.md` apply only `pixel_fills` in `edits.json`. Classification, offsets, timing and all other frame pixels remain unchanged.
 
-| 帧 | 补点 | 参考31坐标 | 四邻域头块取色点 | RGBA |
+| Frame | Repair point | Reference-31 coordinate | Four-neighbor head-block color sample | RGBA |
 |---|---|---|---|---|
 | 4 | [129, 48] | [129, 47] | [130, 48] | [24, 22, 21, 255] |
 | 7 | [129, 47] | [129, 47] | [130, 47] | [24, 22, 21, 255] |
 | 11 | [129, 46] | [129, 47] | [130, 46] | [24, 22, 21, 255] |
 | 40 | [129, 47] | [129, 47] | [130, 47] | [24, 22, 21, 255] |
 
-四点去偏移后均对应参考31的 `[129,47]`，该处透明；因此按规则取右侧四邻域头块的不透明轮廓色 `[24,22,21,255]`。生成时断言取色点属于头块、不是前景。
-相对 fix21 无新增封闭透明像素（四邻域及八邻域）必须通过。补缝恢复旧像素导致的非前景差异与旧头残留、约 0.509 px 质心跨度及严格缺口计数，是主程已看过预览并接受的未通过项；仍按原断言返回非零，不再处理。
+After offset removal all four points correspond to transparent `[129,47]` in reference 31. Following the rule, they use the opaque outline color `[24,22,21,255]` from the right four-connected head neighbor. Generation asserts that the sample belongs to the head outside the foreground.
+Both four- and eight-connected checks must show no new enclosed transparent pixels relative to fix21. Non-foreground differences and old head remnants from restoring seam pixels, the roughly 0.509 px centroid span and strict gap counts are failures the lead accepted after previewing them. Original assertions still return nonzero. No further changes to these issues.

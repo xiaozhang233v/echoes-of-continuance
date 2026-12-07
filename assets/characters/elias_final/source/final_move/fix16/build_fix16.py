@@ -560,67 +560,67 @@ def check_outputs():
 
 def report(timing,verification):
     a=timing['acceptance'];integrity=verification['integrity']
-    status='预览已生成，验收未通过。' if a['failures'] else '预览已生成，数值验收通过。'
-    lines=['# 移动补帧预览 fix16','', f'**{status}**', '',
-      '仅离线平地动画比较，未接入或运行游戏，未确认游戏手感。所有输出均在 fix16/；只新增 build_fix16.py，未改已有脚本/原画/帧。未联网、调用图像生成、computer-use 或浏览器，未提交、推送、切换分支。', '',
-      '## 未通过项','']
+    status='Preview generated; acceptance failed.' if a['failures'] else 'Preview generated; numerical acceptance passed.'
+    lines=['# Movement in-between preview fix16','', f'**{status}**', '',
+      'Offline flat-ground animation comparison only. No game integration, execution or confirmation of feel. Outputs stay in fix16/. Only build_fix16.py was added. Existing scripts, art and frames are unchanged. No network, image generation, computer-use, browser, commits, pushes or branch switches.', '',
+      '## Failed checks','']
     lines += ['- '+s for s in a['failures']]
-    lines += ['', 'stA/stB 是明确标注 ATTACHMENT FAIL 的拒收诊断帧，便于检查选定原图与固定背武器锚点的冲突。构建仍逐候选执行原 cm.place_back_tool 连接断言；没有放宽阈值。没有合规候选时保存失败记录与最少缺陷候选，最终 --check 返回非零，不把诊断输出当作通过验收的成品。', '',
-      '对 stA 测试了约 30 个请求头部比例，对 stB 做了 6 个定向探测；仅接受实际匹配头部与两邻帧都差 ≤3% 的候选，并检查每个 ±3 px 网格。均未找到同时通过全部连接断言的候选。这是有界测试结果，不是连续参数空间的不可行证明；交付保留标准邻帧平均头部目标，不采用为连接而改的试探比例。', '',
-      '偏暗帧保留原默认 tone_correct 流程。只读比较已有 polish=False / skip_dark=True 选项仍无法使三张空中帧满足 ±4，因此没有为了指标把工作服改成皮革或另加整体提亮。', '',
-      '## 复用与坐标','',
-      '通过 fix15/build_fix15.py 导入原切分、头部模板标定、final_combo 武器合成、area_sharp/原组合 120 px 采样、tone_correct.correct 和连接断言。fix16 只适配指定 10 张标注、源图分组、地面脚位与时序；F1 的六个 lift 值直接调用 fix15.lift_table。', '',
-      '跳跃/跑步来源原图为 2172×724，标注从 2048 显示坐标换算到原生尺寸；闪避原图为 1983×793。source/ 保存连通域裁图、采样输入、材质标签/多边形、武器层和校色图，build-state.json 保存原生标注及完整量测。所有既有帧直接读取，不重做。', '',
-      '材质先用 fix15 的饱和度分界 0.247311828 区分灰衣与棕皮革，再用视觉标注的上衣/裤子内部多边形覆盖为深衣，皮带/斜挎带/腿带覆盖回皮革；掩膜在调色前冻结。透明、轮廓、青色、头发及武器像素不参与覆盖。保留旧护甲/皮肤/靴子代理分类的局限。', '',
-      '当前 manifest 新增的攻击帧让旧 tone.reference_boxes 的全动作扫描失配。本脚本仅提供原 idle 头框 (106,11,132,36)，并逐像素断言当前 idle 图及重新分类的标签与 fix15 保存的参照完全一致；没有更换调色目标。', '',
-      '## 每张新帧','',
-      '亮度按 alpha>0 的全部可见像素（含武器），Y=0.299R+0.587G+0.114B。目标是指定前后邻帧各自均值的平均值，阈值 ±4。头部列分别对两邻帧比较，阈值 ±3%。', '',
-      '| 帧 | 亮度 | 邻帧均值目标 | 差值 | 头部误差 前/后 | 武器位置 | lift px | 脚位/参照 |',
+    lines += ['', 'stA/stB are rejected diagnostic frames marked ATTACHMENT FAIL to show conflicts between the selected art and fixed back weapon anchor. The original cm.place_back_tool assertions ran on every candidate at unchanged thresholds. Where no candidate passed, the build saved the failures and least-defective candidate. Final --check returns nonzero; diagnostic outputs do not pass acceptance.', '',
+      'For stA about 30 requested head scales were tested; for stB, 6 targeted probes. Candidates had to match measured head scale within ≤3% of both neighbors. Every ±3 px grid was checked. None passed every attachment assertion. This bounded test does not prove infeasibility over continuous parameters. Delivery uses the standard mean neighboring head target rather than a trial scale chosen for attachment.', '',
+      'Dark frames keep the default tone_correct process. Read-only comparisons of existing polish=False / skip_dark=True options still failed ±4 on three airborne frames. Clothing was not relabeled as leather and no global brightening was added to force results.', '',
+      '## Reused code and coordinates','',
+      'Import original splitting, head template calibration, final_combo weapon composition, area_sharp/original combined 120 px sampling, tone_correct.correct and attachment assertions via fix15/build_fix15.py. fix16 adapts only the specified 10 annotations, source groups, ground foot positions and timing. The six F1 lift values call fix15.lift_table directly.', '',
+      'Jump/run originals are 2172×724. Annotations convert from 2048 display coordinates to native size. Dodge originals are 1983×793. source/ stores component crops, sampling inputs, material labels/polygons, weapon layers and corrected art. build-state.json records native annotations and full measurements. Existing frames are read as supplied.', '',
+      'Use the fix15 saturation threshold 0.247311828 to separate gray clothing and brown leather. Annotated jacket/trouser interior polygons then enforce dark cloth, and belt/cross-body strap/leg strap polygons restore leather. Freeze masks before recoloring. Exclude transparency, outlines, cyan, hair and weapon pixels. Existing armor/skin/boot proxy limitations remain.', '',
+      'Additional attack frames in the current manifest break the old all-action scan in tone.reference_boxes. Supply only the original idle head box (106,11,132,36), checking current idle pixels and reclassified labels against saved fix15 references pixel by pixel. The color target is unchanged.', '',
+      '## Individual new frames','',
+      'Brightness uses all alpha>0 pixels including the weapon, Y=0.299R+0.587G+0.114B. Target is the mean of the two specified neighbor frame means, tolerance ±4. Compare head scale to each neighbor individually, tolerance ±3%.', '',
+      '| Frame | Brightness | Neighbor mean target | Difference | Head error before/after | Weapon position | lift px | Foot/reference |',
       '|---|---:|---:|---:|---|---|---:|---|']
     for fid,v in a['frames'].items():
         errors='/'.join(f'{x:+.3f}%' for x in v['head_neighbor_errors_pct'])
         pos=', '.join(f'{x:.2f}' for x in v['weapon_position'])
-        lines.append(f"| {fid} | {v['mean_luma']:.4f} | {v['target_luma']:.4f} | {v['luma_error']:+.4f} | {errors} | ({pos}) | {v['lift_px']:.6f} | {v['foot']} / {v['foot_reference'] or '空中'} |")
-    lines += ['', '背武器位置为左上角；dm1b/dm2b 为握点，角度分别 −90°/−14°、front、原 46 px 武器长度。背武器原始锚点为四舍五入(头发质心+(−21,−8))，逐帧调整及检查如下。', '',
-              '| 帧 | 锚点调整 | 重叠/下半重叠 | 露出切口像素 | 结果 |','|---|---|---|---:|---|']
+        lines.append(f"| {fid} | {v['mean_luma']:.4f} | {v['target_luma']:.4f} | {v['luma_error']:+.4f} | {errors} | ({pos}) | {v['lift_px']:.6f} | {v['foot']} / {v['foot_reference'] or 'airborne'} |")
+    lines += ['', 'Back weapon positions are top-left coordinates. dm1b/dm2b give grip points with angles −90°/−14°, front layer and original 46 px weapon length. Start at rounded hair centroid +(−21,−8). Adjustments and checks for each frame follow.', '',
+              '| Frame | Anchor adjustment | Overlap/lower overlap | Exposed cut pixels | Result |','|---|---|---|---:|---|']
     for fid,row in timing['mids'].items():
         r=row['record']
         if 'visibility' in r:
-            v=r['visibility'];lines.append(f"| {fid} | {r['anchor_adjustment_px']} | {v['overlap_pixels']}/{v['lower_half_overlap_pixels']} | {v['exposed_cut_end_pixels']} | {', '.join(v['failures']) or '通过'} |")
-    lines += ['', '## 相邻胯部 x 变化','',
-      '统一比较 hip_x−pivot_x，消除 200/228 画布差异；表中依次为前邻→新帧、新帧→后邻。不把根位移计入局部姿势差。d2/d4/idle 胯点来自当前像素图人工标注，x 约 ±1 px；其余沿用已存源图标注和变换。', '',
-      '| 新帧 | 前/新/后 局部胯 x | 两次变化 px |','|---|---|---|']
+            v=r['visibility'];lines.append(f"| {fid} | {r['anchor_adjustment_px']} | {v['overlap_pixels']}/{v['lower_half_overlap_pixels']} | {v['exposed_cut_end_pixels']} | {', '.join(v['failures']) or 'Pass'} |")
+    lines += ['', '## Adjacent hip x changes','',
+      'Compare hip_x−pivot_x to remove the 200/228 canvas difference. The table gives previous→new and new→next, excluding root motion from local pose differences. d2/d4/idle hips were marked on current pixel art, x uncertainty about ±1 px. Others reuse saved source annotations and transforms.', '',
+      '| New frame | Local hip x before/new/after | Both changes in px |','|---|---|---|']
     for fid,v in a['frames'].items():
         xs=[v['hip_neighbor_x_relative_pivot'][0],v['hip_x_relative_pivot'],v['hip_neighbor_x_relative_pivot'][1]]
         lines.append(f"| {fid} | {' / '.join(f'{x:+.3f}' for x in xs)} | {' / '.join(f'{x:+.3f}' for x in v['hip_x_steps'])} |")
-    lines += ['', '## 时序与物理','',
-      'NOW 从当前 game/manifest 和 strip 的 (clip, frame_index) 读取，保留六张不同烘焙 lift 的 F1 格；只额外施加物理高度。NEW 旧图按 drawing 名查找，加入新姿势和指定时序，空中用未烘焙源帧加 pose_origin lift。', '',
-      '| 片段 | NEW 时序 | ticks |','|---|---|---:|']
+    lines += ['', '## Timing and physics','',
+      'NOW reads (clip, frame_index) from current game/manifest and strips, keeping six F1 cells with different baked lifts and adding only physical height. For NEW, look up existing art by drawing name, insert requested poses and timing, and apply pose_origin lift to unbaked airborne sources.', '',
+      '| Clip | NEW sequence | Ticks |','|---|---|---:|']
     for name,clip in timing['new_clips'].items():
-        seq='、'.join(f"{f['drawing'].removeprefix('move_').removeprefix('deflect_')}×{f['ticks']}" for f in clip['frames'])
+        seq=', '.join(f"{f['drawing'].removeprefix('move_').removeprefix('deflect_')}×{f['ticks']}" for f in clip['frames'])
         lines.append(f"| {name} | {seq} | {clip['ticks']} |")
-    lines += ['', 'jump_rise 非循环、hold_last，jr2 的 1 tick 是进入保持帧的最小时长，此后保持到速度切出。jump_apex 保留当前 L3；jump_fall 在 ja1×2 后播放六张逐 tick F1，再保持 F2。正常起跳5/rise12/apex10/fall17，air tick45接落地；新落地6 tick。', '',
-      f"当前参数：g={timing['physics']['gravity']:.6f} art px/s²，起跳速度 {timing['physics']['jump_speed']:.9f}；半重力窗口230、倍率0.5、补偿0.78，视觉切段阈值仍 ±100。首 tick 跳过重力，此后按积分前 vy 选重力，60 Hz 半隐式 Euler；最高113.756252127 px。跑步加速度1900，速度368.18，制动4500；开始/停止按动画固定拍，循环随速度播放。",
-      '', '闪避按 fix15 的 [-1]×8 + [-0.6]×5 + [0]×13 重新分组；每新帧实际采用平均 vx，dx_per_tick 另外保存来源供审计。', '',
-      '| 帧 | tick | dx | vx（清单单位） |','|---|---:|---:|---:|']
+    lines += ['', 'jump_rise is non-looping with hold_last. jr2 takes the minimum 1 tick to enter the held frame and stays until velocity switches clips. jump_apex keeps current L3. jump_fall starts with ja1×2, plays six one-tick F1 cells, then holds F2. Normal takeoff5/rise12/apex10/fall17; landing begins at air tick45 and the new landing lasts 6 ticks.', '',
+      f"Current parameters: g={timing['physics']['gravity']:.6f} art px/s², jump speed {timing['physics']['jump_speed']:.9f}. Half-gravity window 230, multiplier 0.5, compensation 0.78, visual phase threshold ±100. Skip gravity on tick 1, then choose gravity from pre-integration vy, 60 Hz semi-implicit Euler. Peak 113.756252127 px. Run acceleration 1900, speed 368.18, braking 4500. Start/stop follow fixed animation beats; loop follows speed.",
+      '', 'Regroup fix15 dodge displacements [-1]×8 + [-0.6]×5 + [0]×13. Use mean vx per new frame and retain original dx_per_tick for audit.', '',
+      '| Frame | Tick | dx | vx (manifest units) |','|---|---:|---:|---:|']
     for f in timing['new_clips']['deflect']['frames']:
         lines.append(f"| {f['drawing']} | {f['ticks']} | {f['dx']:.4f} | {f['vx'][0]:.4f} |")
-    lines += ['', '总长26 tick，总后退11 art px；vx=dx/ticks×120。NOW 按当前游戏清单的平均速度移动。两者根曲线局部略异、总位移一致。', '',
-      '## ja1 接 F1 的胯部检查','',
-      f"连续相对物理偏移=hip_art_y−lift−90.40323237942081，最大逐 tick 变化 {a['pelvis']['max_per_tick_px']:.9f} px，满足 ≤1.5。栅格取整后的最大变化 {a['pelvis']['max_raster_per_tick_px']:.9f} px 单独报告，不能替代连续检查。", '',
-      '| tick | 帧 | lift | 相对偏移 | 每 tick 变化 |','|---|---|---:|---:|---:|']
+    lines += ['', '26 ticks in total, 11 art px backward; vx=dx/ticks×120. NOW moves at the current manifest mean velocities. Local root curves differ slightly but total displacement matches.', '',
+      '## Hip check at ja1 to F1','',
+      f"Continuous offset relative to physics=hip_art_y−lift−90.40323237942081. Maximum per-tick change {a['pelvis']['max_per_tick_px']:.9f} px, meeting ≤1.5. Rounded raster maximum {a['pelvis']['max_raster_per_tick_px']:.9f} px is reported separately and cannot replace the continuous check.", '',
+      '| Tick | Frame | Lift | Relative offset | Change per tick |','|---|---|---:|---:|---:|']
     for r in a['pelvis']['rows']:
         lines.append(f"| {r['tick']} | {r['id']} | {r['lift_px']:.9f} | {r['offset_px']:.9f} | {r['delta_px']:.9f} |")
-    lines += ['', '## 输出与复验','',
-      '三组 NOW/NEW 两列 GIF：jump_compare、run_compare、deflect_compare，各含 _slow4。常速严格每2 tick取一帧，30/40 ms交替，末帧附加500 ms停顿；slow4图像相同、所有时长×4（末停顿2秒）。按指定30/40节奏，平均每两 tick35 ms，略慢于精确60 Hz的33.33 ms。', '',
-      'new-frames.png 为10行，每行前邻/新/后邻，最近邻放大3倍；review/ 保存所有 tick（含 GIF 省略的 tick）的离线画面页。所有 GIF 解码逐帧 RGB SHA256 和时长复验。', '',
-      f"完整 SHA256 比较：game/ {integrity['game_files']} 个文件及 final_move 既有文件共 {integrity['protected_files']} 个，内容与文件清单不变；分支与 HEAD 不变。原仓库已有未提交改动，基线是本轮开始时的实际文件，未回退这些改动。", '',
-      '复验命令（根目录）：', '',
+    lines += ['', '## Outputs and recheck','',
+      'Three paired NOW/NEW GIFs: jump_compare, run_compare, deflect_compare, each with _slow4. Normal takes exactly one frame per 2 ticks, alternating 30/40 ms and adding 500 ms to the last frame. slow4 uses identical images with all durations ×4 (final pause 2 seconds). The specified 30/40 cadence averages 35 ms per two ticks, slightly slower than the precise 60 Hz 33.33 ms.', '',
+      'new-frames.png has 10 rows of previous/new/next at nearest-neighbor 3×. review/ has offline sheets for all ticks including those omitted in GIFs. Every decoded GIF frame was checked for RGB SHA256 and duration.', '',
+      f"Full SHA256 comparison: {integrity['game_files']} game/ files and {integrity['protected_files']} total protected files including existing final_move files had unchanged contents and inventories. Branch and HEAD stayed fixed. The actual starting files, including uncommitted edits, formed the baseline; none of those edits were reverted.", '',
+      'Recheck from the root:', '',
       '```powershell', '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix16/build_fix16.py --check', '```', '',
-      '预期退出码1：结构、时序、GIF、源文件完整性检查通过，但上述亮度/连接验收未通过。verification.json 保存结构检查与失败项；没有将其标记为通过。', '',
-      '## 逐帧目检与仍不理想之处','',
-      '已逐帧查看源图、新帧和全部预览页。新姿势未显示人物突然消失或画布裁切；8张通过连接检查的武器与身体/手部相接。stA/stB 不可视为连接合格。脚底线与邻帧一致、按相近站姿选择后脚 x；rsB 后脚原本抬起，只对齐后脚 x 和整体落地脚底线，未把抬起的脚拉到地面。', '',
-      '仍不理想：jr1/jr2/ja1/rsA/rsB/stA 六张比邻帧暗；stA/stB 背武器末端露出。rsA 前探、rsB 胯部后缩再接 rs3，起步仍有前后摆动；jl2 在 tick62→63 接 idle 时有明显起身台阶；stB→idle 也有围巾轮廓和躯干直立变化。未修改这些原画姿势来绕过任务范围。静态对齐和离线轨迹检查不等于确认脚部在游戏中绝不滑动或手感改善。', '']
+      'Expected exit 1: structure, timing, GIF and source integrity checks passed, but the brightness/attachment criteria above failed. verification.json records structural results and failures without marking the pass successful.', '',
+      '## Frame inspection and remaining issues','',
+      'Inspected original art, new frames and all preview pages. No disappearing characters or canvas clipping. All 8 weapons passing connection checks touch the body/hand. stA/stB did not pass attachment. Sole lines match adjacent frames, and rear foot x comes from a similar stance. The raised rear foot in rsB kept its height; only rear-foot x and the overall ground-contact sole line were aligned.', '',
+      'Outstanding: jr1/jr2/ja1/rsA/rsB/stA are darker than neighbors. stA/stB expose weapon ends. rsA leans forward and rsB pulls the hips back before rs3, leaving some start-up sway. jl2→idle on ticks 62→63 has a clear step up; stB→idle changes scarf silhouette and straightens the torso. Original poses were preserved. Static alignment and offline path checks do not establish zero foot sliding or improved in-game feel.', '']
     (OUT/'report.md').write_text('\n'.join(lines),encoding='utf-8')
 
 

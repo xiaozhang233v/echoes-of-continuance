@@ -98,7 +98,7 @@
  "after_packaging": [
   {
    "path": "art/character_2d",
-   "note": "old location after the move: README.zh-CN.md (superseded by assets/characters/elias_final/readme_zh_cn.md) and empty design/, source/"
+   "note": "old location after the move: README.zh-CN.md (superseded by assets/characters/elias_final/readme.md) and empty design/, source/"
   },
   {
    "path": "assets/characters/elias_final/source/export_check",

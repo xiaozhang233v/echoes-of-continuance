@@ -1,5 +1,5 @@
 extends SceneTree
-## Background seam audit for the vertical slice (lead: "衔接要做好").
+## Background seam audit for the vertical slice (lead: "Make sure the pieces join cleanly").
 ## Builds the slice as the game does, then lists, per room and per layer,
 ## where the assembled background does not join up:
 ## - gap: pixels in the wall, floor and ceiling bands that no structural kit
@@ -27,7 +27,7 @@ extends SceneTree
 ## User args (after "--"): --json=<path> also writes the observations, the
 ## placed pieces and the room frames (the Python crop sheet reads it).
 
-## Structural kinds by short-name prefix (kit readme, "怎么拼").
+## Structural kinds by short-name prefix (kit readme, "Assembly").
 const KINDS := [
 	["wall_bay_", "bay"], ["wall_joint_", "joint"], ["wall_column_", "column"],
 	["wall_upper_band_", "band"], ["wall_upper_breach_", "band"],

@@ -538,7 +538,7 @@
     "ticks": 48,
     "loop": true,
     "next": null,
-    "note": "奔跑循环 48 张（每张 1 tick），vx 736.36（画布 368.2 px/s）",
+    "note": "48-drawing run loop (1 tick each), vx 736.36 (368.2 canvas px/s)",
     "hold_last": false,
     "events": [
       {

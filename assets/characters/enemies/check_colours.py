@@ -1,4 +1,4 @@
-"""Colour rules of the enemy exports (readme_zh_cn.md, art bible sections 4 and 6), checked on every opaque pixel
+"""Colour rules of the enemy exports (readme.md, art bible sections 4 and 6), checked on every opaque pixel
 of the godot/ strips of the hound, its variants and the elites. Prints what it finds per file; it does not change
 anything.
 

@@ -1,201 +1,201 @@
-# 天花板王氏瓦片重做 —— 设计（2026-12-06）
+# Wang-tiled ceiling redesign — Design (2026-12-06)
 
-承接 `2026-12-03-r1-depth-design.md` §5.0“天花板和地基材质重做”。只改天花板（夹层 + 切口 + 天花板上的灯），
-地面、墙、道具不动。小样（不提交）：`.scratch/kit-ref/wang/`（`wang_spike.py`、`wang2.py` 和四张图）。
+Continues `2026-12-03-r1-depth-design.md` §5.0, "Rework ceiling and foundation materials". Change only the ceiling (plenum, cut face and ceiling lights).
+Floor, walls and props stay as they are. Uncommitted prototype: `.scratch/kit-ref/wang/` (`wang_spike.py`, `wang2.py` and four images).
 
-## 1. 为什么做
+## 1. Motivation
 
-主程 2026-12-06 看 R4 截图后指出两件事：
+After seeing the R4 screenshot on 2026-12-06, the lead identified two issues:
 
-- **裂痕太重复、长得一样。** 现在的天花板是两条 1600 像素宽的长条（`ceiling_plenum_a` 348 行、`ceiling_cut_a`
-  53 行），按世界 x 循环平铺。现实层的滴痕、裂痕、破口、下垂板都画死在长条里，房间 2300–3000 像素宽，
-  同一个破口在一个房间里出现两次。
-- **灯的位置不对。** 灯是画在面板表面的一条亮线（`_emit` 里的灯管和两盏奶白灯），看起来长在墙里。
+- **Cracks repeat and look identical.** The ceiling uses two 1600-pixel strips (`ceiling_plenum_a`, 348 rows, and `ceiling_cut_a`,
+  53 rows) tiled in world x. Present's drips, cracks, tears and sagging panels are baked into those strips. Rooms span 2300–3000 pixels,
+  so the same opening appears twice in a single room.
+- **Light fixtures are misplaced.** A bright line on the panel surface (the tube and two milky lamps in `_emit`) makes them appear embedded in the wall.
 
-主程给的参考：B 站视频《同样是像素草地 16张瓦片拼出来怎么一点不重复》——同一块草地，一张图平铺有网格感；
-16 张四边带接口的王氏瓦片随机拼接，看不出重复。主程要求“与现在的材质和色调相同”，并补充“裂痕可以做成
-不同样的，甚至坑洞”。
+The lead referenced the Bilibili video "How Do Just 16 Tiles Make Pixel Grass Look So Varied?" Tiling one grass image exposes the grid.
+Randomly assembling 16 Wang tiles with matching edges hides repetition. The lead requested "the same materials and palette as now", adding that "cracks can take
+different forms, even holes".
 
-## 2. 目标 / 不做 / 反目标
+## 2. Goals, exclusions and failure cases
 
-**目标**
-- 现实层天花板的裂痕、坑洞、滴痕在整个切片里不按固定周期重复；单屏里没有两处一样的损坏。
-- 坑洞：撕开的破洞和整片撕掉的面板，能看到里面的断梁、框架、翻下的铁皮和电线。
-- 灯改成贴在天花板底面、朝下照的灯管，现实层有一部分是坏的。
-- 过去（记忆）层没有任何损坏，只有面板排法不重复。
-- 材质和色调与现在一致：同一套面板画法、调色、`present_ramp` 压暗、环境光除法。
+**Goals**
+- Present's ceiling cracks, holes and drips have no fixed repeat period across the slice. No two identical damage marks appear on one screen.
+- Holes include tears and entire ripped-away panels exposing broken beams, frames, bent-down metal and wires.
+- Mount downward-facing tube lights on the ceiling underside. Some are broken in Present.
+- The past (Memory) has no damage, only varied panel arrangement.
+- Match existing materials and tones: same panel drawing method, palette, `present_ramp` darkening and division by ambient light.
 
-**不做**
-- 地面、走道、墙、道具、碰撞、`locking_pin`、R6 办公室、擦除/暂停、层切换。
-- 不动污渍贴花（`ceiling_stain_*`）、藤蔓条（`ceiling_vines_a`）和它们的摆放规则。
-- 不动现有的吊灯 `KitLamp` / `prop_lamp_*` 和熄灯演出。
-- 新灯管不参与熄灯演出、不闪烁、不加 `PointLight2D`。
+**Excluded**
+- Floor, walkway, walls, props, collision, `locking_pin`, R6 offices, wipe/pause and layer switching.
+- Keep stain decals (`ceiling_stain_*`), vine strips (`ceiling_vines_a`) and their placement rules.
+- Keep existing hanging lights `KitLamp` / `prop_lamp_*` and blackout sequence.
+- New tube lights do not join the blackout, flicker or add `PointLight2D`.
 
-**反目标（做了也算失败）**
-- 看得出瓦片格子：每 160 / 224 像素出现一道断线、接缝或亮度跳变。
-- 过去层出现任何看起来像裂痕的线（小样第一版就犯过：电缆在瓦片交界折角、阴影线按瓦片断开）。
-- 坑洞像舷窗或星形：规整的椭圆、对称的尖刺、连续一圈亮边。
-- 灯又回到面板里面。
+**Failure cases**
+- Visible tile grid: a broken line, seam or brightness step every 160 / 224 pixels.
+- Any line in the past layer reads as a crack (the first prototype had cables kink at joins and shadows break at tile boundaries).
+- Holes resemble portholes or stars: regular ovals, symmetric spikes or a continuous bright rim.
+- Lights appear inside panels again.
 
-## 3. 约束
+## 3. Constraints
 
-- Godot 4.7.2；生成器用 `output/tools/sprite-gen/.venv` 的 Python（numpy + Pillow）。
-- 一切按世界 x 决定，同一个位置每次构建结果相同；相邻房间、R4 断开的两段天花板在接口处连续。
-- `roof_fill` 的高度不总是 348：R3 是 `corridor_ceiling - ceiling + 348`，R8 是 400。现在的规则（底对齐、
-  往上以 348 为周期重复）保留。
-- 底面 `DepthPlane`、`memory_block`、R4 的切口短段仍然需要一张 1600 宽的切口贴图。
+- Godot 4.7.2. Use Python from `output/tools/sprite-gen/.venv` (numpy + Pillow) for the generator.
+- Decide everything by world x. The same position is identical across builds. Adjacent rooms and both separated R4 ceiling spans remain continuous at interfaces.
+- `roof_fill` is not always 348 high: R3 uses `corridor_ceiling - ceiling + 348` and R8 uses 400. Retain bottom alignment
+  and upward repetition at a period of 348.
+- The underside `DepthPlane`, `memory_block` and short R4 cut spans still require a 1600-wide cut-face texture.
 
-## 4. 方案
+## 4. Options
 
-考虑过三种，主程选 A：
+Three options were considered. The lead selected A:
 
-- **A. 王氏瓦片（选中）。** 天花板拆成小瓦片，按视频规则对接口随机拼。只有这样裂痕才能顺着面板走、跨瓦片
-  接上。代价是重写生成器，游戏里换一套拼瓦片的绘制。
-- B. 长条保留、裂痕改成贴花。改动最小，但面板排法仍每 1600 像素重复，裂痕只能浮在面板上。
-- C. A + B。两套机制叠加，比 A 复杂，效果差不多。
+- **A. Wang tiles (selected).** Split the ceiling into small tiles joined randomly by matching edges as in the video. This lets cracks follow panels and connect
+  across tiles. It requires a generator rewrite and new tile assembly drawing in-game.
+- B. Keep strips, move cracks to decals. Smallest change, but panels still repeat every 1600 pixels and cracks appear to float over them.
+- C. Combine A and B. More complex than A for a similar result.
 
-小样过程中 A 又细化了一步（主程看过第二版小样后同意写设计）：**面板和损坏拆成两层瓦片，宽度不同、各自随机**。
-第一版把损坏画在 16 + 8 张瓦片里，三屏长度内同一种裂痕形状反复出现——草地细节小而均匀，裂痕和坑洞太好认。
-拆成两层后，同一张损坏瓦片每次落在不同的面板上，组合数是两层相乘。
+Prototyping refined A further (the lead approved documenting it after seeing prototype two): **separate panel and damage tiles, with different widths and independent random sequences**.
+In the first prototype, damage was painted into 16 + 8 tiles and recognizable cracks repeated within three screens. Grass details are small and uniform, while cracks and holes stand out.
+With two layers a damage tile lands over different panels each time, multiplying the number of combinations.
 
-## 5. 已定的做法
+## 5. Agreed implementation
 
-### 5.1 行布局（与现在一致）
+### 5.1 Row layout (same as current)
 
-两层瓦片都是 **401 行高**，行号从上往下：
+Both tile layers are **401 rows high**, numbered top to bottom:
 
-| 行 | 内容 | 世界 y（天花板线为 `y`） |
+| Rows | Content | World y (ceiling line at `y`) |
 |---|---|---|
-| 0–231 | 夹层上部：三排素面板（排高 86，最上一排被裁到 60 行） | `y-400` … `y-169` |
-| 232–347 | 夹层底部：面板排（232+8 起，高 84，中间阴影线在 +42）、内嵌导轨（232+94 … 232+113）、电缆 | `y-168` … `y-53` |
-| 348–399 | 切口：面板排（高 52，双线在 +30/+31） | `y-52` … `y-1` |
-| 400 | 重复第 399 行（与现在 `ceiling_cut_a` 的第 53 行同规则） | `y` |
+| 0–231 | Upper plenum: three rows of plain panels (86 high, top row cropped to 60) | `y-400` … `y-169` |
+| 232–347 | Lower plenum: panel row (starts at 232+8, height 84, middle shadow at +42), recessed rail (232+94 … 232+113), cable | `y-168` … `y-53` |
+| 348–399 | Cut face: panel row (height 52, double line at +30/+31) | `y-52` … `y-1` |
+| 400 | Duplicate row 399 (as with row 53 of existing `ceiling_cut_a`) | `y` |
 
-### 5.2 面板层（结构瓦片）——两层都有
+### 5.2 Panel layer (structure tiles) — both world layers
 
-- **20 张，160 像素宽**，现实层和记忆层各一套（现实层 = 记忆层像素经 `present_ramp` 再除以环境光，与现在一致）。
-- 面板接缝只在**瓦片内部**：每一排（三排上部、夹层底排、切口排）各自以一定概率在瓦片内随机 x 处有一道接缝
-  （夹层 0.65、切口 0.6、上部各排 0.6），离瓦片边至少 26 像素。接缝画法照 `Canvas.panel()`：2 像素描边、
-  左侧阴影、右侧高光、3 像素倒角、两侧各一对螺栓。
-- 瓦片边上永远是连续面板，所以**任意两张结构瓦片都能相邻**，不需要接口规则。
-- 跨瓦片连续的东西必须在边上完全一致：面板上下沿、中间阴影线（只在接缝两侧各留 10 像素空，不在瓦片边断开）、
-  导轨、切口双线、电缆。
-- **电缆拉直**，固定在夹层底部 +72 行（2 行线 + 下方 1 行影），每张瓦片 0–1 个卡扣，卡扣不压在瓦片边上。
-  不要下垂弧（下垂弧在瓦片交界会折角，像裂痕）。
-- 通风口：夹层底排有接缝时，约 45% 的瓦片在接缝右侧 40 像素处放一个（与现在同款）；切口约 15% 的瓦片
-  放一个小状态面板（与现在同款，记忆层青色点保留）。
-- 不画任何灯、灯管或灯座。整体上下渐变照 `Canvas.finish()` 的 `grad`（只作用在亮面）。**不加**
-  `finish()` 里的随机暗竖线（那属于滴痕，归损坏层）。
+- **20 tiles, 160 pixels wide** per world. Present uses Memory pixels transformed by `present_ramp` and divided by ambient light as before.
+- Panel seams occur only **inside tiles**. Each row (three upper rows, lower plenum row and cut row) has an independent chance of a seam at a random interior x
+  (0.65 plenum, 0.6 cut, 0.6 each upper row), at least 26 pixels from tile edges. Follow `Canvas.panel()`: 2-pixel outlines,
+  left shadow, right highlight, 3-pixel bevel and one pair of bolts on each side.
+- Tile edges always show continuous panel surfaces, so **any two structure tiles can sit together** without edge rules.
+- All elements crossing tiles must match exactly at edges: upper/lower panel rims, middle shadow line (leave 10 pixels clear beside each panel seam but do not break at tile edges),
+  rails, double cut-face lines and cable.
+- **Straighten the cable** at lower plenum row +72 (2 cable rows and 1 shadow below). Put 0–1 clips on each tile, clear of its edges.
+  No sagging arcs: a sag kinks at a tile join and resembles a crack.
+- Vents: where the lower plenum row has a seam, about 45% of such tiles place a vent 40 pixels to its right using the existing style. About 15% of cut-face tiles
+  have a small status panel in the existing style, retaining the cyan point in Memory.
+- Draw no lamp, tube or base. Use the `grad` from `Canvas.finish()` for the overall vertical gradient, only on lit surfaces. **Omit**
+  the random dark vertical lines from `finish()`. They are drips and belong in the damage layer.
 
-### 5.3 损坏层（王氏瓦片）——只在现实层
+### 5.3 Damage layer (Wang tiles) — Present only
 
-- **224 像素宽**，401 行高。
-- **接口（边色）**：每条左右边一个 0–3 的值，bit0 = 有一条裂痕在夹层第 232+34 行穿过这条边，
-  bit1 = 有一条裂痕在切口第 348+20 行穿过这条边。左右各 4 种 → **16 种组合，每种 2 个版本 = 32 张**，
-  另加 **12 张坑洞瓦片**（随机组合），共 **44 张**。
-- 每张瓦片内容（按小样 `wang2.py:draw_damage`）：
-  - 滴痕：60–100 条，从各横向棱线往下，整张 401 行都有（上部棱线 0、16、60、102、146、188，下部见 5.1）。
-  - 两边都有该位裂痕：一条折线裂痕横穿瓦片，只在离边 12% 以内收回到接口行，中间自由折（不要整条大圆弧）；
-    0–2 条分叉。
-  - 只有一边有：从那条边进来，在瓦片内部某处变细、断续地结束；50% 有分叉。
-  - 两边都没有：60% 有一条只在瓦片内部、两端都变细的短裂痕。
-  - 25% 有一处撞击放射纹（凹痕 + 3–5 条短折线）。
-  - 裂痕画法：1–4 像素宽的黑缝（6,7,8），下沿一行亮边（约 88,96,103），上沿压暗，偶尔崩掉的漆点。
-  - 坑洞瓦片的坑洞五选一：夹层破洞、切口破洞、跨两层的大破洞、夹层整片撕掉、切口整片撕掉。
-    - 破洞：低频不规则轮廓 + 一处被撕开的豁口；亮边**断断续续**（不是一整圈）；外圈一圈压暗凹痕；
-      里面深色渐变、70% 有一段断梁；下沿 1–3 片往下翻的三角铁皮；0–3 根垂下的电线。
-    - 整片撕掉：上沿贴着面板棱线是直的，下沿是高低不平的台阶，两端不均匀地收口；里面露出一根框架；铁皮和电线同上。
-  - 40% 有一小丛藤蔓压在导轨上（照 `draw_vines`）。
-- 损坏层的输出是两张图（见 5.7）：**覆盖图**（被替换的像素，带 alpha）和**乘暗图**（滴痕、凹痕、压暗等相乘的像素，
-  其余为白）。小样的拆法：在 100 和 200 两张纯色底上用同一个随机种子各画一次，两次相同的像素是替换，不同的是
-  相乘（倍数 = 底 100 上的值 / 100）。
-- 覆盖图颜色与现在的现实层贴图一样除以环境光 `(0.50, 0.55, 0.61)`；乘暗图是纯倍数，不除环境光。
+- **224 pixels wide**, 401 rows high.
+- **Edge codes (colors):** Each left/right edge takes a value from 0–3. bit0 marks a crack crossing at plenum row 232+34.
+  bit1 marks a crack crossing at cut-face row 348+20. Four choices per edge → **16 combinations, 2 variants each = 32 tiles**,
+  plus **12 hole tiles** with random combinations, totaling **44 tiles**.
+- Tile contents (prototype `wang2.py:draw_damage`):
+  - Drips: 60–100 descending from horizontal ridges across all 401 rows (upper ridges at 0, 16, 60, 102, 146, 188, lower ones in 5.1).
+  - If both edges have the crack bit, draw a jagged polyline across the tile. Return to the interface row only within 12% of the edges, with free bends in the middle (avoid one broad arc).
+    Add 0–2 branches.
+  - If only one edge has it, enter from that edge, taper and end intermittently within the tile. A branch occurs 50% of the time.
+  - If neither edge has it, 60% chance of a short interior crack tapering at both ends.
+  - 25% chance of an impact starburst (dent + 3–5 short polylines).
+  - Crack drawing: black fissure (6,7,8) 1–4 pixels wide, one-row lower highlight (about 88,96,103), darkened upper edge and occasional chipped paint.
+  - Choose one of five hole variants: plenum tear, cut-face tear, large tear across both, whole plenum panel torn away, whole cut-face panel torn away.
+    - Tear: low-frequency irregular outline with one torn notch. Use a **broken** highlight, never a continuous ring. Dark dent around the outside.
+      Dark interior gradient, 70% chance of broken beam, 1–3 triangular sheet-metal flaps bent down along the lower edge, 0–3 dangling wires.
+    - Whole panel missing: straight top against a panel ridge, stepped uneven lower edge, irregular taper at both ends. Reveal a frame inside. Use the same metal flaps and wires.
+  - 40% chance of a small vine clump over the rail (as in `draw_vines`).
+- Output two damage images (5.7): **cover map** (replacement pixels with alpha) and **multiply shade map** (multipliers for drips, dents, darkening, etc.,
+  white elsewhere). Prototype extraction: draw twice with the same random seed over solid bases of 100 and 200. Matching output pixels are replacements. Different pixels
+  represent multipliers (factor = value on base 100 / 100).
+- Divide cover colors by ambient light `(0.50, 0.55, 0.61)` as with current Present textures. The shade map contains pure factors, without ambient division.
 
-### 5.4 怎么挑瓦片
+### 5.4 Tile selection
 
-- 都按**世界 x** 决定：面板层第 `i` 格是 `[160 i, 160 (i+1))`，损坏层第 `j` 格是 `[224 j, 224 (j+1))`，
-  从世界 x = 0 开始。整个切片只算一条序列（静态缓存，长度覆盖切片最右端），所有房间、所有天花板段从中取用，
-  所以接口自然连续。
-- 面板层：固定种子随机挑，不与左邻相同。现实层和记忆层用**同一条序列**（同一位置是同一块面板）。
-- 损坏层：固定种子做一次王氏随机行走：第 `j` 格的左边色必须等于第 `j-1` 格的右边色；候选权重 =
-  （坑洞 0.5，否则 1）× 0.55^(右边色里 1 的个数)（让裂痕链变短）；排除最近 6 格用过的瓦片，坑洞瓦片排除最近
-  14 格用过的。
-- 上述数值（两层的宽度、张数、概率、权重、防重复格数、种子）写在 `ceiling_tiles.json` 里，游戏读它。
+- Both use **world x**: panel cell `i` covers `[160 i, 160 (i+1))`, damage cell `j` covers `[224 j, 224 (j+1))`,
+  starting at world x = 0. Compute one statically cached sequence for the whole slice, long enough to cover its rightmost point. All rooms and ceiling spans draw from it
+  so their interfaces continue naturally.
+- Panel layer: select randomly with a fixed seed, excluding the left neighbor. Present and Memory use **the same sequence**, so every panel stays registered.
+- Damage layer: perform a seeded Wang random walk. Cell `j`'s left edge must match cell `j-1`'s right edge. Candidate weight =
+  (0.5 for holes, otherwise 1) × 0.55^(number of set bits in the right edge), shortening crack chains. Exclude tiles used in the last 6 cells, or the last
+  14 cells for holes.
+- Store these parameters (widths, counts, probabilities, weights, repeat exclusions and seeds for both layers) in `ceiling_tiles.json` and read them in the game.
 
-### 5.5 游戏里怎么画
+### 5.5 In-game drawing
 
-- **`RoofStructure`**（`roof_fill` 用）：改成按 5.4 画面板层的第 0–347 行；现实层再在上面依次叠损坏层的
-  乘暗图（`decal_multiply` 材质，与污渍同一个）和覆盖图。矩形高度不是 348 时，保持现在的规则：底对齐，
-  往上以 348 为周期重复面板层；**损坏层只画最底下那一个 348 块**，往上重复的部分不画损坏。
-  底色 `draw_rect` 保留。
-- **切口**（`ceiling_run` 里现在的 `tile_x("ceiling_cut_a.png", …)`）：换成一个画面板层第 348–400 行的节点，
-  现实层同样叠损坏层的这些行，z 用现在的 `cut_z`。
-- 乘暗和覆盖需要各自的 CanvasItem（材质不同），作为子节点，画序：面板 → 乘暗 → 覆盖。
-- 去掉 `add_ceiling_emit` 在天花板上的两处调用和 `ceiling_plenum_a_emit` / `ceiling_cut_a_emit`。
-- **继续用 `ceiling_cut_a.png`（1600×53）的地方**：底面 `DepthPlane`、`memory_block`、R4 的两处切口短段。
-  这张图改由生成器用面板层前 10 张瓦片横排拼成（干净、无损坏、无灯、首尾无缝）。
-- `ceiling_plenum_a.png` 和两张天花板 `_emit` 不再生成，从两个 kit 文件夹删除（连同 `.import`）。
-- 污渍、藤蔓、`WallTopShadow`、底面的位置和画法不变。
+- **`RoofStructure`** (for `roof_fill`): draw panel rows 0–347 per 5.4. In Present draw the corresponding damage
+  shade map (`decal_multiply` material shared with stains) and cover map on top in that order. For heights other than 348, retain bottom alignment,
+  repeating the panel upward every 348 rows. **Apply damage only to the lowest 348-row block**. Leave upward repeats free of damage.
+  Keep the base color `draw_rect`.
+- **Cut face** (currently `tile_x("ceiling_cut_a.png", …)` in `ceiling_run`): replace with a node drawing panel rows 348–400
+  and the same damage rows above them in Present. Keep existing `cut_z`.
+- Shade and cover each require a child CanvasItem with their separate materials. Draw order: panel → shade → cover.
+- Remove both ceiling calls to `add_ceiling_emit` and remove `ceiling_plenum_a_emit` / `ceiling_cut_a_emit`.
+- **Remaining uses of `ceiling_cut_a.png` (1600×53):** underside `DepthPlane`, `memory_block` and both short R4 cut spans.
+  Generate this texture by joining the first 10 panel tiles horizontally, clean, undamaged, unlit and seamless end to end.
+- Stop generating `ceiling_plenum_a.png` and both ceiling `_emit` textures. Remove them and their `.import` files from both kit folders.
+- Keep existing placement and rendering of stains, vines, `WallTopShadow` and underside.
 
-### 5.6 灯管
+### 5.6 Tube lights
 
-- 贴在底面下沿（天花板线 `y` + 22，即底面 `DepthPlane` 的下边），朝下照。两种宽度：灯具 88 和 104 像素。
-- 外观（照小样 `wang_spike.py:lamps`）：两个 4 像素的小支架伸进底面；9 行高的灯壳（深描边、亮的上棱、暗的下棱）；
-  底部 2 行灯管。现实层灯管暖白 `(233,222,190)`，记忆层冷白 `(244,248,251)`。
-- 光：灯管本身和它下方一小圈光晕是 `_emit`（照现在 `_emit` 的约定：无光照、屏幕色）；下方一个柔边梯形光锥
-  （约 110 行高、每行向两侧扩 0.7 像素、两侧 12 像素软边），用加色、无光照材质，照 `KitLamp` 的光池做法。
-  记忆层光锥强度约为现实层的一半。
-- 现实层约 30% 是坏的：画 `_off` 灯壳（暗灯管和一处碎口），不画光晕和光锥。
-- 摆放：每条天花板段（`ceiling_spans`）用 `hash(Vector2i(int(x0), int(y))) + 1` 做种子；第一盏在
-  `x0 + 120 + randf()·200`，之后每次 `+ 360 + randf()·260`；灯具右端超过 `x1 - 40` 就不放。两层同位置，
-  坏不坏只在现实层决定。
-- 在 `ceiling_run` 里创建（它知道天花板段），z = `maxi(cut_z, 0)`，与藤蔓同层，压在底面（z = -1）上面；
-  光锥同 z。
-- 不加 `PointLight2D`、不进 `slice_lamps` 组、不闪烁。
+- Mount fixtures on the lower edge of the underside (ceiling line `y` + 22, lower edge of the underside `DepthPlane`) and aim them down. Fixture widths: 88 and 104 pixels.
+- Appearance (prototype `wang_spike.py:lamps`): two 4-pixel brackets extend into the underside. Housing is 9 rows high with dark outline, bright upper rim and dark lower rim.
+  Tube occupies the bottom 2 rows. Warm white `(233,222,190)` in Present and cool white `(244,248,251)` in Memory.
+- Light: the tube and small halo below use `_emit` (existing unlit, screen-color convention). Underneath, draw a soft-edged trapezoidal cone
+  about 110 rows high, widening 0.7 pixels per side per row, with 12-pixel soft side edges. Use additive unlit material like the `KitLamp` light pool.
+  Memory cone intensity is about half Present's.
+- About 30% in Present are broken. Draw an `_off` housing with dark tube and a chipped gap, omitting halo and cone.
+- Placement: seed each ceiling span (`ceiling_spans`) with `hash(Vector2i(int(x0), int(y))) + 1`. Place the first at
+  `x0 + 120 + randf()·200`, then add `+ 360 + randf()·260` each time. Skip a fixture if its right end exceeds `x1 - 40`. Positions match both worlds.
+  Determine broken status only in Present.
+- Create in `ceiling_run`, which knows the spans. Set z = `maxi(cut_z, 0)`, level with vines and above the underside (z = -1).
+  Cone uses the same z.
+- No `PointLight2D`, membership in `slice_lamps` or flicker.
 
-### 5.7 生成器和资源
+### 5.7 Generator and assets
 
-`game/tools/build_ceiling_floor_kit.py` 里移植小样，删掉不再用的天花板长条代码；地面部分不动。
-每个 kit 文件夹（`present` / `memory`，前缀 `env_outerlab_pre_` / `env_outerlab_mem_`）新写：
+Port the prototype into `game/tools/build_ceiling_floor_kit.py` and remove unused long ceiling strip code. Leave the floor section alone.
+Write the following into each kit folder (`present` / `memory`, prefixes `env_outerlab_pre_` / `env_outerlab_mem_`):
 
-| 文件 | 内容 |
+| File | Content |
 |---|---|
-| `ceiling_tiles_a.png` | 面板层 20 张，5 列 × 4 行，每格 160×401 |
-| `ceiling_damage_cover_a.png` | 只在 present：覆盖图 44 张，8 列 × 6 行，每格 224×401，RGBA |
-| `ceiling_damage_shade_a.png` | 只在 present：乘暗图，同上布局，RGB，无变化处为白 |
-| `ceiling_cut_a.png` | 1600×53，面板层前 10 张的第 348–400 行横排（无损坏、无灯） |
-| `ceiling_lamp_a.png` / `ceiling_lamp_b.png` | 灯壳（88 / 104 宽） |
-| `ceiling_lamp_a_emit.png` / `ceiling_lamp_b_emit.png` | 灯管 + 光晕 |
-| `ceiling_lamp_a_off.png` / `ceiling_lamp_b_off.png` | 只在 present：坏灯 |
-| `light_ceiling_cone_a.png` | 光锥（加色） |
+| `ceiling_tiles_a.png` | 20 panel tiles, 5 columns × 4 rows, each 160×401 |
+| `ceiling_damage_cover_a.png` | Present only: 44 cover tiles, 8 columns × 6 rows, each 224×401, RGBA |
+| `ceiling_damage_shade_a.png` | Present only: shade map, same layout, RGB with white for unchanged areas |
+| `ceiling_cut_a.png` | 1600×53, rows 348–400 of the first 10 panel tiles side by side (undamaged, no lamps) |
+| `ceiling_lamp_a.png` / `ceiling_lamp_b.png` | Housings (widths 88 / 104) |
+| `ceiling_lamp_a_emit.png` / `ceiling_lamp_b_emit.png` | Tube + halo |
+| `ceiling_lamp_a_off.png` / `ceiling_lamp_b_off.png` | Present only: broken lights |
+| `light_ceiling_cone_a.png` | Light cone (additive) |
 
-另写一个 `game/assets/environment/kit_v1/ceiling_tiles.json`：两层的格宽、格高、列数、张数，44 张损坏瓦片
-各自的 `left` / `right` / `hole`，以及 5.4 的权重、防重复格数和种子。
-`--preview DIR` 继续出 R1 对照图，用新天花板。
+Also write `game/assets/environment/kit_v1/ceiling_tiles.json` with cell width/height, column counts and tile counts for both layers, `left` / `right` / `hole` for each of the 44 damage tiles,
+and weights, repeat exclusion distances and seeds from 5.4.
+`--preview DIR` continues producing R1 comparison images with the new ceiling.
 
-## 6. 留给实现者
+## 6. Left to the implementer
 
-- 节点和函数的命名、拆成几个文件（越少越好，不新建“系统”）。
-- 生成器里每张瓦片的随机种子。
-- 灯壳像素细节，只要符合 5.6 和现在的面板画法。
+- Node/function names and how to split files (as few as possible, no new "system").
+- Per-tile random seeds in the generator.
+- Housing pixel details within 5.6 and the existing panel style.
 
-## 7. 验收
+## 7. Acceptance
 
-**单元检查**（新 `game/tests/ceiling_tiles_checks.gd`，照 `ceiling_floor_kit_checks.gd` 的风格）：
-- 资源存在、尺寸对，`ceiling_tiles.json` 与图集一致；present 有损坏图集和 `_off`，memory 没有。
-- 任意两张面板瓦片：左边第 0 列与右边第 159 列逐像素相同（两层都查）。
-- 损坏瓦片：有该位裂痕的边，裂痕像素出现在规定行 ±1；没有的边，最外 2 列里没有裂痕像素。
-- 序列：整个切片宽度内，损坏层每对相邻格边色相等；面板层相邻不同；6 格内无重复，坑洞 14 格内无重复；
-  两次构建结果相同。
-- 每个房间每层：天花板绘制节点刚好覆盖 `ceiling_spans`；记忆层没有损坏子节点、没有坏灯。
-- 灯：两层位置相同；在各自天花板段内；间距 ≥ 360；现实层坏灯占全切片 15%–45%。
-- 不再有 `ceiling_plenum_a*`、`ceiling_cut_a_emit` 的引用；底面、`memory_block`、R4 短段用的是新的干净
-  `ceiling_cut_a`。
+**Unit checks** (new `game/tests/ceiling_tiles_checks.gd`, following `ceiling_floor_kit_checks.gd` style):
+- Assets exist with correct sizes. `ceiling_tiles.json` agrees with atlases. Present has damage atlases and `_off`, Memory has neither.
+- Any pair of panel tiles: column 0 on the left edge and column 159 on the right edge match pixel-for-pixel (check both layers).
+- Damage tiles: at edges with a crack bit, crack pixels appear on the specified row ±1. Without the bit, no crack pixels in the outermost 2 columns.
+- Sequence across the slice: matching edge colors on every adjacent damage pair, different adjacent panel tiles, no repeats within 6 cells or holes within 14.
+  Two builds produce identical results.
+- Every room in each layer: ceiling draw nodes cover exactly `ceiling_spans`. Memory has no damage children and no broken lights.
+- Lights match positions across layers, remain inside their spans and have spacing ≥ 360. Broken Present lights comprise 15%–45% across the slice.
+- No remaining references to `ceiling_plenum_a*` or `ceiling_cut_a_emit`. The underside, `memory_block` and short R4 spans use the new clean
+  `ceiling_cut_a`.
 
-**已有检查要通过**（必要时只改钉死旧形状的断言，并说明改了哪些）：`ceiling_floor_kit_checks`、
-`r1_depth_checks`、`room_depth_all_checks`、`foundation_texture_checks`、`material_registration_checks`、
-`background_seam_checks`、`scene_revision_checks`、`vertical_slice_checks`、`layer_state_checks`、
-`room_transition_checks`、`room_return_visibility_checks`、`room_reset_checks`。
+**Existing checks must pass** (if necessary change only assertions tied to old shapes, and identify those changes): `ceiling_floor_kit_checks`,
+`r1_depth_checks`, `room_depth_all_checks`, `foundation_texture_checks`, `material_registration_checks`,
+`background_seam_checks`, `scene_revision_checks`, `vertical_slice_checks`, `layer_state_checks`,
+`room_transition_checks`, `room_return_visibility_checks`, `room_reset_checks`.
 
-**看图**（审阅者开窗口跑 `tests/capture_rooms_kit.gd`）：每个房间两层截图，对照小样
-`.scratch/kit-ref/wang/v2_compare_pre.png` / `compare_mem.png`；检查反目标里的四条。
+**Visual review** (reviewer runs `tests/capture_rooms_kit.gd` in a window): capture both layers of every room and compare with prototypes
+`.scratch/kit-ref/wang/v2_compare_pre.png` / `compare_mem.png`. Check all four failure cases.

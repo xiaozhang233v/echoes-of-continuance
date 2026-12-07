@@ -1,4 +1,4 @@
-<title>Elias 动作总表</title>
+<title>Elias motion board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Silkscreen&display=swap">
@@ -91,33 +91,33 @@ code{font-family:var(--f-mono);font-size:.85em}
 <div class="wrap">
   <header>
     <div class="eyebrow">Echoes of Continuance · Elias · v2</div>
-    <h1>Elias 动作总表</h1>
-    <p class="lede">Elias 的全部动作，每张画面都是真实的 88 像素帧，按游戏里的 60 Hz 节奏播放，带位移、跳跃弧线和特效。这一版整体比死亡细胞实测慢约 20%，二击加长了，特效重做了。</p>
+    <h1>Elias motion board</h1>
+    <p class="lede">All Elias actions use actual 88-pixel frames at the in-game 60 Hz, with displacement, jump arcs and effects. Overall timing is about 20% slower than measured in Dead Cells. The second strike is longer and the effects have been redrawn.</p>
     <ul class="facts">
-      <li><b>88 px</b><span>身高，游戏内 ×2</span></li>
+      <li><b>88 px</b><span>Height, displayed at ×2 in game</span></li>
       <li><b>60 Hz</b><span>1 tick = 16.7 ms</span></li>
-      <li><b>540 px/s</b><span>奔跑</span></li>
-      <li><b>32 色</b><span>全部动作共用一个调色板</span></li>
-      <li><b id="nDraw">—</b><span>张像素画</span></li>
+      <li><b>540 px/s</b><span>Run</span></li>
+      <li><b>32 colors</b><span>One shared palette for all actions</span></li>
+      <li><b id="nDraw">—</b><span>pixel drawings</span></li>
     </ul>
   </header>
 
-  <div class="bar-ctl" role="toolbar" aria-label="播放控制">
+  <div class="bar-ctl" role="toolbar" aria-label="Playback controls">
     <div class="in">
-      <button id="play" type="button" aria-pressed="true">暂停</button>
-      <button id="step" type="button">下一 tick</button>
-      <span class="ctl-label">速度</span>
+      <button id="play" type="button" aria-pressed="true">Pause</button>
+      <button id="step" type="button">Next tick</button>
+      <span class="ctl-label">Speed</span>
       <span class="seg-ctl" id="speed">
         <button type="button" data-s="1" aria-pressed="true">1×</button>
         <button type="button" data-s="0.5" aria-pressed="false">½×</button>
         <button type="button" data-s="0.25" aria-pressed="false">¼×</button>
       </span>
       <span class="legend">
-        <span><i style="background:var(--ph-prep)"></i>准备</span>
-        <span><i style="background:var(--ph-act)"></i>生效</span>
-        <span><i style="background:var(--ph-rec)"></i>收招</span>
-        <span><i style="background:var(--ph-move)"></i>移动</span>
-        <span><i style="background:var(--ph-hold)"></i>停住</span>
+        <span><i style="background:var(--ph-prep)"></i>Startup</span>
+        <span><i style="background:var(--ph-act)"></i>Active</span>
+        <span><i style="background:var(--ph-rec)"></i>Recovery</span>
+        <span><i style="background:var(--ph-move)"></i>Movement</span>
+        <span><i style="background:var(--ph-hold)"></i>Hold</span>
       </span>
     </div>
   </div>
@@ -125,8 +125,8 @@ code{font-family:var(--f-mono);font-size:.85em}
   <section id="moves">
     <div class="sec-head">
       <div class="eyebrow">All moves</div>
-      <h2>全部动作</h2>
-      <p>舞台按游戏里的实际像素绘制；奔跑、转身、滑铲时镜头跟随人物，地面刻度每 4 格是一个身高的四分之一。下方色条是这个动作的时间轴，红线是当前 tick。</p>
+      <h2>All actions</h2>
+      <p>The stage uses actual game pixels. The camera follows Elias during runs, turns and slides. Every four ground divisions mark one quarter of his height. The colored bar shows the action timeline, with a red line at the current tick.</p>
     </div>
     <div id="groups"></div>
   </section>
@@ -134,51 +134,51 @@ code{font-family:var(--f-mono);font-size:.85em}
   <section id="size">
     <div class="sec-head">
       <div class="eyebrow">Size audit</div>
-      <h2>大小审查</h2>
-      <p>每一行最左边是待机原图，后面是这一行的全部像素帧，同一个缩放倍数、同一条地面线。比例先用头部、靴子、肩甲、膝甲和轮廓面积三种方法自动测，再逐行和待机并排目测校正，直到头、肩甲、靴子的大小一致。蹲、跳、倒地这些姿势本身会变矮，但部件大小不变。</p>
+      <h2>Size review</h2>
+      <p>Each row shows the idle original at the left, followed by all pixel frames at the same scale and ground line. Three automatic checks use the head, boots, shoulder and knee armor, and silhouette area. Each row was then visually calibrated against idle until head, shoulder armor and boot sizes matched. Crouching, jumping and falling change pose height while preserving the size of individual parts.</p>
     </div>
-    <div style="overflow-x:auto;border:1px solid var(--rule);border-radius:8px"><img src="size_lineup.png" alt="全部动作和待机并排的大小对照" style="display:block;max-width:none;width:1600px;image-rendering:pixelated"></div>
+    <div style="overflow-x:auto;border:1px solid var(--rule);border-radius:8px"><img src="size_lineup.png" alt="All actions compared side by side with idle" style="display:block;max-width:none;width:1600px;image-rendering:pixelated"></div>
   </section>
 
   <section id="changes">
     <div class="sec-head">
       <div class="eyebrow">What changed</div>
-      <h2>这一版改了什么</h2>
+      <h2>Changes in this version</h2>
     </div>
     <ul class="list">
-      <li><b>拔刀第 1 帧补上了背上的武器</b>重新生成了拔刀斩，前两张能看到 C 形刀头挂在肩后，第 3 张才抽出。</li>
-      <li><b>二击加长</b>从 5 张变成 7 张：上步、后拉蓄势、转胯、命中、随挥、收刀、回架势，命中在第 13 tick。</li>
-      <li><b>整体放慢约 20%</b>拔刀斩命中从 t8 推到 t12，突刺蓄力 10 tick，奔跑循环 48 tick，滑铲 46 tick。</li>
-      <li><b>特效重做</b>刀光按上一张到命中帧的真实刀尖轨迹画，三张内逐渐碎开消散，命中时加火花；尘土、气锥、冲击环、光柱、光弹都加粗了。</li>
-      <li><b>比例统一</b>全部 22 行重新校准，见上面的大小审查图。</li>
-      <li><b>跑步手臂和腿同步</b>之前的原画在一个循环里手臂前后摆了两次（后 4 张只换了腿没换手），看起来摆得又快又乱。重画后哪条腿在前，对侧手臂就在前，一个循环只摆一次；有一张补帧画成了下蹲，也重画了。</li>
-      <li><b>全部动作中心统一</b>站在地上的动作锚在后脚，离地和移动中的动作锚在躯干，两类之间按待机的位置换算；每个动作的躯干轨迹再做一次平滑，单帧突跳都已消除，只保留前冲、收回这类连续移动。</li>
-      <li><b>死亡放慢</b>倒地过程约慢 40%，身体随倒地略向前移。</li>
-      <li><b>奔跑不再一跳一跳</b>每一帧改以躯干为锚点（之前按脚的重心对齐，身体每步前后冲约 30 像素）；补帧比原帧小约 4%，已统一；支撑帧脚贴地，腾空帧按抛物线离地，身体每步平滑起伏一次。</li>
-      <li><b>第一击重画</b>握法改为握住缠绕的握把末端，刀盘和刀头在拳头前方；命中时武器斜向上挥出、刀头领先，不再像举枪。</li>
-      <li><b>重落地不再变大</b>比例从 0.63 校正为 0.71，和下落、下蹲一致。</li>
-      <li><b>起跑不再变小</b>之前起跑行比例偏大约 18%、跑步行偏小约 5%，切换时人物像缩了一下。现在每一行都按待机校准。</li>
+      <li><b>Restored the weapon on the back in the first draw frame</b>Regenerated the draw slash. The C-shaped head remains behind the shoulder in the first two drawings and comes out on the third.</li>
+      <li><b>Longer second strike</b>Expanded from 5 to 7 drawings: step, draw back, rotate the hips, contact, follow-through, retract and return to guard. Contact is on tick 13.</li>
+      <li><b>Overall timing about 20% slower</b>Draw-slash contact moved from t8 to t12. The thrust charges for 10 ticks, the run loops in 48 ticks and the slide lasts 46 ticks.</li>
+      <li><b>Reworked effects</b>Blade trails follow the actual tip trajectory from the preceding drawing to the contact frame. They break up over three drawings and spark on impact. Dust, air cones, shock rings, light columns and bolts are thicker.</li>
+      <li><b>Consistent proportions</b>All 22 rows were recalibrated. See the size review above.</li>
+      <li><b>Synchronized running arms and legs</b>The original arms swung twice per cycle because only the legs changed in the final 4 drawings, making the arms look fast and erratic. In the redraw the opposite arm leads each forward leg and swings once per cycle. An in-between mistakenly drawn as a crouch was redrawn too.</li>
+      <li><b>Consistent action centers</b>Grounded actions anchor to the rear foot. Airborne and moving actions anchor to the torso, with idle providing the offset between the two. Smoothing the torso path for each action removes single-frame jumps and retains continuous lunges and recoveries.</li>
+      <li><b>Slower death</b>The fall is about 40% slower and the body moves slightly forward as it falls.</li>
+      <li><b>Smoother running</b>Frames now anchor to the torso. Previously the foot centroid caused about 30 pixels of fore-and-aft surge per step. In-betweens were about 4% smaller and now match. Support poses plant the feet and flight poses follow a parabolic arc, with one smooth rise and fall per step.</li>
+      <li><b>Redrawn first strike</b>The fist now grips the end of the wrapped handle, with the disc and cutter head ahead of it. At contact the weapon sweeps diagonally upward with the head leading, eliminating the rifle-like pose.</li>
+      <li><b>Consistent heavy landing size</b>Scale corrected from 0.63 to 0.71 to match falling and crouching.</li>
+      <li><b>Consistent run start size</b>The run start was about 18% oversized and the run about 5% undersized, causing a visible shrink at the transition. Every row is now calibrated against idle.</li>
     </ul>
   </section>
 
   <section id="godot">
     <div class="sec-head">
       <div class="eyebrow">Godot readiness</div>
-      <h2>能不能进 Godot 工程</h2>
+      <h2>Readiness for Godot integration</h2>
     </div>
-    <div class="verdict"><b>可以开始接入，但要分两步。</b>第一步只接角色帧和时间：动作的画和节奏已经齐了，可以导出成 EliasSprite 读的格式，在 Godot 里用回顾场景逐个检查。第二步再接特效和手感：特效现在是烘在预览图里的，进引擎要拆成独立的特效精灵。</div>
+    <div class="verdict"><b>Integration can begin in two steps.</b>First integrate character frames and timings. The drawings and timing are ready to export for EliasSprite and check individually in the Godot review scene. Then integrate effects and game feel. The preview has baked-in effects, which need separate effect sprites in the engine.</div>
     <div class="tbl" style="margin-top:16px">
       <table class="plain">
-        <thead><tr><th>项目</th><th>状态</th><th>说明</th></tr></thead>
+        <thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>全部动作的像素帧</td><td><span class="pill ok">已就绪</span></td><td>22 行动作、约 100 张不带特效的干净像素画，外加 24 张呼吸帧；一个调色板，脚底对齐地面。</td></tr>
-          <tr><td>节奏（每张停几 tick）</td><td><span class="pill ok">已就绪</span></td><td>就是这张表里的数字，导出时写进清单。</td></tr>
-          <tr><td>命中帧、无敌帧、取消窗口</td><td><span class="pill warn">要写进清单</span></td><td>数字已定，导出时转成事件（contact / iframes / cancel）。</td></tr>
-          <tr><td>位移（根运动）</td><td><span class="pill warn">要写进清单</span></td><td>奔跑、滑铲、前冲的速度曲线已定，要按 tick 写成 root_x。</td></tr>
-          <tr><td>像素导出管线</td><td><span class="pill bad">还没做</span></td><td><code>elias_sprites.py</code> 的像素档（tier: pixel、128×120 画布、×2、nearest）之前暂停了，需要补上。</td></tr>
-          <tr><td>特效</td><td><span class="pill warn">要拆开</span></td><td>现在烘在预览里；进引擎要做成独立的像素特效精灵，跟着事件播放。</td></tr>
-          <tr><td>Godot 显示</td><td><span class="pill ok">已就绪</span></td><td>EliasSprite 已支持 ×2 整数缩放和 nearest 过滤。</td></tr>
-          <tr><td>旧资源和检查</td><td><span class="pill warn">要清理</span></td><td>旧的走路帧、旧待机还在 <code>assets/characters/elias/</code>，集成检查也还按旧资源写的。</td></tr>
+          <tr><td>Pixel frames for all actions</td><td><span class="pill ok">Ready</span></td><td>22 action rows, about 100 clean pixel drawings without effects, plus 24 breathing frames. One palette, soles on the ground line.</td></tr>
+          <tr><td>Timing (ticks per drawing)</td><td><span class="pill ok">Ready</span></td><td>Use the numbers in this table and write them to the manifest on export.</td></tr>
+          <tr><td>Contact frames, invulnerability frames and cancel windows</td><td><span class="pill warn">Add to manifest</span></td><td>Values are settled. Export them as events (contact / iframes / cancel).</td></tr>
+          <tr><td>Displacement (root motion)</td><td><span class="pill warn">Add to manifest</span></td><td>Run, slide and lunge speed curves are settled. Write root_x per tick.</td></tr>
+          <tr><td>Pixel export pipeline</td><td><span class="pill bad">Pending</span></td><td><code>elias_sprites.py</code>  pixel tier (tier: pixel, 128×120 canvas, ×2, nearest) was paused and needs to be finished.</td></tr>
+          <tr><td>Effects</td><td><span class="pill warn">Separate layers needed</span></td><td>Currently baked into previews. In the engine, use independent pixel effects sprites driven by events.</td></tr>
+          <tr><td>Godot display</td><td><span class="pill ok">Ready</span></td><td>EliasSprite already supports ×2 integer scaling and nearest filtering.</td></tr>
+          <tr><td>Old assets and checks</td><td><span class="pill warn">Cleanup needed</span></td><td>Old walk frames and idle are still in <code>assets/characters/elias/</code>, and integration checks still assume the old assets.</td></tr>
         </tbody>
       </table>
     </div>
@@ -187,17 +187,17 @@ code{font-family:var(--f-mono);font-size:.85em}
   <section id="method">
     <div class="sec-head">
       <div class="eyebrow">Method</div>
-      <h2>怎么做的</h2>
+      <h2>Production method</h2>
     </div>
     <div class="method">
-      <p>全部用 sprite-gen 完成：<code>workflow</code> 检查出图通道（codex，ChatGPT 账号）；<code>prepare</code> 为每个动作写出逐行提示词和排版图；<code>gen</code> 逐行出图，附上 S 系列关键帧或概念图当动作参考（记录在 qa-notes）；<code>extract</code> 去品红底、切成单帧；待机呼吸用它的 Breathe 引擎在一张像素图上整像素起伏。</p>
-      <p>之后转成 88 像素（面积采样、一个调色板、青色锁定、1 像素外轮廓），按节奏表排帧并加特效。背景自动选色曾选到青色，会抠掉身上的青灯，已手动改为品红。</p>
+      <p>All work used sprite-gen:<code>workflow</code> Check the image-generation provider (codex, ChatGPT account).<code>prepare</code> Write row-specific prompts and layouts for each action.<code>gen</code> Generate each row with S-series keys or concept art as motion references, as recorded in qa-notes.<code>extract</code> Remove magenta and cut individual frames. For idle breathing, the Breathe engine moves a single pixel drawing in whole-pixel steps.</p>
+      <p>Convert to 88 pixels with area sampling, a single palette, locked cyan and a 1-pixel outline. Arrange frames to the timing sheet and add effects. Automatic background selection once picked cyan and keyed out body lights, so magenta was selected manually.</p>
     </div>
   </section>
 </div>
 
 <script>
-const ACTIONS = {"idle": {"name": "待机（收刀）", "durs": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12], "labels": ["hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 288, "loop": true, "note": "12 张 × 12 tick，sprite-gen Breathe 呼吸 2 次；武器背在身后。", "group": "待机"}, "armed_idle": {"name": "持武待机", "durs": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12], "labels": ["hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 288, "loop": true, "note": "同样的呼吸，key A 的握法；攻击后最多停 90 tick 再收刀。", "group": "待机"}, "run": {"name": "奔跑：起跑 → 循环 → 刹停", "durs": [4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 6, 6, 6, 6, 6], "labels": ["hold", "hold", "hold", "hold", "prep", "prep", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 227, "loop": false, "note": "起跑 12 tick → 循环 16 张 × 3 = 48 tick，540 px/s → 刹停 19 tick。v6：8 张原画按跑步骨架参考生成，8 张补帧每张附带该相位的骨架；手臂像钟摆一样连续摆、与腿反向，每帧都和骨架核对过；16 张大小差在 2% 以内，头部起伏 4 px。", "group": "移动"}, "run_loop": {"name": "奔跑循环（原地，16 张）", "durs": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move"], "ticks": 48, "loop": true, "note": "原地循环，16 张：着地 → 下压 → 交叉 → 蹬地 → 腾空，看手脚是否连贯。", "group": "移动"}, "turn": {"name": "转身", "durs": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move"], "ticks": 106, "loop": false, "note": "刹车 5 + 蹬转 5 tick，10 tick 内速度从 +540 变到 −540，然后镜像跑回去。", "group": "移动"}, "crouch": {"name": "下蹲", "durs": [4, 4, 4, 4, 3, 40, 3, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "hold", "rec", "hold", "hold", "hold", "hold"], "ticks": 78, "loop": false, "note": "进 3 / 出 3 tick，蹲住约 0.6 身高。", "group": "移动"}, "slide": {"name": "滑铲（闪避）", "durs": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 10, 8, 8, 7, 8, 4, 4, 4, 4, 4], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "act", "act", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold"], "ticks": 114, "loop": false, "note": "46 tick：入 5，低滑 18（无敌），减速 16，起身 15；约 2 身高，峰值 820 px/s，脚跟拖尘。", "group": "闪避与空中"}, "jump": {"name": "跳跃", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 8, 2, 2, 2, 2, 2, 2, 2, 2, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "hold", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "hold", "hold", "hold", "hold"], "ticks": 79, "loop": false, "note": "无预备：起跳 3，上升 18 到 0.9 身高，顶点停 8，下落，落地 6，起落都有尘土。", "group": "闪避与空中"}, "double_jump": {"name": "二段跳", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2, 2, 2, 6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "act", "move", "move", "move", "move", "hold", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "hold", "hold", "hold", "hold"], "ticks": 96, "loop": false, "note": "免费、每次腾空一次：直蹬 5（骨白气锥）+ 收腿 8，再升 0.6 身高。", "group": "闪避与空中"}, "heavy_land": {"name": "重落地", "durs": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 12, 8, 8, 4, 4, 4, 4, 4], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "act", "act", "hold", "rec", "rec", "hold", "hold", "hold", "hold", "hold"], "ticks": 78, "loop": false, "note": "下落 ≥ 3 身高触发：冲击 4（震屏、冲击环）+ 压住 12 + 起身 16。", "group": "闪避与空中"}, "combo": {"name": "三连击：拔刀斩 → 横斩 → 突刺 → 持武 → 收刀", "durs": [4, 4, 4, 4, 5, 4, 3, 5, 6, 5, 4, 6, 3, 6, 5, 6, 4, 10, 3, 6, 10, 7, 10, 10, 10, 10, 10, 10, 10, 4, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "prep", "prep", "act", "rec", "rec", "prep", "prep", "prep", "act", "rec", "rec", "rec", "prep", "prep", "act", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold", "rec", "rec", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 230, "loop": false, "note": "拔刀斩第 12 tick 命中 → 横斩（7 张）第 13 tick 命中 → 突刺第 13 tick 命中 → 持武待机 → 收刀 22 tick。", "group": "攻击（武器在手）"}, "air_slash": {"name": "空中斩", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 7, 6, 5, 2, 2, 2, 2, 2, 2, 2, 2, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "act", "rec", "rec", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "hold", "hold", "hold", "hold"], "ticks": 93, "loop": false, "note": "预备 4 + 挥砍 7（空中悬停）+ 收招 11，胸口高度的水平扫光。", "group": "攻击（武器在手）"}, "plunge": {"name": "下砸", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 8, 2, 2, 2, 2, 2, 10, 12, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "act", "act", "act", "act", "act", "hold", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 97, "loop": false, "note": "起势 8 → 1500 px/s 直落 → 冲击 4（光柱、冲击环、碎屑、震屏）+ 停 10 + 起身 12。", "group": "攻击（武器在手）"}, "push": {"name": "推（护腕）", "durs": [4, 4, 4, 4, 5, 4, 8, 8, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "act", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 65, "loop": false, "note": "预备 5 + 推 4 + 收招 16，骨白冲击波。", "group": "护腕（武器背着）"}, "pulse": {"name": "脉冲（护腕）", "durs": [4, 4, 4, 4, 4, 6, 3, 8, 8, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "prep", "act", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 69, "loop": false, "note": "抬臂 4 + 蓄能 6 + 发射 3 + 收招 16；青色光弹 1200 px/s，只在弹体和护腕上用青色。", "group": "护腕（武器背着）"}, "hurt": {"name": "受击", "durs": [4, 4, 4, 4, 2, 2, 8, 6, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "act", "act", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 58, "loop": false, "note": "闪白 2 + 后退 10 + 恢复 6，持武时同时收刀。", "group": "受击与其它"}, "death": {"name": "死亡", "durs": [4, 4, 4, 2, 9, 13, 15, 12, 16, 70], "labels": ["hold", "hold", "hold", "act", "act", "rec", "rec", "rec", "rec", "hold"], "ticks": 149, "loop": false, "note": "约 150 tick（放慢约 40%），向前倒地，不旋转。", "group": "受击与其它"}, "interact": {"name": "互动（终端）", "durs": [4, 4, 4, 4, 6, 20, 20, 20, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "hold", "hold", "hold", "rec", "hold", "hold", "hold", "hold"], "ticks": 104, "loop": false, "note": "靠近终端吸附，抬起护腕读取，2 张循环。", "group": "受击与其它"}};
+const ACTIONS = {"idle": {"name": "Idle (weapon stowed)", "durs": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12], "labels": ["hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 288, "loop": true, "note": "12 drawings × 12 ticks, two breaths with sprite-gen Breathe. The weapon stays on the back.", "group": "Idle"}, "armed_idle": {"name": "Armed idle", "durs": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12], "labels": ["hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 288, "loop": true, "note": "Same breathing with the key A grip. Hold for up to 90 ticks after attacking, then stow.", "group": "Idle"}, "run": {"name": "Run: start → loop → stop", "durs": [4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 6, 6, 6, 6, 6], "labels": ["hold", "hold", "hold", "hold", "prep", "prep", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 227, "loop": false, "note": "Start 12 ticks → loop 16 drawings × 3 = 48 ticks at 540 px/s → stop 19 ticks. In v6 the 8 originals used a running skeleton reference and each of the 8 in-betweens had its phase skeleton attached. Arms swing continuously like pendulums opposite the legs. Each frame was checked against its skeleton. All 16 drawings are within 2% in size, with 4 px of head bob.", "group": "Movement"}, "run_loop": {"name": "Run loop (in place, 16 drawings)", "durs": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move"], "ticks": 48, "loop": true, "note": "16 drawings in place: contact → compression → crossover → push-off → flight. Check continuity in the hands and feet.", "group": "Movement"}, "turn": {"name": "Turn", "durs": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move"], "ticks": 106, "loop": false, "note": "Brake 5 ticks + pivot 5 ticks. Velocity changes from +540 to −540 over 10 ticks, then the mirrored run plays in the opposite direction.", "group": "Movement"}, "crouch": {"name": "Crouch", "durs": [4, 4, 4, 4, 3, 40, 3, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "hold", "rec", "hold", "hold", "hold", "hold"], "ticks": 78, "loop": false, "note": "Enter in 3 ticks and exit in 3. Hold at about 0.6 body heights.", "group": "Movement"}, "slide": {"name": "Slide (dodge)", "durs": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 10, 8, 8, 7, 8, 4, 4, 4, 4, 4], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "act", "act", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold"], "ticks": 114, "loop": false, "note": "46 ticks: enter 5, low slide 18 (invulnerable), decelerate 16, stand 15. Covers about 2 body heights, peaks at 820 px/s and trails dust from the heel.", "group": "Dodge and airborne"}, "jump": {"name": "Jump", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 8, 2, 2, 2, 2, 2, 2, 2, 2, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "hold", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "hold", "hold", "hold", "hold"], "ticks": 79, "loop": false, "note": "No anticipation: take off for 3 ticks, rise for 18 to 0.9 body heights, hold the apex for 8, fall and land for 6. Dust at takeoff and landing.", "group": "Dodge and airborne"}, "double_jump": {"name": "Double jump", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2, 2, 2, 6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "act", "move", "move", "move", "move", "hold", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "hold", "hold", "hold", "hold"], "ticks": 96, "loop": false, "note": "Free once per airborne interval: kick straight down for 5 ticks (bone-white air cone), tuck for 8, then rise another 0.6 body heights.", "group": "Dodge and airborne"}, "heavy_land": {"name": "Heavy landing", "durs": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 12, 8, 8, 4, 4, 4, 4, 4], "labels": ["move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "move", "act", "act", "hold", "rec", "rec", "hold", "hold", "hold", "hold", "hold"], "ticks": 78, "loop": false, "note": "Triggered by a fall ≥ 3 body heights: impact 4 (screen shake and shock ring), compress 12, stand 16.", "group": "Dodge and airborne"}, "combo": {"name": "Three-hit combo: draw slash → horizontal slash → thrust → armed idle → stow", "durs": [4, 4, 4, 4, 5, 4, 3, 5, 6, 5, 4, 6, 3, 6, 5, 6, 4, 10, 3, 6, 10, 7, 10, 10, 10, 10, 10, 10, 10, 4, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "prep", "prep", "act", "rec", "rec", "prep", "prep", "prep", "act", "rec", "rec", "rec", "prep", "prep", "act", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold", "rec", "rec", "rec", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 230, "loop": false, "note": "Draw slash hits on tick 12 → horizontal slash (7 drawings) hits on tick 13 → thrust hits on tick 13 → armed idle → stow in 22 ticks.", "group": "Attacks (weapon drawn)"}, "air_slash": {"name": "Air slash", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 7, 6, 5, 2, 2, 2, 2, 2, 2, 2, 2, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "act", "rec", "rec", "move", "move", "move", "move", "move", "move", "move", "move", "rec", "hold", "hold", "hold", "hold"], "ticks": 93, "loop": false, "note": "Startup 4 + swing 7 (suspend in air) + recovery 11. Horizontal trail at chest height.", "group": "Attacks (weapon drawn)"}, "plunge": {"name": "Plunge", "durs": [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 8, 2, 2, 2, 2, 2, 10, 12, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "prep", "move", "move", "move", "move", "move", "move", "move", "move", "move", "prep", "act", "act", "act", "act", "act", "hold", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 97, "loop": false, "note": "Startup 8 → drop straight at 1500 px/s → impact 4 (light column, shock ring, debris, screen shake) + hold 10 + stand 12.", "group": "Attacks (weapon drawn)"}, "push": {"name": "Push (bracer)", "durs": [4, 4, 4, 4, 5, 4, 8, 8, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "act", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 65, "loop": false, "note": "Startup 5 + push 4 + recovery 16, with a bone-white shockwave.", "group": "Bracer (weapon on back)"}, "pulse": {"name": "Pulse (bracer)", "durs": [4, 4, 4, 4, 4, 6, 3, 8, 8, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "prep", "act", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 69, "loop": false, "note": "Raise arm 4 + charge 6 + fire 3 + recovery 16. Cyan bolt travels at 1200 px/s. Only the bolt and bracer use cyan.", "group": "Bracer (weapon on back)"}, "hurt": {"name": "Hurt", "durs": [4, 4, 4, 4, 2, 2, 8, 6, 4, 4, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "act", "act", "rec", "rec", "hold", "hold", "hold", "hold", "hold", "hold"], "ticks": 58, "loop": false, "note": "Flash white 2 + recoil 10 + recover 6. Stow simultaneously if armed.", "group": "Damage and other actions"}, "death": {"name": "Death", "durs": [4, 4, 4, 2, 9, 13, 15, 12, 16, 70], "labels": ["hold", "hold", "hold", "act", "act", "rec", "rec", "rec", "rec", "hold"], "ticks": 149, "loop": false, "note": "About 150 ticks (about 40% slower), falling forward without rotation.", "group": "Damage and other actions"}, "interact": {"name": "Interact (terminal)", "durs": [4, 4, 4, 4, 6, 20, 20, 20, 6, 4, 4, 4, 4], "labels": ["hold", "hold", "hold", "hold", "prep", "hold", "hold", "hold", "rec", "hold", "hold", "hold", "hold"], "ticks": 104, "loop": false, "note": "Snap to a nearby terminal, raise the bracer and read in a two-drawing loop.", "group": "Damage and other actions"}};
 const ORDER = ["idle", "armed_idle", "run", "run_loop", "turn", "crouch", "slide", "jump", "double_jump", "heavy_land", "combo", "air_slash", "plunge", "push", "pulse", "hurt", "death", "interact"];
 </script>
 <script>
@@ -218,7 +218,7 @@ for (const key of ORDER){
   drawCount += a.durs.length;
   const starts = []; let s = 0; for (const d of a.durs){ starts.push(s); s += d; }
   const card = document.createElement('article'); card.className = 'card'; card.id = 'mv-' + key;
-  const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH; cv.setAttribute('aria-label', a.name + ' 像素预演');
+  const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH; cv.setAttribute('aria-label', a.name + ' Pixel preview');
   const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   const pct = t => (t / a.ticks * 100) + '%';
   let segs = '', i = 0;
@@ -229,7 +229,7 @@ for (const key of ORDER){
     i = j + 1;
   }
   const body = document.createElement('div'); body.className = 'body';
-  body.innerHTML = `<div class="head"><h3>${a.name}</h3><span class="ro">tick <b>0</b> / ${a.ticks} · ${a.durs.length} 张</span></div>
+  body.innerHTML = `<div class="head"><h3>${a.name}</h3><span class="ro">tick <b>0</b> / ${a.ticks} · ${a.durs.length} drawings</span></div>
     <div class="track">${segs}<div class="ph"></div></div><p class="note">${a.note}</p>`;
   card.appendChild(cv); card.appendChild(body); grid.appendChild(card);
   const img = new Image(); img.src = 'sheets/' + key + '.png';
@@ -247,7 +247,7 @@ function draw(c, force){
   if (c.img.complete && c.img.naturalWidth) c.ctx.drawImage(c.img, f * SW, 0, SW, SH, 0, 0, SW, SH);
 }
 const playBtn = document.getElementById('play');
-function syncPlay(){ playBtn.textContent = playing ? '暂停' : '播放'; playBtn.setAttribute('aria-pressed', String(playing)); }
+function syncPlay(){ playBtn.textContent = playing ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', String(playing)); }
 syncPlay();
 playBtn.addEventListener('click', () => { playing = !playing; syncPlay(); });
 document.getElementById('step').addEventListener('click', () => { playing = false; syncPlay(); tick++; cards.forEach(c => draw(c, true)); });

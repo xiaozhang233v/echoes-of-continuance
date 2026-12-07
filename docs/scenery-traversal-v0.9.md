@@ -1,39 +1,39 @@
-# v0.9 场景改造核对
+# v0.9 Scene revision review
 
-## 场景建设
+## Scene construction
 
-保留双层背景与人物前景的三层结构，医疗区、实验区、内廊及液压井仍是封闭室内。外部城市只从出口观察窗出现。两时间层的房间、设备、地块与结构锚点保持对应。
+The three depth planes preserve two background layers and the character foreground. The medical area, lab, interior corridor and hydraulic shaft remain enclosed rooms. The exterior city appears only through the exit observation window. Room, equipment, site and structural anchors correspond in both layers.
 
-现实层四处实际碰撞斜坡：坍塌墙前碎石堆、运输载台坠落后的斜面、西侧检修坡道底部残段、东侧阶梯坍塌遗迹。记忆层改造两处：转运入口短坡、西侧连续检修坡。东侧保留阶梯，为同一场景保留不同的行走节奏。
+Present has four slopes with actual collision: rubble in front of the collapsed wall, the fallen carrier's face, the surviving foot of the west service ramp, and remnants of the collapsed east stairs. Memory has two revisions: a short slope at the transfer entrance and a continuous west service ramp. East retains its stairs to vary the walking rhythm within the same scene.
 
-TR-02 在记忆层沿固定轨道往返，停靠两端并带动角色。现实层同一位置保留断轨和落地载台，落地载台的轮廓与坡面碰撞匹配。记忆层下方地板完整，运输平台属于可选通路。平台不是用于穿越时间的物件，操作不会改写另一时代。
+In Memory TR-02 shuttles along a fixed track, stops at both ends and carries the player. Present places the broken rail and fallen carrier in the same location. The fallen carrier outline matches its slope collision. The floor below is intact in Memory, making the shuttle an optional route. The platform does not transport anyone through time. Operating it cannot rewrite the other era.
 
-前景加入有顶面、侧面、断面、投影和接地关系的钢筋混凝土、扭曲风管、掉落机壳、线缆和栏杆。记忆层相应位置使用完整设备外壳与防护构件。残骸不会跨过断口生成视觉假桥；低物件保持可见，高遮挡柱仍为人物与交互让出视线。
+Foreground reinforced concrete, twisted ducts, fallen housings, cables and railings have top faces, side faces, breaks, shadows and contact with the ground. In Memory their counterparts are intact equipment casings and protective structures. Debris never bridges a gap visually. Low objects remain visible, while tall occluders clear sight lines to the character and interactions.
 
-背景补充设备凹室中的透视地板和内墙、显示屏、紧固件、支脚、线槽与通风口。记忆层风扇和屏幕持续运转；现实层维护设备随供电恢复，原型区维持隔离；滴漏限制在损坏管道附近。
+The background adds perspective floors and inner walls to equipment recesses, plus screens, fasteners, feet, cable trays and vents. Memory fans and screens run continuously. Present maintenance equipment returns with power, while the prototype area stays isolated. Drips appear only near damaged pipes.
 
-## 自查与再次修复
+## Inspection and subsequent fixes
 
-| 发现的问题 | 修复与核对 |
+| Finding | Fix and verification |
 |---|---|
-| 原先台阶需要跳跃，绘制残骸没有真实坡面 | 使用凸多边形斜坡，绘制复用碰撞顶点；实际上下坡、停步和下坡贴地验证 |
-| 新残骸可能绕过剧情障碍 | 现实坡高限制为54、24、30、32px；检查坍塌墙、W1、E2和原有液压锁定路线 |
-| 新低处前景沿用大面积透明后不明显 | 分离高遮挡柱与低残骸的透明度；物件落点仍检测当前层实际楼板 |
-| 医疗标牌被新增墙皮覆盖 | 调整装饰与标牌绘制顺序，重新查看最终截图 |
-| 高处残骸挡住东侧路线文字 | 高层残骸下移到更近的楼板正面，保留残骸轮廓与文字可读性 |
-| 顶部和底部细节干扰 HUD | 加深两条信息衬底 |
-| 现实原型区风扇随维护供电错误启动 | 供电边界按原场景隔离规则修正 |
-| 站在载台上恢复检查点残留平台位移 | 仅恢复后的第一物理帧清除旧平台跟随缓存，正常跳离与切层惯性保留 |
-| 特定物理帧恢复时引擎重复注册移动体回调 | 仅在物理帧内恢复时重挂有效移动体到原物理空间，清待处理回调；保留RID、位置、速度和已排队目标 |
+| Old steps required jumps, while drawn debris had no physical slope | Used convex polygon slopes and drew from collision vertices. Verified actual travel uphill and downhill, stopping and ground contact on descent |
+| New debris might bypass story obstacles | Limited Present slope heights to 54, 24, 30 and 32 px. Checked the collapsed wall, W1, E2 and the existing hydraulic lock route |
+| Applying the old broad transparency to low foreground debris made it hard to see | Separated opacity for tall occluders and low debris. Landing points still check actual floor in the current layer |
+| New wall surface covered the medical sign | Adjusted draw order for decoration and signs and rechecked final screenshots |
+| High debris covered east route text | Moved it down to the nearer slab face, retaining its silhouette and text legibility |
+| Top and bottom details interfered with the HUD | Darkened both information backings |
+| The prototype-area fan in Present incorrectly started with maintenance power | Corrected the power boundary using the scene's original isolation rules |
+| Restoring a checkpoint while on the carrier retained platform displacement | Clear cached platform follow only on the first physics frame after recovery. Normal jump-off and switching inertia remain |
+| Restoration on certain physics frames registered moving-body callbacks twice | Only when restoring within a physics frame, reattach valid moving bodies to their original physics space and clear pending callbacks. Retain RID, position, velocity and queued target |
 
-暂停修复参照 Godot 原生回调与空间清理顺序，并用恢复首帧的角色/载台相对位置验证；没有通过延长测试等待来隐藏报错。源码参考：[GodotBody2D](https://raw.githubusercontent.com/godotengine/godot/4.7-stable/modules/godot_physics_2d/godot_body_2d.cpp)、[CharacterBody2D](https://raw.githubusercontent.com/godotengine/godot/4.7-stable/scene/2d/physics/character_body_2d.cpp)。
+The pause fix follows Godot's native callback and space cleanup order. It checks the relative character/carrier positions on the first resumed frame without extending the test wait to hide errors. Sources: [GodotBody2D](https://raw.githubusercontent.com/godotengine/godot/4.7-stable/modules/godot_physics_2d/godot_body_2d.cpp), [CharacterBody2D](https://raw.githubusercontent.com/godotengine/godot/4.7-stable/scene/2d/physics/character_body_2d.cpp).
 
-## 验证范围
+## Verification scope
 
-- 49项新增地形与运输平台检查：连续坡道、真实起跳登台、停靠、反向载人、跳离、暂停、首帧恢复、检查点与切层碰撞。
-- 原有动作、战斗、防御、液压谜题、双层映射、前景支撑和室内遮挡回归。
-- 源代码完整真实按键路线包含登台乘坐、Esc暂停/恢复、两层坡道、液压分配及承重销操作。
-- 24张双层与运行状态截图，以及另留三张分层检查截图。
-- 独立只读审查与修正后的再检查。最终断言总数及导出程序通关记录见 VERIFICATION.txt。
+- 49 new terrain and shuttle checks: continuous slopes, boarding with an actual jump, docking, carrying in reverse, jumping off, pausing, first-frame recovery, checkpoint restoration and layer-switch collision.
+- Existing regressions for movement, combat, defense, hydraulic puzzles, layer mapping, foreground support and interior occlusion.
+- The complete real-key-input source playthrough includes boarding and riding, Esc pause/resume, slopes in both layers, hydraulic routing and operation of the load-bearing pin.
+- 24 screenshots of both layers and operating states, plus three separate depth-layer inspection images.
+- Independent read-only review and a recheck after correction. See VERIFICATION.txt for the final assertion count and exported-build playthrough.
 
-这是当前开场路线的场景细化；原设计中的完整章节、后续调查区及最终遭遇没有计入本次完成范围。
+This work refines the existing opening route. The full chapter, later investigation areas and final encounter in the original design are outside this completed pass.

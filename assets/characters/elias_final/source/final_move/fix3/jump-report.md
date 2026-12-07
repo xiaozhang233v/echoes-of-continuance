@@ -1,12 +1,12 @@
-## 跳跃腿部与 j5
+## Jump legs and j5
 
-- 新 j5 取 `v4/raw/fall_fix_body_c1.png` 第 1 个连通姿势（原为第 2 个）；双膝收拢，无伸直后腿。
-- 复用 `compose_move.py` 的连通域裁图、头部等比标定、`area_sharp` 像素采样和 `tone_correct.correct` 完整流程；色调、头发、围巾、深衣上限算法未改。
-- 新 j5 人物等比因子 1.12330732，头部大小误差 +0.610%；画布 200×175、pivot (100,158)、脚底第157行。
-- 背武器仍用原 `back_tool_pixel.png` 的像素，左上角 [90, 72]，角度0、比例1、位于人物背后；可见 85/149 像素，重叠 64，下半段重叠 54，各项原附着断言通过。
-- 新数据保存在本预览的 `fix3/back_track.json`；旧 `back_track.json` 继续对应未改动的 `pixel/`，避免旧预览元数据失配。
-- 按原胯部参考坐标公式重新计算，j5 的 pose_origin 上移量 9.072857 → 20.547013 px。仍以旧 j2 的胯部坐标作数值基准，j2 本身从未播放；落地前24px按原算法衰减至0。
-- 单跳时序：j1×3 → j3×2 → j3×6循环2次 → j4×9 → j5×6循环3次 → j6×5。二段跳在 air tick20 打断第一段 j4，接 d1×6 → d3×6 → j4×6 → j5×6循环3次 → j6×5；头尾各 idle×12。
-- 所有片段的 tick 和 loop 标记均保存在 `jump-check.json/clip_timings`；所有 j2/d2 播放引用均移除，其他15张旧像素文件逐文件哈希不变。
-- 保留现有41tick/114px单跳解析抛物线、56tick二段总飞行与恒定重力；GIF仅展示离线轨迹，未更改游戏物理。1倍与4倍GIF均解码逐像素比对，累计时长严格4倍。
-- 已查看新j5和全部使用姿势/衔接检查图：收腿下落符合指定姿势，背武器只有一条连通可见片段；保持原姿势的 j3、j4、d1、d3 仍有固有膝盖开合，未重画身体。
+- New j5 takes connected pose 1 from `v4/raw/fall_fix_body_c1.png` (previously pose 2). Both knees are tucked, without a straight trailing leg.
+- Reused the entire `compose_move.py` pipeline: connected-component crops, proportional head calibration, `area_sharp` pixel sampling and `tone_correct.correct`. Tone, hair, scarf and dark clothing cap algorithms are unchanged.
+- New j5 character scale factor 1.12330732, head size error +0.610%, canvas 200×175, pivot (100,158), sole on row 157.
+- The back-mounted weapon retains pixels from `back_tool_pixel.png`, top left [90, 72], angle 0, scale 1, behind the body. 85/149 pixels visible, 64 overlapping, 54 overlapping in the lower half. All original attachment assertions passed.
+- New data is in this preview's `fix3/back_track.json`. Old `back_track.json` still describes unchanged `pixel/` to keep previous preview metadata consistent.
+- Recalculation using the original hip reference formula changes j5 pose_origin upward offset from 9.072857 → 20.547013 px. Old j2 hip coordinates remain the numeric baseline. j2 itself never plays. Over the last 24px before landing the original algorithm tapers the offset to 0.
+- Single jump: j1×3 → j3×2 → j3×6 looped twice → j4×9 → j5×6 looped 3 times → j6×5. Double jump interrupts first-stage j4 at air tick 20, then d1×6 → d3×6 → j4×6 → j5×6 looped 3 times → j6×5. Both ends have idle×12.
+- All clip ticks and loop flags are in `jump-check.json/clip_timings`. Removed all j2/d2 playback references. Individual hashes for the other 15 old pixel files are unchanged.
+- Retained the existing 41-tick/114px analytical single-jump parabola, 56-tick total double-jump flight and constant gravity. GIFs show offline trajectories only. Game physics is unchanged. Both normal-speed and 4× GIFs were decoded and checked pixel by pixel, with exactly 4× cumulative duration.
+- Reviewed new j5 and all used poses/transition sheets. The tucked fall matches the requested pose, with a single connected visible section of the back weapon. Existing j3, j4, d1 and d3 retain their inherent knee opening/closing. The body was not redrawn.

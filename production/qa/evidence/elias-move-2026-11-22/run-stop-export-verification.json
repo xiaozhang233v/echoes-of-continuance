@@ -88,7 +88,7 @@
   "run_stop_sheet_sha256": "3ecf586c99bda40bdf240aaf88dd107540909c33728b01c4e2b4fbee7349efb1",
   "exported_hashes": {
     "manifest.json": "f84f9297335bc06e005ccf4c3f7656a63ef4c8ad993a3bd87cfff1d9ca386dbc",
-    "readme_zh_cn.md": "cc7e867bc5faf3e94bb2190ca6c8e35616161625a21e491e93576a18db2bb2d8",
+    "readme.md": "cc7e867bc5faf3e94bb2190ca6c8e35616161625a21e491e93576a18db2bb2d8",
     "sprites/char_elias_air_slash.png": "963210daf77873628c4a383aa47945dea6358286301fd68c307ab0e60eff558f",
     "sprites/char_elias_air_slash.png.import": "efffad97ec3b74a4ea42ef1dec41951a9a69e64cc80eba6776891b67c4722d42",
     "sprites/char_elias_attack_1.png": "e422972e39cb2936e8e1447be95af2d9e532ef63fa4ea820ff2bde6c3d881311",

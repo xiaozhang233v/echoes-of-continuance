@@ -1,16 +1,16 @@
-已使用本地图片查看实际打开单跳全部 6 页逐 tick 拼图（001–012、013–024、025–036、037–048、049–060、061–069），覆盖 tick 1–69。另逐张打开原始 F1/F2 裁图、两张像素坐标网格、修正前材质图，以及最终 fall-sheet.png、material-overlay.png 和 12 格 jump_fall.png。材质多边形另经独立代理对照原图审阅。
+Opened all 6 single-jump per-tick sheets locally (001–012, 013–024, 025–036, 037–048, 049–060, 061–069), covering ticks 1–69. Also opened each original F1/F2 crop, both pixel-coordinate grids, the pre-correction material image and final fall-sheet.png, material-overlay.png and 12-cell jump_fall.png. An independent reviewer compared the material polygons with the originals.
 
-- **材质**：上衣与裤子已恢复深灰色，胸前弧形挎带、腰带和绑腿仍为棕色；F1/F2 不再呈现 fix14 的整件棕色工作服。两帧之间色调接近，与 L3/j6 并排的深衣关系更接近。裸露手臂、浅色围巾、护肩和膝甲仍明显偏亮，靴子亮块也仍突出；这不是整幅图完全一致的承诺。
-- **掩膜边界**：初轮检查发现近侧膝甲下的斜绑带被部分划入裤子；按两张原图逐帧补回窄皮革多边形。最终蓝色衣料与橙色皮带/绑腿区域能区分。沿用分类仍把少量浅色护甲、靴子高光标为皮肤或未分类，报告保留该局限，没有为满足比例扩涂护甲或皮肤。
-- **轮廓与武器**：F1/F2 的手臂、双腿和两侧拳头均可见，远侧暗拳细节仍弱。背武器仍在头后/围巾附近，没有看到重复武器、漂浮部件或新增边缘碎块。单跳各 tick 未见人物缺帧、身体被画布切断或底边裁切。
-- **单跳 37→38，L3→F1**：由抱膝转为身体伸展、双臂下放，轮廓与围巾角度切换仍明显。本轮没有改变姿势。
-- **单跳 38–44，F1→F2**：六个 F1 tick 逐步下移，随后切换 F2；位置变化已分散到七个间隔。F1→F2 的近侧前臂和手部姿态仍有离散切换；静态拼图只能核对位移与换姿，不能证明实时观感或操作手感。
-- **单跳 52→53，F2→j6**：最后 F2 的脚仍离地，下一 tick 换为贴地蹲姿，身体收拢和脚底下移同时发生，落地仍显硬。脚底下跳量保持 21 art px；55→56 的 j6→jl、57→58 的 jl→idle 也仍可辨换姿。
+- **Materials:** jacket and trousers are dark gray again. The curved chest strap, belt and leg wraps remain brown. F1/F2 no longer look like the all-brown workwear in fix14. Their tones match each other more closely, and the dark clothing reads more consistently beside L3/j6. Exposed arms, pale scarf, shoulder and knee armor remain visibly bright, and boot highlights still stand out. The whole image is not an exact match.
+- **Mask boundaries:** initial checks found that part of the diagonal strap below the near knee armor fell into the trousers. Restored narrow leather polygons per frame from both originals. Final blue cloth and orange belt/wrap regions read separately. The original classes still label some light armor and boot highlights as skin or unclassified. Armor and skin masks were not extended to force the ratio.
+- **Silhouette and weapon:** both arms, legs and fists are visible on F1/F2; the dark far fist still lacks detail. The back weapon stays by the rear head/scarf. No duplicate weapon, floating parts, new edge fragments, missing character frames or canvas/bottom clipping appeared in the single jump.
+- **Single jump 37→38, L3→F1:** the tucked pose extends with lowered arms. The silhouette and scarf angle still change visibly. This pass did not change the poses.
+- **Single jump 38–44, F1→F2:** six F1 ticks descend gradually before F2, spreading displacement across seven intervals. The near forearm and hand still switch discretely. Static sheets verify displacement and pose changes only; real-time appearance and control feel remain untested.
+- **Single jump 52→53, F2→j6:** final F2 still has airborne feet before the next grounded crouch. The body contracts while the soles drop, so landing still looks abrupt. Sole drop remains 21 art px. j6→jl on 55→56 and jl→idle on 57→58 are also discernible pose changes.
 
-独立代理另实际打开二段跳全部 8 页逐 tick 拼图（001–012、013–024、025–036、037–048、049–060、061–072、073–084、085–091），覆盖 tick 1–91，并查看最终 fall-sheet.png、material-overlay.png。
+An independent reviewer opened all 8 double-jump per-tick sheets (001–012, 013–024, 025–036, 037–048, 049–060, 061–072, 073–084, 085–091), covering ticks 1–91, plus final fall-sheet.png and material-overlay.png.
 
-- **二段跳下落**：F1（55–60）连续下移至 F2（61），静态序列中未见单帧反向上弹；F2（61–74）继续向地面移动。未见人物缺帧、肢体脱离或画布裁切。
-- **二段跳仍不理想之处**：R8（49–51）→D5（52–54）→F1（55–60）仍有团身、展开、双腿下伸的明显换姿；F2（74）→j6（75，ID 以 timing.json 为准）落地收拢仍较大，脚底下跳量保持 15 art px。没有修改这些姿势和时序。
-- **质感差异**：F1/F2 的大腿暗色块比 L3 更平整、纹理更少；虽然亮度与材质数量比例达标，局部画法仍不完全一致。围巾/靴部还有原分类留下的粉色 skin 小块，L4 也存在；不能声称每个掩膜像素都具有正确部件语义。
+- **Double-jump descent:** F1 (55–60) lowers continuously into F2 (61), without a single-frame bounce in the static sequence. F2 (61–74) continues groundward. No missing character, detached limbs or clipping was observed.
+- **Remaining double-jump issues:** R8 (49–51) → D5 (52–54) → F1 (55–60) still visibly switches from tucked to extended to legs down. F2 (74) → j6 (75, IDs per timing.json) still contracts sharply at landing. Sole drop remains 15 art px. Poses and timings were unchanged.
+- **Texture differences:** dark thigh shapes on F1/F2 are flatter and less textured than L3. Brightness and material ratios pass, but local rendering still differs. Small pink skin patches on scarf/boots remain from the original classifier and also exist on L4. Individual mask pixels do not all correspond to the correct anatomical part.
 
-四个 GIF 另外逐帧解码，核对正常版与 slow4 图像相同、时长四倍，以及 GIF 实际渲染位置与 timing.json 一致。以上是离线静态逐 tick 审阅与数据验证，没有播放实时动画、启动游戏或确认手感。
+All four GIFs were independently decoded frame by frame: normal and slow4 pixels matched, duration scaled by four and rendered positions matched timing.json. This was an offline static per-tick and data review without real-time playback, game execution or confirmation of feel.

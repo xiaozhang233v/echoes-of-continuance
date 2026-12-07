@@ -1,57 +1,57 @@
-# fix18 下落与跑步预览 — 2026-11-15
+# fix18 fall and run preview — 2026-11-15
 
-本轮仅离线预览，不修改 game，不确认游戏手感。
+Offline preview only. No game changes or confirmation of game feel.
 
-## 下落
+## Falling
 
-取消 F1/F2，jump_fall / jump_fall_long 和二段跳 R1–R8、D5 之后均使用 fix17 的 ja1。ja1 PNG 字节不变。jump_fall 保留14 tick，jump_fall_long保留6 tick，均 hold_last、不循环。
-- pose_origin 原始 lift=25.751525943，末姿势 cap=12 px，landing_cap_applied=true。
-- L3 的注册胯点为90.4032323794；直接使用cap后ja1胯点为104.1547583223，变化13.7515 px，超过1.5，触发六tick烘焙斜坡。
-- 按 fix15 七间隔方法，前六 tick lift 为 23.787022, 21.822519, 19.858015, 17.893511, 15.929007, 13.964504，随后保持12。斜坡每tick胯点变化 1.964504 px；它减小突变，但并未降到1.5 px以内。取整后的烘焙像素步长为2 px。
+Remove F1/F2. jump_fall / jump_fall_long and the double jump after R1–R8 and D5 all use fix17 ja1 with unchanged PNG bytes. jump_fall retains 14 ticks, jump_fall_long 6. Both use hold_last without looping.
+- pose_origin raw lift=25.751525943, final pose cap=12 px, landing_cap_applied=true.
+- L3 registered hip is 90.4032323794. Applying the cap directly puts the ja1 hip at 104.1547583223, a 13.7515 px change exceeding 1.5 and triggering a six-tick baked ramp.
+- Under the fix15 seven-interval method, the first six tick lifts are 23.787022, 21.822519, 19.858015, 17.893511, 15.929007, 13.964504, then hold 12. The hip changes 1.964504 px per ramp tick, reducing the jump but still exceeding 1.5 px. Rounded baked pixel steps are 2 px.
 
-| 落地脚底下跳（美术 px） | fix17 | fix18 |
+| Landing sole drop (art px) | fix17 | fix18 |
 |---|---:|---:|
-| 单跳 | 23 | 23 |
-| 二段跳 | 13 | 13 |
+| Single jump | 23 | 23 |
+| Double jump | 13 | 13 |
 
-下跳口径：最后空中帧到第一个落地帧的最低不透明像素，包含物理高度、pivot和lift取整。ja1/F2原脚底均y157，末lift均12，因此下跳没有进一步减小。
-单跳直接继承fix17时间线和物理；fix17没有二段跳时间线，因此二段跳复用fix16的60Hz Euler与当前物理参数，首次顶点后下一tick输入二跳，R1–R8共18tick，再D5至vy>=100。FIX17比较列使用fix17的下落序列，两列同轨迹。未使用旧fix15物理冒充当前游戏。
+Measure the lowest opaque pixel from the last airborne frame to the first grounded frame, including physical height, pivot and lift rounding. Original ja1/F2 soles both sit at y157 with final lift 12, so the drop does not decrease further.
+Single jump uses the fix17 timeline and physics. Since fix17 has no double-jump timeline, use fix16 60Hz Euler with current physics, entering double jump on the tick after the first apex. R1–R8 take 18 ticks, then D5 until vy>=100. The FIX17 column uses the fix17 fall sequence on the same trajectory as NEW, without substituting old fix15 physics for the current game.
 
-## 跑步
+## Run
 
-源图为 final_run/derived/run48/frame-0.png 至 frame-47.png（1000×800）。原采样为 pix_rows.down / pixel，色板 final_air/pal_v6.png；通过 detail_compare._area 复用。此run管线没有tone_correct步骤，未额外改色。48帧原源图重采样均与当前游戏RGBA逐像素一致。
-- 源像素密度 3.897751937984；使用原帧采样→游戏画布偏移，未重算anchor/lift。
-- 头顶y为alpha首行；x为首行起16行全部不透明像素质心，精确复现任务给出的原始范围。
-- 平滑幅度口径：原y拟合常数项和1/2次周期Fourier项；取平滑曲线半峰峰幅度的一半，再上限1.5。
-- 目标 y(t)=26.854167+1.138754 cos(4πt/48)，x=120.441583；footstep 0/24正好对应下沉极值。
-- y调用 final_combo/head_path.py 的warp_body；x复用compose_combo.affine，对同一腿段作水平剪切，上身整数平移。源髋线510、固定线565，下垂手臂使用原upper_body_polygons机制保护；565及以下源RGBA完全相同。没有在成品上挪像素，没有新增采样或变形算法。
-- 验收：y最大目标误差 0.440565 ≤0.5 px；x范围 0.664256 ≤1 px；相邻y 1.000000、x 0.657710 ≤1 px（含循环边界）。
-- 原脚底和下部固定区域在源分辨率、最终228×135画布均逐像素相同。
+Sources: final_run/derived/run48/frame-0.png through frame-47.png (1000×800). Use original pix_rows.down / pixel sampling and final_air/pal_v6.png via detail_compare._area. This run pipeline has no tone_correct step and received no additional color changes. Resampling all 48 original frames matches current game RGBA pixel for pixel.
+- Source pixel density 3.897751937984. Use original sampled-frame to game-canvas offsets without recalculating anchor/lift.
+- Crown y is the first alpha row. x is the centroid of all opaque pixels in the first 16 rows starting there, exactly reproducing the specified original range.
+- Smoothing amplitude: fit original y with a constant and first/second periodic Fourier components. Take half of the smoothed half peak-to-peak amplitude, capped at 1.5.
+- Target y(t)=26.854167+1.138754 cos(4πt/48), x=120.441583. Footsteps 0/24 coincide with maximum downward displacement.
+- For y use warp_body in final_combo/head_path.py. For x reuse compose_combo.affine to shear the same leg segment horizontally while shifting the upper body by integer pixels. Source hip line 510, fixed line 565. Protect hanging arms through the existing upper_body_polygons mechanism. Source RGBA is identical at and below 565. No shifting finished pixels or new sampling/deformation algorithm.
+- Acceptance: maximum y target error 0.440565 ≤0.5 px; x range 0.664256 ≤1 px; adjacent y 1.000000 and x 0.657710 ≤1 px including the loop seam.
+- Original soles and fixed lower regions match pixel for pixel at source resolution and on the final 228×135 canvas.
 
-## 文件与验证
+## Files and validation
 
-- jump_compare / dj_compare / run_compare：NOW当前游戏条图与NEW；各有常速及_slow4。run原地跑96tick（两循环），固定横线位于平均头顶。NOW单跳直接使用fix17保存的当前游戏时间线；二跳两列应用同一当前物理输入场景。
-- GIF每2tick取一帧，30/40ms交替，末帧额外500ms；slow4全部时长乘4。按任务指定节奏制作，未把35ms平均时长称为精确60Hz回放。GIF逐帧重解码验证RGB哈希和时长。
-- frames/包含fix17全部10帧原PNG、48帧NEW跑步及ja1烘焙变体；source/保存48帧修正源图；review/包含全部tick。run-head-path.png、run-head.json保留曲线与逐帧量测。
-- game/ 2837 文件、game+source既有 7440 文件清单及SHA256不变。fix17全部10帧字节不变，除下落外的所有clip时序不变，run仍48帧每帧1tick、事件0/24。分支及HEAD不变。
-- 本轮未修改fix17已有亮度结果；fix17六帧亮度±4验收失败仍是原有状态，不列为本轮已修复。
+- jump_compare / dj_compare / run_compare pair NOW current game strips and NEW at normal speed and _slow4. Run stays in place for 96 ticks (two loops), with a fixed line at mean crown height. NOW single jump uses the saved fix17 current-game timeline; double-jump columns share one current-physics input scenario.
+- Sample GIFs every 2 ticks with alternating 30/40ms durations and an extra 500ms on the final frame. slow4 multiplies all durations by 4. The specified 35ms average is not exact 60Hz playback. Decode every GIF frame to validate RGB hashes and timing.
+- frames/ contains all 10 original fix17 PNGs, 48 NEW run frames and baked ja1 variants. source/ holds 48 corrected originals and review/ covers all ticks. run-head-path.png and run-head.json retain curves and per-frame measurements.
+- Inventories and SHA256 match for 2837 game/ files and 7440 existing game+source files. All 10 fix17 frames retain their bytes. Outside falling, clip timing is unchanged. Run remains 48 frames at 1 tick each with events 0/24. Branch and HEAD are unchanged.
+- This pass leaves fix17 brightness as recorded. The six frames outside ±4 remain unresolved.
 
-复验命令（仓库根目录）：
+Recheck from repository root:
 
 ```powershell
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix18/build_fix18.py --check
 ```
 
-## 逐帧目检
+## Frame inspection
 
-已通过本地 `view_image` 打开最终版本的全部37页离线画面，逐格检查，未使用浏览器或 computer-use。
+Opened and inspected every cell on all 37 final offline pages with local `view_image`. No browser or computer-use.
 
-- 跑步：主代理查看 `run-001、009、017、025、033、041、049、057、065、073、081、089.png`，覆盖96 tick、两循环。头顶围绕固定红线规则起伏；28→29的原突沉已消除。双腿、手套、肩/腰连接及背武器连续；最终17/19帧原统一保护框造成的裤腿暗缝已消除。脚部保持原接地点，数值验证另作逐像素比较。原图部分插值帧仍带有原有柔化细节，没有在本轮重新绘制。
-- 单跳：只读审查代理查看 `jump-001、009、017、025、033、041、049、057、065、073.png`，覆盖tick1–74。NEW在40–45使用ja1六tick过渡，46–56保持ja1；57进入j6，59–60为jl，61–62为jl2，63回idle。头发、围巾、背武器、手、膝、靴完整。ja1→j6和jl2→idle仍有离散姿势切换，未见新增断肢或分层错位。
-- 二段跳：另一只读审查代理查看 `dj-001、009、017、025、033、041、049、057、065、073、081、089、097、105、113.png`，覆盖tick1–119。跑跳后R1–R8为57–74，D5为75–78，NEW在79–101使用ja1，102–107落地，108起站立。翻转姿势头、围巾和手脚未裁切；未重新出现张臂F1/F2；未见新增拼接错误。
-- 主代理另外打开源图、关键下落/翻滚页及 `run-head-path.png`，核对图像比例和曲线标注。
+- Run: the primary reviewer checked `run-001, 009, 017, 025, 033, 041, 049, 057, 065, 073, 081, 089.png`, covering 96 ticks and two loops. Crown height oscillates regularly around the fixed red line; the abrupt 28→29 dip is gone. Legs, gloves, shoulder/waist attachment and rear weapon stay continuous. Dark trouser seams from the common protection rectangle on frames 17/19 are gone. Feet keep their original contact points, also verified pixel by pixel. Some original in-betweens retain softened details; none was redrawn.
+- Single jump: a read-only reviewer checked `jump-001, 009, 017, 025, 033, 041, 049, 057, 065, 073.png`, ticks 1–74. NEW uses the six-tick ja1 transition on 40–45 and holds ja1 on 46–56. j6 starts at 57, jl is 59–60, jl2 is 61–62 and idle returns at 63. Hair, scarf, back weapon, hands, knees and boots remain intact. ja1→j6 and jl2→idle still change poses discretely, with no new disconnected limbs or layer misalignment observed.
+- Double jump: a second read-only reviewer checked `dj-001, 009, 017, 025, 033, 041, 049, 057, 065, 073, 081, 089, 097, 105, 113.png`, ticks 1–119. After running takeoff R1–R8 occupy 57–74, D5 75–78 and NEW ja1 79–101. Landing is 102–107 and standing starts at 108. Rolling head, scarf, hands and feet stay unclipped. The arms-out F1/F2 did not return and no new stitching errors were seen.
+- The primary reviewer also opened source art, key fall/roll pages and `run-head-path.png` to verify image scale and curve labels.
 
-以上“未见”是离线逐帧目检结论，不代表游戏手感验证。单跳23px、二跳13px落地下跳仍存在，与fix17同轨迹比较相同，未称为消除。
+The observations above come from offline frame inspection. Game feel remains unverified. Landing sole drops are still 23px for single and 13px for double jump, matching fix17 on the same trajectories.
 
 
-仅完成离线数值、像素、预览和目检；未进行互动试玩，未确认手感。
+Offline numerical, pixel, preview and visual checks only. No interactive playtest or confirmation of feel.

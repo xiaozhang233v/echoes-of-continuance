@@ -545,53 +545,53 @@ def tone_exceptions(mids):
 
 def report(timing):
     head=timing['mids']['bm1']['record']['head_adjustment'];integrity=timing['integrity']
-    lines=['# 下落侧平举、F2 上移上限与 bm1 头高预览 — fix12','',
-           '只生成离线预览，未接入或运行游戏，未确认游戏手感。未联网、生成新原画、使用浏览器或 computer-use；未提交、推送或切换分支。',
-           '基于 fix11/build_fix11.py，沿用切分、头部校准、120 px 采样、tone_correct、武器合成、GIF 编码和预览流程；只重建 F1、F2 和 combo_bm1。其余 frames/ PNG 与 fix11 逐文件字节相同，VFX 全部直接复制并验证字节不变。',
-           '', '## 下落姿势与上移','',
-           'F1/F2 为 v14/raw/fall2_body_c2.png 的左/右姿势。头部比例对齐 L3，200×175 画布，pivot (100,158)，脚底像素 y=157。五类身体材质及两类头发均执行完整 tone_correct。五类身体材质、暖棕头发及 F1 灰发达到原阈值；F2 灰发存在已证明不可达的小样本例外，详见下文，不将其宣称为达标。',
-           '背后武器使用修色后头发质心 +(-21,-8)，四舍五入后保留原连接/遮挡断言；只有断言不通过时才搜索每轴 ±3 px。',
-           '原始 lift=(局部胯点×校准缩放+放置偏移).y / DENSITY − 90.40323237942081。F1 保留原始值；F2 取 min(raw_lift,12)，与旧 L5 上限相同，已写入 pose-origin.json 并标记 landing_cap_applied。',
-           '| 帧 | 头部比例误差 | 原始 lift / px | 最终 lift / px | 应用上限 | 背武器微调 / px |',
+    lines=['# Falling arms extended sideways, F2 lift cap and bm1 head height preview — fix12','',
+           'Offline previews only. No game integration, execution or confirmation of feel. No network, new source art, browser, computer-use, commits, pushes or branch switches.',
+           'Based on fix11/build_fix11.py. Reuse splitting, head calibration, 120 px sampling, tone_correct, weapon composition, GIF encoding and preview workflow. Rebuild only F1, F2 and combo_bm1. Other frames/ PNG files match fix11 byte for byte, and copied VFX passed byte checks.',
+           '', '## Falling poses and lift','',
+           'F1/F2 are the left/right poses from v14/raw/fall2_body_c2.png. Match head scale to L3; canvas 200×175, pivot (100,158), sole pixels y=157. Apply full tone_correct to five body materials and two hair groups. All five body materials, warm brown hair and F1 gray hair meet the original thresholds. F2 gray hair has a proven infeasible small-sample exception detailed below and is not counted as passing.',
+           'Place the back weapon at corrected hair centroid +(-21,-8), rounded to integers. Keep the original connection/occlusion assertions. Search ±3 px per axis only if they fail.',
+           'Raw lift=(local hip × calibrated scale + placement offset).y / DENSITY − 90.40323237942081. F1 keeps the raw value. F2 uses min(raw_lift,12), the same cap as old L5. pose-origin.json records it with landing_cap_applied.',
+           '| Frame | Head scale error | Raw lift / px | Final lift / px | Cap applied | Back weapon adjustment / px |',
            '|---|---:|---:|---:|---|---|']
     for fid in ('F1','F2'):
         row=timing['mids'][fid];r=row['record']
         lines.append(f"| {fid} | {row['head_error_pct']:+.3f}% | {r['raw_lift_px']:.6f} | {r['lift_px']:.6f} | {r['landing_cap_applied']} | {r['anchor_adjustment_px']} |")
     for e in timing['tone_exceptions']:
         proof=e['proof'];errors=e['errors']
-        lines+=['',f"校色限制：{e['id']} 的{e['material']}只有 {e['n']} 像素、{len(proof['source_palette'])} 种原始颜色。原 tone_correct 枚举全部 {proof['mappings_checked']} 种同族单调映射，四项 ±4 可行解为 {proof['feasible_mappings']} 个，任何映射的最小最大误差为 {proof['minimum_possible_max_error']:.3f}。当前 P10 / 中位数 / P90 / 均值相对 idle 的误差分别为 {errors['p10']:+.3f} / {errors['median']:+.3f} / {errors['p90']:+.3f} / {errors['mean']:+.3f}。保留原算法的完整 CDF 最优结果，未改掩膜、拆分同色像素或另写修色管线。检查沿用 tone_correct.hair_report 的可证明例外规则。"]
-    lines+=['','jump_fall 仍为 F1×6 后 F2 保持，jump_fall_long 为 F2；起跳、落地、R1–R8、D5、三击全部 tick、物理高度/速度、前冲、云团及事件参数沿用 fix11。',
-            '', '## 落地脚底下跳量','',
-            '比较最后一个 F2 tick 与首个 j6 落地 tick。按预览实际整数定位计算：脚底世界 y=330−158−round(render_height_px)+脚底局部 y；表中为 art px，2 倍 GIF 上位移为其 2 倍。物理轨迹未变，不把固有的逐 tick 下落距离全部归因于姿势偏移。',
-            '| 动作 | 相邻 tick（1 起算） | fix11 / px | fix12 / px | 减少 / px |',
+        lines+=['',f"Color limitation: {e['id']} material {e['material']} has only {e['n']} pixels and {len(proof['source_palette'])} distinct source colors. Original tone_correct enumerated all {proof['mappings_checked']} same-family monotone mappings. {proof['feasible_mappings']} meet all four ±4 limits, and the smallest possible maximum error is {proof['minimum_possible_max_error']:.3f}. P10 / median / P90 / mean errors against idle are {errors['p10']:+.3f} / {errors['median']:+.3f} / {errors['p90']:+.3f} / {errors['mean']:+.3f}. Retained the full original CDF optimum without changing masks, splitting equal-color pixels or replacing the color pipeline. Checks follow the proven-exception rule in tone_correct.hair_report."]
+    lines+=['','jump_fall still plays F1×6 then holds F2, and jump_fall_long is F2. Takeoff, landing, R1–R8, D5, all three strike timings, physical height/speed, lunges, cloud and event parameters follow fix11.',
+            '', '## Sole drop at landing','',
+            'Compare the final F2 tick and the first j6 landing tick. Using actual rounded preview placement, world sole y=330−158−round(render_height_px)+local sole y. Values are in art px, doubled on the 2× GIF. Unchanged physics contributes some of the per-tick drop; the pose offset alone does not account for it.',
+            '| Action | Adjacent ticks (1-based) | fix11 / px | fix12 / px | Reduction / px |',
             '|---|---|---:|---:|---:|']
-    for name,label in (('NEW','单跳'),('double_jump','二段跳')):
+    for name,label in (('NEW','Single jump'),('double_jump','Double jump')):
         row=timing['landing'][name];a,b=row['fix11'],row['fix12']
         lines.append(f"| {label} | {b['ticks'][0]} → {b['ticks'][1]} | {a['downward_step_px']} | {b['downward_step_px']} | {row['reduction_px']} |")
-    for name,label in (('NEW','单跳'),('double_jump','二段跳')):
+    for name,label in (('NEW','Single jump'),('double_jump','Double jump')):
         row=timing['landing'][name];a,b=row['fix11'],row['fix12']
-        lines+=['',f"{label}：末帧物理高度 {b['physics_height_px'][0]:.6f} px；末帧 render_height 从 fix11 的 {a['render_height_px'][0]:.6f} px 变为 {b['render_height_px'][0]:.6f} px，落地时为 0。"]
-    lines+=['','## bm1 头高与握点','',
-            f"沿用 final_combo/head_path.py 的 warp_body：上半身平移 {head['dy_px']} 源像素（{head['applied_dy_art_px']:.6f} art px），leg_scale_y={head['leg_scale_y']:.6f}；踝线以下靴子不移动，左侧垂手多边形排除于腿部拉伸。没有更换 bm1 源图。",
-            f"bm1 头顶从 y={head['head_top_before_px']} 提至 y={head['head_top_after_px']}，b3 头顶 y={head['reference_head_top_px']}，差 {abs(head['head_top_after_px']-head['reference_head_top_px'])} px。脚底 y=148、后脚 x=136 均不变。手部覆盖层、手掩膜、头部框、武器握点同步平移，武器旋转/比例矩阵保持原值。bm1 仍只出现 1 tick。",
-            '电弧直接使用 fix11 文件，避免重算时因 bm1 握点变化而连带改变下一帧 b3 的电弧。',
-            '', '## 刀尖检查','',
-            '| 过渡 | 像素刀尖 y | 跨度 / px | 几何跨度 / px |','|---|---|---:|---:|']
+        lines+=['',f"{label}: final physical height {b['physics_height_px'][0]:.6f} px. Final render_height changed from {a['render_height_px'][0]:.6f} px in fix11 to {b['render_height_px'][0]:.6f} px, then falls to 0 on landing."]
+    lines+=['','## bm1 head height and grip','',
+            f"Use warp_body from final_combo/head_path.py. Translate the upper body by {head['dy_px']} source pixels ({head['applied_dy_art_px']:.6f} art px), leg_scale_y={head['leg_scale_y']:.6f}. Boots below the ankle line stay fixed, and the polygon for the hanging hand on the left is excluded from leg stretching. The bm1 source is unchanged.",
+            f"Raise the bm1 crown from y={head['head_top_before_px']} to y={head['head_top_after_px']}. The b3 crown is y={head['reference_head_top_px']}, difference {abs(head['head_top_after_px']-head['reference_head_top_px'])} px. Sole y=148 and rear foot x=136 remain fixed. Translate the hand overlay, mask, head box and grip together, leaving the weapon rotation/scale matrix unchanged. bm1 still lasts 1 tick.",
+            'Copy fix11 arcs directly so changes to the bm1 grip do not alter the arc on the next frame b3.',
+            '', '## Blade tip check','',
+            '| Transition | Pixel tip y | Span / px | Geometric span / px |','|---|---|---:|---:|']
     for r in timing['tip_checks']:
         lines.append(f"| {' → '.join(r['ids'])} | {r['tip_y_px']} | {r['range_px']} | {r['geometric_range_px']:.6f} |")
-    lines+=['','保留 fix11 已记录的 bm2 几何边界：b5→bm2→b6 像素跨度 25 px，浮点几何跨度约 25.209803 px；本轮不调整 bm2。',
-            '', '## 逐帧视觉审阅','']
+    lines+=['','Retain the fix11 bm2 boundary case: b5→bm2→b6 spans 25 px in the raster and about 25.209803 px in floating-point geometry. bm2 is unchanged this pass.',
+            '', '## Frame-by-frame visual review','']
     visual=OUT/'visual-review.md'
-    lines.append(visual.read_text(encoding='utf-8') if visual.exists() else '尚待逐帧打开审阅；本阶段不声称视觉验收完成。')
-    lines+=['','## 完整性与复现','',
-            f"本轮开始的 {integrity['game_files']} 个 game/ 文件与全部 {integrity['protected_files']} 个受保护文件，集合及 SHA-256 均保持不变，包括 fix11 脚本、帧、GIF 和报告。baseline.json 保留原始哈希，initial-branch.txt / initial-head.txt 保留分支与提交基线。已有未提交修改保留。",
-            'GIF 为 2 倍最近邻、深灰背景、英文标签；保存时逐帧解码核对 RGB 和时长，slow4 为正常时长的严格 4 倍。fall-sheet 为 L3、F1、F2、j6 的 3 倍并排图。',
-            '另对 6 个 GIF 与 fix11 逐 tick 比较解码 RGB 和时长：仅 bm1、F1、F2 所在 tick 允许画面变化，其余 tick 完全一致。frames/ 共 54 张，其中 51 张与 fix11 文件字节相同。',
-            '', '| GIF | 逻辑 tick | 时长 / ms |','|---|---:|---:|']
+    lines.append(visual.read_text(encoding='utf-8') if visual.exists() else 'Frame-by-frame inspection is pending at this stage. Visual acceptance remains open.')
+    lines+=['','## Integrity and reproduction','',
+            f"The original set of {integrity['game_files']} game/ files and all {integrity['protected_files']} protected files retain their SHA-256 hashes, including fix11 scripts, frames, GIFs and reports. baseline.json retains original hashes; initial-branch.txt / initial-head.txt retain branch and commit baselines. Existing uncommitted changes were preserved.",
+            'GIFs use 2× nearest-neighbor, dark gray backgrounds and English labels. Saving verifies decoded RGB and duration per frame. slow4 lasts exactly four times as long as normal. fall-sheet places L3, F1, F2 and j6 side by side at 3×.',
+            'The 6 GIFs were also compared with fix11 for per-tick decoded RGB and timing. Only ticks with bm1, F1 or F2 may change. All others match exactly. Of 54 images in frames/, 51 match fix11 byte for byte.',
+            '', '| GIF | Logical ticks | Duration / ms |','|---|---:|---:|']
     for f in timing['files']:lines.append(f"| {f['file']} | {f['tick_count']} | {f['duration_ms']} |")
     lines+=['','```powershell','& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix12/build_fix12.py','& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix12/build_fix12.py --check','```',
-            '`--previews` 复用保存的帧和测量数据重建预览；所有输出只写入 fix12/。','']
-    (OUT/'report.md').write_text('\n'.join(lines),encoding='utf-8')
+            '`--previews` rebuilds previews from saved frames/measurements. All outputs stay in fix12/.','']
+    (OUT/'report.md').write_text(tone.english_material_names('\n'.join(lines)),encoding='utf-8')
 
 
 def main():

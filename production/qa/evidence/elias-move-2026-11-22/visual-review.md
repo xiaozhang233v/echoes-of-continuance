@@ -1,11 +1,11 @@
-# 视觉查看记录（2026-11-22）
+# Visual review record (2026-11-22)
 
-- 使用本地 `view_image` 查看，没有使用电脑控制或浏览器。
-- 主代理查看 `inspect-head-scarf-run-stop-right-01.webp` 至 `12.webp`：72格，覆盖48张跑姿、9个起跑tick、8个急停tick、衔接和idle。
-- 独立子代理查看左向对应12页：71格，覆盖相同范围。双方均查看 `gif-overview.webp` 的四个GIF解码样帧。
-- 独立子代理查看 `.scratch/run-head-preview-review/seam-00.png` 至 `seam-11.png`，为重新生成的 `fix22/seam_check.png` 原始分行裁片，覆盖48帧；主代理另查看三个离线预览GIF的首/中/末解码样帧。
-- 四个补点在源PNG中均为 `[24,22,21,255]`，实际窗口对应姿势下巴交界未见独立背景漏点；头部、头发、围巾未见裁切或脱离。
-- 下巴外沿仍有主程已接受的开放凹口，例如离线28、31、43、46、47帧。没有声称所有缺口消失；无新增封闭透明点由独立四/八邻域检查确认。
-- 局部检查页只用于头部和围巾，部分腿脚不在裁片内；GIF的整体取景保留人物。真实窗口照明较暗，源RGBA与高对比洋红底离线检查提供补充。
-- 四个运行GIF已完整解码，常速90帧、30/40ms交替，慢放同序列120/160ms；逐帧像素核验对象为同一共享调色板转换后的源帧。GIF量化不是源RGBA无损副本，检查页使用无损WebP保留窗口RGB。
-- 未在桌面播放器动态播放，未进行用户操作手感验收。
+- Reviewed using local `view_image` without computer control or a browser.
+- The primary agent reviewed `inspect-head-scarf-run-stop-right-01.webp` through `12.webp`: 72 cells covering 48 run poses, 9 startup ticks, 8 braking ticks, transitions and idle.
+- An independent agent reviewed the corresponding 12 left-facing sheets: 71 cells with the same coverage. Both reviewed decoded samples of the four GIFs in `gif-overview.webp`.
+- The independent agent reviewed `.scratch/run-head-preview-review/seam-00.png` through `seam-11.png`, original row crops of regenerated `fix22/seam_check.png`, covering 48 frames. The primary agent also reviewed decoded start/middle/end samples from the three offline preview GIFs.
+- All four repaired source PNG points are `[24,22,21,255]`. In the corresponding window poses no isolated background leaks were visible at the chin junction. No clipping or separation of head, hair or scarf was seen.
+- The outer chin still has open notches accepted by the lead, including offline frames 28, 31, 43, 46 and 47. Some gaps remain. Independent four-/eight-connected tests confirm there are no newly enclosed transparent points.
+- Local check sheets focus on the head and scarf and omit parts of legs and feet in some crops. Overall GIF framing retains the character. Actual window lighting is dark. Source RGBA and high-contrast offline inspections on magenta supplement it.
+- All four runtime GIFs were fully decoded. Normal speed has 90 frames alternating 30/40 ms. Slow motion uses the same sequence at 120/160 ms. Frame pixels were checked against sources converted to the same shared palette. GIF quantization does not reproduce original RGBA losslessly. Check sheets use lossless WebP to preserve window RGB.
+- No dynamic desktop playback or user evaluation of control feel.

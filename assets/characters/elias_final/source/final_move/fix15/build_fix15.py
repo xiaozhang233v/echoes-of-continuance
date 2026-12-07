@@ -109,7 +109,7 @@ def retone():
             for name, after in stats.items():
                 errors = {key: after[key] - target[name][key] for key in ('p10', 'median', 'p90', 'mean')}
                 if any(abs(v) > 4 + 1e-9 for v in errors.values()):
-                    exceptions.append(dict(id=fid, material=name, n=after['n'], errors=errors,
+                    exceptions.append(dict(id=fid, material=tone.MATERIAL_LABELS[name], n=after['n'], errors=errors,
                                            existing_mapping=audit['curves'][name]))
     finally:
         tone.materials, tone.head_box = original_materials, original_head
@@ -202,18 +202,18 @@ def brightness(folder, fid):
 
 def report(timing):
     acceptance = timing['acceptance']; refs = read(OUT / 'tone-reference.json')
-    status = '验收通过' if not acceptance['failures'] else '验收未通过'
-    lines = ['# 下落材质与下沉预览 — fix15', '', f'**{status}。**', '',
-             '仅离线预览。没有运行或接入游戏，没有确认游戏手感。未联网、生成新原画、使用浏览器或 computer-use；未提交、推送或切换分支。所有本轮文件均在 fix15/。', '',
-             '## 范围与方法', '',
-             '以 fix14/build_fix14.py 为基础，仅更正 F1/F2 材质掩膜、恢复 fix13 原 idle 参照，并把下沉插值延续到 F2。复用已保存的 body-pixel 输入、tone_correct.correct、武器合成和逐 tick/GIF 输出；没有重采样、重画姿势或建立新管线。', '',
-             '先从去除可见武器的 L4/L5 深衣/皮革颜色分布取 HSV 饱和度边界：深衣最大值 0.236559140、皮革最小值 0.258064516，中点 0.247311828。低饱和灰棕/橄榄色判为深衣，较饱和橙棕判为皮革。再按原始图与像素坐标图逐帧修正袖子、上衣、裤子及皮带/斜挎带/绑腿多边形。调色前冻结掩膜；多边形、颜色分布和阈值均写在 material-masks.json。', '',
-             '部分工作服亮部原来被归为浅布、皮肤邻域或未分类；相应多边形恢复其深衣身份。透明、轮廓色、青色和头发排除在多边形修改之外。其它部位保留旧分类代理：例如护肩/护膝浅色甲片仍可能显示为浅布、皮肤或未分类；此次没有另建护甲材质。material-overlay.png 是 L4、F1、F2 的 6 倍最近邻材质图，颜色图例见下表。', '',
-             'L4/L5 只决定分类阈值及验收比例，不参与调色目标。tone.idle_reference() 未替换；临时 materials/head_box 覆盖只作用于 F1/F2，idle 仍使用原函数。tone-reference.json 与 source/reference-idle*.png 保存实际参照及统计。', '',
-             '## 材质像素数（调色前冻结的掩膜）', '',
-             '| 材质 / 覆盖图颜色 | L4 | F1 修正前 | F1 修正后 | F2 修正前 | F2 修正后 |',
+    status = 'Acceptance passed' if not acceptance['failures'] else 'Acceptance failed'
+    lines = ['# Falling materials and sinking preview — fix15', '', f'**{status}.**', '',
+             'Offline preview only. No game execution, integration or confirmation of feel. No network, new original art, browser, computer-use, commits, pushes or branch switches. This pass writes only to fix15/.', '',
+             '## Scope and method', '',
+             'Starting from fix14/build_fix14.py, correct only the F1/F2 material masks, restore the original fix13 idle reference and continue sinking interpolation through F2. Reuse saved body-pixel inputs, tone_correct.correct, weapon composition and per-tick/GIF outputs without resampling, redrawing poses or introducing a new pipeline.', '',
+             'First find the HSV saturation boundary from L4/L5 dark clothing/leather colors after removing the visible weapon: maximum for dark clothing 0.236559140, minimum for leather 0.258064516, midpoint 0.247311828. Low-saturation gray-brown/olive counts as dark clothing, more saturated orange-brown as leather. Use source and pixel-coordinate views to correct sleeves, jacket, trousers, belt/cross-body strap/leg-wrap polygons frame by frame. Freeze the masks before recoloring. material-masks.json stores polygons, color distributions and thresholds.', '',
+             'Some workwear highlights were classified as light fabric, skin neighborhood or unclassified. The corresponding polygons restore them to dark clothing. Exclude transparency, outline, cyan and hair from polygon edits. Keep existing proxy classes elsewhere: light shoulder/knee armor can still appear as light fabric, skin or unclassified. No new armor material was introduced. material-overlay.png shows L4, F1 and F2 materials at 6× nearest-neighbor, with the legend below.', '',
+             'L4/L5 determine only classification thresholds and acceptance ratios. The color target remains tone.idle_reference(). Temporary materials/head_box overrides affect only F1/F2. Idle uses the original functions. tone-reference.json and source/reference-idle*.png store the actual references and statistics.', '',
+             '## Material pixel counts (masks frozen before recoloring)', '',
+             '| Material / overlay color | L4 | F1 before | F1 after | F2 before | F2 after |',
              '|---|---:|---:|---:|---:|---:|']
-    colors = {1:'蓝',2:'橙',3:'紫',4:'黄',5:'粉',6:'棕',7:'灰'}
+    colors = {1:'Blue',2:'Orange',3:'Purple',4:'Yellow',5:'Pink',6:'Brown',7:'Gray'}
     for key, name in (tone.NAMES | tone.HAIR).items():
         counts = []
         for fid in ('F1', 'F2'):
@@ -221,52 +221,52 @@ def report(timing):
                 labels = np.asarray(Image.open(folder / 'source' / f'{fid}-material-labels.png'))
                 counts.append(int((labels == key).sum()))
         lines.append(f"| {name} / {colors[key]} | {refs['references']['L4']['materials'][name]['n']} | " + ' | '.join(map(str, counts)) + ' |')
-    lines += ['', '| 帧 | 深衣/皮革 | 相对 L4 的差异 | 要求 |', '|---|---:|---:|---|']
+    lines += ['', '| Frame | Dark clothing/leather | Difference from L4 | Requirement |', '|---|---:|---:|---|']
     for fid, row in acceptance['materials'].items():
         lines.append(f"| {fid} | {row['ratio']:.9f} | {row['relative_to_L4']:+.3%} | ±30% |")
-    lines += ['', f"L4 深衣/皮革=620/739={acceptance['reference_cloth_leather_ratio']:.9f}；比较的是两类像素数之比。", '',
-              '## 亮度表', '', '| 帧 | 修正前均值 | 修正后均值 | 前 <90 | 后 <90 |', '|---|---:|---:|---:|---:|']
+    lines += ['', f"L4 dark clothing/leather=620/739={acceptance['reference_cloth_leather_ratio']:.9f}. Compare the ratio of the two pixel counts.", '',
+              '## Brightness table', '', '| Frame | Mean before | Mean after | Before <90 | After <90 |', '|---|---:|---:|---:|---:|']
     for fid in ('L3', 'L4', 'L5', 'F1', 'F2', 'j6'):
         folder = BASE if fid in ('F1', 'F2') else HERE / 'fix8'
         a = brightness(folder, fid); b = brightness(OUT, fid) if fid in ('F1', 'F2') else a
         lines.append(f"| {fid} | {a['mean']:.6f} | {b['mean']:.6f} | {a['below_90']:.6f} | {b['below_90']:.6f} |")
-    lines += ['', '按 alpha>0 的全部可见像素（含背武器）统计，Y=0.299R+0.587G+0.114B；目标均值 85–92、Y<90 占比 0.61–0.67。未修改调色函数、统一压暗或更换色板。', '',
-              '| 材质 | 原 idle 均值 | F1 修正后 | F2 修正后 |', '|---|---:|---:|---:|']
+    lines += ['', 'Measure all visible alpha>0 pixels, including the back weapon, with Y=0.299R+0.587G+0.114B. Target mean 85–92 and Y<90 fraction 0.61–0.67. The color function and palette are unchanged, without global darkening.', '',
+              '| Material | Original idle mean | F1 after | F2 after |', '|---|---:|---:|---:|']
     for key, name in (tone.NAMES | tone.HAIR).items():
         field = 'after' if key <= 5 else 'hair_after'
         a, b = [timing['mids'][fid]['tone'][field][name]['mean'] for fid in ('F1', 'F2')]
         lines.append(f"| {name} | {refs['target'][name]['mean']:.3f} | {a:.3f} | {b:.3f} |")
-    lines += ['', '仍存在原离散色板映射误差，完整 P10/中位数/P90/均值误差保存在 tone-reference.json；这些误差不替代本轮整帧亮度验收。', '',
-              '## 每 tick lift 与胯部偏移', '',
-              'd=F2 原始 lift−12=9.216804461；F1 第 i tick 的 lift=20.964129856−d×i/7（i=1…6），F2 保持 12。L3/D5 最后一 tick 到 F2 第一 tick 共七个间隔，每步连续胯部下移 1.316686352 px。单跳、二段跳使用同一表，F1 仍为 6 tick、jump_fall 总计 12 tick，未改变物理高度/速度/时序。', '',
-              '连续偏移=hip_art_y−lift−90.40323237942081，向下为正。保留采样前胯点定义。栅格偏移使用原 round(height+lift)，只报告，不用于失败判定。', '',
-              '| 动作 | tick | 帧 | lift / px | 连续胯部偏移 / px | 连续逐 tick 变化 / px | 栅格偏移 / px | 栅格逐 tick 变化 / px |',
+    lines += ['', 'Original discrete palette mapping errors remain. tone-reference.json stores full P10/median/P90/mean errors; whole-frame brightness is checked separately.', '',
+              '## Per-tick lift and hip offset', '',
+              'd=F2 raw lift−12=9.216804461. F1 tick i has lift=20.964129856−d×i/7 (i=1…6), and F2 holds at 12. From final L3/D5 tick to first F2 tick there are seven intervals, each lowering the continuous hip position by 1.316686352 px. Single and double jumps share this table. F1 remains 6 ticks and jump_fall 12 total. Physical height, speed and timing are unchanged.', '',
+              'Continuous offset=hip_art_y−lift−90.40323237942081, positive downward. Retain the pre-sampling hip definition. Raster offset uses original round(height+lift) and is reported only, without a failure test.', '',
+              '| Action | Tick | Frame | Lift / px | Continuous hip offset / px | Continuous per-tick change / px | Raster offset / px | Raster per-tick change / px |',
               '|---|---:|---|---:|---:|---:|---:|---:|']
-    for name, label in (('NEW', '单跳'), ('double_jump', '二段跳')):
+    for name, label in (('NEW', 'Single jump'), ('double_jump', 'Double jump')):
         for r in acceptance['pelvis'][name]['rows']:
             lines.append(f"| {label} | {r['tick']} | {r['id']} | {r['lift_px']:.9f} | {r['hip_offset_px']:.9f} | {r['delta_px']:.9f} | {r['raster_hip_offset_px']:.9f} | {r['raster_delta_px']:.9f} |")
-    for name, label in (('NEW', '单跳'), ('double_jump', '二段跳')):
+    for name, label in (('NEW', 'Single jump'), ('double_jump', 'Double jump')):
         row = acceptance['pelvis'][name]
-        lines += ['', f"{label}：连续最大步进 {row['max_per_tick_px']:.9f} px；栅格最大步进 {row['max_raster_per_tick_px']:.9f} px。", '']
-    lines += ['jump_fall.png 按原导出规则逐格烘焙 −round(lift)，透明条图有 12 格；与 GIF 的 round(height+lift) 取整顺序可能相差 1 px。', '',
-              '## 落地与逐帧审阅', '', '| 动作 | tick | fix14 脚底下跳 / px | fix15 脚底下跳 / px |', '|---|---|---:|---:|']
-    for name, label in (('NEW', '单跳'), ('double_jump', '二段跳')):
+        lines += ['', f"{label}: maximum continuous step {row['max_per_tick_px']:.9f} px; maximum raster step {row['max_raster_per_tick_px']:.9f} px.", '']
+    lines += ['jump_fall.png bakes −round(lift) into each of 12 transparent strip cells per the original export rule. Its rounding order can differ by 1 px from GIF round(height+lift).', '',
+              '## Landing and frame review', '', '| Action | Tick | fix14 sole drop / px | fix15 sole drop / px |', '|---|---|---:|---:|']
+    for name, label in (('NEW', 'Single jump'), ('double_jump', 'Double jump')):
         row = timing['landing'][name]
         lines.append(f"| {label} | {row['fix15']['ticks']} | {row['fix14']['downward_step_px']} | {row['fix15']['downward_step_px']} |")
-    lines += ['', '下跳量含物理下落，定义沿用原脚底世界坐标。F2/落地时序未变。', '']
+    lines += ['', 'The drop uses the original world sole position and includes physical descent. F2/landing timing is unchanged.', '']
     visual = OUT / 'visual-review.md'
-    lines += [visual.read_text(encoding='utf-8') if visual.exists() else '待逐帧审阅。', '', '## 完整性与复现', '',
-              f"game/ 全部 {timing['integrity']['game_files']} 个文件、全部 {timing['integrity']['protected_files']} 个受保护文件的集合与 SHA-256 均保持本轮 baseline.json 值，包括 fix14 全部输出。F1/F2 alpha、轮廓、像素位置和可见武器 RGBA/位置不变；其它 52 张帧及全部 VFX 按字节复制。分支及 HEAD 与 initial-branch.txt / initial-head.txt 一致，保留既有修改。", '',
-              'GIF 逐帧解码核对：NOW 面板、非 F1/F2 tick 的 RGB 不变，所有帧时长不变；正常/slow4 每帧图像一致，slow4 时长为四倍。另核对渲染图与 timing 中的 lift 一致。', '',
-              '| 文件 | 帧数 | 时长 / ms |', '|---|---:|---:|']
+    lines += [visual.read_text(encoding='utf-8') if visual.exists() else 'Frame review pending.', '', '## Integrity and reproduction', '',
+              f"All {timing['integrity']['game_files']} game/ files and the set and SHA-256 of {timing['integrity']['protected_files']} protected files match this pass in baseline.json, including all fix14 output. F1/F2 alpha, contours, pixel positions and visible weapon RGBA/placement are unchanged. The other 52 frames and all VFX are byte-identical copies. Branch and HEAD match initial-branch.txt / initial-head.txt and existing changes were preserved.", '',
+              'Per-frame GIF decoding confirmed unchanged NOW panels and RGB outside F1/F2 ticks, with all frame durations preserved. Normal/slow4 images match frame by frame and slow4 lasts four times as long. Rendered positions also match timing lift.', '',
+              '| File | Frame count | Duration / ms |', '|---|---:|---:|']
     for f in timing['files']:
         lines.append(f"| {f['file']} | {f['tick_count']} | {f['duration_ms']} |")
     lines += ['', '```powershell', '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix15/build_fix15.py',
               '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix15/build_fix15.py --check', '```', '',
-              'acceptance-before.json 记录 fix14 的六项失败；acceptance.json 为当前验收。--check 同时检查保持性、亮度、材质比例和连续胯部步进；baseline.json 不自动重置。--report 只刷新报告。', '']
+              'acceptance-before.json records six fix14 failures; acceptance.json is the current result. --check verifies preservation, brightness, material ratios and continuous hip steps. baseline.json is not reset automatically. --report refreshes only the report.', '']
     if acceptance['failures']:
-        lines += ['未通过项：'] + ['- ' + v for v in acceptance['failures']]
-    (OUT / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
+        lines += ['Failed items:'] + ['- ' + v for v in acceptance['failures']]
+    (OUT / 'report.md').write_text(tone.english_material_names('\n'.join(lines)), encoding='utf-8')
 
 
 def check_outputs():

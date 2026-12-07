@@ -1,23 +1,23 @@
-# 左侧任务栏与回声锚反馈 v0.15.0
+# Left objective panel and Echo Anchor feedback v0.15.0
 
-任务栏移到画面最左侧偏中上的位置。在 1280×720 的参考画面中，左边距 16 px、上边距 164 px、宽度 240 px（画面宽度的 18.75%）。黑色底板不透明度降至 10%，保留 18 px 黄色文字和暗色描边。任务栏叠加在画面上，不改变场景、镜头或角色坐标。
+The objective panel moved toward the upper middle of the far left edge. At the 1280×720 reference size, its left margin is 16 px, top margin 164 px, and width 240 px (18.75% of the screen). The black backing is down to 10% opacity, retaining 18 px yellow text and a dark outline. The panel overlays the scene without moving the scene, camera or character.
 
-任务按条目换行，高度随文字增加，最高 416 px。超过这个高度时使用滚轮或右侧细滚动条查看，末尾内容不会被永久裁掉，也不会占用左下角的血量区。切换回短任务后，面板会收缩并回到顶部。
+Objectives wrap by entry. The panel grows with the text up to 416 px. Beyond that height, the wheel or thin right scrollbar reveals the rest without permanently clipping the end or encroaching on lower-left health. A short objective shrinks the panel and resets it to the top.
 
-左下角冷却圆环半径从 23 px 缩为 20 px，进度笔画从 3 px 加粗至 5 px。中央放置与工作台实物一致的回声锚圆形装置图标，Q 移到圆环下方。五格血条总长从 115 px 增至 230 px，血量数值没有改变。
+The lower-left cooldown ring radius shrank from 23 px to 20 px and its stroke thickened from 3 px to 5 px. The center now holds the circular Echo Anchor icon matching the device on the workbench, with Q below the ring. The five-segment health bar grew from 115 px to 230 px in total length, with the same health values.
 
-成功切层时保留轻微扩张再收缩，并增加青色光波：0.55 秒内由半径 22 px 扩散至 46 px、同时淡出。暂停会冻结缩放、光波与冷却；读档会清除旧动画；冷却中或受阻的切换不会误播成功动画。
+A successful switch retains its subtle expansion and contraction and adds a cyan wave. Over 0.55 seconds its radius grows from 22 px to 46 px as it fades. Pausing freezes scaling, the wave and cooldown. Loading clears old animation. Blocked switches or cooldown refusals cannot trigger the success animation.
 
-## 后续三支线容量
+## Capacity for three future branches
 
-HUD 已支持多条独立任务文字。previews/hud-three-branches-layout.png 是三个任务条目的布局样例；hud-long-objectives-top.png 与 hud-long-objectives-scrolled.png 展示超长文本的滚动首尾。这些是排版测试资料，不是本次新增的支线剧情。
+The HUD supports multiple independent objective texts. previews/hud-three-branches-layout.png shows a sample with three entries. hud-long-objectives-top.png and hud-long-objectives-scrolled.png show either end of an unusually long scrollable entry. These are layout tests. The branches themselves have yet to enter the story.
 
-现有开局仍显示它原本的一条当前任务。接入后续支线时，应将 world 中当前的单目标更新替换为各支线任务数组，调用 HUD 的 set_objectives；本轮没有虚构支线进度或任务。
+The existing opening still shows its single current objective. When later branches are connected, replace the world's single-objective update with an array of branch objectives and call set_objectives on the HUD. This pass added no fictional branch progress or objectives.
 
-## 核对
+## Checks
 
-核心检查 88 项、角色输入检查 38 项、圆环反馈检查 14 项、任务布局检查 11 项，共 151 项通过。任务布局包括鼠标滚轮输入、滚至第三条任务末尾、短文本回缩，以及布局操作前后镜头/角色坐标不变。
+All 151 checks passed: 88 core, 38 character input, 14 ring feedback and 11 objective layout. Layout checks cover mouse-wheel input, scrolling to the end of the third objective, shrinking for short text, and preserving camera/character coordinates across layout operations.
 
-38 张静态预览覆盖现实/记忆层、开局、搭乘与配电谜题、液压谜题、出口、受伤、冷却、暂停与记录界面。6 秒动态预览来自 300 帧实际游戏画面，使用三次真实 Q 输入；WebP 为无损版本，另附 GIF。
+38 static previews cover Present/Memory, opening, transport and power cabinet puzzle, hydraulic puzzle, exit, injury, cooldown, pause and records. The six-second motion preview uses 300 actual gameplay frames and three real Q presses. The WebP is lossless and a GIF is also included.
 
-代码与图像的独立只读复核未发现当前单主线 HUD 的阻塞缺陷。多分支验证范围是任务栏布局；三条支线剧情和世界任务状态将在相应章节接入时实现。
+Independent read-only code and image review found no blocking defects in the current single-storyline HUD. Multi-branch verification covers the panel layout. The three story branches and world objective states will be implemented with their chapters.

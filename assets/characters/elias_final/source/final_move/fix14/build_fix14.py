@@ -158,62 +158,62 @@ def brightness(folder, fid):
 
 def report(timing):
     acceptance = timing['acceptance']; refs = read(OUT / 'tone-reference.json')
-    lines = ['# 下落色调与下沉预览 — fix14', '',
-             '**验收未通过。** 本轮严格保留既有算法及指定的 6 tick/端点，输出可复查预览；没有把数值失败改成通过。', '',
-             '仅离线预览，未运行或接入游戏，未确认游戏手感。未联网、生成新原画、使用浏览器或 computer-use；未提交、推送或切换分支。所有新增文件均在 fix14/。', '',
-             '## 改动与验收结果', '',
-             '复用 fix13 模块、已保存采样图、tone_correct.correct、武器合成、GIF/逐 tick 拼图生成；不重采样、不改材质掩膜，不增补姿势。修色唯一参数变化是把 idle_reference 临时换为 fix8 的 L4/L5 同材质像素合并分布，finally 恢复。参考帧按 fix8 原 recover_body 去除相同 RGBA 的可见武器像素，再用原 materials 分类。', '',
-             'F1/F2 原始帧只改变 RGB，alpha、轮廓、像素位置及武器 RGBA/位置均不变。其余 52 张帧及全部 VFX 按字节复制，fix13 全部输入受哈希保护。', '',
-             '| 帧 | 修正前平均亮度 | 修正后平均亮度 | 前 <90 占比 | 后 <90 占比 |',
+    lines = ['# Falling tones and sinking motion preview — fix14', '',
+             '**Acceptance failed.** This offline preview retains the existing algorithm and specified 6 ticks/endpoints. Numerical failures remain recorded for review.', '',
+             'Offline preview only. No game execution, integration or confirmation of feel. No network, new source art, browser, computer-use, commits, pushes or branch switches. All new files are under fix14/.', '',
+             '## Changes and acceptance results', '',
+             'Reuse fix13 modules, saved samples, tone_correct.correct, weapon composition and per-tick sheet/GIF generation, without resampling, changing material masks or adding poses. The only color parameter change temporarily replaces idle_reference with pooled pixels of the same material from fix8 L4/L5, restoring it in finally. Use the original fix8 recover_body on the references to remove visible weapon pixels matching its RGBA, then classify with the original materials function.', '',
+             'Only RGB changes in the F1/F2 source frames. Alpha, contours, pixel locations, weapon RGBA and placement are unchanged. Copy the other 52 frames and all VFX byte for byte. Hashes protect all fix13 inputs.', '',
+             '| Frame | Mean brightness before | Mean brightness after | Fraction <90 before | Fraction <90 after |',
              '|---|---:|---:|---:|---:|']
     for fid in ('L3', 'L4', 'L5', 'F1', 'F2', 'j6'):
         folder = BASE if fid in ('F1', 'F2') else HERE / 'fix8'
         a = brightness(folder, fid); b = brightness(OUT, fid) if fid in ('F1', 'F2') else a
         lines.append(f"| {fid} | {a['mean']:.6f} | {b['mean']:.6f} | {a['below_90']:.6f} | {b['below_90']:.6f} |")
-    lines += ['', '亮度统计采用不透明像素（含背武器），Y=0.299R+0.587G+0.114B。目标平均 85–92、<90 占比 0.61–0.67；两帧均未达标。已有映射中各材质亮度分布原本就接近 L4/L5，而材质像素占比不同；只换参照不会自动匹配整帧平均亮度。未另加统一压暗、改掩膜或改映射算法来凑指标。', '',
-              '| 材质 | L4/L5 合并均值 | F1 前/后均值 | F2 前/后均值 | F1/F2 像素数 |', '|---|---:|---:|---:|---:|']
+    lines += ['', 'Brightness uses opaque pixels including the back weapon, Y=0.299R+0.587G+0.114B. Target mean 85–92 and fraction <90 of 0.61–0.67. Both frames missed the targets. Existing per-material distributions were already close to L4/L5 but material areas differ, so a new reference alone cannot match whole-frame brightness. No blanket darkening, mask change or remapping was added to force the metrics.', '',
+              '| Material | L4/L5 pooled mean | F1 before/after mean | F2 before/after mean | F1/F2 pixels |', '|---|---:|---:|---:|---:|']
     old_mids = read(BASE / 'build-state.json')['mids']
     for key, name in (tone.NAMES | tone.HAIR).items():
         field = 'after' if key <= 5 else 'hair_after'
         a, b = [old_mids[fid]['tone'][field][name] for fid in ('F1', 'F2')]
         c, d = [timing['mids'][fid]['tone'][field][name] for fid in ('F1', 'F2')]
         lines.append(f"| {name} | {refs['target'][name]['mean']:.3f} | {a['mean']:.3f}/{c['mean']:.3f} | {b['mean']:.3f}/{d['mean']:.3f} | {c['n']}/{d['n']} |")
-    lines += ['', '材质统计掩膜保持 fix13 原样；小样本或离散映射误差不单独判失败，完整映射与误差见 tone-reference.json：']
+    lines += ['', 'Material statistics use unchanged fix13 masks. Small samples and discrete mapping errors do not independently trigger failure. Full mappings and errors are in tone-reference.json:']
     for e in refs['exceptions']:
         proof = e['existing_mapping']
-        detail = f"；原灰发枚举 {proof['mappings_checked']} 种，四项 ±4 可行解 {proof['feasible_mappings']} 个" if 'mappings_checked' in proof else '；原离散映射的残留误差，未更换算法'
-        lines.append(f"- {e['id']} / {e['material']}，n={e['n']}，P10/中位数/P90/均值误差=" + '/'.join(f'{v:+.3f}' for v in e['errors'].values()) + detail + '。')
-    lines += ['', '## 每 tick lift 与胯部偏移', '',
-              '采用任务文字的字面端点：首个 F1 tick 保留原 lift，第 6 tick 到指定终点，即 lift(i)=20.964129856−9.216804461×(i−1)/5。F2 始终为 12 px，F1 共 6 tick，jump_fall 总 12 tick。单跳/二段跳使用同一表。', '',
-              '连续胯部偏移=hip_art_y−lift−90.40323237942081（向下为正）。L3/D5 的起始偏移为 0。六帧内有五个间隔，每步 1.843360892 px，超过 1.5；即使把前一帧到 F1 第 1 tick 也计作插值间隔，9.216804461/6=1.536134077 仍超限。因此固定 6 tick、第 6 tick 到端点、≤1.5 三项不能同时满足。未擅自延长时间、改 F2 上限或放宽阈值。', '',
-              '| 动作 | tick | 帧 | lift / px | 连续胯部偏移 / px | 连续逐 tick 变化 / px | 栅格相对物理偏移 / px |',
+        detail = f"; original gray-hair search tested {proof['mappings_checked']} mappings, with {proof['feasible_mappings']} meeting all four ±4 criteria" if 'mappings_checked' in proof else '; residual error from the original discrete mapping, algorithm unchanged'
+        lines.append(f"- {e['id']} / {e['material']}, n={e['n']}, P10/median/P90/mean error=" + '/'.join(f'{v:+.3f}' for v in e['errors'].values()) + detail + '.')
+    lines += ['', '## Per-tick lift and hip offset', '',
+              'Use the literal endpoints specified: F1 starts at the original lift and reaches the target on tick 6, lift(i)=20.964129856−9.216804461×(i−1)/5. F2 stays at 12 px. F1 lasts 6 ticks, jump_fall 12 ticks total. Single and double jumps share the table.', '',
+              'Continuous hip offset=hip_art_y−lift−90.40323237942081, positive downward. L3/D5 start at offset 0. Six frames have five intervals of 1.843360892 px, exceeding 1.5. Even counting the previous frame to F1 tick 1 gives 9.216804461/6=1.536134077, still over. Fixed 6 ticks, reaching the endpoint at tick 6 and a step ≤1.5 cannot all hold. Duration, F2 cap and threshold are unchanged.', '',
+              '| Action | Tick | Frame | Lift / px | Continuous hip offset / px | Continuous per-tick change / px | Raster offset from physics / px |',
               '|---|---:|---|---:|---:|---:|---:|']
     origins = read(OUT / 'pose-origin.json')
-    for name, label in (('NEW', '单跳'), ('double_jump', '二段跳')):
+    for name, label in (('NEW', 'Single jump'), ('double_jump', 'Double jump')):
         for r in acceptance['pelvis'][name]['rows']:
             t = timing['jump'][name][r['tick']-1]
             raster = origins['frames'][r['id']]['hip_art_px'][1] - round(t['render_height_px']) + t['height_px'] - origins['reference_hip_art_y']
             lines.append(f"| {label} | {r['tick']} | {r['id']} | {r['lift_px']:.9f} | {r['hip_offset_px']:.9f} | {r['delta_px']:.9f} | {raster:.9f} |")
-    lines += ['', '实际栅格相对物理位置的最大逐 tick 变化：' + '；'.join(
+    lines += ['', 'Largest tick-to-tick change in raster position relative to physical position:' + '; '.join(
         f"{label} {acceptance['pelvis'][name]['max_raster_per_tick_px']:.9f} px"
-        for name, label in (('NEW', '单跳'), ('double_jump', '二段跳'))) + '，也未达到 1.5 px。']
-    lines += ['', '表中使用沿用的采样前 hip_art_px；采样注册有原有约 1 px 偏差。GIF 沿用 round(height+lift) 的栅格化；jump_fall.png 为 12 格、每格 1 tick 的透明条图，按既有导出规则上移 round(lift)，每格整数位移写入 timing.json。两种取整顺序可能相差 1 px，不把栅格图像宣称为亚像素平滑。', '',
-              '## 落地下跳量', '', '| 动作 | tick | fix13 / art px | fix14 / art px |', '|---|---|---:|---:|']
-    for name, label in (('NEW', '单跳'), ('double_jump', '二段跳')):
+        for name, label in (('NEW', 'Single jump'), ('double_jump', 'Double jump'))) + ', also outside the 1.5 px limit.']
+    lines += ['', 'The table uses the original pre-sampling hip_art_px, with about 1 px of registration error. The GIF rasterizes with round(height+lift). jump_fall.png has 12 transparent cells at 1 tick each, shifted upward by round(lift) under existing export rules. timing.json records integer displacement per cell. The two rounding orders may differ by 1 px. The raster is not subpixel-smooth.', '',
+              '## Landing drop', '', '| Action | Tick | fix13 / art px | fix14 / art px |', '|---|---|---:|---:|']
+    for name, label in (('NEW', 'Single jump'), ('double_jump', 'Double jump')):
         row = timing['landing'][name]
         lines.append(f"| {label} | {row['fix14']['ticks']} | {row['fix13']['downward_step_px']} | {row['fix14']['downward_step_px']} |")
-    lines += ['', '定义沿用 fix13：最后 F2 到首个 j6 的世界脚底变化，世界脚底=330−158−round(render_height)+局部脚底。数值包含物理下落；本轮 F2=12、落地时序不变，因此下跳量不变。', '', '## 逐帧审阅与仍不理想之处', '']
+    lines += ['', 'Same definition as fix13: change in world sole position from final F2 to first j6, world sole=330−158−round(render_height)+local sole. Includes physical descent. F2=12 and landing timing are unchanged, so the drop is unchanged.', '', '## Frame review and outstanding issues', '']
     visual = OUT / 'visual-review.md'
-    lines += [visual.read_text(encoding='utf-8') if visual.exists() else '待逐帧打开审阅，暂不声称视觉检查完成。', '', '## 完整性与复现', '',
-              f"game/ 全部 {timing['integrity']['game_files']} 个文件和全部 {timing['integrity']['protected_files']} 个受保护输入的文件集合及 SHA-256 均与本轮 baseline.json 一致。包括 fix13 全部输出。分支及 HEAD 与 initial-branch.txt / initial-head.txt 一致；保留仓库既有修改。", '',
-              'NOW 读取当前 game/ sprites，逐帧与 fix13 NOW 核对相同；非 F1/F2 tick 的 GIF RGB 不变。slow4 每帧 RGB 相同、时长恰为正常版 4 倍。', '',
-              '| 文件 | 帧数 | 时长 / ms |', '|---|---:|---:|']
+    lines += [visual.read_text(encoding='utf-8') if visual.exists() else 'Frame inspection is pending. Visual acceptance remains open.', '', '## Integrity and reproduction', '',
+              f"Sets and SHA-256 hashes for all {timing['integrity']['game_files']} game/ files and {timing['integrity']['protected_files']} protected inputs match this pass in baseline.json, including all fix13 outputs. Branch and HEAD match initial-branch.txt / initial-head.txt. Existing changes were preserved.", '',
+              'NOW reads current game/ sprites and matches fix13 NOW frame by frame. GIF RGB outside F1/F2 ticks is unchanged. slow4 has identical RGB per frame and exactly four times the duration.', '',
+              '| File | Frame count | Duration / ms |', '|---|---:|---:|']
     for f in timing['files']:
         lines.append(f"| {f['file']} | {f['tick_count']} | {f['duration_ms']} |")
     lines += ['', '```powershell', '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix14/build_fix14.py',
               '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix14/build_fix14.py --check', '```', '',
-              '`--check` 先验证文件、图像和时序保持性，再执行 check_acceptance.py 中的严格数字阈值；当前因上述四项失败返回非零。acceptance-before.json 是改动前的失败记录，acceptance.json 是本轮结果。`--report` 仅刷新报告。不自动重置 baseline.json。', '']
-    (OUT / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
+              '`--check` first verifies file, image and timing preservation, then applies strict thresholds from check_acceptance.py. It currently returns nonzero for the four failures above. acceptance-before.json records failures before the change and acceptance.json the current results. `--report` refreshes only the report. baseline.json is not reset automatically.', '']
+    (OUT / 'report.md').write_text(tone.english_material_names('\n'.join(lines)), encoding='utf-8')
 
 
 def check_outputs():

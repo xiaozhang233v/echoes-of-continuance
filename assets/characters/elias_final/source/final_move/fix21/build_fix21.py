@@ -234,43 +234,43 @@ def verify(old, new, tracks):
 
 
 def report(before, after, result, edits):
-    point = lambda p: '遮挡' if p['state']=='occluded' else '改色隐藏' if p['state']=='recolored' else '('+', '.join(f'{v:.2f}' for v in p['point'])+')'
-    lines=['# fix21：旧跑姿护垫可见性修正','',
-           '仅生成预览；采用任务方法1（护垫亮色改为同腿相邻裤子颜色）。未进入方法2，无小腿平移、重采样或新姿势。',
-           '帧号采用文件名的0起始索引：run48_5即索引5。允许范围4–8、25–32；实际仅改5、27、28、29。',
-           '第27帧一并隐藏：若只隐藏28/29，27→30可见端点相距16.415 px，除以3 tick仍为5.472；延长到27–29后，26→30的端点平均为3.945 px/tick。',
-           f'共修改{result["total_changed_pixels"]}个原生美术像素的RGB，另外{result["unchanged_frames"]}帧文件字节完全不变。全部48帧alpha、轮廓、腿部接缝和脚的位置完全不变。','',
-           '## 护垫量测与限制','',
-           f'相邻可见护垫中心最大位移：**{before["max_visible_step"]:.6f} → {after["max_visible_step"]:.6f} px/tick**；大于5 px的相邻对由{len(before["failures"])}处降到0处，包含47→0循环接缝。',
-           '位置以固定亮度Y>145、RGB极差<75、至少3像素的四连通亮斑质心为准；修前修后使用同一阈值和选点。改色选区采用Y>110以覆盖米色边缘，不改透明度。',
-           '两条曲线是按画面连续性标记的护垫分支；腿交叠之后的解剖身份不能单凭亮斑确定。fix18第4/5帧左侧实际可见的小片护垫已计入，未沿用旧检查器把它们记为遮挡的标记。',
-           '改色隐藏与自然遮挡分别标记为null，不虚构中间坐标。≤5 px是相邻可见亮斑的检查结果；跨隐藏区间只核对端点距离/间隔tick，不能证明不可见的真实膝盖每tick位移。未声称已验证运行手感。','',
-           '| 分支 | 可见段起始帧 | 连续帧数（含循环） |','|---|---:|---:|']
+    point = lambda p: 'Occluded' if p['state']=='occluded' else 'Hidden by recoloring' if p['state']=='recolored' else '('+', '.join(f'{v:.2f}' for v in p['point'])+')'
+    lines=['# fix21: knee-pad visibility correction for the old run','',
+           'Preview only, using task method 1: recolor bright pad pixels with adjacent trouser color from the same leg. Method 2 was unnecessary. No lower-leg translation, resampling or new poses.',
+           'Frame numbers follow zero-based filenames: run48_5 is index 5. Allowed indices 4–8 and 25–32. Actual edits: 5, 27, 28, 29.',
+           'Also hide frame 27: hiding only 28/29 leaves visible endpoints 27→30 separated by 16.415 px, still 5.472 per tick across 3 ticks. Hiding 27–29 reduces average endpoint displacement from 26→30 to 3.945 px/tick.',
+           f'Changed RGB on {result["total_changed_pixels"]} native art pixels. The other {result["unchanged_frames"]} frame files are byte-identical. Alpha, contours, leg seams and foot positions match in all 48 frames.','',
+           '## Pad measurements and limits','',
+           f'Maximum adjacent visible pad-center displacement: **{before["max_visible_step"]:.6f} → {after["max_visible_step"]:.6f} px/tick**. Adjacent pairs above 5 px fell from {len(before["failures"])} to 0, including the 47→0 seam.',
+           'Positions are centroids of four-connected bright spots of at least 3 pixels, Y>145 and RGB range<75. Both passes use the same thresholds and selected landmarks. Recolor selection uses Y>110 to include beige edges without changing alpha.',
+           'The two curves label visually continuous pad branches. Bright spots alone cannot establish anatomical identity after legs overlap. Small but visible left-hand-side pads in fix18 frames 4/5 are included, correcting previous checker labels that marked them occluded.',
+           'Hidden-by-recolor and naturally occluded spots each get a null with their distinct labels. Intermediate coordinates are unknown. ≤5 px applies to adjacent visible spots only. Across a hidden interval, check endpoint distance divided by tick count without inferring per-tick motion of hidden knees. Runtime feel remains unverified.','',
+           '| Branch | First visible frame | Consecutive frames (including loop) |','|---|---:|---:|']
     for run in after['visible_runs']:
         lines.append(f'| {run["branch"]} | {run["start"]} | {run["length"]} |')
-    lines += ['', '每次可见至少3帧：通过。', '', '| 分支 | 隐藏区间两端 | 相隔tick | 端点距离/tick |','|---|---|---:|---:|']
+    lines += ['', 'Each visible run lasts at least 3 frames: passed.', '', '| Branch | Endpoints around hidden interval | Ticks apart | Endpoint distance/tick |','|---|---|---:|---:|']
     for row in after['hidden_gap_endpoints']:
         lines.append(f'| {row["branch"]} | {row["from_frame"]}→{row["to_frame"]} | {row["elapsed_ticks"]} | {row["distance_per_elapsed_tick"]:.6f} |')
-    lines += ['', '## 48帧位置表（原生美术px）','', '| 帧 | FIX18 分支1 | NEW 分支1 | FIX18 分支2 | NEW 分支2 |','|---:|---|---|---|---|']
+    lines += ['', '## Position table for 48 frames (native art px)','', '| Frame | FIX18 branch 1 | NEW branch 1 | FIX18 branch 2 | NEW branch 2 |','|---:|---|---|---|---|']
     for i in range(48):
         values=[point(data['rows'][i]['knees'][branch]) for branch in range(2) for data in (before,after)]
         lines.append(f'| {i} | '+' | '.join(values)+' |')
-    lines += ['', '## 修改记录与保护核验','', '| 帧 | 分支 | 方法 | 平移 | 改色像素数 | 同腿取色坐标 |','|---:|---:|---|---|---:|---|']
+    lines += ['', '## Edits and preservation checks','', '| Frame | Branch | Method | Translation | Recolored pixels | Same-leg donor coordinates |','|---:|---:|---|---|---:|---|']
     for edit in edits:
-        lines.append(f'| {edit["frame"]} | {edit["pad_branch"]} | 可见性改色 | (0,0) | {edit["recolored_pixels"]} | {edit["donor_xy"]} |')
-    lines += ['', '完整手工多边形、每个像素坐标、取色RGBA见edits.json；重叠选区按顺序计数，不重复计算。',
-              '- 未改帧逐文件比较；已改帧逐RGBA比较，差异只能落在记录的护垫多边形内。',
-              '- 所有alpha不变，因此没有增加空洞、改变轮廓或断腿；头、躯干、手臂、武器及支撑脚均与fix18相同。',
-              f'- game/全部{result["protected_file_counts"]["game"]}个文件SHA-256及文件清单与本轮开始时相同。source/中fix21以外{result["protected_file_counts"]["source"]}个文件同样不变。',
-              '- 当前分支和HEAD与开始时一致；没有提交、推送、切分支，也没有联网、使用AI生成图、使用computer-use或浏览器。','',
-              '## 输出和复现','',
-              '- run_compare.gif / run_compare_slow4.gif：两列NOW当前游戏实际条图、NEW本轮fix21；48帧循环重复两次（96 tick），每2 tick采一帧，30/40 ms交替，末帧额外停500 ms再循环。slow4所有时长×4。',
-              '- run_ground.gif及额外的run_ground_slow4.gif：同样两列，地面按6.14 art px/tick向左滚动，渲染时整数取整，两个循环内不重置。',
-              '- run-knees.png：索引2–9、24–33，FIX18/NEW对照，最近邻4倍；knee-track.png：FIX18/NEW的两只护垫x/y曲线。',
-              '- frames/含48张原生分辨率PNG；review/含48张完整角色4倍逐帧对照。GIF已逐帧重解码核对RGB哈希、帧数与时长。',
-              '- tracks.json保存完整位置、相邻距离、可见段及隐藏区间端点；timing.json保存未改变的run时序和地面偏移。',
-              '- 视觉检查记录见visual-review.md（本轮实际打开后记录）。','',
-              '在assets/characters/elias_final/source/运行：','```powershell',
+        lines.append(f'| {edit["frame"]} | {edit["pad_branch"]} | Visibility recoloring | (0,0) | {edit["recolored_pixels"]} | {edit["donor_xy"]} |')
+    lines += ['', 'edits.json records all manual polygons, individual pixel coordinates and donor RGBA. Overlapping selections are counted in order without double-counting.',
+              '- Compare unchanged frames file by file and edited frames by RGBA. Differences must lie inside the recorded pad polygons.',
+              '- All alpha is unchanged, without new holes, contour changes or broken legs. Head, torso, arms, weapon and support foot match fix18.',
+              f'- All {result["protected_file_counts"]["game"]} game/ files retain their starting inventory and SHA-256. All {result["protected_file_counts"]["source"]} source/ files outside fix21 are likewise unchanged.',
+              '- Branch and HEAD match the start. No commits, pushes, branch switches, network, AI image generation, computer-use or browser.','',
+              '## Outputs and reproduction','',
+              '- run_compare.gif / run_compare_slow4.gif: NOW uses actual current game strips and NEW uses fix21. The 48-frame cycle repeats twice (96 ticks), sampling every 2 ticks with alternating 30/40 ms and an extra 500 ms on the final frame before looping. slow4 multiplies all durations by 4.',
+              '- run_ground.gif and additional run_ground_slow4.gif: identical columns. Ground scrolls left at 6.14 art px/tick, rounded to integers during rendering, without resetting between loops.',
+              '- run-knees.png: FIX18/NEW indices 2–9 and 24–33 at 4× nearest-neighbor. knee-track.png: FIX18/NEW x/y curves for both pads.',
+              '- frames/ contains 48 native-resolution PNGs. review/ has 48 full-character comparisons at 4×. GIFs were decoded frame by frame to verify RGB hashes, counts and timing.',
+              '- tracks.json stores positions, adjacent distances, visible runs and endpoints across hidden intervals. timing.json retains unchanged run timing and ground offsets.',
+              '- See visual-review.md for the visual checks recorded after opening this pass.','',
+              'Run from assets/characters/elias_final/source/:','```powershell',
               '& ../../../../output/tools/sprite-gen/.venv/Scripts/python.exe -B final_move/fix21/build_fix21.py',
               '& ../../../../output/tools/sprite-gen/.venv/Scripts/python.exe -B final_move/fix21/build_fix21.py --check','```','']
     (OUT/'report.md').write_text('\n'.join(lines),encoding='utf-8')

@@ -1,115 +1,115 @@
-# Quick Design Spec: Elias 动作手感收紧
+# Quick Design Spec: Tightening Elias's movement and combat timing
 
 **Type**: Tweak
-**System**: Elias 角色动作（精灵动画时序 + 玩家控制取消规则）
-**GDD Reference**: 无 GDD（`workflow: minimal`）——依据 `design/game-brief.md`（Elias 固定工具组：移动、跳、闪避、短攻击、推、远程脉冲、互动）与 `assets/characters/elias_final/godot/manifest.json`
+**System**: Elias's actions (sprite timing and player control cancellation)
+**GDD Reference**: No GDD (`workflow: minimal`). Based on `design/game-brief.md` (Elias's fixed kit: move, jump, dodge, short attack, shove, ranged pulse, interact) and `assets/characters/elias_final/godot/manifest.json`.
 **Date**: 2026-10-14
 **Status**: Approved by the lead 2026-10-14
 
 ## Change Summary
 
-把起跑、刹停、三连击、推、脉冲、滑铲、受击、重落地的帧时长压短并给攻击加前冲步；manifest 写明每个片段从第几 tick 起可取消、可接下一击；空中补 4 张新图，突刺在特效层补刀身。v6 的 131 张原图一张不改。
+Shorten frame holds for run starts, braking, the three-hit combo, shove, pulse, slide, hurt and heavy landing, and give attacks a forward step. The manifest specifies the cancel and chain ticks for each clip. Add 4 aerial drawings and supplement the thrust blade on the effects layer. Keep all 131 v6 source drawings intact.
 
 ## Motivation
 
-试玩页（https://claude.ai/artifact/55xSsDW3GkKFXnyKs1JjSF）反馈：动作"慢"、空中"平"。美术时长与 `game/player/player.gd` 原型（攻击每击 0.4 s、判定 0.09–0.20 s，闪避 0.22 s，推 0.32 s，受击 0.18 s）对不上。两边往中间靠；manifest 成为唯一数据源，游戏逻辑改为读它（编码标准：玩法数值由数据驱动）。
+Feedback from the [playtest page](https://claude.ai/artifact/55xSsDW3GkKFXnyKs1JjSF): movement feels "slow" and airtime "flat". Art durations do not align with the `game/player/player.gd` prototype (0.4 s per attack, active at 0.09–0.20 s, 0.22 s dodge, 0.32 s shove, 0.18 s hurt). Bring the two toward a midpoint. The manifest becomes the sole data source and gameplay reads it, following the data-driven tuning standard.
 
 ## Design Delta
 
-**现状**：manifest 只有每帧时长、阶段、根运动和事件，没有可取消信息；攻击判定在 16/14/13 tick，攻击开头的根运动为 0；`player.gd` 把攻击、闪避、推、受击时长写死为常量。
+**Current:** The manifest has frame durations, phases, root motion and events but no cancel information. Attack hits occur at ticks 16/14/13 and begin with zero root motion. `player.gd` hard-codes attack, dodge, shove and hurt durations.
 
-**改为**：
+**Change to:**
 
-### 1. 时长表
+### 1. Durations
 
-逐帧 tick 见附录。键帧最短 1 tick；没有任何画被删除。
+See the appendix for per-frame ticks. Keyframes last at least 1 tick and no drawing is removed.
 
-| 片段 | 总时长 旧→新 | 判定/发射 旧→新 | `chain_from`（接下一击） | `cancel_from`（移动/跳/闪避可打断） |
+| Clip | Total, old→new | Hit/fire, old→new | `chain_from` (next hit) | `cancel_from` (interrupt with movement/jump/dodge) |
 |---|---|---|---|---|
-| run_start | 16→11 tick（0.27→0.18 s） | – | – | 0 |
-| run_stop | 19→14 tick（0.32→0.23 s） | – | – | 6（速度已归零） |
-| turn | 10→8 tick | – | – | 不可取消 |
-| attack_1 | 31→22 tick（0.52→0.37 s） | 16→9（0.15 s） | 15 | 15 |
-| attack_2 | 35→24 tick（0.58→0.40 s） | 14→7（0.12 s） | 14 | 14 |
-| attack_3 | 46→34 tick（0.77→0.57 s） | 13→9（0.15 s） | – | 20 |
-| push | 29→23 tick（0.48→0.38 s） | 9→6（0.10 s） | – | 19（= 原型 0.32 s） |
-| pulse | 33→25 tick（0.55→0.42 s） | 发射 14→9 | – | 14 |
-| slide | 46→33 tick（0.77→0.55 s） | 无敌 18→12 tick（tick 4–15，0.20 s） | – | 19（0.32 s） |
-| hurt | 18→14 tick（0.30→0.23 s） | – | – | 11（= 原型 0.18 s） |
-| heavy_land | 32→23 tick（0.53→0.38 s） | – | – | 16 |
+| run_start | 16→11 ticks (0.27→0.18 s) | – | – | 0 |
+| run_stop | 19→14 ticks (0.32→0.23 s) | – | – | 6 (speed has reached zero) |
+| turn | 10→8 ticks | – | – | Cannot cancel |
+| attack_1 | 31→22 ticks (0.52→0.37 s) | 16→9 (0.15 s) | 15 | 15 |
+| attack_2 | 35→24 ticks (0.58→0.40 s) | 14→7 (0.12 s) | 14 | 14 |
+| attack_3 | 46→34 ticks (0.77→0.57 s) | 13→9 (0.15 s) | – | 20 |
+| push | 29→23 ticks (0.48→0.38 s) | 9→6 (0.10 s) | – | 19 (= prototype 0.32 s) |
+| pulse | 33→25 ticks (0.55→0.42 s) | Fire 14→9 | – | 14 |
+| slide | 46→33 ticks (0.77→0.55 s) | Invulnerable for 18→12 ticks (ticks 4–15, 0.20 s) | – | 19 (0.32 s) |
+| hurt | 18→14 ticks (0.30→0.23 s) | – | – | 11 (= prototype 0.18 s) |
+| heavy_land | 32→23 ticks (0.53→0.38 s) | – | – | 16 |
 | jump_takeoff | 7→4 tick | – | – | – |
 
-- 攻击输入从当前一击开始后第 6 tick（0.10 s）起缓冲，在 `chain_from` 执行下一击。
-- 三连击全程约 1.9 s → 约 1.05 s；三个判定都落在原型的 0.09–0.20 s 窗口内。
-- 未列出的片段（idle、idle_armed、run、crouch_*、double_jump_*、air_slash、stow、plunge_*、death、interact_*、jump_apex、jump_land）时长不变；`cancel_from` 取各自第一个 recovery 帧，idle/run 类为 0。
+- Buffer attack input from tick 6 (0.10 s) of the current hit. Execute the next hit at `chain_from`.
+- Full combo duration: about 1.9 s → about 1.05 s. All three hits land within the prototype's 0.09–0.20 s window.
+- Unlisted clips (idle, idle_armed, run, crouch_*, double_jump_*, air_slash, stow, plunge_*, death, interact_*, jump_apex, jump_land) keep their durations. Use the first recovery frame for `cancel_from`, or 0 for idle/run clips.
 
-### 2. 攻击前冲（根运动）
+### 2. Attack advancement (root motion)
 
-速度在起手最后两帧加速，在判定 tick 达到峰值，判定结束时归零。前冲距离（美术像素）：attack_1 = 8，attack_2 = 6，attack_3 = 14；push 保持现在的约 11。
+Accelerate in the last two startup frames, peak at the hit tick and reach zero by the end of the active phase. Advance in art pixels: attack_1 = 8, attack_2 = 6, attack_3 = 14. Keep push at about 11.
 
-### 3. 刹停
+### 3. Braking
 
-速度在 6 tick 内由 540 降到 0（屏幕 px/s），刹停滑行 ≤ 12 美术像素（现在约 20）。其后的站稳姿势原地播放，可被打断。
+Reduce speed from 540 to 0 screen px/s in 6 ticks. Braking travel ≤ 12 art pixels (currently about 20). Play the settling pose in place afterward, allowing interruption.
 
-### 4. 落地规则
+### 4. Landing rules
 
-- 按着方向落地：直接接 `run`，落地尘土特效照放。
-- 没按方向：播 `jump_land`。
-- 离开顶点后下落 ≥ 3 个身高（264 美术像素）：播 `heavy_land`。
+- Direction held on landing: go straight to `run` and still play landing dust.
+- No direction held: play `jump_land`.
+- Fall ≥ 3 body heights (264 art pixels) after the apex: play `heavy_land`.
 
-### 5. 空中（新增 4 张图，原图不变）
+### 5. Airborne (4 new drawings, originals unchanged)
 
-- `jump_1b`、`jump_3b`：分别是 `jump_1`、`jump_3` 的围巾/头发飘动变体。身体像素与原图逐像素相同，只替换围巾/头发区域。
-- `jump_rise` 改为循环 jump_1 → jump_1b，每张 3 tick。
-- `jump_fall` 改为循环 jump_3 → jump_3b，每张 3 tick。
-- 新片段 `jump_fall_long`：`fall_long_0` → `fall_long_1`，每张 3 tick 循环。姿势是双臂微抬保持平衡、腿准备缓冲、围巾向上飘。离开顶点后下落超过 1.5 个身高（132 美术像素）时切入，预告重落地。
+- `jump_1b` and `jump_3b` are scarf/hair motion variants of `jump_1` and `jump_3` respectively. Body pixels match their originals exactly. Replace only scarf/hair regions.
+- `jump_rise` loops jump_1 → jump_1b, 3 ticks each.
+- `jump_fall` loops jump_3 → jump_3b, 3 ticks each.
+- New clip `jump_fall_long` loops `fall_long_0` → `fall_long_1`, 3 ticks each. Arms lift slightly for balance, legs prepare to absorb landing and scarf rises. Enter after falling more than 1.5 body heights (132 art pixels) past the apex to foreshadow a heavy landing.
 
-### 6. 重落地
+### 6. Heavy landing
 
-`heavy_land_0`（轮廓偏糊的那张）停留由 12 tick 减到 7 tick；画本身不改。
+Reduce the hold on `heavy_land_0` (the drawing with the blurry outline) from 12 to 7 ticks without changing the drawing.
 
-### 7. 突刺刀刃闪光
+### 7. Thrust blade glint
 
-在 attack_3 出刺帧（thrust3_2 到 thrust3_3，含其间中间帧）的前景特效层，沿 Arc Cutter 月牙刃的前缘画 1 像素亮边；生效第一帧在刃尖加星芒，之后逐帧减弱。
+On attack_3 thrust frames (thrust3_2 through thrust3_3 including in-betweens), draw a 1-pixel highlight along the leading edge of the Arc Cutter's crescent blade on the foreground effects layer. On the first active frame add a star glint at the tip and fade it on subsequent frames.
 
-> 实现时更正（2026-10-14）：草稿原写"贴上取自 `slash2a_3` 的刀身"。放大检查发现出刺帧里刀本来就在手里，只是刃又短又宽、平刺时像拳头；再贴一把会出现两把刀。改按负责人在选项里批准的"刀身闪光"实现。
+> Implementation correction (2026-10-14): The draft originally said "paste in the blade from `slash2a_3`". Magnification showed the weapon was already in the thrusting hand. Its short, broad blade looked like a fist when held horizontal, and pasting another would give him two weapons. Implemented the lead-approved "blade glint" option.
 
-### 8. 硬约束
+### 8. Hard constraints
 
-- 131 张 v6 原图逐像素不变。243 张中间帧不改，只改它们的停留 tick。
-- 48 帧奔跑循环不变。
-- 新图使用 v6 调色板，头部大小与对应原图相差 ≤ 2%。
-- 新图由 sprite-gen（codex）生成，约 4–6 次，使用负责人的 ChatGPT 额度（已同意）。
+- All 131 v6 source drawings remain pixel-identical. Keep all 243 in-betweens, changing only hold ticks.
+- Retain the 48-frame run cycle.
+- New drawings use the v6 palette. Head size differs from the corresponding original by ≤ 2%.
+- Generate new drawings with sprite-gen (codex), about 4–6 runs using the lead's approved ChatGPT quota.
 
 ## Affected Systems
 
-| 系统 | 影响 | 需要做的 |
+| System | Impact | Required work |
 |---|---|---|
-| `assets/characters/elias_final/source`（`actions_final.py`、`export_godot.py`） | 时间线、根运动、新片段、刀身特效 | 改源码并重建；保留 v6 原图逐字节校验 |
-| `manifest.json` 结构 | 新增 `cancel_from`、`chain_from`、`jump_fall_long` | 导出脚本输出这些字段；更新 `godot/readme_zh_cn.md` |
-| `game/player/player.gd` | 攻击、闪避、推、受击时长改为读 manifest | 放进 Godot 接入故事，**本次不改** |
-| 关卡比例 | 原型碰撞盒 24×48 px，Elias 显示 176 px（约 3.7 倍）；跑速 250 对 540；跳高 82 px 对 158 px | **接 Godot 前单独决定**，超出本 spec 范围 |
-| 试玩页 | 改读新 manifest 和取消字段 | 改完重新发布 |
-| `design/art/art-bible.md`、`design/assets/specs/elias-assets.md`、`design/art/elias-motion-design.md` | 仍描述已删除的木偶路线 | 另行询问负责人 |
+| `assets/characters/elias_final/source` (`actions_final.py`, `export_godot.py`) | Timeline, root motion, new clip and blade effect | Modify source and rebuild. Retain byte-level verification of v6 originals |
+| `manifest.json` structure | Add `cancel_from`, `chain_from`, `jump_fall_long` | Export these fields and update `godot/readme.md` |
+| `game/player/player.gd` | Read attack, dodge, shove and hurt durations from manifest | Include in the Godot integration story. **No changes in this pass** |
+| Level scale | Prototype collider 24×48 px, Elias displayed at 176 px (about 3.7 times). Run 250 vs. 540, jump height 82 px vs. 158 px | **Decide separately before Godot integration**, beyond this spec |
+| Playtest page | Read new manifest and cancel fields | Republish after updates |
+| `design/art/art-bible.md`, `design/assets/specs/elias-assets.md`, `design/art/elias-motion-design.md` | Still describe the retired puppet approach | Ask the lead separately |
 
 ## Acceptance Criteria
 
-- [ ] 重建后 manifest 中每个改动片段的 tick 序列、判定/发射/无敌 tick 与时长表和附录一致（脚本检查）
-- [ ] 131 张 v6 原图在新条图里逐像素相同
-- [ ] 刹停滑行 ≤ 12 美术像素；起跑在 11 tick 内达到 540 屏幕 px/s
-- [ ] 攻击前冲期间，支撑脚在生效帧内的滑动 ≤ 2 美术像素（逐帧截图检查）
-- [ ] 新空中图：v6 调色板，头部大小相差 ≤ 2%；飘动变体在遮罩外与原图逐像素相同
-- [ ] 打开特效层时，突刺生效帧可见刀身
-- [ ] 改动片段的截图和 GIF 存入 `production/qa/evidence/`，负责人试玩确认"不慢了"
-- [ ] 不回退：idle、idle_armed、run（48 帧）、double_jump、crouch、interact、death 的帧与时长不变
+- [ ] After rebuild, every changed clip's tick sequence and hit/fire/invulnerability ticks match the duration table and appendix (script check)
+- [ ] All 131 v6 source images are pixel-identical in new strips
+- [ ] Braking travel ≤ 12 art pixels. Run start reaches 540 screen px/s in 11 ticks
+- [ ] Support-foot sliding during attack advancement ≤ 2 art pixels in active frames (frame-by-frame screenshots)
+- [ ] New aerial drawings use the v6 palette with ≤ 2% head-size difference. Flutter variants match the original pixel-for-pixel outside the mask
+- [ ] Thrust blade visible on active frames with the effects layer enabled
+- [ ] Save changed-clip screenshots and GIFs in `production/qa/evidence/`. Lead playtests and confirms "it no longer feels slow"
+- [ ] No regressions: idle, idle_armed, run (48 frames), double_jump, crouch, interact and death preserve frames and timing
 
 ## GDD Update Required?
 
-否——没有 GDD，brief 无需修改。
+No. There is no GDD and the brief needs no changes.
 
-## 附录：逐帧 tick（旧 → 新）
+## Appendix: Per-frame ticks (old → new)
 
-| 片段 | 旧 | 新 |
+| Clip | Old | New |
 |---|---|---|
 | run_start | 2,2,3,1,3,1,3,1 | 1,1,2,1,2,1,2,1 |
 | run_stop | 1,2,1,3,1,4,1,4,1,1 | 1,2,1,2,1,2,1,2,1,1 |

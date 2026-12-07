@@ -347,7 +347,7 @@
       ]
     }
   },
-  "source": "assets/characters/enemies/gun/source (see readme_zh_cn.md)",
+  "source": "assets/characters/enemies/gun/source (see readme.md)",
   "palette_colours": 30,
   "projectiles": {
     "shell": {

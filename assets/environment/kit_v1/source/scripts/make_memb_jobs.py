@@ -1,4 +1,4 @@
-"""Look B Memory twins (lead 2026-10-27: "B 真实实验室（中性灰白）"): derive the piece prompts and the job list.
+"""Look B Memory twins (lead 2026-10-27: "B working laboratory (neutral gray and off-white)"): derive the piece prompts and the job list.
 
 usage: python scripts/make_memb_jobs.py N_CANDIDATES OUT_JOBS [RAW ...]     (run from kit_v1/source)
 

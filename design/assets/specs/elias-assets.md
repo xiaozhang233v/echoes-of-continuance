@@ -1,6 +1,6 @@
 # Asset Specs — Character: Elias
 
-> **Source**: `docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.md` §4, §7.1, §11; `docs/superpowers/specs/2026-09-28-elias-2d-production-design.zh-CN.md` (motion scope); `design/art/art-bible.md` §5 (locked model rules); `design/art/elias-motion-design.md` (v2 motion numbers, 2026-10-03). User chose existing docs as the profile source — there is no `design/narrative/characters/elias.md`.
+> **Source**: `docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.md` §4, §7.1, §11; `docs/superpowers/specs/2026-09-28-elias-2d-production-design.md` (motion scope); `design/art/art-bible.md` §5 (locked model rules); `design/art/elias-motion-design.md` (v2 motion numbers, 2026-10-03). User chose existing docs as the profile source — there is no `design/narrative/characters/elias.md`.
 > **Art Bible**: design/art/art-bible.md
 > **Generated**: 2026-10-02 · **Updated**: 2026-10-03 (`/asset-spec character:elias --review full`: ASSET-002–011, 013 and 014 respecced for v2; ASSET-020–024 added)
 > **Status**: 24 assets specced / 24 approved / 0 in production / 4 done (001, 017, 018, 019)
@@ -297,7 +297,7 @@ Drawings sample the motion-design §4 curves at phase = (n − 1)/24. Keys are n
 - §5 Elias's state: effort shows, no spins; §5 Pose style: no squash and stretch.
 - §5 Motion rules: the head counters the trunk.
 - §1 Principle 1: the tucked tool stays readable.
-- zh-CN production spec: dodge shows push-off and cushioning.
+- production spec: dodge shows push-off and cushioning.
 
 **Production:** Puppet. Fallback (only for a key the puppet cannot reach): Base prompt + "Low evasive step, [pose from the table]." Pose reference: `05_dodge_low_step.png`. + Avoid.
 

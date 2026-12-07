@@ -7,7 +7,7 @@ extends CanvasLayer
 ## front. A fresh noise field per switch bends the front into irregular
 ## lobes; the motes are placed on that same front, so no ring forms.
 ## Gameplay switches instantly; only the picture takes [member duration].
-## Lead 2026-10-27: "切换时呈现粒子效果，逐渐显示".
+## Lead 2026-10-27: "Show particles during the switch and let the scene appear gradually".
 
 @export var duration := 0.65
 @export var reduced_flash := false

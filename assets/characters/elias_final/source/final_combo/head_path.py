@@ -127,17 +127,17 @@ def plot(rows, ticks, after=False):
     start = np.r_[0, np.cumsum(ticks)[:-1]].tolist()
     xs = [left+t/sum(ticks)*(right-left) for t in start]
     ymap = lambda height: bottom-(height-75)/35*(bottom-top)
-    title = '头部高度：修前 / 修后' if after else '头部高度：修前'
-    draw.text((50, 24), title+' · 21 帧 / 86 tick · 120 px 美术密度', font=font(28), fill='white')
+    title = 'Head height: before / after' if after else 'Head height: before'
+    draw.text((50, 24), title+' · 21 frames / 86 ticks · 120 px art density', font=font(28), fill='white')
     before = statistics([r['before']['center_y_art_px'] for r in rows])
-    note = f"修前：反转 {before['reversals']} 次，最大相邻变化 {before['max_adjacent_dy_art_px']:.3f} px"
+    note = f"Before: {before['reversals']} reversals, maximum adjacent change {before['max_adjacent_dy_art_px']:.3f} px"
     if after:
         stats = statistics([r['after']['center_y_art_px'] for r in rows])
-        note += f"    修后：反转 {stats['reversals']} 次，最大相邻变化 {stats['max_adjacent_dy_art_px']:.3f} px"
+        note += f"    After: {stats['reversals']} reversals, maximum adjacent change {stats['max_adjacent_dy_art_px']:.3f} px"
     draw.text((50, 70), note, font=font(21), fill='#d5dce7')
-    draw.text((1500, 70), '修前', font=font(21), fill='#efa56b')
+    draw.text((1500, 70), 'Before', font=font(21), fill='#efa56b')
     if after:
-        draw.text((1620, 70), '修后', font=font(21), fill='#74e5c5')
+        draw.text((1620, 70), 'After', font=font(21), fill='#74e5c5')
     for height in range(75, 111, 5):
         y = ymap(height)
         draw.line((left, y, right, y), fill='#414956')
@@ -153,13 +153,13 @@ def plot(rows, ticks, after=False):
             draw.ellipse((x-4, y-4, x+4, y+4), fill=color)
             if key == ('after' if after else 'before'):
                 draw.text((x-13, y-29-(i % 2)*23), row['id'], font=font(18), fill=color)
-    for fid, label in [('a4', '命中 1'), ('b4', '命中 2'), ('c4', '命中 3')]:
+    for fid, label in [('a4', 'Hit 1'), ('b4', 'Hit 2'), ('c4', 'Hit 3')]:
         i = next(i for i, r in enumerate(rows) if r['id'] == fid)
         x = xs[i]
         draw.line((x, top, x, bottom), fill='#e87ba1', width=2)
         draw.text((x-28, 105), label, font=font(17), fill='#ff9fc0')
-    draw.text((110, 655), '横轴：累计 tick（帧起点）    纵轴：距固定地面头部中心高度 / 美术 px；折线连接实际帧采样', font=font(21), fill='white')
-    draw.text((110, 694), 'a2：头部受遮挡，模板匹配可信度较低。忽略零差值后统计方向反转；不计循环边界。', font=font(18), fill='#c5cbd5')
+    draw.text((110, 655), 'Horizontal: cumulative ticks (frame starts). Vertical: head center height above fixed ground in art px. Lines join measured frame samples', font=font(21), fill='white')
+    draw.text((110, 694), 'a2: the head is obscured, lowering template confidence. Direction reversals exclude zero differences and the loop boundary.', font=font(18), fill='#c5cbd5')
     canvas.save(HERE / ('head-path-after.png' if after else 'head-path-before.png'))
 
 
@@ -167,7 +167,7 @@ def review_sheet(before, after, rows, density):
     cell_w, cell_h = 510, 230
     sheet = Image.new('RGB', (cell_w*3, cell_h*7+60), '#262a32')
     draw = ImageDraw.Draw(sheet)
-    draw.text((15, 12), '腿部核对 · 每格左修前 / 右修后 · 同倍率、同脚底位置 · 绿线=胯 / 蓝线=靴子固定边界', font=font(20), fill='white')
+    draw.text((15, 12), 'Leg check · left before / right after in each cell · same scale and sole position · green=hip / blue=fixed boot boundary', font=font(20), fill='white')
     for i, row in enumerate(rows):
         x, y = (i % 3)*cell_w, (i//3)*cell_h+60
         crop = (int(30*density), int(90*density), int(165*density), int(161*density))
@@ -176,7 +176,7 @@ def review_sheet(before, after, rows, density):
             cut = cut.resize((243, 128), Image.Resampling.LANCZOS)
             # Uniform 1.8x art-pixel scale; no aspect change in the review.
             sheet.paste(cut, (x+j*255, y+80), cut)
-        draw.text((x+8, y+8), f"{row['id']}  dy={row['applied_dy_art_px']:+.3f}px  腿段×{row['leg_scale_y']:.3f}", font=font(18), fill='white')
+        draw.text((x+8, y+8), f"{row['id']}  dy={row['applied_dy_art_px']:+.3f}px  leg scale ×{row['leg_scale_y']:.3f}", font=font(18), fill='white')
         for key, color in [('hip_y_px', '#74e5c5'), ('ankle_y_px', '#78b5ef')]:
             yy = y+80+(row[key]-crop[1])*128/(crop[3]-crop[1])
             draw.line((x, yy, x+cell_w-6, yy), fill=color)
@@ -202,24 +202,24 @@ def report(rows, ticks, before_images, after_images, density):
                 total_ticks=sum(ticks), hit_frames=['a4', 'b4', 'c4'], hit_ticks=[9, 31, 63],
                 before=before, after=after, clipped_frames=clipped, frames=rows)
     (HERE/'head-path-report.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    lines = ['# 三连击头部轨迹修正', '',
-             f"- 修前反转 **{before['reversals']} 次**，修后 **{after['reversals']} 次**；零差值不计，不计循环边界。",
-             f"- 最大相邻变化：**{before['max_adjacent_dy_art_px']:.3f} → {after['max_adjacent_dy_art_px']:.3f} 美术 px**。",
-             '- 21 帧、86 tick；命中标记为 a4 / b4 / c4（累计 tick 9 / 31 / 63，按画面命中姿势标记）。',
-             '- 每帧由原始身体重新合成，保留既有缩放和横移；上身/手/武器只作同一整数高清像素竖直平移，靴子像素完全不变。',
-             '- head_path.json 的 target_center_y_art_px 可手调：画布 y 向下增大，地面 y=158；高度=158-y。仅腿段作竖直拉伸/压缩。',
-             '- dy 上限为 ±5 美术 px；再量化到整数高清像素，边界向内取整，不超过上限。',
-             '- 被截断的帧：'+(', '.join(clipped) if clipped else '无')+'。',
-             '- a2 遮挡头部：使用同一模板实测中心，但可信度较低；未将相邻帧插值冒充测量。', '',
-             '| 帧 | tick 起点 | 修前中心 y | 修后中心 y | 目标 dy | 实际 dy | 修前相邻差 | 修后相邻差 | 腿段纵向倍率 | 截断 |',
+    lines = ['# Three-hit combo head path correction', '',
+             f"- Direction reversals fell from **{before['reversals']}** to **{after['reversals']}**, ignoring zero differences and the loop boundary.",
+             f"- Maximum adjacent change: **{before['max_adjacent_dy_art_px']:.3f} → {after['max_adjacent_dy_art_px']:.3f} art px**.",
+             '- 21 frames, 86 ticks. The visible contact poses a4 / b4 / c4 mark hits at cumulative ticks 9 / 31 / 63.',
+             '- Recompose each frame from its original body with the existing scale and horizontal offset. Move the upper body, hand and weapon vertically by the same whole number of high-resolution pixels. Boot pixels are identical.',
+             '- Adjust target_center_y_art_px manually in head_path.json. Canvas y increases downward, the ground is y=158 and height=158-y. Only leg segments stretch or compress vertically.',
+             '- Limit dy to ±5 art px, then quantize to whole high-resolution pixels, rounding inward at the limit.',
+             '- Clipped frames:'+(', '.join(clipped) if clipped else 'None')+'.',
+             '- The hand obscures the a2 head. Its center was measured with the same template at lower confidence, without substituting interpolation from adjacent frames.', '',
+             '| Frame | Start tick | Center y before | Center y after | Target dy | Applied dy | Previous-frame delta before | Previous-frame delta after | Vertical leg scale | Clipped |',
              '|---|---:|---:|---:|---:|---:|---:|---:|---:|---|']
     elapsed = 0
     for row, tick in zip(rows, ticks):
         difference = lambda key: '—' if row[key]['adjacent_dy_art_px'] is None else f"{row[key]['adjacent_dy_art_px']:+.3f}"
-        lines.append(f"| {row['id']} | {elapsed} | {row['before']['center_y_art_px']:.3f} | {row['after']['center_y_art_px']:.3f} | {row['requested_dy_art_px']:+.3f} | {row['applied_dy_art_px']:+.3f} | {difference('before')} | {difference('after')} | {row['leg_scale_y']:.3f} | {'是' if row['clipped'] else '否'} |")
+        lines.append(f"| {row['id']} | {elapsed} | {row['before']['center_y_art_px']:.3f} | {row['after']['center_y_art_px']:.3f} | {row['requested_dy_art_px']:+.3f} | {row['applied_dy_art_px']:+.3f} | {difference('before')} | {difference('after')} | {row['leg_scale_y']:.3f} | {'Yes' if row['clipped'] else 'No'} |")
         elapsed += tick
-    lines += ['', '验证：除替换的 c2 外，20 帧原始基线及最终 RGBA 像素一致；所有帧头部校正前后靴子 RGBA 像素不变；上半身不变形；武器矩阵不变；18 个非透视帧武器总长 46 px 断言通过，3 个透视帧保留原透视。两个 GIF 的其余 20 帧解码像素、帧数及 86 tick 时长重读校验通过。', '',
-              '视觉核对结论见 visual_review 字段（核对 head-path-leg-check.png、composed-sheet.png 后填写）。']
+    lines += ['', 'Validation: excluding the replaced c2, original baselines and final RGBA pixels match for 20 frames. Boot RGBA pixels stayed fixed throughout head correction in every frame, upper bodies kept their shape and weapon matrices stayed unchanged. The 18 non-perspective frames passed the 46 px weapon length assertion, while 3 perspective frames retained their projection. For both GIFs, readback confirmed pixels in the other 20 frames, total frame count and 86-tick duration.', '',
+              'See visual_review for the visual findings, entered after inspecting head-path-leg-check.png and composed-sheet.png.']
     config = json.loads((HERE/'head_path.json').read_text(encoding='utf-8'))
     if config.get('visual_review'):
         lines += ['', config['visual_review']]

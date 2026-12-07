@@ -1,23 +1,23 @@
-# v0.11 前景货运与可搭乘平台分离
+# v0.11 Separating foreground freight from the rideable platform
 
-用户澄清：平台可以搭乘，但前景中的运输平台只是动画，必须分开。此前把前景运输效果与场内短程维护载台混作同一个需求，上一轮流畅度测试又使用了固定镜头，漏查了移动视角下的前景视差。
+The user clarified that players can ride the platform, while the foreground transport is purely animated. Earlier work treated the foreground effect and the short-range maintenance shuttle as one requirement. The previous smoothness test also used a fixed camera and missed the foreground parallax under a moving viewpoint.
 
-## 本轮实现
+## Implementation in this pass
 
-- TR-02 为场内悬吊维护平台，位于 y520，保留搭乘、跳离、短程往返、两端停靠、切层和暂停恢复。
-- FRT-01 为近侧装货运输带，载货轮廓位于人物地面下方，独立的 Node2D 不参与碰撞、搭乘或切层占位。
-- 记忆层的三台前景货车始终以 320 px/s 向右行驶，不停车、不折返。路线从 1260 延伸到 2860，两端的不透明供料和出货机箱完整覆盖循环接缝。
-- 现实层对应停机货车和断轨，断轨缺口跟随同一 F-02/H-01 建筑洞口；不让货物在断轨上继续运行。
-- 移除运输带占用区原先会与货车重叠的近景杂物，其他区域的残骸、风管和栏杆保留。
+- TR-02 is the suspended maintenance shuttle in the playable space at y520. Players can ride or jump off it. It travels back and forth over a short distance, docks at either end and supports layer switching and pause/resume.
+- FRT-01 is the near-side loading conveyor. Cargo silhouettes sit below the player's ground level. Its independent Node2D takes no part in collision, riding or occupancy checks during a layer switch.
+- In Memory, three foreground carts run continuously right at 320 px/s without stopping or reversing. The route extends from 1260 to 2860. Opaque supply and discharge housings at either end hide the entire loop seam.
+- Present shows stalled carts and broken rails. The gap follows the same F-02/H-01 structural opening. No cargo runs over the broken track.
+- Removed foreground clutter that overlapped carts in the conveyor area. Debris, ducts and rails elsewhere remain.
 
-## 剩余卡顿的原因
+## Cause of the remaining stutter
 
-environment_layer.gd 将前景偏移强制吸附到 2×2 像素格。镜头以连续位置移动时，前景会累积位移后突然跳两像素，形成周期性顿挫。已去除这项位置取整，保留像素式图形本身。
+environment_layer.gd snapped foreground offsets to a 2×2 pixel grid. Under continuous camera motion the foreground accumulated displacement, then jumped two pixels at once, producing a periodic hitch. Position rounding was removed while retaining the pixel graphics.
 
-在实际平滑跟随镜头移动的 144 FPS 检查中：旧版 399 个样本出现 34 次超过 0.25 px 的额外跳变，最大误差 1.8374 px；修正后同样 399 个样本为 0 次，最大误差 0.0001 px。误差指前景位移相对镜头应有视差的偏离，不是整机帧率承诺。
+In a 144 FPS check with the actual smooth follow camera, the old version produced 34 extra jumps over 0.25 px in 399 samples, with a maximum error of 1.8374 px. After the fix, 399 samples yielded 0 jumps and a maximum error of 0.0001 px. Error measures deviation from the foreground parallax expected for the camera displacement. It gives no system-wide frame-rate guarantee.
 
-## 核对
+## Checks
 
-独立只读复核已检查两类平台的形体、高度、加载状态和轨道关系，前景无碰撞，回收机箱覆盖整车宽高；未发现新的可操作问题。动态回归另外检查单向恒速、接缝回收、暂停冻结、立即恢复及现实停机。
+An independent read-only review checked both platforms' shapes, heights, loading states and track alignment. The foreground has no collision and the receiving housing covers the whole cart in width and height. No new actionable problems were found. Dynamic regressions also checked constant one-way speed, recycling at the seam, freezing on pause, immediate resumption and shutdown in Present.
 
-最终全套结果与导出版通关记录见 VERIFICATION.txt。预览 foreground-and-shuttle.gif 为九秒、50 FPS 的实际游戏画面，采用游戏真实跟随镜头，展示人物搭乘上方平台与下方货运持续向右运行。预览采样率与游戏运行帧率不同。
+See VERIFICATION.txt for the full results and exported-build playthrough. The nine-second, 50 FPS foreground-and-shuttle.gif preview uses actual gameplay and the game's follow camera. It shows the character riding the upper platform while the freight below keeps moving right. The preview sampling rate differs from the runtime frame rate.

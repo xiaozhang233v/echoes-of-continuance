@@ -203,11 +203,11 @@
     "run48_47.png": "d1b4bae00921667decc3e7fddf01e492edb4280bd62bba61373cc45231fe0698"
   },
   "notes_zh": [
-    "- 参考头为第 31 帧，总差异 8320；次选 46 为 8335。头部遮罩已去除第 0 帧的拳头像素及各帧与围巾前景重叠的边线。所有轮廓和前景修正均在 edits.json，未改任何源颜色。",
-    "- 名义参考盒为 `[102,27,138,48]`（半开坐标）。按修订规则 4 将左边界扩至 x98，清除该边接合处的原工具残片；上、下、右边界不变。额外区域在参考帧没有非前景像素，因此不增加绘制内容。",
-    "- 规则冲突的具体证据：参考 31 的 `(116,40)` 是围巾 RGB `(219,183,152)`，规则 1 要求从参考块排除；第 0 帧在配准位置 `(116,41)` 原本是黑色头/工具轮廓，并非围巾，规则 3 要求清除。输出因此产生新增封闭透明孔。第 24 帧同点原为 `(93,81,71)`，第 28 帧 `(116,40)` 原为头发 `(48,37,31)`，也不能误标成前景来保留。",
-    "- 第 31 帧下巴旁 `(129,47)` 本来透明，邻接下巴和围巾，严格缺口判定也会报告原有凹口。未擅自复制邻点或填补参考模板。此前针对初步候选 46 的单像素修补问题已失效；单点修补也不足以解决参考围巾切口与其他帧不重合的问题。",
-    "- 继续满足全部验收需要明确允许处理参考块中的围巾切口，并允许清理名义盒之外的原始发梢；这会改变当前规则 1–3 的严格复制范围。当前交付是可复现的失败预览，不是可集成版本。"
+    "- Reference head is frame 31 with total difference 8320. Runner-up frame 46 scored 8335. The head mask excludes the frame-0 fist and edge lines overlapping scarf foreground in each frame. All contour and foreground corrections are in edits.json, without changing source colors.",
+    "- Nominal reference box `[102,27,138,48]` (half-open). Under revised rule 4, the left boundary extends to x98 to clear an original tool fragment at the junction. Top, bottom and right bounds remain unchanged. The extra area has no non-foreground pixels in the reference frame and adds no drawing.",
+    "- Concrete rule conflict: reference 31 pixel `(116,40)` is scarf RGB `(219,183,152)` and rule 1 requires excluding it from the reference block. At registered position `(116,41)` in frame 0 the original is a black head/tool outline, outside the scarf, so rule 3 requires clearing it. Output gains an enclosed transparent hole. The same point in frame 24 was `(93,81,71)`, and frame 28 `(116,40)` was hair `(48,37,31)`. These cannot be mislabeled as foreground to keep them.",
+    "- Frame 31 pixel `(129,47)` beside the chin is originally transparent and neighbors the chin and scarf. Strict gap detection therefore reports the existing notch. Neighboring points were not arbitrarily copied and the reference template was not filled. The earlier single-pixel repair question for preliminary candidate 46 is obsolete. A single repair would also be insufficient to align the scarf cutout in the reference with other frames.",
+    "- Meeting all checks still requires explicit permission to handle the scarf cutout in the reference block and clear original hair tips outside the nominal box, changing the strict copying scope of current rules 1–3. The current delivery is a reproducible failing preview, unsuitable for integration."
   ],
   "nominal_box": [
     102,

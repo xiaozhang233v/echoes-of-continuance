@@ -1,65 +1,65 @@
-# new-demo 上传副本验证
+# Verification of the new-demo upload copy
 
-日期：2026-11-27。基线为远程 `demo` 的 `66a29c501c49fde4e9ac2c4fb842fce2596320e3`。Godot 4.7.2 / GL Compatibility。
+Date: 2026-11-27. Baseline: `66a29c501c49fde4e9ac2c4fb842fce2596320e3` on remote `demo`. Godot 4.7.2 / GL Compatibility.
 
-## 自动检查
+## Automated checks
 
-首批 17 套检查中 16 套通过，1 套存在与基线相同的时序敏感失败。逻辑检查使用 `--headless --fixed-fps 60`；移动桥顿帧检查依赖真实时钟，单独使用 `--headless --max-fps 60`。
+Of the first 17 suites, 16 passed and 1 had the same timing-sensitive failure as the baseline. Logic checks used `--headless --fixed-fps 60`. The moving-bridge hitstop check depends on the real clock and ran separately with `--headless --max-fps 60`.
 
-| 套件 | 结果 | 实际输出 |
+| Suite | Result | Actual output |
 |---|---|---|
-| `room_return_visibility_checks` | 通过 | ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0 |
-| `room_return_input_checks` | 通过 | ROOM RETURN INPUT CHECKS PASSED (302), failures=0 |
-| `r1_natural_prop_checks` | 通过 | R1 NATURAL PROP CHECKS PASSED (79), failures=0 |
-| `visual_environment_checks` | 通过 | VISUAL ENVIRONMENT CHECKS PASSED (156), failures=0 |
-| `camera_pixel_checks` | 通过 | CAMERA PIXEL CHECKS PASSED (4) |
-| `motion_feel_checks` | 通过 | MOTION FEEL CHECKS PASSED (575) |
-| `vertical_slice_checks` | 通过 | VERTICAL SLICE CHECKS PASSED (74) |
-| `slice_route_playthrough` | 通过 | SLICE ROUTE PLAYTHROUGH PASSED (52) |
-| `layer_state_checks` | 通过 | LAYER STATE CHECKS PASSED (2836) |
-| `puzzle_feedback_checks` | 通过 | PUZZLE FEEDBACK CHECKS PASSED (78) |
-| `room_readability_checks` | 通过 | ROOM READABILITY CHECKS PASSED (75) |
-| `reachability_checks` | 通过 | REACHABILITY CHECKS PASSED (2818; 561 attempts) |
-| `enemy_body_checks` | 通过 | ENEMY BODY CHECKS PASSED (47) |
-| `combat_checks` | 通过 | COMBAT CHECKS PASSED (45) |
-| `variant_and_feel_checks` | 通过 | VARIANT AND FEEL CHECKS PASSED (55) |
-| `background_seam_checks` | 通过 | BACKGROUND SEAM AUDIT: 0 observations {  }, 9 accepted |
-| `moving_bridge_hitstop_checks` | 本机间歇失败，见下文 | FAIL: impact 20 resumes without a jump；MOVING BRIDGE HITSTOP CHECKS FAILED 1/415 |
+| `room_return_visibility_checks` | Passed | ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0 |
+| `room_return_input_checks` | Passed | ROOM RETURN INPUT CHECKS PASSED (302), failures=0 |
+| `r1_natural_prop_checks` | Passed | R1 NATURAL PROP CHECKS PASSED (79), failures=0 |
+| `visual_environment_checks` | Passed | VISUAL ENVIRONMENT CHECKS PASSED (156), failures=0 |
+| `camera_pixel_checks` | Passed | CAMERA PIXEL CHECKS PASSED (4) |
+| `motion_feel_checks` | Passed | MOTION FEEL CHECKS PASSED (575) |
+| `vertical_slice_checks` | Passed | VERTICAL SLICE CHECKS PASSED (74) |
+| `slice_route_playthrough` | Passed | SLICE ROUTE PLAYTHROUGH PASSED (52) |
+| `layer_state_checks` | Passed | LAYER STATE CHECKS PASSED (2836) |
+| `puzzle_feedback_checks` | Passed | PUZZLE FEEDBACK CHECKS PASSED (78) |
+| `room_readability_checks` | Passed | ROOM READABILITY CHECKS PASSED (75) |
+| `reachability_checks` | Passed | REACHABILITY CHECKS PASSED (2818; 561 attempts) |
+| `enemy_body_checks` | Passed | ENEMY BODY CHECKS PASSED (47) |
+| `combat_checks` | Passed | COMBAT CHECKS PASSED (45) |
+| `variant_and_feel_checks` | Passed | VARIANT AND FEEL CHECKS PASSED (55) |
+| `background_seam_checks` | Passed | BACKGROUND SEAM AUDIT: 0 observations {  }, 9 accepted |
+| `moving_bridge_hitstop_checks` | Intermittent local failure, see below | FAIL: impact 20 resumes without a jump; MOVING BRIDGE HITSTOP CHECKS FAILED 1/415 |
 
-11 月 27 日地基回修后重新运行的 6 套检查全部通过：
+All 6 suites rerun after the November 27 foundation correction passed:
 
-| 套件 | 结果 | 实际输出 |
+| Suite | Result | Actual output |
 |---|---|---|
-| `foundation_texture_checks` | 通过 | FOUNDATION TEXTURE CHECKS PASSED (2298), failures=0 |
-| `visual_environment_checks` | 通过 | VISUAL ENVIRONMENT CHECKS PASSED (156), failures=0 |
-| `r1_natural_prop_checks` | 通过 | R1 NATURAL PROP CHECKS PASSED (79), failures=0 |
-| `vertical_slice_checks` | 通过 | VERTICAL SLICE CHECKS PASSED (74) |
-| `room_return_visibility_checks` | 通过 | ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0 |
-| `slice_route_playthrough` | 通过 | SLICE ROUTE PLAYTHROUGH PASSED (52) |
+| `foundation_texture_checks` | Passed | FOUNDATION TEXTURE CHECKS PASSED (2298), failures=0 |
+| `visual_environment_checks` | Passed | VISUAL ENVIRONMENT CHECKS PASSED (156), failures=0 |
+| `r1_natural_prop_checks` | Passed | R1 NATURAL PROP CHECKS PASSED (79), failures=0 |
+| `vertical_slice_checks` | Passed | VERTICAL SLICE CHECKS PASSED (74) |
+| `room_return_visibility_checks` | Passed | ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0 |
+| `slice_route_playthrough` | Passed | SLICE ROUTE PLAYTHROUGH PASSED (52) |
 
-## 移动桥检查的原版对照
+## Moving-bridge check against the original
 
-首批在第 20 次受击的 `resumes without a jump` 断言失败。保留首次失败，再分别对基线和上传副本独立运行三次，未修改测试与受击逻辑：
+The initial run failed the `resumes without a jump` assertion on impact 20. The first failure was retained, then the baseline and upload copy were each run independently three times without changing the test or impact logic:
 
-| 对照 | 次数 | 结果 |
+| Comparison | Run | Result |
 |---|---|---|
-| 原版 demo | 1 | FAIL: impact 20 resumes without a jump；MOVING BRIDGE HITSTOP CHECKS FAILED 1/417 |
-| 上传副本 | 1 | FAIL: impact 18 resumes without a jump；MOVING BRIDGE HITSTOP CHECKS FAILED 1/415 |
-| 原版 demo | 2 | MOVING BRIDGE HITSTOP CHECKS PASSED (419; 20 impacts) |
-| 上传副本 | 2 | MOVING BRIDGE HITSTOP CHECKS PASSED (415; 20 impacts) |
-| 原版 demo | 3 | FAIL: impact 19 resumes without a jump；MOVING BRIDGE HITSTOP CHECKS FAILED 1/423 |
-| 上传副本 | 3 | FAIL: impact 19 resumes without a jump；MOVING BRIDGE HITSTOP CHECKS FAILED 1/427 |
+| Original demo | 1 | FAIL: impact 20 resumes without a jump; MOVING BRIDGE HITSTOP CHECKS FAILED 1/417 |
+| Upload copy | 1 | FAIL: impact 18 resumes without a jump; MOVING BRIDGE HITSTOP CHECKS FAILED 1/415 |
+| Original demo | 2 | MOVING BRIDGE HITSTOP CHECKS PASSED (419; 20 impacts) |
+| Upload copy | 2 | MOVING BRIDGE HITSTOP CHECKS PASSED (415; 20 impacts) |
+| Original demo | 3 | FAIL: impact 19 resumes without a jump; MOVING BRIDGE HITSTOP CHECKS FAILED 1/423 |
+| Upload copy | 3 | FAIL: impact 19 resumes without a jump; MOVING BRIDGE HITSTOP CHECKS FAILED 1/427 |
 
-两份版本均出现一次通过、两次相同类型失败，因此保留为本机已知的间歇检查问题。本记录不把整批检查写成全绿，也不以复测覆盖首次失败。此轮没有修改物理、顿帧实现或容差。该问题的根因尚未完成定位。
+Both versions passed once and failed twice in the same way, so this remains a known intermittent local check failure. The batch did not pass in full and the reruns do not replace the first failure. This pass made no changes to physics, hitstop or tolerances. The root cause had yet to be identified.
 
-## 画面、布局和范围
+## Visuals, layout and scope
 
-- 基线与地基最终回修后的全部 **65 个静态碰撞体**，矩形和碰撞层位逐项一致。
-- 上传副本完成 R1–R8 两层及窗景、电缆的 **19 张实际窗口采集**，没有脚本或着色器编译错误；仓库保留 4 张代表性最终图，完整采集保留在本机。
-- [最终 R1](evidence/demo-upload-2026-11-27/final/r1-present.png)、[R3 记忆层](evidence/demo-upload-2026-11-27/final/r3-memory.png)、[R7](evidence/demo-upload-2026-11-27/final/r7-present.png)、[R8](evidence/demo-upload-2026-11-27/final/r8-present.png)。
-- [地基回修](foundation-polish-2026-11-27.md)包含与用户指出问题一致位置的前后图，确认左侧黑色剪影消失，原图细节恢复。桌面实际工程的新增 2298 项检查也通过。
-- 玩家、敌人、镜头、角色贴图与 manifest 沿用远程 demo；项目配置保留明确的 60 Hz 与英语回退。
-- 本机窗口日志有 shader-cache 用户目录写入提示；个别既有检查退出时有资源清理诊断，原始日志保留。这些与脚本／着色器编译错误分别记录。
-- 自动采集脚本会定位角色并停用敌人，便于比较画面；不能据此宣称真人通关、输入延迟或稳定 60 FPS 已验收。
+- All **65 static colliders** match the baseline after the final foundation correction, rectangle by rectangle and collision layer by collision layer.
+- The upload copy produced **19 actual window captures** of both layers in R1–R8, the window views and the cables, without script or shader compilation errors. The repository retains 4 representative final shots and the full capture set is stored locally.
+- [Final R1](evidence/demo-upload-2026-11-27/final/r1-present.png), [R3 Memory](evidence/demo-upload-2026-11-27/final/r3-memory.png), [R7](evidence/demo-upload-2026-11-27/final/r7-present.png), [R8](evidence/demo-upload-2026-11-27/final/r8-present.png).
+- The [foundation correction](foundation-polish-2026-11-27.md) includes before/after shots at the location the user identified. They confirm that the black silhouette on the left is gone and the original image detail has returned. The 2298 added checks also passed in the actual desktop project.
+- The player, enemies, camera, character textures and manifest come from the remote demo. The project configuration explicitly retains 60 Hz and the English fallback.
+- The local window log contains a shader-cache user-directory write diagnostic. Some existing checks log resource-cleanup diagnostics on exit. The raw logs retain these separately from script/shader compilation errors.
+- The capture script positions the character and disables enemies for visual comparison. These captures do not establish a human playthrough, input latency or stable 60 FPS.
 
-[原始结果与日志](evidence/demo-upload-2026-11-27/) · [与原版的逐项变化](../../docs/demo-update-2026-11-26.md)。
+[Raw results and logs](evidence/demo-upload-2026-11-27/) · [Changes from the original](../../docs/demo-update-2026-11-26.md).

@@ -1,100 +1,100 @@
-# 动作定稿第三轮接入第二次修正记录（2026-11-15）
+# Final movement integration, round three, second correction (2026-11-15)
 
-按 `CODEX_TASK_move-integration3-fix2-2026-11-15.md` 完成两项修正。指定 **11 套检查全部 exit 0**：10 套共 **4097 项断言**，另有接缝审计 **0 observations / 9 accepted**。未新增系统，最终玩家动作、物理和敌人参数保持本轮开始时的值；没有进行手感确认。
+Completed both corrections under `CODEX_TASK_move-integration3-fix2-2026-11-15.md`. **All 11 required suites exited 0**. Ten suites ran **4097 assertions**, and the seam audit reported **0 observations / 9 accepted**. No new systems were added. Final player movement, physics and enemy parameters match their values at the start of this pass. Feel was not evaluated.
 
-本轮仅修改两个房间脚本、两个相关检查、关卡尺寸文档及本报告，新增文字日志和测量 JSON。分支仍为 `fix/slice-review-2026-11-03`，HEAD 仍为 `878bdf9c106611082a82567e1aa2b0bca1edb4b3`。未提交、推送、切分支、stash、联网、出图、使用 computer-use 或浏览器。工作区原有改动保留；本轮字节基线在 `.scratch/move-integration3-fix2-baseline/`。
+Changed only two room scripts, two related checks, the level dimension document and this report, and added text logs and measurement JSON. The branch remained `fix/slice-review-2026-11-03` at HEAD `878bdf9c106611082a82567e1aa2b0bca1edb4b3`. No commit, push, branch switch, stash, network access, image generation, computer-use or browser use. Existing worktree changes were retained. The byte baseline is in `.scratch/move-integration3-fix2-baseline/`.
 
-## 本轮：房间边界与间隙
+## This pass: room boundaries and gaps
 
-`slice_layout.gd` 保持原字节。R4 撤掉新增的 `x1` 和 `frame_rect.size.x` 扩张；R7 撤掉新增的 `x1 = F3_SPAN.y`，保留 HEAD 原有的三层房间高度计算，使相机范围恢复原宽。
+`slice_layout.gd` remains byte-identical. R4 removes the added `x1` and `frame_rect.size.x` expansions. R7 removes the added `x1 = F3_SPAN.y` while retaining HEAD's original three-floor height calculation, restoring the original camera width.
 
-| 项目 | 本轮开始 | 本轮完成 |
+| Item | Start of pass | End of pass |
 |---|---|---|
-| R4 房间范围 | 6400..9532 | **6400..9472**，宽 3072 |
-| R4 FAULT | 7400..7970 | **7400..7970，570 px** |
-| R7 房间范围 | 15104..18236 | **15104..18176**，宽 3072 |
-| R7 BRIDGE | 16620..17190 | **16560..17130，570 px** |
-| R7 西楼梯 | 15960..16395 | 15900..16335 |
-| R7 F2 西平台 | 16395..16620 | 16335..16560 |
-| R7 分流器 / 锁销 | 16470 / 16585 | 16410 / 16525 |
-| R7 东楼梯 / 出口门 x | 17520..17955 / 18196 | 17460..17895 / 18136 |
+| R4 room bounds | 6400..9532 | **6400..9472**, width 3072 |
+| R4 FAULT | 7400..7970 | **7400..7970, 570 px** |
+| R7 room bounds | 15104..18236 | **15104..18176**, width 3072 |
+| R7 BRIDGE | 16620..17190 | **16560..17130, 570 px** |
+| R7 west stairs | 15960..16395 | 15900..16335 |
+| R7 F2 west platform | 16395..16620 | 16335..16560 |
+| R7 diverter / locking pin | 16470 / 16585 | 16410 / 16525 |
+| R7 east stairs / exit door x | 17520..17955 / 18196 | 17460..17895 / 18136 |
 
-R4 保留断层远端至 `FAR_GATE_X=9360` 的东移 60 px；末门碰撞右端 9400 到房间东界尚有 72 px。R7 近端路线西移 60 px，派生地板、楼梯、交互点、检查点、灯和演示路线随常量移动；东侧地形、灯及 Arc 恢复原位置，Arc x=17350。`POWER=15780`、`TERMINAL=15600`、入口均不动。西楼梯起点 15900 距供电交互范围右端 15870 为 30 px，距最近固定接线盒美术右端约 15882 为 18 px；距终端美术右端约 15628 为 272 px，距入口检查点触发区右端 15204 为 696 px，没有空间不足的停止条件。
+R4 retains the 60 px eastward shift from the far side of the break to `FAR_GATE_X=9360`. The final door's right collision edge at 9400 leaves 72 px to the room's east boundary. The R7 near-side route moves 60 px west, taking derived floors, stairs, interactions, checkpoints, lights and the demo route with it. Eastern terrain, lights and Arc return to their original positions, with Arc x=17350. `POWER=15780`, `TERMINAL=15600` and the entrance stay put. The west stairs start at 15900, 30 px beyond the power interaction's right edge at 15870 and 18 px beyond the nearest fixed junction-box art's right edge near 15882. This leaves 272 px to the terminal art's right edge near 15628 and 696 px to the entrance checkpoint trigger's right edge at 15204. Insufficient clearance did not trigger a stop.
 
-接缝审计先复现 **27 observations / 4 accepted**。随后通过 `git show HEAD:<path>` 临时读取 HEAD 的两个房间脚本作受控几何对照，其他文件保持一致；运行后用 `finally` 按字节恢复当前脚本，没有 stash 或分支操作。对照为 **0 observations / 9 accepted**。
+The seam audit first reproduced **27 observations / 4 accepted**. For a controlled geometry comparison, `git show HEAD:<path>` temporarily read both room scripts from HEAD while keeping other files constant. After running, `finally` restored the current scripts byte for byte without stash or branch operations. The control gave **0 observations / 9 accepted**.
 
-仅修正几何、仍用旧审计坐标时，所有 R4/R5、R7/R8 交界重叠和断头消失，剩余 5 项恰好是已批准的 R4 记忆层屋顶缺口随宽度变为 460 px，以及 R7 桥槽西端原有四个断口西移 60 px。因此 `background_seam_checks.gd` 将这两条既有例外的矩形改为从 `FAULT`、`BRIDGE` 常量计算，种类、层和批准理由不变。最终 **0 observations / 9 accepted**；全部八个房间的 `frame_rect` 与 HEAD 几何对照完全一致，九条例外在坐标归一化后逐项相同，没有增加例外种类或掩盖交界问题。
+With only geometry corrected and the old audit coordinates retained, all overlaps and dangling ends at R4/R5 and R7/R8 disappeared. The remaining 5 observations correspond exactly to the approved R4 Memory roof gap widening to 460 px and the four existing breaks at the west end of the R7 bridge slot moving 60 px west. `background_seam_checks.gd` now derives the rectangles of these two existing exceptions from `FAULT` and `BRIDGE`. Their types, layers and approval reasons are unchanged. Final result: **0 observations / 9 accepted**. `frame_rect` for all eight rooms matches the HEAD geometry control exactly. All nine exceptions match individually after coordinate normalization, with no added exception types or hidden boundary issues.
 
-尺寸说明已同步到 `design/levels/vertical-slice-outer-core.md`。静态坐标及净空记录在 `fix2-measurements.json`，原始审计 JSON 在 `fix2-logs/background_seam_checks-{before,head-rooms,geometry-fixed,final}.json`。
+Dimensions are updated in `design/levels/vertical-slice-outer-core.md`. Static coordinates and clearance are in `fix2-measurements.json`, and the raw audit JSON in `fix2-logs/background_seam_checks-{before,head-rooms,geometry-fixed,final}.json`.
 
-## 本轮：堡垒头顶滑落断言
+## This pass: sliding off the Bulwark's head
 
-先以原检查复现 **32 tick > 30 tick**。随后仅临时把真实玩家场景的 `apex_hang_speed` 从 230 改为 100，运行原头顶滑落用例的诊断副本，再恢复 230 重跑；其他玩家和敌人值保持不变。按物理帧记录如下：
+The original check reproduced **32 ticks > 30 ticks**. Temporarily changed only `apex_hang_speed` in the actual player scene from 230 to 100, ran a diagnostic copy of the original head-slide case, then restored 230 and reran. All other player and enemy values stayed fixed. Physics-frame observations follow:
 
-| 悬停阈值 | 堡垒头上滑动 | 离开头顶后至地面 | 总时间 | 巡犬总时间 |
+| Hover threshold | Sliding on the Bulwark's head | From leaving the head to landing | Total time | Patrol hound total |
 |---|---:|---:|---:|---:|
-| 100（临时对照） | 12 tick | 18 tick | **30 tick** | 25 tick |
-| 230（恢复后） | 12 tick | 20 tick | **32 tick** | 27 tick |
+| 100 (temporary control) | 12 tick | 18 tick | **30 tick** | 25 tick |
+| 230 (restored) | 12 tick | 20 tick | **32 tick** | 27 tick |
 
-`player.gd` 的低速半重力分支在离开头顶、竖直速度从 0 起增后生效，扩大阈值延长了这段下落；头上滑动没有增加。原因符合任务要求，因此仅把堡垒断言上限改成 **32 + 2 = 34 tick**，巡犬仍为 30；注释明确记载主程于 2026-11-15 接受加长悬停。未修改滑动行为。`player.gd`、`player_texel1.tscn` 均与本轮开始时逐字节一致，最终阈值为 **230**。
+The low-speed half-gravity branch in `player.gd` takes effect after the player leaves the head and vertical speed starts increasing from 0. Increasing the threshold extended that fall while time on the head stayed constant. This matched the task's expected cause, so only the Bulwark assertion limit changed to **32 + 2 = 34 ticks**. The patrol hound limit remains 30. A comment records the lead's acceptance of longer hover on 2026-11-15. Sliding behavior is unchanged. `player.gd` and `player_texel1.tscn` match the start of this pass byte for byte, and the final threshold is **230**.
 
-逐帧日志：`fix2-logs/enemy_head_probe-apex100.log`、`enemy_head_probe-apex230.log`；完整套件复现与修复日志：`enemy_body_checks-before.log`、`enemy_body_checks-final.log`。诊断副本位于 `.scratch/enemy_head_fix2_probe.gd`，未加入正式测试入口。
+Per-frame logs: `fix2-logs/enemy_head_probe-apex100.log` and `enemy_head_probe-apex230.log`. Full-suite reproduction and fix logs: `enemy_body_checks-before.log` and `enemy_body_checks-final.log`. The diagnostic copy is in `.scratch/enemy_head_fix2_probe.gd` outside the formal test entry points.
 
-## 本轮验收
+## Acceptance for this pass
 
-Godot 实测版本 `4.7.2.stable.official.ed1daf0bf`。11 套均使用 `--headless --fixed-fps 60 --path game --log-file <工作区绝对路径> -s res://tests/<name>.gd`，等待实际进程退出。未运行本清单以外的全量 34 套回归。
+Verified Godot version `4.7.2.stable.official.ed1daf0bf`. All 11 suites ran with `--headless --fixed-fps 60 --path game --log-file <absolute-workspace-path> -s res://tests/<name>.gd`, waiting for each process to exit. The full 34-suite regression outside this list was not run.
 
-| 检查 | 结果 |
+| Check | Result |
 |---|---:|
 | background_seam_checks | 0 observations / 9 accepted |
-| reachability_checks | 2818 项，561 次尝试 |
-| vertical_slice_checks | 74 项 |
-| slice_route_playthrough | 52 项；health=4、deaths=0 |
-| room_scale_checks | 17 项 |
-| room_readability_checks | 75 项 |
-| structure_checks | 7 项 |
-| enemy_body_checks | 47 项 |
-| motion_feel_checks | 572 项 |
-| three_hit_checks | 333 项 |
-| hound_interaction_checks | 102 项 |
+| reachability_checks | 2818 checks, 561 attempts |
+| vertical_slice_checks | 74 checks |
+| slice_route_playthrough | 52 checks; health=4, deaths=0 |
+| room_scale_checks | 17 checks |
+| room_readability_checks | 75 checks |
+| structure_checks | 7 checks |
+| enemy_body_checks | 47 checks |
+| motion_feel_checks | 572 checks |
+| three_hit_checks | 333 checks |
+| hound_interaction_checks | 102 checks |
 
-结果汇总：`production/qa/evidence/elias-move-2026-11-15/fix2-test-results.json`；全部命令、退出码、诊断及最终日志：同目录 `fix2-logs/`。范围核验见 `fix2-scope-verification.json`：7135 个已跟踪文件的本轮基线哈希中仅五个预期文件改变；本报告本来未跟踪，单独比对。动作资源、玩家代码/场景、敌人实现与参数、全局房间布局未改；范围 `git diff --check` 通过。独立只读复核未发现问题。
+Results: `production/qa/evidence/elias-move-2026-11-15/fix2-test-results.json`. All commands, exit codes, diagnostics and final logs: `fix2-logs/` in the same directory. Scope verification in `fix2-scope-verification.json` shows only five expected changes among 7135 tracked baseline hashes. This report was already untracked and was compared separately. Movement assets, player code/scene, enemy implementation and parameters, and global room layout were unchanged. Scope `git diff --check` passed. Independent read-only review found no issues.
 
-日志仍含既有系统根证书读取错误及部分套件退出时的 RID、ObjectDB、资源释放提示；未出现脚本错误或失败断言，所有最终进程 exit 0。本轮按要求不采集画面，旧截图/GIF保留为历史证据，不能代表本轮新坐标。工作已完成，到此停止。
+Logs retain existing system root-certificate errors and some RID, ObjectDB and resource-release diagnostics on suite exit. No script errors or failed assertions occurred. Every final process exited 0. No images were captured for this pass per the request. Old screenshots/GIFs are historical evidence and do not show the new coordinates. Work stopped at completion.
 
 <details>
-<summary>上一轮五项修正的历史记录（其房间东界扩张与重叠结论已由上文本轮结果替代）</summary>
+<summary>Historical record of the previous five corrections (the current results above supersede its east-boundary expansion and overlap conclusions)</summary>
 
-以下保留原报告内容以便追溯。其“本轮”均指 `CODEX_TASK_move-integration3-fix-2026-11-15.md`，并非本次 fix2。
+The original report follows for traceability. References below to "this pass" mean `CODEX_TASK_move-integration3-fix-2026-11-15.md`, before the current fix2.
 
-## 上一轮记录
+## Previous pass
 
-按 `CODEX_TASK_move-integration3-fix-2026-11-15.md` 完成五项修正。指定 **11 套检查全部通过，共 4155 项断言**；真实窗口重新采集巡犬三连击，并补齐 R4、R7 加宽后的跑跳截图。**没有确认手感。**
+Completed five corrections under `CODEX_TASK_move-integration3-fix-2026-11-15.md`. **All 11 required suites passed, totaling 4155 assertions**. An actual-window capture of the patrol hound three-hit sequence was repeated, and running-jump screenshots were added for the widened R4 and R7 gaps. **Feel was not confirmed.**
 
-分支保持 `fix/slice-review-2026-11-03`，HEAD 保持 `878bdf9c106611082a82567e1aa2b0bca1edb4b3`。未提交、推送、切分支、联网、生成美术、使用 computer-use 或浏览器。任务开始时已有大量未提交内容；本轮比较基线是 `.scratch/move-integration3-fix-baseline/`，其中保留修正前报告。以下为本轮最终结果，上一轮失败记录不代表当前状态。
+Branch remained `fix/slice-review-2026-11-03` and HEAD `878bdf9c106611082a82567e1aa2b0bca1edb4b3`. No commit, push, branch switch, network access, art generation, computer-use or browser use. Many uncommitted changes already existed. The comparison baseline is `.scratch/move-integration3-fix-baseline/` and includes the pre-correction report. The following are the final results of that pass. Failures from the previous pass do not represent its final state.
 
-## 1. 跳跃高度补偿
+## 1. Jump height compensation
 
-`game/player/player.gd` 增加导出变量 `apex_compensation_scale := 1.0`，只乘入原顶点补偿项；默认值保留旧公式行为。`player_texel1.tscn` 设为 **0.78**，`apex_hang_speed=230`、`apex_gravity_scale=0.5`、视觉阈值 -100/100 不变。
+`game/player/player.gd` adds exported variable `apex_compensation_scale := 1.0` as a multiplier only on the existing apex compensation term. Its default preserves the old formula. `player_texel1.tscn` sets it to **0.78**. `apex_hang_speed=230`, `apex_gravity_scale=0.5` and visual thresholds -100/100 stay unchanged.
 
-真实玩家场景、60 Hz 平地 fixture；最终参数每种模式重复三次，结果一致。旧参数对照为 `apex_hang_speed=100`、补偿倍率1。art_scale=1，位移数值等于 art px。
+Actual player scene on a 60 Hz flat-ground fixture. Each mode was repeated three times at the final parameters with identical results. The old control used `apex_hang_speed=100` with compensation multiplier 1. With art_scale=1, displacement values equal art px.
 
-| 项目 | 旧参数 | 修正后 | 比较 |
+| Item | Old parameters | After correction | Comparison |
 |---|---:|---:|---|
-| 原地单跳顶点高度 | 113.915573 | 113.830978 px | 比指定113.915573低0.084595 px |
-| 满速跑跳顶点高度 | 113.900421 | 113.815109 px | 比指定113.915573低0.100464 px |
-| 单跳／跑跳滞空 | 41 | 45 tick | 只记录，无目标约束 |
-| 满速跑跳水平距离 | 251.619747 | 276.165585 px | +9.755132% |
-| 二段跳额外高度（原地、跑动） | 67.004074 | 66.535187 px | 差0.468887 px，满足≤0.5 |
-| 二段跳总滞空 | 64 | 70 tick | 只记录，无目标约束 |
+| Standing single-jump apex height | 113.915573 | 113.830978 px | 0.084595 px below the specified 113.915573 |
+| Full-speed running-jump apex height | 113.900421 | 113.815109 px | 0.100464 px below the specified 113.915573 |
+| Single/running jump airtime | 41 | 45 tick | Recorded only; no target constraint |
+| Full-speed running-jump horizontal distance | 251.619747 | 276.165585 px | +9.755132% |
+| Extra double-jump height (standing and running) | 67.004074 | 66.535187 px | Difference 0.468887 px, within ≤0.5 |
+| Total double-jump airtime | 64 | 70 tick | Recorded only; no target constraint |
 
-`motion_feel_checks` 删除旧42 tick目标，单跳、跑跳和二段额外高度均按半像素验证。测量原文及16条记录在 `fix-logs/jump-fix-final.log`、`fix-physics-measurements.json`；复现脚本为 `.scratch/measure_jump_fix.gd`。
+`motion_feel_checks` removes the old 42-tick target. Single-jump, running-jump and extra double-jump heights are all checked within half a pixel. Raw measurements and 16 records: `fix-logs/jump-fix-final.log`, `fix-physics-measurements.json`. Reproduction script: `.scratch/measure_jump_fix.gd`.
 
-## 2. 弹刀退回11 px
+## 2. Deflect retreats 11 px
 
-`game/assets/characters/elias/manifest.json` 的 deflect 每帧改为恒速，删除 `dx_per_tick`、`vx_per_tick`。manifest 的 vx 单位是 **art px/s ×2**，运行时除以2，因此转换为 `sum(dx_per_tick) * 120 / ticks`，不是直接乘60。
+Deflect in `game/assets/characters/elias/manifest.json` now uses constant speed per frame and removes `dx_per_tick` and `vx_per_tick`. Manifest vx uses **art px/s ×2** and is divided by 2 at runtime, so conversion uses `sum(dx_per_tick) * 120 / ticks` instead of simply multiplying by 60.
 
-| 帧 | ticks | manifest vx（首尾相同） | 目标位移 |
+| Frame | ticks | Manifest vx (same at start and end) | Target displacement |
 |---|---:|---:|---:|
 | d1 | 2 | -120 | -2 px |
 | dm1 | 2 | -120 | -2 px |
@@ -104,49 +104,49 @@ Godot 实测版本 `4.7.2.stable.official.ed1daf0bf`。11 套均使用 `--headle
 | d4 | 4 | 0 | 0 |
 | d5 | 7 | 0 | 0 |
 
-实测发现仅改manifest仍只退10 px：玩家先递减反应计时，首个物理步取tick1，漏掉tick0的1 px。`player.gd` 因此仅对deflect的根运动采样减去当前delta；反应总长26 tick、cancel_from=16、其他反应和攻击时序不动。
+With only the manifest change, measured retreat was still 10 px. The player decrements the reaction timer first, sampling tick 1 at the first physics step and missing 1 px from tick 0. `player.gd` therefore subtracts the current delta only when sampling deflect root motion. Total duration remains 26 ticks, cancel_from=16 and other reactions and attack timings are unchanged.
 
-左右真实后退均为 **10.999939 px**；各帧实际位移为 `[-2,-2,-4,-2.399902,-0.600037,0,0]`。断言同时检查逐帧元数据、左右实际逐帧位移、总11 px、原持续时间与取消锁。证据：`fix-logs/combat-fix-final.log`。
+Measured retreat was **10.999939 px** in both directions. Actual per-frame displacements were `[-2,-2,-4,-2.399902,-0.600037,0,0]`. Assertions check per-frame metadata, actual per-frame motion both ways, the 11 px total, original duration and cancel lock. Evidence: `fix-logs/combat-fix-final.log`.
 
-同步修改既有 `retime_final.py` 的 deflect 转换及 `check_move_pixels.py` 的独立期望，避免再次导出恢复旧数据。已用修正前manifest回放9个目标片段的 `apply_move`，均与正式输出一致；没有重写PNG。
+Updated the existing deflect conversion in `retime_final.py` and the independent expectations in `check_move_pixels.py` to prevent later exports restoring old data. Replayed `apply_move` for 9 target clips using the pre-correction manifest. All matched official outputs. No PNGs were rewritten.
 
-## 3. 巡犬扑空只延长原列
+## 3. Patrol hound whiff extends only existing columns
 
-巡犬whiff恢复原7列，逐帧ticks为 **[4,6,6,6,11,11,12]**，总56；weak_point仍从tick4开始、持续52。条图保持原字节。炮犬reload整个manifest保持不变。
+Patrol hound whiff is back to its original 7 columns, with frame ticks **[4,6,6,6,11,11,12]**, total 56. weak_point still starts on tick 4 and lasts 52. Strip bytes are unchanged. The cannon hound's entire reload manifest is unchanged.
 
-任务文字所列末三帧名称与原数据不同；实际原列依次为 `whiff_sputter / whiff / whiff_sputter`。本轮保留真实原列和drawing名称，只将这三列6/6/6延长为11/11/12，未重排帧。`slice_foundation_checks` 同步校验七列时序；录像展开图确认原先tick40–55短暂不可见的问题不再出现。
+The last three frame names in the task differ from the original data. The actual original columns were `whiff_sputter / whiff / whiff_sputter` in order. The original columns and drawing names were preserved, extending just these three from 6/6/6 to 11/11/12 without reordering frames. `slice_foundation_checks` checks all seven columns' timing. Footage sheets confirmed that the brief disappearance on ticks 40–55 is gone.
 
-## 4. 前两击窗口内，第三击击杀
+## 4. First two hits inside the window, third hit kills
 
-`hound_interaction_checks` 对巡犬及炮犬分别用真实AI进入扑空／装填窗口，验证前两击命中时窗口打开、状态不进hurt且无横向击退，第三击命中立即死亡。巡犬血量4→3→2→0；炮犬3→2→1→0。两者命中步骤均为[1,2,3]，前两击窗口tick为13、43，弱点状态为[true,true,false]。
+`hound_interaction_checks` uses actual AI to open patrol whiff and cannon reload windows. It verifies the window is open, state does not enter hurt and there is no horizontal knockback on the first two hits. Hit three kills immediately. Patrol hound health goes 4→3→2→0 and cannon hound 3→2→1→0. Hit steps are [1,2,3] for both. The first two window ticks are 13 and 43, and weakpoint states are [true,true,false].
 
-三连击攻击起始0/34/61、命中起始9/39/79不变；首击到第三击间隔70 tick，第三击本来就在52 tick窗口外。未修改攻击伤害、命中位置、命中tick、取消或接续参数。`three_hit_checks` 原有333项无需修改，已重新通过。
+Attack starts remain 0/34/61 and hit starts 9/39/79. The 70 ticks between first and third hits place hit 3 outside the 52-tick window as before. Attack damage, hit positions, hit ticks, cancel and chain parameters are unchanged. The existing 333 checks in `three_hit_checks` passed again unchanged.
 
-`design/gdd/enemies.md`、`design/levels/vertical-slice-outer-core.md` 及采集／打包检查统一改为上述含义。
+`design/gdd/enemies.md`, `design/levels/vertical-slice-outer-core.md` and capture/packaging checks now use the interpretation above.
 
-## 5. R4、R7间隙加宽
+## 5. Widen R4 and R7 gaps
 
-先在最终物理参数0.78下重跑旧几何：94/2818失败（上一轮参数未补偿时为92）。按失败用例最远落地中心，加玩家半宽16 px，减旧远端，得到最低增量；再加20 px余量并向上取整到10 px。
+Reran the old geometry with final physics parameter 0.78: 94/2818 failed (92 in the previous uncompensated pass). For each failing case, add player half-width 16 px to the farthest landing center and subtract the previous far edge to obtain the minimum increase. Add 20 px margin and round up to 10 px.
 
-| 间隙 | 失败用例最远中心x | 最低增量 | 加20后上取整 | 原宽→新宽 | 近端→新远端 |
+| Gap | Farthest center x in failing cases | Minimum increase | Rounded up after adding 20 | Old width → new width | Near edge → new far edge |
 |---|---:|---:|---:|---:|---|
 | R4 FAULT | 7932.77 | 38.77 px | 60 px | 510→570 px | 7400→7970 |
 | R7 BRIDGE | 17152.83 | 38.83 px | 60 px | 510→570 px | 16620→17190 |
 
-仅在 `r4_transfer.gd`、`r7_hydraulics.gd` 中加入东移常量并更新直接派生值。远端及房间内东侧地板、天花板、竖井、门、平台、敌人、灯、触发点、房间东界和相机范围随之移动；近端和西侧不动。R4埋堵8960–9040、末门9360；R7东楼梯17520–17955、出口门18196。设计文档同步尺寸。
+Only `r4_transfer.gd` and `r7_hydraulics.gd` gained eastward shift constants and updated directly derived values. Far edges and eastern floors, ceilings, shafts, doors, platforms, enemies, lights, triggers, room east boundaries and camera bounds moved with them. Near and western sides stayed put. R4 buried blockage 8960–9040, final door 9360. R7 east stairs 17520–17955, exit door 18196. The design document reflects the dimensions.
 
-`reachability_checks` 保持原扫描范围和行为断言，**561次尝试／2818项全部通过**，包括R4切记忆层路线及切回现实层远端落脚。`slice_route_playthrough` 完整R1→R8通过，health=4、deaths=0；没有出现必经路线跳不过去的停止条件。
+`reachability_checks` retained its scan range and behavioral assertions. **All 561 attempts / 2818 checks passed**, including the R4 switch-to-Memory route and far-bank landing back in Present. `slice_route_playthrough` completed R1→R8 with health=4 and deaths=0. No required-route jump triggered the unreachable-route stop condition.
 
-`vertical_slice_checks` 原有的现实层断口美术例外绑定旧x坐标，东移后失败；改为从两房间常量读取相同断口位置，保留西楼梯位置及其他美术检查。推导、旧宽度扫描与最终结果见 `fix-gap-measurements.json`、`fix-logs/gap-final-physics-before.log`。
+The existing Present break-art exception in `vertical_slice_checks` was tied to old x coordinates and failed after the shift. It now reads the same break positions from the two rooms' constants, preserving west stair positions and all other art checks. Derivation, old-width scan and final results: `fix-gap-measurements.json`, `fix-logs/gap-final-physics-before.log`.
 
-## 回归与范围验证
+## Regression and scope verification
 
-Godot `4.7.2.stable.official.ed1daf0bf`。全部使用 `--headless --fixed-fps 60 --path game -s res://tests/<name>.gd`，日志写工作区内绝对路径，均等待进程实际退出且exit0。
+Godot `4.7.2.stable.official.ed1daf0bf`. All suites used `--headless --fixed-fps 60 --path game -s res://tests/<name>.gd` and logged to absolute workspace paths. Each ran to process exit with exit 0.
 
-| 检查 | 通过断言数 |
+| Check | Passing assertions |
 |---|---:|
 | motion_feel_checks | 572 |
-| reachability_checks | 2818（561次尝试） |
+| reachability_checks | 2818 (561 attempts) |
 | foreground_freight_checks | 9 |
 | three_hit_checks | 333 |
 | combat_checks | 45 |
@@ -156,31 +156,31 @@ Godot `4.7.2.stable.official.ed1daf0bf`。全部使用 `--headless --fixed-fps 6
 | slice_foundation_checks | 44 |
 | vertical_slice_checks | 74 |
 | slice_route_playthrough | 52 |
-| **合计** | **4155，0失败** |
+| **Total** | **4155, 0 failed** |
 
-本轮最终汇总：`fix-test-results.json`；日志：`fix-logs/`。本轮未重新运行不在此次清单中的 `air_moves_off_checks`，也未执行沙箱外全量回归。
+Final summary: `fix-test-results.json`. Logs: `fix-logs/`. This pass did not rerun `air_moves_off_checks` outside the current list or perform full regression outside the sandbox.
 
-本轮开始时的641个游戏资产文件中，只有Elias／巡犬两个manifest变化；**603张PNG全部字节不变**。Elias除deflect、巡犬除whiff、炮犬整个manifest保留。三击的全部manifest数据不变。既有64单元像素检查通过，批准源文件哈希保持。完整本轮文件清单与资产、导出回放结果：`fix-scope-verification.json`。范围 `git diff --check` 通过。
+Of the 641 game assets present at the start, only the Elias and patrol hound manifests changed. **All 603 PNGs are byte-identical**. Elias outside deflect, the patrol hound outside whiff and the entire cannon hound manifest were preserved. All three-hit manifest data remains unchanged. The existing 64-cell pixel check passed and approved source hashes are intact. Full file listing, assets and export replay: `fix-scope-verification.json`. Scope `git diff --check` passed.
 
-## 真实窗口证据
+## Actual-window evidence
 
-目录：`production/qa/evidence/elias-move-2026-11-15/`，含此前保留的证据，总量小于40,000,000字节；最新大小和SHA-256见 `evidence-inventory.json`。
+Directory `production/qa/evidence/elias-move-2026-11-15/` includes retained earlier evidence and totals under 40,000,000 bytes. Latest size and SHA-256: `evidence-inventory.json`.
 
-- 巡犬重新采集300张连续物理帧，原PNG留在 `.scratch/elias-move3-fix-capture/frames/duel-right/`；`capture_move.gd -- --duel-only` 两次命中前后的位置／速度随 `fix-samples.csv` 保存。
-- 新录像替换 `duel-right-1x.gif`、`duel-right-4x-slow.gif` 及三张 `duel-hit-*.png`。命中发生在frame72／104／146，前两击弱点打开且速度为0，第三击死亡；采集exit0、failures=[]。
-- GIF每2 tick取一帧，常速150帧，严格30/40 ms交替；4倍慢放120/160 ms。全部帧完整解码并与共享调色板后的源RGB逐帧核对。按规定的GIF量化，播放总时长5.25秒，较300 tick的5秒长约5%。
-- R4、R7各一张真实跑跳截图：`fix-r4-run-jump.png`、`fix-r7-run-jump.png`；均为现实层、跑跳第24tick、离地状态，尺寸1280×720。数据见 `fix-gap-capture.json`。
-- 已查看两张间隙截图及全部12张新版巡犬展开图，包括whiff末尾、三次命中和死亡；人物与巡犬完整，扑空末尾没有消失。视图是Godot窗口视口，不含Windows窗框；没有通过浏览器／桌面播放器动态播放。
+- Recaptured 300 consecutive patrol hound physics frames. Original PNGs remain in `.scratch/elias-move3-fix-capture/frames/duel-right/`. Positions/velocities before and after the two `capture_move.gd -- --duel-only` hits are saved with `fix-samples.csv`.
+- New footage replaces `duel-right-1x.gif`, `duel-right-4x-slow.gif` and three `duel-hit-*.png` images. Hits occurred at frames 72/104/146. The weakpoint was open and velocity 0 for the first two. The third killed. Capture exit 0, failures=[].
+- The GIF samples every 2 ticks for 150 normal-speed frames alternating strictly between 30/40 ms. At 4× slow motion this becomes 120/160 ms. All frames were fully decoded and compared to the shared-palette source RGB individually. Specified GIF timing quantization gives 5.25 seconds total, about 5% longer than the 5 seconds for 300 ticks.
+- One actual running-jump screenshot each for R4 and R7: `fix-r4-run-jump.png`, `fix-r7-run-jump.png`. Both are Present at running-jump tick 24, airborne, 1280×720. Data: `fix-gap-capture.json`.
+- Reviewed both gap screenshots and all 12 updated patrol hound sheets including the end of whiff, three hits and death. Both figures fit fully, and the hound no longer disappears at the end of the miss. The images show Godot's window viewport without Windows borders. No dynamic playback in a browser or desktop player.
 
-此次采集验证见 `fix-capture-verification.json`。`capture-verification.json` 已标明：仅巡犬录像为本轮重采，其他跳跃／闪避／空挥GIF仍是上一轮记录，不能作为本轮补偿参数的录像证据。旧巡犬文件另存 `.scratch/move-fix-prior-evidence/`；旧日志及非fix前缀的历史测量文件仍保留，当前验收以本报告和fix文件为准。
+Capture verification: `fix-capture-verification.json`. `capture-verification.json` states that only the patrol footage was recaptured. Other jump/dodge/miss GIFs are from the previous pass and do not document the compensation parameters. Old patrol files are in `.scratch/move-fix-prior-evidence/`. Old logs and historical measurements with no fix prefix remain. This report and the fix files govern current acceptance.
 
-## 仍未解决与验证边界
+## Outstanding issues and verification limits
 
-1. 没有进行或声称完成主程手感确认；截图、自动化和GIF编码验证不替代主程操作体验。
-2. 按仅修改两房间的范围，相邻房间与全局SliceLayout没有东移；本地东界各延伸60 px，与相邻名义房间范围重叠60 px。完整路线测试通过；未扩大范围调整全图坐标。
-3. 保留既有系统根证书读取、一次GL缓存写入及部分测试退出时RID／ObjectDB／资源释放警告；没有联网或更改沙箱权限。它们未阻止本轮断言和真实渲染完成。
-4. 既有c6→持武待机胯部约8.97 px差异及旧证据的文字标签裁切没有修改；本任务不涉及像素和动作姿势重做。
+1. Lead playtest approval was neither sought nor claimed here. Screenshots, automation and GIF encoding checks do not replace the lead's hands-on assessment.
+2. As required by the two-room scope, adjacent rooms and global SliceLayout did not move east. Each local east boundary extends 60 px and overlaps the adjacent nominal room bounds by 60 px. The full route passed. No global coordinate adjustment was made.
+3. Existing system root-certificate read errors, one GL cache write diagnostic and RID/ObjectDB/resource-release warnings on some exits remain. No network access or sandbox permission changes occurred. These did not prevent assertions or actual rendering from completing.
+4. The existing approximately 8.97 px hip difference from c6 to armed idle and clipped text labels in previous evidence are unchanged. Pixel and movement pose rework were outside this task.
 
-五项修正和要求的证据／测试已完成，本轮到此停止。
+All five corrections and the requested evidence/tests were completed. Work stopped here.
 
 </details>

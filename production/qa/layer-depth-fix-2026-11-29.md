@@ -1,31 +1,31 @@
-# 世界隔离与场景纵深修正 · 2026-11-29
+# World isolation and scene depth fixes · 2026-11-29
 
-基线是本轮开始时、已经包含上一轮场景修整的本地源码快照；不是旧 Git HEAD。项目入口为 game/project.godot。此次准备修改 23 个运行或测试文件，碰撞快照 65 项完全一致。
+Baseline: local source snapshot at the start of the pass, including previous scene cleanup, separate from old Git HEAD. Open game/project.godot. This pass prepared changes to 23 runtime/test files. All 65 collision snapshot entries match.
 
-## 本轮改变
+## Changes in this pass
 
-| 用户指出的问题 | 最终处理 |
+| Issue reported by the user | Final change |
 | --- | --- |
-| 悬崖底下黑块、桥下平涂色块 | 改用带原始混凝土纹理、支撑和渐暗的内凹井壁；向两侧破损边缘延伸，防止透明缺口露出黑色竖框。深坑仍清晰可辨。 |
-| 人物身后的物块和矮墙感 | 移除把竖直墙板当作路面的做法，改用连续浅顶面、细颗粒和低对比伸缩缝，保留原地基裂纹与石材细节。 |
-| 障碍物和楼梯突兀的大框 | 取消自动把碰撞包围盒画成矩形装饰；R6 平台恢复原结构材质，R7 保留真实阶梯和扶手。 |
-| 崩塌尘土、狗爆炸跨世界残留 | 粒子、闪光、爆炸动画、烟雾、附身电弧记录来源世界；切换立即隐藏，隐藏期间继续到期清理。废土延迟事件不再在记忆层产生震屏、停顿或新增伤害。切换前已受到的伤害不会被撤销。 |
-| 白色记忆世界水桶 | 仅移除该世界的桶，废土世界的桶保留。 |
-| 废土陷阱图案出现在记忆世界 | 删除重复绘制的记忆层检修口，恢复连续地板；废土机关仍照常开关，两个世界碰撞保持独立。 |
-| R7 电缆改为亮灯 | 六条发光线路不再绘制；拉杆、分流器和锁销增加断电、等待、通电、锁定状态灯。隐藏线路仅保留原来的计时回调，原谜题联锁不变。 |
-| 台阶不能穿越 | 实测两段楼梯均可双向步行，原先大框是视觉包围盒，并非真实墙体；没有删除谜题门。顶部平台增加 Q 切回现实层的提示，完整操作路线验证可达 R8。 |
+| Black block under cliff and flat-colored blocks under bridge | Replaced them with recessed shaft walls using original concrete textures, supports and darkening. Walls extend to damaged edges on both sides so transparent gaps no longer expose black vertical borders. The deep pit remains clear. |
+| Blocky objects and low-wall appearance behind player | Retired vertical wall panels used as road surfaces. Continuous shallow tops with fine grain and low-contrast expansion joints retain original foundation cracks and stone detail. |
+| Prominent large boxes around obstacles and stairs | Removed automatic decorative rectangles drawn from collision bounding boxes. R6 platforms use their original structural material, and R7 keeps actual steps and handrails. |
+| Collapse dust and hound explosions persist across worlds | Particles, flashes, explosion animations, smoke and attached arcs track their source world. They hide immediately on switch and continue expiring while hidden. Delayed wasteland events no longer apply shake, pauses or new damage in Memory. Switching does not undo damage already taken. |
+| White bucket in Memory | Removed only that world's bucket. The wasteland bucket remains. |
+| Wasteland trap graphic appears in Memory | Removed the duplicated Memory access hatch, restoring a continuous floor. The wasteland mechanism still opens and closes, with collisions independent between worlds. |
+| Replace R7 cables with indicators | Six glowing lines are no longer drawn. Lever, diverter and locking pin now show off, waiting, powered and locked indicator states. Hidden lines retain only their existing timing callbacks and the puzzle interlock is unchanged. |
+| Stairs cannot be crossed | Both flights were walked in both directions. The former large rectangle was a visual bounding box rather than a physical wall. No puzzle gate was removed. The top platform now prompts Q to return to Present. The full route verifies R8 remains reachable. |
 
-参考用户提供的《明日方舟》截图采用连续地面、前后遮挡、背景对比收敛和接触阴影来区分层次；保留本项目的横向二维移动。窗外原有近远城市视差继续保留。没有声称使用该游戏的内部实现，也没有复制其资产。
+Using the user's Arknights screenshot as reference, continuous floors, foreground/background occlusion, reduced background contrast and contact shadows distinguish depth while preserving this project's horizontal 2D movement. Existing near/far city parallax outside windows remains. No claim to that game's internal implementation or use of its assets.
 
-## 复现证据
+## Reproduction evidence
 
-同一场景切到记忆层后再触发废土崩塌和爆炸：可见异世界特效从 6 降为 0，震屏强度从 1.0 降为 0；自动矩形框从 15 降为 0；记忆层水桶和检修口贴图均从 1 降为 0。断桥在玩家切换之后才落下也覆盖在回归测试中。
+In the same scene, switch to Memory then trigger the wasteland collapse and explosion: visible foreign-world effects fell from 6 to 0, shake intensity from 1.0 to 0, automatic rectangular frames from 15 to 0 and Memory bucket/hatch textures each from 1 to 0. Regression also covers the broken bridge falling after the player switches worlds.
 
-## 验证
+## Verification
 
-15 套相关回归通过；完整 R1→R8 路线 52 项通过（战斗阶段设无敌，验证路线可解而非玩家难度）。两段楼梯双向步行和顶部安全切换 12 项通过。原有 65 项静态及登记移动地形快照一致。
+15 related regression suites passed. The complete R1→R8 route passed 52 checks (invincible in combat to verify solvability independently of difficulty). Both stairs walked both ways and the safe top switch passed 12 checks. All 65 original static and registered moving terrain snapshot entries match.
 
-| 测试 | 结果 |
+| Tests | Result |
 | --- | --- |
 | layer_fx_depth_checks | LAYER FX DEPTH CHECKS PASSED (41), failures=0 |
 | stair_walk_layer_checks | STAIR WALK LAYER CHECKS PASSED (12), failures=0 |
@@ -43,8 +43,8 @@
 | enemy_body_checks | ENEMY BODY CHECKS PASSED (47) |
 | room_return_visibility_checks | ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0 |
 
-压力桥震停的旧测试仍有偶发恢复位移问题：本轮开始前失败 2/431（第 13、14 次冲击），修改后失败 1/435（第 17 次）。均按 --headless --max-fps 60 实时运行，未修改断言或放宽容差，不能宣称全部测试通过。资源退出清理提示、沙箱 shader cache 写入提示另行保留在原始日志；未发现脚本或着色器编译错误。
+The old pressure-bridge hitstop test still has intermittent recovery displacement failures: 2/431 before this pass (impacts 13 and 14) and 1/435 after (impact 17). Both runs used real-time --headless --max-fps 60 with unchanged assertions and tolerances. The full batch did not pass. Raw logs retain separate exit cleanup and sandbox shader-cache write diagnostics. No script or shader compilation errors were found.
 
-画面对照共 23 组，使用原生 Godot 窗口渲染；固定人物位置和禁用敌人 AI，仅用于比较场景。爆炸、崩塌额外按真实接口触发。浅坑画面对照单独向下取景以露出坑底；游戏摄像机参数未改。参见 [并排画面对照](layer-depth-fix-2026-11-29.html) 与 [机器可读记录](evidence/layer-depth-fix-2026-11-29/results.json)。
+23 visual comparison pairs use the native Godot window with fixed character positions and disabled enemy AI for scene comparison. Explosions and collapse also use their actual trigger APIs. Separate downward framing exposes the bottom of the shallow pit without changing game camera parameters. See [side-by-side comparisons](layer-depth-fix-2026-11-29.html) and the [machine-readable record](evidence/layer-depth-fix-2026-11-29/results.json).
 
-本轮修改保存在本地工作副本，并按文件哈希校验安装到桌面项目；没有执行 Git 提交或推送。
+Changes were saved locally and installed into the desktop project after file hash verification. No Git commit or push.

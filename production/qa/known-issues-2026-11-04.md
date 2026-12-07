@@ -1,23 +1,23 @@
-# 已知问题（2026-11-04）
+# Known issues (2026-11-04)
 
-接续 [11-02 清单](known-issues-2026-11-02.md)。本次仅执行阶段 5 返工：Bulwark 最终宽度 120 px、单条陷阱断言等待 150 帧，只重跑 `enemy_body_checks`、`vertical_slice_checks`、`room_readability_checks` 并重拍 10 号截图。详细测量、日志和总验收见 [阶段 5 报告](slice-review-2026-11-03-stage5.md)。其他结果保留此前阶段的记录，不等于本次重跑；全量回归待 Claude 在沙箱外完成。
+Continues the [11-02 list](known-issues-2026-11-02.md). This pass covered only stage 5 rework: final Bulwark width 120 px, a 150-frame wait in one trap assertion, reruns of only `enemy_body_checks`, `vertical_slice_checks` and `room_readability_checks`, and a new screenshot 10. See the [stage 5 report](slice-review-2026-11-03-stage5.md) for detailed measurements, logs and acceptance. Other results are historical and were not rerun here. Claude is assigned full regression outside the sandbox.
 
-| # | 原问题 | 最新状态与依据 |
+| # | Original issue | Latest status and evidence |
 |---|---|---|
-| 1 | 移动平台顿帧导致 NaN／瞬移 | 已修，阶段 1 改为冻结玩法节点而保持非零物理步长。阶段 3 报告记录移动桥连续 20 次顿帧、435 项检查通过。本轮不重跑此套件；主观顿帧手感仍待主程。 |
-| 2 | R2 提示与实体碰撞规则不符 | 已修。`r2_corridor.gd` 使用本地化 `R2_POUNCE_HINT`，先教观察预警、后滑或跳开、等扑空反击；被压住时再提示 K。阶段 4 更新，本次返工可读性检查 75/75 通过、退出 0。 |
-| 3 | 身体相碰时敌人贴图覆盖 Elias | 中性待机 3 px 目标通过；非待机姿态仍有遗留。猎犬／Bulwark 最终身体宽度为 108／120 px，中性待机最大重叠由 22.93／11.93 px 降至 2.93／2.93 px；严格门槛不变。上一轮 120 px 的 C3 陷阱失败源于 120 帧等待不足，历史探针在第 128 帧已落下；本次只将该断言等待上限改为 150 帧，陷阱开盖时间仍为 3.0 秒，落下早于盖板最早关闭时间。最终 enemy body 47/47、vertical 74/74、readability 75/75 全部通过、退出 0，含陷阱提示、绕后及重生；10 号已按 120 px 重拍并打开确认。常见非待机姿态仍有更大重叠，数值及测量口径见阶段 5 报告；后续姿态取舍待主程。窗口证据目录为 `evidence/enemy-body-blocking/`。 |
-| 4 | 炮弹受击缺少窗口证据 | 已补。`capture_shot_reaction.gd` 真实窗口退出 0，11 张截图在 `evidence/elias-shot-reaction/`；已打开确认地面、空中受击及爆点。 |
-| 5 | 素材总览仍为旧舱盖 | 已更新。两张总览已查看，包含当前舱盖。现有 Python 脚本因缺 NumPy／Pillow 无法运行，备用 `refresh_kit_sheets.gd` 只读取现有部件；部件和其他预览图哈希未变。 |
-| 6 | 旧开场货运检查 2/9 失败 | 已定位，未修改测试／开场。测试等待可变处理帧，却要求每步 `SPEED/60` 和固定次数回卷；普通 headless 仍 2/9 失败，原测试加 `--fixed-fps 60` 后 9/9 通过。建议保留断言、明确运行参数，见阶段 5 诊断。 |
-| 7 | 旧开场前景运动检查卡住 | 已定位，未修改测试／开场。headless 下第一次等待 `RenderingServer.frame_post_draw` 永不返回；处理和物理帧仍前进，绘制信号为 0。建议保留测试并安排到真实窗口渲染批次，加入明确的模式检查／超时错误。上一轮只作短超时诊断，本次返工未重跑，未声称其窗口断言通过。 |
+| 1 | Hitstop on a moving platform causes NaN/teleportation | Fixed. Stage 1 freezes gameplay nodes with a nonzero physics step. Stage 3 records 20 consecutive hitstops on the moving bridge and 435 passing checks. This suite was not rerun this pass. Subjective hitstop feel awaits the lead. |
+| 2 | R2 hint conflicts with solid-body collision rules | Fixed. `r2_corridor.gd` uses localized `R2_POUNCE_HINT`, teaching players to read the telegraph, slide backward or jump away and counter after a miss. K is prompted if pinned. Updated in stage 4. This rework's readability suite passed 75/75, exit 0. |
+| 3 | Enemy sprite overlaps Elias on body contact | The 3 px neutral-idle target passed. Other poses still overlap. Final hound/Bulwark widths are 108/120 px. Neutral-idle maxima fell from 22.93/11.93 px to 2.93/2.93 px with the same strict threshold. The prior 120 px C3 trap failure resulted from waiting only 120 frames: the historical probe fell on frame 128. This pass only increased that assertion's wait limit to 150 frames. The hatch still stays open for 3.0 seconds, with the fall before its earliest closing time. Final enemy body 47/47, vertical 74/74 and readability 75/75, all exit 0, including trap hint, flanking and respawn. Screenshot 10 was recaptured at 120 px and opened for confirmation. Common non-idle poses still overlap more. See the stage 5 report for values and methodology. Pose trade-offs await the lead. Window evidence: `evidence/enemy-body-blocking/`. |
+| 4 | Cannon-shot reactions lack window evidence | Added. The actual window `capture_shot_reaction.gd` exited 0. The 11 screenshots in `evidence/elias-shot-reaction/` were opened to confirm ground/air hits and impact bursts. |
+| 5 | Overviews still show old hatch | Updated. Both overviews were inspected and show the current hatch. The existing Python script lacked NumPy/Pillow. Fallback `refresh_kit_sheets.gd` reads existing parts only. Component and other preview hashes did not change. |
+| 6 | Old opening freight checks fail 2/9 | Diagnosed without changing tests or opening. The test waits for variable process frames but requires `SPEED/60` each step and a fixed wrap count. Normal headless still fails 2/9. With `--fixed-fps 60` the original test passes 9/9. Keep the assertions and specify run parameters as suggested in the stage 5 diagnosis. |
+| 7 | Old opening foreground motion check hangs | Diagnosed without changing tests or opening. In headless mode the first wait for `RenderingServer.frame_post_draw` never returns. Process and physics frames continue, draw signal count 0. Suggested retaining the test for actual-window runs with an explicit mode check/timeout error. The previous pass used only a short timeout diagnostic and this pass did not rerun it. Window assertions were not verified. |
 
-## 本轮保留的后续事项
+## Follow-up items retained this pass
 
-- **Elias 动作素材：** 跑停、跳跃腿部、三段攻击已由主程延后，需要 `sprite-gen`；本阶段未改动作、尺寸或 manifest。
-- **音频系统和音效：** 尚未补齐。阶段 3 清单包括 R5 接点闭合、主拉杆、通电、错误跳闸及逐个复位；R7 电机启停、分流档位、销杆插入／机械锁定／承重落座、桥升降及闸门驱动开闭。当前依靠视觉反馈，不能标为音效完成。
-- **首次玩家试玩：** 尚未进行；三机关理解度、最终手感和美术签核待主程安排。自动通关与截图不能替代首次盲玩。
-- **美术缺件／修整：** R1 专用隔断；R4 埋堵重复板纹；R4 屋顶上方天空直边；R8 暖灯在全景中过弱。继续保留，不在阶段 5 生成新素材。
-- **运行参数：** `reachability_checks` 必须加 `--fixed-fps 60`；旧开场货运检查也需要明确固定 60 FPS，前景运动检查需要真实渲染窗口。
-- **性能与卡顿：** 上一轮阶段 5 的 11 个本机 1280×720 窗口短样本中有 18 帧超过 33.3 ms，最差 133.001 ms；四种输入各 3 次均在第一个物理帧改变状态。存在孤立长帧，未发现空闲输入额外排队的物理帧；长帧根因与动画体感待后续定位。CSV 记录呈现间隔，不是硬件输入到屏幕发光的延迟，也未覆盖所有战斗缓冲情形。本次返工未重测、不优化。
-- **环境日志：** 沙箱内仍有用户目录日志／着色器缓存写入、系统根证书读取及部分既有退出资源残留提示；保留原始输出，与断言失败分开记录，不绕过沙箱处理。
+- **Elias movement assets:** The lead deferred braking, jumping legs and three-hit attacks. They require `sprite-gen`. This stage changed no animations, dimensions or manifest.
+- **Audio system and effects:** Incomplete. Stage 3 lists R5 contact closure, main lever, power-on, incorrect trip and individual resets; R7 motor start/stop, diverter positions, pin insertion/mechanical locking/load settling, bridge lift/lower and gate drive opening/closing. Current feedback is visual. Sound effects are unfinished.
+- **First-time player testing:** Pending. Understanding of the three mechanisms, final feel and art signoff await scheduling by the lead. Automated completion and screenshots cannot replace a first blind playthrough.
+- **Missing art/polish:** Dedicated R1 partition, repeated panel texture in R4 buried blockage, straight sky edge above the R4 roof, weak R8 warm light in the panorama. Still outstanding. No new assets were generated in stage 5.
+- **Run parameters:** `reachability_checks` requires `--fixed-fps 60`. The old opening freight check also needs explicit fixed 60 FPS and foreground motion needs an actual render window.
+- **Performance and stutter:** In the previous stage 5 sample of 11 short local 1280×720 window runs, 18 frames exceeded 33.3 ms, worst 133.001 ms. Each of four inputs changed state on the first physics frame in all 3 trials. Isolated long frames occurred, with no evidence of an extra queued physics frame for idle inputs. Long-frame cause and animation feel need follow-up. CSV measures presentation intervals, outside hardware input-to-photon latency and without covering all combat buffers. No retest or optimization in this rework.
+- **Environment logs:** Sandbox user-directory log/shader-cache writes, system root-certificate reads and some existing resource diagnostics on exit persist. Raw output is preserved separately from assertion failures without bypassing the sandbox.

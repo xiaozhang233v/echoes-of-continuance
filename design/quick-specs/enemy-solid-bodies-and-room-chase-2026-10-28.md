@@ -1,158 +1,158 @@
-# Quick Design Spec: 敌人实体碰撞与房间内持续追击
+# Quick Design Spec: Solid enemy bodies and persistent room pursuit
 
 **Type**: Addition
-**System**: Enemies（巡犬家族、重装犬）+ Elias 身体碰撞
-**GDD Reference**: `design/gdd/enemies.md` — C1 通用规则、通用状态表
+**System**: Enemies (patrol hound family and bulwark) + Elias body collision
+**GDD Reference**: `design/gdd/enemies.md` — C1 shared rules and common state table
 **Date**: 2026-10-28
-**Source**: 主程 2026-10-28 身体规则与追击规则；边界情况由主程同日拍板（见文末"决定"）
+**Source**: Lead programmer's 2026-10-28 body and pursuit rules. The lead settled edge cases the same day (see "Decisions" below).
 
 ## Change Summary
 
-敌人的身体对 Elias、对其他敌人都是实体：谁也不能穿过谁，也不能站在别人头上。敌人一旦发现 Elias，在自己的房间里就永不放弃追击；Elias 切到记忆层时，敌人去他最后的位置等候。
+Enemies are solid to Elias and to each other. Nobody can pass through another body or stand on another's head. Once an enemy finds Elias it never abandons pursuit within its room. If Elias enters Memory, it goes to his last position to wait.
 
 ## Motivation
 
-- 之前犬类可以和 Elias 重叠、穿过，打斗读不出空间关系，"挡路"也不成立。
-- `lose_range` 一过敌人就回去站岗。切一下层、走远一点就能甩掉敌人，切层压力（设计书 §2.1）就没了。
+- Previously hounds overlapped or passed through Elias. Players could neither read spatial relationships in combat nor rely on body blocking.
+- Enemies returned to guard as soon as Elias exceeded `lose_range`. Switching or walking a little farther lost pursuit, removing the pressure of switching (design §2.1).
 
 ## Design Delta
 
-现在 GDD 写的（C1 第 3、4 条）：
+Current GDD (C1 rules 3 and 4):
 
-> 3. **感知：** 没发现 Elias 时原地站岗。发现条件是 Elias 进入侦测距离，并且有视线；墙和烟会挡视线。发现之后：跑到攻击距离 → 预警 → 攻击。
-> 4. **切层：** Elias 切到记忆层，敌人立刻丢失目标，正在进行的预警和攻击作废。切回来以后，敌人从预警重新开始（v0.3）。
+> 3. **Perception:** Guard in place until Elias is detected. Detection requires range and line of sight. Walls and smoke block sight. Once detected: run to attack range → tell → attack.
+> 4. **Layer switch:** When Elias enters Memory, enemies immediately lose their target and cancel active tells and attacks. On his return they restart with a tell (v0.3).
 
-状态表写的：`CHASE` 在"Elias 切层或丢失视线"时回到 `GUARD`；`WAIT`、`TELL` 在"Elias 切层"时回到 `GUARD`。
+The state table returns `CHASE` to `GUARD` when "Elias switches layers or line of sight is lost", and `WAIT` and `TELL` to `GUARD` when "Elias switches layers".
 
-本规格改成下面的 B（身体）和 C（追击）。
+Replace with B (bodies) and C (pursuit) below.
 
 ## New Rules
 
-### B. 身体（新增 C1-12）
+### B. Bodies (new C1-12)
 
-**B1 实体。** 敌人在自己那一层是实体：Elias 和敌人互相挡，敌人和敌人互相挡。敌人只存在于现实层，所以 Elias 在记忆层时，两边互不碰撞。
+**B1 Solid bodies.** Enemies are solid in their own layer. Elias and enemies block one another, as do enemy pairs. Enemies only exist in Present, so neither collides with the other while Elias is in Memory.
 
-**B2 谁也推不动谁。**
-- 敌人走到 Elias 身上会停下，不会推着他走。重装犬现在会推人，这次一起改掉。
-- 所以不存在"把 Elias 夹在敌人和墙之间"的情况。
-- 击退速度、推击位移（K）、硬直位移碰到别的身体都会停下。不连锁推动，不穿透。
+**B2 Nobody pushes another body.**
+- An enemy walking into Elias stops without moving him. This also removes the bulwark's current pushing behavior.
+- An enemy therefore cannot squeeze Elias against a wall.
+- Knockback velocity, shove displacement (K) and stagger displacement all stop on another body without chain pushing or penetration.
 
-**B3 可穿过的状态。** 只有这些状态的身体可以穿过：
-- 死亡（`DEAD`，包括 3 s 过载闪烁）；
-- 消失（`GONE`）；
-- 重装犬掉坑（`FALLING`）。
+**B3 Passable states.** Only bodies in these states allow passage:
+- Dead (`DEAD`, including the 3 s overload flash).
+- Gone (`GONE`).
+- Bulwark falling into the pit (`FALLING`).
 
-硬直、触电、受击、休眠、扑空都还是实体。
+Staggered, shocked, hurt, dormant and whiffing bodies remain solid.
 
-**B4 跳过可以，站头上不行。**
-- Elias 可以跳过敌人。
-- 落到敌人顶上，会以 `head_slide_speed` 滑向一侧：Elias 的中心偏哪边就滑向哪边；那边被挡，就滑向另一边。
-- 滑落期间不算站地：不能起跳，二段跳不恢复，不能滑铲。
-- 敌人落在 Elias 头上、敌人落在敌人头上，同样适用。
-- 所以跳过重装犬、绕到它背后的打法（C2）保留。R6 低矮通道照旧跳不过：186 px 小于重装犬 82 px 加 Elias 108 px。
+**B4 Jumping over is possible. Standing on heads is not.**
+- Elias can jump over enemies.
+- Landing on top slides him sideways at `head_slide_speed`, toward whichever side his center occupies. If blocked, slide the other way.
+- Sliding off does not count as grounded: no takeoff, double-jump reset or slide attack.
+- The same rules apply to enemies landing on Elias or each other.
+- Jumping over the bulwark to reach its back (C2) remains possible. The low R6 passage still prevents it: 186 px is less than the bulwark's 82 px plus Elias's 108 px.
 
-**B5 滑铲。**
-- 滑铲碰到敌人身体，动作在敌人身前结束，和撞墙一样。
-- 滑铲的无敌窗口照常走完，不会因为撞停而提前结束。
+**B5 Slide.**
+- Sliding into an enemy body ends the action in front of it, like hitting a wall.
+- The slide invulnerability window runs its normal duration even after stopping on contact.
 
-**B6 Pin 例外。**
-- 巡犬压住 Elias（`PIN`）期间，两人互相忽略碰撞，保留视觉重叠。
-- pin 一结束，巡犬当帧移到贴着 Elias 的位置，在它扑来的那一侧，然后照常被甩飞。pin 结束的情况包括：按 K 甩开、被打、触电、死亡、Elias 切层。
-- 那一侧被墙挡住时，两人继续互相忽略碰撞，直到不再重叠为止。
+**B6 Pin exception.**
+- When a patrol hound pins Elias (`PIN`), each ignores collision with the other, allowing visible overlap.
+- On the exact frame the pin ends, move the hound flush against Elias on its approach side, then throw it off as usual. Pins end on a K escape, hit, shock, death or Elias switching layers.
+- If a wall blocks that side, continue mutual collision exclusion until the pair separate.
 
-**B7 碰到就算。**
-- 飞扑是实体，碰到 Elias 的身体就算扑中，扑中就 pin。
-- 如果 Elias 在无敌中，狗撞在他身上停下，落在它扑来的那一侧，进入 `WHIFF`。
-- 快咬、盾撞同样是"碰到就算"。盾撞被无敌挡掉时，重装犬停在 Elias 身前，进入 `RECOVER`。
+**B7 Contact counts.**
+- Pounces are solid. Touching Elias's body scores the pounce and pins him.
+- If Elias is invulnerable, the dog stops on him, lands on its approach side and enters `WHIFF`.
+- Quick bite and shield bash also register on contact. A bash blocked by invulnerability stops the bulwark in front of Elias and enters `RECOVER`.
 
-**B8 排队。**
-- 近身名额规则不变，同一时间只有一个敌人蓄力。
-- 没拿到名额的敌人，如果前进方向上紧贴着别的敌人（间隙小于 `queue_gap`），就停下，播 idle 或 prowl，不顶着前面的身体原地跑。效果是同侧的狗排成一队。
-- 名额空出后，在 `WAIT` 里的狗回到 `CHASE` 去抢名额。旧代码里，它要等 Elias 自己走近才会出手。
+**B8 Queueing.**
+- Melee slot rules remain: only one enemy may wind up at a time.
+- An enemy without the slot stops if another enemy is directly ahead (gap below `queue_gap`). Play idle or prowl instead of running against the body. Dogs on one side form a queue.
+- Once the slot frees, dogs in `WAIT` return to `CHASE` to claim it. Previously they waited for Elias to approach before acting.
 
-**B9 意外重叠。** 敌人重置、落下或刷出时和 Elias 叠在一起，由敌人横向挪出，不把 Elias 挤进墙里。
+**B9 Accidental overlaps.** If an enemy resets, falls or spawns overlapping Elias, the enemy moves sideways out of him without squeezing him into a wall.
 
-### C. 追击（改写 C1-3、C1-4）
+### C. Pursuit (replaces C1-3 and C1-4)
 
-**C1 感知。**
-- 第一次发现的条件不变：侦测距离，加上视线；墙和烟挡视线。
-- 发现以后，敌人进入"猎捕"，在自己的房间里永不放弃，删除 `lose_range`。
-- 猎捕中，只要 Elias 在现实层、又在这个房间里，敌人就知道他在哪。
-- 发现以后，墙和烟只影响首次发现和炮犬开火。
+**C1 Perception.**
+- First detection still needs range and sight. Walls and smoke block sight.
+- After detection the enemy enters a "hunt" and never gives up inside its room. Remove `lose_range`.
+- During a hunt the enemy knows Elias's location whenever he is in Present in the same room.
+- Walls and smoke affect initial detection and gun hound fire only once pursuit rules are applied.
 
-**C2 切层。**
-- Elias 切到记忆层：正在进行的预警和攻击作废，敌人进入新状态 `SEARCH`，去他最后所在的位置。这个位置限制在房间内。各单位的做法：
-  - 巡犬、侦查犬、电弧犬：跑过去，然后在 ±`prowl_radius` 内来回巡走；有 prowl 片段就播 prowl。
-  - 炮犬：原地不动，面向那个位置。保持距离规则不变。
-  - 重装犬：在 leash 范围内慢慢走过去，盾朝那个方向，到了就站定。慢转身规则不变。
-- Elias 切回现实层、并且在房间内时，敌人立刻回到 `CHASE`。重装犬回到 `ADVANCE`，人在它背后就 `TURN`。攻击从预警重新开始。
+**C2 Layer switches.**
+- When Elias enters Memory, cancel active tells/attacks. Enemies enter the new `SEARCH` state and go to his last location, clamped inside the room. Per unit:
+  - Patrol, scout and arc hounds run there, then patrol within ±`prowl_radius`, playing prowl if available.
+  - Gun hound stays put facing the location. Keep spacing rules.
+  - Bulwark walks slowly toward it within its leash, shield facing that way, then stands still. Slow turning stays in effect.
+- Once Elias returns to Present in the room, enemies immediately resume `CHASE`. The bulwark resumes `ADVANCE`, or `TURN` if he is behind. Attacks restart from their tells.
 
-**C3 房间。**
-- 敌人永远不离开自己出生的房间。房间就是 `SliceLayout` 里的 x 范围，两端各扣掉半个身宽。
-- Elias 离开房间，按切层处理：最后位置取房间边缘，敌人去那里 `SEARCH`；他回来，敌人恢复追击。
-- R6 例外：C2 的三个敌人限制在 C3 入口以西（x < 13700），C3 保持重装犬单独的谜题（主程 2026-10-28）。
+**C3 Room bounds.**
+- Enemies never leave their spawn room. Use the room x range in `SliceLayout`, inset half a body width at each end.
+- Treat Elias leaving as a layer switch: use the room edge for last position, `SEARCH` there, resume pursuit on his return.
+- R6 exception: the three C2 enemies stay west of the C3 entrance (x < 13700). C3 remains a solo bulwark puzzle (lead, 2026-10-28).
 
-**C4 休眠。**
-- 休眠的巡犬仍然要 `wake()` 才会起来。
-- 醒来进入 `GUARD`，按正常条件发现 Elias。旧代码是直接进 `CHASE`。这样 R6 亮灯时 Elias 还在 R5，狗也不会冲到门口去等。
+**C4 Dormancy.**
+- Dormant patrol hounds still require `wake()`.
+- On waking enter `GUARD` and apply normal detection. The old code entered `CHASE` directly. Now dogs cannot rush to wait at the door when R6 lights up while Elias is still in R5.
 
-**C5 切回时被敌人占位：拒绝。**
-- 切回现实层时，如果目标位置和敌人的身体重叠，就拒绝切层：原因是 `DESTINATION_BLOCKED`，`RefusalOutline` 描出敌人的身体框。
-- 被敌人挡住时，不做"抬高落脚"（`switch_step_up` 只对地面有效），不会把 Elias 放到敌人头上。
-- 实际效果：狗在他消失的地方巡走，他要先在记忆层挪开，或者等狗走开再切回。
+**C5 Refuse a return switch into an enemy.**
+- Refuse returning to Present if the destination overlaps an enemy body. Reason: `DESTINATION_BLOCKED`. `RefusalOutline` traces the enemy body box.
+- If an enemy blocks the switch, do not raise the landing point (`switch_step_up` applies to terrain only). Never place Elias on top of the enemy.
+- In play the dog patrols where he disappeared. He must move aside in Memory or wait for the dog to clear before returning.
 
-### 新状态 `SEARCH` 搜寻
+### New state `SEARCH`
 
-| 进入 | 行为 | 离开 |
+| Enter | Behavior | Leave |
 |---|---|---|
-| 猎捕中 Elias 切到记忆层，或离开房间 | 去最后位置，等候或巡走（各单位做法见 C2） | Elias 回到现实层并在房间内 → `CHASE` |
+| Hunting when Elias enters Memory or leaves the room | Go to last location and wait or patrol (per-unit behavior in C2) | Elias returns to Present inside room → `CHASE` |
 
 ## Tuning Knobs
 
-都是导出变量，可在 Inspector 里调。
+All are exported and adjustable in the Inspector.
 
-| Knob | 默认 | 安全范围 | 影响 |
+| Knob | Default | Safe range | Effect |
 |---|---|---|---|
-| `head_slide_speed`（Elias、敌人） | 360 px/s | 240–600 | 从头上滑下的快慢，越大越干脆 |
-| `prowl_radius`（犬类） | 60 px（0.5 EH） | 0–120 | 搜寻时的巡走幅度；0 表示原地等 |
-| `queue_gap`（犬类） | 10 px | 4–40 | 排队时和前一只的间距 |
-| `search_arrive`（全部） | 8 px | 4–24 | 离最后位置多近算"到达" |
-| `contact_pad`（扑击、快咬） | 3 px | 1–8 | "碰到就算"的判定余量 |
+| `head_slide_speed` (Elias, enemies) | 360 px/s | 240–600 | Speed off a head. Higher values clear it more briskly |
+| `prowl_radius` (hounds) | 60 px (0.5 EH) | 0–120 | Search patrol radius. 0 waits in place |
+| `queue_gap` (hounds) | 10 px | 4–40 | Queue spacing behind the preceding dog |
+| `search_arrive` (all) | 8 px | 4–24 | Distance that counts as "arrived" at the last location |
+| `contact_pad` (pounce, quick bite) | 3 px | 1–8 | Margin for registering contact |
 
 ## Affected Systems
 
-| 系统 | 影响 | 动作 |
+| System | Impact | Action |
 |---|---|---|
-| `game/enemies/**` | 碰撞层和遮罩、SEARCH、房间限制、头顶滑落、排队、pin 分离 | 实现 |
-| `game/player/player.gd`（碰撞部分） | 头顶滑落；滑铲撞停但保留无敌 | 小改；不碰 `take_damage` 和反应 |
-| `game/slice/slice_world.gd` | 敌人身体位；切层拒绝时算上敌人；`chase_span()` | 实现 |
-| `game/slice/vertical_slice.gd` | `chase_span()` 按 SliceLayout 的房间返回 | 小改 |
-| `game/slice/rooms/r6_service.gd` | C2 三个敌人加 `chase_span` | 一处参数 |
-| `design/gdd/enemies.md` | C1-3、C1-4、新增 C1-12、状态表 | 同步更新 |
+| `game/enemies/**` | Collision layers/masks, SEARCH, room bounds, head slide, queue, pin separation | Implement |
+| `game/player/player.gd` (collision) | Head slide. Stop slide on contact but retain invulnerability | Small change. Leave `take_damage` and reactions alone |
+| `game/slice/slice_world.gd` | Enemy body bit, include enemies in switch refusal, `chase_span()` | Implement |
+| `game/slice/vertical_slice.gd` | Return room from SliceLayout for `chase_span()` | Small change |
+| `game/slice/rooms/r6_service.gd` | Add `chase_span` to three C2 enemies | One parameter |
+| `design/gdd/enemies.md` | C1-3, C1-4, new C1-12 and state table | Update together |
 
 ## Acceptance Criteria
 
-测试文件：`game/tests/enemy_body_checks.gd`，无头运行。
+Headless test file: `game/tests/enemy_body_checks.gd`.
 
-- [ ] 追击和互相推挤的过程中，除了 PIN，Elias 和任何活着的敌人的身体从不重叠
-- [ ] Elias 能跳过巡犬；落在巡犬或重装犬头上，30 帧内滑到地面，期间不能起跳
-- [ ] 滑铲撞到巡犬，停在它身前；撞停后无敌仍按原窗口生效
-- [ ] PIN 期间允许重叠；按 K 后 2 帧内不再重叠
-- [ ] 两只犬同侧追击，从不重叠；一只落到另一只头上会滑下
-- [ ] 发现之后 Elias 走出 620 px 以外，敌人仍在 CHASE；切到记忆层，敌人进入 SEARCH，走到最后位置，停留在 ±prowl_radius 内；切回后立刻 CHASE
-- [ ] 敌人从不离开 chase_span
-- [ ] 休眠犬在 Elias 面前不会自己醒；wake 后进入 GUARD
-- [ ] 切回时撞上敌人被拒绝，轮廓是敌人的身体框；挪开后能切回
-- [ ] 回归：`slice_route_playthrough`、`vertical_slice_checks`、`variant_and_feel_checks`、`slice_foundation_checks` 全部通过
+- [ ] During pursuit and mutual pressure, Elias never overlaps a live enemy body except during PIN
+- [ ] Elias can jump over a patrol hound. On a patrol hound or bulwark's head, he slides to the ground within 30 frames and cannot jump during the slide
+- [ ] Sliding into a patrol hound stops in front. Invulnerability still follows its original window
+- [ ] Overlap is allowed during PIN. Within 2 frames after K there is no overlap
+- [ ] Two hounds chasing from one side never overlap. A dog landing on another slides off
+- [ ] After detection, Elias can move farther than 620 px and the enemy stays in CHASE. Enter Memory to trigger SEARCH, travel to the last position and stay within ±prowl_radius. Returning immediately triggers CHASE
+- [ ] Enemies never leave chase_span
+- [ ] A dormant hound cannot wake itself with Elias in front. After wake it enters GUARD
+- [ ] Returning into an enemy is refused with its body outline. Moving aside allows a return
+- [ ] Regressions: `slice_route_playthrough`, `vertical_slice_checks`, `variant_and_feel_checks` and `slice_foundation_checks` all pass
 
-## 决定（主程，2026-10-28）
+## Decisions (lead programmer, 2026-10-28)
 
-- 归类：Addition。
-- 可穿过的状态：只有死亡、过载、消失、掉坑。
-- 切回时被敌人占位：拒绝，并描轮廓。
-- 飞扑是实体：碰到就算；被无敌挡掉时落在 Elias 跟前。
-- R6：C2 的敌人限制在 C2 半段。
+- Classification: Addition.
+- Passable states: only dead, overloading, gone and falling into pit.
+- Enemy occupying return destination: refuse and draw outline.
+- A pounce is solid. Contact counts. If blocked by invulnerability, land directly in front of Elias.
+- R6: limit C2 enemies to the C2 half.
 
 ## GDD Update Required?
 
-需要。`design/gdd/enemies.md`：C1-3、C1-4，新增 C1-12，通用状态表。主程 2026-10-28 已批准。
+Required. Update `design/gdd/enemies.md` C1-3, C1-4, new C1-12 and common state table. Lead approved on 2026-10-28.

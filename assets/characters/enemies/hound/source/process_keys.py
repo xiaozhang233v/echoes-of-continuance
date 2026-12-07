@@ -171,7 +171,7 @@ if __name__ == '__main__':
     lab.alpha_composite(big, (0, 0))
     d = ImageDraw.Draw(lab)
     font = ImageFont.truetype('C:/Windows/Fonts/msyhbd.ttc', 20)
-    for (x0, w), t in zip(xs, ['待机', '蓄力（预警）', '飞扑', '落空（弱点）']):
+    for (x0, w), t in zip(xs, ['Idle', 'Windup (tell)', 'Pounce', 'Whiff (weak point)']):
         d.text(((x0 + w / 2) * K - d.textlength(t, font=font) / 2, H * K + 8), t, font=font, fill=(228, 220, 203))
     lab.save(os.path.join(out_dir, 'hound_keys_vs_elias.png'))
     big4 = []

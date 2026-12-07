@@ -1,9 +1,9 @@
-# 透明 HUD · v0.13
+# Transparent HUD · v0.13
 
-常驻界面仅保留：左上角五格血量、Q 切层冷却条、右上角当前目标。顶部、目标栏和底部按键栏的整条遮罩均已移除，场景直接显示到边缘；文字细描边与血格细边框保证在不同场景上可读。
+The persistent UI now shows only five health segments at the top left, the Q layer-switch cooldown bar, and the current objective at the top right. Removing the full-width overlays behind the top, objective and bottom controls lets the scene reach the edges of the screen. Thin outlines on text and health segments keep them legible across scenes.
 
-移除常驻游戏名、章节名、时间层名称、闪避和推开冷却、底部按键说明。完整操作说明放进现有 Esc 暂停菜单；章节目录及其他索引信息留到后续章节制作时处理。
+The persistent game title, chapter title, layer name, dodge and shove cooldowns, and bottom control guide were removed. Full controls are in the existing Esc pause menu. The chapter index and other navigation information are deferred until later chapters enter production.
 
-必要的 E 交互提示、目的地阻挡、切层未就绪、保存失败和谜题反馈按需出现。成功切层和普通保存不再弹出确认信息。切层成功会清除过时的拒绝提示。
+The E interaction prompt, destination obstruction, switch cooldown, save failure and puzzle feedback appear when needed. Successful switching and ordinary saves no longer display confirmations. A successful switch clears stale refusal messages.
 
-已查看现实/记忆、开局、首谜题、液压井和出口画面，以及受伤、冷却中、暂停说明、记录弹窗。HUD 显示/隐藏的冻结画面对比确认：原顶栏、目标条和底部按键条的空白区域与场景像素完全一致。暂停面板和记录面板均位于 1280×720 画面内。
+Review covered Present and Memory, the opening, first puzzle, hydraulic shaft and exit, as well as damage, cooldown, pause instructions and record popups. Frozen-frame comparisons with the HUD on and off confirmed that empty areas formerly covered by the top bar, objective strip and bottom controls exactly match the scene pixels. Both pause and record panels fit within 1280×720.

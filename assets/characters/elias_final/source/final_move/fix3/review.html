@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
-<title>Elias fix3 电弧预览</title>
+<title>Elias fix3 arc preview</title>
 <style>
 body{background:#262a32;color:#eee;font:16px sans-serif;margin:20px}
 nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#78ecff}
@@ -9,24 +9,24 @@ img{image-rendering:pixelated;max-width:100%;height:auto}
 section{margin:24px 0;border-top:1px solid #687078}h2{font-size:18px}
 .scroll{overflow:auto}.scroll img{max-width:none}p{line-height:1.6}
 </style>
-<h1>Elias fix3 · 青白电弧预览</h1>
-<p>电弧沿真实刀尖和刀身中点轨迹，旧段逐帧重画消散；第三击电弧连接刀尖与地面。人物帧、对齐和时序保持不变。</p>
+<h1>Elias fix3 · Cyan-white arc preview</h1>
+<p>Arcs follow the actual blade tip and midpoint. Older segments are redrawn each frame as they dissipate. The third-hit arc connects the blade tip to the ground. Character frames, alignment and timing are unchanged.</p>
 <nav>
-<a href="#combo">正常速度</a><a href="#slow">四倍慢放</a><a href="#solo">第一击八倍慢放</a>
-<a href="#sheet">全帧检查</a><a href="#arc">a4 / b4 / c4 四倍放大</a>
-<a href="#dust">尘云条图</a><a href="#previous">保留的跳跃与对齐预览</a><a href="report.md">报告</a>
+<a href="#combo">Normal speed</a><a href="#slow">4× slow motion</a><a href="#solo">First hit at 8× slow motion</a>
+<a href="#sheet">All-frame check</a><a href="#arc">a4 / b4 / c4 enlarged 4×</a>
+<a href="#dust">Dust cloud strips</a><a href="#previous">Retained jump and alignment previews</a><a href="report.md">Report</a>
 </nav>
-<section id="combo"><h2>combo_fixed.gif</h2><img src="combo_fixed.gif" alt="三连击正常速度"></section>
-<section id="slow"><h2>combo_fixed_slow4.gif</h2><img src="combo_fixed_slow4.gif" alt="三连击四倍慢放"></section>
-<section id="solo"><h2>attack_1_slow8.gif</h2><img src="attack_1_slow8.gif" alt="完整第一击八倍慢放"></section>
-<section id="sheet"><h2>vfx-sheet.png</h2><a href="vfx-sheet.png"><img src="vfx-sheet.png" alt="攻击全部绘图帧"></a></section>
-<section id="arc"><h2>a4 / b4 / c4 · 原生像素四倍放大</h2><p>横向滚动查看，或<a href="arc-closeup.png">打开原图</a>。</p><div class="scroll"><img src="arc-closeup.png" alt="a4、b4、c4 带电弧，四倍最近邻放大"></div></section>
-<section id="dust"><h2>更新后的起跳与落地尘云</h2><p>仅将第三档白色换成 #7C7466，保留形状与时序。</p><p><a href="vfx/vfx_elias_jump_takeoff_back.png">起跳条图</a> · <a href="vfx/vfx_elias_jump_land_back.png">落地条图</a></p></section>
-<section id="previous"><h2>保留的跳跃与对齐预览</h2><p>以下文件沿用上一轮输出；跳跃GIF未重建，尘云新颜色以特效条图为准。既有 c6 → idle 胯部连续性检查仍未通过，详见报告。</p>
-<h2>jump_preview.gif</h2><img src="jump_preview.gif" alt="原单跳预览">
-<h2>jump_preview_slow4.gif</h2><img src="jump_preview_slow4.gif" alt="原单跳四倍慢放">
-<h2>double_jump_preview.gif</h2><img src="double_jump_preview.gif" alt="原二段跳预览">
-<h2>double_jump_preview_slow4.gif</h2><img src="double_jump_preview_slow4.gif" alt="原二段跳四倍慢放">
-<h2>position-check.png</h2><img src="position-check.png" alt="原胯部对齐检查">
+<section id="combo"><h2>combo_fixed.gif</h2><img src="combo_fixed.gif" alt="Three-hit combo at normal speed"></section>
+<section id="slow"><h2>combo_fixed_slow4.gif</h2><img src="combo_fixed_slow4.gif" alt="Three-hit combo at 4× slow motion"></section>
+<section id="solo"><h2>attack_1_slow8.gif</h2><img src="attack_1_slow8.gif" alt="Complete first hit at 8× slow motion"></section>
+<section id="sheet"><h2>vfx-sheet.png</h2><a href="vfx-sheet.png"><img src="vfx-sheet.png" alt="All attack drawings"></a></section>
+<section id="arc"><h2>a4 / b4 / c4 · native pixels enlarged 4×</h2><p>Scroll horizontally to view, or<a href="arc-closeup.png">open the original image</a>.</p><div class="scroll"><img src="arc-closeup.png" alt="a4, b4 and c4 with electrical arcs, enlarged 4× with nearest-neighbor sampling"></div></section>
+<section id="dust"><h2>Updated takeoff and landing dust</h2><p>Only the third shade, white, changed to #7C7466. Shapes and timing are retained.</p><p><a href="vfx/vfx_elias_jump_takeoff_back.png">Takeoff strip</a> · <a href="vfx/vfx_elias_jump_land_back.png">Landing strip</a></p></section>
+<section id="previous"><h2>Retained jump and alignment previews</h2><p>The following files are from the previous pass. Jump GIFs were not rebuilt. See the effect strips for the new dust color. The existing c6 → idle hip continuity check still fails. See the report.</p>
+<h2>jump_preview.gif</h2><img src="jump_preview.gif" alt="Original single-jump preview">
+<h2>jump_preview_slow4.gif</h2><img src="jump_preview_slow4.gif" alt="Original single jump at 4× slow motion">
+<h2>double_jump_preview.gif</h2><img src="double_jump_preview.gif" alt="Original double-jump preview">
+<h2>double_jump_preview_slow4.gif</h2><img src="double_jump_preview_slow4.gif" alt="Original double jump at 4× slow motion">
+<h2>position-check.png</h2><img src="position-check.png" alt="Original hip alignment check">
 </section>
 </html>

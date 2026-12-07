@@ -1,41 +1,41 @@
-# 下落材质与下沉预览 — fix15
+# Falling materials and sinking preview — fix15
 
-**验收通过。**
+**Acceptance passed.**
 
-仅离线预览。没有运行或接入游戏，没有确认游戏手感。未联网、生成新原画、使用浏览器或 computer-use；未提交、推送或切换分支。所有本轮文件均在 fix15/。
+Offline preview only. No game execution, integration or confirmation of feel. No network, new original art, browser, computer-use, commits, pushes or branch switches. This pass writes only to fix15/.
 
-## 范围与方法
+## Scope and method
 
-以 fix14/build_fix14.py 为基础，仅更正 F1/F2 材质掩膜、恢复 fix13 原 idle 参照，并把下沉插值延续到 F2。复用已保存的 body-pixel 输入、tone_correct.correct、武器合成和逐 tick/GIF 输出；没有重采样、重画姿势或建立新管线。
+Starting from fix14/build_fix14.py, correct only the F1/F2 material masks, restore the original fix13 idle reference and continue sinking interpolation through F2. Reuse saved body-pixel inputs, tone_correct.correct, weapon composition and per-tick/GIF outputs without resampling, redrawing poses or introducing a new pipeline.
 
-先从去除可见武器的 L4/L5 深衣/皮革颜色分布取 HSV 饱和度边界：深衣最大值 0.236559140、皮革最小值 0.258064516，中点 0.247311828。低饱和灰棕/橄榄色判为深衣，较饱和橙棕判为皮革。再按原始图与像素坐标图逐帧修正袖子、上衣、裤子及皮带/斜挎带/绑腿多边形。调色前冻结掩膜；多边形、颜色分布和阈值均写在 material-masks.json。
+First find the HSV saturation boundary from L4/L5 dark clothing/leather colors after removing the visible weapon: maximum for dark clothing 0.236559140, minimum for leather 0.258064516, midpoint 0.247311828. Low-saturation gray-brown/olive counts as dark clothing, more saturated orange-brown as leather. Use source and pixel-coordinate views to correct sleeves, jacket, trousers, belt/cross-body strap/leg-wrap polygons frame by frame. Freeze the masks before recoloring. material-masks.json stores polygons, color distributions and thresholds.
 
-部分工作服亮部原来被归为浅布、皮肤邻域或未分类；相应多边形恢复其深衣身份。透明、轮廓色、青色和头发排除在多边形修改之外。其它部位保留旧分类代理：例如护肩/护膝浅色甲片仍可能显示为浅布、皮肤或未分类；此次没有另建护甲材质。material-overlay.png 是 L4、F1、F2 的 6 倍最近邻材质图，颜色图例见下表。
+Some workwear highlights were classified as light fabric, skin neighborhood or unclassified. The corresponding polygons restore them to dark clothing. Exclude transparency, outline, cyan and hair from polygon edits. Keep existing proxy classes elsewhere: light shoulder/knee armor can still appear as light fabric, skin or unclassified. No new armor material was introduced. material-overlay.png shows L4, F1 and F2 materials at 6× nearest-neighbor, with the legend below.
 
-L4/L5 只决定分类阈值及验收比例，不参与调色目标。tone.idle_reference() 未替换；临时 materials/head_box 覆盖只作用于 F1/F2，idle 仍使用原函数。tone-reference.json 与 source/reference-idle*.png 保存实际参照及统计。
+L4/L5 determine only classification thresholds and acceptance ratios. The color target remains tone.idle_reference(). Temporary materials/head_box overrides affect only F1/F2. Idle uses the original functions. tone-reference.json and source/reference-idle*.png store the actual references and statistics.
 
-## 材质像素数（调色前冻结的掩膜）
+## Material pixel counts (masks frozen before recoloring)
 
-| 材质 / 覆盖图颜色 | L4 | F1 修正前 | F1 修正后 | F2 修正前 | F2 修正后 |
+| Material / overlay color | L4 | F1 before | F1 after | F2 before | F2 after |
 |---|---:|---:|---:|---:|---:|
-| 深色衣裤 / 蓝 | 620 | 86 | 622 | 109 | 635 |
-| 皮带和绑腿棕色 / 橙 | 739 | 854 | 607 | 847 | 598 |
-| 靴子 / 紫 | 201 | 117 | 110 | 137 | 116 |
-| 围巾浅布 / 黄 | 307 | 406 | 233 | 404 | 237 |
-| 皮肤 / 粉 | 360 | 297 | 261 | 285 | 256 |
-| 暖棕头发 / 棕 | 151 | 149 | 149 | 125 | 125 |
-| 中性灰发缕 / 灰 | 10 | 3 | 3 | 1 | 1 |
+| Dark clothing / Blue | 620 | 86 | 622 | 109 | 635 |
+| Brown belt and leg wraps / Orange | 739 | 854 | 607 | 847 | 598 |
+| Boots / Purple | 201 | 117 | 110 | 137 | 116 |
+| Light scarf fabric / Yellow | 307 | 406 | 233 | 404 | 237 |
+| Skin / Pink | 360 | 297 | 261 | 285 | 256 |
+| Warm brown hair / Brown | 151 | 149 | 149 | 125 | 125 |
+| Neutral gray hair strands / Gray | 10 | 3 | 3 | 1 | 1 |
 
-| 帧 | 深衣/皮革 | 相对 L4 的差异 | 要求 |
+| Frame | Dark clothing/leather | Difference from L4 | Requirement |
 |---|---:|---:|---|
 | F1 | 1.024711697 | +22.139% | ±30% |
 | F2 | 1.061872910 | +26.568% | ±30% |
 
-L4 深衣/皮革=620/739=0.838971583；比较的是两类像素数之比。
+L4 dark clothing/leather=620/739=0.838971583. Compare the ratio of the two pixel counts.
 
-## 亮度表
+## Brightness table
 
-| 帧 | 修正前均值 | 修正后均值 | 前 <90 | 后 <90 |
+| Frame | Mean before | Mean after | Before <90 | After <90 |
 |---|---:|---:|---:|---:|
 | L3 | 87.540801 | 87.540801 | 0.653074 | 0.653074 |
 | L4 | 89.251585 | 89.251585 | 0.640343 | 0.640343 |
@@ -44,118 +44,118 @@ L4 深衣/皮革=620/739=0.838971583；比较的是两类像素数之比。
 | F2 | 98.315646 | 87.351986 | 0.558446 | 0.643288 |
 | j6 | 82.180680 | 82.180680 | 0.699322 | 0.699322 |
 
-按 alpha>0 的全部可见像素（含背武器）统计，Y=0.299R+0.587G+0.114B；目标均值 85–92、Y<90 占比 0.61–0.67。未修改调色函数、统一压暗或更换色板。
+Measure all visible alpha>0 pixels, including the back weapon, with Y=0.299R+0.587G+0.114B. Target mean 85–92 and Y<90 fraction 0.61–0.67. The color function and palette are unchanged, without global darkening.
 
-| 材质 | 原 idle 均值 | F1 修正后 | F2 修正后 |
+| Material | Original idle mean | F1 after | F2 after |
 |---|---:|---:|---:|
-| 深色衣裤 | 55.142 | 55.071 | 55.100 |
-| 皮带和绑腿棕色 | 65.241 | 63.729 | 65.613 |
-| 靴子 | 63.599 | 61.806 | 61.548 |
-| 围巾浅布 | 172.255 | 172.148 | 172.123 |
-| 皮肤 | 164.607 | 174.195 | 169.909 |
-| 暖棕头发 | 48.866 | 48.303 | 47.712 |
-| 中性灰发缕 | 71.735 | 67.755 | 71.213 |
+| Dark clothing | 55.142 | 55.071 | 55.100 |
+| Brown belt and leg wraps | 65.241 | 63.729 | 65.613 |
+| Boots | 63.599 | 61.806 | 61.548 |
+| Light scarf fabric | 172.255 | 172.148 | 172.123 |
+| Skin | 164.607 | 174.195 | 169.909 |
+| Warm brown hair | 48.866 | 48.303 | 47.712 |
+| Neutral gray hair strands | 71.735 | 67.755 | 71.213 |
 
-仍存在原离散色板映射误差，完整 P10/中位数/P90/均值误差保存在 tone-reference.json；这些误差不替代本轮整帧亮度验收。
+Original discrete palette mapping errors remain. tone-reference.json stores full P10/median/P90/mean errors; whole-frame brightness is checked separately.
 
-## 每 tick lift 与胯部偏移
+## Per-tick lift and hip offset
 
-d=F2 原始 lift−12=9.216804461；F1 第 i tick 的 lift=20.964129856−d×i/7（i=1…6），F2 保持 12。L3/D5 最后一 tick 到 F2 第一 tick 共七个间隔，每步连续胯部下移 1.316686352 px。单跳、二段跳使用同一表，F1 仍为 6 tick、jump_fall 总计 12 tick，未改变物理高度/速度/时序。
+d=F2 raw lift−12=9.216804461. F1 tick i has lift=20.964129856−d×i/7 (i=1…6), and F2 holds at 12. From final L3/D5 tick to first F2 tick there are seven intervals, each lowering the continuous hip position by 1.316686352 px. Single and double jumps share this table. F1 remains 6 ticks and jump_fall 12 total. Physical height, speed and timing are unchanged.
 
-连续偏移=hip_art_y−lift−90.40323237942081，向下为正。保留采样前胯点定义。栅格偏移使用原 round(height+lift)，只报告，不用于失败判定。
+Continuous offset=hip_art_y−lift−90.40323237942081, positive downward. Retain the pre-sampling hip definition. Raster offset uses original round(height+lift) and is reported only, without a failure test.
 
-| 动作 | tick | 帧 | lift / px | 连续胯部偏移 / px | 连续逐 tick 变化 / px | 栅格偏移 / px | 栅格逐 tick 变化 / px |
+| Action | tick | Frame | lift / px | Continuous hip offset / px | Continuous per-tick change / px | Raster offset / px | Raster per-tick change / px |
 |---|---:|---|---:|---:|---:|---:|---:|
-| 单跳 | 28 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.151479654 | 0.000000000 |
-| 单跳 | 29 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.160787707 | 0.312267361 |
-| 单跳 | 30 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.122676596 | -0.038111111 |
-| 单跳 | 31 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.265812987 | -0.388489583 |
-| 单跳 | 32 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.004681043 | 0.261131944 |
-| 单跳 | 33 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.093927571 | -0.089246528 |
-| 单跳 | 34 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.466447429 | 0.560375000 |
-| 单跳 | 35 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.323556043 | -0.790003472 |
-| 单跳 | 36 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.463937987 | -0.140381944 |
-| 单跳 | 37 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.045301596 | 0.509239583 |
-| 单跳 | 38 | F1 | 19.647443505 | 1.316686352 | 1.316686352 | 1.012938884 | 0.967637288 |
-| 单跳 | 39 | F1 | 18.330757153 | 2.633372703 | 1.316686352 | 2.471043051 | 1.458104167 |
-| 单跳 | 40 | F1 | 17.014070802 | 3.950059055 | 1.316686352 | 4.228390273 | 1.757347222 |
-| 单跳 | 41 | F1 | 15.697384450 | 5.266745406 | 1.316686352 | 5.284980551 | 1.056590278 |
-| 单跳 | 42 | F1 | 14.380698099 | 6.583431758 | 1.316686352 | 6.640813884 | 1.355833333 |
-| 单跳 | 43 | F1 | 13.064011747 | 7.900118109 | 1.316686352 | 8.295890273 | 1.655076389 |
-| 单跳 | 44 | F2 | 12.000000000 | 9.216804461 | 1.316686352 | 9.502884322 | 1.206994049 |
-| 单跳 | 45 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.756446822 | -0.746437500 |
-| 单跳 | 46 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.309252377 | 0.552805556 |
-| 单跳 | 47 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.161300988 | -0.147951389 |
-| 单跳 | 48 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.312592655 | 0.151291667 |
-| 单跳 | 49 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.763127377 | -0.549465278 |
-| 单跳 | 50 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.512905155 | 0.749777778 |
-| 单跳 | 51 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.561925988 | 0.049020833 |
-| 单跳 | 52 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.910189877 | -0.651736111 |
-| 二段跳 | 52 | D5 | 30.582468334 | 0.000000000 | 0.000000000 | -0.421868471 | 0.000000000 |
-| 二段跳 | 53 | D5 | 30.582468334 | 0.000000000 | 0.000000000 | 0.291187084 | 0.713055556 |
-| 二段跳 | 54 | D5 | 30.582468334 | 0.000000000 | 0.000000000 | -0.346135832 | -0.637322917 |
-| 二段跳 | 55 | F1 | 19.647443505 | 1.316686352 | 1.316686352 | 1.047824301 | 1.393960133 |
-| 二段跳 | 56 | F1 | 18.330757153 | 2.633372703 | 1.316686352 | 2.359365968 | 1.311541667 |
-| 二段跳 | 57 | F1 | 17.014070802 | 3.950059055 | 1.316686352 | 3.970150690 | 1.610784722 |
-| 二段跳 | 58 | F1 | 15.697384450 | 5.266745406 | 1.316686352 | 4.880178468 | 0.910027778 |
-| 二段跳 | 59 | F1 | 14.380698099 | 6.583431758 | 1.316686352 | 6.089449301 | 1.209270833 |
-| 二段跳 | 60 | F1 | 13.064011747 | 7.900118109 | 1.316686352 | 7.597963190 | 1.508513889 |
-| 二段跳 | 61 | F2 | 12.000000000 | 9.216804461 | 1.316686352 | 9.658394738 | 2.060431549 |
-| 二段跳 | 62 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.765394738 | -0.893000000 |
-| 二段跳 | 63 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.171637794 | 0.406243056 |
-| 二段跳 | 64 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.877123905 | -0.294513889 |
-| 二段跳 | 65 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.881853072 | 0.004729167 |
-| 二段跳 | 66 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.185825294 | 0.303972222 |
-| 二段跳 | 67 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.789040572 | -0.396784722 |
-| 二段跳 | 68 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.691498905 | 0.902458333 |
-| 二段跳 | 69 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.893200294 | -0.798298611 |
-| 二段跳 | 70 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.394144738 | 0.500944444 |
-| 二段跳 | 71 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.194332238 | -0.199812500 |
-| 二段跳 | 72 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.293762794 | 0.099430556 |
-| 二段跳 | 73 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.692436405 | 0.398673611 |
-| 二段跳 | 74 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.390353072 | -0.302083333 |
+| Single jump | 28 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.151479654 | 0.000000000 |
+| Single jump | 29 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.160787707 | 0.312267361 |
+| Single jump | 30 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.122676596 | -0.038111111 |
+| Single jump | 31 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.265812987 | -0.388489583 |
+| Single jump | 32 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.004681043 | 0.261131944 |
+| Single jump | 33 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.093927571 | -0.089246528 |
+| Single jump | 34 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.466447429 | 0.560375000 |
+| Single jump | 35 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.323556043 | -0.790003472 |
+| Single jump | 36 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | -0.463937987 | -0.140381944 |
+| Single jump | 37 | L3 | 30.155353679 | 0.000000000 | 0.000000000 | 0.045301596 | 0.509239583 |
+| Single jump | 38 | F1 | 19.647443505 | 1.316686352 | 1.316686352 | 1.012938884 | 0.967637288 |
+| Single jump | 39 | F1 | 18.330757153 | 2.633372703 | 1.316686352 | 2.471043051 | 1.458104167 |
+| Single jump | 40 | F1 | 17.014070802 | 3.950059055 | 1.316686352 | 4.228390273 | 1.757347222 |
+| Single jump | 41 | F1 | 15.697384450 | 5.266745406 | 1.316686352 | 5.284980551 | 1.056590278 |
+| Single jump | 42 | F1 | 14.380698099 | 6.583431758 | 1.316686352 | 6.640813884 | 1.355833333 |
+| Single jump | 43 | F1 | 13.064011747 | 7.900118109 | 1.316686352 | 8.295890273 | 1.655076389 |
+| Single jump | 44 | F2 | 12.000000000 | 9.216804461 | 1.316686352 | 9.502884322 | 1.206994049 |
+| Single jump | 45 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.756446822 | -0.746437500 |
+| Single jump | 46 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.309252377 | 0.552805556 |
+| Single jump | 47 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.161300988 | -0.147951389 |
+| Single jump | 48 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.312592655 | 0.151291667 |
+| Single jump | 49 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.763127377 | -0.549465278 |
+| Single jump | 50 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.512905155 | 0.749777778 |
+| Single jump | 51 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.561925988 | 0.049020833 |
+| Single jump | 52 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.910189877 | -0.651736111 |
+| Double jump | 52 | D5 | 30.582468334 | 0.000000000 | 0.000000000 | -0.421868471 | 0.000000000 |
+| Double jump | 53 | D5 | 30.582468334 | 0.000000000 | 0.000000000 | 0.291187084 | 0.713055556 |
+| Double jump | 54 | D5 | 30.582468334 | 0.000000000 | 0.000000000 | -0.346135832 | -0.637322917 |
+| Double jump | 55 | F1 | 19.647443505 | 1.316686352 | 1.316686352 | 1.047824301 | 1.393960133 |
+| Double jump | 56 | F1 | 18.330757153 | 2.633372703 | 1.316686352 | 2.359365968 | 1.311541667 |
+| Double jump | 57 | F1 | 17.014070802 | 3.950059055 | 1.316686352 | 3.970150690 | 1.610784722 |
+| Double jump | 58 | F1 | 15.697384450 | 5.266745406 | 1.316686352 | 4.880178468 | 0.910027778 |
+| Double jump | 59 | F1 | 14.380698099 | 6.583431758 | 1.316686352 | 6.089449301 | 1.209270833 |
+| Double jump | 60 | F1 | 13.064011747 | 7.900118109 | 1.316686352 | 7.597963190 | 1.508513889 |
+| Double jump | 61 | F2 | 12.000000000 | 9.216804461 | 1.316686352 | 9.658394738 | 2.060431549 |
+| Double jump | 62 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.765394738 | -0.893000000 |
+| Double jump | 63 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.171637794 | 0.406243056 |
+| Double jump | 64 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.877123905 | -0.294513889 |
+| Double jump | 65 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.881853072 | 0.004729167 |
+| Double jump | 66 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.185825294 | 0.303972222 |
+| Double jump | 67 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.789040572 | -0.396784722 |
+| Double jump | 68 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.691498905 | 0.902458333 |
+| Double jump | 69 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 8.893200294 | -0.798298611 |
+| Double jump | 70 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.394144738 | 0.500944444 |
+| Double jump | 71 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.194332238 | -0.199812500 |
+| Double jump | 72 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.293762794 | 0.099430556 |
+| Double jump | 73 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.692436405 | 0.398673611 |
+| Double jump | 74 | F2 | 12.000000000 | 9.216804461 | 0.000000000 | 9.390353072 | -0.302083333 |
 
-单跳：连续最大步进 1.316686352 px；栅格最大步进 1.757347222 px。
+Single jump: maximum continuous step 1.316686352 px; maximum raster step 1.757347222 px.
 
 
-二段跳：连续最大步进 1.316686352 px；栅格最大步进 2.060431549 px。
+Double jump: maximum continuous step 1.316686352 px; maximum raster step 2.060431549 px.
 
-jump_fall.png 按原导出规则逐格烘焙 −round(lift)，透明条图有 12 格；与 GIF 的 round(height+lift) 取整顺序可能相差 1 px。
+jump_fall.png bakes −round(lift) into each of 12 transparent strip cells per the original export rule. Its rounding order can differ by 1 px from GIF round(height+lift).
 
-## 落地与逐帧审阅
+## Landing and frame review
 
-| 动作 | tick | fix14 脚底下跳 / px | fix15 脚底下跳 / px |
+| Action | tick | fix14 sole drop / px | fix15 sole drop / px |
 |---|---|---:|---:|
-| 单跳 | [52, 53] | 21 | 21 |
-| 二段跳 | [74, 75] | 15 | 15 |
+| Single jump | [52, 53] | 21 | 21 |
+| Double jump | [74, 75] | 15 | 15 |
 
-下跳量含物理下落，定义沿用原脚底世界坐标。F2/落地时序未变。
+The drop uses the original world sole position and includes physical descent. F2/landing timing is unchanged.
 
-已使用本地图片查看实际打开单跳全部 6 页逐 tick 拼图（001–012、013–024、025–036、037–048、049–060、061–069），覆盖 tick 1–69。另逐张打开原始 F1/F2 裁图、两张像素坐标网格、修正前材质图，以及最终 fall-sheet.png、material-overlay.png 和 12 格 jump_fall.png。材质多边形另经独立代理对照原图审阅。
+Opened all 6 single-jump per-tick sheets locally (001–012, 013–024, 025–036, 037–048, 049–060, 061–069), covering ticks 1–69. Also opened each original F1/F2 crop, both pixel-coordinate grids, the pre-correction material image and final fall-sheet.png, material-overlay.png and 12-cell jump_fall.png. An independent reviewer compared the material polygons with the originals.
 
-- **材质**：上衣与裤子已恢复深灰色，胸前弧形挎带、腰带和绑腿仍为棕色；F1/F2 不再呈现 fix14 的整件棕色工作服。两帧之间色调接近，与 L3/j6 并排的深衣关系更接近。裸露手臂、浅色围巾、护肩和膝甲仍明显偏亮，靴子亮块也仍突出；这不是整幅图完全一致的承诺。
-- **掩膜边界**：初轮检查发现近侧膝甲下的斜绑带被部分划入裤子；按两张原图逐帧补回窄皮革多边形。最终蓝色衣料与橙色皮带/绑腿区域能区分。沿用分类仍把少量浅色护甲、靴子高光标为皮肤或未分类，报告保留该局限，没有为满足比例扩涂护甲或皮肤。
-- **轮廓与武器**：F1/F2 的手臂、双腿和两侧拳头均可见，远侧暗拳细节仍弱。背武器仍在头后/围巾附近，没有看到重复武器、漂浮部件或新增边缘碎块。单跳各 tick 未见人物缺帧、身体被画布切断或底边裁切。
-- **单跳 37→38，L3→F1**：由抱膝转为身体伸展、双臂下放，轮廓与围巾角度切换仍明显。本轮没有改变姿势。
-- **单跳 38–44，F1→F2**：六个 F1 tick 逐步下移，随后切换 F2；位置变化已分散到七个间隔。F1→F2 的近侧前臂和手部姿态仍有离散切换；静态拼图只能核对位移与换姿，不能证明实时观感或操作手感。
-- **单跳 52→53，F2→j6**：最后 F2 的脚仍离地，下一 tick 换为贴地蹲姿，身体收拢和脚底下移同时发生，落地仍显硬。脚底下跳量保持 21 art px；55→56 的 j6→jl、57→58 的 jl→idle 也仍可辨换姿。
+- **Materials:** jacket and trousers are dark gray again. The curved chest strap, belt and leg wraps remain brown. F1/F2 no longer look like the all-brown workwear in fix14. Their tones match each other more closely, and the dark clothing reads more consistently beside L3/j6. Exposed arms, pale scarf, shoulder and knee armor remain visibly bright, and boot highlights still stand out. The whole image is not an exact match.
+- **Mask boundaries:** initial checks found that part of the diagonal strap below the near knee armor fell into the trousers. Restored narrow leather polygons per frame from both originals. Final blue cloth and orange belt/wrap regions read separately. The original classes still label some light armor and boot highlights as skin or unclassified. Armor and skin masks were not extended to force the ratio.
+- **Silhouette and weapon:** both arms, legs and fists are visible on F1/F2; the dark far fist still lacks detail. The back weapon stays by the rear head/scarf. No duplicate weapon, floating parts, new edge fragments, missing character frames or canvas/bottom clipping appeared in the single jump.
+- **Single jump 37→38, L3→F1:** the tucked pose extends with lowered arms. The silhouette and scarf angle still change visibly. This pass did not change the poses.
+- **Single jump 38–44, F1→F2:** six F1 ticks descend gradually before F2, spreading displacement across seven intervals. The near forearm and hand still switch discretely. Static sheets verify displacement and pose changes only; real-time appearance and control feel remain untested.
+- **Single jump 52→53, F2→j6:** final F2 still has airborne feet before the next grounded crouch. The body contracts while the soles drop, so landing still looks abrupt. Sole drop remains 21 art px. j6→jl on 55→56 and jl→idle on 57→58 are also discernible pose changes.
 
-独立代理另实际打开二段跳全部 8 页逐 tick 拼图（001–012、013–024、025–036、037–048、049–060、061–072、073–084、085–091），覆盖 tick 1–91，并查看最终 fall-sheet.png、material-overlay.png。
+An independent reviewer opened all 8 double-jump per-tick sheets (001–012, 013–024, 025–036, 037–048, 049–060, 061–072, 073–084, 085–091), covering ticks 1–91, plus final fall-sheet.png and material-overlay.png.
 
-- **二段跳下落**：F1（55–60）连续下移至 F2（61），静态序列中未见单帧反向上弹；F2（61–74）继续向地面移动。未见人物缺帧、肢体脱离或画布裁切。
-- **二段跳仍不理想之处**：R8（49–51）→D5（52–54）→F1（55–60）仍有团身、展开、双腿下伸的明显换姿；F2（74）→j6（75，ID 以 timing.json 为准）落地收拢仍较大，脚底下跳量保持 15 art px。没有修改这些姿势和时序。
-- **质感差异**：F1/F2 的大腿暗色块比 L3 更平整、纹理更少；虽然亮度与材质数量比例达标，局部画法仍不完全一致。围巾/靴部还有原分类留下的粉色 skin 小块，L4 也存在；不能声称每个掩膜像素都具有正确部件语义。
+- **Double-jump descent:** F1 (55–60) lowers continuously into F2 (61), without a single-frame bounce in the static sequence. F2 (61–74) continues groundward. No missing character, detached limbs or clipping was observed.
+- **Remaining double-jump issues:** R8 (49–51) → D5 (52–54) → F1 (55–60) still visibly switches from tucked to extended to legs down. F2 (74) → j6 (75, IDs per timing.json) still contracts sharply at landing. Sole drop remains 15 art px. Poses and timings were unchanged.
+- **Texture differences:** dark thigh shapes on F1/F2 are flatter and less textured than L3. Brightness and material ratios pass, but local rendering still differs. Small pink skin patches on scarf/boots remain from the original classifier and also exist on L4. Individual mask pixels do not all correspond to the correct anatomical part.
 
-四个 GIF 另外逐帧解码，核对正常版与 slow4 图像相同、时长四倍，以及 GIF 实际渲染位置与 timing.json 一致。以上是离线静态逐 tick 审阅与数据验证，没有播放实时动画、启动游戏或确认手感。
+All four GIFs were independently decoded frame by frame: normal and slow4 pixels matched, duration scaled by four and rendered positions matched timing.json. This was an offline static per-tick and data review without real-time playback, game execution or confirmation of feel.
 
 
-## 完整性与复现
+## Integrity and reproduction
 
-game/ 全部 2837 个文件、全部 5046 个受保护文件的集合与 SHA-256 均保持本轮 baseline.json 值，包括 fix14 全部输出。F1/F2 alpha、轮廓、像素位置和可见武器 RGBA/位置不变；其它 52 张帧及全部 VFX 按字节复制。分支及 HEAD 与 initial-branch.txt / initial-head.txt 一致，保留既有修改。
+All 2837 game/ files and the set and SHA-256 of 5046 protected files match this pass in baseline.json, including all fix14 output. F1/F2 alpha, contours, pixel positions and visible weapon RGBA/placement are unchanged. The other 52 frames and all VFX are byte-identical copies. Branch and HEAD match initial-branch.txt / initial-head.txt and existing changes were preserved.
 
-GIF 逐帧解码核对：NOW 面板、非 F1/F2 tick 的 RGB 不变，所有帧时长不变；正常/slow4 每帧图像一致，slow4 时长为四倍。另核对渲染图与 timing 中的 lift 一致。
+Per-frame GIF decoding confirmed unchanged NOW panels and RGB outside F1/F2 ticks, with all frame durations preserved. Normal/slow4 images match frame by frame and slow4 lasts four times as long. Rendered positions also match timing lift.
 
-| 文件 | 帧数 | 时长 / ms |
+| File | Frame count | Duration / ms |
 |---|---:|---:|
 | jump_compare.gif | 69 | 1150 |
 | jump_compare_slow4.gif | 69 | 4600 |
@@ -167,4 +167,4 @@ GIF 逐帧解码核对：NOW 面板、非 F1/F2 tick 的 RGB 不变，所有帧�
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix15/build_fix15.py --check
 ```
 
-acceptance-before.json 记录 fix14 的六项失败；acceptance.json 为当前验收。--check 同时检查保持性、亮度、材质比例和连续胯部步进；baseline.json 不自动重置。--report 只刷新报告。
+acceptance-before.json records six fix14 failures; acceptance.json is the current result. --check verifies preservation, brightness, material ratios and continuous hip steps. baseline.json is not reset automatically. --report refreshes only the report.

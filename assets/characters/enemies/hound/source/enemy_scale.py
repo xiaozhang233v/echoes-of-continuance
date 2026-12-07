@@ -8,7 +8,7 @@ sets rebuild bit for bit.
 
 ELIAS_GODOT: the Elias export the elites and the lineups measure against (default ../../../elias_final/godot). It has
 to be an export at ELIAS_BH; to rebuild the 88 sets after godot/ moved to 120, export Elias at 88 to a folder first
-(see elias_final/source/readme_zh_cn.md) and pass that folder.
+(see elias_final/source/readme.md) and pass that folder.
 """
 import json
 import os

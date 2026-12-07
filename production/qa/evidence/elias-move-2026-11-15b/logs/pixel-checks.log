@@ -1,5 +1,5 @@
-COMMAND: C:\Users\张行健\Documents\ChatGPT\CAO_Final\output\tools\sprite-gen\.venv\Scripts\python.exe -B C:\Users\张行健\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py
-C:\Users\张行健\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py:214: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+COMMAND: C:\Users\<user>\Documents\ChatGPT\CAO_Final\output\tools\sprite-gen\.venv\Scripts\python.exe -B C:\Users\<user>\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py
+C:\Users\<user>\Documents\ChatGPT\CAO_Final\assets\characters\elias_final\source\check_move_pixels.py:214: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
   (0, bottom, 304, bottom + 1)).getdata()) if alpha]
 {
   "passed": true,

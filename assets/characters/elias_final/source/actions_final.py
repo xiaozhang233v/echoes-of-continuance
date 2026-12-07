@@ -2,7 +2,7 @@
 single v6 drawing:
 1. every 16-drawing run block -> the 48-drawing run of inbetween_final.py: one drawing per 60 Hz tick, the same
    48-tick cycle, speed, dust (at the two contacts, drawings 0 and 24 = v6 drawings 0 and 8) and facing;
-2. in-between drawings (final_tweens/, see its readme_zh_cn.md) at the changes of pose: the last ticks of the pose before (or the
+2. in-between drawings (final_tweens/, see its readme.md) at the changes of pose: the last ticks of the pose before (or the
    first ticks of the pose after, when the pose before is an active frame or a 1-tick run drawing) show the in-betweens
    instead. A pose gives up at most a third of its ticks (<= 4) and keeps >= 2: 1 spare tick -> the middle frame,
    2-3 -> the 1/3 and 2/3 frames (1 tick each), 4 -> the same (2 ticks each). Positions, heights, speeds and effects of
@@ -110,8 +110,8 @@ def ACTIONS():
     A = AC.ACTIONS()
     for name, act in A.items():
         act['steps'] = insert(swap_run(act['steps']))
-        act['name'] = act['name'] + '（final）'
-    A['run_loop']['name'] = '奔跑循环（原地，48 张）（final）'
+        act['name'] = act['name'] + ' (final)'
+    A['run_loop']['name'] = 'Run loop (in place, 48 drawings) (final)'
     return A
 
 

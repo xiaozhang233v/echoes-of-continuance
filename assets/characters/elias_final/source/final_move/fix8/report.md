@@ -1,52 +1,52 @@
-# 二段跳薄云 v2：fix8 离线预览（2026-11-05）
+# Double-jump thin clouds v2: fix8 offline preview (2026-11-05)
 
-本轮按 `CODEX_TASK_move-cloud-vfx-v2-2026-11-05.md`，将炸开的云团收薄、收淡、缩短，仍是离线预览。修改范围为 `vfx_airflow.py`、本目录的 `vfx/` 两个文件、`airflow-sheet.png`、两张二段跳 GIF 和本报告，共 7 个文件。跳跃帧、武器、姿势表、全部时序文件及 `game/` 均保留原字节。
+Under `CODEX_TASK_move-cloud-vfx-v2-2026-11-05.md` the expanding cloud became thinner, fainter and shorter in this offline preview. Scope: `vfx_airflow.py`, two files under this directory's `vfx/`, `airflow-sheet.png`, two double-jump GIFs and this report, 7 files total. Jump frames, weapon, pose sheet, all timing files and `game/` retain their original bytes.
 
-本目录最初按 `CODEX_TASK_move-jump-v11-2026-11-05.md` 生成；此前已修复 D2 背后武器截断端外露，采用最近合格位置 `(83,40)`，相对取整基准调整 `(+5,+3)`。以下保留已定稿武器的证据，本轮未修改武器。
+This directory was originally generated under `CODEX_TASK_move-jump-v11-2026-11-05.md`. The D2 back weapon's exposed cut end was previously fixed using the nearest qualifying position `(83,40)`, adjusted `(+5,+3)` from the rounded baseline. Evidence for that finalized weapon follows. The weapon is unchanged in this pass.
 
-## 已定稿武器结果（历史记录，本轮只复核）
+## Final weapon results (historical; rechecked only)
 
-身体严格从 `fix7/frames/` 读取：在旧武器位置只清除与 `back_tool_pixel.png` 完整 RGBA 相同的不透明像素，做法与 `.scratch/jump-ref/nape_reference.py` 一致。12 帧身体不重新采样、不修色、不改变姿势；武器保留母版 13×18、149 个不透明像素、比例 1、角度 0，在身体后面合成。
+Bodies are read strictly from `fix7/frames/`. At the old weapon position, clear only opaque pixels exactly matching the RGBA of `back_tool_pixel.png`, as in `.scratch/jump-ref/nape_reference.py`. No resampling, color or pose changes to the 12 body frames. The weapon is the 13×18 master with 149 opaque pixels, scale 1 and angle 0, composited behind the body.
 
-头部窗口、调色板掩码及最大深色八连通块质心均按参考脚本 `nape()`。本地现有 Python 没有 SciPy，生成器采用标准库队列实现等价八连通标记；独立验证器执行参考脚本原 `nape()` 函数体，用八邻域膨胀实现标记作交叉核对，没有安装依赖或联网。
+The head window, palette mask and centroid of the largest dark eight-connected component follow the reference `nape()`. Local Python lacks SciPy. The generator uses a standard-library queue for equivalent eight-connected labeling. An independent verifier runs the original reference `nape()` body and cross-checks labels implemented by eight-neighbor dilation. No dependency installation or network access.
 
-默认位置为 `round(头发质心 + (-21,-8))`。默认位置合格时原样保留；否则只在任务允许范围内，以到取整基准的欧氏距离最小选择合格位置，同距依次按曼哈顿距离、dx、dy 排序。
+Default position is `round(hair centroid + (-21,-8))`. Keep it when valid. Otherwise choose the nearest valid position by Euclidean distance from the rounded baseline within the allowed range, breaking ties by Manhattan distance, dx and dy.
 
-| 帧 | 最终左上角 | 相对取整基准调整 | 可见像素 | 外露截断端像素 | 结果 |
+| Frame | Final top left | Adjustment from rounded baseline | Visible pixels | Exposed cut-end pixels | Result |
 |---|---|---|---:|---:|---|
-| j1 | (97,74) | (0,-4) | 70 | 0 | 通过，使用 j1 例外 |
-| L1 | (92,53) | (0,0) | 115 | 0 | 通过 |
-| L2 | (87,60) | (0,0) | 114 | 0 | 通过 |
-| L3 | (88,73) | (0,-1) | 119 | 0 | 通过，局部例外 |
-| L4 | (91,63) | (0,0) | 72 | 0 | 通过 |
-| L5 | (90,50) | (0,0) | 96 | 0 | 通过 |
-| D1 | (90,75) | (0,0) | 74 | 0 | 通过 |
-| D2 | (83,40) | (+5,+3) | 79 | 0 | 通过，使用 D2 ±8 px 例外 |
-| D3 | (87,51) | (+2,0) | 126 | 0 | 通过，局部例外 |
-| D4 | (92,54) | (0,0) | 124 | 0 | 通过 |
-| D5 | (96,71) | (0,0) | 128 | 0 | 通过 |
-| j6 | (102,74) | (0,0) | 95 | 0 | 通过 |
+| j1 | (97,74) | (0,-4) | 70 | 0 | Passed, using j1 exception |
+| L1 | (92,53) | (0,0) | 115 | 0 | Pass |
+| L2 | (87,60) | (0,0) | 114 | 0 | Pass |
+| L3 | (88,73) | (0,-1) | 119 | 0 | Passed, local exception |
+| L4 | (91,63) | (0,0) | 72 | 0 | Pass |
+| L5 | (90,50) | (0,0) | 96 | 0 | Pass |
+| D1 | (90,75) | (0,0) | 74 | 0 | Pass |
+| D2 | (83,40) | (+5,+3) | 79 | 0 | Passed, using D2 ±8 px exception |
+| D3 | (87,51) | (+2,0) | 126 | 0 | Passed, local exception |
+| D4 | (92,54) | (0,0) | 124 | 0 | Pass |
+| D5 | (96,71) | (0,0) | 128 | 0 | Pass |
+| j6 | (102,74) | (0,0) | 95 | 0 | Pass |
 
-12 帧武器均可见；j1 达到 60 像素下限，其余帧均达到 70。排除获准单独调整的 j1、D2 后，实际“武器左上角 − 头发质心”的最大值减最小值：x = **2.483654485 px**，y = **1.825714286 px**，均在 3 px 内。若只排除 j1、仍计入 D2，差值为 `(5.910827068,4.694135338)` px；D2 按本轮 ±8 px 例外独立验证，不将其误报为满足旧的跨帧 3 px 限制。位置、质心、身体哈希及完整验证数据保存在 `back_track.json`。
+The weapon is visible in all 12 frames. j1 meets the 60-pixel minimum, others reach 70. Excluding j1 and D2, approved for individual adjustment, max minus min of actual "weapon top left minus hair centroid" is **2.483654485 px** in x and **1.825714286 px** in y, both within 3 px. Excluding j1 alone while including D2 gives `(5.910827068,4.694135338)` px. D2 is verified independently under its ±8 px exception and does not meet the old cross-frame 3 px limit. Positions, centroids, body hashes and full verification are in `back_track.json`.
 
-### D2 修复与最近位置证据
+### D2 repair and nearest-position evidence
 
-- 头发质心为 `(98.5263157895,44.6315789474)`；固定偏移取整得到 `(78,37)`。
-- 截断端使用母版最后两个有像素的行（16、17），共 6 个像素，定义与参考脚本一致。
-- 修复前基准 `(78,37)` 可见 146 像素，但截断端外露 6、总重叠仅 3、下半部重叠为 0；原 ±3 px 范围内没有合格位置。
-- 本轮枚举 x、y 各 ±8 的 **289** 个候选，同时要求可见 ≥70、截断端全遮住、总重叠及下半部重叠均 ≥6，武器、可见部分及合成轮廓均单连通，共 **12** 个合格候选。
-- 最近候选为 `(83,40)`，相对取整基准 **`(+5,+3)` px**，距离平方 **34**（距离约 5.831 px）；不存在距离更小的合格点。按原排序规则处理同距候选。
-- 最终可见 **79/149**、总重叠 **70**、下半部重叠 **22**、截断端外露 **0**。武器完整、身体和母版像素不变、角度 0、比例 1、位于身体后方，全部连接检查通过。
-- 等效名义偏移为 `(-16,-5)`，即固定 `(-21,-8)` 加调整 `(+5,+3)`；考虑整数取整后，实际左上角相对精确头发质心的偏移为 `(-15.5263157895,-4.6315789474)`。
-- 已重新生成 `frames/D2.png`、`pose-sheet.png` 和四个 GIF，移除过期的 D2 失败标记；同步更新定位、像素哈希与验收元数据。其他 11 帧及其定位记录保持不变。
+- Hair centroid `(98.5263157895,44.6315789474)`. Rounding with the fixed offset gives `(78,37)`.
+- The cut end is the last two nonempty master rows (16, 17), totaling 6 pixels, matching the reference script.
+- Before repair, baseline `(78,37)` shows 146 pixels, with 6 cut-end pixels exposed, only 3 total overlapping and 0 overlap in the lower half. No valid position existed within the original ±3 px range.
+- Enumerated **289** candidates across ±8 in x and y. Required visibility ≥70, fully covered cut end, total and lower overlap both ≥6, plus single connected components for the weapon, visible part and composited outline. **12** candidates qualified.
+- Nearest candidate `(83,40)` is **`(+5,+3)` px** from the rounded baseline, squared distance **34** (about 5.831 px). No closer point qualified. Ties follow the original sorting rule.
+- Final visibility **79/149**, total overlap **70**, lower overlap **22**, exposed cut end **0**. The complete weapon is behind the body at angle 0 and scale 1, with unchanged body and master pixels. All connectivity checks passed.
+- Equivalent nominal offset is `(-16,-5)`: fixed `(-21,-8)` plus adjustment `(+5,+3)`. With integer rounding the actual top-left offset from the exact hair centroid is `(-15.5263157895,-4.6315789474)`.
+- Regenerated `frames/D2.png`, `pose-sheet.png` and four GIFs, removing obsolete D2 failure markers and updating positions, pixel hashes and acceptance metadata. The other 11 frames and positioning records are unchanged.
 
-## 本轮云团
+## Clouds in this pass
 
-每帧 **4–5 团**薄云：第 1 帧紧贴脚底、小而紧，第 2 帧最大，为 **75×21 px**；之后各团外移、缩小、分离。单团实测最高 **13 px**，低于 14 px 上限。保留中央填实的炸开云形，没有圆环。
+**4–5 puffs** per frame. The first is small and tight against the soles. Frame 2 is largest at **75×21 px**. Later puffs move outward, shrink and separate. Maximum measured individual puff height is **13 px**, below the 14 px limit. The bursting cloud shape retains a solid center without a ring.
 
-仅使用 `#AEB6BA`、`#7F888D` 两档灰色，去掉白色亮面。每帧所有可见像素统一 alpha，云团重叠也不叠加不透明度；目标值由 **0.65** 线性降至 **0.15**，保存为 8 位 alpha。原生像素硬边、无模糊；后 3 帧只对随机选中的边缘像素做侵蚀，不再挖统一三角口。固定随机种子 **20261105**。
+Uses only gray shades `#AEB6BA` and `#7F888D`, removing white highlights. All visible pixels in a frame share alpha, with no opacity accumulation on overlap. Target alpha decreases linearly from **0.65** to **0.15**, saved as 8-bit alpha. Native hard pixel edges, no blur. The last 3 frames erode randomly selected edge pixels instead of cutting uniform triangular notches. Fixed random seed **20261105**.
 
-| 帧 | 特效 tick | 范围 | 云团数 | 可见像素 | 目标 alpha | 保存 alpha |
+| Frame | Effect tick | Range | Puff count | Visible pixels | Target alpha | Saved alpha |
 |---|---|---|---:|---:|---:|---:|
 | 1 | 1–3 | 37×13 | 5 | 315 | 0.650 | 166/255 |
 | 2 | 4–6 | 75×21 | 5 | 858 | 0.525 | 134/255 |
@@ -54,41 +54,41 @@
 | 4 | 10–12 | 69×15 | 5 | 184 | 0.275 | 70/255 |
 | 5 | 13–15 | 68×10 | 4 | 54 | 0.150 | 38/255 |
 
-单帧画布仍为 **120×60**、pivot **`(60,8)`**；横条改为 **600×60**，5 帧各 3 tick，共 **15 tick**。4 倍最近邻条图为 **2400×272**。
+Single-frame canvas remains **120×60**, pivot **`(60,8)`**. The horizontal strip becomes **600×60**, five frames at 3 ticks each, **15 ticks** total. 4× nearest-neighbor sheet: **2400×272**.
 
-世界位置沿用已保存时序：D2 首 tick（全局 **36** / 空中 **24**）生成，世界脚底点 **`(306.5,190)`**，绘制左上角 **`(246,182)`**。全局 tick **36–50** 在原地播放，**51 起消失**，不跟随人物。
+World placement follows saved timing: spawn on D2's first tick (global **36** / airborne **24**) at world sole point **`(306.5,190)`**, draw top left **`(246,182)`**. It plays in place during global ticks **36–50** and **disappears from 51**, without following the character.
 
-`timing.json` 按任务要求保留原字节，因此其中仍有旧的 7 帧 / 21 tick 特效记录。新版 `vfx/manifest.json` 定义实际特效长度；`vfx_airflow.py` 读取冻结时序中的生成点与 `age_ticks`，只绘制前 15 tick，不改角色轨迹、跳跃时序或生成时机。
+`timing.json` retains its original bytes as required, including the old 7-frame / 21-tick effect. New `vfx/manifest.json` defines the actual effect length. `vfx_airflow.py` reads the spawn point and `age_ticks` from frozen timing data, drawing only the first 15 ticks without changing character trajectory, jump timing or spawn timing.
 
-## 输出及视觉复核
+## Outputs and visual review
 
-| 文件 | tick | 编码帧数 | 编码时长 | 尺寸 |
+| File | tick | Encoded frames | Encoded duration | Dimensions |
 |---|---:|---:|---:|---|
 | `double_jump.gif` | 91 | 65 | 1520 ms | 1440×720 |
 | `double_jump_slow4.gif` | 91 | 91 | 6080 ms | 1440×720 |
 
-两张 GIF 先按真实 alpha 混合至背景，再用精确 RGB 调色板编码；没有把半透明云团当作不透明像素。条图同样按真实 alpha 混合显示。
+Both GIFs first blend real alpha into the background, then encode with an exact RGB palette. Translucent clouds are not treated as opaque. The strip also displays with actual alpha compositing.
 
-已通过本地图像查看工具打开条图、从 GIF 解码的 5 个阶段及消失帧，并与旧版相同 tick 对比：薄云明显更小、更暗，最盛时也弱于人物；后两帧接近背景，不抢人物轮廓。此次查看是离线图像复核，未启动游戏。`stand_jump.gif`、`run_jump.gif`、姿势表和 12 张人物帧均未重写。
+Opened the strip, all 5 stages decoded from the GIF and the disappearance frame in a local image viewer, comparing the same ticks to the old version. The thin clouds are visibly smaller and darker, remaining less prominent than the character even at peak. The final two frames approach the background without competing with the silhouette. This was offline image review without launching the game. `stand_jump.gif`, `run_jump.gif`, the pose sheet and 12 character frames were not rewritten.
 
-## 验证与复现
+## Verification and reproduction
 
-在仓库根目录复现云团、条图和两张二段跳 GIF：
+Reproduce clouds, sheet and two double-jump GIFs from the repository root:
 
 ```powershell
 & 'output/tools/sprite-gen/.venv/Scripts/python.exe' -X utf8 -B 'assets/characters/elias_final/source/final_move/vfx_airflow.py'
 ```
 
-此命令自检两色调色板、逐帧统一 alpha、整体尺寸、单团高度、云团数量、第 2 帧最大、后续面积递减、实心填充及固定种子的可重复性；保存后重新检查 PNG 条图。GIF 编码检查精确颜色、回读像素及总时长。`build_previews()` 只读取原 `fix8/timing.json`，不重算轨迹，不调用会重写时序的旧 `fix8/build_previews.py`。
+This command checks the two-color palette, uniform alpha per frame, overall dimensions, individual puff height, puff count, largest second frame, subsequent decreasing area, solid fill and fixed-seed repeatability. It rechecks the saved PNG strip. GIF encoding checks exact colors, decoded pixels and total duration. `build_previews()` reads only original `fix8/timing.json` and does not recalculate trajectories or invoke old `fix8/build_previews.py`, which would rewrite timing.
 
-本轮另外执行只读独立检查，均通过：
+Additional independent read-only checks all passed:
 
-- 保存条图与重新生成的 5 帧逐字节一致；单团实测最高 13 px，颜色与 alpha 满足要求，包括重叠区域。
-- 独立使用整数公式 `(前景×alpha + 背景×(255−alpha) + 127) // 255` 重建场景，与两张 GIF 的全部 **91 tick** 解码画面比较，正文场景区域（顶部文字以下）逐像素一致；人物与云团可见像素均未裁切。生成器另外核对含文字的完整编码画面。
-- 根据全局 tick 独立核对 D2 首 tick 触发、36–50 播放、51 起消失及固定世界位置；两张 GIF 总时长仍为 1520 / 6080 ms。
-- 本轮修改前保存了 **9488** 个文件的 SHA-256（Git 跟踪文件及整个 `final_move/`、`game/`），修改后只允许上述 7 个文件变化。另复核原 `session-protected-inputs.json` 的 **2882** 个保护输入未变。
-- 独立只读子代理复核了生成代码、保存的 PNG、统一 alpha、尺寸、边缘消散及新旧时序衔接，未发现问题。
+- The saved strip matches all 5 regenerated frames byte for byte. Maximum measured individual puff height is 13 px. Colors and alpha meet the requirements, including overlap areas.
+- Independently reconstructed the scene with integer formula `(foreground×alpha + background×(255−alpha) + 127) // 255` and compared all **91 ticks** decoded from both GIFs. The scene below the top text matches pixel for pixel. Neither visible character nor cloud pixels are clipped. The generator separately verifies complete encoded images including text.
+- Checked D2's first-tick trigger, playback on 36–50, disappearance from 51 and fixed world position independently from global ticks. Both GIF durations remain 1520 / 6080 ms.
+- Before changes recorded SHA-256 for **9488** files (Git tracked files and all of `final_move/` and `game/`). Only the 7 files above may change. Also rechecked all **2882** protected inputs from original `session-protected-inputs.json`.
+- An independent read-only agent reviewed generation code, saved PNGs, uniform alpha, dimensions, edge dissipation and the transition from old to new timing. No issues found.
 
-**旧验证入口不适用：** `fix8/verify.py` 及其旧版依赖仍要求 7 帧、0/255 alpha、旧三色调色板与旧 manifest；其 GIF 场景验证也未按半透明 alpha 混合。这些假设与本任务冲突，因此本轮未将旧入口作为验收标准，也未改写它及 `verification.txt`。旧日志保留为此前武器阶段记录；本轮以新版生成器自检和上述独立像素检查为准。
+**Old verification entry point inapplicable:** `fix8/verify.py` and its old dependencies still require 7 frames, 0/255 alpha, the old three-color palette and old manifest. Its GIF scene verification does not composite translucent alpha. These assumptions conflict with this task, so the old entry point was not used as its acceptance criterion. Neither it nor `verification.txt` was rewritten. Old logs document the preceding weapon phase. This pass uses the new generator's self-checks and independent pixel checks above.
 
-本轮使用本地 Python/Pillow 及只读子代理；不改 `game/`，不联网、不用出图服务、computer-use 或浏览器，不提交、不推送、不切换分支。完成即停。
+This pass used local Python/Pillow and a read-only agent. It did not change `game/` or use the network, image generation services, computer-use or a browser. No commit, push or branch switch. Stopped at completion.

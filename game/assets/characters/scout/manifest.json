@@ -284,7 +284,7 @@
       "note": "any hit, a push included, shatters it"
     }
   },
-  "source": "assets/characters/enemies/scout/source (see readme_zh_cn.md)",
+  "source": "assets/characters/enemies/scout/source (see readme.md)",
   "palette_colours": 31,
   "vfx": {
     "smoke": {

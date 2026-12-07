@@ -11,7 +11,7 @@ export PYTHONIOENCODING=utf-8
 "$PY" -W ignore scripts/build_kit.py --out "$TMP" > "$TMP/build.log" 2>&1 || { tail -5 "$TMP/build.log"; exit 1; }
 cd ..
 bad=0; n=0
-for f in present/* memory/* previews/* readme_zh_cn.md; do
+for f in present/* memory/* previews/* readme.md; do
   [ -f "$f" ] || continue
   case "$f" in previews/.gdignore) continue;; esac
   n=$((n + 1))

@@ -6,7 +6,7 @@
 
 **Current revision:** 2026-09-24
 
-**Authority:** This English document is the content authority. The Chinese document with the same filename suffix is a synchronized localization.
+**Authority:** This document is the authoritative design baseline.
 
 **Product language:** English-first; localization follows after narrative and terminology lock.
 
@@ -19,7 +19,7 @@ This revision consolidates the final decisions from the design conversation into
 - **Present:** The physical post-collapse world.
 - **Memory Layer:** An emergent virtual environment formed from the Continuance archive's overflow of consciousness and memory data. “Echo” may remain the player-facing shorthand for this layer, but it is not the historical past.
 
-The player controls **Elias Venn**, the public founder of the Continuance Protocol and its first full-transfer internal test subject. Years after the collapse, a low-power condition wakes him from an independent long-term treatment pod. He has severe autobiographical memory loss and initially does not understand his identity, the nature of the Memory Layer, or his relationship to the disaster.
+The player controls **Elias Venn**, the original proposer and public founder of the Continuance Protocol, and the secret subject of its first full-transfer internal test. Years after the collapse, a low-power condition wakes him from an independent long-term treatment pod. He has severe autobiographical memory loss and initially does not understand his identity, the nature of the Memory Layer, or his relationship to the disaster.
 
 The game is a fixed narrative about investigation, identity, system logic, and physical intrusion. It is not a story about changing history. The central dramatic question is whether a system designed to protect humanity can recognize living humanity again after its view of the outside world has collapsed.
 

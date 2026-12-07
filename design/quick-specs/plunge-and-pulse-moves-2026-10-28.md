@@ -1,197 +1,197 @@
-# Quick Design Spec：Elias 下劈与脉冲（G14）
+# Quick Design Spec: Elias plunge and pulse (G14)
 
 **Type**: Addition
-**System**: Elias 战斗招式 ↔ 五种机械犬
+**System**: Elias combat moves ↔ five mechanical hounds
 **GDD Reference**:
-- `design/gdd/enemies.md`：C1 规则 3、6–8、12；C2 重装犬、电弧犬；C3 领犬员。切片里没有领犬员，天线留到以后。
-- Elias 本身没有 GDD：依据 `design/game-brief.md` 的工具组（ranged pulse）和设计书 §11（"有限远程脉冲，自动或站点回充"）。
+- `design/gdd/enemies.md`: C1 rules 3, 6–8, 12. C2 bulwark and arc hound. C3 handler. The slice has no handler, so its antenna is deferred.
+- Elias has no separate GDD. Use the `design/game-brief.md` kit (ranged pulse) and design §11 ("limited ranged pulse with automatic or station recharge").
 
-**接续**: `design/quick-specs/hound-interaction-pass-2026-10-28.md` 的 G14
+**Follows**: G14 of `design/quick-specs/hound-interaction-pass-2026-10-28.md`
 **Date**: 2026-10-28
-**状态**: 主程 2026-10-28 批准（输入：空中 ↓/S + J、L；自动瞄准；3 格，每 2.5 s 回 1 格）。
+**Status**: Lead approved on 2026-10-28 (inputs: airborne ↓/S + J and L, auto-aim, 3 charges, regenerate 1 every 2.5 s).
 
-> **2026-11-04 切片更新**：切片关闭空中斩和下劈，脉冲不变。本文下劈规则保留给开启 `air_moves_enabled` 的回归测试，不是当前切片的操作或通关要求。
+> **2026-11-04 slice update**: The slice disables aerial slash and plunge. Pulse remains available. Plunge rules here remain for regressions with `air_moves_enabled` enabled and are not part of the current slice controls or completion requirements.
 
 ## Change Summary
 
-- **下劈：** 空中按住 ↓/S 再按 J 出招。先悬停起势 8 tick，再直落 1023 px/s。落地时 ±72 × 48 px 的框里每只狗掉 2 血。砸到狗头上就弹起来。
-- **脉冲：** 在地上按 L 出招，第 9 tick 发光弹，自动瞄准最近的狗，伤害 1。一共 3 格，每 2.5 s 回 1 格，HUD 上显示。
-- **狗的反应：** 两招都走现有的 `take_hit`。护甲、弱点窗、休眠、尸体全按现有规则，不改任何狗的数值。
+- **Plunge:** Hold ↓/S in midair and press J. Hover in anticipation for 8 ticks, then fall straight down at 1023 px/s. On landing every dog in the ±72 × 48 px box takes 2 damage. Landing on a dog's head bounces Elias upward.
+- **Pulse:** Press L on the ground. Fire a bolt on tick 9, automatically aiming at the nearest dog for 1 damage. The HUD shows 3 charges, with 1 restored every 2.5 s.
+- **Hound reactions:** Both moves use existing `take_hit`. Armor, vulnerability windows, dormancy and corpses follow existing rules, without changing hound stats.
 
 ## Motivation
 
-- **GDD 的脉冲用法：** 电弧犬"用远程脉冲收尾"；重装犬"脉冲从正面无效"。领犬员的天线可绕后用地面攻击打，不依赖下劈。
-- **brief 和审计：** brief 的固定工具组里，ranged pulse 是唯一还没做的。审计矩阵 B 少这两列。
-- **玩家体验：** 电弧犬现在只能贴脸打死，打死后人正好站在它的电弧区里，"别近身打死它"这个读法给了却兑现不了（MDA：Challenge）。
-- **为什么要自动瞄准：** 护腕出弹点离地 96 px，狗的受击框只有 51–53 px 高（重装犬 82 px），水平飞的光弹一只都打不中。
+- **Pulse in the GDD:** Arc hound: "finish it with a ranged pulse". Bulwark: "pulse is ineffective from the front". A ground attack from behind can hit the handler's antenna without using plunge.
+- **Brief and audit:** Ranged pulse is the last unimplemented move in the brief's fixed kit. Audit matrix B lacks both columns.
+- **Player experience:** Currently the arc hound can be killed only up close, leaving Elias in its arc field. The game teaches "don't finish it in melee" but gives no way to act on that advice (MDA: Challenge).
+- **Why auto-aim:** The bracer fires 96 px above ground. Dog hurtboxes are only 51–53 px tall (bulwark 82 px). A horizontal bolt would miss every dog.
 
 ## Design Delta
 
-- **GDD C1 规则 12"头顶"现文：**
+- **Current GDD C1 rule 12, "Heads":**
 
-  > 可以跳过敌人，但不能站在它头上：落到顶上会滑向一侧，滑落时不算站地。
+  > You can jump over an enemy but cannot stand on its head. Landing on top slides you off to one side. Sliding off does not count as grounded.
 
-  后面加一句："下劈砸到敌人头顶时，这一下算命中；Elias 弹起，再按这条规则落下或滑落。"
-- **GDD C2 重装犬"正面免疫"现文：**
+  Append: "A plunge onto an enemy's head scores a hit. Elias bounces up, then lands or slides off under this rule."
+- **Current GDD C2 bulwark, "Frontal immunity":**
 
-  > 近战、推击、脉冲从正面都无效，推不动，也打不出硬直。
+  > Melee, shove and pulse are ineffective from the front and can neither move nor stagger it.
 
-  改为："近战、推击、脉冲、下劈从正面都无效……"，后面再加一句："下劈按 Elias 落点在它中线的哪一侧算正背，落在正中算正面；脉冲按光弹飞来的方向算。"
+  Change to "Melee, shove, pulse and plunge are ineffective from the front..." and append: "For plunge use the side of its centerline where Elias lands. An exact center hit counts as front. For pulse use the direction the bolt came from."
 
 ## New Rules / Values
 
-### 输入
+### Inputs
 
-- **新动作：** `move_down` 绑 S 和 ↓，`pulse` 绑 L。
-- **优先级：** 一帧只出一个动作，顺序是互动 E > 切层 Q > 滑铲 Shift > 推 K > 脉冲 L > 攻击 J。下劈算攻击的一种。
-- **暂停卡：** 加两行，"空中 S/↓ + J 下劈"和"L 脉冲（3 格，自动回充）"。
+- **New actions:** Bind `move_down` to S and ↓, `pulse` to L.
+- **Priority:** One action per frame: interact E > switch Q > slide Shift > shove K > pulse L > attack J. Plunge is a type of attack.
+- **Pause card:** Add "Airborne S/↓ + J: plunge" and "L: pulse (3 charges, automatic recharge)".
 
-### P1 下劈
+### P1 Plunge
 
-1. **怎么出：**
-   - 前提：人在空中，而且不在狗头上滑落；能操作；手上没有攻击（空中斩过了第 11 tick 的 cancel_from 才行）。按住 ↓ 再按 J 就出下劈。
-   - 不按 ↓：仍是空中斩，G2 不变。
-   - 在地上按 ↓ + J：普通第 1 击。
-   - 一次滞空只能下劈一次，落回地面才能再出。弹起那一下不算落地。
-2. **起势 `plunge_start`（8 tick）：** 速度清零，不受重力，悬停在原地。这段时间被打中就取消下劈。
-3. **直落 `plunge_fall`：**
-   - 竖直下落，1023 px/s（清单 `plunge_fall_speed` 2045.45 ÷ 2），没有水平速度。
-   - 不能转向，也不能取消。
-   - 切层 Q 不打断下劈，落地时打的是新那一层的敌人。
-   - 这段时间被打中：下劈取消，照常受击，然后正常下落。
-4. **落地 `plunge_land`（26 tick）：**
-   - 落地那一 tick 结算判定。判定框以脚底为中心，左右各 72 px，从地面往上 48 px。框里每只狗吃一次，伤害 2。
-   - 动作锁到第 14 tick（cancel_from），之后可以移动、跳、滑铲、出招。
-   - 落地时没有无敌。
-   - 现有的落地冲击、尘土、碎屑和镜头事件都保留。
-5. **砸到头顶：** 直落时脚下碰到一只活着的敌人的顶面，就在那一 tick 结算一次落地判定，框和数值都一样（被踩的那只一定在框里）。然后：
-   - Elias 弹起，向上速度为起跳速度 × 0.7，大约弹到半个跳高（约 53 px）；
-   - 画面播 `jump_rise` → `jump_apex` → `jump_fall`，不播 `plunge_land`；
-   - 弹起后可以照常左右移动，也能空中斩和二段跳（要还剩次数），但这次滞空不能再下劈；
-   - 再落回谁的头上，就按 C1-12 滑落。
-6. **掉坑：** 直落进坑照常死亡，这是玩家自己的选择。
+1. **Input:**
+   - Requirements: airborne, not sliding off a hound's head, controls available, no attack in progress (aerial slash must have reached cancel_from at tick 11). Hold ↓ and press J to plunge.
+   - Without ↓: still aerial slash, G2 unchanged.
+   - ↓ + J on the ground: normal first hit.
+   - One plunge per airtime. Only ground contact resets it. The bounce does not count.
+2. **Anticipation `plunge_start` (8 ticks):** Zero velocity, suspend gravity and hover in place. A hit during this phase cancels the plunge.
+3. **Descent `plunge_fall`:**
+   - Drop vertically at 1023 px/s (manifest `plunge_fall_speed` 2045.45 ÷ 2), no horizontal velocity.
+   - No turning or cancellation.
+   - Q does not interrupt the plunge. Impact hits enemies in the new layer.
+   - A hit during descent cancels plunge, plays normal hurt and resumes normal falling.
+4. **Landing `plunge_land` (26 ticks):**
+   - Resolve hits on the landing tick. Center the box on the soles, extending 72 px to either side and 48 px upward from ground. Each dog in the box takes one hit for 2 damage.
+   - Lock until tick 14 (cancel_from). Then allow move, jump, slide and attacks.
+   - Landing grants no invulnerability.
+   - Keep existing landing shockwave, dust, debris and camera events.
+5. **Head impact:** If descending feet touch a living enemy's top, resolve one landing hit that tick with the same box and values (the impacted hound is always inside). Then:
+   - Bounce Elias upward at jump speed × 0.7, reaching about half jump height (about 53 px).
+   - Play `jump_rise` → `jump_apex` → `jump_fall`, without `plunge_land`.
+   - After bouncing, allow normal horizontal movement, aerial slash and double jump if available. No second plunge in this airtime.
+   - On landing on another head, slide off per C1-12.
+6. **Pit:** Plunging into a pit results in normal death. That choice belongs to the player.
 
-### P2 脉冲
+### P2 Pulse
 
-1. **怎么出：**
-   - 前提：人在地上，不在狗头上；能操作；没有攻击，也没有在推；至少还有 1 格。
-   - 按 L 时有方向输入就先转向，和推一样。
-   - 在空中按 L 没反应，也不缓冲。
-2. **片段 `pulse`（25 tick）：**
-   - 站着不动：清单里的水平速度全是 0，地面速度衰减到 0。
-   - 第 9 tick（`fire` 事件）发射，同时扣 1 格。
-   - 第 14 tick（cancel_from）以后可以移动、跳、滑铲、出招。
-   - 第 9 tick 之前被打断（受击、被压住、被电）：不发射，也不扣格。
-3. **光弹：**
-   - **出生点：** `fire` 事件的点 (66.1, −96) art px，随朝向翻转。
-   - **速度和射程：** 818 px/s（清单 1636.36 ÷ 2），存在 30 tick，射程约 409 px。
-   - **自动瞄准：** 发射那一刻定下方向，之后直线飞，不拐弯。
-     - 候选：同一层里能被打、而且醒着的敌人（休眠的狗不算）。它的受击框中心要在 Elias 前方，离出生点不超过 409 px，方向在水平往下 45° 到往上 20° 之间，中间没有墙或烟挡住视线。
-     - 选最近的一只，瞄它受击框的中心。没有候选就水平飞。
-   - **画面：** 光弹图按飞行方向旋转；不受场景光，和炮弹一样。
-   - **碰撞：**
-     - 碰到这一层的墙或地面就散掉，只闪一下青光；
-     - 碰到第一只能被打的敌人，就结算后消失，不穿透；
-     - 尸体、电弧区、烟、炮弹都直接穿过（烟只挡瞄准，不挡光弹）；
-     - Elias 切层后光弹消失。
-4. **充能：**
-   - 最多 3 格，开局是满的。
-   - 不满 3 格时，一个计时器一直在走，每满 2.5 s 回 1 格。发射不会让计时重来。
-   - 切层、受伤都不影响充能，死亡重生时回满。
-   - 没有格时按 L：不出招，HUD 的三段弧闪两下（和切层被拒同一种钝闪）。
-5. **HUD：** 锚环右边加一个小圆环，分 3 段弧。青色表示有，暗色表示空，正在回充的那段从暗慢慢变亮。
+1. **Input:**
+   - Requirements: grounded, off hound heads, able to act, neither attacking nor shoving, at least 1 charge remaining.
+   - Direction held on L turns Elias first, as for shove.
+   - Airborne L has no effect and is not buffered.
+2. **Clip `pulse` (25 ticks):**
+   - Stand still. Horizontal velocities in the manifest are all 0 and ground velocity decays to 0.
+   - At tick 9 (`fire` event), shoot and spend 1 charge simultaneously.
+   - From tick 14 (cancel_from), allow moving, jumping, sliding and attacking.
+   - Interruption before tick 9 (hurt, pin, shock) neither fires nor consumes a charge.
+3. **Bolt:**
+   - **Origin:** `fire` event point (66.1, −96) art px, mirrored with facing.
+   - **Speed and range:** 818 px/s (manifest 1636.36 ÷ 2), lifetime 30 ticks, range about 409 px.
+   - **Auto-aim:** Choose direction on firing, then fly straight without steering.
+     - Candidates: hittable, awake enemies in the same layer (exclude dormant dogs). The hurtbox center must be ahead of Elias, within 409 px of the origin, between 45° below horizontal and 20° above it, with no wall or smoke blocking line of sight.
+     - Aim at the nearest candidate's hurtbox center. With no candidate fire horizontally.
+   - **Visual:** Rotate bolt art along flight direction. Ignore scene lighting as shells do.
+   - **Collision:**
+     - Dissipate on walls or ground in this layer, with only a cyan flash.
+     - Resolve the first hittable enemy and disappear without penetration.
+     - Pass through corpses, arc fields, smoke and shells (smoke blocks aiming only).
+     - Disappear when Elias switches layers.
+4. **Charges:**
+   - Start full at the maximum of 3.
+   - Below 3, a timer runs continuously and restores 1 every 2.5 s. Firing does not restart it.
+   - Switching and taking damage leave charging uninterrupted. Respawn restores full charges.
+   - L at zero charges makes no attack. The HUD's three arcs flash twice with the same muted blink as a refused switch.
+5. **HUD:** Add a small three-segment ring to the right of the Anchor ring. Cyan segments are charged, dark ones empty. The recharging segment gradually brightens.
 
-### P3 每种狗的反应
+### P3 Reactions by hound type
 
-- **`from` 参数：** 下劈传 Elias 的脚底位置，脉冲传光弹的出发点。它决定重装犬算正面还是背面，也决定狗往哪边转、往哪边退。
-- **反应全部来自现有规则**，下表逐格写出来，方便测试对照。
+- **`from` argument:** Pass Elias's soles for plunge and the bolt origin for pulse. It determines bulwark front/rear, hound facing and recoil direction.
+- **All reactions use existing rules.** Each cell is explicit for test comparison.
 
-| 狗 · 状态 | 下劈（伤害 2） | 脉冲（伤害 1） |
+| Hound · state | Plunge (2 damage) | Pulse (1 damage) |
 |---|---|---|
-| 巡犬：站岗、追、等名额、预警、飞扑中、收招、搜寻 | 掉血，进 hurt，被击退，预警被打断 | 同左。站岗时被远处打到，hurt 播完就转去追 |
-| 巡犬：弱点窗（扑空、触电） | 掉血，不进 hurt，不退；顿帧 +2；如果是全场第一次打中弱点，放慢动作 | 同左 |
-| 巡犬：正压着 Elias | — Elias 被压住时出不了招 | 已经飞出去的光弹照常命中，按现有规则松开 |
-| 巡犬：休眠 | 弹开：白火花 0.6，狗闪白 0.3，不掉血、不醒。Elias 不播 deflect，照常落地或弹起 | 光弹在它身上散掉，白火花，不掉血、不醒；它不会被选成瞄准目标 |
-| 巡犬：死亡过载 | 穿过（G13） | 穿过 |
-| 侦查犬：任意状态 | 碎，用击杀手感 | 碎，用击杀手感 |
-| 电弧犬：常态、充能、放电 | 掉血，hurt，放电被打断；打死就留下电弧区，这时 Elias 就站在区里（GDD 的意图：别近身打死它） | 掉血，hurt，放电被打断；在 76 px 外打死的话，电弧区碰不到他 |
-| 炮犬：常态、站定、连射 | 掉血，hurt，连射被打断 | 同左 |
-| 炮犬：装填弱点 | 掉血，不进 hurt | 同左 |
-| 重装犬正面（落点或来向在盾那一侧） | 无效：平静时播 block，忙时盾面火花加盾灯（G7）；Elias 照常落地或弹起 | 光弹在盾上散掉，盾面反应同左 |
-| 重装犬背面 | 掉血，散热口火花加蒸汽；平静时播 vent_hurt，忙时不换片段（G8） | 同左 |
+| Patrol: guard, chase, wait for slot, tell, pouncing, recovery, search | Lose health, enter hurt, recoil, interrupt tell | Same. On a distant hit while guarding, chase after hurt ends |
+| Patrol: weakness window (whiff, shocked) | Lose health without hurt or recoil. Hitstop +2. Slow motion for the encounter's first weak hit | Same |
+| Patrol: pinning Elias | — Elias cannot attack while pinned | A bolt already in flight hits normally and releases the pin under existing rules |
+| Patrol: dormant | Deflect: white spark 0.6, dog white flash 0.3, no damage or wake. Elias skips deflect and lands or bounces normally | Bolt disperses on contact with white sparks, no damage or wake. Excluded from auto-aim |
+| Patrol: dead/overload | Pass through (G13) | Pass through |
+| Scout: any state | Shatters with kill feedback | Shatters with kill feedback |
+| Arc hound: normal, charging, discharging | Lose health, hurt, interrupt discharge. A kill leaves an arc field with Elias inside (GDD intent: avoid melee kills) | Lose health, hurt, interrupt discharge. A kill beyond 76 px leaves Elias outside the field |
+| Gun hound: normal, stationary tell, volley | Lose health, hurt, interrupt volley | Same |
+| Gun hound: reload weakness | Lose health without entering hurt | Same |
+| Bulwark front (landing point or incoming direction on shield side) | Ineffective: block when calm, shield spark and light when busy (G7). Elias lands or bounces normally | Bolt disperses against shield with same shield response |
+| Bulwark rear | Lose health, vent sparks and steam. Play vent_hurt when calm, retain clip when busy (G8) | Same |
 
-### 手感数值
+### Feedback tuning
 
-| 情况 | 顿帧 | 震屏 | 特效 |
+| Situation | Hitstop | Shake | Effects |
 |---|---|---|---|
-| 下劈命中 | 7（打弱点 +2，击杀 8） | 0.45（击杀再加 0.25） | 火花 1.4，碎屑 0.8 |
-| 下劈落空 | — | 只有清单里的镜头事件 | 现有的落地冲击 |
-| 下劈被挡（盾、休眠） | 2 | 0.12 | 白火花 0.6 |
-| 脉冲命中 | 2（打弱点 +2，击杀 8） | 0.12（击杀再加 0.25） | 火花 0.5，加一下青色闪光 0.06 s |
-| 脉冲被挡 | — | — | 白火花 0.6 |
-| 光弹撞墙或飞完 | — | — | 一下青色闪光 |
+| Plunge hit | 7 (+2 on weakness, 8 on kill) | 0.45 (+0.25 on kill) | Sparks 1.4, debris 0.8 |
+| Plunge miss | — | Manifest camera event only | Existing landing impact |
+| Plunge blocked (shield, dormant) | 2 | 0.12 | White sparks 0.6 |
+| Pulse hit | 2 (+2 on weakness, 8 on kill) | 0.12 (+0.25 on kill) | Sparks 0.5, cyan flash 0.06 s |
+| Pulse blocked | — | — | White sparks 0.6 |
+| Bolt hits wall or expires | — | — | One cyan flash |
 
-### 边界情况
+### Edge cases
 
-- **离地很低时下劈：** 照样能出，8 tick 的悬停也照样有。
-- **在狗头上滑落时：** 下劈和脉冲都出不了，这样就没法踩着一只狗反复下劈。
-- **框里有两只狗：** 两只都吃，各吃一次。
-- **落在重装犬正中间：** 算正面。
-- **贴脸发射：** 醒着的狗近到站在护腕下方（受击框横向跨进 Elias 中线到出生点之间，顶边在出生点之下、他脚底之上）时，光弹飞不下去，发射当 tick 直接打中它，落点在它顶边。实现时补的细则，2026-10-28。
-- **在记忆层：** 两招照常能用，只是没有敌人可打。
-- **暂停时：** 按键无效。
+- **Plunge close to ground:** Allowed, retaining the 8-tick hover.
+- **Sliding off a hound head:** Neither plunge nor pulse is available, preventing repeated plunges off the same dog.
+- **Two dogs in the box:** Both are hit, once each.
+- **Landing on bulwark's exact center:** Counts as frontal.
+- **Point-blank fire:** If an awake dog's hurtbox reaches under the bracer (horizontal extent intersects the area from Elias's centerline to the muzzle, with its top below the muzzle and above his soles), the bolt cannot descend far enough. Hit immediately on the firing tick, at its top edge. Implementation clarification, 2026-10-28.
+- **In Memory:** Both moves work normally, with no enemies to hit.
+- **While paused:** Ignore input.
 
-### 新增的可调值（全部 export，带默认值）
+### New tuning parameters (all exported with defaults)
 
-| 位置 | 值 | 安全范围 | 影响 |
+| Location | Value | Safe range | Effect |
 |---|---|---|---|
-| player | `plunge_damage` 2 | 1–3 | 下劈多快拆狗 |
-| player | `plunge_reach` (72, 48) | x 40–110，y 32–64 | 落地范围 |
-| player | `plunge_bounce` 0.7 | 0.5–0.9 | 砸头后弹多高 |
-| player | `pulse_damage` 1 | 1–2 | 远程收尾要几发 |
-| player | `pulse_charges` 3 | 2–4 | 远程压制能持续多久 |
-| player | `pulse_recharge` 2.5 s | 1.5–4 | 远程的使用频率 |
-| player | `pulse_aim_down` 45°，`pulse_aim_up` 20° | 30–60°，0–30° | 自动瞄准有多宽容 |
-| world | `plunge_hit_stop_ticks` 7，`plunge_trauma` 0.45 | — | 下劈分量 |
-| world | `pulse_hit_stop_ticks` 2，`pulse_trauma` 0.12，`pulse_spark` 0.5 | — | 脉冲分量 |
+| player | `plunge_damage` 2 | 1–3 | How quickly plunge dismantles a hound |
+| player | `plunge_reach` (72, 48) | x 40–110, y 32–64 | Landing range |
+| player | `plunge_bounce` 0.7 | 0.5–0.9 | Head-impact bounce height |
+| player | `pulse_damage` 1 | 1–2 | Shots needed for a ranged finish |
+| player | `pulse_charges` 3 | 2–4 | Sustained ranged pressure |
+| player | `pulse_recharge` 2.5 s | 1.5–4 | Frequency of ranged use |
+| player | `pulse_aim_down` 45°, `pulse_aim_up` 20° | 30–60°, 0–30° | Auto-aim tolerance |
+| world | `plunge_hit_stop_ticks` 7, `plunge_trauma` 0.45 | — | Plunge impact weight |
+| world | `pulse_hit_stop_ticks` 2, `pulse_trauma` 0.12, `pulse_spark` 0.5 | — | Pulse impact weight |
 
-下劈直落速度、光弹速度和存在时间从清单读。清单里没有时，后备值分别是 1022.7 px/s、818 px/s、0.5 s。
+Read plunge speed, bolt speed and lifetime from the manifest. Fallbacks when absent: 1022.7 px/s, 818 px/s and 0.5 s respectively.
 
 ## Affected Systems
 
 | System | Impact | Action Required |
 |---|---|---|
-| Elias `player.gd` | 新增 plunge、pulse 状态，充能，弹起 | 改代码 |
-| `elias_visual.gd` | 片段对应：plunge_start → plunge_fall → plunge_land，pulse，弹起后接 jump_rise | 改代码 |
-| `slice_world.gd` | 绑定 S、↓、L；按优先级出招；结算下劈；生成光弹；暂停卡 | 改代码 |
-| 光弹 | 新文件 `game/player/pulse_bolt.gd` | 新增 |
-| `slice_hud.gd` | 3 段弧 | 改代码 |
-| 狗 hound、variant、bulwark | 走现有的 `take_hit`，有缺口才补 | 预计不改或只改一点 |
-| FeelFx | 青色闪光用现成的 `flash_light` | 不改 |
-| GDD `enemies.md` | C1-12、C2 重装犬 | 单独征求同意 |
-| 美术、关卡 | 清单里的片段都已经有了 | 不改 |
+| Elias `player.gd` | Add plunge and pulse states, charges, bounce | Change code |
+| `elias_visual.gd` | Map plunge_start → plunge_fall → plunge_land, pulse, jump_rise after bounce | Change code |
+| `slice_world.gd` | Bind S, ↓ and L, dispatch by priority, resolve plunge, spawn bolt, pause card | Change code |
+| Bolt | New `game/player/pulse_bolt.gd` | Add |
+| `slice_hud.gd` | 3 arcs | Change code |
+| Hounds: hound, variant, bulwark | Use existing `take_hit`, fill gaps only | Little or no change expected |
+| FeelFx | Use existing `flash_light` for cyan flash | No change |
+| GDD `enemies.md` | C1-12 and C2 bulwark | Seek separate approval |
+| Art, levels | All clips already exist in the manifest | No change |
 
 ## Acceptance Criteria
 
-- [ ] **下劈触发：** 空中 ↓ + J 进入下劈；空中只按 J 仍是空中斩；在地上按 ↓ + J 是第 1 击。
-- [ ] **起势和直落：** 起势 8 tick 内高度不变；之后下落速度 1022.7 ± 1 px/s，水平速度为 0。
-- [ ] **落地范围：** 落地当 tick，框里的巡犬掉 2 血；在 80 px 外的不掉血。落地后锁 14 tick，然后能动。
-- [ ] **砸头弹起：** 砸到巡犬头顶，狗掉 2 血；Elias 的向上速度约为起跳速度 × 0.7，播 jump_rise，不播 plunge_land；这次滞空再按 ↓ + J 不会出下劈。
-- [ ] **重装犬：** 下劈落在背半边，掉血，有散热口反应；落在盾那半边，不掉血，有盾面反应。正面脉冲不掉血，背面脉冲掉 1 血。
-- [ ] **休眠的狗：** 被下劈或脉冲打到都不掉血，仍在休眠。
-- [ ] **侦查犬：** 被下劈或脉冲打到都会碎。
-- [ ] **弱点窗：** 巡犬扑空、炮犬装填时，下劈和脉冲都能掉血，但狗不进 hurt。
-- [ ] **脉冲出招：** 在地上按 L 播 pulse；第 9 tick 生成光弹，扣 1 格；在第 9 tick 前被打断不扣格；空中按 L 没反应。
-- [ ] **自动瞄准：** 前方 200 px 的巡犬会被打中；身后的狗、墙后的狗都不会被瞄，这时光弹水平飞、撞墙散掉。
-- [ ] **射程：** 光弹 30 tick 后消失，飞了约 409 px。
-- [ ] **电弧犬：** 在 300 px 外两发脉冲打死它，电弧区碰不到 Elias。
-- [ ] **充能：** 打空 3 格后按 L 不出招，HUD 闪；2.5 s 后回 1 格；重生后回满。
-- [ ] **顿帧：** FeelFx 记录到下劈命中 7、脉冲命中 2，击杀都是 8。
-- [ ] **No regression：**
-  - 空中斩的 G2 判定不变；
-  - 三连击、推、滑铲、炮弹都不变；
-  - `hound_interaction_checks` 43 条和其他套件全部通过。
+- [ ] **Plunge input:** Airborne ↓ + J enters plunge. Airborne J alone remains aerial slash. Ground ↓ + J is hit 1.
+- [ ] **Anticipation and descent:** Height remains fixed for 8 ticks, followed by falling speed 1022.7 ± 1 px/s and zero horizontal speed.
+- [ ] **Landing area:** On landing tick a patrol hound in the box loses 2 health. Beyond 80 px it loses none. Lock for 14 ticks, then movement works.
+- [ ] **Head-impact bounce:** Landing on a patrol hound's head removes 2 health. Elias's upward speed is about jump speed × 0.7 and he plays jump_rise without plunge_land. Another ↓ + J in the same airtime does not plunge.
+- [ ] **Bulwark:** Landing on rear half deals damage and gives vent feedback. Landing on shield half gives shield feedback without damage. Front pulses deal zero, rear pulses deal 1.
+- [ ] **Dormant hound:** Neither plunge nor pulse damages or wakes it.
+- [ ] **Scout:** Plunge and pulse both shatter it.
+- [ ] **Weakness window:** During patrol whiff or gun hound reload, plunge and pulse deal damage without hurt.
+- [ ] **Pulse input:** Ground L plays pulse. Tick 9 spawns the bolt and spends 1 charge. Interrupting before tick 9 spends none. Airborne L does nothing.
+- [ ] **Auto-aim:** Hit a patrol hound 200 px ahead. No targeting behind Elias or behind walls. With no target the bolt flies horizontally and dissipates on a wall.
+- [ ] **Range:** Bolt disappears after 30 ticks and travels about 409 px.
+- [ ] **Arc hound:** Two pulses kill it from more than 300 px away and its arc field cannot reach Elias.
+- [ ] **Charges:** After spending all 3, L cannot fire and the HUD flashes. Regenerate 1 after 2.5 s. Respawn refills all.
+- [ ] **Hitstop:** FeelFx records 7 on plunge hit, 2 on pulse hit and 8 on either kill.
+- [ ] **No regression:**
+  - Aerial slash retains G2 hit detection.
+  - Three-hit combo, shove, slide and shells are unchanged.
+  - All 43 `hound_interaction_checks` and other suites pass.
 
 ## GDD Update Required?
 
-需要。`design/gdd/enemies.md` 的 C1 规则 12"头顶"和 C2 重装犬"正面免疫"，按上面 Design Delta 的文字改。
+Required. Update `design/gdd/enemies.md` C1 rule 12 "Heads" and C2 bulwark "Frontal immunity" using the Design Delta wording above.

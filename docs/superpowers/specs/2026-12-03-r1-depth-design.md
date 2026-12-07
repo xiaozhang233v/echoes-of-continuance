@@ -1,296 +1,296 @@
-# R1 浅纵深剖面房间与立体障碍物 · 设计（2026-12-03）
+# R1 shallow cutaway room and solid obstacles · design (2026-12-03)
 
-分支：`feat/r1-depth`，基于 `origin/new-demo` 的 `c1e42a3`（Thomas Xu 12-03 提交）。
-状态：主程已批准（2026-12-03）。实现计划：仓库根目录 `CODEX_TASK_r1-depth-2026-12-03.md`。
+Branch: `feat/r1-depth`, based on `c1e42a3` on `origin/new-demo` (Thomas Xu's 12-03 commit).
+Status: approved by the lead programmer (2026-12-03). Implementation plan: `CODEX_TASK_r1-depth-2026-12-03.md` at the repository root.
 
-## 1. 意图
+## 1. Intent
 
-现在每个房间的墙、天花板、地基都是正面平铺的像素贴图，画面像一张平面海报。主程要的是明日方舟基建宿舍那种剖面房间：看得到后墙、往里延伸的地面顶面和天花板底面，镜头左右移动时是一条连续的走廊，中间隔着有侧面的隔墙。
+The walls, ceilings and foundations in every room currently use front-facing tiled pixel art. The result looks like a flat poster. The lead wants cutaway rooms like the base dormitories in Arknights: the rear wall, the floor top and the underside of the ceiling extend into the scene. As the camera moves left or right, they form a continuous corridor divided by partitions with visible sides.
 
-人物只能左右移动，没有前后轴，所以纵深必须很浅，只是一层"厚度"。
+The character can only move left and right. With no front-to-back axis, the depth must be shallow enough to read as a single layer of "thickness."
 
-第二个目的同样重要：第一关里分不清哪些物体会挡路、哪些只是背景。纵深要顺带解决这个问题：**会挡路的东西站在前排、做成立体；不挡路的退到后墙、保持扁平。**
+The second aim is just as important. In the first room it is hard to tell which objects block the way. Use depth to communicate collision: **give solid obstacles volume and place them in front. Keep non-blocking scenery flat against the rear wall.**
 
-## 2. 目标、非目标、反目标
+## 2. Goals, exclusions and failure conditions
 
-**目标**
-- R1（治疗病房）现实层和记忆层都做出浅纵深：后墙、地面顶面、天花板底面、房间两端的隔墙。
-- R1 的障碍物做成有顶面、侧面的立体物体，一眼能和背景装饰分开。
-- 主程在游戏里看过、认可后，再把同样的做法推广到 R2–R8（另立任务）。
-- 所有房间在画面上各自独立：靠近门时镜头不再跟随，过门时一道黑屏划过切到下一个房间（§5.7）。死亡和读档也走这道黑屏，回到当前房间开头并把房间全部重置。这一条对全关卡生效，不只 R1。
-- 同批顺带两处手感调整（全关卡）：掉浅坑扣 1 点血；三段连招的间隔缩短（§5.8）。
+**Goals**
+- Give R1 (the treatment ward) shallow depth in both Present and Memory: a rear wall, floor top, ceiling underside and partitions at each end.
+- Give R1 obstacles top and side faces so the player can distinguish them from decorative scenery at a glance.
+- Once the lead has seen and approved the result in the game, extend the same technique to R2–R8 in a separate task.
+- Frame every room independently: the camera stops following near a door, and crossing the threshold wipes the screen to black before revealing the next room (§5.7). Use the same wipe on death and load, returning to the start of the current room and resetting it completely. This applies throughout the level.
+- Include two feel adjustments throughout the level: deduct 1 health point for falling into a shallow pit, and shorten the intervals in the three-hit combo (§5.8).
 
-**非目标（这次不做）**
-- R2–R8。
-- 现实层"破坏感更随机"：纵深定型后单独做。
-- 新的玩法、碰撞或关卡布局改动。
-- 3D 渲染。这次全部在 2D 管线里完成（见第 4 节）。
+**Outside this pass**
+- R2–R8 depth art.
+- More random-looking damage in Present. Handle it separately once the depth treatment is settled.
+- New gameplay, collision edits or layout changes.
+- 3D rendering. This pass uses the 2D pipeline throughout (see section 4).
 
-**反目标（出现了就算失败，即使"技术上做出来了"）**
-- 任何碰撞体的位置或大小变了。人物、敌人、触发区的行为必须与现在逐帧一致。
-- 像素在镜头移动时闪烁、爬行或发糊。上个月刚为跑步修过镜头像素锁定，不能再引入新的抖动。
-- 纵深太深，人物看起来走在一条"能往里走"的走廊上，却没法往里走。
-- 障碍物和背景反而更难区分。
+**Failure conditions even if the feature technically works**
+- Any change in collider position or size. Characters, enemies and triggers must behave exactly as before, frame by frame.
+- Pixel flicker, crawling or blur during camera motion. Camera pixel locking was fixed for running last month. Do not reintroduce jitter.
+- Enough depth to make the corridor look navigable toward the back when the player cannot actually walk there.
+- Obstacles become harder to distinguish from the background.
 
-## 3. 约束
+## 3. Constraints
 
-- Godot 4.7.2，GL Compatibility 渲染，GDScript。画面基准 1280×720，`snap_2d_transforms_to_pixel` 开启，物理 60 Hz 并做插值，镜头 x 已经做了像素锁定（`game_camera.gd` 的 `_apply_focus`）。
-- 场景由 `SliceBuilder`（`game/slice/slice_builder.gd`）和各房间脚本（`game/slice/rooms/r1_ward.gd`）在代码里搭建。时代显隐靠节点组 `PRESENT` / `MEMORY` 控制。
-- 碰撞全部是 2D 的 `world.add_solid(Rect2, bits)`，与美术节点互相独立。
-- R1 的尺寸：`x0 = 0`，`x1 = 1664`，地面 `ground = 600`，房间内高 `ROOM_HEIGHT = 432`，天花板 `ceiling = 168`。屏幕宽 1280，所以镜头会在房间里横向滚动。
-- 分工：Claude 写设计和 Codex 任务文件，Codex 写代码，Claude 审查。不提交、不推送，除非主程明确要求。
-- Codex 容易过度设计。任务文件必须写明范围上限：最简单能用的版本，不加新系统、新配置层、新资源，除非确实需要。
+- Godot 4.7.2, GL Compatibility rendering, GDScript. Base image 1280×720, `snap_2d_transforms_to_pixel` enabled, physics at 60 Hz with interpolation. Camera x is already pixel-locked in `_apply_focus` in `game_camera.gd`.
+- `SliceBuilder` (`game/slice/slice_builder.gd`) and room scripts such as `game/slice/rooms/r1_ward.gd` construct the scene in code. The `PRESENT` / `MEMORY` node groups control era visibility.
+- All collisions are 2D `world.add_solid(Rect2, bits)` calls independent of the art nodes.
+- R1 dimensions: `x0 = 0`, `x1 = 1664`, floor `ground = 600`, interior height `ROOM_HEIGHT = 432`, ceiling `ceiling = 168`. The 1280-wide screen allows horizontal scrolling within the room.
+- Roles: Claude writes the design and Codex task files, Codex implements, Claude reviews. Commit or push only at the lead programmer's explicit request.
+- Codex tends to over-engineer. The task must state an upper limit on scope: build the simplest working version. Add systems, configuration layers or resources only when necessary.
 
-## 4. 做法对比（已由主程选定 B）
+## 4. Approaches compared (the lead selected B)
 
-| 做法 | 内容 | 主要代价 |
+| Approach | Method | Main cost |
 |---|---|---|
-| A. 全 3D | 每个房间的外壳和障碍物做成 3D 网格，3D 相机每帧跟随 2D 镜头渲染，再叠回画面（沿用 Thomas 的 `office_gallery.gd`） | 每帧多一遍 3D 渲染；像素贴图经透视缩放后发糊；时代切换和 2D 灯光要重接 |
-| **B. 2D 伪 3D（选定）** | 后墙用视差层，地面和天花板用透视着色器，隔墙和障碍物的侧面、顶面用每帧重算的四边形 | 每种立体件的几何要自己写；障碍物的顶面和侧面需要贴图；复杂形状只能简化 |
-| C. 混合 | 外壳用 B，障碍物用小块实时 3D | A 的发糊问题出现在障碍物上，两种渲染观感不一致 |
+| A. Full 3D | Build each room shell and its obstacles as 3D meshes. Render every frame with a 3D camera following the 2D camera, then composite the result (as in Thomas's `office_gallery.gd`). | Extra 3D render pass per frame, blurry pixel textures under perspective scaling, new connections for era switching and 2D lighting. |
+| **B. Simulated 3D in 2D (selected)** | A parallax rear wall, perspective shaders on floor and ceiling, and per-frame quadrilaterals for the side and top faces of obstacles and partitions. | Each type of solid needs its own geometry. Obstacle tops and sides need textures and complex shapes must be simplified. |
+| C. Hybrid | Use B for the shell and small real-time 3D renders for obstacles. | Obstacles inherit A's blur and the two rendering styles look inconsistent. |
 
-**选 B 的理由：**
-- 纵深只有 19–23 px，要的是"前排立体、后排扁平"的读法，不是真 3D。
-- B 保持现有像素贴图和镜头像素锁定不变，时代切换和灯光不用动，性能开销最小。
-- R1 的障碍物是柜子和电缆束，用四边形足够表现。
+**Reasons for choosing B:**
+- At only 19–23 px of depth the aim is to read the solid front row against a flat rear row. Full 3D adds little here.
+- B retains the existing pixel textures, camera pixel lock, era switching and lighting, with the lowest performance cost.
+- R1 obstacles are cabinets and a cable bundle. Quadrilaterals can represent them.
 
-## 5. 已决定的设计
+## 5. Design decisions
 
-### 5.0 2026-12-04 改为平行透视（主程决定，覆盖下面 §5.1–§5.3、§5.6 里的真透视部分）
+### 5.0 Switch to parallel projection on 2026-12-04 (lead programmer's decision, superseding the true perspective in §§5.1–5.3 and §5.6)
 
-起因：真透视下侧面随镜头变宽变窄，镜头居中时道具只剩一张"纸片"，原道具贴图本身是固定斜视角画的，怎么拼都对不上。主程看过效果图后决定改成平行透视，方向选 B。
+In true perspective, side faces widened or narrowed with camera movement and props looked like sheets of paper at screen center. The original prop art was drawn from a fixed oblique angle, so the pieces never lined up. After reviewing mockups, the lead chose parallel projection, direction B.
 
-- **投影：** 纵深是一个固定的屏幕偏移 `SliceLayout.DEPTH_OFFSET = Vector2(18, -26)`：后墙平面上的点 = 前沿上的点 + 这个偏移。和全关卡现有的斜向地面（`FoundationFace._draw_road`，后沿右 18、上 26）同一个方向，以后推广 R2–R8 不用返工。
-- **与镜头无关：** 侧面、顶面、地面、后墙的位置都不随镜头变，只算一次。后墙容器固定右移 18 px，不再做视差。
-- **看得到的面：** 往右上看下去，所以每个立体物露出**右侧面**和**顶面**；看不到左侧面和天花板底面。天花板平面取消（2026-12-05 为了分清墙和天花板又加回一条，见下面"天花板底面和墙顶阴影"）。
-- **地面：** 地面顶面是一条 26 px 高的平行四边形带，逐行向右错开（后沿比前沿右移 18 px）。
-- **后墙底边：** 后排装饰的底边放在 `ground - 26`。
-- **道具：** 有斜视角原画的道具直接用原画，不再挤出。R1 现实层的倒地储物柜和柜子用新烘焙的贴图（2026-12-04 主程选定"候选1 提亮一档"）：生成的正面、侧面、顶面按右 18、上 26 拼成一张图，`env_outerlab_pre_prop_locker_oblique_a.png`（92×65）放在 `(LOCKER_X, ground)`，`env_outerlab_pre_prop_cabinet_oblique_a.png`（63×57，进深 0.6）放在 `(LOCKER_X + 18, ground − 49)`，都不翻转、不生成立体体块，碰撞不变。原先"翻转原图"的做法试过，侧面太窄，看不出立体。没有斜视角原画的（记忆层台面）仍按 §5.5 每块贴图挤出盒子，侧面、顶面用该贴图的平均色（不含描边色）压暗或提亮，不发黑。
-- **电缆束：** 只有右侧面（用竖管侧面贴图），没有顶面（它挂在天花板上）。
-- **隔墙：** 只画右侧面；左端墙的右侧面在房间里可见。
-- **天花板底面和墙顶阴影（2026-12-05 主程看过草图后选定"1+2 结合"）：** 平行透视下本来看不到天花板底面，但墙和天花板分不清，所以有意加回来，和地面带上下对称：
-  - 天花板线下一条 22 px 高的底面带，前沿在 `ceiling`，后沿在 `ceiling + 22`，后沿右移 18 px（同 `DEPTH_OFFSET.x`）。贴图用各时代的 `ceiling_slab_a`，53 行压成 22 行；前沿亮度 ×1.05，后沿 ×0.60；每 96 px 一道随纵深斜错的接缝（2 px ×0.35，右边 1 px ×1.35）；最前一行 ×1.5 当作边沿高光。
-  - 底面后沿以下的墙顶压 70 px 阴影：亮度从 ×0.35 渐变到 ×1（`0.35 + 0.65·k^0.7`）；每 240 px 一块 18 px 宽的梁投影，从后沿往下 45 px 淡出，最深再压 0.28。天花板切口最下一行压暗 ×0.5。
-  - 吊灯画在底面和阴影前面。
-- **地面颜色（2026-12-05 主程选定第 3 版"泥褐水泥地"，只改现实层）：** 现实层地面带整体乘 `(1.516, 1.233, 0.993)`，地基（`floor_slab_a` 正面和 `floor_fill_a`）乘 `(0.864, 0.714, 0.593)`。这是草图的逐像素调色和现在画面的平均比值，整体乘一个颜色和草图看不出差别。记忆层不变。**2026-12-06 改：** 走道改冷灰（地面带乘 `(1.22, 1.22, 1.22)`），只留几块褐色泥渍，见下一条。
-- **天花板和地基材质重做（2026-12-05～06 主程看过多轮草图后选定，所有房间一起换）：** 参考图在 `.scratch/kit-ref/`（不提交）。
-  - 画法跟墙面统一：平涂、2 px 深色接缝、接缝处小螺栓板，没有颗粒噪点；大块素面板，面板宽度不规则（不出现 240 px 的固定节奏），通风口、灯管、线缆都少量。
-  - 记忆层：白灰实验室，灰度和墙接近（天花板中位亮度约 165，墙 124–153）。
-  - 现实层：结构和记忆层一样，明暗用现实层墙面的色阶；墙上那种清晰的竖向水渍、深灰色藤蔓（不用绿色）、撕开的面板（翻起的亮边、里面露结构、垂线缆）、裂缝、一块下沉 4 px 的切口面板、两盏残存的米色灯；不加棕色锈斑。
-  - 现实层天花板污渍：随机撒，每屏（1280 px）约 5 块，在 4～6 块之间浮动；相邻至少隔 130 px；大小随机，最宽约 120 px，大块少、小块多；一半落在夹层、一半落在切口上；有的往下带一两道流痕。按房间固定种子，同一房间每次一样。
-  - 现实层走道泥渍：独立的扁块（只占走道纵深的一部分），每屏约 3 块，彼此隔得远。
-  - 范围：夹层（`RoofStructure`）、天花板切口（含底面带的取样来源）、地基正面、地基下填充，两个时代、所有房间。走道（地面带）、平台、悬崖等其他用到旧贴图的地方不变。
-  - 2026-12-06 补：主程指出 R2–R8 的地面没换（只有 R1 开了纵深层），决定把 R1 的走道纵深地板（现实层冷灰 ×1.22 加泥渍）和天花板底面带、墙顶阴影推广到所有房间。按每段地面、每段天花板各铺一块，不再整屋外扩 400 px；贴图按世界坐标对齐，房间交界处连续；R4 断口处的走道照原来的断裂线裁开。R1 的后墙和道具体积仍只在 R1。
-- 下面 §5.1（视线高度、`s = 0.90`、消失点）、§5.2 的视差、§5.3 的透视着色器和天花板平面、§5.6 的"侧面朝镜头中线"都作废，保留作记录。
+- **Projection.** Depth is a fixed screen offset, `SliceLayout.DEPTH_OFFSET = Vector2(18, -26)`. A point on the rear wall plane equals its front-edge point plus this offset. This matches the level's existing oblique road (`FoundationFace._draw_road`, rear edge 18 right and 26 up), so extending it to R2–R8 will not require rework.
+- **Independent of the camera.** Sides, tops, floor and rear wall are positioned once. The rear wall container stays 18 px to the right, with no parallax.
+- **Visible faces.** Looking down toward the upper right exposes each solid's **right side** and **top**. The left side and ceiling underside are hidden. The ceiling plane was removed (on 2026-12-05 a strip was reinstated to distinguish the ceiling from the wall, see "Ceiling underside and wall-top shadow" below).
+- **Floor.** Its top is a 26 px high parallelogram strip. Each row shifts to the right, with the rear edge 18 px right of the front edge.
+- **Rear wall base.** Position the bottom edge of back-row props at `ground - 26`.
+- **Props.** Use existing oblique drawings directly where available. The toppled locker and cabinet in R1 Present use newly baked textures (the lead selected "candidate 1, one shade brighter" on 2026-12-04). Combine generated front, side and top faces into a single image using 18 right and 26 up. Place `env_outerlab_pre_prop_locker_oblique_a.png` (92×65) at `(LOCKER_X, ground)` and `env_outerlab_pre_prop_cabinet_oblique_a.png` (63×57, depth 0.6) at `(LOCKER_X + 18, ground − 49)`. Do not mirror them or generate solid volumes. Collision stays fixed. Mirroring the original image was tried, but its side was too narrow to convey volume. For pieces without an oblique drawing (the Memory counter), extrude a box per texture as in §5.5. Fill sides and tops by darkening or brightening the texture's average color, excluding its outline so the faces do not turn black.
+- **Cable bundle.** Show only the right side, using the vertical pipe's side texture. It hangs from the ceiling, so it has no top face.
+- **Partitions.** Draw only the right side. The right face of the left end wall is visible inside the room.
+- **Ceiling underside and wall-top shadow** (the lead selected "1+2 combined" after reviewing sketches on 2026-12-05). Parallel projection would hide the underside, but the wall and ceiling were hard to tell apart. Deliberately restore an underside strip to mirror the floor strip:
+  - Draw a 22 px underside strip below the ceiling line, running from `ceiling` at the front to `ceiling + 22` at the back. Offset the rear edge 18 px to the right (the same as `DEPTH_OFFSET.x`). Compress 53 rows of each era's `ceiling_slab_a` into 22. Multiply brightness by 1.05 at the front and 0.60 at the back. Every 96 px add a joint angled with depth (2 px ×0.35, then 1 px ×1.35 on the right). Multiply the frontmost row by 1.5 for a rim highlight.
+  - Below the rear edge cast 70 px of shadow down the wall, grading brightness from ×0.35 to ×1 (`0.35 + 0.65·k^0.7`). Every 240 px add an 18 px wide beam shadow, fading over 45 px below the rear edge, with an additional 0.28 darkening at its deepest. Darken the bottom row of the ceiling cut by ×0.5.
+  - Draw hanging lamps in front of the underside and shadow.
+- **Floor color** (on 2026-12-05 the lead chose version 3, "mud-brown concrete," for Present only). Multiply the Present floor strip by `(1.516, 1.233, 0.993)` and the foundation (the front of `floor_slab_a` and `floor_fill_a`) by `(0.864, 0.714, 0.593)`. These are the mean ratios between the sketch's per-pixel grade and the current frame. A single color multiplier looked the same as the sketch. Memory stays unchanged. **Revised 2026-12-06:** make the walkway cool gray (floor strip ×`(1.22, 1.22, 1.22)`) with a few brown mud patches, as described below.
+- **Rework ceiling and foundation materials** (selected after the lead reviewed several rounds of sketches, 2026-12-05 to 06, for all rooms together). Reference images are in `.scratch/kit-ref/` and will not be committed.
+  - Match the walls: flat fills, 2 px dark seams, small bolt plates at the joints, no grain noise. Use large plain panels of irregular width without a fixed 240 px rhythm. Use vents, tubes and cables sparingly.
+  - Memory: an off-white and gray lab, close in value to the walls (median ceiling brightness about 165, walls 124–153).
+  - Present: match the Memory structure using the value steps of the Present walls. Add the same distinct vertical watermarks as on the walls, dark gray vines without green, torn panels (upturned light edges, exposed structure and hanging cables), cracks, one cutaway panel sagging 4 px and two surviving cream-colored lamps. Omit brown rust patches.
+  - Scatter Present ceiling stains randomly, about 5 per 1280 px screen, varying between 4 and 6. Keep neighbors at least 130 px apart. Randomize the size up to about 120 px wide, with fewer large and more small marks. Put half in the plenum and half on the cut face. Some have one or two downward streaks. Seed by room so the distribution stays consistent across visits.
+  - Present walkway mud: isolated flat patches spanning only part of the walkway depth, about 3 per screen and well separated.
+  - Scope: plenum (`RoofStructure`), ceiling cut (including the underside strip's sampling source), foundation front and underfloor fill, in both eras and every room. Leave the walkway (floor strip), platforms, cliffs and other users of the old texture as they are.
+  - Addition on 2026-12-06: the lead found that R2–R8 still had the old floor because only R1 used the depth layer. Extend the R1 walkway (cool gray ×1.22 with Present mud), ceiling underside and wall-top shadow to all rooms. Use one piece per floor run and per ceiling run, removing the old whole-room extension of 400 px. Align textures in world coordinates for continuity across room boundaries. Clip the walkway at R4 breaks along the existing fracture line. Rear wall and volumetric prop treatment still apply only to R1.
+- The eye height, `s = 0.90` and vanishing point in §5.1, parallax in §5.2, perspective shader and ceiling plane in §5.3, and the "face the screen center" sides in §5.6 are superseded. Their original descriptions remain below for reference.
 
-### 5.1 透视参数
+### 5.1 Perspective parameters
 
-主程看过 R2 示意图后选定：天花板露出量按 B 档（约 23 px），地面露出量按 A 档（约 19 px）。两者用同一套透视满足：
+After reviewing the R2 mockup, the lead selected option B for the visible ceiling depth (about 23 px) and option A for the floor (about 19 px). The same perspective model achieves both:
 
-- **视线高度** `eye_y = ground - 197`，即人物腰部附近。在现在的镜头构图下对应屏幕 y≈403。
-- **纵深比例** `s = 0.90`：后墙平面到镜头的"距离感"，用于计算地面、天花板的汇聚线和隔墙侧面。
-- **地面露出：** `(ground - eye_y) × (1 - s) = 197 × 0.1 ≈ 20 px`。地面顶面的后边缘在 `ground - 20`。
-- **天花板露出：** `(eye_y - ceiling) × (1 - s) = 235 × 0.1 ≈ 23 px`。天花板底面的后边缘在 `ceiling + 23`。
-- **消失点：**
-  - x 取镜头画面中心（像素锁定之后的整数值），每帧更新。
-  - y 固定为 `eye_y`，不随镜头上下移动。
-  - 理由：R1 是单层房间，镜头纵向基本不动；固定 y 让地面和天花板的露出量恒定，不会因为跳跃而忽大忽小。
-- 这 3 个数（197、0.90，以及由它们算出的 20/23）是本房间的调参项，集中放在一个常量或数据里，不要散落在代码各处。
+- **Eye height:** `eye_y = ground - 197`, near the character's waist. In the current framing this corresponds to screen y≈403.
+- **Depth scale:** `s = 0.90` represents the rear wall's apparent distance from the camera. Use it to compute floor and ceiling convergence lines and partition sides.
+- **Exposed floor:** `(ground - eye_y) × (1 - s) = 197 × 0.1 ≈ 20 px`. The rear edge of the floor top is at `ground - 20`.
+- **Exposed ceiling:** `(eye_y - ceiling) × (1 - s) = 235 × 0.1 ≈ 23 px`. The rear edge of the ceiling underside is at `ceiling + 23`.
+- **Vanishing point:**
+  - Set x to the camera frame center (the integer after pixel locking) and update every frame.
+  - Keep y fixed at `eye_y` independently of vertical camera movement.
+  - R1 is one story and the camera barely moves vertically. Fixed y keeps the visible floor and ceiling depths constant as the character jumps.
+- Keep these three tuning values (197, 0.90 and the derived 20/23) together in one constant or data definition for the room.
 
-### 5.2 后墙：视差层，不缩放（我的决定，见 §7）
+### 5.2 Rear wall: parallax without scaling (my decision, see §7)
 
-- 房间的墙面条带、墙上装饰、墙灯、窗外景，以及 §5.5 归到"后排"的装饰，全部放进一个**后墙容器**节点。
-- 后墙容器**只做水平平移，不缩放**：屏幕上的水平移动速度是前景的 `s = 0.9` 倍，偏移每帧取整到像素。
-  - 这样后墙底边每一点的移动速度，正好等于地面后边缘对应点的速度，两者之间不会相对滑动。
-- **为什么不缩放：** 以 0.9 倍对像素画做最近邻缩放，每 10 列会丢 1 列。镜头一动，丢的是哪一列就会变，整面墙出现像素爬行，正好踩中反目标。后墙比"理论上"大 10% 肉眼看不出来。
-- **对齐：**
-  - 视差层以房间中心为基准：镜头在房间中心时，后墙与现在的位置完全重合。
-  - R1 的镜头中心被限制在 x 640–1024 之间（`SliceLayout.frame("r1")`），所以后墙最多相对现在的位置左右错开约 19 px。
-  - 隔墙的侧面会挡住两端附近的后墙内容，例如 x 1560 的推车。后墙条带在左端多铺足够的宽度，不能露出空白。右端的处理见 §5.7。
-- **垂直方向：** 后墙不移动、不裁切。地面平面盖住后墙最下面约 20 px（正好是现在那条浅色的"地面条"），天花板平面盖住最上面约 23 px。
-- 时代分组（`PRESENT` / `MEMORY`）和 z 顺序在容器内保持不变，时代切换逻辑不用改。
+- Put the room's wall strips, wall decorations, lamps, window views and the "back row" decorations in §5.5 into one **rear wall container**.
+- **Translate the rear wall horizontally at its native scale.** It moves across the screen at `s = 0.9` times the foreground speed. Round the offset to a whole pixel every frame.
+  - Each point along the wall base then moves at the same speed as the corresponding point on the rear edge of the floor, preventing relative sliding.
+- **Why retain the scale?** Nearest-neighbor downscaling to 0.9 drops one column out of every 10. As the camera moves the dropped column changes, creating visible pixel crawl across the wall and violating a failure condition. A wall 10% larger than its "theoretical" size looks the same to the eye.
+- **Alignment:**
+  - Anchor parallax at the room center. When the camera is centered, the rear wall coincides exactly with its current position.
+  - R1 constrains the camera center to x 640–1024 (`SliceLayout.frame("r1")`), so the rear wall shifts at most about 19 px left or right from its present location.
+  - Partition sides hide rear wall content near the ends, such as the cart at x 1560. Extend the wall strip far enough at the left to cover any gap. See §5.7 for the right end.
+- **Vertical axis.** Leave the rear wall's vertical position and crop unchanged. The floor plane covers its bottom 20 px or so (the current pale "floor strip"), and the ceiling plane covers about 23 px at the top.
+- Retain the era groups (`PRESENT` / `MEMORY`) and z order within the container so existing era switching continues to work.
 
-### 5.3 地面顶面和天花板底面
+### 5.3 Floor top and ceiling underside
 
-- 每个时代各一个地面平面、一个天花板平面，宽度覆盖整个房间加两端余量。
-- 用一个 `canvas_item` 着色器做逐行透视贴图：
-  - 每一屏幕行对应一个深度 `k`（前沿为 1，后边缘为 `s`）。该行像素对应的地面 x 为 `cam_x + (screen_x - cam_x) / k`。
-  - 用这个 x 和深度去采样一张可平铺的像素贴图，最近邻采样。
-  - 地面纵向只有 20 行、天花板 23 行，逐行映射不会产生明显的像素爬行。
-- **明暗：**
-  - 地面从前沿往里逐渐变暗，前沿最亮。
-  - 天花板整体比后墙暗。
-  - 地面与后墙交界处加 2–3 px 的接触阴影。
-- **贴图来源：** 先用现有素材派生，不出新图。地面从现在的"地面条"取色和纹理（现实层带裂缝和污渍，记忆层干净），天花板从 `ceiling_slab` 派生。主程看过不满意再考虑出图。
-- 现在地面线以下的地基切面（`floor_run`）和房间顶以上的天花板切面保持不动。它们就是剖面的"切口"。
-- **替换现有的斜向地面：** `FoundationFace._draw_road()`（`game/slice/props/foundation_face.gd`）已经在每段地面上画了一条斜向地面顶面：后边缘向右 18 px、向上 26 px，全关卡共用这一个固定斜向。现在那条浅色"地面条"就是它画的。在 R1 里，新的透视地面取代它：R1 的地面段关闭 `_draw_road`，其他房间不受影响。地基切面本身保留，绘制顺序也保持在人物之后。
-- **做成可复用的：** 透视地面、天花板、后墙视差和隔墙侧面写成通用组件，按房间开启，这次只在 R1 开。推广到 R2–R8 时直接复用，不再改造。Thomas 的办公室、检修盖板、地面接缝用的是那套固定斜向，R1 没有这些东西，所以这次不碰它们。推广时再统一。
+- Give each era one floor plane and one ceiling plane, wide enough for the entire room plus margins at both ends.
+- Use a `canvas_item` shader to map the texture in perspective one row at a time:
+  - Each screen row has depth `k` (1 at the front, `s` at the rear edge). Its floor x coordinate is `cam_x + (screen_x - cam_x) / k`.
+  - Use this x and depth to sample a tileable pixel texture with nearest-neighbor filtering.
+  - The floor is only 20 rows deep and the ceiling 23. Row mapping should produce no noticeable crawl.
+- **Shading:**
+  - The floor is brightest on its front edge and darkens toward the rear.
+  - The ceiling is darker overall than the rear wall.
+  - Add 2–3 px of contact shadow where the floor meets the rear wall.
+- **Texture sources.** Start by deriving them from existing assets. Get the floor color and texture from the current "floor strip" (cracked and stained in Present, clean in Memory). Derive the ceiling from `ceiling_slab`. Consider making new images if the lead is dissatisfied after review.
+- Keep the foundation face below the floor line (`floor_run`) and the ceiling face above the room top in place. They are the exposed faces of the cutaway.
+- **Replace the existing oblique floor.** `FoundationFace._draw_road()` (`game/slice/props/foundation_face.gd`) already adds an oblique strip to every floor run with the rear edge 18 px right and 26 px up. That fixed direction is shared across the level and produces the current pale "floor strip." Replace it with the perspective floor in R1 by disabling `_draw_road` for R1 floor runs only. Retain the foundation face itself and its drawing order behind the character.
+- **Make it reusable.** Implement the perspective floor, ceiling, rear wall parallax and partition sides as reusable components enabled per room. Enable them in R1 this time so R2–R8 can later use them directly. Thomas's offices, maintenance hatches and floor seams use the fixed oblique direction. R1 has none of these, so leave them alone until rollout.
 
-### 5.4 隔墙
+### 5.4 Partitions
 
-- R1 两端各一道：左端是封闭的端墙（`x0`），右端是通往 R2 的隔墙（`partition(x1, ...)`，带 200 px 高的门洞和防爆门）。
-- 每道隔墙每帧画一个**侧面**四边形：从前沿（隔墙正面）连到后墙平面（按 §5.1 的透视算出后边缘位置）。
-  - 隔墙在屏幕中线右边时露出左侧面，在左边时露出右侧面；侧面宽度随离中线的距离变化。
-- 有门洞的隔墙：侧面只画门洞以上的部分，门洞两侧的门框厚度也按透视画出来。
-- 隔墙正面（切口）保持现在的 `pillar` 外观。侧面用比后墙暗的颜色，从后墙贴图派生，带几条随深度汇聚的面板线。
-- 隔墙不改碰撞。
+- Place one at each end of R1: a closed end wall at the left (`x0`) and a partition to R2 on the right (`partition(x1, ...)`, with a 200 px high doorway and a blast door).
+- Draw a **side** quadrilateral for each partition every frame. It joins the front edge (partition face) to the rear wall plane, with the rear edge calculated using §5.1.
+  - A partition right of screen center shows its left side, and one on the left shows its right side. Width varies with distance from the centerline.
+- At doorways, draw the partition side only above the opening. Render the thickness of the jambs on either side in perspective too.
+- Keep the existing `pillar` appearance for the front cut face. Derive the side from the rear wall texture in a darker shade, with a few panel lines converging along the depth axis.
+- Keep partition collision unchanged.
 
-### 5.5 物件分类规则：有没有碰撞决定放哪层
+### 5.5 Placing objects according to collision
 
-- **有碰撞的**（障碍物、可推动的箱子、闸门、可站的平台）：留在前排，正面贴图位置不变，碰撞不变。另外加上顶面和侧面，做成立体（§5.6）。
-  - 它们在纵深上**贯穿整个地面深度**，从前沿一直到后墙。这样画面也合理：挡住走廊的东西本来就不能从旁边绕过去。
-  - **立体按每块贴图的形状分段**（主程 2026-12-04）：不按碰撞框整体挤出，而是每块正面贴图按它不透明像素的外框各挤出一个盒子（例如倒地储物柜和上面较窄的柜子各一个），顶面、侧面只跟着那一块走。顶面和侧面用该贴图边缘的平均色填平，再加 1 px 边线，不再拉伸边缘像素。碰撞框不变。
-- **没碰撞的装饰**：移到后墙容器里，底边放在地面后边缘（`ground - 20`），色调压暗约 15–20%，跟后墙一起视差移动。
-- **R1 物件清单：**
+- **Objects with collision** (obstacles, pushable crates, gates and standable platforms): keep them in front, with the same front texture position and collision. Add top and side faces for volume (§5.6).
+  - **Span the full floor depth** from the front edge to the rear wall. This makes visual sense: an object blocking a corridor leaves no way around its side.
+  - **Split the volume by texture shape** (lead, 2026-12-04). Extrude a separate box from the bounds of the opaque pixels in each front texture instead of extruding the entire collision box. For example, give the fallen locker and narrower cabinet on top one box apiece. Each top and side belongs only to its own piece. Use the average edge color as a flat fill with a 1 px edge, replacing the earlier stretched edge pixels. Keep the collider fixed.
+- **Decoration without collision:** move it into the rear wall container, align its base to the rear floor edge (`ground - 20`), darken it by about 15–20% and move it in parallax with the rear wall.
+- **R1 inventory:**
 
-| 物件 | 现在 | 归类 | 处理 |
+| Object | Current location | Classification | Treatment |
 |---|---|---|---|
-| 倒地储物柜 + 上面的柜子（`LOCKER_X = 760`，碰撞 94×93） | 前景，`natural_prop` | 障碍物（跳跃教学） | 前排立体：顶面加侧面 |
-| 垂下的电缆束 + 竖管 + 风管（`CABLE_X = 1180`，碰撞从天花板到离地 92 px） | 前景，`natural_prop` | 障碍物（滑铲教学） | 前排立体：只做侧面厚度。它在视线以上，看不到底面 |
-| 记忆层在储物柜位置的完整台面（`memory_block`） | 前景 | 障碍物 | 前排立体，同储物柜 |
-| 医疗舱（开/闭两态、发光、舱灯，`POD_X = 160`） | 前景 | 装饰（无碰撞） | 移到后墙层。读标签的交互点位置不变 |
-| 3 张病床、天花板梁、凳子、推车、杂草、墙上终端、危险标牌 | 背景 | 装饰 | 移到后墙层 |
-| 地上的危险标识贴花（电缆下方） | 前景 | 地面贴花 | 改画在地面平面上，跟随透视 |
-| 吊灯（`LAMPS`，开场逐个熄灭） | 前景 | 装饰 | 移到后墙层，熄灯逻辑不变 |
-| 右端防爆门 | 前景，z 3 | 隔墙的一部分 | 留在隔墙正面 |
+| Fallen locker and cabinet on top (`LOCKER_X = 760`, 94×93 collider) | Foreground, `natural_prop` | Obstacle (jump lesson) | Front-row volume with top and side |
+| Hanging cable bundle, vertical pipe and air duct (`CABLE_X = 1180`, collision from ceiling to 92 px above ground) | Foreground, `natural_prop` | Obstacle (slide lesson) | Front-row volume with side thickness only. It is above eye level and the underside is out of view. |
+| Intact Memory counter at the locker position (`memory_block`) | Foreground | Obstacle | Front-row volume like the locker |
+| Treatment pod (open/closed states, emission and pod lamp, `POD_X = 160`) | Foreground | Decoration (no collision) | Move to rear wall layer. Keep the label-reading interaction point in place. |
+| 3 hospital beds, ceiling beams, stools, cart, weeds, wall terminals and hazard signs | Background | Decoration | Move to rear wall layer |
+| Floor hazard decal under the cables | Foreground | Floor decal | Draw on the floor plane in perspective |
+| Pendant lamps (`LAMPS`, extinguish one by one in the opening) | Foreground | Decoration | Move to rear wall layer and retain the lighting sequence |
+| Right-hand blast door | Foreground, z 3 | Part of partition | Keep on front face of partition |
 
-- 交互点、触发区（读标签、电缆火花）的位置一律不动。
-- **按时代判断：** 规则对每个时代分别生效，看的是该时代里有没有碰撞。
-  - 电缆束的碰撞只在现实层（`add_solid(..., 1)`），所以竖管和风管在现实层是前排立体，在记忆层归后墙层。两个时代各自摆一份，切换时代时它们的位置和亮度跟着变，这和时代切换时整套美术都会换是一致的。
-  - 储物柜位置的碰撞两个时代都有（位掩码 3）。现实层的立体正面用倒地的储物柜和柜子；记忆层的立体正面用 `memory_block` 的完整台面，倒地的储物柜和柜子在记忆层不再画。病房在记忆里是完好的，本来就不该有倒地的柜子。
-- **不压暗的例外：** 光源和教学提示移到后墙层后保持原亮度，只是跟着后墙一起视差移动：
-  - 医疗舱的发光、`pod_light`；
-  - 吊灯和墙灯条；
-  - 墙上终端的屏幕；
-  - 危险标牌（滑铲提示）。
-  - 开场"医疗舱是唯一主光源"的观感不能变，`pod_light` 跟着医疗舱一起移动，能量不变。
+- Keep all interaction points and triggers (reading labels, cable sparks) at their existing positions.
+- **Evaluate each era separately.** Place objects according to whether they have collision in that era.
+  - The cable bundle has collision only in Present (`add_solid(..., 1)`). Give the Present vertical pipe and duct front-row volume and place their Memory counterparts on the rear wall. Each era has its own copy. Their position and brightness change with the rest of the artwork when the player switches.
+  - The locker position has collision in both eras (bitmask 3). Use the fallen locker and cabinet as the Present front face. In Memory show only the intact `memory_block` counter. The ward is intact in Memory, so toppled furniture would be out of place.
+- **Brightness exceptions:** light sources and tutorial cues retain their original brightness on the rear wall layer, moving only with its parallax:
+  - Pod emission and `pod_light`.
+  - Pendant lamps and wall light strips.
+  - Wall terminal screens.
+  - Hazard sign (slide hint).
+  - Preserve the opening impression that "the treatment pod is the only key light." Move `pod_light` with the pod at the same energy.
 
-### 5.6 立体障碍物
+### 5.6 Solid obstacles
 
-- **正面：** 现有贴图，位置不变。
-- **顶面：** 一个四边形，从正面顶边连到后墙平面上的对应位置。只有顶边低于视线（屏幕上 `y > eye_y`）的物体才看得到顶面。
-  - 储物柜顶在 `ground - 93`，比视线低，顶面约 10 px 高。
-- **侧面：** 一个四边形，从正面朝镜头中线那侧的竖边连到后墙。
-  - 侧面宽度约为 `0.1 × |x - cam_x|`，离屏幕中心 600 px 时约 60 px，在屏幕中心附近接近 0。
-- **贴图：** 先从正面贴图派生，不出新图。顶面取正面最上几行，按深度拉伸并提亮；侧面取靠中线一侧的最外几列，按深度拉伸并压暗。最近邻采样。
-- **额外的可读性提示：** 几何体在屏幕中心附近会变得很薄，所以障碍物另外加三项：
-  1. 正面顶边一条 1 px 高光。
-  2. 地面上一块接触阴影，横跨整个地面深度。
-  3. 整体亮度比后墙装饰高一档。
-- 现有的 `natural_prop` 着色器、轮廓阴影、`prop_contact_shadow` 可以复用或替换，以最简单的为准。
-- **绘制顺序（从后到前）：** 后墙容器（墙、后排装饰） → 地面和天花板平面 → 障碍物侧面和顶面 → 障碍物正面 → 人物、敌人、特效 → 前景切口（地基、天花板切面）。
+- **Front:** use the existing texture at its current position.
+- **Top:** a quadrilateral from the top of the front face to the corresponding points on the rear wall plane. The top is visible only when it lies below eye level (screen `y > eye_y`).
+  - The locker top is at `ground - 93`, below eye level, exposing a top about 10 px high.
+- **Side:** a quadrilateral from the front vertical edge facing camera center to the rear wall.
+  - Its width is roughly `0.1 × |x - cam_x|`, about 60 px at 600 px from screen center and close to 0 near the center.
+- **Textures:** initially derive them from the front texture without making new images. For the top, stretch the uppermost rows along the depth and brighten them. For the side, stretch and darken the outermost columns on the center-facing edge. Use nearest-neighbor sampling.
+- **Additional readability cues:** geometry gets very thin near screen center, so give each obstacle three more cues:
+  1. A 1 px highlight on its top front edge.
+  2. A contact shadow spanning the full depth of the floor.
+  3. Overall brightness one step above rear wall decoration.
+- Reuse or replace the existing `natural_prop` shader, silhouette shadows and `prop_contact_shadow`, whichever is simpler.
+- **Draw order (back to front):** rear wall container (wall and back-row decoration) → floor and ceiling planes → obstacle sides and tops → obstacle fronts → characters, enemies and effects → foreground cut faces (foundation and ceiling).
 
-### 5.7 房间各自独立，过门时黑屏划过（全关卡生效）
+### 5.7 Independent room framing and a black wipe at the door (entire level)
 
-主程决定：每个房间在画面上各自独立，相邻房间永远不同时出现在画面里。过门的方式类似武士零：走进门时，一道黑屏从左到右一闪划过，然后切到下一个房间。
+The lead decided that adjacent rooms must never share a frame. The transition resembles Katana ZERO: as the player enters a door, a quick black wipe moves from left to right and reveals the next room.
 
-- **只改镜头和画面，不改世界。** 世界仍是一条连续的坐标系，碰撞、敌人、触发区、检查点照常模拟，不做场景加载或卸载。
-- **靠近门时镜头不再跟随：** 镜头始终限制在当前房间的 `frame_rect` 内。R1 现在已经是这样，镜头中心在 x 1024 处停住。人物继续走向门口，镜头保持不动。
-- **过门触发：** 人物身体中心越过房间边界，也就是现在 `SliceRoom._on_entered` 触发房间切换的那一刻。
-  1. **遮盖：** 黑色从屏幕左边划到右边，约 0.12 s，盖满整个画面。
-  2. **切换：** 全黑时把镜头的 `bounds` 换成新房间，并立刻 `snap_to_target()`，不做滑动过渡。
-  3. **揭开：** 黑色继续向右划出，约 0.12 s，露出新房间。
-  4. 全程约 0.25–0.3 s。期间冻结游戏逻辑，复用 hit-stop 用的 `SliceWorld._freeze_gameplay_callbacks`。人物、敌人、平台保持原位，揭开后继续。
-- **划过的方向（主程决定）：** 永远从左到右，往回走也一样。
-- **无障碍（主程决定）：** 不做特殊处理，`reduced_motion` 开启时也照样划过。
-- **敌人不跟过门（主程决定）：** 人物一进门，旧房间里的敌人放弃追击，回到各自原来的巡逻或待机状态（我的决定：用现有的失去目标逻辑，不复活已击倒的敌人）。敌人不会出现在新房间里。
-- **死亡和读档（主程决定）：** 同样播放这道黑屏划过。全黑时把人物放回当前房间的开头（`<房间>_entry` 位置），并重置这个房间，然后揭开。
-  - "读档"在本项目里指 `begin_at(房间)`，也就是从某个房间开头开始。项目目前没有存档系统，这次也不新增。
-  - 房间中途的检查点（如 `r3_anchor`、`r4_fault`、`r5_power`、`r6_c3`、`r7_f2`）不再作为重生点。
-  - **全部重置（主程决定）：** 房间回到这次进入它那一刻的状态，谜题进度也算在内。本房间的敌人全部复活并回到原位；可破坏物、机关、门、平台恢复原状；房间自己产生的进度撤回。例如在 R3 拿到锚点后死亡，锚点被收回，`anchor_acquired` 回到 false；在 R5 拉闸后死亡，电要重新通。以前房间留下的进度保留（在 R4 死亡不会收回 R3 的锚点）。判断标准：死亡后的状态必须和 `begin_at(当前房间)` 得到的状态一致。
-  - **掉浅坑（主程决定）：** `soft_respawn` 扣 1 点血（满血 5 点），放回坑前，不播黑屏，不重置房间。如果这 1 点血把人物扣到 0，就按死亡处理：黑屏、回房间开头、全部重置（我的决定）。它用的复位点改为每个坑自己的坑前位置，不再依赖房间中途检查点；具体怎么存由实现者决定。
-- **不触发黑屏的情况：**
-  - 房间内部的门：R3 的 `EXIT_X`、R5 的 `DOOR_X` 不是房间边界，不触发。
-  - `hint_camera` 远景提示：它会临时取消镜头边界，这次不改。推广纵深到其他房间时再看。
-- **对纵深的影响：** 相邻房间不会同屏，R1 右端隔墙只需要朝 R1 一侧的侧面，门口也不存在"一边有纵深、一边是平的"接缝。§5.2 里后墙右端的余量只需覆盖 R1 自己的镜头范围。
-- **测试：** 房间归属、人物可见性、追击恢复相关的测试（`room_return_visibility_checks`、`room_return_input_checks`、`pursuit_recovery_checks` 等）必须照常通过。只有专门断言"镜头跨门滑动"的那部分断言，可以改成"黑屏切换加镜头直接定位"，并在报告里写明。
+- **Change the camera and presentation only.** The world keeps one continuous coordinate system. Collision, enemies, triggers and checkpoints continue to simulate without loading or unloading scenes.
+- **Stop following as the player approaches the door.** Always constrain the camera to the current room's `frame_rect`. R1 already does this, stopping the camera center at x 1024. The character continues walking to the door while the camera stays still.
+- **Door trigger.** Start the transition when the center of the character's body crosses the room boundary, the point at which `SliceRoom._on_entered` currently changes rooms.
+  1. **Cover:** wipe black from the left edge across to the right, covering the entire image in about 0.12 s.
+  2. **Switch:** at full black, set camera `bounds` to the new room and call `snap_to_target()` immediately, without panning.
+  3. **Reveal:** move the black cover off to the right over about 0.12 s, revealing the new room.
+  4. Total duration is about 0.25–0.3 s. Freeze gameplay logic throughout, reusing hit-stop's `SliceWorld._freeze_gameplay_callbacks`. Characters, enemies and platforms hold position until the reveal is complete.
+- **Wipe direction** (lead decision): always left to right, including travel back to a previous room.
+- **Accessibility** (lead decision): use the same wipe with `reduced_motion` enabled. No special treatment.
+- **Enemies stay in their room** (lead decision): on player entry, enemies in the old room give up pursuit and return to patrol or idle (my decision: reuse the existing lost-target logic and leave defeated enemies down). They do not appear in the new room.
+- **Death and loading** (lead decision): play the same wipe. At full black, return the character to the current room's start (the `<room>_entry` position), reset the room, then reveal.
+  - Here "loading" means `begin_at(room)`, starting at a room entrance. The project currently has no save system and this task adds none.
+  - Midroom checkpoints such as `r3_anchor`, `r4_fault`, `r5_power`, `r6_c3` and `r7_f2` no longer serve as respawn positions.
+  - **Reset everything** (lead decision): restore the state on entering this room, including its puzzle progress. Revive its enemies in their original positions, restore breakables, mechanisms, doors and platforms, and undo progress generated here. For example, dying after taking the Anchor in R3 returns it and sets `anchor_acquired` to false. Dying after restoring R5 power requires restoring it again. Keep progress from previous rooms: death in R4 leaves the R3 Anchor with Elias. After death the state must match `begin_at(current_room)`.
+  - **Shallow falls** (lead decision): `soft_respawn` deducts 1 health point (full health is 5), returns the character to the near bank and leaves the room intact without a wipe. If that point brings health to 0, treat it as death: wipe, return to the room start and reset everything (my decision). Each pit needs its own bank position independent of midroom checkpoints. The implementer decides how to store it.
+- **Cases without a wipe:**
+  - Doors within a room: R3 `EXIT_X` and R5 `DOOR_X` are not room boundaries.
+  - The `hint_camera` distant reveal temporarily releases camera limits. Leave it alone this time and revisit when extending depth to other rooms.
+- **Effect on depth:** because adjacent rooms never appear together, the right partition in R1 only needs the side facing R1. The doorway cannot expose a seam between a flat room and one with depth. The right-side rear wall margin in §5.2 only needs to cover R1's own camera range.
+- **Tests:** room ownership, player visibility and pursuit recovery suites (including `room_return_visibility_checks`, `room_return_input_checks` and `pursuit_recovery_checks`) must still pass. Only assertions specific to "camera slides across the door" may change to "black wipe with an immediate camera snap." Document those changes in the report.
 
-### 5.8 同批的手感调整：缩短连招间隔（主程决定缩短，数字是我的提议）
+### 5.8 Feel adjustment in the same pass: shorter combo intervals (the lead requested the reduction, I proposed the numbers)
 
-三段地面连招里，前两击打完后各有一段停在出招姿势上的时间（`combo_h1a` 停 14 tick、`combo_h2a` 停 13 tick），下一击要等这段停顿结束（`chain_from`）才出。改法是把接下一击的时刻提前，等于把这段停顿截短。只改 `manifest.json` 里的两个 `chain_from`，不改画面、判定、伤害、输入缓冲（仍从第 6 tick 起）和 `cancel_from`。
+In the three-hit ground combo the first two strikes hold their attack poses (`combo_h1a` for 14 ticks, `combo_h2a` for 13 ticks). Currently the next strike must wait until the end of the hold (`chain_from`). Advance the chain point to shorten that hold. Change only the two `chain_from` values in `manifest.json`. Retain the art, hit detection, damage, input buffer (still starts on tick 6) and `cancel_from`.
 
-| 片段 | `chain_from` 旧 → 新 | 停顿姿势实际显示 |
+| Clip | `chain_from`, old → new | Attack pose actually held |
 |---|---|---|
-| attack_1 | 34 → 22（0.57 s → 0.37 s） | 14 → 2 tick |
-| attack_2 | 27 → 18（0.45 s → 0.30 s） | 13 → 4 tick |
+| attack_1 | 34 → 22 (0.57 s → 0.37 s) | 14 → 2 ticks |
+| attack_2 | 27 → 18 (0.45 s → 0.30 s) | 13 → 4 ticks |
 
-效果：三击的命中时刻从 0.15 / 0.65 / 1.33 s 变为 0.15 / 0.45 / 0.95 s，整套连招从 1.70 s 缩到 1.35 s。不按攻击键时，单击的总时长不变（收招动作照常播完）。
+The three hits move from 0.15 / 0.65 / 1.33 s to 0.15 / 0.45 / 0.95 s. The full combo shortens from 1.70 s to 1.35 s. Without another attack input, a single strike plays its full recovery and retains its original duration.
 
-- 新值仍晚于各自判定结束（13、9 tick），不会出现上一击还没打中就接下一击的情况。
-- `three_hit_checks` 里锁定 `chain_from` 的期望值随之改成 22、18，其他断言不动。
-- 主程试玩后若还嫌慢，再在同一处继续调。
+- The new values still fall after the respective hit windows (ticks 13 and 9), so the next strike cannot begin before the previous one connects.
+- Change the `three_hit_checks` expectations for `chain_from` to 22 and 18, retaining the other assertions.
+- If the lead still finds the combo slow after playtesting, tune it further in the same place.
 
-### 5.9 两个时代
+### 5.9 Both eras
 
-- 现实层和记忆层分别有自己的后墙、地面、天花板贴图，透视参数相同。
-- 记忆层更干净：地面无裂缝，天花板完整。
-- 时代切换时，只按现有分组切显隐，透视几何不需要重算。
+- Present and Memory each have their own rear wall, floor and ceiling textures with identical perspective parameters.
+- Memory is cleaner, with uncracked floors and an intact ceiling.
+- Switch eras using existing group visibility. The perspective geometry needs no recalculation.
 
-## 6. 验收
+## 6. Acceptance
 
-**自动检查（无头运行即可，几何断言）**
-- 新增 `game/tests/r1_depth_checks.gd`，覆盖以下几点：
-  - R1 所有碰撞体与 `c1e42a3` 时逐一相同（位置、大小、位掩码）。
-  - 镜头在房间左端、中间、右端三个位置时：
-    - 地面露出 20±1 px，天花板露出 23±1 px；
-    - 后墙容器的偏移为整数像素；
-    - 隔墙侧面的方向与镜头在它哪一侧一致。
-  - §5.5 清单里的装饰都在后墙容器里，障碍物都不在。
-- new-demo 现有的全套测试照常通过。
-  - `slice_collision_checks` 在 `c1e42a3` 上已经失败（R7 闸门数 8→5），属于已知问题，不算本任务的回归。
-  - `fractured_road_checks` 需要有窗口才能跑。
-- **允许修改的测试：** 只锁定 R1 旧美术细节的断言可以改成新外观，行为断言一律不能放宽。
-  - `r1_natural_prop_checks.gd` 要求正好 10 个使用 `natural_prop_depth` 着色器的精灵，并且各带一个偏移 (4,3) 的 `SilhouetteShadow`。这些可以改成对新立体障碍物的检查，比如障碍物有顶面和侧面、有接触阴影、亮度高于后排装饰。
-  - `layer_state_checks.gd` 直接读 `r1.pod_closed` / `r1.pod_open`。这两个字段必须保留，指向移到后墙层之后的医疗舱，测试不改。
-  - 改了哪些测试、为什么改，要在报告里逐条写明。
+**Automated checks (headless geometry assertions)**
+- Add `game/tests/r1_depth_checks.gd` to cover the following:
+  - Every R1 collider matches its `c1e42a3` counterpart in position, size and bitmask.
+  - With the camera at the left end, middle and right end of the room:
+    - 20±1 px of floor and 23±1 px of ceiling are visible.
+    - The rear wall container has an integer pixel offset.
+    - Each partition's visible side corresponds to the side facing the camera.
+  - Every decorative item in §5.5 belongs to the rear wall container and every obstacle is outside it.
+- The existing new-demo test suite should continue to pass.
+  - `slice_collision_checks` already fails on `c1e42a3` (R7 gate count 8→5). This is a known issue predating this task.
+  - `fractured_road_checks` needs a window.
+- **Permitted test edits:** assertions that pin down only old R1 art details may be updated to the new appearance. Keep behavioral assertions at full strength.
+  - `r1_natural_prop_checks.gd` requires exactly 10 sprites with the `natural_prop_depth` shader and a `SilhouetteShadow` offset by (4,3) on each. These may be replaced by checks for top and side faces, contact shadows and brightness greater than the back-row decoration.
+  - `layer_state_checks.gd` reads `r1.pod_closed` / `r1.pod_open` directly. Keep both fields pointing to the pod after the move into the rear wall layer, with this test unchanged.
+  - Itemize every changed test and the reason in the report.
 
-**画面证据（真实窗口截图，保存在 `production/qa/evidence/r1-depth-2026-12/`）**
-- 现实层和记忆层，镜头分别在左端、中间、右端，共 6 张。
-- 一段镜头横向移动的 GIF，按 2 tick 一帧、30/40 ms 交替。用来检查像素有没有爬行。
-- 与 `c1e42a3` 同机位的前后对照图。
+**Visual evidence (real window screenshots saved to `production/qa/evidence/r1-depth-2026-12/`)**
+- Capture Present and Memory with the camera at left, center and right, six images in all.
+- Record a horizontal pan as a GIF, one frame every 2 ticks with alternating 30/40 ms durations. Inspect for pixel crawl.
+- Compare before and after using the same camera position as `c1e42a3`.
 
-**性能**
-- R1 帧时间相对 `c1e42a3` 增加不超过 1 ms。用 `capture_visual_upgrade.gd --perf` 的同一测法。
+**Performance**
+- R1 frame time must increase by no more than 1 ms relative to `c1e42a3`, using the same measurement as `capture_visual_upgrade.gd --perf`.
 
-**过门切换**
-- 自动检查：R1→R2、R2→R1 各走一次门，确认以下几点：
-  - 切换前，镜头从未显示当前房间以外的区域；
-  - 全黑那一帧镜头已经换到新房间；
-  - 进门后旧房间的敌人放弃追击；
-  - 死亡后经黑屏回到当前房间开头，房间状态与 `begin_at(当前房间)` 一致（R3 拿锚点后死亡、R5 通电后死亡各测一次）；
-  - 掉浅坑扣 1 点血、就近复位、不黑屏；剩 1 点血时掉坑按死亡处理；
-  - 三段连招接下一击的时刻为 22、18 tick，判定、伤害、输入缓冲不变；
-  - 揭开后人物在新房间入口附近、处于可见状态；
-  - 黑屏期间游戏逻辑冻结。
-- 画面证据：过门全过程的逐帧截图或 GIF，往右、往回各一段。
+**Door transitions**
+- Automated checks: cross once from R1→R2 and once from R2→R1, and verify the following:
+  - Before switching, the camera has never shown any area outside the current room.
+  - On the full black frame the camera has already moved to the new room.
+  - Enemies in the old room abandon pursuit after the crossing.
+  - Death wipes back to the current room's start and its state matches `begin_at(current_room)`. Test after taking the R3 Anchor and after powering R5.
+  - A shallow fall costs 1 health point and resets the player nearby without a wipe. A fall with 1 point left counts as death.
+  - The ground combo chains at ticks 22 and 18, retaining its hit detection, damage and input buffer.
+  - After the reveal, the player is visible near the new room's entrance.
+  - Gameplay logic remains frozen throughout the wipe.
+- Visual evidence: frame-by-frame screenshots or a GIF of the full transition in each direction.
 
-**主程试玩**
-- 主程在游戏里走一遍 R1 的两个时代，认可后才推广到其余房间。
+**Lead programmer playtest**
+- The lead plays through both eras of R1 and approves the treatment before it is extended to the remaining rooms.
 
-## 7. Claude 做的决定（请主程核对）
+## 7. Claude's decisions for the lead programmer to check
 
-1. **后墙用视差，不缩放**（§5.2）。理由是避免像素爬行。代价是后墙比"真透视"大 10%。
-2. **消失点 y 固定在视线高度**，不随镜头上下移动（§5.1）。
-3. **障碍物贯穿整个地面深度**（§5.5），以及三项额外的可读性提示（§5.6）。
-4. **地面、天花板、障碍物侧面先用现有素材派生，不出新图**（§5.3、§5.6）。
-5. **医疗舱算装饰、移到后墙**（§5.5），读标签的交互点不动。
-6. **R1 用新透视地面取代原来的斜向地面**（§5.3），新组件按房间开启，以便推广时复用。
-7. **规则按时代分别判断**（§5.5）：竖管和风管在记忆层归后墙；记忆层的储物柜位置只画完整台面，不再画倒地的柜子。
-8. **光源和教学提示不压暗**（§5.5）。
-9. **允许改只锁旧美术细节的测试**（§6），行为断言不放宽。
-10. **过门黑屏的细节**（§5.7）：约 0.25–0.3 s，期间冻结游戏逻辑；房间内部的门、远景提示不触发；敌人放弃追击后回到原来的巡逻或待机，不复活已击倒的敌人。
-11. **掉坑复位点与扣血致死**（§5.7）：每个坑记住自己的坑前位置，不再借用房间中途检查点；掉坑扣到 0 血按死亡处理。
-12. **连招间隔的具体数字**（§5.8）：attack_1 接下一击 34→22 tick，attack_2 27→18 tick。
+1. **Rear wall parallax at native scale** (§5.2) to avoid pixel crawl, at the cost of a rear wall 10% larger than "true perspective."
+2. **Fix the vanishing point's y at eye height** independently of vertical camera travel (§5.1).
+3. **Extend obstacles through the full floor depth** (§5.5) and add the three readability cues (§5.6).
+4. **Derive initial floor, ceiling and obstacle side textures from existing assets** without generating new images (§§5.3, 5.6).
+5. **Classify the treatment pod as decoration and move it to the rear wall** (§5.5). Keep the label interaction in place.
+6. **Replace the old R1 oblique floor with the new perspective floor** (§5.3). Enable the new components per room for reuse in later rollout.
+7. **Apply the rules separately for each era** (§5.5). Move the Memory vertical pipe and duct to the rear wall. At the locker position, draw only the intact counter in Memory and omit the fallen cabinets.
+8. **Retain the brightness of light sources and tutorial cues** (§5.5).
+9. **Allow test edits specific to old art details** (§6), retaining all behavioral thresholds.
+10. **Door wipe details** (§5.7): about 0.25–0.3 s with gameplay frozen. Internal doors and distant camera reveals do not trigger it. Enemies return to patrol or idle after abandoning pursuit. Defeated enemies stay down.
+11. **Pit return point and lethal fall damage** (§5.7): store each pit's near-bank position separately from midroom checkpoints. A fall that brings health to 0 causes death.
+12. **Specific combo intervals** (§5.8): attack_1 chains at 34→22 ticks, attack_2 at 27→18 ticks.
 
-## 8. 留给实现者
+## 8. Implementation choices left open
 
-- 后墙容器的节点结构，以及如何把 `SliceBuilder` 生成的节点归进去（`_grouped` / `_one` 已有 `parent` 参数）。
-- 着色器的具体写法，派生贴图的生成方式（运行时生成或离线导出，以最简单的为准）。
-- 隔墙门洞部分侧面的具体画法。
+- Rear wall container node structure and how to assign nodes made by `SliceBuilder` to it (`_grouped` / `_one` already have a `parent` argument).
+- Shader implementation and generation of derived textures, choosing the simpler of runtime generation and offline export.
+- How to draw the sides around the partition doorway.
 
-## 9. 风险
+## 9. Risks
 
-- **new-demo 还在被 Thomas 持续更新。** 本分支会改动 `r1_ward.gd`、`slice_builder.gd`、`slice_room.gd`，合并时可能冲突。合并前要先和他对齐。
-- **屏幕中心附近立体感偏弱。** 浅纵深下，正对镜头的障碍物几乎没有侧面，可读性主要靠 §5.6 的三项提示。如果试玩仍分不清，再考虑加深障碍物的纵深。
-- **派生贴图可能不够好看。** 如果顶面、侧面派生出来显得假，需要补画像素贴图，这会走出图流程。
-- **死亡重置是全关卡的玩法改动。** 房间中途检查点不再用于重生，长房间（R7 约 3000 px、两层）死亡后要从头走，难度会上升。现有测试里断言"在中途检查点重生"或"只重置当前遭遇战"的部分要改成新规则；这些改动必须在报告里逐条列出，不能顺手放宽别的断言。
+- **Thomas is actively updating new-demo.** This branch will touch `r1_ward.gd`, `slice_builder.gd` and `slice_room.gd`, so merging may produce conflicts. Coordinate with him before the merge.
+- **Volume is weak near screen center.** With shallow depth, obstacles directly in front of the camera show almost no side. Readability depends largely on the three cues in §5.6. If playtesters still cannot distinguish the obstacles, consider giving them greater depth.
+- **Derived textures may look unconvincing.** If the tops and sides look artificial, they need new pixel texture artwork through the image generation workflow.
+- **Death reset changes gameplay across the level.** Midroom checkpoints no longer serve as respawns. Death sends the player back to the start even in long rooms (R7 is about 3000 px and has two layers), increasing difficulty. Existing assertions for "respawn at a midroom checkpoint" or "reset only the current encounter" must be updated to the new rules. Itemize these changes in the report and avoid weakening other assertions.

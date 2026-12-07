@@ -8,7 +8,7 @@
 
 **Tech Stack:** Existing Godot 4.7.2 / GDScript / native 2D physics, no new dependencies.
 
-**Spec:** ../specs/2026-10-03-pressure-bridge-design.zh-CN.md (v0.4 after implementation, with physical-layout clarifications recorded below).
+**Spec:** ../specs/2026-10-03-pressure-bridge-design.md (v0.4 after implementation, with physical-layout clarifications recorded below).
 
 ## Global Constraints
 

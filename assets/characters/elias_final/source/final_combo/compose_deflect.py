@@ -150,22 +150,22 @@ def write_report(report):
                                       world_x_art_px=markers, delta_d1_to_d5_art_px=markers['d5']-markers['d1'])
     assert -14 < markers['d5']-markers['d1'] < -9
     (OUT/'compose-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    lines = ['# 弹开动作高清合成预览', '',
-             '- 来源：`raw/deflect_body_c2.png`，连通域从左到右 d1–d5；复用同一张 `../tool_master.png`。',
-             '- 5 帧、16 tick：2 / 3 / 3 / 4 / 4；不插入 attack 或 idle 帧。总览第一列为 idle_armed。',
-             '- 武器总长 46 美术 px，长宽缩放均 1.0，全为 front；拳头原像素覆盖握柄。顺时针角度：0 / -120 / -150 / 32 / 24。',
-             '- 后脚落点五帧相同；头部校正只改变上身高度和腿段纵向长度，靴子像素保持不变。',
-             f"- 根运动数据总后退 11 美术 px；源姿势髋部人工标记实测后退约 {-report['pelvis_measurement']['delta_d1_to_d5_art_px']:.2f} px（标注误差约 1–2 px）。根轨迹与脚锁补偿分别记录，不把根位移再次加到预览上。",
-             f"- 前脚 d2→d3 后移 {-report['front_foot_step_d2_to_d3_art_px']:.2f} 美术 px。",
-             '- 已验证：5 帧母版等比例变换、拳头顶层像素、固定靴子、PNG 回读、GIF 五帧/时长/像素回读、三连击 21 帧及关联产物哈希不变。',
-             '- 已打开总览和握持特写：未见明显反关节，武器尺寸及手握关系一致。', '',
-             '## 未完全满足项', '',
-             f"d5 原头部中心 y={report['head_path'][-1]['before']['center_y_art_px']:.3f}，待机 y={report['idle_head_center_y_art_px']:.3f}，需抬高 9.536 美术 px。为遵守 |dy|≤5，只上移 {-report['head_path'][-1]['applied_dy_art_px']:.3f} px（29 高清像素），最终仍比待机低 {report['idle_head_residual_art_px']:.3f} px。未擅自突破校正上限或改变源图头身比例。", '',
-             '| 帧 | 头部中心 y（美术 px） | 校正 dy |', '|---|---:|---:|']
+    lines = ['# High-resolution deflect composite preview', '',
+             '- Source: `raw/deflect_body_c2.png`, connected components d1–d5 from left to right. Reuse the same `../tool_master.png`.',
+             '- 5 frames, 16 ticks: 2 / 3 / 3 / 4 / 4. No attack or idle frames inserted. The overview starts with idle_armed.',
+             '- Weapon length 46 art px, width and height scales both 1.0, all on the front layer. Original fist pixels cover the grip. Clockwise angles: 0 / -120 / -150 / 32 / 24.',
+             '- The rear foot stays fixed across all five frames. Head correction changes only upper-body height and vertical leg length. Boot pixels stay fixed.',
+             f"- Root motion moves back 11 art px in total. Manual hip landmarks on the source poses show about {-report['pelvis_measurement']['delta_d1_to_d5_art_px']:.2f} px of retreat (about 1–2 px annotation error). The root path and foot-lock compensation are recorded separately to avoid applying displacement twice to the preview.",
+             f"- The front foot moves back {-report['front_foot_step_d2_to_d3_art_px']:.2f} art px from d2 to d3.",
+             '- Verified uniform master transforms across 5 frames, original fist pixels on top, fixed boots, PNG readback, five decoded GIF frames with correct durations and pixels, and unchanged hashes for the 21 combo frames and related outputs.',
+             '- The overview and grip close-ups showed consistent weapon size and grip, with no obvious backward-bending joints.', '',
+             '## Unmet criteria', '',
+             f"The d5 head center started at y={report['head_path'][-1]['before']['center_y_art_px']:.3f}, versus idle y={report['idle_head_center_y_art_px']:.3f}, requiring a rise of 9.536 art px. The |dy|≤5 limit allowed a rise of only {-report['head_path'][-1]['applied_dy_art_px']:.3f} px (29 high-resolution pixels), leaving it {report['idle_head_residual_art_px']:.3f} px below idle. The correction kept the limit and the original head-to-body proportions.", '',
+             '| Frame | Head center y (art px) | Correction dy |', '|---|---:|---:|']
     lines += [f"| {row['id']} | {row['after']['center_y_art_px']:.3f} | {row['applied_dy_art_px']:+.3f} |" for row in report['head_path']]
-    lines += ['', '头部轨迹只含弹起、卸力、回稳所需的两次方向反转，无额外来回抖动。',
-              f"GIF 精度为 10ms：普通版时长 {report['gif_durations_ms']} ms，8 倍慢放 {report['slow8_durations_ms']} ms；精确 tick 保存在数据中。", '',
-              '复现（仓库根目录，离线）：', '',
+    lines += ['', 'The head path reverses only twice for recoil, absorption and recovery, with no extra oscillation.',
+              f"GIF resolution is 10 ms. Normal durations: {report['gif_durations_ms']} ms. At 8× slow motion: {report['slow8_durations_ms']} ms. Exact ticks are stored in the data.", '',
+              'Reproduce offline from the repository root:', '',
               '`& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_combo/compose_deflect.py`', '']
     (OUT/'compose-report.md').write_text('\n'.join(lines), encoding='utf-8')
 

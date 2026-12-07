@@ -25,7 +25,7 @@
 - **Primary Input**: Keyboard
 - **Gamepad Support**: Partial
 - **Touch Support**: None
-- **Platform Notes**: Source: `docs/demo-slice-8-week-plan.zh-CN.md` — Windows PC offline build with keyboard controls; gamepad, other platforms and localization come after the slice.
+- **Platform Notes**: Source: `docs/demo-slice-8-week-plan.md` — Windows PC offline build with keyboard controls; gamepad, other platforms and localization come after the slice.
 
 ## Naming Conventions
 

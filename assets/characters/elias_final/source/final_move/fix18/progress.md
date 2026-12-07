@@ -1,14 +1,14 @@
 # CODEX_TASK_move-fall-run-2026-11-15.md
 
-- 任务范围：只写 fix18；不联网、不使用图像生成、浏览器或 computer-use；不修改 game；不提交、推送或切分支。
-- 当前分支与 HEAD 及 game/source 文件清单、SHA256 已冻结，见 baseline.json。
-- 计划：核实原管线和基线 → ja1 下落/cap/必要斜坡 → 源分辨率 run 修正 → 复用预览/GIF编码 → 数值验收、逐帧目检、保护哈希复验。
-- 范围决定：用户规定所有输出只在 fix18，因此不建立额外工作树或 .superpowers 工作目录；保留既有未提交改动。
-- fix17 不包含二段跳时间线：复用 fix16 Euler 方法及当前物理参数、当前 R1–R8/D5 序列，使用 fix17 的起跳/落地补帧；报告注明顶点后二跳输入和同轨迹比较口径。
-- 基线 RED：原run最大y目标误差4.1320、x范围4.0346、相邻y最大5；原F1/F2下落不满足ja1需求。
-- 轨迹 GREEN：原采样48帧复现当前游戏；最终y目标误差0.440565、x范围0.664256、相邻y1、x0.657710；源固定区及成品脚底一致。
-- 目检修正：统一手部矩形误盖不同源x位置的裤腿。改为逐帧源坐标手部轮廓；run17/19源腿内部透明孔洞回归由失败转通过。未新增变形算法或补画像素。
-- 最终审查修正：二跳触发tick补回空中重力，起跑段run相位复用原速度推进。RED重力断言→GREEN；最终单跳/二跳下跳23/13px，与fix17同轨迹比较相同。
-- 范围决定：六tick斜坡严格沿用fix15七间隔办法，连续胯点步长1.964504px，报告明确未达到1.5；1.5是任务中的斜坡触发条件，不擅自延长时序。
-- 现有fix17亮度失败不在本次两项范围，未改其帧，报告保留来源和限制。
-- 全部37页目检完成：run96tick、jump74tick、dj119tick；详见visual-review.md。交付仅预览，未确认手感。
+- Scope: write only to fix18. No network, image generation, browser, computer-use, game changes, commits, pushes or branch switches.
+- The current branch, HEAD and game/source inventories and SHA256 hashes are frozen in baseline.json.
+- Plan: verify pipeline and baseline → ja1 fall/cap/ramp if needed → source-resolution run corrections → reuse preview/GIF encoding → numerical acceptance, frame review and protected hash recheck.
+- Scope decision: all output belongs under fix18, as requested. No extra worktree or .superpowers working directory. Existing uncommitted changes are preserved.
+- fix17 lacks a double-jump timeline. Reuse fix16 Euler with current physics, current R1–R8/D5 sequence and fix17 takeoff/landing in-betweens. The report records the post-apex input and shared-trajectory comparison.
+- RED baseline: original run maximum y target error 4.1320, x range 4.0346, maximum adjacent y 5. Original F1/F2 fall does not meet the ja1 requirement.
+- GREEN path: resampling the 48 originals reproduces the current game. Final y target error 0.440565, x range 0.664256, adjacent y 1 and x 0.657710. Source fixed region and final soles match.
+- Visual correction: a single hand rectangle accidentally covered trousers at different source x positions. Replaced it with per-frame source hand contours. Regression for internal transparent holes in source legs on run17/19 changed from failing to passing. No new deformation algorithm or painted pixels.
+- Final review correction: restored airborne gravity on the double-jump input tick and reused original velocity-based run phase progression during start. Gravity assertion RED→GREEN. Final single/double landing drops are 23/13px, matching fix17 on the same trajectories.
+- Scope decision: the six-tick ramp follows the fix15 seven-interval method exactly. Continuous hip step is 1.964504px, above 1.5 as recorded. The task uses 1.5 as the trigger for a ramp; timing was not extended.
+- The prior fix17 brightness failures fall outside the two changes here. The frames are unchanged and the report records the source and limitation.
+- Reviewed all 37 pages: run 96 ticks, jump 74 and dj 119. See visual-review.md. Preview delivery only, with game feel unconfirmed.

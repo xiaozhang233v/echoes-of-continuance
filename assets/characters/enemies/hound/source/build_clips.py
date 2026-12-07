@@ -234,7 +234,7 @@ if __name__ == '__main__':
         'timing_status': {'locked_2026-10-15': [c for c in LOCKED if c in clips],
                           **({'locked_2026-10-27': [c for c in EXTRA_CLIPS if c in clips]} if 'prowl' in clips else {})},
         'clips': {},
-        'source': 'assets/characters/enemies/hound/source (see readme_zh_cn.md)',
+        'source': 'assets/characters/enemies/hound/source (see readme.md)',
     }
     if ES.SC != 1:
         manifest = ES.for_world_canvas(manifest)

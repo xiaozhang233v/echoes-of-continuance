@@ -105,63 +105,63 @@ def render_action(action):
 def clip_spec():
     """(clip, preview action, first key, occurrence, number of steps, loop, next, notes)."""
     spec = [
-        ('idle', 'idle', 'idle_b00', 0, 12, True, None, '待机（收刀），12 张呼吸循环'),
-        ('idle_armed', 'armed_idle', 'armed_b00', 0, 12, True, 'stow', '持武待机；攻击后最多停 90 tick 再收刀'),
-        ('run_start', 'run', 'run_start_0', 0, 3, False, 'run', '起跑'),
-        ('run', 'run', 'run16_0', 1, 16, True, None, f'奔跑循环 16 张，{speed_note(540)}'),
-        ('run_stop', 'run', 'run_stop_0', 0, 4, False, 'idle', '刹停'),
-        ('turn', 'turn', 'turn_0', 0, 2, False, 'run', '转身：播完后把角色翻转朝向，再播 run'),
-        ('crouch_enter', 'crouch', 'crouch_0', 0, 1, False, 'crouch', '下蹲'),
-        ('crouch', 'crouch', 'crouch_1', 0, 1, True, None, '蹲住'),
-        ('crouch_exit', 'crouch', 'crouch_0', 1, 1, False, 'idle', '起身'),
-        ('slide', 'slide', 'slide_0', 0, 6, False, 'idle', '滑铲（闪避），active 段无敌'),
-        ('jump_takeoff', 'jump', 'jump_0', 0, 1, False, 'jump_rise', '起跳'),
-        ('jump_rise', 'jump', 'jump_1', 0, 1, True, None, '上升（物理决定时长）'),
-        ('jump_apex', 'jump', 'jump_2', 0, 1, False, 'jump_fall', '顶点'),
-        ('jump_fall', 'jump', 'jump_3', 0, 1, True, None, '下落（物理决定时长）'),
-        ('jump_land', 'jump', 'jump_4', 0, 1, False, 'idle', '落地'),
-        ('double_jump', 'double_jump', 'double_jump_0', 0, 1, False, 'double_jump_rise', '二段跳蹬空（骨白气锥）'),
-        ('double_jump_rise', 'double_jump', 'double_jump_1', 0, 1, True, None, '二段跳上升'),
-        ('double_jump_apex', 'double_jump', 'double_jump_2', 0, 1, False, 'jump_fall', '二段跳顶点'),
-        ('heavy_land', 'heavy_land', 'heavy_land_0', 0, 5, False, 'idle', '重落地（下落 ≥ 3 身高）'),
-        ('attack_1', 'combo', 'draw_slash_0', 0, 6, False, 'idle_armed', '第 1 击：拔刀斩'),
-        ('attack_2', 'combo', 'slash2a_0', 0, 7, False, 'idle_armed', '第 2 击：横斩'),
-        ('attack_3', 'combo', 'thrust3_0', 0, 6, False, 'idle_armed', '第 3 击：突刺'),
-        ('stow', 'combo', 'stow_0', 0, 5, False, 'idle', '收刀'),
-        ('air_slash', 'air_slash', 'air_slash_0', 0, 4, False, 'jump_fall', '空中斩'),
-        ('plunge_start', 'plunge', 'plunge_0', 0, 1, False, 'plunge_fall', '下砸起势'),
-        ('plunge_fall', 'plunge', 'plunge_1', 0, 1, True, None, f'下砸直落，{speed_note(1500)}'),
-        ('plunge_land', 'plunge', 'plunge_2', 0, 4, False, 'idle', '下砸冲击与起身'),
-        ('push', 'push', 'push_0', 0, 4, False, 'idle', '护腕推'),
-        ('pulse', 'pulse', 'pulse_0', 0, 5, False, 'idle', '护腕脉冲；fire 事件生成光弹'),
-        ('hurt', 'hurt', 'hurt_0', 0, 4, False, 'idle', '受击（首帧闪白）'),
-        ('death', 'death', 'hurt_0', 0, 7, False, None, '死亡，最后一帧停住'),
-        ('interact_enter', 'interact', 'interact_0', 0, 1, False, 'interact', '抬起护腕'),
-        ('interact', 'interact', 'interact_1', 0, 2, True, None, '读取终端循环'),
-        ('interact_exit', 'interact', 'interact_0', 1, 1, False, 'idle', '放下护腕'),
+        ('idle', 'idle', 'idle_b00', 0, 12, True, None, 'Idle (stowed), 12-drawing breathing loop'),
+        ('idle_armed', 'armed_idle', 'armed_b00', 0, 12, True, 'stow', 'Armed idle; hold up to 90 ticks after attacking, then stow'),
+        ('run_start', 'run', 'run_start_0', 0, 3, False, 'run', 'Run start'),
+        ('run', 'run', 'run16_0', 1, 16, True, None, f'16-drawing run loop, {speed_note(540)}'),
+        ('run_stop', 'run', 'run_stop_0', 0, 4, False, 'idle', 'Run stop'),
+        ('turn', 'turn', 'turn_0', 0, 2, False, 'run', 'Turn, flip the character on completion, then play run'),
+        ('crouch_enter', 'crouch', 'crouch_0', 0, 1, False, 'crouch', 'Crouch'),
+        ('crouch', 'crouch', 'crouch_1', 0, 1, True, None, 'Hold crouch'),
+        ('crouch_exit', 'crouch', 'crouch_0', 1, 1, False, 'idle', 'Stand up'),
+        ('slide', 'slide', 'slide_0', 0, 6, False, 'idle', 'Slide (dodge), invulnerable in the active phase'),
+        ('jump_takeoff', 'jump', 'jump_0', 0, 1, False, 'jump_rise', 'Takeoff'),
+        ('jump_rise', 'jump', 'jump_1', 0, 1, True, None, 'Rise (duration determined by physics)'),
+        ('jump_apex', 'jump', 'jump_2', 0, 1, False, 'jump_fall', 'Apex'),
+        ('jump_fall', 'jump', 'jump_3', 0, 1, True, None, 'Fall (duration determined by physics)'),
+        ('jump_land', 'jump', 'jump_4', 0, 1, False, 'idle', 'Landing'),
+        ('double_jump', 'double_jump', 'double_jump_0', 0, 1, False, 'double_jump_rise', 'Double-jump kick (bone-white air cone)'),
+        ('double_jump_rise', 'double_jump', 'double_jump_1', 0, 1, True, None, 'Double-jump rise'),
+        ('double_jump_apex', 'double_jump', 'double_jump_2', 0, 1, False, 'jump_fall', 'Double-jump apex'),
+        ('heavy_land', 'heavy_land', 'heavy_land_0', 0, 5, False, 'idle', 'Heavy landing (drop ≥ 3 body heights)'),
+        ('attack_1', 'combo', 'draw_slash_0', 0, 6, False, 'idle_armed', 'Strike 1: draw slash'),
+        ('attack_2', 'combo', 'slash2a_0', 0, 7, False, 'idle_armed', 'Strike 2: horizontal slash'),
+        ('attack_3', 'combo', 'thrust3_0', 0, 6, False, 'idle_armed', 'Strike 3: thrust'),
+        ('stow', 'combo', 'stow_0', 0, 5, False, 'idle', 'Stow'),
+        ('air_slash', 'air_slash', 'air_slash_0', 0, 4, False, 'jump_fall', 'Air slash'),
+        ('plunge_start', 'plunge', 'plunge_0', 0, 1, False, 'plunge_fall', 'Plunge startup'),
+        ('plunge_fall', 'plunge', 'plunge_1', 0, 1, True, None, f'Straight plunge, {speed_note(1500)}'),
+        ('plunge_land', 'plunge', 'plunge_2', 0, 4, False, 'idle', 'Plunge impact and recovery'),
+        ('push', 'push', 'push_0', 0, 4, False, 'idle', 'Bracer push'),
+        ('pulse', 'pulse', 'pulse_0', 0, 5, False, 'idle', 'Bracer pulse; the fire event spawns the bolt'),
+        ('hurt', 'hurt', 'hurt_0', 0, 4, False, 'idle', 'Hurt (white flash on first frame)'),
+        ('death', 'death', 'hurt_0', 0, 7, False, None, 'Death, hold final frame'),
+        ('interact_enter', 'interact', 'interact_0', 0, 1, False, 'interact', 'Raise bracer'),
+        ('interact', 'interact', 'interact_1', 0, 2, True, None, 'Terminal reading loop'),
+        ('interact_exit', 'interact', 'interact_0', 1, 1, False, 'idle', 'Lower bracer'),
     ] + ([] if PR.SC == 1 else [                         # 2026-10-27 reactions, drawn for the 120 px set only
-        ('pinned', 'pin', 'pinned_0', 0, 2, True, None, '被巡犬扑倒压住（循环）；按 K 接 pin_break'),
-        ('pin_break', 'pin', 'pinned_2', 0, 3, False, 'idle', '护腕把压在身上的敌人推开，然后起身'),
-        ('deflect', 'deflect', 'hurt_1', 0, 2, False, 'idle_armed', '砍在重装犬的盾上被弹开：不掉血、不闪白'),
-        ('knockdown', 'knockdown', 'hurt_0', 0, 6, False, 'idle', '被重装犬盾撞飞：闪白、后退、跪地、起身，全程无敌'),
+        ('pinned', 'pin', 'pinned_0', 0, 2, True, None, 'Pinned by a pouncing Hound (loop); press K to enter pin_break'),
+        ('pin_break', 'pin', 'pinned_2', 0, 3, False, 'idle', 'Push the pinning enemy away with the bracer and stand up'),
+        ('deflect', 'deflect', 'hurt_1', 0, 2, False, 'idle_armed', 'Recoil from striking the Bulwark shield, without damage or a white flash'),
+        ('knockdown', 'knockdown', 'hurt_0', 0, 6, False, 'idle', 'Bulwark shield bash: flash white, recoil, kneel and rise, with invulnerability throughout'),
     ]) + [c for c in SHOT_CLIPS if PR.SC != 1 and (HERE / 'final_shot' / 'rows' / 'frames' / c[0]).exists()] \
        + [c for c in SHOCK_CLIPS if PR.SC != 1 and (HERE / 'final_shock' / 'rows' / 'frames' / 'shocked').exists()]
     if SET == 'final' and PR.BH == 120:
-        combo = {'attack_1': ('combo_a1', 8, '第 1 击：右上到左下斜砍'),
-                 'attack_2': ('combo_b2', 7, '第 2 击：胸前横砍'),
-                 'attack_3': ('combo_t2', 8, '第 3 击：高举后竖劈'),
-                 'deflect': ('deflect_d1', 5, '砍在重装犬的盾上被弹开：五张新姿势，不掉血、不闪白')}
+        combo = {'attack_1': ('combo_a1', 8, 'Strike 1: diagonal slash from upper right to lower left'),
+                 'attack_2': ('combo_b2', 7, 'Strike 2: horizontal slash across the chest'),
+                 'attack_3': ('combo_t2', 8, 'Strike 3: raise overhead and chop vertically'),
+                 'deflect': ('deflect_d1', 5, 'Recoil off the Bulwark shield: five new poses, no damage or white flash')}
         spec = [(name, act, combo[name][0], 0, combo[name][1], loop, nxt, combo[name][2]) if name in combo
                 else (name, act, key, occ, n, loop, nxt, note) for name, act, key, occ, n, loop, nxt, note in spec]
     return spec
 
 
 SHOT_CLIPS = [                                           # 2026-10-28 shot reaction, 120 px set only (rows in final_shot/)
-    ('shot_hit', 'shot', 'shot_hit_0', 0, 4, False, 'idle', '炮犬子弹打中（地面）：闪白、上身后折、踉跄、稳住；击退来自根运动'),
-    ('shot_hit_air', 'shot_air', 'shot_hit_air_0', 0, 4, False, 'jump_fall', '炮犬子弹打中（空中）：闪白、后仰、回正；击退由物理给出'),
+    ('shot_hit', 'shot', 'shot_hit_0', 0, 4, False, 'idle', 'Gun Hound shot on ground: flash white, bend back, stumble, steady. Root motion provides knockback'),
+    ('shot_hit_air', 'shot_air', 'shot_hit_air_0', 0, 4, False, 'jump_fall', 'Gun Hound shot in air: flash white, lean back and realign. Physics provides knockback'),
 ]
 SHOCK_CLIPS = [                                          # 2026-10-28 Arc paralysis, 120 px set only (row in final_shock/)
-    ('shocked', 'shock', 'shocked_0', 0, 13, False, 'idle', '电弧犬放电或电弧区麻痹：闪白、触电一挺、僵直颤抖、松开；cancel_from 前不能操作'),
+    ('shocked', 'shock', 'shocked_0', 0, 13, False, 'idle', 'Arc Hound discharge or arc-zone stun: flash white, jolt, shudder in place and release. Controls lock until cancel_from'),
 ]
 
 
@@ -185,7 +185,7 @@ def v7_spec(acts):
         if name in V7_SPANS:
             act, key, occ, last = V7_SPANS[name]; steps = acts[act]['steps']; i0 = find(steps, key, occ)
             n = next(i for i in range(i0, len(steps)) if steps[i]['key'] == last) - i0 + 1
-        if name == 'run': note = '奔跑循环 24 张（每张 2 tick），540 px/s'
+        if name == 'run': note = '24-drawing run loop (2 ticks each), 540 px/s'
         out.append((name, act, key, occ, n, loop, V7_NEXT.get(name, nxt), note))
     return out
 
@@ -238,14 +238,14 @@ def final_spec(acts):
     out = []
     for name, act, key, occ, n, loop, nxt, note in spec:
         j0, n2 = res[name]; st = acts[act]['steps']; k0 = st[j0]['key']; occ2 = sum(1 for x in st[:j0] if x['key'] == k0)
-        if name == 'run': note = f'奔跑循环 48 张（每张 1 tick），{speed_note(540)}'
+        if name == 'run': note = f'48-drawing run loop (1 tick each), {speed_note(540)}'
         out.append((name, act, k0, occ2, n2, loop, nxt, note))
     return out
 
 
 def speed_note(v):
     """A speed in a clip note: v px/s at 88; at another height the scaled vx and its canvas px/s."""
-    return f'{v} px/s' if PR.SC == 1 else f'vx {round(PR.sc(v), 2)}（画布 {round(PR.sc(v) / 2, 1)} px/s）'
+    return f'{v} px/s' if PR.SC == 1 else f'vx {round(PR.sc(v), 2)} ({round(PR.sc(v) / 2, 1)} canvas px/s)'
 
 
 def find(steps, key, occ):

@@ -1,22 +1,22 @@
-# move-fix3 离线预览报告 — 2026-11-05
+# move-fix3 offline preview report — 2026-11-05
 
-> 2026-11-05 电弧更新：本次只修改 `vfx_combo.py` 及任务指定的特效、攻击预览和本文；下列对齐、跳跃与旧验收记录保留。电弧检查通过不代表既有胯部连续性问题已解决。
+> 2026-11-05 arc update: this pass changes only `vfx_combo.py`, the effects and attack previews specified in the task, and this document. Alignment, jumping and historical acceptance records follow. Passing arc checks does not resolve existing hip discontinuity.
 
-## 结果与验收状态
+## Results and acceptance status
 
-已生成规定的对齐帧、新 j5、特效条图、七份 GIF 与检查图。**完整验收未通过**：固定 `c6 +26` 接未修改的 `idle_armed`，胯部 x 差约 8.97 px，超过 6 px。检查保留为失败，未改姿势或另加偏移规避。
+Generated the required aligned frames, new j5, effect strips, seven GIFs and check sheets. **Full acceptance failed**: fixed `c6 +26` into unchanged `idle_armed` yields about 8.97 px hip x difference, exceeding 6 px. This remains a failed check. No pose or extra offset was used to work around it.
 
-- 修改范围仅 `assets/characters/elias_final/source/final_move/`。新增 `build_fix3.py`、`vfx_combo.py`；`compose_move.py`、`make_move_previews.py` 添加 `--fix3` 预览入口。
-- 本轮未修改 `game/`：任务开始时的 2,833 个游戏文件及文件清单逐项 SHA-256 相同；共 3,204 个受保护输入未变，包含原攻击/移动像素、原武器与合成源、register/retime/export 脚本。仓库已有修改保持原状。
-- 未联网、未调用生图；未提交、未推送、未切分支。分支仍为 `fix/slice-review-2026-11-03`。
+- Scope is limited to `assets/characters/elias_final/source/final_move/`. Added `build_fix3.py` and `vfx_combo.py`. Added the `--fix3` preview entry point to `compose_move.py` and `make_move_previews.py`.
+- This pass did not change `game/`. All 2,833 initial game files and the file inventory match SHA-256 comparisons. All 3,204 protected inputs are unchanged, including original attack/movement pixels, original weapons and composite sources, and register/retime/export scripts. Existing repository changes were retained.
+- No network, image generation, commit, push or branch switch. The branch remained `fix/slice-review-2026-11-03`.
 
-## 攻击帧对齐
+## Attack frame alignment
 
-下表以 `pix_rows.down` 的带边框采样画布为原点。高分辨率 x 先除以密度 5.993983926191674，再加采样边框 1 px。旧偏移由现有 PNG 的 alpha bbox 减 `combo_meta.crop` 得到。21 帧均在内存复算原合成图采样范围并与现有 alpha 逐像素核对一致，未重新生成攻击像素。
+Coordinates below start at the bordered sampling canvas from `pix_rows.down`. Divide high-resolution x by density 5.993983926191674 and add the 1 px sampling border. Old offsets come from the existing PNG alpha bbox minus `combo_meta.crop`. Sampling bounds of original composites were recomputed in memory for all 21 frames and verified pixel by pixel against existing alpha, without regenerating attack pixels.
 
-任务示例写 a4 +44、b2 +1；本地已核验的实际值为 **a4 +45、b2 −2**。修正采用当前文件实测值。
+Task examples give a4 +44 and b2 +1. Verified local values are **a4 +45 and b2 −2**. The correction uses measurements from the current files.
 
-| 帧 | 修前 x | 修后 x | 图像 x 平移（不含扩画布） | y 前→后 |
+| Frame | x before | x after | Image x translation (excluding canvas extension) | y before → after |
 |---|---:|---:|---:|---|
 | a1 | +22 | +22 | 0 | -13 → -13 |
 | a2 | +28 | +22 | -6 | -13 → -13 |
@@ -40,80 +40,80 @@
 | c5 | +20 | +22 | +2 | -13 → -13 |
 | c6 | +26 | +26 | 0 | -13 → -13 |
 
-画布由 210×151 扩为 **304×151**，左右各加47px；pivot `(105,149) → (152,149)`。扩幅容纳整个原210px矩形，包括透明边缘。仅对现有 RGBA 做整数平移；逐帧校验不透明像素数、每个像素 RGBA、底部位置和边界，均无裁切、无重采样、无改色。
+Canvas expands from 210×151 to **304×151**, adding 47px on each side. Pivot `(105,149) → (152,149)`. The extension holds the whole original 210px rectangle including transparent margins. Only integer translations of existing RGBA were used. Per-frame opaque pixel counts, individual RGBA, bottom position and bounds confirmed no cropping, resampling or recoloring.
 
-所有判定事件、伤害、dx、vx、tick/chain/cancel 数据未变。`attack-clips.json` 为预览描述，按 `frame_files` 读取单帧，不是可直接覆盖 game 的导出 manifest。
+All hit events, damage, dx, vx and tick/chain/cancel data are unchanged. `attack-clips.json` describes the preview and reads individual frames via `frame_files`. It is not a replacement game export manifest.
 
-### 胯部连续性
+### Hip continuity
 
-- 全部检查的最大跳动：**70.110 → 8.968 px**；排除待机边界后的攻击内部和两处连击衔接最大 **5.039 px**。前冲 dx 单独累计，不计入局部胯部跳动。
-- 原始18帧沿用 normalize_combo 的肩胯标注及实际比例/偏移；新 b2、h1a、h2a 与 idle 缺少原始胯部标注，按 `pelvis-audit.png` 可见胯中心人工标点，约±2px。这些近阈值测量不能声称为精确自动定位。
-- 三击所有相邻帧、两处链式衔接、各击 c6 收招及 c6→idle 均列在 `position-check.json`；`position-check.png` 在每帧叠加相应胯部竖线。
-- **未通过项：c6→idle 约8.968px**。即使考虑人工点约±2px误差，也不能认证满足6px。脚对齐并不等于站立与收招姿势的胯部位置相同；本轮保留指定偏移与姿势。
+- Maximum movement across all checks: **70.110 → 8.968 px**. Inside attacks and across the two chain transitions, excluding the idle boundary, the maximum is **5.039 px**. Lunge dx accumulates separately from local hip movement.
+- The original 18 frames reuse normalize_combo shoulder/hip landmarks and actual scales/offsets. New b2, h1a, h2a and idle lacked original hip landmarks, so the visible hip center in `pelvis-audit.png` was marked manually, about ±2px. These near-threshold measurements cannot be treated as exact automated locations.
+- `position-check.json` lists all adjacent frames in the three attacks, both chain transitions, each c6 recovery and c6→idle. `position-check.png` overlays the corresponding vertical hip line on every frame.
+- **Failed: c6→idle about 8.968px**. Even allowing the manual ±2px uncertainty, compliance with 6px cannot be certified. Aligned feet do not imply identical hip positions in the standing and recovery poses. Specified offsets and poses remain.
 
-| 边界 | 修前跳动 px | 修后跳动 px |
+| Boundary | Movement before (px) | Movement after (px) |
 |---|---:|---:|
-| h1a → b2（第1击接第2击） | 27.000 | 5.000 |
-| h2a → t2（第2击接第3击） | 7.968 | 4.968 |
+| h1a → b2 (hit 1 into hit 2) | 27.000 | 5.000 |
+| h2a → t2 (hit 2 into hit 3) | 7.968 | 4.968 |
 | c6 → idle_armed | 8.968 | 8.968 |
 
 ### deflect
 
-沿用 `deflect/compose-report.json` 对同一后脚脚趾的标注 `[396,946]`，按实际采样和导出偏移计算。d1–d5 的后脚 x 为 115.066、114.066、119.066、120.066、117.066 px；相邻最大 **5px**，未超过8px，因此所有 deflect 像素、偏移和时序均不动。
+Reused the same rear-toe landmark `[396,946]` from `deflect/compose-report.json`, calculated with actual sampling and export offsets. Rear-foot x for d1–d5 is 115.066, 114.066, 119.066, 120.066, 117.066 px. Maximum adjacent change is **5px**, within 8px. Deflect pixels, offsets and timing all stay unchanged.
 
-## 攻击特效及判定偏差
+## Attack effects and hit-point deviations
 
-- `vfx_combo.py` 从真实 tool_track 的 output_grip、角度、长宽比例和 master 握点计算刀尖、轮毂、刀身中点。矩阵与源记录逐项一致；帧间只插值实际握点、旋转、比例和既有 dx，没有手写圆弧参数。master 刀尖为最右不透明列的中位点 `(213,41)`，轮毂 `(88,46)`，握点 `(43,48)`。
-- 月牙色带、外侧平滑细线、暖色飞火星已删除。主电弧沿刀尖轨迹，副电弧沿刀身中点轨迹；每条取3–5个锚点，做4层中点位移，横向幅度为局部线段长度的0.28。端点贴回轨迹，整数像素中心线实测最大偏离 **6.720px**，小于7px；`tool_points`、`segment` 的代码保持不变。
-- 新主电弧为1px白核心 `#EBFAFF`，外扩1px青 `#78ECFF`，再外扩1px深青 `#287A8C`；副电弧和分叉更细、无白核心。每条主/副电弧有1–2处分叉，取整后的端点距离8–16px。判定帧 a4、b4、b5、c4 在轮毂到刀尖间另有一条贴刀电弧。沿用已有头部标定并留2px遮挡余量，仅清除头部区域的特效，人物像素不变。
-- 新电弧只出现在 a3/a4/a5、b3/b4/b5、c3/c4。每段第1帧完整，第2帧随机保留约一半线段且无白核心，第3帧约四分之一且仅深青，之后消失；a6/h1a、b6/h2a、c5/c6 只消散。a1/a2/b2/t2/t3/t4/c2 全透明，前两击末尾的 c6 也全透明。用片段名、当前绘图帧号及出生帧的 SHA-256 固定种子重画，每帧形状跳动，重复运行字节一致。
-- 没有粒子系统、新图层、半透明、模糊或后处理；保持原 front/back 结构和每段 frame_ticks/ticks/tail_frames。特效前层仅用上述三色，alpha仅0/255；后层仅用三档尘土色。
-- 刀尖映射到现有像素轮廓的最大距离为 **1.213px**，记录于 `vfx/hit-deviations.json`。该检查证明坐标接近轮廓，不能替代逐帧视觉审阅。
-- c4 从刀尖向地面打一条电弧，连接原有 **21.786px** 高差；c4/c5 各重画4条贴地短电弧，左右各延伸约40px，中心线高度2–10px。删除横向亮线，保留原两道短裂纹；白色圆球换为两团阶梯状尘云，和起跳/落地尘云采用同一画法。
-- jump_takeoff/jump_land 保留原4团尘云的所有形状、位置和时序，第5个特效帧起全透明；只将第三色 `#FFFFFF` 换成 `#7C7466`，另两色仍为 `#EAE3D2`、`#B0A694`。逐像素比较证实除该色替换外完全相同。按本次输出范围，仅更新尘云特效条图，既有跳跃GIF不重建。
-- 本次复验：两次独立进程生成的指定产物 SHA-256 全部相同；`fix3/frames/` 的22个文件、`game/` 的2,833个文件及其他未授权文件清单/哈希保持不变。三份攻击GIF均解码核验像素和时长；逐tick绘图、dx与原 `preview-check.json` 一致。已打开 `vfx-sheet.png` 与新增 `arc-closeup.png` 检查锯齿形状、贴刀轨迹、面部留空和第三击落地连接；放大图为 a4/b4/c4 原生像素的4倍最近邻放大。
+- `vfx_combo.py` computes blade tip, hub and blade midpoint from real tool_track output_grip, angle, length/width scale and master grip. The matrix matches each source entry. Between frames only actual grip, rotation, scale and existing dx are interpolated, with no hand-authored arc parameters. The master blade tip is the median point of the rightmost opaque column `(213,41)`, hub `(88,46)` and grip `(43,48)`.
+- Removed crescent bands, fine smooth outer lines and warm flying sparks. The primary electrical arc follows the blade-tip path and the secondary the blade midpoint. Each uses 3–5 anchors and 4 levels of midpoint displacement with lateral amplitude 0.28 of local segment length. Endpoints snap to the path. Maximum measured integer-pixel centerline deviation was **6.720px**, below 7px. `tool_points` and `segment` code is unchanged.
+- The primary arc uses a 1px white core `#EBFAFF`, a 1px cyan expansion `#78ECFF` and another 1px dark cyan expansion `#287A8C`. Secondary arcs and branches are thinner with no white core. Each primary/secondary arc has 1–2 branches with rounded endpoint distances of 8–16px. Hit frames a4, b4, b5 and c4 also have an arc along the blade from hub to tip. Existing head calibration plus 2px occlusion margin clears only effects in the head area, preserving character pixels.
+- New arcs appear only on a3/a4/a5, b3/b4/b5 and c3/c4. Each segment is complete on frame 1. Frame 2 randomly retains about half the segments without a white core. Frame 3 retains about a quarter in dark cyan only, then disappears. a6/h1a, b6/h2a and c5/c6 only dissipate. a1/a2/b2/t2/t3/t4/c2 and end-of-attack c6 in hits 1 and 2 are fully transparent. Redrawing uses a SHA-256 seed from clip name, current drawing frame and birth frame. Shapes vary each frame but repeat runs are byte-identical.
+- No particles, new layers, partial transparency, blur or postprocessing. Original front/back structure and each clip's frame_ticks/ticks/tail_frames are preserved. The front uses only the three colors above with alpha 0/255. The back uses only three dust shades.
+- Maximum distance from mapped blade tip to the existing pixel contour is **1.213px**, recorded in `vfx/hit-deviations.json`. This confirms geometric proximity and does not replace frame-by-frame visual review.
+- c4 sends an arc from blade tip to ground across the existing **21.786px** gap. c4/c5 each redraw 4 short ground arcs extending about 40px to either side, with centerline height 2–10px. Removed horizontal bright lines and retained the two original short cracks. Two stepped dust clouds replace the white spheres, using the same drawing method as takeoff/landing dust.
+- jump_takeoff/jump_land retain the shapes, positions and timing of all 4 original clouds. All pixels are transparent from effect frame 5 onward. Only third color `#FFFFFF` becomes `#7C7466`, with `#EAE3D2` and `#B0A694` unchanged. Pixel comparison confirms there are no other differences. As scoped, only the dust effect strips were updated and existing jump GIFs were not rebuilt.
+- Recheck: specified outputs from two separate processes had identical SHA-256 hashes. All 22 files in `fix3/frames/`, 2,833 in `game/` and other out-of-scope inventories/hashes are unchanged. Three attack GIFs were decoded to verify pixels and durations. Per-tick drawings and dx match original `preview-check.json`. Opened `vfx-sheet.png` and new `arc-closeup.png` to inspect jagged shapes, blade tracking, clear face and third-hit ground connection. The close-ups scale native a4/b4/c4 pixels by 4× nearest neighbor.
 
-下表单位为角色 pivot 相对的1倍美术像素，+x向右、+y向下；向量为“新刀尖 − 原判定点”。判定点没有跟着视觉平移。
+The table uses 1× art pixels relative to the character pivot, +x right, +y down. Each vector is "new blade tip minus original hit point". Hit points did not move with the visual translation.
 
-| 攻击/帧 | 新刀尖 (x,y) | 原判定点 (x,y) | 偏差 (dx,dy) | 距离 px |
+| Attack/frame | New blade tip (x,y) | Original hit point (x,y) | Deviation (dx,dy) | Distance px |
 |---|---|---|---|---:|
 | attack_1/a4 | (76.048,-31.052) | (101.100,-38.000) | (-25.052,+6.948) | 25.997 |
 | attack_2/b4 | (81.178,-76.287) | (101.100,-72.500) | (-19.922,-3.787) | 20.278 |
 | attack_2/b5 | (58.058,-64.896) | (101.100,-72.500) | (-43.042,+7.604) | 43.708 |
 | attack_3/c4 | (76.670,-21.786) | (98.100,-24.500) | (-21.430,+2.714) | 21.601 |
 
-## 跳跃腿部与 j5
+## Jump legs and j5
 
-- 新 j5 取 `v4/raw/fall_fix_body_c1.png` 第1个连通姿势，原为第2个；双膝收拢，无伸直后腿。
-- 复用 compose_move.py 的连通域裁图、头部等比标定、area_sharp 采样和 tone_correct.correct 完整流程；色调、头发、围巾、深衣上限算法未改。
-- 新 j5 人物等比因子 **1.123307320250449**，头部比例误差 **+0.610%**；画布200×175、pivot `(100,158)`、脚底第157行。
-- 背武器使用原 back_tool_pixel.png 的像素，左上角 `[90,72]`，角度0、比例1、位于人物背后；可见85/149像素，重叠64、下半段重叠54，原附着断言通过。
-- 新记录在本预览的 `fix3/back_track.json`；旧 back_track.json 继续对应未改动的 pixel/，避免旧预览元数据失配。
-- 按原胯部参考公式重新计算，j5 pose_origin 上移量 **9.072857 → 20.547013px**。仍以旧j2胯部坐标作数值基准，j2本身从未播放；落地前24px沿原算法衰减至0。
+- New j5 takes connected pose 1 from `v4/raw/fall_fix_body_c1.png`, previously pose 2. Both knees are tucked with no straight trailing leg.
+- Reused compose_move.py's complete connected-component cropping, proportional head calibration, area_sharp sampling and tone_correct.correct pipeline. Tone, hair, scarf and dark clothing cap algorithms are unchanged.
+- New j5 character scale factor **1.123307320250449**, head proportion error **+0.610%**, canvas 200×175, pivot `(100,158)`, sole row 157.
+- The back-mounted weapon uses original back_tool_pixel.png pixels, top left `[90,72]`, angle 0, scale 1, behind the character. 85/149 pixels visible, 64 overlapping, 54 overlapping in the lower half. Original attachment assertions passed.
+- New record: `fix3/back_track.json` in this preview. Old back_track.json still corresponds to unchanged pixel/ to keep previous preview metadata consistent.
+- Recalculating with the original hip reference formula gives j5 pose_origin upward offset **9.072857 → 20.547013px**. Old j2 hip coordinates remain the numeric reference. j2 itself never plays. Over the final 24px before landing the original algorithm tapers the offset to 0.
 
-| 片段 | 帧与tick | 循环 |
+| Clip | Frames and ticks | Loop |
 |---|---|---|
-| jump_takeoff | j1 3、j3 2 | 否 |
-| jump_rise | j3 6 | 是 |
-| jump_apex | j4 9 | 否 |
-| jump_fall、jump_fall_long | j5 6 | 是 |
-| jump_land | j6 5 | 否 |
-| double_jump | d1 6 | 否 |
-| double_jump_rise | d3 6 | 是 |
-| double_jump_apex | j4 6 | 否 |
+| jump_takeoff | j1 3, j3 2 | No |
+| jump_rise | j3 6 | Yes |
+| jump_apex | j4 9 | No |
+| jump_fall, jump_fall_long | j5 6 | Yes |
+| jump_land | j6 5 | No |
+| double_jump | d1 6 | No |
+| double_jump_rise | d3 6 | Yes |
+| double_jump_apex | j4 6 | No |
 
-单跳预览中 rise 循环2次、fall循环3次；二段在 air tick20 打断第一段j4，接 d1×6、d3×6、j4×6、j5×6循环3次、j6×5。头尾各idle×12。保留原41tick/114px单跳解析抛物线、56tick二段总飞行与恒定重力，没有改游戏物理。所有片段定义在 jump-check.json 中；两条播放序列都没有j2/d2，15张旧移动像素文件逐文件哈希未变。
+Single jump loops rise twice and fall three times. Double jump interrupts first-stage j4 at air tick 20 and continues with d1×6, d3×6, j4×6, j5×6 looped 3 times, j6×5. Both ends have idle×12. Retained the original 41-tick/114px analytical single-jump parabola, 56-tick double-jump flight and constant gravity. Game physics is unchanged. All clip definitions are in jump-check.json. Neither sequence uses j2/d2. Individual hashes of 15 old movement pixel files are unchanged.
 
-已查看新j5、全部使用姿势与衔接检查图；收腿下落符合指定姿势，背武器保持附着。j3、j4、d1、d3 固有的膝盖开合没有重画。
+Reviewed new j5, all used poses and transition sheets. The tucked fall matches the requested pose and the back weapon stays attached. The original knee opening/closing in j3, j4, d1 and d3 was not redrawn.
 
-## 预览与检查
+## Previews and checks
 
-- 三连击按实际 chain_from 26/19 tick 接下一击，第三击完整41 tick，前后各12 tick持武待机，共110 tick。按每帧原 dx 逐tick前进，总36px；地面线固定在原尺寸y172，镜头不动。单独第一击8倍预览保留完整31 tick并标帧名。
-- 七个GIF均打开读取；图像工具仅呈现首帧，因此逐帧视觉审阅另使用攻击全帧图、胯部图、跳跃全姿势与衔接图。完整GIF均解码验证像素和累计时长，慢放保持相同像素。
-- 未发现原先几十像素级的左右错位；仍保留上述收招姿势跳动。本次攻击预览已改为青白锯齿电弧，无暖色火星，第三击刀尖到地面的间距由电弧连接。
-- **实时播放未验证**：尝试用 computer-use 打开本地预览时，自动审批拒绝启动Microsoft Edge，工具仅返回“未获准使用Microsoft Edge”，未提供具体原因。没有绕过拒绝或把静态检查称为实时验证。提供本地 `review.html` 便于主程打开全部产物。
+- The three attacks chain at actual chain_from ticks 26/19. Hit 3 plays all 41 ticks, with 12 ticks of armed idle at each end, totaling 110 ticks. Original per-frame dx advances tick by tick for a total 36px. Ground line stays at native y172 and the camera is fixed. The separate 8× first-hit preview retains all 31 ticks and labels frame names.
+- All seven GIFs were opened. The image tool only displayed the first frame, so separate visual review used full attack sheets, hip guides, all jump poses and transition sheets. All GIFs were fully decoded to verify pixels and cumulative duration. Slow motion retains the same pixels.
+- The former lateral misalignment of tens of pixels was no longer seen. The recovery pose shift above remains. Attack previews now use jagged cyan-white electrical arcs without warm sparks. The third-hit arc connects the blade tip to the ground.
+- **Real-time playback unverified:** When computer-use tried to open a local preview, automatic approval denied launching Microsoft Edge. The tool returned only "Microsoft Edge use was not approved" without a specific reason. The denial was not bypassed and static inspection was not presented as real-time verification. Local `review.html` lets the lead open all outputs.
 
-| 文件 | tick | 时长 ms |
+| File | tick | Duration ms |
 |---|---:|---:|
 | combo_fixed.gif | 110 | 1830 |
 | combo_fixed_slow4.gif | 110 | 7320 |
@@ -123,13 +123,13 @@
 | double_jump_preview.gif | 88 | 1470 |
 | double_jump_preview_slow4.gif | 88 | 5880 |
 
-补充输出：`frames/`（21攻击帧+新j5）、`vfx/`（6条特效及manifest/轨迹/检查）、`position-check.png`、`vfx-sheet.png`、`arc-closeup.png`、`back_track.json`、`jump-check.json`、`alignment.json`、`position-check.json`、`preview-check.json`、`validation.json`。
+Additional outputs: `frames/` (21 attack frames + new j5), `vfx/` (6 effects plus manifest/trajectories/checks), `position-check.png`, `vfx-sheet.png`, `arc-closeup.png`, `back_track.json`, `jump-check.json`, `alignment.json`, `position-check.json`, `preview-check.json`, `validation.json`.
 
-## 复现
+## Reproduction
 
-**仅重建本次电弧及指定攻击预览：** 在仓库根目录运行 `output/tools/sprite-gen/.venv/Scripts/python.exe -X utf8 -B assets/characters/elias_final/source/final_move/vfx_combo.py`。脚本只读取现有对齐、人物帧和时序，不需重跑以下旧流程；检查结果在 `vfx/checks.json`。
+**Rebuild only the current arcs and specified attack previews:** From the repository root run `output/tools/sprite-gen/.venv/Scripts/python.exe -X utf8 -B assets/characters/elias_final/source/final_move/vfx_combo.py`. The script reads existing alignment, character frames and timing. The old workflow below need not rerun. Checks are in `vfx/checks.json`.
 
-以下保留上一轮 fix3 全流程记录。用 `output/tools/sprite-gen/.venv/Scripts/python.exe -X utf8 -B` 依次运行：
+The previous full fix3 workflow follows for reference. Use `output/tools/sprite-gen/.venv/Scripts/python.exe -X utf8 -B` to run these in order:
 
 1. `assets/characters/elias_final/source/final_move/compose_move.py --fix3`
 2. `assets/characters/elias_final/source/final_move/make_move_previews.py --fix3`
@@ -138,6 +138,6 @@
 5. `assets/characters/elias_final/source/final_move/build_fix3.py --previews`
 6. `assets/characters/elias_final/source/final_move/build_fix3.py --check`
 
-前五步通过生成/像素/时长检查；第六步先确认受保护输入一致，然后因8.968px胯部差异明确以退出码1失败。不是全部验收通过。alignment-audit.json保存本轮测点与源数据核验，未来更换原姿势需要重新标定。
+The first five steps passed generation/pixel/duration checks. Step six verified protected inputs then failed explicitly with exit code 1 for the 8.968px hip difference. Full acceptance did not pass. alignment-audit.json stores this pass's landmarks and source verification. Replacing original poses later requires recalibration.
 
-本轮在此停止，未接入游戏。
+Work stopped here without game integration.

@@ -1,203 +1,203 @@
-# Quick Design Spec：巡犬交互补全
+# Quick Design Spec: Completing hound interactions
 
 **Type**: Addition
-**System**: 敌人战斗交互（五种机械犬 ↔ Elias）
-**GDD Reference**: `design/gdd/enemies.md` C1 规则 3、6–9、12；C2 巡犬、电弧犬、重装犬
-**审计依据**: `production/qa/hound-interaction-matrix-2026-10-28.md`（页面版 https://claude.ai/artifact/FG4q2ZYz9vmwrqx4uhXP4V）
+**System**: Enemy combat interactions (five mechanical hounds ↔ Elias)
+**GDD Reference**: `design/gdd/enemies.md` C1 rules 3, 6–9 and 12. C2 patrol hound, arc hound and bulwark.
+**Audit basis**: `production/qa/hound-interaction-matrix-2026-10-28.md` (page version https://claude.ai/artifact/FG4q2ZYz9vmwrqx4uhXP4V)
 **Date**: 2026-10-28
-**状态**: 主程 2026-10-28 批准（P1 + P2 都做，P3 按推荐；G1 新画 `shocked`）。
+**Status**: Approved by the lead on 2026-10-28 (implement P1 + P2, follow recommendation for P3, draw new `shocked` for G1).
 
-> **2026-11-04 切片更新**：切片关闭空中斩和下劈。本文 G2 空中斩规则保留给开启 `air_moves_enabled` 的回归测试，不是当前切片的操作或通关要求。
+> **2026-11-04 slice update**: Aerial slash and plunge are disabled in the slice. G2 aerial slash rules remain for regressions with `air_moves_enabled` enabled. The current slice does not require them as controls or for completion.
 
 ## Change Summary
 
-- **新增：** Elias 的电弧麻痹反应 `shocked`，替代"hurt 播完后站着待机"。
-- **空中斩：** 改用 air_slash 自己的判定，让它能打到犬。
-- **补读法：** 一批"打中了"和"打了没用"的读法，以及缺的顿帧，都按审计里的 G2–G12 补上。
-- **不动的部分：** 炮弹不动（`design/quick-specs/elias-shot-reaction-2026-10-28.md`）；数值和规则不变。只有休眠犬被打时的规则是新增的（见 G12）。
+- **Addition:** Elias's arc paralysis reaction `shocked` replaces "play hurt, then stand idle".
+- **Aerial slash:** Use air_slash's own hit definition so it can strike hounds.
+- **Readability:** Fill in the "hit" and "ineffective hit" responses and missing hitstop from audit G2–G12.
+- **Retained:** No shell changes (`design/quick-specs/elias-shot-reaction-2026-10-28.md`). Stats and rules stay the same except for the new dormant-target rule (G12).
 
 ## Motivation
 
-- 审计 56 格里有 25 格部分完成、11 格缺失。
-- 读不清是自己被什么、从哪打中，或者为什么打了没用，就违背 GDD 说的"短、准、有分量：我看懂了它，然后把它拆了"（MDA：Sensation、Challenge）。
+- Of 56 audited cells, 25 were partial and 11 missing.
+- If players cannot tell what hit them, from where, or why their attack failed, the game misses the GDD's aim: "short, precise and weighty: I understood it, then took it apart" (MDA: Sensation, Challenge).
 
 ## Design Delta
 
-- **GDD C2 电弧犬现文：**
+- **Current GDD C2 arc hound:**
 
-  > 打中掉血并麻痹，麻痹期间 Elias 不能操作。
+  > A hit damages and paralyzes Elias. He cannot act while paralyzed.
 
-  改为：后面接一句"麻痹期间他播触电动作 `shocked`，电弧在身上爬"。
-- **GDD C1 规则 3 现文：**
+  Append: "During paralysis he plays the `shocked` reaction with arcs crawling across his body."
+- **Current GDD C1 rule 3:**
 
-  > 休眠的犬要先被唤醒，醒来后站岗。
+  > Dormant hounds must be awakened first and then stand guard.
 
-  改为：后面加一句"休眠时打不动：攻击和推会被弹开，不掉血、不醒"。
-- **GDD C2 巡犬死亡现文：**
+  Append: "Dormant hounds resist hits: attacks and shoves deflect without damage or waking them."
+- **Current GDD C2 patrol hound death:**
 
-  > 半径内的 Elias 和其他敌人都受伤。
+  > Elias and other enemies within the radius take damage.
 
-  改为："Elias 被掀翻（knockdown），其他敌人受伤。"重装犬自爆同样处理。
+  Replace with "Elias is knocked down (knockdown), and other enemies take damage." Handle bulwark self-destruction the same way.
 
 ## New Rules / Values
 
-### G1 电弧麻痹 `shocked`（新动画）
+### G1 Arc paralysis `shocked` (new animation)
 
-- **触发：** 电弧犬放电命中，或电弧区命中，扣 1 血后进入 `shocked`。
-- **几种例外：**
-  - 被巡犬压住时：只扣血，加闪白和电弧特效，不播这个动作。
-  - 在空中被电：同一片段，照常下落，落地也不打断。
-- **片段：** 42 tick，3 张新画，120 px，走 sprite-gen。
+- **Trigger:** Arc hound discharge or an arc field hits. Lose 1 health and enter `shocked`.
+- **Exceptions:**
+  - While pinned by a patrol hound, deal damage with white flash and arc effects only. Skip this animation.
+  - If shocked in midair, use the same clip and continue falling normally. Landing does not interrupt it.
+- **Clip:** 42 ticks, 3 new drawings, 120 px, produced via sprite-gen.
 
-  | 段 | 画 | tick | 根运动 |
+  | Phase | Drawing | Ticks | Root motion |
   |---|---|---|---|
-  | S0 冲击 | 被电得一挺：背弓，手臂张开僵直，围巾炸起 | 0–5 | 向后约 20 px（−300 → −100 canvas px/s） |
-  | S1 / S2 颤抖 | 同一僵直姿势的两个微差（肩、手指、围巾），每 3 tick 交替 | 6–35 | 0 |
-  | 松开 | 复用 hurt 收尾那张，加一张补间回到 idle | 36–41 | 0 |
+  | S0 impact | Body arches rigidly, arms stretch apart and stiffen, scarf bristles | 0–5 | Back about 20 px (−300 → −100 canvas px/s) |
+  | S1 / S2 tremor | Two small variations of the same rigid pose (shoulders, fingers, scarf), alternating every 3 ticks | 6–35 | 0 |
+  | Release | Reuse the hurt ending drawing, then add one in-between back to idle | 36–41 | 0 |
 
-- **锁定：** `cancel_from` 为 36，正好是现在的麻痹 0.6 s。以后改麻痹时长就改片段，片段是数据源；`paralyse_seconds` 只作为没有这个片段时的后备值。
-- **朝向：** 先转身面向电源，和 hurt 一样。
-- **特效：**
-  - 颤抖期间，身上每 3 tick 重画 2–3 道短琥珀电弧（ArcBolt）。
-  - 命中时顿帧和震屏：放电 4 tick、震屏 0.3；电弧区 3 tick、震屏 0.2。
-  - 第 0 帧白剪影按 Elias 现有的导出方式处理（hurt、knockdown 都是这样）。
+- **Lock:** `cancel_from` 36, matching the current 0.6 s paralysis. To change paralysis duration, change the clip, the data source. `paralyse_seconds` serves only as a fallback when the clip is absent.
+- **Facing:** Turn to face the electrical source first, as with hurt.
+- **Effects:**
+  - During tremors redraw 2–3 short amber ArcBolt arcs on the body every 3 ticks.
+  - Hitstop and shake on impact: discharge 4 ticks, shake 0.3. Arc field 3 ticks, shake 0.2.
+  - Use Elias's current export convention for the white silhouette on frame 0, as in hurt and knockdown.
 
-### G2 空中斩
+### G2 Aerial slash
 
-- **怎么出：** 不在地上时按攻击，出一刀空中斩。
-- **判定：** 用 air_slash 清单的判定，tick 4 起持续 7 tick，打击点 (50.4, −49)，伤害 1（`air_strike_damage`）。
-- **接续：**
-  - 这一刀到 `cancel_from`（11 tick）结束后可以再按。
-  - 不接地面连击。
-  - 落地不打断这一刀。
-- **狗的反应：** 沿用地面的 hurt、弱点、击杀、盾挡；顿帧和震屏按第 1 刀算。
+- **Input:** Press attack off the ground for one aerial slash.
+- **Hit:** Use the air_slash manifest hit, active for 7 ticks from tick 4. Hit point (50.4, −49), damage 1 (`air_strike_damage`).
+- **Follow-up:**
+  - Input another slash after this one reaches `cancel_from` (tick 11).
+  - Does not chain into the ground combo.
+  - Landing does not interrupt the slash.
+- **Hound response:** Reuse ground hurt, vulnerability, kill and shield-block responses. Use hit 1 hitstop and shake.
 
-### G3 巡犬压人
+### G3 Patrol hound pin
 
-- **扑中：** 顿帧 5。现有火花 0.8、震屏 0.24 保留。
-- **每一咬：** 挂在狗的 `pin_bite` 事件上（它落在 Elias 的扣血 tick）。在狗嘴处冒火花 0.5，震屏 0.15，顿帧 2。
-- **按 K 甩开：**
-  - 被甩开的那只狗不吃这次推的判定。
-  - 甩开本身：顿帧 4，狗闪白 0.5，接触点火花 0.6。现有气流保留。
+- **Pounce contact:** Hitstop 5. Keep existing sparks 0.8 and shake 0.24.
+- **Each bite:** Hook the dog's `pin_bite` event at Elias's damage tick. Spark 0.5 at the mouth, shake 0.15 and hitstop 2.
+- **K escape:**
+  - Exclude the thrown dog from this shove's hit test.
+  - The escape itself gives hitstop 4, dog white flash 0.5 and contact spark 0.6. Retain existing airflow.
 
-### G4 重击顿帧和假命中
+### G4 Heavy-hit hitstop and false hits
 
-- **顿帧：** 盾撞命中 8 tick，快咬命中 3 tick。
-- **假命中：** 快咬或盾撞碰到 Elias 时，如果被受击无敌挡下：
-  - 只在接触点冒"挡下"小火花 0.35，不震屏、不顿帧。
-  - 被滑铲无敌躲开的照旧没有任何效果。
+- **Hitstop:** Shield bash hit 8 ticks, quick bite hit 3 ticks.
+- **False hit:** If quick bite or shield bash contacts Elias during post-hit invulnerability:
+  - Only a small "blocked" spark 0.35 at contact. No shake or hitstop.
+  - A dodge via slide invulnerability still has no effect at all.
 
-### G5 受击收尾
+### G5 Hurt ending
 
-- **规则：** hurt 的锁定（11 tick）结束后，如果没有方向输入，身体还在往击退方向滑：
-  - 画面让 hurt 播完，再回 idle，不播 run 或 run_stop。
-  - 有输入就照常起跑。
+- **Rule:** Once the hurt lock ends (11 ticks), if the body is still sliding with knockback and there is no direction input:
+  - Let hurt finish visually, then return to idle. Skip run and run_stop.
+  - With input, start running as usual.
 
-### G6 自爆
+### G6 Self-destruction
 
-- **规则：** 巡犬或重装犬自爆命中 Elias 时，改用现有的 `knockdown`（扣 1 血，48 tick，全程无敌），背离爆心。
-- **保留：** 爆炸特效、顿帧 4、震屏 0.75 都不变。
+- **Rule:** A patrol hound or bulwark explosion hitting Elias uses existing `knockdown` (1 damage, 48 ticks, invulnerable throughout) away from the center.
+- **Retain:** Explosion effect, hitstop 4 and shake 0.75.
 
-### G7 重装犬正面
+### G7 Bulwark front
 
-- **正面打：**
-  - 平静（站岗、逼近、收招）：照旧播 block。
-  - 忙时（预警、盾撞、转身、搜寻、硬直）：不打断它正在做的事，只在盾面冒白火花 0.8，盾灯以 1.4 亮 0.15 s。
-- **正面推：** 和正面打一样，Elias 播 deflect，被弹回 150。
-  - 白火花 0.6，顿帧 2，震屏 0.12。
-  - 不再有推中时的顿帧和尘土。
+- **Frontal strike:**
+  - Calm (guard, advance, recovery): play block as before.
+  - Busy (tell, bash, turn, search, stagger): continue the current action. Give the shield a white spark 0.8 and brighten its light to 1.4 for 0.15 s.
+- **Frontal shove:** As for a frontal strike, Elias plays deflect and recoils at 150.
+  - White spark 0.6, hitstop 2, shake 0.12.
+  - Omit the hitstop and dust for a successful shove.
 
-### G8 重装犬背面
+### G8 Bulwark rear
 
-- **所有背面命中：**
-  - 散热口冒火花 1.0，加一小股灰白蒸汽（受场景光、不发光，约 0.4 s，向上向后散）。
-  - 散热灯亮 0.3 s。
-- **忙时（转身、预警、盾撞）：** 不换片段。
-- **平静时：** 照旧播 vent_hurt。
-- **背推：** 硬直期间停在 vent_hurt 的最后一帧，不再先自己接 turn。
+- **All rear hits:**
+  - Emit vent sparks 1.0 and a small puff of pale gray steam (scene-lit, non-emissive, about 0.4 s, dispersing up and back).
+  - Vent light on for 0.3 s.
+- **Busy (turn, tell, bash):** Keep the current clip.
+- **Calm:** Play vent_hurt as before.
+- **Rear shove:** Hold the last vent_hurt frame throughout stagger without automatically chaining into turn first.
 
-### G9 电弧犬、炮犬硬直
+### G9 Arc and gun hound stagger
 
-- **规则：** 播 hurt，然后停在最后一帧，直到 0.3 s 硬直结束。
+- **Rule:** Play hurt, then hold its last frame until the 0.3 s stagger ends.
 
-### G10 推在弱点窗里
+### G10 Shove during a weakness window
 
-- **适用：** 巡犬扑空或触电时、炮犬装填时。
-- **规则：**
-  - 仍不位移（规则 8）。
-  - 狗闪白 0.4，接触点冒一小团灰尘 0.4。
-  - Elias 这边不顿帧、不震屏，读成"没推动"。
+- **Applies to:** Patrol hound during whiff or shock, gun hound during reload.
+- **Rules:**
+  - Still no displacement (rule 8).
+  - Dog flashes white at 0.4 and a small dust puff 0.4 appears at contact.
+  - No Elias hitstop or shake. Read as "failed to move it".
 
-### G11 推碎侦查犬
+### G11 Shattering a scout with shove
 
-- **规则：** 推碎时用击杀手感：顿帧 8，震屏 0.4，碎片 1.2。
+- **Rule:** Use kill feedback on shatter: hitstop 8, shake 0.4, fragments 1.2.
 
-### G12 休眠的狗
+### G12 Dormant hounds
 
-- **规则：** 攻击和推都会被弹开，走现有的"打在盾上"那套：
-  - Elias 播 deflect，被弹回 150。
-  - 白火花 0.6，顿帧 2，震屏 0.12。
-  - 狗闪白 0.3。
-  - 不掉血，不醒。
-- **其他伤害源：** 爆炸和电弧区也不伤它，和现在一样。
+- **Rule:** Both strikes and shoves deflect, using the existing shield-impact response:
+  - Elias plays deflect and recoils at 150.
+  - White spark 0.6, hitstop 2, shake 0.12.
+  - Dog flashes white at 0.3.
+  - No damage, no waking.
+- **Other damage sources:** Explosions and arc fields still cannot damage a dormant dog.
 
-### G13 尸体
+### G13 Corpses
 
-- **规则：** 不改，过载中的尸体照旧被穿过（GDD：尸体没有判定）。
+- **Rule:** No change. Overloading corpses remain passable (GDD: corpses have no hit detection).
 
-### 新增的可调值（全部 export，带默认值）
+### New tuning parameters (all exported with defaults)
 
-| 位置 | 值 |
+| Location | Values |
 |---|---|
-| hound | `pin_hit_stop_ticks` 5，`bite_hit_stop_ticks` 2，`bite_spark` 0.5，`bite_trauma` 0.15 |
-| variant | `bite_hit_stop_ticks` 3，`paralyse_hit_stop_ticks` 4，`paralyse_trauma` 0.3，`blocked_spark` 0.35 |
-| arc_field | `hit_stop_ticks` 3，`trauma` 0.2 |
-| bulwark | `bash_hit_stop_ticks` 8，`blocked_spark` 0.35 |
-| world | `pin_break_hit_stop_ticks` 4；推碎的手感沿用 `kill_hit_stop_ticks` |
+| hound | `pin_hit_stop_ticks` 5, `bite_hit_stop_ticks` 2, `bite_spark` 0.5, `bite_trauma` 0.15 |
+| variant | `bite_hit_stop_ticks` 3, `paralyse_hit_stop_ticks` 4, `paralyse_trauma` 0.3, `blocked_spark` 0.35 |
+| arc_field | `hit_stop_ticks` 3, `trauma` 0.2 |
+| bulwark | `bash_hit_stop_ticks` 8, `blocked_spark` 0.35 |
+| world | `pin_break_hit_stop_ticks` 4. Shatter feedback reuses `kill_hit_stop_ticks` |
 | player | `air_strike_damage` 1 |
 
 ## Affected Systems
 
 | System | Impact | Action Required |
 |---|---|---|
-| Elias（player.gd、elias_visual.gd） | shocked 反应、空中斩判定、hurt 收尾 | 改代码 |
-| Elias 精灵（elias_final） | 新增 shocked 片段 | sprite-gen 出图，retime 后导出，再用 sync_art 同步 |
-| 巡犬 hound.gd | 扑中、咬、休眠弹开 | 改代码 |
-| 变体 hound_variant.gd、arc_field.gd | 麻痹、快咬、硬直停帧 | 改代码，不碰 Slug 和 shot_hit |
-| 重装犬 bulwark.gd | 盾撞顿帧、正反面读法、背推停帧 | 改代码 |
-| SliceWorld | 甩开排除、推的分支、自爆 knockdown | 改代码 |
-| FeelFx | 身上电弧、散热口蒸汽、盾面火花 | 只新增函数 |
-| GDD enemies.md | C1 规则 3、C2 电弧犬、C2 巡犬和重装犬死亡 | 更新，单独征求同意 |
+| Elias (player.gd, elias_visual.gd) | shocked reaction, aerial slash hit and hurt ending | Change code |
+| Elias sprites (elias_final) | Add shocked clip | Generate with sprite-gen, retime, export and sync with sync_art |
+| Patrol hound hound.gd | Pounce contact, bite, dormant deflect | Change code |
+| Variants hound_variant.gd, arc_field.gd | Paralysis, quick bite, stagger frame hold | Change code, leave Slug and shot_hit alone |
+| Bulwark bulwark.gd | Bash hitstop, front/rear feedback, rear-shove frame hold | Change code |
+| SliceWorld | Escape exclusion, shove branches, explosion knockdown | Change code |
+| FeelFx | Body arcs, vent steam, shield sparks | Add functions only |
+| GDD enemies.md | C1 rule 3, C2 arc hound, C2 patrol hound and bulwark deaths | Update, request separate approval |
 
 ## Acceptance Criteria
 
-- [ ] **G1 放电：** 命中后到可以操作之前，Elias 每个 tick 播的都是 `shocked`（不是 idle）。锁定 36 tick；记录到顿帧 4、震屏 0.3。
-- [ ] **G1 电弧区：** 同上，顿帧 3、震屏 0.2。
-- [ ] **G1 压住时被电：** 被压住时被电只扣血，仍是 pinned。
-- [ ] **G2 判定高度：** 离地 40 px 的空中斩打中巡犬、侦查犬、电弧犬和炮犬。离地 60 px 打不中。
-- [ ] **G2 判定时间：** 判定窗是 air_slash 的 tick 4–10。
-- [ ] **G3 扑中：** 顿帧 5。
-- [ ] **G3 每一咬：** 都有火花、震屏 0.15、顿帧 2。
-- [ ] **G3 甩开：** 狗的 stagger 只播一次，抛物线不被截断（向上速度保持在 −200 附近）。甩开有顿帧 4。
-- [ ] **G4 顿帧：** 盾撞命中顿帧 8，快咬命中顿帧 3。
-- [ ] **G4 假命中：** 受击无敌时被咬或被撞，只有 0.35 火花，没有震屏。
-- [ ] **G5：** 普通 hurt 之后不出现 run 和 run_stop，除非有方向输入。
-- [ ] **G6：** 被自爆炸到时播 knockdown。
-- [ ] **G7 正面打：** 忙时被打，重装犬片段不变，盾面有火花。
-- [ ] **G7 正面推：** Elias 播 deflect，被弹回。
-- [ ] **G8 背面打：** 背面命中都有散热口火花和蒸汽；忙时片段不变。
-- [ ] **G8 背推：** 硬直期间一直停在 vent_hurt 最后一帧。
-- [ ] **G9：** 电弧犬和炮犬硬直期间一直停在 hurt 最后一帧。
-- [ ] **G10：** 弱点窗里推，狗闪白、不位移；Elias 这边没有顿帧。
-- [ ] **G11：** 推碎侦查犬，顿帧 8。
-- [ ] **G12：** 打或推休眠的狗，Elias 播 deflect，狗血量不变，仍在休眠。
-- [ ] **新画的 Elias 美术：** 120 px，色板不变；88 px 和 48 px 两套逐字节不变；狗的美术不改。
-- [ ] **No regression：**
-  - 炮弹的 shot_hit 不变；
-  - 弱点窗里三连击照样打满；
-  - 滑铲照样躲开飞扑、快咬和盾撞；
-  - 现有测试套件全部通过。
+- [ ] **G1 discharge:** From impact until control returns, Elias plays `shocked` on every tick, never idle. Lock 36 ticks, record hitstop 4 and shake 0.3.
+- [ ] **G1 arc field:** Same rule, hitstop 3 and shake 0.2.
+- [ ] **G1 shock while pinned:** Shock deals damage only, remaining pinned.
+- [ ] **G2 hit height:** At 40 px above ground, aerial slash hits patrol, scout, arc and gun hounds. At 60 px it misses.
+- [ ] **G2 hit timing:** Active at air_slash ticks 4–10.
+- [ ] **G3 pounce contact:** Hitstop 5.
+- [ ] **G3 each bite:** Each has sparks, shake 0.15 and hitstop 2.
+- [ ] **G3 escape:** The dog's stagger plays once and its parabola stays intact (upward speed stays near −200). Escape has hitstop 4.
+- [ ] **G4 hitstop:** Shield bash hit 8, quick bite hit 3.
+- [ ] **G4 false hit:** During post-hit invulnerability a bite or bash has only a 0.35 spark with no shake.
+- [ ] **G5:** No run or run_stop after ordinary hurt without directional input.
+- [ ] **G6:** Explosion hits play knockdown.
+- [ ] **G7 frontal strike:** Hitting a busy bulwark leaves its clip unchanged and sparks its shield.
+- [ ] **G7 frontal shove:** Elias plays deflect and recoils.
+- [ ] **G8 rear strike:** Every rear hit sparks and steams at the vent. A busy bulwark retains its clip.
+- [ ] **G8 rear shove:** Holds the final vent_hurt frame throughout stagger.
+- [ ] **G9:** Arc and gun hounds hold the last hurt frame throughout stagger.
+- [ ] **G10:** Shoving during a weakness window flashes the dog white without displacement or Elias hitstop.
+- [ ] **G11:** Shattering a scout with shove gives hitstop 8.
+- [ ] **G12:** Striking or shoving a dormant hound plays Elias's deflect, preserves hound health and leaves it dormant.
+- [ ] **New Elias art:** 120 px, same palette. 88 px and 48 px sets remain byte-identical. No hound art changes.
+- [ ] **No regression:**
+  - Shell shot_hit unchanged.
+  - All three combo hits can still land during a weakness window.
+  - Sliding still dodges pounce, quick bite and shield bash.
+  - All existing test suites pass.
 
 ## GDD Update Required?
 
-需要。`design/gdd/enemies.md` 的 C1 规则 3、C2 电弧犬"攻击"、C2 巡犬"死亡"（含重装犬自爆），按上面 Design Delta 的文字更新。
+Required. Update `design/gdd/enemies.md` C1 rule 3, C2 arc hound "Attack" and C2 patrol hound "Death" (including bulwark self-destruction) with the Design Delta wording above.

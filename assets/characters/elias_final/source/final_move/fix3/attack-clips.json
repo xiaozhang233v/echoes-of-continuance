@@ -100,7 +100,7 @@
       "ticks": 31,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 1 击：右上到左下斜砍",
+      "note": "Strike 1: diagonal slash from upper right to lower left",
       "hold_last": false,
       "events": [
         {
@@ -243,7 +243,7 @@
       "ticks": 24,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 2 击：胸前横砍",
+      "note": "Strike 2: horizontal slash across the chest",
       "hold_last": false,
       "events": [
         {
@@ -395,7 +395,7 @@
       "ticks": 41,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 3 击：高举后竖劈",
+      "note": "Strike 3: raise overhead and chop vertically",
       "hold_last": false,
       "events": [
         {

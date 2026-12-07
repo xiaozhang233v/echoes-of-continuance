@@ -290,10 +290,10 @@ def run_cycle(key='run16', n=2, v=RUN_V, t=3, dust=True):
 
 def ACTIONS():
     A = {}
-    A['idle'] = dict(name='待机（收刀）', steps=idle(2), loop=True)
-    A['armed_idle'] = dict(name='持武待机', steps=idle(2, armed=True), loop=True)
-    for rk, nm in (('run16', '奔跑'),):
-        A['run'] = dict(name=f'{nm}：起跑 → 循环 → 刹停', follow=True, steps=(
+    A['idle'] = dict(name='Idle (weapon stowed)', steps=idle(2), loop=True)
+    A['armed_idle'] = dict(name='Armed idle', steps=idle(2, armed=True), loop=True)
+    for rk, nm in (('run16', 'Run'),):
+        A['run'] = dict(name=f'{nm}: start → loop → stop', follow=True, steps=(
             idle(1, 4)[:4]
             + [S('run_start_0', 4, (0, 180), label='prep'), S('run_start_1', 4, (180, 380), label='prep'),
                S('run_start_2', 4, (380, RUN_V), label='prep')]
@@ -301,35 +301,35 @@ def ACTIONS():
             + [S('run_stop_0', 4, (RUN_V, 300), fx=[dust_at('front', 14, 1.2)], label='rec'), S('run_stop_1', 4, (300, 90), label='rec'),
                S('run_stop_2', 5, (90, 0), label='rec'), S('run_stop_3', 6, label='rec')]
             + idle(1, 6)[:6]))
-        A['run_loop'] = dict(name=f'{nm}循环（原地，16 张）', steps=run_cycle(rk, 1, v=0, dust=False), loop=True)
-    A['turn'] = dict(name='转身', follow=True, steps=(
+        A['run_loop'] = dict(name=f'{nm} loop (in place, 16 drawings)', steps=run_cycle(rk, 1, v=0, dust=False), loop=True)
+    A['turn'] = dict(name='Turn', follow=True, steps=(
         run_cycle('run16', 1) + [S('turn_0', 5, (RUN_V, 120), fx=[dust_at('front', 14, 1.0)], label='prep'),
                                S('turn_1', 5, (120, -200), label='prep')]
         + [dict(s, flip=True, vx=(-RUN_V, -RUN_V)) for s in run_cycle('run16', 1, dust=False)]))
-    A['crouch'] = dict(name='下蹲', guides=[(0.67, '')], steps=(
+    A['crouch'] = dict(name='Crouch', guides=[(0.67, '')], steps=(
         idle(1, 4)[:4] + [S('crouch_0', 3, label='prep'), S('crouch_1', 40, label='hold'), S('crouch_0', 3, label='rec')] + idle(1, 4)[:4]))
-    A['slide'] = dict(name='滑铲（闪避）', follow=True, guides=[(0.6, '')], steps=(
+    A['slide'] = dict(name='Slide (dodge)', follow=True, guides=[(0.6, '')], steps=(
         run_cycle('run16', 1)
         + [S('slide_0', 5, (RUN_V, 820), label='prep'), S('slide_1', 10, (820, 760), fx=[trail()], label='act'),
            S('slide_2', 8, (760, 480), fx=[trail()], label='act'), S('slide_2', 8, (480, 160), fx=[trail()], label='rec'),
            S('slide_3', 7, (160, 40), label='rec'), S('slide_4', 8, (40, 0), label='rec')] + idle(1, 4)[:5]))
     jump_up = [S('jump_0', 3, y=4, fx=[dust_at('feet', 12, 0.8)], label='prep')] + rise_steps('jump_1', 18, 4, G_RISE, label='move')
-    A['jump'] = dict(name='跳跃', guides=[(0.9, '')], steps=(
+    A['jump'] = dict(name='Jump', guides=[(0.9, '')], steps=(
         idle(1, 4)[:3] + jump_up + [S('jump_2', 8, y=G_RISE - 2, label='hold')]
         + fall_steps('jump_3', G_RISE - 2, label='move') + [S('jump_4', 6, fx=[dust_at('feet', 12, 0.8)], label='rec')] + idle(1, 4)[:4]))
     dj_top = G_RISE + 53
-    A['double_jump'] = dict(name='二段跳', guides=[(0.9, ''), (1.5, '')], steps=(
+    A['double_jump'] = dict(name='Double jump', guides=[(0.9, ''), (1.5, '')], steps=(
         idle(1, 4)[:3] + jump_up
         + [S('double_jump_0', 5, y=G_RISE + 14, fx=[cone()], label='act')]
         + rise_steps('double_jump_1', 8, G_RISE + 14, dj_top, label='move')
         + [S('double_jump_2', 6, y=dj_top - 2, label='hold')]
         + fall_steps('double_jump_3', dj_top - 2, label='move') + [S('jump_4', 6, fx=[dust_at('feet', 12, 0.8)], label='rec')] + idle(1, 4)[:4]))
-    A['heavy_land'] = dict(name='重落地', steps=(
+    A['heavy_land'] = dict(name='Heavy landing', steps=(
         fall_steps('jump_3', 180, label='move')
         + [S('heavy_land_0', 2, fx=[impact(column=False, ring_w=52, debris=False), dust_at('feet', 20, 1.8, 3)], shake=1, label='act'),
            S('heavy_land_0', 2, shake=-1, label='act'), S('heavy_land_0', 12, label='hold'),
            S('heavy_land_1', 8, label='rec'), S('heavy_land_2', 8, label='rec')] + idle(1, 4)[:5]))
-    A['combo'] = dict(name='三连击：拔刀斩 → 横斩 → 突刺 → 持武 → 收刀', steps=(
+    A['combo'] = dict(name='Three-hit combo: draw slash → horizontal slash → thrust → armed idle → stow', steps=(
         idle(1, 4)[:4]
         + [S('draw_slash_0', 5, label='prep'), S('draw_slash_1', 4, label='prep'), S('draw_slash_2', 3, (0, 120), label='prep'),
            S('draw_slash_3', 5, (120, 40), fx=[swing('left', 'right', 'ccw', 12), dust_at('back', 12, 0.8)], label='act'),
@@ -349,7 +349,7 @@ def ACTIONS():
         # vx is applied by retime_final, so movement lands only on drawing changes.
         old_combo = A['combo']['steps']
         stow_at = next(i for i, st in enumerate(old_combo) if st['key'] == 'stow_0')
-        A['combo'] = dict(name='三连击：斜砍 → 横砍 → 竖劈 → 持武 → 收刀', steps=(
+        A['combo'] = dict(name='Three-hit combo: diagonal slash → horizontal slash → overhead chop → armed idle → stow', steps=(
             idle(1, 4)[:4]
             + [S('combo_a1', 4, label='prep'), S('combo_a2', 2, label='prep'), S('combo_a3', 3, label='prep'),
                S('combo_a4', 4, fx=[swing(thick=8, arc=(40, 40, 45, -135, 1))], label='act'),
@@ -362,42 +362,42 @@ def ACTIONS():
                S('combo_c4', 6, fx=[swing(thick=10, arc=(35, 35, 90, -90, 1.8)), dust_at('blade', 18, 1.3, 3)], shake=1, label='act'),
                S('combo_c5', 8, label='rec'), S('combo_c6', 9, label='rec')]
             + [S(f'armed_b{i:02d}', 10, label='hold') for i in range(6)] + old_combo[stow_at:]))
-    A['air_slash'] = dict(name='空中斩', guides=[(0.9, '')], steps=(
+    A['air_slash'] = dict(name='Air slash', guides=[(0.9, '')], steps=(
         idle(1, 4)[:3] + jump_up
         + [S('air_slash_0', 4, y=G_RISE, label='prep'),
            S('air_slash_1', 7, y=G_RISE, fx=[swing('left', 'right', 'ccw', 9, flat=4)], label='act'),
            S('air_slash_2', 6, y=G_RISE - 2, label='rec'), S('air_slash_3', 5, y=G_RISE - 5, label='rec')]
         + fall_steps('jump_3', G_RISE - 5, label='move') + [S('jump_4', 6, fx=[dust_at('feet', 12, 0.8)], label='rec')] + idle(1, 4)[:4]))
-    A['plunge'] = dict(name='下砸', guides=[(0.9, '')], steps=(
+    A['plunge'] = dict(name='Plunge', guides=[(0.9, '')], steps=(
         idle(1, 4)[:3] + jump_up
         + [S('plunge_0', 8, y=G_RISE + 6, label='prep')]
         + [S('plunge_1', 2, y=max(0, G_RISE + 6 - 25 * (i + 1)), fx=[fall_streak()], label='act') for i in range(4) if G_RISE + 6 - 25 * (i + 1) > 0]
         + [S('plunge_2', 2, fx=[impact(), dust_at('feet', 18, 1.8, 3)], shake=1, label='act'), S('plunge_2', 2, shake=-1, label='act'),
            S('plunge_2', 10, label='hold'), S('plunge_3', 12, label='rec')] + idle(1, 4)[:6]))
-    A['push'] = dict(name='推（护腕）', steps=(
+    A['push'] = dict(name='Push (bracer)', steps=(
         idle(1, 4)[:4] + [S('push_0', 5, label='prep'), S('push_1', 4, (0, 220), fx=[shove()], label='act'),
                           S('push_2', 8, (220, 0), label='rec'), S('push_3', 8, label='rec')] + idle(1, 4)[:6]))
-    A['pulse'] = dict(name='脉冲（护腕）', steps=(
+    A['pulse'] = dict(name='Pulse (bracer)', steps=(
         idle(1, 4)[:4] + [S('pulse_0', 4, label='prep'), S('pulse_1', 6, fx=[charge(6)], label='prep'),
                           S('pulse_2', 3, fx=[muzzle_and_bolt()], label='act'), S('pulse_3', 8, label='rec'),
                           S('pulse_4', 8, label='rec')] + idle(1, 4)[:6]))
-    A['hurt'] = dict(name='受击', steps=(
+    A['hurt'] = dict(name='Hurt', steps=(
         idle(1, 4)[:4] + [S('hurt_0', 2, flash=True, label='act'), S('hurt_0', 2, (0, -320), label='act'),
                           S('hurt_1', 8, (-320, 0), label='rec'), S('hurt_2', 6, label='rec')] + idle(1, 4)[:6]))
-    A['death'] = dict(name='死亡', steps=(
+    A['death'] = dict(name='Death', steps=(
         idle(1, 4)[:3] + [S('hurt_0', 2, flash=True, label='act'), S('death_0', 9, (0, -160), label='act'),
                           S('death_1', 13, (-160, 0), label='rec'), S('death_2', 15, (0, 40), label='rec'), S('death_3', 12, (40, 60), label='rec'),
                           S('death_4', 16, (60, 0), fx=[dust_at('feet', 22, 1.4, 3)], label='rec'), S('death_5', 70, label='hold')]))
-    A['interact'] = dict(name='互动（终端）', steps=(
+    A['interact'] = dict(name='Interact (terminal)', steps=(
         idle(1, 4)[:4] + [S('interact_0', 6, label='prep'), S('interact_1', 20, label='hold'), S('interact_2', 20, label='hold'),
                           S('interact_1', 20, label='hold'), S('interact_0', 6, label='rec')] + idle(1, 4)[:4]))
     # 2026-10-27 reactions to enemies (design/gdd/enemies.md rule 9, C2 Bulwark): pinned by a hound and the push-off
     # (pinned_* = the final_pin/ row); a strike bouncing off the Bulwark's shield and its bash knocking him down reuse v6 drawings.
-    A['pin'] = dict(name='被压住 → 推开', steps=(
+    A['pin'] = dict(name='Pinned → push free', steps=(
         idle(1, 4)[:3] + [S('pinned_0', 12, label='hold'), S('pinned_1', 12, label='hold')] * 2
         + [S('pinned_2', 6, fx=[shove()], label='act'), S('heavy_land_1', 7, label='rec'), S('heavy_land_2', 7, label='rec')]
         + idle(1, 4)[:4]))
-    A['deflect'] = dict(name='砍在盾上弹开', steps=(
+    A['deflect'] = dict(name='Recoil off shield', steps=(
         [S(f'armed_b{i:02d}', 4, label='hold') for i in range(3)]
         + [S('hurt_1', 6, (-180, -60), label='rec'), S('hurt_2', 10, (-60, 0), label='rec')]
         + [S(f'armed_b{i:02d}', 6, label='hold') for i in range(3, 6)]))
@@ -405,7 +405,7 @@ def ACTIONS():
         A['deflect']['steps'][3:5] = [
             S('deflect_' + key, ticks, label='rec')
             for key, ticks in zip(('d1', 'd2', 'd3', 'd4', 'd5'), (3, 5, 5, 6, 7))]
-    A['knockdown'] = dict(name='被盾撞飞', steps=(
+    A['knockdown'] = dict(name='Shield knockdown', steps=(
         idle(1, 4)[:3] + [S('hurt_0', 2, (0, -240), flash=True, label='act'), S('death_0', 8, (-300, -60), label='act'),
                           S('death_1', 8, (-60, 0), label='rec'), S('death_2', 14, label='rec'), S('heavy_land_1', 8, label='rec'),
                           S('heavy_land_2', 8, label='rec')] + idle(1, 4)[:4]))
@@ -413,11 +413,11 @@ def ACTIONS():
     # Ground: 300 -> 200 -> 0 canvas px/s over ticks 0-14 (vx here in the 88 unit: canvas px/s at 120 = sc(vx) / 2).
     rows = HERE / 'final_shot' / 'rows' / 'frames'
     if SC != 1 and (rows / 'shot_hit').exists():
-        A['shot'] = dict(name='中弹（地面）', steps=(
+        A['shot'] = dict(name='Shot (ground)', steps=(
             idle(1, 4)[:3] + [S('shot_hit_0', 2, (-440, -400), flash=True, label='act'), S('shot_hit_0', 4, (-400, -293), label='act'),
                               S('shot_hit_1', 8, (-293, 0), label='rec'), S('shot_hit_2', 8, label='rec')] + idle(1, 4)[:4]))
     if SC != 1 and (rows / 'shot_hit_air').exists():   # in the game the air knockback is physics; vx/y here are the preview
-        A['shot_air'] = dict(name='中弹（空中）', guides=[(0.9, '')], steps=(
+        A['shot_air'] = dict(name='Shot (air)', guides=[(0.9, '')], steps=(
             idle(1, 4)[:3] + jump_up
             + [S('shot_hit_air_0', 2, (-381, -360), y=G_RISE, flash=True, label='act'), S('shot_hit_air_0', 4, (-360, -300), y=G_RISE + 3, label='act'),
                S('shot_hit_air_1', 8, (-300, -200), y=G_RISE + 4, label='rec'), S('shot_hit_air_2', 6, (-200, -150), y=G_RISE + 2, label='rec')]
@@ -427,7 +427,7 @@ def ACTIONS():
     # for 30 ticks, then the hurt's last drawing for 6. 42 ticks; cancel_from 36 (the 0.6 s paralysis) in retime_final.py.
     shock = HERE / 'final_shock' / 'rows' / 'frames' / 'shocked'
     if SC != 1 and shock.exists():
-        A['shock'] = dict(name='触电麻痹', steps=(
+        A['shock'] = dict(name='Electric stun', steps=(
             idle(1, 4)[:3] + [S('shocked_0', 2, (-440, -342), flash=True, label='act'), S('shocked_0', 4, (-342, -147), label='act')]
             + [S(f'shocked_{1 + i % 2}', 3, label='hold') for i in range(10)] + [S('hurt_2', 6, label='rec')] + idle(1, 4)[:4]))
     if SC != 1:                                        # another body height: speeds and heights in art px scale with it

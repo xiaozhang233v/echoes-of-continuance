@@ -31,8 +31,8 @@ def main(room, out, looks='abc'):
     frames = []
     for k in looks:
         concept = Image.open(OUT / f'mem_{room}_{k}_canvas.png').convert('RGB').crop(CROP)
-        frames.append(label(present.copy(), f'{ROOM_NAMES[room]} · 现实层', font))
-        frames.append(label(concept, f'{ROOM_NAMES[room]} · 记忆层 {LOOKS[k]}', font))
+        frames.append(label(present.copy(), f'{ROOM_NAMES[room]} · Present', font))
+        frames.append(label(concept, f'{ROOM_NAMES[room]} · Memory {LOOKS[k]}', font))
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=HOLD_MS, loop=0, optimize=True)
     print(out, len(frames), 'frames')
 

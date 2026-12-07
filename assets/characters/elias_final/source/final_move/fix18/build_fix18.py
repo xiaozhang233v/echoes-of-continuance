@@ -372,12 +372,12 @@ def preview_all(manifest,clips,mids,run_data):
 def plot_head(data):
     canvas=Image.new('RGB',(1500,820),preview.BG);draw=ImageDraw.Draw(canvas)
     font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',21)
-    draw.text((35,15),'跑步头部轨迹 · 48 帧/48 tick · 原测量口径 · 美术像素',fill='white',font=font)
+    draw.text((35,15),'Run head path · 48 frames/48 ticks · original measurement method · art pixels',fill='white',font=font)
     colors={'before':'#eea36b','after':'#71e1c6','target':'#db8ed6'}
     for panel,key,limits in [(0,'y',(23,31)),(1,'x',(117,123))]:
         top=100+panel*350;bottom=top+260
         xy=lambda i,v:(100+i/47*1340,bottom-(v-limits[0])/(limits[1]-limits[0])*260)
-        draw.text((20,top-35),'头顶 y（向下为正）' if key=='y' else '头部 x 质心',fill='white',font=font)
+        draw.text((20,top-35),'Crown y (positive downward)' if key=='y' else 'Head x centroid',fill='white',font=font)
         for v in range(limits[0],limits[1]+1):
             y=xy(0,v)[1];draw.line((100,y,1440,y),fill='#404650');draw.text((45,y-12),str(v),fill='white',font=font)
         for label in ('before','after','target'):
@@ -387,9 +387,9 @@ def plot_head(data):
             x=xy(i,limits[0])[0];draw.text((x-8,bottom+8),str(i),fill='white',font=font)
         for i in (0,24):
             x=xy(i,limits[0])[0];draw.line((x,top,x,bottom),fill='#b5a871',width=2)
-    for i,(label,text) in enumerate([('before','NOW'),('after','NEW'),('target','目标')]):
+    for i,(label,text) in enumerate([('before','NOW'),('after','NEW'),('target','Target')]):
         draw.text((1000+i*150,50),text,fill=colors[label],font=font)
-    draw.text((80,780),'x：最上方16行不透明像素质心；y：首个不透明像素行。竖线：footstep 0/24。',fill='white',font=font)
+    draw.text((80,780),'x: centroid of opaque pixels in top 16 rows. y: first opaque row. Vertical lines: footstep 0/24.',fill='white',font=font)
     canvas.save(OUT/'run-head-path.png')
 
 
@@ -464,37 +464,37 @@ def check_outputs():
 
 def report(result):
     run=read(OUT/'run-head.json');origin=read(OUT/'pose-origin.json')['frames']['ja1'];timing=read(OUT/'timing.json')
-    lines=['# fix18 下落与跑步预览 — 2026-11-15','','本轮仅离线预览，不修改 game，不确认游戏手感。',
-           '', '## 下落', '',
-           '取消 F1/F2，jump_fall / jump_fall_long 和二段跳 R1–R8、D5 之后均使用 fix17 的 ja1。ja1 PNG 字节不变。jump_fall 保留14 tick，jump_fall_long保留6 tick，均 hold_last、不循环。',
-           f"- pose_origin 原始 lift={origin['raw_lift_px']:.9f}，末姿势 cap=12 px，landing_cap_applied=true。",
-           '- L3 的注册胯点为90.4032323794；直接使用cap后ja1胯点为104.1547583223，变化13.7515 px，超过1.5，触发六tick烘焙斜坡。',
-           f"- 按 fix15 七间隔方法，前六 tick lift 为 {', '.join(f'{v:.6f}' for v in origin['ramp_lift_px'][:-1])}，随后保持12。斜坡每tick胯点变化 {origin['max_continuous_hip_step_px']:.6f} px；它减小突变，但并未降到1.5 px以内。取整后的烘焙像素步长为2 px。",'',
-           '| 落地脚底下跳（美术 px） | fix17 | fix18 |','|---|---:|---:|']
-    for name,label in [('single_jump','单跳'),('double_jump','二段跳')]:
+    lines=['# fix18 fall and run preview — 2026-11-15','','Offline preview only. No game changes or confirmation of game feel.',
+           '', '## Falling', '',
+           'Remove F1/F2. jump_fall / jump_fall_long and the double jump after R1–R8 and D5 all use fix17 ja1 with unchanged PNG bytes. jump_fall retains 14 ticks, jump_fall_long 6. Both use hold_last without looping.',
+           f"- pose_origin raw lift={origin['raw_lift_px']:.9f}, final pose cap=12 px, landing_cap_applied=true.",
+           '- L3 registered hip is 90.4032323794. Applying the cap directly puts the ja1 hip at 104.1547583223, a 13.7515 px change exceeding 1.5 and triggering a six-tick baked ramp.',
+           f"- Under the fix15 seven-interval method, the first six ticks use lifts {', '.join(f'{v:.6f}' for v in origin['ramp_lift_px'][:-1])}, then hold 12. The hip changes {origin['max_continuous_hip_step_px']:.6f} px per ramp tick, reducing the jump but still exceeding 1.5 px. Rounded baked pixel steps are 2 px.",'',
+           '| Landing sole drop (art px) | fix17 | fix18 |','|---|---:|---:|']
+    for name,label in [('single_jump','Single jump'),('double_jump','Double jump')]:
         d=timing['landing'][name];lines.append(f"| {label} | {d['fix17']['downward_step_px']} | {d['fix18']['downward_step_px']} |")
-    lines+=['','下跳口径：最后空中帧到第一个落地帧的最低不透明像素，包含物理高度、pivot和lift取整。ja1/F2原脚底均y157，末lift均12，因此下跳没有进一步减小。',
-            '单跳直接继承fix17时间线和物理；fix17没有二段跳时间线，因此二段跳复用fix16的60Hz Euler与当前物理参数，首次顶点后下一tick输入二跳，R1–R8共18tick，再D5至vy>=100。FIX17比较列使用fix17的下落序列，两列同轨迹。未使用旧fix15物理冒充当前游戏。',
-            '', '## 跑步', '',
-            '源图为 final_run/derived/run48/frame-0.png 至 frame-47.png（1000×800）。原采样为 pix_rows.down / pixel，色板 final_air/pal_v6.png；通过 detail_compare._area 复用。此run管线没有tone_correct步骤，未额外改色。48帧原源图重采样均与当前游戏RGBA逐像素一致。',
-            f"- 源像素密度 {DENSITY:.12f}；使用原帧采样→游戏画布偏移，未重算anchor/lift。",
-            '- 头顶y为alpha首行；x为首行起16行全部不透明像素质心，精确复现任务给出的原始范围。',
-            '- 平滑幅度口径：原y拟合常数项和1/2次周期Fourier项；取平滑曲线半峰峰幅度的一半，再上限1.5。',
-            f"- 目标 y(t)={run['target']['mean_y']:.6f}+{run['target']['amplitude']:.6f} cos(4πt/48)，x={run['target']['mean_x']:.6f}；footstep 0/24正好对应下沉极值。",
-            '- y调用 final_combo/head_path.py 的warp_body；x复用compose_combo.affine，对同一腿段作水平剪切，上身整数平移。源髋线510、固定线565，下垂手臂使用原upper_body_polygons机制保护；565及以下源RGBA完全相同。没有在成品上挪像素，没有新增采样或变形算法。',
-            f"- 验收：y最大目标误差 {result['run']['y_target_max']:.6f} ≤0.5 px；x范围 {result['run']['x_range']:.6f} ≤1 px；相邻y {result['run']['adjacent_y_max']:.6f}、x {result['run']['adjacent_x_max']:.6f} ≤1 px（含循环边界）。",
-            '- 原脚底和下部固定区域在源分辨率、最终228×135画布均逐像素相同。',
-            '', '## 文件与验证', '',
-            '- jump_compare / dj_compare / run_compare：NOW当前游戏条图与NEW；各有常速及_slow4。run原地跑96tick（两循环），固定横线位于平均头顶。NOW单跳直接使用fix17保存的当前游戏时间线；二跳两列应用同一当前物理输入场景。',
-            '- GIF每2tick取一帧，30/40ms交替，末帧额外500ms；slow4全部时长乘4。按任务指定节奏制作，未把35ms平均时长称为精确60Hz回放。GIF逐帧重解码验证RGB哈希和时长。',
-            '- frames/包含fix17全部10帧原PNG、48帧NEW跑步及ja1烘焙变体；source/保存48帧修正源图；review/包含全部tick。run-head-path.png、run-head.json保留曲线与逐帧量测。',
-            f"- game/ {result['game_files']} 文件、game+source既有 {result['protected_files']} 文件清单及SHA256不变。fix17全部10帧字节不变，除下落外的所有clip时序不变，run仍48帧每帧1tick、事件0/24。分支及HEAD不变。",
-            '- 本轮未修改fix17已有亮度结果；fix17六帧亮度±4验收失败仍是原有状态，不列为本轮已修复。',
-            '', '复验命令（仓库根目录）：', '', '```powershell',
+    lines+=['','Measure the lowest opaque pixel from the last airborne frame to the first grounded frame, including physical height, pivot and lift rounding. Original ja1/F2 soles both sit at y157 with final lift 12, so the drop does not decrease further.',
+            'Single jump uses the fix17 timeline and physics. Since fix17 has no double-jump timeline, use fix16 60Hz Euler with current physics, entering double jump on the tick after the first apex. R1–R8 take 18 ticks, then D5 until vy>=100. The FIX17 column uses the fix17 fall sequence on the same trajectory as NEW, without substituting old fix15 physics for the current game.',
+            '', '## Run', '',
+            'Sources: final_run/derived/run48/frame-0.png through frame-47.png (1000×800). Use original pix_rows.down / pixel sampling and final_air/pal_v6.png via detail_compare._area. This run pipeline has no tone_correct step and received no additional color changes. Resampling all 48 original frames matches current game RGBA pixel for pixel.',
+            f"- Source pixel density {DENSITY:.12f}. Use original sampled-frame to game-canvas offsets without recalculating anchor/lift.",
+            '- Crown y is the first alpha row. x is the centroid of all opaque pixels in the first 16 rows starting there, exactly reproducing the specified original range.',
+            '- Smoothing amplitude: fit original y with a constant and first/second periodic Fourier components. Take half of the smoothed half peak-to-peak amplitude, capped at 1.5.',
+            f"- Target y(t)={run['target']['mean_y']:.6f}+{run['target']['amplitude']:.6f} cos(4πt/48), x={run['target']['mean_x']:.6f}. Footsteps 0/24 coincide with maximum downward displacement.",
+            '- For y use warp_body in final_combo/head_path.py. For x reuse compose_combo.affine to shear the same leg segment horizontally while shifting the upper body by integer pixels. Source hip line 510, fixed line 565. Protect hanging arms through the existing upper_body_polygons mechanism. Source RGBA is identical at and below 565. No shifting finished pixels or new sampling/deformation algorithm.',
+            f"- Acceptance: maximum y target error {result['run']['y_target_max']:.6f} ≤0.5 px; x range {result['run']['x_range']:.6f} ≤1 px; adjacent y {result['run']['adjacent_y_max']:.6f} and x {result['run']['adjacent_x_max']:.6f} ≤1 px including the loop seam.",
+            '- Original soles and fixed lower regions match pixel for pixel at source resolution and on the final 228×135 canvas.',
+            '', '## Files and validation', '',
+            '- jump_compare / dj_compare / run_compare pair NOW current game strips and NEW at normal speed and _slow4. Run stays in place for 96 ticks (two loops), with a fixed line at mean crown height. NOW single jump uses the saved fix17 current-game timeline; double-jump columns share one current-physics input scenario.',
+            '- Sample GIFs every 2 ticks with alternating 30/40ms durations and an extra 500ms on the final frame. slow4 multiplies all durations by 4. The specified 35ms average is not exact 60Hz playback. Decode every GIF frame to validate RGB hashes and timing.',
+            '- frames/ contains all 10 original fix17 PNGs, 48 NEW run frames and baked ja1 variants. source/ holds 48 corrected originals and review/ covers all ticks. run-head-path.png and run-head.json retain curves and per-frame measurements.',
+            f"- Inventories and SHA256 match for {result['game_files']} game/ files and {result['protected_files']} existing game+source files. All 10 fix17 frames retain their bytes. Outside falling, clip timing is unchanged. Run remains 48 frames at 1 tick each with events 0/24. Branch and HEAD are unchanged.",
+            '- This pass leaves fix17 brightness as recorded. The six frames outside ±4 remain unresolved.',
+            '', 'Recheck from repository root:', '', '```powershell',
             '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix18/build_fix18.py --check',
-            '```', '', '## 逐帧目检', '',
-            (OUT/'visual-review.md').read_text(encoding='utf-8') if (OUT/'visual-review.md').exists() else '待完成。', '',
-            '仅完成离线数值、像素、预览和目检；未进行互动试玩，未确认手感。','']
+            '```', '', '## Frame inspection', '',
+            (OUT/'visual-review.md').read_text(encoding='utf-8') if (OUT/'visual-review.md').exists() else 'Pending.', '',
+            'Offline numerical, pixel, preview and visual checks only. No interactive playtest or confirmation of feel.','']
     (OUT/'report.md').write_text('\n'.join(lines),encoding='utf-8')
 
 

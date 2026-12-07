@@ -1,66 +1,66 @@
-# fix17 补帧预览修正 — 2026-11-15
+# fix17 in-between preview corrections — 2026-11-15
 
-仅输出离线预览；未修改 game/ 或 fix16/，未联网、出图、使用浏览器或 computer-use，未提交、推送或切换分支。
+Offline preview only. No changes to game/ or fix16/, network, image generation, browser, computer-use, commits, pushes or branch switches.
 
-## 结果
+## Result
 
-总体验收：**未全部通过。** 武器连接已通过；六帧亮度仍超出 ±4，详见下表。
+Overall acceptance:**Some checks failed.** Weapon connections passed. Six frames still exceed the ±4 brightness tolerance, as shown below.
 
-以 fix16/build_fix16.py 为基础导入其预览、时序和量测函数；直接复用保存的调色输入、材质掩膜及姿势数据。只有 jr1/jr2/ja1/rsA/rsB/stA 的参照与 stA/stB 的武器位置改变。
+Import preview, timing and measurement functions from fix16/build_fix16.py and reuse saved color inputs, material masks and pose data. Change only the references for jr1/jr2/ja1/rsA/rsB/stA and the weapon positions for stA/stB.
 
-## 亮度
+## Brightness
 
-每帧参照为指定两邻帧同材质像素的合并分布，按像素数合并，不把两个均值当成分布。L1/L2/L3 使用 fix6 冻结标签，F1 使用 fix15 冻结标签；跑步/急停邻帧使用原 tone-before/body 输入和原分类函数。只采样最终仍存在的身体像素，排除武器及透明像素。新六帧的材质标签、输入图和 head_box 与 fix16 保持不变。
+Each reference pools pixels of the same material from the two specified neighbors, weighted by pixel counts rather than treating two means as distributions. Use frozen fix6 labels for L1/L2/L3 and fix15 labels for F1. Run/stop neighbors use the original tone-before/body inputs and classifier. Sample only surviving body pixels, excluding weapons and transparency. The six new frames retain fix16 labels, inputs and head_box.
 
-完整调用原 tone_correct.correct 默认算法，包含原深衣亮度上限、脸部保护、色板映射和头发处理；只替换 idle_reference 返回的参照。未添加整体提亮、修改算法参数或重新分类新帧。
+Run the full original tone_correct.correct defaults, including the dark clothing brightness cap, face protection, palette mapping and hair treatment. Only the reference returned by idle_reference changes. No global brightening, parameter changes or reclassification.
 
-平均亮度口径沿用 fix16：alpha>0 的全部可见像素（含武器），Y=0.299R+0.587G+0.114B；目标是前后两帧各自平均亮度的平均值。
+Use fix16 mean brightness: all visible alpha>0 pixels including the weapon, Y=0.299R+0.587G+0.114B. The target is the average of the two neighboring frame means.
 
-| 帧 | 参照 | fix16 亮度 | fix17 亮度 | 邻帧均值目标 | 差值 | ±4 |
+| Frame | Reference | fix16 brightness | fix17 brightness | Neighbor mean target | Difference | ±4 |
 |---|---|---:|---:|---:|---:|---|
-| jr1 | L1 + L2 | 78.1907 | 78.2393 | 86.4502 | -8.2110 | 未通过 |
-| jr2 | L2 + L3 | 80.1954 | 80.2037 | 87.9222 | -7.7185 | 未通过 |
-| ja1 | L3 + F1 | 80.5994 | 80.8888 | 87.6797 | -6.7909 | 未通过 |
-| rsA | rs1 + rs2 | 74.6279 | 74.4335 | 80.6608 | -6.2273 | 未通过 |
-| rsB | rs2 + rs3 | 75.5414 | 75.5341 | 81.6629 | -6.1288 | 未通过 |
-| stA | st1 + st2 | 73.1774 | 73.0488 | 80.4672 | -7.4184 | 未通过 |
+| jr1 | L1 + L2 | 78.1907 | 78.2393 | 86.4502 | -8.2110 | Fail |
+| jr2 | L2 + L3 | 80.1954 | 80.2037 | 87.9222 | -7.7185 | Fail |
+| ja1 | L3 + F1 | 80.5994 | 80.8888 | 87.6797 | -6.7909 | Fail |
+| rsA | rs1 + rs2 | 74.6279 | 74.4335 | 80.6608 | -6.2273 | Fail |
+| rsB | rs2 + rs3 | 75.5414 | 75.5341 | 81.6629 | -6.1288 | Fail |
+| stA | st1 + st2 | 73.1774 | 73.0488 | 80.4672 | -7.4184 | Fail |
 
-只换材质参照并不保证整帧均值匹配：六组相邻帧深衣参照均值为53.93–55.09，原idle为55.14，皮革参照也全部比idle暗。相邻帧整帧更亮，不代表同材质更亮。原深衣上限仍将过亮映射回源亮度减12的近似色阶，六帧分别有732、452、458、726、629、887个像素触发；新旧帧的各材质像素比例也不同。本轮遵守“只换参照，不换算法，不改材质掩膜”的范围，保留未通过的真实结果。tone-reference.json 保存合并分布，build-state.json 保存映射和触发上限的像素数。
+Changing the material reference alone cannot guarantee a whole-frame mean match. Across six neighbor groups the dark clothing reference means are 53.93–55.09, versus 55.14 for original idle; all leather references are also darker than idle. A brighter whole frame need not have brighter individual materials. The original dark clothing cap still maps overly bright pixels to a shade near source brightness minus 12, affecting 732, 452, 458, 726, 629 and 887 pixels respectively. Material proportions differ as well. Following "change only the reference, leave the algorithm and material masks alone", the failures remain recorded. tone-reference.json stores pooled distributions; build-state.json stores mappings and capped pixel counts.
 
-## 急停武器
+## Braking weapon
 
-沿用 fix16 的距离排序，搜索范围仅对 stA/stB 扩大到 ±6 px；找到通过原连接断言的位置后停止，两帧均无需进入 fix10 裁切回退。位置以 200×175 画布左上角为原点，单位为像素。
+Use the fix16 distance ordering, widening search to ±6 px only for stA/stB. Stop at the first position passing original connection assertions. Neither frame needed the fix10 trimming fallback. Positions are pixels from the top-left of the 200×175 canvas.
 
-| 帧 | 最终左上角 | 相对原锚点 | 重叠/下半重叠 | 外露截断端像素 | 裁掉像素 | 结果 |
+| Frame | Final top left | Offset from original anchor | Overlap/lower overlap | Exposed cut-end pixels | Trimmed pixels | Result |
 |---|---|---|---|---:|---:|---|
-| stA | [84, 54] | [4, 4] | 36/15 | 0 | 0 | 通过 |
-| stB | [85, 53] | [5, 5] | 55/22 | 0 | 0 | 通过 |
+| stA | [84, 54] | [4, 4] | 36/15 | 0 | 0 | Pass |
+| stB | [85, 53] | [5, 5] | 55/22 | 0 | 0 | Pass |
 
-原武器、露出部分、武器与身体合成后的轮廓均为单连通域；身体像素逐像素保持原校色结果。
+The original weapon, visible weapon and character/weapon silhouette each form a single component. Body pixels retain the original color-corrected values pixel for pixel.
 
-## 输出、验证与范围
+## Output, validation and scope
 
-- jump_compare、run_compare、deflect_compare 各有常速及 _slow4 GIF；常速每2 tick取一帧，30/40 ms交替，末帧额外停500 ms，慢速全部时长乘4。逐帧解码校验 RGB SHA256、帧数及时间。
-- new-frames.png：前邻/新帧/后邻，10行，最近邻放大3倍；frames/ 保存10帧；review/ 保存全部 tick 的离线画面页。
-- jl2、dm1b、dm2b 的 PNG 字节与 fix16 完全相同；两份 deflect GIF 也字节相同。全部调色输入、材质掩膜、姿势参数及所有时序/轨迹不变。
-- SHA256 复验：game/ 2837 个文件、game/ 与 final_move/ 既有文件共 5346 个，内容和文件清单均不变；包含 fix16 全部文件。分支和 HEAD 不变。基线是本轮开始时实际文件，不回退原有未提交改动。
-- 结构、范围、时序、GIF 及武器连接检查通过；六帧亮度验收未通过，因此 --check 返回1。verification.json 不将失败标为成功。
+- jump_compare, run_compare and deflect_compare each have normal and _slow4 GIFs. Normal samples every 2 ticks at alternating 30/40 ms with a 500 ms final pause. Slow multiplies all durations by 4. Verify decoded RGB SHA256, frame count and timing frame by frame.
+- new-frames.png places previous/new/next on 10 rows at 3× nearest-neighbor. frames/ holds 10 frames. review/ contains offline pages for all ticks.
+- PNG bytes for jl2, dm1b and dm2b match fix16 exactly, as do both deflect GIFs. Color inputs, masks, pose parameters, timings and paths are unchanged.
+- SHA256 recheck: 2837 game/ files and 5346 existing files in game/ plus final_move/, including all of fix16, retain identical contents and inventories. Branch and HEAD are unchanged. The baseline uses the actual starting files, preserving existing uncommitted changes.
+- Structure, scope, timing, GIF and weapon attachment checks passed. Six brightness checks failed, so --check returns 1. verification.json records these failures.
 
-复验命令（仓库根目录）：
+Recheck from repository root:
 
 ```powershell
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix17/build_fix17.py --check
 ```
 
-## 逐帧目检
+## Frame inspection
 
-已通过本地图像工具逐页打开全部29张预览页，逐个检查NOW/NEW面板；另打开10张frames/单帧PNG及new-frames.png总览。未使用浏览器或computer-use。
+Opened all 29 preview pages with a local image tool and inspected each NOW/NEW panel, all 10 frames/ PNGs and the new-frames.png overview. No browser or computer-use.
 
-- 跳跃：jump-001至jump-073，共10页，覆盖tick 1–74。未见人物消失、画布截断或背武器脱离；jr1（tick 18–20）、jr2（26–29）、ja1（40–41）仍比相邻旧帧暗。ja1→F1的围巾、腿部姿势切换，以及jl2 tick 62→idle tick 63的起身台阶仍可见，沿用fix16。
-- 跑步：run-001至run-089，共12页，覆盖tick 1–89。所有人物保持完整；rsA/rsB仍偏暗，起步前后摆动和急停转idle的围巾、躯干轮廓变化仍保留。stA（tick 72–73）、stB（tick 77）背后武器与身体相接，未见截断端悬空；数值断言确认外露截断端为0。
-- 闪避：deflect-001至deflect-049，共7页，覆盖tick 1–50。dm1b在tick 17–18竖直举起武器，dm2b在tick 27–28向前防守；未见武器悬空、握点脱离或人物裁切。两张新帧及两份deflect GIF与fix16逐字节相同。
+- Jump: 10 pages from jump-001 to jump-073 cover ticks 1–74. No missing character, clipping or detached weapon. jr1 (ticks 18–20), jr2 (26–29) and ja1 (40–41) remain darker than neighboring original frames. The ja1→F1 scarf/leg change and jl2 tick 62→idle tick 63 rise remain visible as in fix16.
+- Run: 12 pages from run-001 to run-089 cover ticks 1–89. Characters remain intact. rsA/rsB are still dark. Startup sway and the scarf/torso change from stop to idle persist. stA (ticks 72–73) and stB (tick 77) back weapons connect to the body, without floating cut ends. Numerical assertions confirm 0 exposed cut-end pixels.
+- Dodge: 7 pages from deflect-001 to deflect-049 cover ticks 1–50. dm1b raises the weapon vertically on ticks 17–18; dm2b guards forward on ticks 27–28. No floating weapon, detached grip or character clipping. Both new frames and both deflect GIFs are byte-identical to fix16.
 
-本次目检确认的是静态构图与离线帧序列；不代表运行时输入响应、脚部无滑动或游戏手感已验证。
+The visual review covers static compositions and offline frame sequences only. Runtime input response, foot sliding and game feel remain unverified.
 
 
-仅完成静态帧、离线预览和数值检查，未确认游戏手感。
+Only static frames, offline previews and numerical checks are complete. Game feel remains unconfirmed.

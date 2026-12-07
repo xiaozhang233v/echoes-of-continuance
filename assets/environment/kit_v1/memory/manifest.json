@@ -14,7 +14,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：素墙（对应 pre 同名件）",
+   "role": "Memory: plain wall bay (matches the pre piece of the same name)",
    "raw": "memb_wall_bay_plain_a_1",
    "pitch": 4.235,
    "plane": "background",
@@ -29,7 +29,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：素墙（变体）",
+   "role": "Memory: plain wall bay (variant)",
    "raw": "memb_wall_bay_plain_b_1",
    "pitch": 4.319,
    "plane": "background",
@@ -44,7 +44,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：完好的观察窗，窗后是亮着的实验室",
+   "role": "Memory: wall bay with an intact observation window looking into a lit laboratory",
    "raw": "memb_wall_bay_window_a_1",
    "pitch": 3.714,
    "plane": "background",
@@ -59,7 +59,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：完好的推拉门，门控面板有青色线",
+   "role": "Memory: wall bay with an intact sliding door and a cyan line on the door control panel",
    "raw": "memb_wall_bay_door_a_1",
    "pitch": 3.95,
    "plane": "background",
@@ -74,7 +74,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：现实层破洞的位置是一扇同样大小的完好窗，窗格透明",
+   "role": "Memory: wall bay with an intact window the size of the Present breach, with transparent panes",
    "raw": "memb_wall_bay_breach_a_1",
    "pitch": 3.815,
    "plane": "background",
@@ -89,7 +89,7 @@
     240
    ],
    "kind": "joint",
-   "role": "记忆层接缝壁柱",
+   "role": "Memory: seam pilaster",
    "plane": "background",
    "anchor": "centred on the joint, bottom on the ground line",
    "twin_of": "env_outerlab_pre_wall_joint_a.png"
@@ -101,7 +101,7 @@
     200
    ],
    "kind": "band",
-   "role": "记忆层上层墙带：干净的高窗，横向重复",
+   "role": "Memory: upper wall band with clean high windows, tiles horizontally",
    "raw": "memb_wall_upper_band_a_1",
    "pitch": 3.513,
    "plane": "background",
@@ -115,7 +115,7 @@
     200
    ],
    "kind": "band",
-   "role": "记忆层上层墙带（变体）",
+   "role": "Memory: upper wall band (variant)",
    "raw": "memb_wall_upper_band_b_1",
    "pitch": 3.521,
    "plane": "background",
@@ -129,7 +129,7 @@
     200
    ],
    "kind": "bay",
-   "role": "记忆层：现实层大破口的位置是一整面完好的大窗，窗格透明",
+   "role": "Memory: a full-sized intact window with transparent panes replaces the large Present breach",
    "raw": "memb_wall_upper_breach_a_1",
    "pitch": 3.361,
    "plane": "background",
@@ -144,7 +144,7 @@
     200
    ],
    "kind": "bay",
-   "role": "记忆层大窗（变体）",
+   "role": "Memory: large window (variant)",
    "raw": "memb_wall_upper_breach_b_1",
    "pitch": 3.63,
    "plane": "background",
@@ -159,7 +159,7 @@
     240
    ],
    "kind": "piece",
-   "role": "记忆层结构立柱（刷漆混凝土，带护角）",
+   "role": "Memory: structural column in painted concrete with corner guards",
    "raw": "memb_column_a_1",
    "pitch": 3.697,
    "plane": "background",
@@ -172,7 +172,7 @@
     200
    ],
    "kind": "derive",
-   "role": "记忆层上层立柱",
+   "role": "Memory: upper column",
    "plane": "background",
    "twin_of": "env_outerlab_pre_wall_column_upper_a.png"
   },
@@ -183,7 +183,7 @@
     53
    ],
    "kind": "strip",
-   "role": "记忆层天花板，嵌入式灯板，横向重复",
+   "role": "Memory: ceiling with recessed light panels, tiles horizontally",
    "raw": "memb_ceiling_slab_a_1",
    "pitch": 4.933,
    "plane": "playable",
@@ -198,7 +198,7 @@
     44
    ],
    "kind": "sheet",
-   "role": "记忆层：现实层断梁的位置是一根完好的横梁",
+   "role": "Memory: intact crossbeam where the Present beam is broken",
    "raw": "memb_girders_a_1",
    "pitch": 3.748,
    "plane": "background",
@@ -211,7 +211,7 @@
     44
    ],
    "kind": "sheet",
-   "role": "记忆层工字钢横梁",
+   "role": "Memory: steel I-beam",
    "raw": "memb_girders_a_1",
    "pitch": 3.748,
    "plane": "background",
@@ -224,7 +224,7 @@
     46
    ],
    "kind": "sheet",
-   "role": "记忆层桁架",
+   "role": "Memory: truss",
    "raw": "memb_girders_a_1",
    "pitch": 3.748,
    "plane": "background",
@@ -237,7 +237,7 @@
     42
    ],
    "kind": "sheet",
-   "role": "记忆层风管",
+   "role": "Memory: air duct",
    "raw": "memb_girders_a_1",
    "pitch": 3.748,
    "plane": "background",
@@ -250,7 +250,7 @@
     73
    ],
    "kind": "strip",
-   "role": "记忆层地面：抛光深色地板，横向重复，站立面 y=0，与 pre 同高",
+   "role": "Memory: polished dark floor that tiles horizontally, with the standing surface at y=0, the same height as pre",
    "raw": "memb_floor_slab_a_1",
    "pitch": 5.303,
    "plane": "playable",
@@ -265,7 +265,7 @@
     16
    ],
    "kind": "fill",
-   "role": "记忆层地面以下填充色块",
+   "role": "Memory: underfloor fill tile",
    "plane": "playable",
    "repeat": "xy",
    "twin_of": "env_outerlab_pre_floor_fill_a.png"
@@ -277,7 +277,7 @@
     131
    ],
    "kind": "sheet",
-   "role": "R1 地标（记忆层）：干净、能用的治疗舱，青色指示点",
+   "role": "R1 landmark (Memory): clean, working treatment pod with a cyan indicator",
    "raw": "memb_props_floor_a_1",
    "pitch": 3.765,
    "plane": "playable",
@@ -290,7 +290,7 @@
     97
    ],
    "kind": "sheet",
-   "role": "记忆层：工作中的控制台，屏幕有青色线（可操作）",
+   "role": "Memory: working console with a cyan line on the screen (interactive)",
    "raw": "memb_props_floor_a_1",
    "pitch": 3.765,
    "plane": "playable",
@@ -303,7 +303,7 @@
     124
    ],
    "kind": "sheet",
-   "role": "记忆层：关好的干净储物柜",
+   "role": "Memory: clean, securely closed locker",
    "raw": "memb_props_floor_a_1",
    "pitch": 3.765,
    "plane": "playable",
@@ -316,7 +316,7 @@
     91
    ],
    "kind": "sheet",
-   "role": "R3 地标（记忆层）：整洁的工作台，测试架是空的（原型机在 Elias 身上）",
+   "role": "R3 landmark (Memory): tidy workbench with an empty test stand (Elias has the prototype)",
    "raw": "memb_props_floor_a_1",
    "pitch": 3.765,
    "plane": "playable",
@@ -329,7 +329,7 @@
     64
    ],
    "kind": "sheet",
-   "role": "记忆层：完好的壁灯，不亮（记忆层没有应急灯光）",
+   "role": "Memory: intact, unlit wall lamp (no emergency lighting in Memory)",
    "raw": "memb_props_wall_a_1",
    "pitch": 5.765,
    "plane": "playable",
@@ -342,7 +342,7 @@
     93
    ],
    "kind": "sheet",
-   "role": "记忆层：接线盒，青色指示线（可操作）",
+   "role": "Memory: junction box with a cyan indicator line (interactive)",
    "raw": "memb_props_wall_a_1",
    "pitch": 5.765,
    "plane": "playable",
@@ -355,7 +355,7 @@
     76
    ],
    "kind": "sheet",
-   "role": "记忆层：工作中的壁挂终端，青色线",
+   "role": "Memory: working wall terminal with a cyan line",
    "raw": "memb_props_wall_a_1",
    "pitch": 5.765,
    "plane": "playable",
@@ -368,7 +368,7 @@
     92
    ],
    "kind": "sheet",
-   "role": "记忆层：完好的吊灯，不亮",
+   "role": "Memory: intact, unlit hanging lamp",
    "raw": "memb_props_wall_a_1",
    "pitch": 5.765,
    "plane": "playable",
@@ -537,7 +537,7 @@
     142
    ],
    "kind": "sheet",
-   "role": "记忆层远景：完好的高架，上面有自动列车",
+   "role": "Memory: distant scenery: intact elevated railway with an automated train",
    "raw": "memb_far_c_1",
    "pitch": 2.437,
    "plane": "background",
@@ -550,7 +550,7 @@
     125
    ],
    "kind": "sheet",
-   "role": "记忆层远景：现实层聚集地的位置是一栋整齐的矮楼",
+   "role": "Memory: distant scenery: a tidy low building where the Present has the settlement",
    "raw": "memb_far_c_1",
    "pitch": 2.437,
    "plane": "background",
@@ -563,7 +563,7 @@
     166
    ],
    "kind": "sheet",
-   "role": "记忆层远景：立着的塔吊",
+   "role": "Memory: distant scenery: upright tower crane",
    "raw": "memb_far_c_1",
    "pitch": 2.437,
    "plane": "background",
@@ -576,7 +576,7 @@
     59
    ],
    "kind": "sheet",
-   "role": "记忆层远景：一排完好的矮楼",
+   "role": "Memory: distant scenery: row of intact low buildings",
    "raw": "memb_far_c_1",
    "pitch": 2.437,
    "plane": "background",
@@ -589,7 +589,7 @@
     304
    ],
    "kind": "sheet",
-   "role": "记忆层中景：完好的办公楼",
+   "role": "Memory: midground: intact office building",
    "raw": "memb_mid_a_1",
    "pitch": 2.244,
    "plane": "background",
@@ -602,7 +602,7 @@
     243
    ],
    "kind": "sheet",
-   "role": "记忆层中景：完好的厂房",
+   "role": "Memory: midground: intact factory",
    "raw": "memb_mid_a_1",
    "pitch": 2.244,
    "plane": "background",
@@ -615,7 +615,7 @@
     224
    ],
    "kind": "sheet",
-   "role": "记忆层中景：立着的水塔",
+   "role": "Memory: midground: upright water tower",
    "raw": "memb_mid_a_1",
    "pitch": 2.244,
    "plane": "background",
@@ -628,7 +628,7 @@
     338
    ],
    "kind": "sheet",
-   "role": "记忆层中景办公楼（变体）",
+   "role": "Memory: midground office building (variant)",
    "raw": "memb_mid_b_1",
    "pitch": 2.151,
    "plane": "background",
@@ -641,7 +641,7 @@
     265
    ],
    "kind": "sheet",
-   "role": "记忆层中景厂房（变体）",
+   "role": "Memory: midground factory (variant)",
    "raw": "memb_mid_b_1",
    "pitch": 2.151,
    "plane": "background",
@@ -654,7 +654,7 @@
     233
    ],
    "kind": "sheet",
-   "role": "记忆层中景水塔（变体）",
+   "role": "Memory: midground water tower (variant)",
    "raw": "memb_mid_b_1",
    "pitch": 2.151,
    "plane": "background",
@@ -667,7 +667,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：完好观察窗（变体）",
+   "role": "Memory: wall bay with an intact observation window (variant)",
    "raw": "memb_bay_window_b_1",
    "pitch": 4.151,
    "plane": "background",
@@ -682,7 +682,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：完好推拉门（变体）",
+   "role": "Memory: wall bay with an intact sliding door (variant)",
    "raw": "memb_bay_door_b_1",
    "pitch": 4.025,
    "plane": "background",
@@ -697,7 +697,7 @@
     240
    ],
    "kind": "bay",
-   "role": "记忆层墙段：现实层破洞位置的完好窗（变体）",
+   "role": "Memory: wall bay with an intact window where the Present has a breach (variant)",
    "raw": "memb_bay_breach_b_1",
    "pitch": 3.899,
    "plane": "background",
@@ -712,7 +712,7 @@
     240
    ],
    "kind": "bay",
-   "role": "R8 地标（记忆层）：完好的观景窗，窗格透明",
+   "role": "R8 landmark (Memory): intact observation window with transparent panes",
    "raw": "memb_bay_overlook_a_1",
    "pitch": 3.84,
    "plane": "background",
@@ -727,7 +727,7 @@
     240
    ],
    "kind": "bay",
-   "role": "R8 观景窗（记忆层，变体）",
+   "role": "R8 observation window (Memory, variant)",
    "raw": "memb_bay_overlook_b_1",
    "pitch": 3.815,
    "plane": "background",
@@ -742,7 +742,7 @@
     240
    ],
    "kind": "piece",
-   "role": "记忆层立柱（细，变体）",
+   "role": "Memory: column (slender variant)",
    "raw": "memb_column_b_1",
    "pitch": 6.462,
    "plane": "background",
@@ -755,7 +755,7 @@
     240
    ],
    "kind": "derive",
-   "role": "记忆层：现实层断柱的位置是完好的整根立柱（240 高，比断柱高）",
+   "role": "Memory: full-height intact column where the Present column is broken (240 tall, taller than the broken column)",
    "plane": "background"
   },
   {
@@ -765,7 +765,7 @@
     240
    ],
    "kind": "derive",
-   "role": "记忆层：断柱位置的完好立柱（变体）",
+   "role": "Memory: intact column where the broken column stands (variant)",
    "plane": "background"
   },
   {
@@ -775,7 +775,7 @@
     47
    ],
    "kind": "strip",
-   "role": "记忆层天花板（变体），横向重复",
+   "role": "Memory: ceiling (variant), tiles horizontally",
    "raw": "memb_ceiling_slab_b_1",
    "pitch": 4.983,
    "plane": "playable",
@@ -790,7 +790,7 @@
     42
    ],
    "kind": "sheet",
-   "role": "记忆层：断梁位置的完好横梁",
+   "role": "Memory: intact crossbeam where the broken beam hangs",
    "raw": "memb_girders_b_1",
    "pitch": 3.429,
    "plane": "background",
@@ -803,7 +803,7 @@
     41
    ],
    "kind": "sheet",
-   "role": "记忆层桁架（变体）",
+   "role": "Memory: truss (variant)",
    "raw": "memb_girders_b_1",
    "pitch": 3.429,
    "plane": "background",
@@ -816,7 +816,7 @@
     44
    ],
    "kind": "sheet",
-   "role": "记忆层风管（变体）",
+   "role": "Memory: air duct (variant)",
    "raw": "memb_girders_b_1",
    "pitch": 3.429,
    "plane": "background",
@@ -829,7 +829,7 @@
     73
    ],
    "kind": "sheet",
-   "role": "记忆层：吊灯架，灯管亮着均匀的白光",
+   "role": "Memory: hanging fixture with a tube emitting even white light",
    "raw": "memb_girders_b_1",
    "pitch": 3.429,
    "plane": "background",
@@ -842,7 +842,7 @@
     65
    ],
    "kind": "sheet",
-   "role": "记忆层：吊灯架，完好不亮",
+   "role": "Memory: intact, unlit hanging light fixture",
    "raw": "memb_girders_b_1",
    "pitch": 3.429,
    "plane": "background",
@@ -855,7 +855,7 @@
     46
    ],
    "kind": "strip",
-   "role": "记忆层地面（薄板，变体），横向重复",
+   "role": "Memory: floor (thin slab variant), tiles horizontally",
    "raw": "memb_floor_slab_b_1",
    "pitch": 5.353,
    "plane": "playable",
@@ -870,7 +870,7 @@
     98
    ],
    "kind": "piece",
-   "role": "记忆层：现实层地面断口的位置，地面是完整的（P2）",
+   "role": "Memory: intact floor at the break in the Present floor (P2)",
    "raw": "memb_floor_end_a_1",
    "pitch": 4.193,
    "plane": "playable",
@@ -883,7 +883,7 @@
     88
    ],
    "kind": "piece",
-   "role": "记忆层：完整地面（变体）",
+   "role": "Memory: intact floor (variant)",
    "raw": "memb_floor_end_b_1",
    "pitch": 3.714,
    "plane": "playable",
@@ -896,7 +896,7 @@
     162
    ],
    "kind": "sheet",
-   "role": "记忆层：钢索吊的预制混凝土平台",
+   "role": "Memory: precast concrete platform suspended on steel cables",
    "raw": "memb_platforms_a_1",
    "pitch": 3.529,
    "plane": "playable",
@@ -909,7 +909,7 @@
     58
    ],
    "kind": "sheet",
-   "role": "记忆层钢走道平台",
+   "role": "Memory: steel walkway platform",
    "raw": "memb_platforms_a_1",
    "pitch": 3.529,
    "plane": "playable",
@@ -922,7 +922,7 @@
     112
    ],
    "kind": "sheet",
-   "role": "记忆层短台",
+   "role": "Memory: short ledge",
    "raw": "memb_platforms_a_1",
    "pitch": 3.529,
    "plane": "playable",
@@ -935,7 +935,7 @@
     160
    ],
    "kind": "sheet",
-   "role": "记忆层吊平台（变体）",
+   "role": "Memory: suspended platform (variant)",
    "raw": "memb_platforms_b_1",
    "pitch": 3.479,
    "plane": "playable",
@@ -948,7 +948,7 @@
     63
    ],
    "kind": "sheet",
-   "role": "记忆层钢走道（变体）",
+   "role": "Memory: steel walkway (variant)",
    "raw": "memb_platforms_b_1",
    "pitch": 3.479,
    "plane": "playable",
@@ -961,7 +961,7 @@
     72
    ],
    "kind": "sheet",
-   "role": "记忆层短台（变体）",
+   "role": "Memory: short ledge (variant)",
    "raw": "memb_platforms_b_1",
    "pitch": 3.479,
    "plane": "playable",
@@ -974,7 +974,7 @@
     62
    ],
    "kind": "sheet",
-   "role": "记忆层单向台：钢格栅",
+   "role": "Memory: one-way steel grating platform",
    "raw": "memb_oneway_a_1",
    "pitch": 3.908,
    "plane": "playable",
@@ -987,7 +987,7 @@
     80
    ],
    "kind": "sheet",
-   "role": "记忆层单向台：铝制检修走道",
+   "role": "Memory: one-way aluminum maintenance walkway",
    "raw": "memb_oneway_a_1",
    "pitch": 3.908,
    "plane": "playable",
@@ -1000,7 +1000,7 @@
     42
    ],
    "kind": "sheet",
-   "role": "记忆层单向台：钢格栅（变体）",
+   "role": "Memory: one-way steel grating platform (variant)",
    "raw": "memb_oneway_b_1",
    "pitch": 4.303,
    "plane": "playable",
@@ -1013,7 +1013,7 @@
     56
    ],
    "kind": "sheet",
-   "role": "记忆层单向台：检修走道（变体）",
+   "role": "Memory: one-way maintenance walkway (variant)",
    "raw": "memb_oneway_b_1",
    "pitch": 4.303,
    "plane": "playable",
@@ -1026,7 +1026,7 @@
     144
    ],
    "kind": "sheet",
-   "role": "记忆层混凝土楼梯",
+   "role": "Memory: concrete stairs",
    "raw": "memb_stairs_a_1",
    "pitch": 3.303,
    "plane": "playable",
@@ -1039,7 +1039,7 @@
     145
    ],
    "kind": "sheet",
-   "role": "记忆层钢检修梯",
+   "role": "Memory: steel maintenance stairs",
    "raw": "memb_stairs_a_1",
    "pitch": 3.303,
    "plane": "playable",
@@ -1052,7 +1052,7 @@
     106
    ],
    "kind": "sheet",
-   "role": "记忆层：塌板斜坡位置是同坡度的完好坡道",
+   "role": "Memory: intact ramp with the same slope as the collapsed slab",
    "raw": "memb_stairs_a_1",
    "pitch": 3.303,
    "plane": "playable",
@@ -1065,7 +1065,7 @@
     126
    ],
    "kind": "sheet",
-   "role": "记忆层楼梯（变体）",
+   "role": "Memory: stairs (variant)",
    "raw": "memb_stairs_b_1",
    "pitch": 3.092,
    "plane": "playable",
@@ -1078,7 +1078,7 @@
     127
    ],
    "kind": "sheet",
-   "role": "记忆层钢梯（变体）",
+   "role": "Memory: steel stairs (variant)",
    "raw": "memb_stairs_b_1",
    "pitch": 3.092,
    "plane": "playable",
@@ -1091,7 +1091,7 @@
     75
    ],
    "kind": "sheet",
-   "role": "记忆层坡道（变体）",
+   "role": "Memory: ramp (variant)",
    "raw": "memb_stairs_b_1",
    "pitch": 3.092,
    "plane": "playable",
@@ -1104,7 +1104,7 @@
     94
    ],
    "kind": "piece",
-   "role": "R1 地标（记忆层）：关着的治疗舱，干净，青色指示点",
+   "role": "R1 landmark (Memory): clean, closed treatment pod with a cyan indicator",
    "raw": "memb_pod_b_1",
    "pitch": 6.353,
    "plane": "playable",
@@ -1117,7 +1117,7 @@
     87
    ],
    "kind": "sheet",
-   "role": "记忆层：整洁的工作台，测试架空着",
+   "role": "Memory: tidy workbench with an empty test stand",
    "raw": "memb_anchor_a_1",
    "pitch": 5.697,
    "plane": "playable",
@@ -1130,7 +1130,7 @@
     52
    ],
    "kind": "sheet",
-   "role": "记忆层：立着的实验凳",
+   "role": "Memory: upright lab stool",
    "raw": "memb_anchor_a_1",
    "pitch": 5.697,
    "plane": "playable",
@@ -1143,7 +1143,7 @@
     85
    ],
    "kind": "sheet",
-   "role": "R3 地标（记忆层，变体）：工作台，测试架空着",
+   "role": "R3 landmark (Memory, variant): workbench with an empty test stand",
    "raw": "memb_anchor_b_1",
    "pitch": 5.21,
    "plane": "playable",
@@ -1156,7 +1156,7 @@
     82
    ],
    "kind": "sheet",
-   "role": "记忆层工作台（变体）",
+   "role": "Memory: workbench (variant)",
    "raw": "memb_anchor_b_1",
    "pitch": 5.21,
    "plane": "playable",
@@ -1169,7 +1169,7 @@
     50
    ],
    "kind": "sheet",
-   "role": "记忆层实验凳（变体）",
+   "role": "Memory: lab stool (variant)",
    "raw": "memb_anchor_b_1",
    "pitch": 5.21,
    "plane": "playable",
@@ -1182,7 +1182,7 @@
     92
    ],
    "kind": "sheet",
-   "role": "记忆层接线盒，拉下，青色线",
+   "role": "Memory: junction box with lever down and a cyan line",
    "raw": "memb_terminals_a_1",
    "pitch": 6.353,
    "plane": "playable",
@@ -1195,7 +1195,7 @@
     92
    ],
    "kind": "sheet",
-   "role": "记忆层：损坏接线盒位置的完好接线盒",
+   "role": "Memory: intact junction box where the damaged one stands",
    "raw": "memb_terminals_a_1",
    "pitch": 6.353,
    "plane": "playable",
@@ -1208,7 +1208,7 @@
     91
    ],
    "kind": "sheet",
-   "role": "记忆层控制台（变体）",
+   "role": "Memory: console (variant)",
    "raw": "memb_terminals_b_1",
    "pitch": 5.361,
    "plane": "playable",
@@ -1221,7 +1221,7 @@
     82
    ],
    "kind": "sheet",
-   "role": "记忆层壁挂终端（变体）",
+   "role": "Memory: wall terminal (variant)",
    "raw": "memb_terminals_b_1",
    "pitch": 5.361,
    "plane": "playable",
@@ -1234,7 +1234,7 @@
     90
    ],
    "kind": "sheet",
-   "role": "记忆层接线盒（变体）",
+   "role": "Memory: junction box (variant)",
    "raw": "memb_terminals_b_1",
    "pitch": 5.361,
    "plane": "playable",
@@ -1247,7 +1247,7 @@
     90
    ],
    "kind": "sheet",
-   "role": "记忆层接线盒，拉下（变体）",
+   "role": "Memory: junction box with lever down (variant)",
    "raw": "memb_terminals_b_1",
    "pitch": 5.361,
    "plane": "playable",
@@ -1260,7 +1260,7 @@
     90
    ],
    "kind": "sheet",
-   "role": "记忆层完好接线盒（变体）",
+   "role": "Memory: intact junction box (variant)",
    "raw": "memb_terminals_b_1",
    "pitch": 5.361,
    "plane": "playable",
@@ -1273,7 +1273,7 @@
     100
    ],
    "kind": "sheet",
-   "role": "记忆层：坏吊灯位置的完好吊灯，不亮",
+   "role": "Memory: intact, unlit pendant light where the broken one hangs",
    "raw": "memb_lights_a_1",
    "pitch": 5.647,
    "plane": "playable",
@@ -1286,7 +1286,7 @@
     55
    ],
    "kind": "sheet",
-   "role": "记忆层警示灯，不亮",
+   "role": "Memory: unlit warning light",
    "raw": "memb_lights_a_1",
    "pitch": 5.647,
    "plane": "playable",
@@ -1299,7 +1299,7 @@
     42
    ],
    "kind": "sheet",
-   "role": "记忆层灯管架，均匀白光",
+   "role": "Memory: tube light fixture giving off even white light",
    "raw": "memb_lights_a_1",
    "pitch": 5.647,
    "plane": "playable",
@@ -1312,7 +1312,7 @@
     71
    ],
    "kind": "sheet",
-   "role": "记忆层壁灯（变体）",
+   "role": "Memory: wall lamp (variant)",
    "raw": "memb_lights_b_1",
    "pitch": 4.924,
    "plane": "playable",
@@ -1325,7 +1325,7 @@
     82
    ],
    "kind": "sheet",
-   "role": "记忆层吊灯（变体）",
+   "role": "Memory: hanging lamp (variant)",
    "raw": "memb_lights_b_1",
    "pitch": 4.924,
    "plane": "playable",
@@ -1338,7 +1338,7 @@
     96
    ],
    "kind": "sheet",
-   "role": "记忆层完好吊灯（变体）",
+   "role": "Memory: intact hanging lamp (variant)",
    "raw": "memb_lights_b_1",
    "pitch": 4.924,
    "plane": "playable",
@@ -1351,7 +1351,7 @@
     52
    ],
    "kind": "sheet",
-   "role": "记忆层警示灯（变体）",
+   "role": "Memory: warning light (variant)",
    "raw": "memb_lights_b_1",
    "pitch": 4.924,
    "plane": "playable",
@@ -1364,7 +1364,7 @@
     57
    ],
    "kind": "sheet",
-   "role": "记忆层灯管架（变体）",
+   "role": "Memory: tube light fixture (variant)",
    "raw": "memb_lights_b_1",
    "pitch": 4.924,
    "plane": "playable",
@@ -1377,7 +1377,7 @@
     124
    ],
    "kind": "sheet",
-   "role": "记忆层两只储物柜",
+   "role": "Memory: pair of lockers",
    "raw": "memb_storage_a_1",
    "pitch": 4.504,
    "plane": "playable",
@@ -1390,7 +1390,7 @@
     54
    ],
    "kind": "sheet",
-   "role": "记忆层：翻倒推车位置的立着的推车",
+   "role": "Memory: upright cart where the overturned cart lies",
    "raw": "memb_storage_a_1",
    "pitch": 4.504,
    "plane": "playable",
@@ -1403,7 +1403,7 @@
     60
    ],
    "kind": "sheet",
-   "role": "记忆层病床推车，干净床单",
+   "role": "Memory: hospital gurney with clean sheets",
    "raw": "memb_storage_a_1",
    "pitch": 4.504,
    "plane": "playable",
@@ -1416,7 +1416,7 @@
     78
    ],
    "kind": "sheet",
-   "role": "记忆层文件柜，抽屉都关着",
+   "role": "Memory: filing cabinet with all drawers closed",
    "raw": "memb_storage_a_1",
    "pitch": 4.504,
    "plane": "playable",
@@ -1429,7 +1429,7 @@
     124
    ],
    "kind": "sheet",
-   "role": "记忆层储物柜，关着（变体）",
+   "role": "Memory: closed lockers (variant)",
    "raw": "memb_storage_b_1",
    "pitch": 3.975,
    "plane": "playable",
@@ -1442,7 +1442,7 @@
     124
    ],
    "kind": "sheet",
-   "role": "记忆层储物柜（变体）",
+   "role": "Memory: lockers (variant)",
    "raw": "memb_storage_b_1",
    "pitch": 3.975,
    "plane": "playable",
@@ -1455,7 +1455,7 @@
     58
    ],
    "kind": "sheet",
-   "role": "记忆层推车（变体）",
+   "role": "Memory: cart (variant)",
    "raw": "memb_storage_b_1",
    "pitch": 3.975,
    "plane": "playable",
@@ -1468,7 +1468,7 @@
     66
    ],
    "kind": "sheet",
-   "role": "记忆层病床（变体）",
+   "role": "Memory: hospital bed (variant)",
    "raw": "memb_storage_b_1",
    "pitch": 3.975,
    "plane": "playable",
@@ -1481,7 +1481,7 @@
     91
    ],
    "kind": "sheet",
-   "role": "记忆层文件柜（变体）",
+   "role": "Memory: filing cabinet (variant)",
    "raw": "memb_storage_b_1",
    "pitch": 3.975,
    "plane": "playable",
@@ -1494,7 +1494,7 @@
     166
    ],
    "kind": "sheet",
-   "role": "记忆层竖管",
+   "role": "Memory: vertical pipe",
    "raw": "memb_industrial_a_1",
    "pitch": 4.092,
    "plane": "playable",
@@ -1507,7 +1507,7 @@
     59
    ],
    "kind": "sheet",
-   "role": "记忆层横管",
+   "role": "Memory: horizontal pipe",
    "raw": "memb_industrial_a_1",
    "pitch": 4.092,
    "plane": "playable",
@@ -1520,7 +1520,7 @@
     16
    ],
    "kind": "sheet",
-   "role": "记忆层：地上电缆位置的线槽盖板",
+   "role": "Memory: cable duct cover where cables lie on the floor",
    "raw": "memb_industrial_a_1",
    "pitch": 4.092,
    "plane": "playable",
@@ -1533,7 +1533,7 @@
     71
    ],
    "kind": "sheet",
-   "role": "记忆层铁桶",
+   "role": "Memory: metal drum",
    "raw": "memb_industrial_a_1",
    "pitch": 4.092,
    "plane": "playable",
@@ -1546,7 +1546,7 @@
     153
    ],
    "kind": "sheet",
-   "role": "记忆层竖管（变体）",
+   "role": "Memory: vertical pipe (variant)",
    "raw": "memb_industrial_b_1",
    "pitch": 4.395,
    "plane": "playable",
@@ -1559,7 +1559,7 @@
     57
    ],
    "kind": "sheet",
-   "role": "记忆层横管（变体）",
+   "role": "Memory: horizontal pipe (variant)",
    "raw": "memb_industrial_b_1",
    "pitch": 4.395,
    "plane": "playable",
@@ -1572,7 +1572,7 @@
     19
    ],
    "kind": "sheet",
-   "role": "记忆层线槽（变体）",
+   "role": "Memory: cable duct (variant)",
    "raw": "memb_industrial_b_1",
    "pitch": 4.395,
    "plane": "playable",
@@ -1585,7 +1585,7 @@
     67
    ],
    "kind": "sheet",
-   "role": "记忆层铁桶（变体）",
+   "role": "Memory: metal drum (variant)",
    "raw": "memb_industrial_b_1",
    "pitch": 4.395,
    "plane": "playable",
@@ -1598,7 +1598,7 @@
     68
    ],
    "kind": "sheet",
-   "role": "记忆层：立着的实验椅",
+   "role": "Memory: upright lab chair",
    "raw": "memb_chairs_1",
    "pitch": 4.849,
    "plane": "playable",
@@ -1611,7 +1611,7 @@
     74
    ],
    "kind": "sheet",
-   "role": "记忆层椅子（变体）",
+   "role": "Memory: chair (variant)",
    "raw": "memb_chairs_1",
    "pitch": 4.849,
    "plane": "playable",
@@ -1624,7 +1624,7 @@
     51
    ],
    "kind": "sheet",
-   "role": "记忆层：侧倒柜子位置的矮储物凳",
+   "role": "Memory: low storage bench where the locker lies on its side",
    "raw": "memb_chairs_1",
    "pitch": 4.849,
    "plane": "playable",
@@ -1637,7 +1637,7 @@
     56
    ],
    "kind": "sheet",
-   "role": "记忆层：仰倒医疗柜位置的矮推车",
+   "role": "Memory: low cart where the medical cabinet lies on its back",
    "raw": "memb_chairs_1",
    "pitch": 4.849,
    "plane": "playable",
@@ -1650,7 +1650,7 @@
     228
    ],
    "kind": "sheet",
-   "role": "记忆层防爆门，关",
+   "role": "Memory: blast door, closed",
    "raw": "memb_doors_a_1",
    "pitch": 3.471,
    "plane": "playable",
@@ -1663,7 +1663,7 @@
     228
    ],
    "kind": "sheet",
-   "role": "记忆层防爆门，开",
+   "role": "Memory: blast door, open",
    "raw": "memb_doors_a_1",
    "pitch": 3.471,
    "plane": "playable",
@@ -1676,7 +1676,7 @@
     102
    ],
    "kind": "sheet",
-   "role": "记忆层门控面板，青色线",
+   "role": "Memory: door control panel with a cyan line",
    "raw": "memb_doors_a_1",
    "pitch": 3.471,
    "plane": "playable",
@@ -1689,7 +1689,7 @@
     190
    ],
    "kind": "sheet",
-   "role": "记忆层防爆门，关（变体）",
+   "role": "Memory: blast door, closed (variant)",
    "raw": "memb_doors_b_1",
    "pitch": 4.277,
    "plane": "playable",
@@ -1702,7 +1702,7 @@
     190
    ],
    "kind": "sheet",
-   "role": "记忆层防爆门，开（变体）",
+   "role": "Memory: blast door, open (variant)",
    "raw": "memb_doors_b_1",
    "pitch": 4.277,
    "plane": "playable",
@@ -1715,7 +1715,7 @@
     102
    ],
    "kind": "sheet",
-   "role": "记忆层门控面板（变体）",
+   "role": "Memory: door control panel (variant)",
    "raw": "memb_doors_b_1",
    "pitch": 4.277,
    "plane": "playable",
@@ -1728,7 +1728,7 @@
     200
    ],
    "kind": "sheet",
-   "role": "记忆层防爆门，关（第三款）",
+   "role": "Memory: blast door, closed (third version)",
    "raw": "memb_doors_c_2",
    "pitch": 4.42,
    "plane": "playable",
@@ -1741,7 +1741,7 @@
     200
    ],
    "kind": "sheet",
-   "role": "记忆层防爆门，开（第三款）",
+   "role": "Memory: blast door, open (third version)",
    "raw": "memb_doors_c_2",
    "pitch": 4.42,
    "plane": "playable",
@@ -1754,7 +1754,7 @@
     125
    ],
    "kind": "sheet",
-   "role": "R5 地标（记忆层）：完好的配电面板，四个断路器保留同样的形状记号",
+   "role": "R5 landmark (Memory): intact distribution panel with the same shape marks on all four breakers",
    "raw": "memb_power_a_1",
    "pitch": 5.042,
    "plane": "playable",
@@ -1767,7 +1767,7 @@
     68
    ],
    "kind": "sheet",
-   "role": "记忆层断路器，断开",
+   "role": "Memory: breaker, off",
    "raw": "memb_power_a_1",
    "pitch": 5.042,
    "plane": "playable",
@@ -1780,7 +1780,7 @@
     68
    ],
    "kind": "sheet",
-   "role": "记忆层断路器，接通",
+   "role": "Memory: breaker, on",
    "raw": "memb_power_a_1",
    "pitch": 5.042,
    "plane": "playable",
@@ -1793,7 +1793,7 @@
     81
    ],
    "kind": "sheet",
-   "role": "记忆层拉闸，未拉",
+   "role": "Memory: lever, unpulled",
    "raw": "memb_power_a_1",
    "pitch": 5.042,
    "plane": "playable",
@@ -1806,7 +1806,7 @@
     78
    ],
    "kind": "sheet",
-   "role": "记忆层拉闸，已拉下",
+   "role": "Memory: lever, pulled down",
    "raw": "memb_power_a_1",
    "pitch": 5.042,
    "plane": "playable",
@@ -1819,7 +1819,7 @@
     117
    ],
    "kind": "sheet",
-   "role": "记忆层配电面板（变体）",
+   "role": "Memory: distribution panel (variant)",
    "raw": "memb_power_b_1",
    "pitch": 4.765,
    "plane": "playable",
@@ -1832,7 +1832,7 @@
     78
    ],
    "kind": "sheet",
-   "role": "记忆层断路器，断开（变体）",
+   "role": "Memory: breaker, off (variant)",
    "raw": "memb_power_b_1",
    "pitch": 4.765,
    "plane": "playable",
@@ -1845,7 +1845,7 @@
     82
    ],
    "kind": "sheet",
-   "role": "记忆层断路器，接通（变体）",
+   "role": "Memory: breaker, on (variant)",
    "raw": "memb_power_b_1",
    "pitch": 4.765,
    "plane": "playable",
@@ -1858,7 +1858,7 @@
     99
    ],
    "kind": "sheet",
-   "role": "记忆层拉闸，未拉（变体）",
+   "role": "Memory: lever, unpulled (variant)",
    "raw": "memb_power_b_1",
    "pitch": 4.765,
    "plane": "playable",
@@ -1871,7 +1871,7 @@
     101
    ],
    "kind": "sheet",
-   "role": "记忆层拉闸，已拉下（变体）",
+   "role": "Memory: lever, pulled down (variant)",
    "raw": "memb_power_b_1",
    "pitch": 4.765,
    "plane": "playable",
@@ -1884,7 +1884,7 @@
     73
    ],
    "kind": "sheet",
-   "role": "R6 地标（记忆层）：检修盖板，关；灰白安全斜纹",
+   "role": "R6 landmark (Memory): closed maintenance hatch with gray and white safety stripes",
    "raw": "memb_hatch_a_1",
    "pitch": 3.672,
    "plane": "playable",
@@ -1897,7 +1897,7 @@
     73
    ],
    "kind": "sheet",
-   "role": "记忆层检修盖板，开",
+   "role": "Memory: maintenance hatch, open",
    "raw": "memb_hatch_a_1",
    "pitch": 3.672,
    "plane": "playable",
@@ -1910,7 +1910,7 @@
     73
    ],
    "kind": "sheet",
-   "role": "记忆层检修盖板，关（变体）",
+   "role": "Memory: maintenance hatch, closed (variant)",
    "raw": "memb_hatch_b_1",
    "pitch": 3.345,
    "plane": "playable",
@@ -1923,7 +1923,7 @@
     73
    ],
    "kind": "sheet",
-   "role": "记忆层检修盖板，开（变体）",
+   "role": "Memory: maintenance hatch, open (variant)",
    "raw": "memb_hatch_b_1",
    "pitch": 3.345,
    "plane": "playable",
@@ -1936,7 +1936,7 @@
     341
    ],
    "kind": "sheet",
-   "role": "R4 地标（记忆层）：完好的转运吊架",
+   "role": "R4 landmark (Memory): intact transfer gantry",
    "raw": "memb_gantry_a_1",
    "pitch": 2.109,
    "plane": "background",
@@ -1949,7 +1949,7 @@
     144
    ],
    "kind": "sheet",
-   "role": "记忆层转运平台，完好（现实层结尾塌落，记忆层的地板是好的）",
+   "role": "Memory: intact transfer platform (the final Present section collapses, but the Memory floor stays intact)",
    "raw": "memb_gantry_a_1",
    "pitch": 2.109,
    "plane": "playable",
@@ -1962,7 +1962,7 @@
     343
    ],
    "kind": "sheet",
-   "role": "R4 地标柱（记忆层），同一道色环",
+   "role": "R4 landmark column (Memory) with the same colored band",
    "raw": "memb_gantry_a_1",
    "pitch": 2.109,
    "plane": "background",
@@ -1975,7 +1975,7 @@
     306
    ],
    "kind": "sheet",
-   "role": "记忆层转运吊架（变体；左腿仍略弯，R4 主用 a 款）",
+   "role": "Memory: transfer gantry (variant, the left leg is still slightly bent. R4 primarily uses version a)",
    "raw": "memb_gantry_b_1",
    "pitch": 2.378,
    "plane": "background",
@@ -1988,7 +1988,7 @@
     112
    ],
    "kind": "sheet",
-   "role": "记忆层转运平台（变体）",
+   "role": "Memory: transfer platform (variant)",
    "raw": "memb_gantry_b_1",
    "pitch": 2.378,
    "plane": "playable",
@@ -2001,7 +2001,7 @@
     306
    ],
    "kind": "sheet",
-   "role": "记忆层地标柱（变体）",
+   "role": "Memory: landmark column (variant)",
    "raw": "memb_gantry_b_1",
    "pitch": 2.378,
    "plane": "background",
@@ -2014,7 +2014,7 @@
     181
    ],
    "kind": "sheet",
-   "role": "R7 地标（记忆层）：压力桥塔的一层，可叠三层",
+   "role": "R7 landmark (Memory): one pressure bridge tower level, stackable three high",
    "raw": "memb_tower_a_1",
    "pitch": 2.773,
    "plane": "background",
@@ -2027,7 +2027,7 @@
     71
    ],
    "kind": "sheet",
-   "role": "记忆层液压桥面",
+   "role": "Memory: hydraulic bridge deck",
    "raw": "memb_tower_a_1",
    "pitch": 2.773,
    "plane": "playable",
@@ -2040,7 +2040,7 @@
     88
    ],
    "kind": "sheet",
-   "role": "记忆层塔顶绞盘",
+   "role": "Memory: tower-top winch",
    "raw": "memb_tower_a_1",
    "pitch": 2.773,
    "plane": "background",
@@ -2053,7 +2053,7 @@
     88
    ],
    "kind": "sheet",
-   "role": "记忆层销钉机构，青色状态线（工程师演示 P4）",
+   "role": "Memory: locking pin mechanism with a cyan status line (P4 engineer demonstration)",
    "raw": "memb_tower_a_1",
    "pitch": 2.773,
    "plane": "playable",
@@ -2066,7 +2066,7 @@
     218
    ],
    "kind": "sheet",
-   "role": "记忆层压力桥塔一层（变体）",
+   "role": "Memory: one pressure bridge tower level (variant)",
    "raw": "memb_tower_b_1",
    "pitch": 2.378,
    "plane": "background",
@@ -2079,7 +2079,7 @@
     121
    ],
    "kind": "sheet",
-   "role": "记忆层塔顶绞盘（变体）",
+   "role": "Memory: tower-top winch (variant)",
    "raw": "memb_tower_b_1",
    "pitch": 2.378,
    "plane": "background",
@@ -2092,7 +2092,7 @@
     94
    ],
    "kind": "sheet",
-   "role": "记忆层液压桥面（变体）",
+   "role": "Memory: hydraulic bridge deck (variant)",
    "raw": "memb_tower_b_1",
    "pitch": 2.378,
    "plane": "playable",
@@ -2105,7 +2105,7 @@
     92
    ],
    "kind": "sheet",
-   "role": "记忆层销钉机构（变体）",
+   "role": "Memory: locking pin mechanism (variant)",
    "raw": "memb_tower_b_1",
    "pitch": 2.378,
    "plane": "playable",
@@ -2118,7 +2118,7 @@
     49
    ],
    "kind": "sheet",
-   "role": "记忆层 ARGUS 摄像头，侧面，镜头不亮",
+   "role": "Memory ARGUS camera in profile, lens dark",
    "raw": "memb_argus_a_1",
    "pitch": 4.378,
    "plane": "playable",
@@ -2131,7 +2131,7 @@
     49
    ],
    "kind": "sheet",
-   "role": "记忆层 ARGUS 摄像头，转向",
+   "role": "Memory ARGUS camera turning",
    "raw": "memb_argus_a_1",
    "pitch": 4.378,
    "plane": "playable",
@@ -2144,7 +2144,7 @@
     55
    ],
    "kind": "sheet",
-   "role": "记忆层通风格栅",
+   "role": "Memory: vent grille",
    "raw": "memb_argus_a_1",
    "pitch": 4.378,
    "plane": "playable",
@@ -2157,7 +2157,7 @@
     69
    ],
    "kind": "sheet",
-   "role": "记忆层：被撞开通风口的位置是完好的通风口",
+   "role": "Memory: intact vent where the vent was broken open by impact",
    "raw": "memb_argus_a_1",
    "pitch": 4.378,
    "plane": "playable",
@@ -2170,7 +2170,7 @@
     41
    ],
    "kind": "sheet",
-   "role": "记忆层顶部通风口，关着",
+   "role": "Memory: closed overhead vent",
    "raw": "memb_argus_a_1",
    "pitch": 4.378,
    "plane": "playable",
@@ -2183,7 +2183,7 @@
     38
    ],
    "kind": "sheet",
-   "role": "记忆层摄像头，侧面（变体）",
+   "role": "Memory: camera in profile (variant)",
    "raw": "memb_argus_b_1",
    "pitch": 4.479,
    "plane": "playable",
@@ -2196,7 +2196,7 @@
     39
    ],
    "kind": "sheet",
-   "role": "记忆层摄像头，转向（变体）",
+   "role": "Memory: camera turning (variant)",
    "raw": "memb_argus_b_1",
    "pitch": 4.479,
    "plane": "playable",
@@ -2209,7 +2209,7 @@
     51
    ],
    "kind": "sheet",
-   "role": "记忆层通风格栅（变体）",
+   "role": "Memory: vent grille (variant)",
    "raw": "memb_argus_b_1",
    "pitch": 4.479,
    "plane": "playable",
@@ -2222,7 +2222,7 @@
     56
    ],
    "kind": "sheet",
-   "role": "记忆层完好通风口（变体）",
+   "role": "Memory: intact vent (variant)",
    "raw": "memb_argus_b_1",
    "pitch": 4.479,
    "plane": "playable",
@@ -2235,7 +2235,7 @@
     39
    ],
    "kind": "sheet",
-   "role": "记忆层顶部通风口（变体）",
+   "role": "Memory: overhead vent (variant)",
    "raw": "memb_argus_b_1",
    "pitch": 4.479,
    "plane": "playable",
@@ -2248,7 +2248,7 @@
     143
    ],
    "kind": "sheet",
-   "role": "记忆层远景高架（变体）",
+   "role": "Memory: distant elevated railway (variant)",
    "raw": "memb_far_d_1",
    "pitch": 2.05,
    "plane": "background",
@@ -2261,7 +2261,7 @@
     133
    ],
    "kind": "sheet",
-   "role": "记忆层：聚集地位置的普通矮楼（变体）",
+   "role": "Memory: ordinary low building at the settlement site (variant)",
    "raw": "memb_far_d_1",
    "pitch": 2.05,
    "plane": "background",
@@ -2274,7 +2274,7 @@
     151
    ],
    "kind": "sheet",
-   "role": "记忆层塔吊（变体）",
+   "role": "Memory: tower crane (variant)",
    "raw": "memb_far_d_1",
    "pitch": 2.05,
    "plane": "background",
@@ -2287,7 +2287,7 @@
     99
    ],
    "kind": "sheet",
-   "role": "记忆层矮楼排（变体）",
+   "role": "Memory: row of low buildings (variant)",
    "raw": "memb_far_d_1",
    "pitch": 2.05,
    "plane": "background",
@@ -2300,7 +2300,7 @@
     304
    ],
    "kind": "sheet",
-   "role": "只在记忆层：R4 安保闸，关着，304 px 高能堵住走廊（被动边界）",
+   "role": "Memory only: closed R4 security gate, 304 px tall, blocks the corridor (passive boundary)",
    "raw": "memb_only_gate_1",
    "pitch": 4.697,
    "plane": "playable"
@@ -2312,7 +2312,7 @@
     304
    ],
    "kind": "sheet",
-   "role": "只在记忆层：安保闸，打开",
+   "role": "Memory only: open security gate",
    "raw": "memb_only_gate_1",
    "pitch": 4.697,
    "plane": "playable"
@@ -2324,7 +2324,7 @@
     86
    ],
    "kind": "sheet",
-   "role": "只在记忆层：R7 顶层侧台（二段跳加切层才能上）",
+   "role": "Memory only: upper R7 side platform (requires a double jump and a layer switch)",
    "raw": "memb_only_platforms_1",
    "pitch": 4.151,
    "plane": "playable"
@@ -2336,7 +2336,7 @@
     83
    ],
    "kind": "sheet",
-   "role": "只在记忆层：墙上的检修小平台",
+   "role": "Memory only: small wall-mounted maintenance platform",
    "raw": "memb_only_platforms_1",
    "pitch": 4.151,
    "plane": "playable"
@@ -2348,7 +2348,7 @@
     720
    ],
    "kind": "sky",
-   "role": "记忆层天空：平常的白天，清透的冷灰蓝天光，不加雾，横向重复（同一种子，云的位置和现实层对应）",
+   "role": "Memory: sky on an ordinary day with clear, cool gray-blue daylight and no fog, tiles horizontally (clouds match their Present positions through a shared seed)",
    "plane": "background",
    "repeat": "x",
    "parallax": 0.0,
@@ -2361,7 +2361,7 @@
     360
    ],
    "kind": "arrange",
-   "role": "记忆层远景条带：完好的城市，和现实层同样的排布",
+   "role": "Memory: distant skyline strip showing the intact city with the same layout as in the Present",
    "plane": "background",
    "repeat": "x",
    "parallax": 0.12,
@@ -2374,7 +2374,7 @@
     420
    ],
    "kind": "arrange",
-   "role": "记忆层中景条带，和现实层同样的排布",
+   "role": "Memory: midground strip with the same layout as in the Present",
    "plane": "background",
    "repeat": "x",
    "parallax": 0.35,

@@ -146,7 +146,7 @@ def video(names=None):
         tmp = D / 'videos' / '_f'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
         for k in range(n):
             fr = Image.new('RGB', (w * 2 + 16, h + 32), (25, 25, 25)); d = ImageDraw.Draw(fr)
-            for j, (lab, seq) in enumerate((('v6 原版', t6), ('v13 插帧', t13))):
+            for j, (lab, seq) in enumerate((('v6 original', t6), ('v13 interpolated', t13))):
                 fr.paste(seq[min(k, len(seq) - 1)].resize((w, h), Image.NEAREST), (j * (w + 16), 32)); d.text((j * (w + 16) + 6, 4), f'{lab}  {name}', fill=(235, 235, 235), font=font)
             fr.save(tmp / f'{k:04d}.png')
         subprocess.run([FF, '-y', '-loglevel', 'error', '-framerate', '60', '-i', str(tmp / '%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p',

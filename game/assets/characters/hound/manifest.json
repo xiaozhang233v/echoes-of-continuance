@@ -775,7 +775,7 @@
       "next": "recover"
     }
   },
-  "source": "assets/characters/enemies/hound/source (see readme_zh_cn.md)",
+  "source": "assets/characters/enemies/hound/source (see readme.md)",
   "palette_colours": 31,
   "vfx": {
     "explode": {

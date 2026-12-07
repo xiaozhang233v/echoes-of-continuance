@@ -1,9 +1,9 @@
 {
   "passed": true,
   "command": [
-    "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\sprite-gen\\.venv\\Scripts\\python.exe",
-    "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\.scratch\\run_selected_export4.py",
-    "C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\.scratch\\move-integration4-export-replay"
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\output\\tools\\sprite-gen\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\.scratch\\run_selected_export4.py",
+    "C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\.scratch\\move-integration4-export-replay"
   ],
   "exit_code": 0,
   "idempotent_manifest_and_png": true,

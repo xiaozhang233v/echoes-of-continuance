@@ -1,32 +1,32 @@
-# Elias 2D 制作计划 · 完整关键帧优先
+# Elias 2D production plan · Full-body keyframes first
 
-2026-09-28：原部件优先计划被用户否决，旧实现停用。以下按用户修订要求执行。
+2026-09-28: The user rejected the original parts-first plan and the previous implementation was retired. Follow the revised requirements below.
 
-## 阶段一：绘图与静态审查
+## Stage one: Drawing and static review
 
-- [x] 检查旧图及实现，记录独立缩放、猜测锚点和无人体关键姿势的问题。
-- [x] 停用旧动画入口，保留旧文件用于追溯。
-- [x] 绘制简化角色的站立／准备比例候选图（尚未锁定）。
-- [x] 绘制行走八关键姿势初稿；分两个支撑半周期并修正经过帧。
-- [x] 单独绘制跑步关键姿势，区分支撑与腾空；修正左脚缓冲落点。
-- [x] 绘制起跳／落地、闪避、攻击及辅助动作的完整身体关键姿势初稿。
-- [x] 逐张检查并记录问题与完整提示词，建立唯一静态入口。
-- [x] 修正跨图头身、行走上肢、闪避衔接及斩击肘弯等主要问题；武器和护甲细线仍列入最终统一项。
-- [x] 依据用户继续制作指示与比例反馈，修关键帧后再制作中间帧，并完成两轮视觉审查；最终美术验收另行进行。
+- [x] Inspect the previous art and implementation. Record independent scaling, guessed anchors and missing anatomical key poses.
+- [x] Disable the old animation entry point and retain the files for traceability.
+- [x] Draw candidate standing/ready proportions for the simplified character (still awaiting approval).
+- [x] Draw an initial set of eight walking key poses. Separate the two support half-cycles and correct the passing poses.
+- [x] Draw running key poses separately. Distinguish support from flight and correct the left foot's cushioned landing point.
+- [x] Draw initial full-body key poses for takeoff/landing, dodge, attack and supporting actions.
+- [x] Inspect each drawing, record issues and full prompts, and provide a single static review entry point.
+- [x] Correct major issues including head/body proportions across sheets, walking arm motion, dodge transitions and elbow bend during the slash. Weapon and armor fine lines remain for final unification.
+- [x] Following the user's direction to continue and feedback on proportions, correct keyframes before drawing in-betweens and complete two visual reviews. Final art acceptance follows separately.
 
-## 阶段二：连续动作（当前为向右审查稿）
+## Stage two: Continuous movement (current review draft faces right)
 
-- [x] 统一角色画布、足底基准与尺寸；修正主要比例漂移及误选后靴的整帧定位跳变。
-- [x] 补实际绘制的中间帧，定义每帧停留时间、循环接缝和动作结束；11动作、90独立绘图、110次帧出现。
-- [ ] 校准世界移动速度与支撑脚落点，避免滑步。
-- [ ] 补最终围巾延迟与闪避拖尾；当前已制作整身呼吸帧、斩击及脉冲独立特效。
-- [x] 校准打击命中、受击停顿和恢复时机，播放器支持0.25×、逐帧和关键帧对照。
+- [x] Standardize the character canvas, sole baseline and size. Fix major proportion drift and whole-frame jumps caused by selecting the rear boot by mistake.
+- [x] Draw actual in-betweens and define exposure, loop seams and endings: 11 actions, 90 unique drawings, 110 frame appearances.
+- [ ] Align world movement speed with support-foot placement to prevent foot sliding.
+- [ ] Add final scarf follow-through and dodge trails. Full-body breathing frames and separate slash and pulse effects are already available.
+- [x] Calibrate hits, hitstop and recovery. The player supports 0.25× speed, frame stepping and keyframe comparison.
 
-## 阶段三：引擎资产（连续动作审查后）
+## Stage three: Engine assets (after continuous-motion review)
 
-- [ ] 独立绘制左向非对称装备素材。
-- [ ] 导入 Godot，检查切换、碰撞、重心和触发事件。
-- [ ] 跨层特效保持身体位置与动量，禁止用特效掩盖动作错误。
+- [ ] Draw separate left-facing assets for asymmetric equipment.
+- [ ] Import into Godot and check transitions, collisions, center of mass and trigger events.
+- [ ] Preserve body position and momentum in cross-layer effects. Effects must never conceal movement errors.
 
-阶段一生成的姿势草图不自动升级为已验收动画，旧数值测试不用于本阶段美术验收。
+Stage-one pose sketches do not automatically qualify as accepted animation. Previous numerical tests are inapplicable to art acceptance at this stage.
 

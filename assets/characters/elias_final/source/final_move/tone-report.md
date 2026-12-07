@@ -1,26 +1,26 @@
-# 动作帧最终打磨第四版 — 2026-11-04
+# Final movement frame polish, version four — 2026-11-04
 
-本报告对应当前离线预览，未接入 game。第四版仅修正17张持武待机/收刀帧的深色衣裤，结果见后半部分。以下移动帧章节保留第三版方法及第二版→第三版数值，15张移动帧和相关输出逐字节不变；v3_baseline 为第二版历史基准。
+This report covers the current offline preview without game integration. Version four changes only dark clothing in 17 armed idle/stow frames; results are in the latter half. Movement sections retain version three's method and version two→three values. The 15 movement frames and related outputs are byte-identical. v3_baseline is the historical version-two baseline.
 
-## 方法与验收边界
+## Method and acceptance limits
 
-- 深色衣裤、围巾按当前调色板亮度、3×3 邻域平均亮度、y、x 排序；邻域只计不透明、非描边、非青色像素。目标为 idle0 同材质全部像素按亮度排序，第 i 名取 floor(i×目标数/像素数)。允许同色拆分，不用随机数或抖动。
-- 只对深色衣裤在精确匹配后加上限：s 为校色前亮度、n 为匹配后亮度，若 n > s−6，则换成 NEUTRAL 中最接近 s−12 的颜色。深衣标准差须 ≤16.5，不再要求其逐色占比匹配 idle。
-- 围巾映射完全保留，逐色占比差须 ≤0.01、蓝减红均值差须 ≤1.5；棕色、靴子、皮肤和两类头发映射保持原算法。脸部保护优先，统计仍用原固定掩膜；五类 P10/中位数及暖棕头发四项须 ≤4。
-- 孤立点恢复原审计口径：中心与四邻均不透明，且四个亮度差均严格大于30；统计全图，包括受保护区域。只统计，不执行去点处理；每帧不得高于本任务开始前实测值。
-- 身体形状/alpha、描边、青色、头发、皮肤和脸部保护区逐像素不变；保持原脸部与武器排除规则。
-- j1 武器左上角保持 (101,70)，全部15帧完整 alpha 与武器保护像素不变。原背武器的连通、重叠、下半部重叠、切口隐藏等断言全部执行。
-- `back_track.json` 不写入；当前身体哈希和背武器验收写入 `tone-validation.json`。`--polish-check` 重建并调用原背武器断言函数。
+- Sort dark clothing and scarf pixels by current palette luminance, mean 3×3 neighborhood luminance, y and x. Include only opaque, non-outline, non-cyan neighbors. Sort all pixels of the corresponding idle0 material by luminance. For rank i use floor(i×target count/pixel count). A single color may split. No randomness or dithering.
+- Only dark clothing gets a cap after exact matching: with s as pre-correction luminance and n as matched luminance, if n > s−6 replace with the NEUTRAL color nearest s−12. Dark clothing standard deviation must be ≤16.5. Its per-color proportions no longer need to match idle.
+- Scarf mapping is fully retained: per-color proportion difference ≤0.01 and mean blue-minus-red difference ≤1.5. Brown, boots, skin and both hair categories keep the original algorithm. Face protection takes priority and statistics use the original fixed masks. The five material P10/median deviations and four warm-brown hair measures must be ≤4.
+- Isolated pixels return to the original audit definition: center and four neighbors opaque, all four luminance differences strictly greater than 30. Count over the entire image including protected areas. Count only, without despiking. No frame may exceed its measured starting count.
+- Body shape/alpha, outlines, cyan, hair, skin and protected face regions remain pixel-identical. Original face/weapon exclusion rules stay in force.
+- j1 weapon top left remains (101,70). All 15 frames preserve full alpha and protected weapon pixels. Ran all original back weapon assertions for connectivity, overlap, lower overlap and hidden cut end.
+- `back_track.json` is not written. Current body hashes and back weapon checks go into `tone-validation.json`. `--polish-check` rebuilds and invokes the original back weapon assertions.
 
-## 移动帧结果
+## Movement frame results
 
-- 五类 P10/中位数最大绝对偏差 3.235；暖棕头发四项最大偏差 2.822。
-- 深衣标准差最大 15.168；孤立点合计 2574 → 2539。
-- 任务引用 st2 上一版孤立点157；按旧脚本统计定义，对本任务开始时文件实测为 153，本版 148。以冻结实测值验收，未将引用值冒充当前基线。
-- idle0 深衣标准差 14.992、蓝减红 -6.474；围巾标准差 31.405、蓝减红 -55.295。
-- 全部分位数、暖发四项、直方图、映射及灰发偏差保存在 `tone-validation.json`。
+- Maximum absolute deviation across five material P10/medians 3.235; maximum deviation across four warm-hair measures 2.822.
+- Maximum dark clothing standard deviation 15.168; total isolated pixels 2574 → 2539.
+- The task cites 157 isolated pixels for previous st2. Under the old script definition the actual starting file measured 153 and this version 148. Acceptance uses the frozen measured baseline, keeping the cited value distinct.
+- idle0 dark clothing standard deviation 14.992, blue minus red -6.474; scarf standard deviation 31.405, blue minus red -55.295.
+- All quantiles, four warm-hair measures, histograms, mappings and gray-hair deviations are in `tone-validation.json`.
 
-| 帧 | 深衣标准差 前→后 (后−idle) | 深衣蓝−红 前→后 (后−idle) | 围巾标准差 前→后 (后−idle) | 围巾蓝−红 前→后 (后−idle) | 围巾逐色占比最大差 前→后 | 孤立点 前→后 |
+| Frame | Dark clothing standard deviation, before → after (after − idle) | Dark clothing blue − red, before → after (after − idle) | Scarf standard deviation, before → after (after − idle) | Scarf blue − red, before → after (after − idle) | Largest per-color scarf proportion difference, before → after | Isolated pixels, before → after |
 |---|---|---|---|---|---:|---:|
 | rs1 | 14.943 → 14.421 (-0.571) | -6.465 → -5.948 (+0.526) | 31.407 → 31.407 (+0.001) | -55.300 → -55.300 (-0.005) | 0.00148 → 0.00148 | 163 → 162 |
 | rs2 | 14.904 → 12.405 (-2.586) | -6.470 → -5.963 (+0.512) | 31.427 → 31.427 (+0.021) | -55.203 → -55.203 (+0.092) | 0.00192 → 0.00192 | 184 → 177 |
@@ -38,36 +38,36 @@
 | d2 | 14.988 → 14.988 (-0.003) | -6.467 → -6.467 (+0.007) | 31.472 → 31.472 (+0.067) | -55.343 → -55.343 (-0.048) | 0.00192 → 0.00192 | 184 → 184 |
 | d3 | 14.953 → 14.953 (-0.038) | -6.469 → -6.469 (+0.005) | 31.377 → 31.377 (-0.029) | -55.261 → -55.261 (+0.034) | 0.00183 → 0.00183 | 153 → 153 |
 
-## 未达标与仍不理想之处
+## Unmet targets and remaining limitations
 
-- 强制验收未达标：无。
-- 灰发沿用旧结果，仍有小样本离散色阶偏差。脸部保护像素保持原色，故围巾最终直方图不要求绝对相等，按逐色差0.01验收。
+- Mandatory acceptance failures: none.
+- Gray hair retains prior results, including discrete palette-level deviations in small samples. Protected face pixels retain original colors, so the final scarf histogram is checked against the 0.01 per-color tolerance rather than requiring an exact match.
 
-## 输出与复验
+## Outputs and recheck
 
-- 已重建15帧、detail/hair/back-tool 对比、jump-backtool 条图、move-sheet 和六个移动 GIF；GIF 逐tick解码核对 RGB、累计时间及4倍慢速。
-- 全部非深衣像素相对冻结第二版输出的哈希断言通过，围巾、皮带、口袋等非深衣区域不因本轮上限改变。保留原形状、alpha、描边、青色、脸部、武器和背后武器全部断言。
-- 本轮仅做静态图像与 GIF 解码/时序检查，不据此宣称实时播放无闪烁。
-- `python -B tone_correct.py --polish` 重建移动输出；`python -B tone_attacks.py` 重建攻击及衔接输出；`python -B tone_correct.py --polish-check` 只读复验移动输出。使用仓库 `output/tools/sprite-gen/.venv/Scripts/python.exe`，脚本均在本目录。
-- 不提交、不推送、不切分支；不联网，不使用图像生成服务。
+- Rebuilt 15 frames, detail/hair/back-tool comparisons, jump-backtool strip, move-sheet and six movement GIFs. Decoded GIFs tick by tick to check RGB, cumulative time and 4× slow motion.
+- All non-dark-clothing pixels passed hash checks against frozen version-two output. The new cap does not affect scarf, belt, pockets or other non-dark-clothing regions. Shape, alpha, outline, cyan, face, weapon and back weapon assertions remain.
+- This pass used static images and GIF decoding/timing checks. It does not establish flicker-free real-time playback.
+- `python -B tone_correct.py --polish` rebuilds movement outputs. `python -B tone_attacks.py` rebuilds attacks and transitions. `python -B tone_correct.py --polish-check` performs a read-only movement recheck. Use repository `output/tools/sprite-gen/.venv/Scripts/python.exe`; scripts are in this directory.
+- No commit, push, branch switch, network or image generation service.
 
 <!-- attack-polish-report:start -->
-## 攻击、持武器待机与收起：第四版局部修正
+## Attacks, armed idle and stow: version-four scoped correction
 
-- 复验 43 张；本轮只更新12张 idle_armed、stow 前5张和3张受影响对比图。26张攻击/弹开及15张移动新帧的文件 SHA-256 与本轮运行前相同，stow 后7张未处理。
-- 17张衔接的深色衣裤完全跳过精确匹配和亮度上限，保留 game 原像素；围巾精确匹配、棕色、靴子、皮肤和头发映射不变。其他41张仍沿用第三版深衣处理。
-- 本轮前后对照使用第三版 validation.json 的实测值；后面的全43张指标表继续保留第二版 v3_baseline 对照。对比图沿用原校色基线。所有数值使用原图固定材质掩膜。
-- 17 张衔接继续锁定脸部出现的皮肤调色板颜色，并保持全帧同类同色像素；26 张攻击/弹开脸部保持原校色基线结果。两张指定 stow 衔接的皮肤超差仅在修前已有且全部皮肤像素不变时列为只报告项。
-- 尺寸、alpha、描边、青色灯带、武器保护区、未分类区、脸部及保存后像素回读断言均通过；17张全部非深衣像素与运行前输出逐像素相同。±4 验收未达标 0 项，另有既存皮肤超差 2 项沿用只报告规则；围巾验收未达标 1 项；按第二版基准的深衣标准差/孤立点未达标 21 项。
-- 深衣标准差最大 15.358；孤立点合计 6629 → 6585。
-- 本轮17张深衣共 14340 个像素与 game 原图逐像素相同，中位数偏差全部从 -9.886 回到 0；深衣标准差最大 15.358。
-- 对照第三版，本轮孤立点有 9 帧增加（见下表），未满足不增加要求；恢复原深衣像素后保留这些实测结果，不额外去点。
-- 运行前冻结并断言 4150 个受保护文件 SHA-256 不变，覆盖其余 final_move 输出及完整 game/、out_final_bh120/、final_combo/；文件清单不增不减。
-- `tone-attacks/validation.json` 按范围要求保持第三版原字节，是历史记录，不代表第四版17张帧的当前指标/哈希。第四版实测与当前输出哈希在本报告；灰发仍只报告。
+- Rechecked 43 frames. This pass updated only 12 idle_armed frames, the first 5 stow frames and 3 affected comparison images. The 26 new attack/deflect and 15 movement frame files retain their pre-run SHA-256 hashes. The final 7 stow frames were left unprocessed.
+- Dark clothing in 17 transitions skips exact matching and luminance capping entirely to preserve original game pixels. Exact scarf matching and brown, boot, skin and hair mappings are unchanged. The other 41 frames retain version-three dark clothing processing.
+- This pass compares measured version-three validation.json values before and after. The later metrics table for all 43 frames retains its version-two v3_baseline comparison. Comparison images use the original color-correction baseline. All measurements use fixed source material masks.
+- The 17 transitions still lock the skin palette colors visible on the face and preserve same-category, same-color pixels throughout each frame. Faces in 26 attacks/deflects retain their original color-correction baseline. Skin deviations in two specified stow transitions are report-only only if already present before correction with every skin pixel unchanged.
+- Dimensions, alpha, outline, cyan light strips, protected weapon area, unclassified regions, face and saved-pixel readback assertions passed. All non-dark-clothing pixels of the 17 frames match pre-run output pixel for pixel. There are 0 failures against ±4 plus 2 pre-existing report-only skin deviations; 1 scarf acceptance failure; 21 dark clothing standard deviation/isolated-pixel failures against version two.
+- Maximum dark clothing standard deviation 15.358. Isolated pixels total 6629 → 6585.
+- Across the 17 frames all 14340 dark clothing pixels match original game art pixel for pixel. Every median deviation returned from -9.886 to 0. Maximum dark clothing standard deviation is 15.358.
+- Against version three, isolated pixel counts increased in 9 frames (below), missing the no-increase requirement. Restoring original dark clothing pixels preserves these measurements without additional despiking.
+- Froze and checked SHA-256 for 4150 protected files, covering remaining final_move outputs and all of game/, out_final_bh120/ and final_combo/. The inventory is unchanged.
+- `tone-attacks/validation.json` retains its original version-three bytes as scoped. It is a historical record and does not reflect current metrics/hashes for the 17 version-four frames. This report records version-four measurements and output hashes. Gray hair remains report-only.
 
-### 本轮17张：第三版 → 第四版
+### 17 frames this pass: version three → version four
 
-| drawing | 与 game 相同的深衣像素数 | 深衣 P10 偏差 | 深衣中位数偏差 | 深衣 σ | 孤立点 |
+| drawing | Dark clothing pixels matching the game | Dark clothing P10 deviation | Dark clothing median deviation | Dark clothing σ | Isolated pixels |
 |---|---:|---:|---:|---:|---:|
 | armed_b00 | 848 | +0.000 → +0.000 | -9.886 → +0.000 | 13.908 → 14.213 | 143 → 142 |
 | armed_b01 | 885 | +0.000 → +0.000 | -9.886 → +0.000 | 13.629 → 14.027 | 140 → 142 |
@@ -87,13 +87,13 @@
 | tw_stow_0__stow_1_m | 845 | +0.000 → +0.000 | -9.886 → +0.000 | 10.987 → 12.191 | 136 → 134 |
 | stow_1 | 871 | +0.000 → +0.000 | -9.886 → +0.000 | 12.585 → 13.217 | 128 → 130 |
 
-本轮孤立点增加：armed_b01 +2；armed_b02 +3；armed_b03 +2；armed_b07 +2；armed_b08 +3；armed_b09 +2；tw_armed__stow_0_2 +3；stow_0 +4；stow_1 +2。
+Isolated pixel increases this pass: armed_b01 +2; armed_b02 +3; armed_b03 +2; armed_b07 +2; armed_b08 +3; armed_b09 +2; tw_armed__stow_0_2 +3; stow_0 +4; stow_1 +2.
 
-### 逐帧指标
+### Per-frame metrics
 
-每格为第二版实测 → 本版（本版减 idle0）；σ 为亮度标准差，B−R 为蓝减红均值。深衣 σ ≤16.5；仅围巾逐色占比最大绝对差须 ≤0.01、B−R 绝对差须 ≤1.5。深衣逐色差仅展示。孤立点按全图不透明四邻、各亮度差 >30 统计，每帧不得增加。
+Each cell shows measured version two → current (current minus idle0). σ is luminance standard deviation, B−R is mean blue minus red. Dark clothing σ ≤16.5. Only scarf has required maximum absolute per-color proportion difference ≤0.01 and absolute B−R difference ≤1.5. Dark clothing per-color differences are informational. Count isolated pixels over the full image with four opaque neighbors and each luminance difference >30. No frame may increase.
 
-| drawing | 深衣 σ | 深衣 B−R | 围巾 σ | 围巾 B−R | 深衣逐色最大差（报告） | 围巾逐色最大差 | 孤立点 前→后 |
+| drawing | Dark clothing σ | Dark clothing B−R | Scarf σ | Scarf B−R | Maximum per-color dark clothing difference (report) | Maximum per-color scarf difference | Isolated pixels, before → after |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | combo_a1 | 14.91 → 12.52 (-2.47) | -6.48 → -5.96 (+0.51) | 31.38 → 31.38 (-0.02) | -55.18 → -55.18 (+0.11) | 0.047228 | 0.002243 | 218 → 218 |
 | combo_a2 | 14.97 → 13.65 (-1.35) | -6.47 → -5.94 (+0.53) | 31.44 → 31.44 (+0.03) | -55.25 → -55.25 (+0.04) | 0.046601 | 0.001565 | 182 → 179 |
@@ -139,9 +139,9 @@
 | tw_stow_0__stow_1_m | 14.92 → 12.19 (-2.80) | -6.48 → -5.68 (+0.79) | 31.58 → 31.58 (+0.18) | -55.05 → -55.05 (+0.25) | 0.232402 | 0.013670 | 133 → 134 |
 | stow_1 | 14.93 → 13.22 (-1.77) | -6.48 → -6.09 (+0.39) | 31.47 → 31.47 (+0.06) | -55.14 → -55.14 (+0.15) | 0.117644 | 0.005926 | 129 → 130 |
 
-### 分位数及暖发验收
+### Quantile and warm-hair acceptance
 
-| drawing | 五类 P10/中位数最大偏差（含只报告皮肤） | 暖发四项最大偏差 | 灰发四项最大偏差（报告） |
+| drawing | Maximum five-category P10/median deviation (including report-only skin) | Maximum deviation of four warm-hair metrics | Maximum deviation of four gray-hair metrics (report) |
 |---|---:|---:|---:|
 | combo_a1 | 2.324 | 0.180 | 3.924 |
 | combo_a2 | 0.000 | 0.093 | 3.924 |
@@ -187,52 +187,52 @@
 | tw_stow_0__stow_1_m | 33.281 | 2.602 | 2.936 |
 | stow_1 | 2.324 | 3.947 | 34.274 |
 
-强制验收未达标：无。
+Mandatory acceptance failures: none.
 
 
-深衣标准差/孤立点未达标：
+Dark clothing standard deviation/isolated-pixel failures:
 
-- combo_a5：isolated increase = +3.000000。
-- combo_b2：isolated increase = +5.000000。
-- combo_b5：isolated increase = +3.000000。
-- combo_t2：isolated increase = +5.000000。
-- combo_t4：isolated increase = +2.000000。
-- combo_c3：isolated increase = +2.000000。
-- armed_b00：isolated increase = +1.000000。
-- armed_b01：isolated increase = +3.000000。
-- armed_b02：isolated increase = +3.000000。
-- armed_b03：isolated increase = +3.000000。
-- armed_b04：isolated increase = +2.000000。
-- armed_b05：isolated increase = +2.000000。
-- armed_b06：isolated increase = +1.000000。
-- armed_b07：isolated increase = +3.000000。
-- armed_b08：isolated increase = +3.000000。
-- armed_b09：isolated increase = +3.000000。
-- armed_b10：isolated increase = +2.000000。
-- armed_b11：isolated increase = +2.000000。
-- stow_0：isolated increase = +3.000000。
-- tw_stow_0__stow_1_m：isolated increase = +1.000000。
-- stow_1：isolated increase = +1.000000。
+- combo_a5: isolated increase = +3.000000.
+- combo_b2: isolated increase = +5.000000.
+- combo_b5: isolated increase = +3.000000.
+- combo_t2: isolated increase = +5.000000.
+- combo_t4: isolated increase = +2.000000.
+- combo_c3: isolated increase = +2.000000.
+- armed_b00: isolated increase = +1.000000.
+- armed_b01: isolated increase = +3.000000.
+- armed_b02: isolated increase = +3.000000.
+- armed_b03: isolated increase = +3.000000.
+- armed_b04: isolated increase = +2.000000.
+- armed_b05: isolated increase = +2.000000.
+- armed_b06: isolated increase = +1.000000.
+- armed_b07: isolated increase = +3.000000.
+- armed_b08: isolated increase = +3.000000.
+- armed_b09: isolated increase = +3.000000.
+- armed_b10: isolated increase = +2.000000.
+- armed_b11: isolated increase = +2.000000.
+- stow_0: isolated increase = +3.000000.
+- tw_stow_0__stow_1_m: isolated increase = +1.000000.
+- stow_1: isolated increase = +1.000000.
 
-上述孤立点列表沿用第二版基准，包含冻结攻击帧的既存超差；本轮第三版到第四版的变化以17张表为准。未增加去点步骤、调整掩膜或放宽验收。
+The isolated-pixel list above uses the version-two baseline and includes existing deviations in frozen attack frames. For version three to four, use the 17-frame table. No despiking step, mask adjustment or relaxed acceptance.
 
-既存皮肤只报告项：
+Existing report-only skin items:
 
-- tw_armed__stow_0_2：皮肤 p10 相对 idle0 +36.018 → +36.018；全部 144 个皮肤像素逐像素不变。
-- tw_stow_0__stow_1_m：皮肤 median 相对 idle0 -33.281 → -33.281；全部 259 个皮肤像素逐像素不变。
+- tw_armed__stow_0_2: skin p10 relative to idle0 +36.018 → +36.018. All 144 skin pixels are pixel-identical.
+- tw_stow_0__stow_1_m: skin median relative to idle0 -33.281 → -33.281. All 259 skin pixels are pixel-identical.
 
-围巾逐色占比 ≤0.01、蓝减红差 ≤1.5 未达标：
+Failures against scarf per-color proportion ≤0.01 and blue-minus-red difference ≤1.5:
 
-- tw_stow_0__stow_1_m：围巾浅布 palette_max = +0.013670。
-- tw_stow_0__stow_1_m 的围巾浅布有 61 个像素，目标有 295 个像素；严格按规定 floor 取样，未调整分配或放宽阈值。超差颜色：
-  - #5：3/61 对 18/295，占比差 -0.011837。
-  - #6：12/61 对 54/295，占比差 +0.013670。
+- tw_stow_0__stow_1_m: light scarf fabric palette_max = +0.013670.
+- tw_stow_0__stow_1_m has 61 light scarf pixels versus 295 target pixels. Used the specified floor sampling without adjusting allocation or loosening thresholds. Out-of-tolerance colors:
+  - #5: 3/61 versus 18/295, proportion difference -0.011837.
+  - #6: 12/61 versus 54/295, proportion difference +0.013670.
 
-### stow 后 7 张：未处理的亮度差
+### Last 7 stow frames: untreated luminance differences
 
-比较对象为修正后 stow 前 5 张同材质的合并像素均值；表格数值为后 7 张原图均值减该基准。后 7 张没有武器轨迹，沿用原有保守头背排除区，尤其头发/皮肤样本存在遮挡不确定性；空样本写为 —。
+For each material, the reference is the combined mean of all pixels in the first 5 corrected stow frames. Table values subtract this from the original means of the final 7. Those 7 have no weapon tracking and retain the original conservative head/back exclusion region. Occlusion makes hair/skin samples especially uncertain. Empty samples are shown as —.
 
-| drawing | 深色衣裤 | 棕色 | 靴子 | 围巾 | 皮肤 |
+| drawing | Dark clothing | Brown | Boots | Scarf | Skin |
 |---|---:|---:|---:|---:|---:|
 | tw_stow_1__stow_2_m | -0.518 | -1.698 | +2.513 | -9.556 | +6.290 |
 | stow_2 | -2.232 | -2.673 | +2.733 | +22.187 | -5.395 |
@@ -242,18 +242,18 @@
 | stow_4 | -0.839 | -2.401 | +2.596 | +14.011 | +9.525 |
 | tw_stow_4__idle_m | +0.184 | +1.336 | +2.309 | -1.994 | -1.047 |
 
-前 5 张合并亮度基准：深色衣裤 54.439；皮带和绑腿棕色 64.365；靴子 62.016；围巾浅布 172.036；皮肤 165.978。
+Combined luminance baseline for first 5: dark clothing 54.439; brown belt and leg wraps 64.365; boots 62.016; light scarf fabric 172.036; skin 165.978.
 
-### 输出与检查
+### Outputs and checks
 
-- `attack-tone-compare.png`：六片段各首/中/尾；stow 只取已修正前 5 张。`hand-tone-review.png`：手部及邻近细节前后对照。
-- `attack_1-review.png`、`attack_2-review.png`、`attack_3-review.png`、`deflect-review.png` 与 `transition-review-0.png`、`transition-review-1.png` 保留 manifest 的全部帧顺序。每格上方是原始帧，下方是当前预览；stow 后 7 张上下均为原图并标注未处理。
-- 三个攻击 GIF 保持原文件字节，逐帧解码校验颜色和累计时长；四张攻击/弹开 review、手部对比图、移动对比图和六个移动 GIF 均保持原字节。
-- 本轮仅更新 attack-tone-compare.png、transition-review-0.png、transition-review-1.png；保持原布局及未修正区域。静态检查不代表实时播放无闪烁。
-- 灰发离散色阶偏差、两项既存皮肤偏差及未处理 stow 后 7 张的亮度落差仍保留，未扩大本轮修改范围。
-- 复验/重建：使用仓库 Python 执行 `-B tone_attacks.py`，只写上述17帧、3张对比图和本报告，并断言其余文件哈希不变；继承的孤立点/围巾验收仍会如实以非零退出报告。`-B tone_correct.py --polish-check` 只读复验15张移动帧、6个GIF和原背武器断言。
+- `attack-tone-compare.png`: first/middle/last of six clips; stow uses only its first 5 corrected frames. `hand-tone-review.png`: before/after hands and adjacent details.
+- `attack_1-review.png`, `attack_2-review.png`, `attack_3-review.png`, `deflect-review.png`, `transition-review-0.png` and `transition-review-1.png` retain full manifest frame order. Each cell shows the original frame above and current preview below. The last 7 stow frames show the source in both positions and are marked untreated.
+- Three attack GIFs retain original file bytes. Decoding checked colors and cumulative duration per frame. Four attack/deflect review sheets, hand comparisons, movement comparisons and six movement GIFs retain original bytes.
+- Only attack-tone-compare.png, transition-review-0.png and transition-review-1.png were updated this pass, retaining original layouts and untreated areas. Static inspection does not establish flicker-free real-time playback.
+- Discrete gray-hair palette deviations, two existing skin deviations and luminance differences in the last 7 untreated stow frames remain outside this pass's scope.
+- Recheck/rebuild: run `-B tone_attacks.py` with repository Python to write only the 17 specified frames, 3 comparison sheets and this report, asserting other file hashes unchanged. Inherited isolated-pixel/scarf failures still report a nonzero exit. `-B tone_correct.py --polish-check` performs read-only verification of 15 movement frames, 6 GIFs and original back weapon assertions.
 
-### 第四版17张输出 SHA-256
+### Version-four SHA-256 hashes for 17 output frames
 
 | drawing | SHA-256 |
 |---|---|

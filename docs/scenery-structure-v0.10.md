@@ -1,40 +1,40 @@
-# v0.10 场景结构与货运平台核对
+# v0.10 Scene structure and freight platform review
 
-这一轮纠正 v0.9 的三个根本问题：两个时间层分别摆放斜坡；用错位坑洞制造切层要求，再补文字解释；平台在 60 Hz 物理步长上直接绘图，且速度只有 52 px/s。
+This pass addresses three underlying v0.9 issues: slopes were placed independently in the two layers, mismatched pits forced switching and needed explanatory text, and the platform drew directly at the 60 Hz physics step while moving only 52 px/s.
 
-## 同一建筑的完整与损坏状态
+## Intact and damaged states of the same building
 
-| 构件 | 记忆层 | 现实层 |
+| Component | Memory | Present |
 |---|---|---|
-| R-01 装卸坡 | 1090–1250 的完整坡道 | 同一位置、同一坡形，表面磨损 |
-| CL-04 顶板 | 740–900 原顶板及固定件 | 正下方掉落的薄板，边缘有厚度、钢筋与支撑碎块；顶部缺口仍在原处 |
-| CL-05 顶梁 | 900–1130、长 230 厚 70 的梁 | 相应长度和厚度的倾斜梁，底端嵌入地面；删除原矩形障碍皮，绘图与凸多边形碰撞一致 |
-| TR-02 货台 | 轨道、滚轮、吊杆和载台成套运动 | 同一轨道缺口及下面的掉落载台 |
-| R-02 西侧维护坡 | 从 3720,610 到 3960,430 的约 300 px 板 | 保留下端固定点，板塌向 4016,566；原上端螺栓和支架断口仍可见 |
-| S-03 东侧阶梯 | 原三段阶梯 | 原阶梯安装点与掉落踏板，残骸无法替代完整上行路线 |
-| F-02 转运楼板 | 1450–1720 完整楼板 | 同一楼板开裂塌落，保留两端断面与井壁管线 |
-| H-01 检修口 | 2420–2610、带中缝的双盖板 | 同一铰接点，两块盖板折入井内 |
+| R-01 loading ramp | Intact ramp from 1090–1250 | Same position and slope, worn surface |
+| CL-04 ceiling slab | Original slab and fasteners from 740–900 | Thin slab fallen directly below, with edge thickness, rebar and supporting debris. The ceiling gap remains at its original position |
+| CL-05 ceiling beam | Beam from 900–1130, length 230, thickness 70 | Tilted beam of corresponding length and thickness, lower end embedded in the ground. Removed rectangular obstacle skin. Drawing matches convex polygon collision |
+| TR-02 freight carrier | Track, wheels, hangers and carrier form a moving assembly | Gap in the same track with the fallen carrier below |
+| R-02 west maintenance ramp | Approximately 300 px slab from 3720,610 to 3960,430 | Lower anchor remains. Slab collapsed toward 4016,566. Original upper bolts and broken bracket remain visible |
+| S-03 east stairs | Original three flights | Original mounting points and fallen treads. Debris cannot substitute for the complete way up |
+| F-02 transfer floor | Intact floor from 1450–1720 | Same slab fractured and collapsed, exposing broken faces at both ends and shaft-wall pipes |
+| H-01 inspection opening | Double covers with a central seam from 2420–2610 | Covers folded into the shaft on the original hinges |
 
-移除旧现实层 2600–2780 的额外坑。通过 H-01 时在井前进入记忆层，从完整盖板通过；井后恢复现实层。这里的通行差异来自建筑损坏，不再依赖两个时代凭空错位的地洞。开局医疗室仍完全封闭，外部建筑仍只从末端观察窗显露。
+Removed the extra pit at 2600–2780 in the old Present. Before H-01, enter Memory, cross its intact covers and switch back to Present beyond the shaft. The route difference follows from structural damage without inventing offset holes in different eras. The opening medical room remains fully enclosed and exterior buildings appear only through the final observation window.
 
-## 平台动画
+## Platform animation
 
-- 最高速度 52 → 160 px/s，约为原来的 3.1 倍；加速、制动均为 480 px/s²，两端停靠 0.9 秒。
-- 载台、吊杆、滚轮都挂在真实移动碰撞体下，滚轮下沿与导轨上沿接触。
-- 启用原生物理插值；人物、载台和镜头按同一物理时序运行。桥与门的独立绘图也插值到相同物理位置，复位时清除旧插值。
-- 144 FPS 原生画面像素检查：旧版匀速段停帧 374/585（63.9%）；本版 2/338（0.6%），最大单帧位移 2 px。该指标针对固定测试机与脚本采样，不是所有设备的帧率保证。
-- 暂停状态下连续 24 个渲染帧的载台与人物区域像素完全相同；恢复保留停靠或移动阶段。
+- Maximum speed increased from 52 → 160 px/s, about 3.1 times the original. Acceleration and braking are both 480 px/s², with 0.9-second stops at either end.
+- The carrier, hangers and wheels are children of the actual moving collision body. The bottom of each wheel meets the top of the rail.
+- Native physics interpolation is enabled. Character, carrier and camera use the same physics timing. Separate bridge and door drawings interpolate to the same physical positions and clear previous interpolation on reset.
+- At 144 FPS, native image pixel checks found stationary frames during constant-speed movement dropped from 374/585 (63.9%) to 2/338 (0.6%), with maximum displacement of 2 px per frame. This describes the fixed test machine and scripted sample, without promising a frame rate on other devices.
+- Carrier and character pixels were identical through 24 consecutive render frames while paused. Resuming preserves the docking or travel phase.
 
-采用 Godot 原生插值依据：[Godot 物理插值文档](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/using_physics_interpolation.html)。
+Native interpolation follows the [Godot physics interpolation documentation](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/using_physics_interpolation.html).
 
-## 再次复核与修正
+## Follow-up review and fixes
 
-首次修正后，又发现主坍塌障碍仍像完整竖墙，装卸坡标识受到前景柱遮挡。已将大块障碍替换为同源倾斜断梁，并补原顶梁；扩大该标识的前景淡化范围。西坡两时代截图改用同一机位，便于直接比较。
+After the initial fix, the main collapse obstacle still resembled an intact vertical wall and a foreground post obscured the loading ramp sign. Replaced the obstacle with a tilted broken beam matching its source and added the original overhead beam. Enlarged the foreground fade area around the sign. The west ramp screenshots now use the same viewpoint in both eras for direct comparison.
 
-独立复核结合源码与新截图检查了梁板长度、位置、固定点、碰撞轮廓、前景支撑、切层与主谜题路径。已关闭上述两项意见。旧闪避回归测试使用原方块的硬编码边界，现改用独立直墙夹具，继续验证真实物理阻挡；平台暂停测试则同时检查计时恢复及停靠期结束后的离站，避免把正常停靠当成卡住。
+Independent review used source and fresh screenshots to check slab/beam lengths, positions, anchors, collision outlines, foreground support, switching and the main puzzle route. Both findings above were closed. The old dodge regression hard-coded the original block boundary. A separate straight-wall fixture now continues testing real physical blockage. The platform pause test checks both timer recovery and departure after docking, so a normal stop cannot be mistaken for a stall.
 
-## 验证材料
+## Verification material
 
-最终统计、原生导出版的完整按键通关结果及 SHA256 见发行包 VERIFICATION.txt。previews 内含 26 张场景/状态截图、3 张分层图及十秒 carrier-motion.gif。录制用隔离取景点进入场景后以真实输入登车；完整通关脚本则从开局走到出口，不传送角色、不授予任务进度。
+The release's VERIFICATION.txt contains final totals, the native export's full input-driven playthrough result and SHA256. previews contains 26 scene/state screenshots, 3 layer images and a ten-second carrier-motion.gif. The recording enters at an isolated camera position and boards with real input. The full playthrough walks from opening to exit without teleporting the character or granting objective progress.
 
-本轮未新增音效或角色正式动画。当前仍是短开场原型；自动检查和画面复核不能代替真人首次游玩的节奏判断。
+This pass added no sound effects or final character animation. This remains a short opening prototype. Automated checks and visual review cannot establish the pacing of a first-time human playthrough.

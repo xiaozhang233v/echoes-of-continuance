@@ -144,7 +144,7 @@
       "ticks": 144,
       "loop": true,
       "next": null,
-      "note": "待机（收刀），12 张呼吸循环",
+      "note": "Idle (stowed), 12-drawing breathing loop",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -292,7 +292,7 @@
       "ticks": 144,
       "loop": true,
       "next": "stow",
-      "note": "持武待机；攻击后最多停 90 tick 再收刀",
+      "note": "Armed idle; hold up to 90 ticks after attacking, then stow",
       "hold_last": false,
       "events": [],
       "pivot": [
@@ -345,7 +345,7 @@
       "ticks": 9,
       "loop": false,
       "next": "run",
-      "note": "起跑",
+      "note": "Run start",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -894,7 +894,7 @@
       "ticks": 48,
       "loop": true,
       "next": null,
-      "note": "奔跑循环 48 张（每张 1 tick），vx 736.36（画布 368.2 px/s）",
+      "note": "48-drawing run loop (1 tick each), vx 736.36 (368.2 canvas px/s)",
       "hold_last": false,
       "events": [
         {
@@ -1015,7 +1015,7 @@
       "ticks": 7,
       "loop": false,
       "next": "idle",
-      "note": "刹停",
+      "note": "Run stop",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -1105,7 +1105,7 @@
       "ticks": 8,
       "loop": false,
       "next": "run",
-      "note": "转身：播完后把角色翻转朝向，再播 run",
+      "note": "Turn, flip the character on completion, then play run",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -1189,7 +1189,7 @@
       "ticks": 7,
       "loop": false,
       "next": "crouch",
-      "note": "下蹲",
+      "note": "Crouch",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -1216,7 +1216,7 @@
       "ticks": 36,
       "loop": true,
       "next": null,
-      "note": "蹲住",
+      "note": "Hold crouch",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -1276,7 +1276,7 @@
       "ticks": 7,
       "loop": false,
       "next": "idle",
-      "note": "起身",
+      "note": "Stand up",
       "hold_last": false,
       "events": [],
       "cancel_from": 4
@@ -1435,7 +1435,7 @@
       "ticks": 33,
       "loop": false,
       "next": "idle",
-      "note": "滑铲（闪避），active 段无敌",
+      "note": "Slide (dodge), invulnerable in the active phase",
       "hold_last": false,
       "events": [
         {
@@ -1524,7 +1524,7 @@
       "ticks": 5,
       "loop": false,
       "next": "jump_rise",
-      "note": "起跳",
+      "note": "Takeoff",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -1580,7 +1580,7 @@
       "ticks": 6,
       "loop": true,
       "next": null,
-      "note": "上升（物理决定时长）",
+      "note": "Rise (duration determined by physics)",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -1612,7 +1612,7 @@
       "ticks": 9,
       "loop": true,
       "next": null,
-      "note": "顶点",
+      "note": "Apex",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -1789,7 +1789,7 @@
       "ticks": 12,
       "loop": false,
       "next": null,
-      "note": "下落（物理决定时长）",
+      "note": "Fall (duration determined by physics)",
       "hold_last": true,
       "events": [],
       "cancel_from": 0,
@@ -1832,7 +1832,7 @@
       "ticks": 5,
       "loop": false,
       "next": "idle",
-      "note": "落地",
+      "note": "Landing",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -1963,7 +1963,7 @@
       "ticks": 18,
       "loop": false,
       "next": "double_jump_rise",
-      "note": "二段跳蹬空（骨白气锥）",
+      "note": "Double-jump kick (bone-white air cone)",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -2020,7 +2020,7 @@
       "ticks": 6,
       "loop": true,
       "next": null,
-      "note": "二段跳上升",
+      "note": "Double-jump rise",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -2052,7 +2052,7 @@
       "ticks": 6,
       "loop": true,
       "next": null,
-      "note": "二段跳顶点",
+      "note": "Double-jump apex",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -2194,7 +2194,7 @@
       "ticks": 23,
       "loop": false,
       "next": "idle",
-      "note": "重落地（下落 ≥ 3 身高）",
+      "note": "Heavy landing (drop ≥ 3 body heights)",
       "hold_last": false,
       "events": [
         {
@@ -2389,7 +2389,7 @@
       "ticks": 45,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 1 击：右上到左下斜砍",
+      "note": "Strike 1: diagonal slash from upper right to lower left",
       "hold_last": false,
       "events": [
         {
@@ -2592,7 +2592,7 @@
       "ticks": 38,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 2 击：胸前横砍",
+      "note": "Strike 2: horizontal slash across the chest",
       "hold_last": false,
       "events": [
         {
@@ -2777,7 +2777,7 @@
       "ticks": 41,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 3 击：高举后竖劈",
+      "note": "Strike 3: raise overhead and chop vertically",
       "hold_last": false,
       "events": [
         {
@@ -3003,7 +3003,7 @@
       "ticks": 26,
       "loop": false,
       "next": "idle",
-      "note": "收刀",
+      "note": "Stow",
       "hold_last": false,
       "events": [],
       "pivot": [
@@ -3089,7 +3089,7 @@
       "ticks": 22,
       "loop": false,
       "next": "jump_fall",
-      "note": "空中斩",
+      "note": "Air slash",
       "hold_last": false,
       "events": [
         {
@@ -3147,7 +3147,7 @@
       "ticks": 8,
       "loop": false,
       "next": "plunge_fall",
-      "note": "下砸起势",
+      "note": "Plunge startup",
       "hold_last": false,
       "events": [],
       "cancel_from": null
@@ -3174,7 +3174,7 @@
       "ticks": 2,
       "loop": true,
       "next": null,
-      "note": "下砸直落，vx 2045.45（画布 1022.7 px/s）",
+      "note": "Straight plunge, vx 2045.45 (1022.7 canvas px/s)",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -3294,7 +3294,7 @@
       "ticks": 26,
       "loop": false,
       "next": "idle",
-      "note": "下砸冲击与起身",
+      "note": "Plunge impact and recovery",
       "hold_last": false,
       "events": [
         {
@@ -3485,7 +3485,7 @@
       "ticks": 23,
       "loop": false,
       "next": "idle",
-      "note": "护腕推",
+      "note": "Bracer push",
       "hold_last": false,
       "events": [
         {
@@ -3693,7 +3693,7 @@
       "ticks": 25,
       "loop": false,
       "next": "idle",
-      "note": "护腕脉冲；fire 事件生成光弹",
+      "note": "Bracer pulse; the fire event spawns the bolt",
       "hold_last": false,
       "events": [
         {
@@ -3859,7 +3859,7 @@
       "ticks": 14,
       "loop": false,
       "next": "idle",
-      "note": "受击（首帧闪白）",
+      "note": "Hurt (white flash on first frame)",
       "hold_last": false,
       "events": [
         {
@@ -4069,7 +4069,7 @@
       "ticks": 137,
       "loop": false,
       "next": null,
-      "note": "死亡，最后一帧停住",
+      "note": "Death, hold final frame",
       "hold_last": true,
       "events": [
         {
@@ -4178,7 +4178,7 @@
       "ticks": 10,
       "loop": false,
       "next": "interact",
-      "note": "抬起护腕",
+      "note": "Raise bracer",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -4260,7 +4260,7 @@
       "ticks": 40,
       "loop": true,
       "next": null,
-      "note": "读取终端循环",
+      "note": "Terminal reading loop",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -4331,7 +4331,7 @@
       "ticks": 10,
       "loop": false,
       "next": "idle",
-      "note": "放下护腕",
+      "note": "Lower bracer",
       "hold_last": false,
       "events": [],
       "cancel_from": 4
@@ -4369,7 +4369,7 @@
       "ticks": 24,
       "loop": true,
       "next": null,
-      "note": "被巡犬扑倒压住（循环）；按 K 接 pin_break",
+      "note": "Pinned by a pouncing Hound (loop); press K to enter pin_break",
       "hold_last": false,
       "events": [],
       "cancel_from": null
@@ -4462,7 +4462,7 @@
       "ticks": 20,
       "loop": false,
       "next": "idle",
-      "note": "护腕把压在身上的敌人推开，然后起身",
+      "note": "Push the pinning enemy away with the bracer and stand up",
       "hold_last": false,
       "events": [
         {
@@ -4587,7 +4587,7 @@
       "ticks": 26,
       "loop": false,
       "next": "idle_armed",
-      "note": "砍在重装犬的盾上被弹开：五张新姿势，不掉血、不闪白",
+      "note": "Recoil off the Bulwark shield: five new poses, no damage or white flash",
       "hold_last": false,
       "events": [],
       "pivot": [
@@ -4762,7 +4762,7 @@
       "ticks": 48,
       "loop": false,
       "next": "idle",
-      "note": "被重装犬盾撞飞：闪白、后退、跪地、起身，全程无敌",
+      "note": "Bulwark shield bash: flash white, recoil, kneel and rise, with invulnerability throughout",
       "hold_last": false,
       "events": [
         {
@@ -4833,7 +4833,7 @@
       "ticks": 22,
       "loop": false,
       "next": "idle",
-      "note": "炮犬子弹打中（地面）：闪白、上身后折、踉跄、稳住；击退来自根运动",
+      "note": "Gun Hound shot on ground: flash white, bend back, stumble, steady. Root motion provides knockback",
       "hold_last": false,
       "events": [
         {
@@ -4899,7 +4899,7 @@
       "ticks": 20,
       "loop": false,
       "next": "jump_fall",
-      "note": "炮犬子弹打中（空中）：闪白、后仰、回正；击退由物理给出",
+      "note": "Gun Hound shot in air: flash white, lean back and realign. Physics provides knockback",
       "hold_last": false,
       "events": [
         {
@@ -5086,7 +5086,7 @@
       "ticks": 42,
       "loop": false,
       "next": "idle",
-      "note": "电弧犬放电或电弧区麻痹：闪白、触电一挺、僵直颤抖、松开；cancel_from 前不能操作",
+      "note": "Arc Hound discharge or arc-zone stun: flash white, jolt, shudder in place and release. Controls lock until cancel_from",
       "hold_last": false,
       "events": [
         {
@@ -5106,7 +5106,7 @@
       "ticks": 6,
       "loop": true,
       "next": null,
-      "note": "长距离下落（离开顶点后下落超过 1.5 个身高）",
+      "note": "Long fall (drop more than 1.5 body heights after the apex)",
       "hold_last": false,
       "events": [],
       "frames": [
@@ -5274,7 +5274,7 @@
       "ticks": 144,
       "loop": true,
       "next": null,
-      "note": "待机（收刀），12 张呼吸循环",
+      "note": "Idle (stowed), 12-drawing breathing loop",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -5422,7 +5422,7 @@
       "ticks": 144,
       "loop": true,
       "next": "stow",
-      "note": "持武待机；攻击后最多停 90 tick 再收刀",
+      "note": "Armed idle; hold up to 90 ticks after attacking, then stow",
       "hold_last": false,
       "events": [],
       "pivot": [
@@ -5510,7 +5510,7 @@
       "ticks": 9,
       "loop": false,
       "next": "run",
-      "note": "起跑",
+      "note": "Run start",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -6060,7 +6060,7 @@
       "ticks": 48,
       "loop": true,
       "next": null,
-      "note": "奔跑循环 48 张（每张 1 tick），vx 736.36（画布 368.2 px/s）",
+      "note": "48-drawing run loop (1 tick each), vx 736.36 (368.2 canvas px/s)",
       "hold_last": false,
       "events": [
         {
@@ -6215,7 +6215,7 @@
       "ticks": 8,
       "loop": false,
       "next": "idle",
-      "note": "刹停",
+      "note": "Run stop",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -6306,7 +6306,7 @@
       "ticks": 8,
       "loop": false,
       "next": "run",
-      "note": "转身：播完后把角色翻转朝向，再播 run",
+      "note": "Turn, flip the character on completion, then play run",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -6390,7 +6390,7 @@
       "ticks": 7,
       "loop": false,
       "next": "crouch",
-      "note": "下蹲",
+      "note": "Crouch",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -6417,7 +6417,7 @@
       "ticks": 36,
       "loop": true,
       "next": null,
-      "note": "蹲住",
+      "note": "Hold crouch",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -6477,7 +6477,7 @@
       "ticks": 7,
       "loop": false,
       "next": "idle",
-      "note": "起身",
+      "note": "Stand up",
       "hold_last": false,
       "events": [],
       "cancel_from": 4
@@ -6636,7 +6636,7 @@
       "ticks": 33,
       "loop": false,
       "next": "idle",
-      "note": "滑铲（闪避），active 段无敌",
+      "note": "Slide (dodge), invulnerable in the active phase",
       "hold_last": false,
       "events": [
         {
@@ -6732,7 +6732,7 @@
       "ticks": 5,
       "loop": false,
       "next": "jump_rise",
-      "note": "起跳",
+      "note": "Takeoff",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -6822,7 +6822,7 @@
       "ticks": 9,
       "loop": false,
       "next": null,
-      "note": "上升（物理决定时长）",
+      "note": "Rise (duration determined by physics)",
       "hold_last": true,
       "events": [],
       "cancel_from": 0,
@@ -6855,7 +6855,7 @@
       "ticks": 9,
       "loop": true,
       "next": null,
-      "note": "顶点",
+      "note": "Apex",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -6966,7 +6966,7 @@
       "ticks": 14,
       "loop": false,
       "next": null,
-      "note": "下落（物理决定时长）",
+      "note": "Fall (duration determined by physics)",
       "hold_last": true,
       "events": [],
       "cancel_from": 0,
@@ -7030,7 +7030,7 @@
       "ticks": 6,
       "loop": false,
       "next": "idle",
-      "note": "落地",
+      "note": "Landing",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -7162,7 +7162,7 @@
       "ticks": 18,
       "loop": false,
       "next": "double_jump_rise",
-      "note": "二段跳蹬空（骨白气锥）",
+      "note": "Double-jump kick (bone-white air cone)",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -7219,7 +7219,7 @@
       "ticks": 6,
       "loop": true,
       "next": null,
-      "note": "二段跳上升",
+      "note": "Double-jump rise",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -7251,7 +7251,7 @@
       "ticks": 6,
       "loop": true,
       "next": null,
-      "note": "二段跳顶点",
+      "note": "Double-jump apex",
       "hold_last": false,
       "events": [],
       "cancel_from": 0,
@@ -7393,7 +7393,7 @@
       "ticks": 23,
       "loop": false,
       "next": "idle",
-      "note": "重落地（下落 ≥ 3 身高）",
+      "note": "Heavy landing (drop ≥ 3 body heights)",
       "hold_last": false,
       "events": [
         {
@@ -7588,7 +7588,7 @@
       "ticks": 45,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 1 击：右上到左下斜砍",
+      "note": "Strike 1: diagonal slash from upper right to lower left",
       "hold_last": false,
       "events": [
         {
@@ -7791,7 +7791,7 @@
       "ticks": 38,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 2 击：胸前横砍",
+      "note": "Strike 2: horizontal slash across the chest",
       "hold_last": false,
       "events": [
         {
@@ -7976,7 +7976,7 @@
       "ticks": 41,
       "loop": false,
       "next": "idle_armed",
-      "note": "第 3 击：高举后竖劈",
+      "note": "Strike 3: raise overhead and chop vertically",
       "hold_last": false,
       "events": [
         {
@@ -8202,7 +8202,7 @@
       "ticks": 26,
       "loop": false,
       "next": "idle",
-      "note": "收刀",
+      "note": "Stow",
       "hold_last": false,
       "events": [],
       "pivot": [
@@ -8288,7 +8288,7 @@
       "ticks": 22,
       "loop": false,
       "next": "jump_fall",
-      "note": "空中斩",
+      "note": "Air slash",
       "hold_last": false,
       "events": [
         {
@@ -8346,7 +8346,7 @@
       "ticks": 8,
       "loop": false,
       "next": "plunge_fall",
-      "note": "下砸起势",
+      "note": "Plunge startup",
       "hold_last": false,
       "events": [],
       "cancel_from": null
@@ -8373,7 +8373,7 @@
       "ticks": 2,
       "loop": true,
       "next": null,
-      "note": "下砸直落，vx 2045.45（画布 1022.7 px/s）",
+      "note": "Straight plunge, vx 2045.45 (1022.7 canvas px/s)",
       "hold_last": false,
       "events": [],
       "vfx": {
@@ -8493,7 +8493,7 @@
       "ticks": 26,
       "loop": false,
       "next": "idle",
-      "note": "下砸冲击与起身",
+      "note": "Plunge impact and recovery",
       "hold_last": false,
       "events": [
         {
@@ -8684,7 +8684,7 @@
       "ticks": 23,
       "loop": false,
       "next": "idle",
-      "note": "护腕推",
+      "note": "Bracer push",
       "hold_last": false,
       "events": [
         {
@@ -8892,7 +8892,7 @@
       "ticks": 25,
       "loop": false,
       "next": "idle",
-      "note": "护腕脉冲；fire 事件生成光弹",
+      "note": "Bracer pulse; the fire event spawns the bolt",
       "hold_last": false,
       "events": [
         {
@@ -9058,7 +9058,7 @@
       "ticks": 14,
       "loop": false,
       "next": "idle",
-      "note": "受击（首帧闪白）",
+      "note": "Hurt (white flash on first frame)",
       "hold_last": false,
       "events": [
         {
@@ -9268,7 +9268,7 @@
       "ticks": 137,
       "loop": false,
       "next": null,
-      "note": "死亡，最后一帧停住",
+      "note": "Death, hold final frame",
       "hold_last": true,
       "events": [
         {
@@ -9377,7 +9377,7 @@
       "ticks": 10,
       "loop": false,
       "next": "interact",
-      "note": "抬起护腕",
+      "note": "Raise bracer",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -9459,7 +9459,7 @@
       "ticks": 40,
       "loop": true,
       "next": null,
-      "note": "读取终端循环",
+      "note": "Terminal reading loop",
       "hold_last": false,
       "events": [],
       "cancel_from": 0
@@ -9530,7 +9530,7 @@
       "ticks": 10,
       "loop": false,
       "next": "idle",
-      "note": "放下护腕",
+      "note": "Lower bracer",
       "hold_last": false,
       "events": [],
       "cancel_from": 4
@@ -9568,7 +9568,7 @@
       "ticks": 24,
       "loop": true,
       "next": null,
-      "note": "被巡犬扑倒压住（循环）；按 K 接 pin_break",
+      "note": "Pinned by a pouncing Hound (loop); press K to enter pin_break",
       "hold_last": false,
       "events": [],
       "cancel_from": null
@@ -9661,7 +9661,7 @@
       "ticks": 20,
       "loop": false,
       "next": "idle",
-      "note": "护腕把压在身上的敌人推开，然后起身",
+      "note": "Push the pinning enemy away with the bracer and stand up",
       "hold_last": false,
       "events": [
         {
@@ -9842,7 +9842,7 @@
       "ticks": 26,
       "loop": false,
       "next": "idle_armed",
-      "note": "砍在重装犬的盾上被弹开：五张新姿势，不掉血、不闪白",
+      "note": "Recoil off the Bulwark shield: five new poses, no damage or white flash",
       "hold_last": false,
       "events": [],
       "pivot": [
@@ -10018,7 +10018,7 @@
       "ticks": 48,
       "loop": false,
       "next": "idle",
-      "note": "被重装犬盾撞飞：闪白、后退、跪地、起身，全程无敌",
+      "note": "Bulwark shield bash: flash white, recoil, kneel and rise, with invulnerability throughout",
       "hold_last": false,
       "events": [
         {
@@ -10089,7 +10089,7 @@
       "ticks": 22,
       "loop": false,
       "next": "idle",
-      "note": "炮犬子弹打中（地面）：闪白、上身后折、踉跄、稳住；击退来自根运动",
+      "note": "Gun Hound shot on ground: flash white, bend back, stumble, steady. Root motion provides knockback",
       "hold_last": false,
       "events": [
         {
@@ -10155,7 +10155,7 @@
       "ticks": 20,
       "loop": false,
       "next": "jump_fall",
-      "note": "炮犬子弹打中（空中）：闪白、后仰、回正；击退由物理给出",
+      "note": "Gun Hound shot in air: flash white, lean back and realign. Physics provides knockback",
       "hold_last": false,
       "events": [
         {
@@ -10342,7 +10342,7 @@
       "ticks": 42,
       "loop": false,
       "next": "idle",
-      "note": "电弧犬放电或电弧区麻痹：闪白、触电一挺、僵直颤抖、松开；cancel_from 前不能操作",
+      "note": "Arc Hound discharge or arc-zone stun: flash white, jolt, shudder in place and release. Controls lock until cancel_from",
       "hold_last": false,
       "events": [
         {
@@ -10362,7 +10362,7 @@
       "ticks": 6,
       "loop": false,
       "next": null,
-      "note": "长距离下落（离开顶点后下落超过 1.5 个身高）",
+      "note": "Long fall (drop more than 1.5 body heights after the apex)",
       "hold_last": true,
       "events": [],
       "frames": [
@@ -18743,7 +18743,7 @@
       "lift_px": 5.47295368154559,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 959,
             "p10": 36.37,
             "median": 56.739999999999995,
@@ -18770,7 +18770,7 @@
             "std": 15.3785470617376,
             "blue_red": -8.506777893639207
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 866,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -18795,7 +18795,7 @@
             "std": 29.483861202275786,
             "blue_red": -34.20900692840647
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 150,
             "p10": 27.153,
             "median": 81.163,
@@ -18828,7 +18828,7 @@
             "std": 26.61607087949434,
             "blue_red": -32.95333333333333
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 462,
             "p10": 125.412,
             "median": 190.23,
@@ -18845,7 +18845,7 @@
             "std": 28.653769494207136,
             "blue_red": -60.54329004329004
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 247,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -18864,7 +18864,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 959,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -18883,7 +18883,7 @@
             "std": 14.659290420167432,
             "blue_red": -5.443169968717414
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 866,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -18905,7 +18905,7 @@
             "std": 25.94393828124368,
             "blue_red": -33.6431870669746
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 150,
             "p10": 39.605,
             "median": 66.35199999999999,
@@ -18932,7 +18932,7 @@
             "std": 16.789859735902766,
             "blue_red": -27.573333333333334
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 462,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -18949,7 +18949,7 @@
             "std": 31.44498644016776,
             "blue_red": -55.22510822510822
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 247,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -18968,7 +18968,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -18984,7 +18984,7 @@
               "pixels": 732
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               66.35199999999999,
@@ -18996,7 +18996,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               27.153,
               81.163,
@@ -19008,7 +19008,7 @@
               81.163
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -19019,7 +19019,7 @@
             "source_pixels": 462,
             "target_pixels": 1011
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               101.131,
               191.93499999999997,
@@ -19031,7 +19031,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.20915032679738563,
@@ -19092,7 +19092,7 @@
               "8": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.05263157894736842,
@@ -19139,7 +19139,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 153,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -19161,7 +19161,7 @@
             "std": 17.78532487377304,
             "blue_red": -25.052287581699346
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 19,
             "p10": 63.250800000000005,
             "median": 83.448,
@@ -19180,7 +19180,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 153,
             "p10": 27.153,
             "median": 48.007,
@@ -19198,7 +19198,7 @@
             "std": 13.597518841563499,
             "blue_red": -21.176470588235293
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 19,
             "p10": 36.37,
             "median": 64.028,
@@ -20330,7 +20330,7 @@
       "lift_px": 23.978339522189188,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 715,
             "p10": 36.37,
             "median": 56.739999999999995,
@@ -20365,7 +20365,7 @@
             "std": 24.679377365005905,
             "blue_red": -11.664335664335665
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 603,
             "p10": 27.153,
             "median": 61.601,
@@ -20390,7 +20390,7 @@
             "std": 29.7330759501343,
             "blue_red": -32.492537313432834
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 215,
             "p10": 27.153,
             "median": 81.163,
@@ -20425,7 +20425,7 @@
             "std": 27.139642324047113,
             "blue_red": -29.948837209302326
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 402,
             "p10": 137.149,
             "median": 190.23,
@@ -20442,7 +20442,7 @@
             "std": 26.90139440786764,
             "blue_red": -61.146766169154226
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 200,
             "p10": 101.131,
             "median": 190.23,
@@ -20461,7 +20461,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 715,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -20481,7 +20481,7 @@
             "std": 16.73154968061707,
             "blue_red": -5.864335664335664
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 603,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -20501,7 +20501,7 @@
             "std": 26.29810024774752,
             "blue_red": -34.16252072968491
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 215,
             "p10": 39.605,
             "median": 66.35199999999999,
@@ -20529,7 +20529,7 @@
             "std": 16.18455563089984,
             "blue_red": -25.38139534883721
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 402,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -20546,7 +20546,7 @@
             "std": 31.392033920690157,
             "blue_red": -55.28606965174129
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 200,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -20564,7 +20564,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -20580,7 +20580,7 @@
               "pixels": 452
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -20592,7 +20592,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               27.153,
               81.163,
@@ -20604,7 +20604,7 @@
               81.163
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -20615,7 +20615,7 @@
             "source_pixels": 402,
             "target_pixels": 1020
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               101.131,
               190.23,
@@ -20627,7 +20627,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.17123287671232876,
@@ -20691,7 +20691,7 @@
               "6": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.0625,
@@ -20730,7 +20730,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 146,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -20753,7 +20753,7 @@
             "std": 19.53634700837512,
             "blue_red": -24.746575342465754
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 16,
             "p10": 71.213,
             "median": 83.448,
@@ -20770,7 +20770,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 146,
             "p10": 27.153,
             "median": 48.007,
@@ -20788,7 +20788,7 @@
             "std": 13.94353975058452,
             "blue_red": -18.897260273972602
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 16,
             "p10": 36.37,
             "median": 71.213,
@@ -21232,7 +21232,7 @@
       "lift_px": 25.751525942862898,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 716,
             "p10": 36.37,
             "median": 56.739999999999995,
@@ -21269,7 +21269,7 @@
             "std": 19.287523775198125,
             "blue_red": -10.512569832402235
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 574,
             "p10": 27.153,
             "median": 61.601,
@@ -21294,7 +21294,7 @@
             "std": 29.06939075029181,
             "blue_red": -32.02961672473867
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 270,
             "p10": 36.37,
             "median": 74.12400000000001,
@@ -21327,7 +21327,7 @@
             "std": 24.158263958458257,
             "blue_red": -32.007407407407406
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 362,
             "p10": 125.412,
             "median": 190.23,
@@ -21344,7 +21344,7 @@
             "std": 28.95593545623207,
             "blue_red": -60.28176795580111
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 216,
             "p10": 101.131,
             "median": 174.442,
@@ -21363,7 +21363,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 716,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -21383,7 +21383,7 @@
             "std": 16.161712160756412,
             "blue_red": -5.864525139664805
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 574,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -21403,7 +21403,7 @@
             "std": 26.104686601036946,
             "blue_red": -33.89198606271777
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 270,
             "p10": 36.37,
             "median": 66.35199999999999,
@@ -21433,7 +21433,7 @@
             "std": 17.597671590284502,
             "blue_red": -26.433333333333334
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 362,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -21450,7 +21450,7 @@
             "std": 31.407951931595395,
             "blue_red": -55.31491712707182
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 216,
             "p10": 101.131,
             "median": 191.08249999999998,
@@ -21468,7 +21468,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -21484,7 +21484,7 @@
               "pixels": 458
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -21496,7 +21496,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               36.37,
               74.12400000000001,
@@ -21508,7 +21508,7 @@
               81.163
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -21519,7 +21519,7 @@
             "source_pixels": 362,
             "target_pixels": 687
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               101.131,
               174.442,
@@ -21573,7 +21573,7 @@
               }
             }
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.176056338028169,
@@ -21639,7 +21639,7 @@
               "6": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.0625,
@@ -21678,7 +21678,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 142,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -21701,7 +21701,7 @@
             "std": 17.645595751195263,
             "blue_red": -24.556338028169016
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 16,
             "p10": 71.213,
             "median": 83.448,
@@ -21718,7 +21718,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 142,
             "p10": 27.153,
             "median": 48.007,
@@ -21737,7 +21737,7 @@
             "std": 13.570208262237538,
             "blue_red": -21.183098591549296
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 16,
             "p10": 52.544,
             "median": 71.213,
@@ -22468,7 +22468,7 @@
       "lift_px": 0.0,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 700,
             "p10": 36.37,
             "median": 60.141999999999996,
@@ -22508,7 +22508,7 @@
             "std": 29.0969070768523,
             "blue_red": -11.3
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 644,
             "p10": 27.153,
             "median": 61.601,
@@ -22533,7 +22533,7 @@
             "std": 30.584867372987947,
             "blue_red": -32.451863354037265
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 415,
             "p10": 37.664000000000016,
             "median": 66.35199999999999,
@@ -22568,7 +22568,7 @@
             "std": 22.34583292380699,
             "blue_red": -30.093975903614457
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 377,
             "p10": 125.412,
             "median": 190.23,
@@ -22585,7 +22585,7 @@
             "std": 28.79610301405594,
             "blue_red": -60.63129973474801
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 216,
             "p10": 137.149,
             "median": 191.93499999999997,
@@ -22604,7 +22604,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 700,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -22624,7 +22624,7 @@
             "std": 16.887389615466425,
             "blue_red": -6.222857142857142
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 644,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -22644,7 +22644,7 @@
             "std": 27.514576266709412,
             "blue_red": -33.53260869565217
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 415,
             "p10": 37.664000000000016,
             "median": 66.35199999999999,
@@ -22674,7 +22674,7 @@
             "std": 16.73044210593398,
             "blue_red": -26.925301204819277
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 377,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -22691,7 +22691,7 @@
             "std": 31.34445129863998,
             "blue_red": -55.204244031830235
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 216,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -22709,7 +22709,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -22725,7 +22725,7 @@
               "pixels": 383
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -22737,7 +22737,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               37.664000000000016,
               66.35199999999999,
@@ -22749,7 +22749,7 @@
               83.448
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -22760,7 +22760,7 @@
             "source_pixels": 377,
             "target_pixels": 295
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               137.149,
               191.93499999999997,
@@ -22772,7 +22772,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.1891891891891892,
@@ -22840,7 +22840,7 @@
               "6": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.058823529411764705,
@@ -22886,7 +22886,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 148,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -22909,7 +22909,7 @@
             "std": 18.602045000919016,
             "blue_red": -24.31756756756757
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 17,
             "p10": 66.7846,
             "median": 83.448,
@@ -22927,7 +22927,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 148,
             "p10": 27.153,
             "median": 48.007,
@@ -22947,7 +22947,7 @@
             "std": 14.547471070534142,
             "blue_red": -20.364864864864863
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 17,
             "p10": 36.37,
             "median": 60.141999999999996,
@@ -23179,7 +23179,7 @@
       "lift_px": 0.0,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 1088,
             "p10": 36.37,
             "median": 64.028,
@@ -23217,7 +23217,7 @@
             "std": 20.78278502153521,
             "blue_red": -10.596507352941176
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 913,
             "p10": 27.153,
             "median": 64.028,
@@ -23252,7 +23252,7 @@
             "std": 27.40861831553977,
             "blue_red": -32.61226725082147
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 474,
             "p10": 36.37,
             "median": 66.35199999999999,
@@ -23284,7 +23284,7 @@
             "std": 21.089997822997663,
             "blue_red": -28.79957805907173
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 323,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -23301,7 +23301,7 @@
             "std": 29.509769454155876,
             "blue_red": -58.78947368421053
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 157,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -23320,7 +23320,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 1088,
             "p10": 36.37,
             "median": 55.141999999999996,
@@ -23341,7 +23341,7 @@
             "std": 16.29501413322394,
             "blue_red": -6.229779411764706
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 913,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -23364,7 +23364,7 @@
             "std": 24.416223498745094,
             "blue_red": -34.555312157721794
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 474,
             "p10": 36.37,
             "median": 66.35199999999999,
@@ -23393,7 +23393,7 @@
             "std": 17.419832777350333,
             "blue_red": -26.447257383966246
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 323,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -23410,7 +23410,7 @@
             "std": 33.26875782513127,
             "blue_red": -55.1609907120743
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 157,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -23429,7 +23429,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -23445,7 +23445,7 @@
               "pixels": 517
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               64.028,
@@ -23457,7 +23457,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               36.37,
               66.35199999999999,
@@ -23469,7 +23469,7 @@
               83.448
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -23480,7 +23480,7 @@
             "source_pixels": 323,
             "target_pixels": 295
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               101.131,
               191.93499999999997,
@@ -23492,7 +23492,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.1320754716981132,
@@ -23554,7 +23554,7 @@
               "8": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.1875,
@@ -23594,7 +23594,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 106,
             "p10": 27.153,
             "median": 58.149,
@@ -23615,7 +23615,7 @@
             "std": 16.001255708467852,
             "blue_red": -26.91509433962264
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 16,
             "p10": 71.213,
             "median": 98.6755,
@@ -23631,7 +23631,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 106,
             "p10": 27.153,
             "median": 48.007,
@@ -23649,7 +23649,7 @@
             "std": 13.091725387304361,
             "blue_red": -20.264150943396228
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 16,
             "p10": 36.37,
             "median": 75.1365,
@@ -23880,7 +23880,7 @@
       "lift_px": 0.0,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 913,
             "p10": 36.37,
             "median": 61.601,
@@ -23919,7 +23919,7 @@
             "std": 25.75316299109241,
             "blue_red": -11.611171960569552
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 803,
             "p10": 27.153,
             "median": 74.12400000000001,
@@ -23948,7 +23948,7 @@
             "std": 27.684919611073898,
             "blue_red": -35.39601494396015
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 494,
             "p10": 36.37,
             "median": 66.35199999999999,
@@ -23980,7 +23980,7 @@
             "std": 20.700269924440615,
             "blue_red": -27.700404858299596
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 377,
             "p10": 125.412,
             "median": 190.23,
@@ -23997,7 +23997,7 @@
             "std": 28.04613674422216,
             "blue_red": -59.76657824933687
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 147,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -24016,7 +24016,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 913,
             "p10": 36.37,
             "median": 55.141999999999996,
@@ -24036,7 +24036,7 @@
             "std": 16.673069483011606,
             "blue_red": -6.32092004381161
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 803,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -24057,7 +24057,7 @@
             "std": 24.59515928031773,
             "blue_red": -32.75716064757161
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 494,
             "p10": 36.37,
             "median": 66.35199999999999,
@@ -24086,7 +24086,7 @@
             "std": 17.18911982364645,
             "blue_red": -25.068825910931174
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 377,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -24103,7 +24103,7 @@
             "std": 31.351578511766576,
             "blue_red": -55.40583554376658
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 147,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -24122,7 +24122,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -24138,7 +24138,7 @@
               "pixels": 434
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               74.12400000000001,
@@ -24150,7 +24150,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               36.37,
               66.35199999999999,
@@ -24162,7 +24162,7 @@
               83.448
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -24173,7 +24173,7 @@
             "source_pixels": 377,
             "target_pixels": 295
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               101.131,
               191.93499999999997,
@@ -24185,7 +24185,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.1728395061728395,
@@ -24250,7 +24250,7 @@
               "8": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.058823529411764705,
@@ -24299,7 +24299,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 162,
             "p10": 27.153,
             "median": 54.489,
@@ -24321,7 +24321,7 @@
             "std": 18.197824558258052,
             "blue_red": -25.17283950617284
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 17,
             "p10": 62.473600000000005,
             "median": 83.448,
@@ -24340,7 +24340,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 162,
             "p10": 27.153,
             "median": 48.007,
@@ -24359,7 +24359,7 @@
             "std": 14.470948724625512,
             "blue_red": -19.32716049382716
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 17,
             "p10": 36.37,
             "median": 71.213,
@@ -25308,7 +25308,7 @@
       "lift_px": 0.0,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 958,
             "p10": 39.605,
             "median": 56.739999999999995,
@@ -25346,7 +25346,7 @@
             "std": 20.747535470830428,
             "blue_red": -12.957202505219207
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 760,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -25370,7 +25370,7 @@
             "std": 26.69679672725029,
             "blue_red": -27.975
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 452,
             "p10": 27.153,
             "median": 61.601,
@@ -25402,7 +25402,7 @@
             "std": 21.749848933802117,
             "blue_red": -25.47345132743363
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 364,
             "p10": 125.412,
             "median": 190.23,
@@ -25419,7 +25419,7 @@
             "std": 29.611330730427596,
             "blue_red": -58.494505494505496
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 156,
             "p10": 137.149,
             "median": 191.93499999999997,
@@ -25438,7 +25438,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 958,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -25458,7 +25458,7 @@
             "std": 15.112615783248337,
             "blue_red": -5.30062630480167
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 760,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -25479,7 +25479,7 @@
             "std": 26.761989535757383,
             "blue_red": -31.99736842105263
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 452,
             "p10": 39.605,
             "median": 66.35199999999999,
@@ -25506,7 +25506,7 @@
             "std": 15.181933321784946,
             "blue_red": -26.41592920353982
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 364,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -25523,7 +25523,7 @@
             "std": 31.371797857175963,
             "blue_red": -55.214285714285715
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 156,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -25541,7 +25541,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -25557,7 +25557,7 @@
               "pixels": 726
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               50.82899999999999,
@@ -25569,7 +25569,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -25581,7 +25581,7 @@
               83.448
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -25592,7 +25592,7 @@
             "source_pixels": 364,
             "target_pixels": 810
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               137.149,
               191.93499999999997,
@@ -25604,7 +25604,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.24550898203592814,
@@ -25665,7 +25665,7 @@
               "6": 11
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.16666666666666666,
@@ -25707,7 +25707,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 167,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -25729,7 +25729,7 @@
             "std": 19.500663523656957,
             "blue_red": -23.365269461077844
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 12,
             "p10": 39.1358,
             "median": 83.448,
@@ -25747,7 +25747,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 167,
             "p10": 27.153,
             "median": 48.007,
@@ -25765,7 +25765,7 @@
             "std": 15.037494183488185,
             "blue_red": -19.44311377245509
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 12,
             "p10": 37.9874,
             "median": 71.213,
@@ -25971,7 +25971,7 @@
       "lift_px": 0.0,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 710,
             "p10": 36.37,
             "median": 56.739999999999995,
@@ -26008,7 +26008,7 @@
             "std": 16.754055865955966,
             "blue_red": -10.026760563380282
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 815,
             "p10": 27.153,
             "median": 58.149,
@@ -26032,7 +26032,7 @@
             "std": 26.36886738899299,
             "blue_red": -28.906748466257667
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 321,
             "p10": 27.153,
             "median": 61.601,
@@ -26064,7 +26064,7 @@
             "std": 22.076943711703215,
             "blue_red": -24.20872274143302
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 351,
             "p10": 125.412,
             "median": 190.23,
@@ -26081,7 +26081,7 @@
             "std": 30.586737208727477,
             "blue_red": -59.17094017094017
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 176,
             "p10": 137.149,
             "median": 174.442,
@@ -26100,7 +26100,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 710,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -26120,7 +26120,7 @@
             "std": 13.691042478989166,
             "blue_red": -4.980281690140845
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 815,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -26142,7 +26142,7 @@
             "std": 26.887625452930884,
             "blue_red": -31.990184049079755
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 321,
             "p10": 39.605,
             "median": 64.028,
@@ -26171,7 +26171,7 @@
             "std": 17.444224399679044,
             "blue_red": -27.09968847352025
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 351,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -26188,7 +26188,7 @@
             "std": 31.37096931318691,
             "blue_red": -55.199430199430196
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 176,
             "p10": 101.131,
             "median": 191.08249999999998,
@@ -26205,7 +26205,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -26221,7 +26221,7 @@
               "pixels": 629
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               58.149,
@@ -26233,7 +26233,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -26245,7 +26245,7 @@
               83.448
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -26256,7 +26256,7 @@
             "source_pixels": 351,
             "target_pixels": 894
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               137.149,
               174.442,
@@ -26312,7 +26312,7 @@
               }
             }
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.26582278481012656,
@@ -26374,7 +26374,7 @@
               "6": 11
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.25,
@@ -26412,7 +26412,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 158,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -26433,7 +26433,7 @@
             "std": 19.932534845548656,
             "blue_red": -22.18354430379747
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 4,
             "p10": 46.8229,
             "median": 71.213,
@@ -26449,7 +26449,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 158,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -26468,7 +26468,7 @@
             "std": 15.34798288351709,
             "blue_red": -20.424050632911392
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 4,
             "p10": 53.043099999999995,
             "median": 71.213,
@@ -28910,7 +28910,7 @@
       "lift_px": 0.0,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 912,
             "p10": 36.37,
             "median": 56.739999999999995,
@@ -28946,7 +28946,7 @@
             "std": 15.05923524102943,
             "blue_red": -8.093201754385966
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 907,
             "p10": 27.153,
             "median": 61.601,
@@ -28971,7 +28971,7 @@
             "std": 27.582794718146143,
             "blue_red": -31.12568908489526
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 493,
             "p10": 27.153,
             "median": 64.028,
@@ -29004,7 +29004,7 @@
             "std": 21.85985666767916,
             "blue_red": -25.973630831643003
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 342,
             "p10": 125.412,
             "median": 190.23,
@@ -29021,7 +29021,7 @@
             "std": 29.12284478882329,
             "blue_red": -59.87719298245614
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 175,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -29040,7 +29040,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 912,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -29061,7 +29061,7 @@
             "std": 10.787818119151181,
             "blue_red": -4.75
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 907,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -29081,7 +29081,7 @@
             "std": 24.993599017684495,
             "blue_red": -32.725468577728776
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 493,
             "p10": 39.605,
             "median": 66.35199999999999,
@@ -29107,7 +29107,7 @@
             "std": 14.225398468948143,
             "blue_red": -25.72210953346856
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 342,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -29124,7 +29124,7 @@
             "std": 31.413417712865332,
             "blue_red": -55.28654970760234
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 175,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -29143,7 +29143,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -29159,7 +29159,7 @@
               "pixels": 887
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -29171,7 +29171,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               27.153,
               64.028,
@@ -29183,7 +29183,7 @@
               81.163
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -29194,7 +29194,7 @@
             "source_pixels": 342,
             "target_pixels": 887
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               101.131,
               191.93499999999997,
@@ -29206,7 +29206,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.2546583850931677,
@@ -29269,7 +29269,7 @@
               "6": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.16666666666666666,
@@ -29307,7 +29307,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 161,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -29329,7 +29329,7 @@
             "std": 18.314055475033232,
             "blue_red": -22.608695652173914
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 6,
             "p10": 59.90899999999999,
             "median": 83.448,
@@ -29345,7 +29345,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 161,
             "p10": 27.153,
             "median": 48.007,
@@ -29365,7 +29365,7 @@
             "std": 14.777716293918589,
             "blue_red": -18.695652173913043
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 6,
             "p10": 53.7915,
             "median": 71.213,
@@ -32866,7 +32866,7 @@
       "lift_px": 0.0,
       "tone": {
         "before": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 824,
             "p10": 36.37,
             "median": 56.739999999999995,
@@ -32905,7 +32905,7 @@
             "std": 21.52128751447596,
             "blue_red": -9.487864077669903
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 785,
             "p10": 27.153,
             "median": 61.601,
@@ -32930,7 +32930,7 @@
             "std": 26.262795369362593,
             "blue_red": -30.83184713375796
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 503,
             "p10": 27.153,
             "median": 61.601,
@@ -32963,7 +32963,7 @@
             "std": 22.080575325705183,
             "blue_red": -25.71371769383698
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 307,
             "p10": 125.412,
             "median": 190.23,
@@ -32980,7 +32980,7 @@
             "std": 28.009694954865353,
             "blue_red": -60.100977198697066
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 190,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -32999,7 +32999,7 @@
           }
         },
         "after": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "n": 824,
             "p10": 36.37,
             "median": 45.25599999999999,
@@ -33019,7 +33019,7 @@
             "std": 14.544001247837757,
             "blue_red": -5.599514563106796
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "n": 785,
             "p10": 27.153,
             "median": 66.35199999999999,
@@ -33042,7 +33042,7 @@
             "std": 26.313895875755527,
             "blue_red": -32.964331210191084
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "n": 503,
             "p10": 39.605,
             "median": 66.35199999999999,
@@ -33070,7 +33070,7 @@
             "std": 15.457710697556715,
             "blue_red": -26.324055666003975
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "n": 307,
             "p10": 125.412,
             "median": 175.42199999999997,
@@ -33087,7 +33087,7 @@
             "std": 31.244158885841323,
             "blue_red": -55.42345276872964
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "n": 190,
             "p10": 101.131,
             "median": 191.93499999999997,
@@ -33106,7 +33106,7 @@
           }
         },
         "curves": {
-          "深色衣裤": {
+          "\u6df1\u8272\u8863\u88e4": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -33122,7 +33122,7 @@
               "pixels": 596
             }
           },
-          "皮带和绑腿棕色": {
+          "\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -33134,7 +33134,7 @@
               91.615
             ]
           },
-          "靴子": {
+          "\u9774\u5b50": {
             "source_quantiles": [
               27.153,
               61.601,
@@ -33146,7 +33146,7 @@
               83.448
             ]
           },
-          "围巾浅布": {
+          "\u56f4\u5dfe\u6d45\u5e03": {
             "method": "exact_histogram",
             "sort_keys": [
               "luma",
@@ -33157,7 +33157,7 @@
             "source_pixels": 307,
             "target_pixels": 295
           },
-          "皮肤": {
+          "\u76ae\u80a4": {
             "source_quantiles": [
               101.131,
               191.93499999999997,
@@ -33169,7 +33169,7 @@
               191.93499999999997
             ]
           },
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "source_cdf": [
               0.0,
               0.24375,
@@ -33234,7 +33234,7 @@
               "6": 10
             }
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "source_cdf": [
               0.0,
               0.2857142857142857,
@@ -33277,7 +33277,7 @@
           }
         },
         "hair_before": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 160,
             "p10": 27.153,
             "median": 50.82899999999999,
@@ -33299,7 +33299,7 @@
             "std": 18.659575119693912,
             "blue_red": -23.01875
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 7,
             "p10": 36.37,
             "median": 71.213,
@@ -33316,7 +33316,7 @@
           }
         },
         "hair_after": {
-          "暖棕头发": {
+          "\u6696\u68d5\u5934\u53d1": {
             "n": 160,
             "p10": 27.153,
             "median": 48.007,
@@ -33336,7 +33336,7 @@
             "std": 15.607773372405655,
             "blue_red": -19.3
           },
-          "中性灰发缕": {
+          "\u4e2d\u6027\u7070\u53d1\u7f15": {
             "n": 7,
             "p10": 36.37,
             "median": 71.213,

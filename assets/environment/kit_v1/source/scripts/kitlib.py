@@ -205,7 +205,7 @@ def rule_memory(c):
 
 
 def rule_memory_b(c):
-    """Memory look B, a real working lab (lead 2026-10-27, "B 真实实验室（中性灰白）"): neutral off-white and
+    """Memory look B, a real working lab (lead 2026-10-27, "B working laboratory (neutral gray and off-white)"): neutral off-white and
     grey surfaces with only a slight cool cast; glass and sky keep a cold blue-green tint (hue 180-215,
     S <= 30 %, V <= 70 % once tinted); warm hues turn neutral, nothing reads amber, green or violet."""
     h, s, v = _hsv(c)

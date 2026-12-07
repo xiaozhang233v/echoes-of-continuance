@@ -456,39 +456,39 @@ def check_outputs():
 
 
 def report(timing):
-    lines=['# 第二击起手修正和下落手臂预览 — fix11','',
-           '本轮只生成离线预览，未接入游戏，未运行游戏或确认输入手感。未联网、生成新原画、使用浏览器或 computer-use，未提交、推送或切换分支。',
-           '复用 fix10 的切分、头部校准、120 px 采样、tone_correct、武器合成、逐 tick VFX、GIF 编码与预览函数。除指定 bm1/bm2/F1/F2、电弧寿命及配套元数据外，其余 fix10 帧直接复制，字节一致。',
-           '', '## 范围与对比口径','',
-           'NOW 的角色及连击电弧直接读取当前 game/manifest 和贴图。当前游戏空中贴图已烘焙 pose_origin 上移量，所以 NOW 只再施加物理高度，避免重复上移；NEW 沿用 fix10 的未烘焙帧、轨迹与渲染上移方式。',
-           '三击时序、前冲、事件、取消/连击窗口、起跳和落地插帧、翻滚 R1–R8、云团轨迹参数全部沿用 fix10。jump_fall 为 F1×6 后 F2 保持，jump_fall_long 为 F2；二段跳翻滚和 D5 后接 F1/F2。',
-           'bm1 使用 v13/raw/bm1b_body_c1.png，拳心原图坐标 (898,470)；bm2 使用原身体和原握点。角度分别 -30°、150°，length_scale=0.55、width_scale=1.0，均为 front。bm2 未持械身体采样与 fix10 逐像素相同；新旧武器都未遮挡的 2863 个身体像素保留 fix10 RGBA，旧武器原本遮住而现在显露的身体按原源图采样并修色。',
-           '', '## 刀尖纵向变化','',
-           '跟踪母版刀刃最远端的同一标记，定位到最终 120 px 采样武器上距该标记最近的非透明像素。前冲只影响 x；整组三姿势的最大 y−最小 y 作为像素跨度检查。另保留未经取整的几何值，不将两种口径混称。',
-           '| 过渡 | 像素刀尖 y | 相邻像素变化 | 像素跨度 | 几何跨度 / px |','|---|---|---|---:|---:|']
+    lines=['# Second-strike opening correction and falling-arm preview — fix11','',
+           'Offline previews only. No game integration, playtest or confirmation of input feel. No network, new source art, browser, computer-use, commits, pushes or branch switches.',
+           'Reuse fix10 splitting, head calibration, 120 px sampling, tone_correct, weapon composition, per-tick VFX, GIF encoding and preview functions. Apart from the specified bm1/bm2/F1/F2, arc lifetime and associated metadata, other fix10 frames are byte-identical copies.',
+           '', '## Scope and comparison method','',
+           'NOW reads character and combo arcs directly from the current game/manifest and textures. The current airborne textures already bake in the upward pose_origin offset, so NOW adds only physical height. NEW uses the unbaked fix10 frames, path and render lift.',
+           'All three strike timings, lunges, events, cancel/chain windows, takeoff and landing inserts, R1–R8 roll and cloud path parameters come from fix10. jump_fall plays F1×6 then holds F2, and jump_fall_long is F2. Double jump proceeds through roll and D5 before F1/F2.',
+           'bm1 uses v13/raw/bm1b_body_c1.png with source fist center (898,470). bm2 uses the original body and grip. Angles are -30° and 150°, length_scale=0.55, width_scale=1.0, both on the front layer. Unarmed bm2 matches fix10 pixel for pixel. The 2863 body pixels exposed in both versions retain fix10 RGBA. Body pixels newly exposed by moving the weapon use the sampled and color-corrected original.',
+           '', '## Vertical blade-tip movement','',
+           'Track the same farthest point on the master blade and locate the nearest opaque pixel on the final 120 px weapon. Lunge affects x only. For each three-pose group measure maximum y minus minimum y as the pixel span. Unrounded geometry is reported separately.',
+           '| Transition | Pixel tip y | Adjacent pixel change | Pixel span | Geometric span / px |','|---|---|---|---:|---:|']
     for r in timing['tip_checks']:
         lines.append(f"| {' → '.join(r['ids'])} | {r['tip_y_px']} | {r['adjacent_delta_px']} | {r['range_px']} | {r['geometric_range_px']:.3f} |")
-    lines+=['','边界项：b5→bm2→b6 的实际像素跨度为 25 px；同一端点的连续几何跨度为 25.209803 px，严格按浮点几何口径会超标 0.209803 px。保留指定角度、0.55 长度、原身体与原握点，没有移动武器来消除这项差异。']
-    lines+=['','## 电弧','',
-            "SWINGS['attack_2']={b3,b4,b5}，bm1/bm2 不生成新轨迹；bm2 仍可显示前一挥击正常衰减的尾迹。三击连续 hold/recovery 区间最多显示前 4 tick，之后所有 VFX 图层完全透明；姿势切换不重置计时，避免 c5 清空后 c6 又出现残留。其余随机种子、轨迹算法、形状、颜色、线宽、遮头规则未改。",'',
-            '## 下落帧','',
-            'F1/F2 来自 v13/raw/fall_body_c1.png 左/右两姿势。200×175 画布、pivot (100,158)，复用现有空中胯点 x=100 注册及完整 tone_correct。上移量=(局部胯点×缩放+放置偏移)/DENSITY−90.40323237942081；与既有 pose_origin 一致，不加 L5 上移截断或新缓动。',
-            '| 帧 | 头比例误差 | 背武器左上角 | 锚点微调 | 胯高 | 上移量 | 身体 bbox |','|---|---:|---|---|---:|---:|---|']
+    lines+=['','Borderline case: b5→bm2→b6 spans 25 px in the raster but 25.209803 px in continuous endpoint geometry, exceeding a strict floating-point check by 0.209803 px. The specified angle, 0.55 length, original body and grip are preserved without moving the weapon to hide the discrepancy.']
+    lines+=['','## Arcs','',
+            "SWINGS['attack_2']={b3,b4,b5}. bm1/bm2 generate no new trails, though bm2 can show the previous swing decaying normally. Continuous hold/recovery in the three strikes displays at most the first 4 ticks; all VFX layers then turn transparent. Pose changes do not reset the timer, preventing trails from reappearing on c6 after c5 clears. Seeds, trajectory algorithm, shapes, colors, line widths and head masking are unchanged.",'',
+            '## Falling frames','',
+            'F1/F2 are the left/right poses from v13/raw/fall_body_c1.png on a 200×175 canvas, pivot (100,158). Reuse existing airborne hip registration x=100 and full tone_correct. Lift=(local hip × scale + placement offset)/DENSITY−90.40323237942081, matching existing pose_origin without an L5 cap or new easing.',
+            '| Frame | Head scale error | Back weapon top left | Anchor adjustment | Hip height | Lift | Body bbox |','|---|---:|---|---|---:|---:|---|']
     for fid in ('F1','F2'):
         row=timing['mids'][fid];r=row['record'];box=image(OUT/'source'/f'{fid}-body-corrected.png').getbbox()
         lines.append(f"| {fid} | {row['head_error_pct']:+.3f}% | {r['back_tool_top_left']} | {r['anchor_adjustment_px']} | {r['hip_art_px'][1]:.3f} | {r['lift_px']:.3f} | {box} |")
-    lines+=['','背武器按头发质心 +(-21,-8) 四舍五入放置，保留全部既有连接/遮挡断言。F1/F2 的五类身体材质及两类头发均执行修色，全部现有分位/分布阈值通过。source/ 保留切分身体、采样身体、完整修色身体、材质掩膜和攻击武器图，mid-audit.json 保留完整校准与修色统计。','',
-            '## 逐帧视觉审阅','']
+    lines+=['','Round the hair centroid +(-21,-8) to place the back weapon, keeping all connectivity/occlusion assertions. F1/F2 receive full color correction across five body materials and two hair groups. All existing quantile/distribution thresholds passed. source/ retains the segmented, sampled and fully corrected bodies, material masks and attack weapon images. mid-audit.json retains full calibration and color statistics.','',
+            '## Frame-by-frame visual review','']
     visual=OUT/'visual-review.md'
-    lines += [visual.read_text(encoding='utf-8') if visual.exists() else '尚待本轮逐帧视觉审阅；不据此声称视觉验收完成。']
+    lines += [visual.read_text(encoding='utf-8') if visual.exists() else 'Frame-by-frame visual inspection is pending. Visual acceptance remains open.']
     integrity=timing['integrity']
-    lines+=['','## 文件完整性与复现','',
-            f"game/ 全部 {integrity['game_files']} 个文件的集合与 SHA-256 均与本轮开始一致；全部 {integrity['protected_files']} 个受保护输入哈希不变，包括 fix10 的脚本和输出。哈希基线在 baseline.json。",'',
-            'GIF 为 2 倍最近邻、深灰背景、英文顶部标签；保存过程逐帧解码核对 RGB 与累计时长。slow4 时长严格为正常速度 4 倍。fall-sheet.png 为 3 倍最近邻。',
-            '| GIF | 逻辑 tick | 时长 / ms |','|---|---:|---:|']
+    lines+=['','## File integrity and reproduction','',
+            f"The set and SHA-256 of all {integrity['game_files']} game/ files match the start of this pass. All {integrity['protected_files']} protected inputs retain their hashes, including fix10 scripts and outputs. Baseline hashes are in baseline.json.",'',
+            'GIFs use 2× nearest-neighbor, a dark gray background and English top labels. The writer checks decoded RGB and cumulative duration frame by frame. slow4 lasts exactly four times as long as normal. fall-sheet.png uses 3× nearest-neighbor.',
+            '| GIF | Logical ticks | Duration / ms |','|---|---:|---:|']
     for f in timing['files']:lines.append(f"| {f['file']} | {f['tick_count']} | {f['duration_ms']} |")
     lines+=['','```powershell','& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix11/build_fix11.py','& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix11/build_fix11.py --check','```',
-            '`--previews` 复用已保存帧/测量数据重建预览；所有输出只写入 fix11/。','']
+            '`--previews` rebuilds previews from saved frames/measurements. All output stays in fix11/.','']
     (OUT/'report.md').write_text('\n'.join(lines),encoding='utf-8')
 
 

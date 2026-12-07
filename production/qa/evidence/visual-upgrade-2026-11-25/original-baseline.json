@@ -204,7 +204,7 @@
     "sha256": "475BCCEDA2E5A571C7A14345B8B543D78B0845229669444C311542EF78010438"
   },
   {
-    "path": "assets\\characters\\elias\\readme_zh_cn.md",
+    "path": "assets\\characters\\elias\\readme.md",
     "sha256": "CC7E867BC5FAF3E94BB2190CA6C8E35616161625A21E491E93576A18DB2BB2D8"
   },
   {
@@ -816,7 +816,7 @@
     "sha256": "F80CDEAAA2BBF261A46C286599AFAE0BCAA33ACEFC0CA22906280C8824ECEB62"
   },
   {
-    "path": "assets\\characters\\hound\\readme_zh_cn.md",
+    "path": "assets\\characters\\hound\\readme.md",
     "sha256": "24AE9EC63E22BDC042B9BAF0CE9C2701640EE5DA59A619C5AB639567EAC93448"
   },
   {

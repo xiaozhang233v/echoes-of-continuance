@@ -21,12 +21,29 @@ PALETTE = np.array(Image.open(HERE.parent / 'final_air/pal_v6.png').getpalette()
 LUMA = np.array([.299, .587, .114])
 OUTLINE = (24, 22, 21)
 CYAN = (120, 236, 255)
-NAMES = {1: '深色衣裤', 2: '皮带和绑腿棕色', 3: '靴子', 4: '围巾浅布', 5: '皮肤'}
+NAMES = {1: '\u6df1\u8272\u8863\u88e4', 2: '\u76ae\u5e26\u548c\u7ed1\u817f\u68d5\u8272', 3: '\u9774\u5b50', 4: '\u56f4\u5dfe\u6d45\u5e03', 5: '\u76ae\u80a4'}
 NEUTRAL = [7, 12, 14, 17, 19, 20, 21, 22, 25, 27]
 BROWN = [5, 6, 8, 9, 10, 11, 13, 15, 16, 18, 23, 24, 26, 28]
 RAMPS = {1: NEUTRAL, 2: BROWN, 3: NEUTRAL + BROWN, 4: [0, 2, 3, 4, 5, 6], 5: [1, 2, 4, 5, 8, 9]}
-HAIR = {6: '暖棕头发', 7: '中性灰发缕'}
+HAIR = {6: '\u6696\u68d5\u5934\u53d1', 7: '\u4e2d\u6027\u7070\u53d1\u7f15'}
 HAIR_RAMPS = {6: BROWN, 7: [3] + NEUTRAL}
+
+# The saved statistics use these original material IDs as dictionary keys.
+MATERIAL_LABELS = {
+    NAMES[1]: "Dark clothing",
+    NAMES[2]: "Brown belt and leg wraps",
+    NAMES[3]: "Boots",
+    NAMES[4]: "Light scarf fabric",
+    NAMES[5]: "Skin",
+    HAIR[6]: "Warm brown hair",
+    HAIR[7]: "Neutral gray hair strands",
+}
+
+
+def english_material_names(text):
+    for name, label in MATERIAL_LABELS.items():
+        text = text.replace(name, label)
+    return text
 
 
 @lru_cache(maxsize=1)
@@ -682,57 +699,57 @@ def hair_report(check=False):
         report.mask_sheet()
         report.write_report(data)
         hair_sheets()
-        cloth_note = '；'.join(f"{fid}：{row['changed_cloth_pixels']} 像素，旧输出在新棕色样本中的中位数偏差 "
+        cloth_note = '; '.join(f"{fid}: {row['changed_cloth_pixels']} pixels, median deviation of old output in new brown samples "
                               f"{row['previous_material_errors'][NAMES[2]]['median']:+.3f}"
                               for fid, row in cloth_changes.items())
-        lines = ['# 头发色调对齐 idle — 2026-11-04', '',
-                 '## 结果与限制', '',
-                 '- 暖棕头发 15/15 帧的 P10、中位数、P90、均值均在 idle0 的 ±4 内。',
-                 f'- 灰色发缕 {15 - len(exceptions)}/15 帧四项均达标；其余为小样本离散色阶例外：`' + '、'.join(exceptions) + '`。下表给出实际偏差；没有将例外视为通过。',
-                 '- idle 全 12 帧在排除背后工具并平移对齐后，两组头发的样本数、完整颜色直方图和全部亮度统计完全相同。',
-                 '- 上一版指本任务开始时的输出，固定归档在 `tone-before/hair/`；`tone-before/body/` 是两轮校色共同使用的原始身体。',
-                 '- 范围偏差：除头发外重算的棕色衣物为 ' + cloth_note + '。重新取样后 idle 五类目标分位数实际未变（样本量已重算）；这些变化来自移除后脑头发后的源样本分位数变化。保留旧衣物会使原五类 ±4 验收失败，因而沿用原算法重算。此项不满足任务字面上“衣物只因目标值变化而改变”的限制，未将其伪称为目标变化。',
-                 '- 形状、alpha、描边、青色灯带、可见武器和 GIF 时序保持不变。`game/`、分支和 HEAD 未变；未提交、未推送。', '',
-                 '## 掩膜与完整 CDF', '',
-                 '新帧从既有 head_after、缩放、身体偏移和 head_path 定位头部；idle 使用既有 (108,13,129,33) 头部范围，其他已提交动作使用现有头部标定和采样坐标。头顶种子在窗口内做八邻域连通填充；皮肤及邻域、额头下方的眼眉区域、描边、青色和围巾浅色阻断填充。头顶浅色只允许在额头以上；沿后方浅围巾的逐行边缘截断，保留倾斜姿势中的后颈发梢，同时避免进入肩布。暖棕/中性灰使用同一套规则分类，标签优先于其他材质，掩膜固定在修前像素上。', '',
-                 '头发映射的目标函数积分覆盖源/目标直方图的每个 CDF 区间（完整分位函数的平方距离），不是三个分位点插值。每个源调色板颜色作为不可拆分的质量，只映射到同族的一个已有颜色；不抖动、不滤波。灰发枚举所有单调映射，证明哪些帧可同时满足四项 ±4。不可达时保留完整 CDF 最优解并报告偏差；没有移动像素或修改掩膜来凑数字。原有五类的三分位映射方法保持不变。', '',
-                 '## 头发逐帧数字', '',
-                 '亮度为 0.299R + 0.587G + 0.114B，范围 0–255；每组数字顺序均为 P10 / 中位数 / P90 / 均值。修前是上一版已保存图像。', '',
-                 '| 帧 | 组 | 像素 | 修前 | 修后 | 修后减 idle0 |', '|---|---|---:|---|---|---|']
+        lines = ['# Align hair tones to idle — 2026-11-04', '',
+                 '## Results and limitations', '',
+                 '- Warm brown hair P10, median, P90 and mean were all within ±4 of idle0 for 15/15 frames.',
+                 f'- All four gray hair metrics met target for {15 - len(exceptions)}/15 frames. Remaining frames have small-sample discrete palette exceptions: `' + ', '.join(exceptions) + '`. The table below records actual deviations without counting exceptions as passing.',
+                 '- After excluding the back tool and applying translation alignment, both hair groups had identical sample counts, full color histograms and luminance statistics across all 12 idle frames.',
+                 '- The previous version means the output at task start, archived under `tone-before/hair/`. `tone-before/body/` contains the original bodies used by both correction passes.',
+                 '- Scope deviation: recalculated brown clothing outside the hair consisted of ' + cloth_note + '. Resampling did not change the five idle material target quantiles (sample counts were recalculated). These changes arose from source-sample quantile shifts after removing the hair at the back of the head. Retaining the old clothing would fail the original five-category ±4 check, so the original algorithm was used to recalculate it. This does not meet the literal restriction that clothing may change only when targets change. No target change is claimed.',
+                 '- Shape, alpha, outlines, cyan light strips, visible weapon and GIF timing are unchanged. `game/`, branch and HEAD are unchanged. No commit or push.', '',
+                 '## Masks and complete CDF', '',
+                 'New frames locate the head from existing head_after, scale, body offset and head_path. Idle uses existing head bounds (108,13,129,33); other committed moves use their existing head calibration and sampling coordinates. A crown seed flood-fills within the window using eight neighbors. Skin and its neighbors, eye and brow region below the forehead, outlines, cyan and light scarf pixels block the fill. Light crown colors are allowed only above the forehead. A row-by-row cutoff at the rear light scarf edge retains nape hair tips in tilted poses without entering shoulder cloth. Warm brown/neutral gray share classification rules. Hair labels take priority over other materials, with masks frozen on pre-correction pixels.', '',
+                 'The hair mapping objective integrates across every source/target histogram CDF interval (squared distance over the full quantile functions), beyond interpolation across three quantiles. Each source palette color is indivisible and maps to one existing color in the same family. No dithering or filtering. Enumerating all monotone gray-hair mappings establishes which frames can meet all four ±4 targets simultaneously. Where impossible, the full-CDF optimum is retained with deviations reported, without moving pixels or changing masks to satisfy metrics. The original five materials retain their three-quantile mapping.', '',
+                 '## Per-frame hair metrics', '',
+                 'Luminance is 0.299R + 0.587G + 0.114B on 0–255. Each group lists P10 / median / P90 / mean. Before values come from the saved previous-version images.', '',
+                 '| Frame | Group | Pixels | Before | After | After minus idle0 |', '|---|---|---:|---|---|---|']
         fmt = lambda row: ' / '.join(f'{row[k]:.3f}' for k in keys)
         for name in HAIR.values():
             lines.append(f"| idle0 | {name} | {target[name]['n']} | — | {fmt(target[name])} | 0 / 0 / 0 / 0 |")
         for fid, row in frames.items():
             for name in HAIR.values():
                 lines.append(f"| {fid} | {name} | {row['after'][name]['n']} | {fmt(row['before'][name])} | {fmt(row['after'][name])} | {fmt(row['errors'][name])} |")
-        lines += ['', '## 灰发不可达性与仍不理想的帧', '',
-                  '小样本中同一颜色占比过大时，无法同时保留 idle 的暗部、中间色和少量亮点。下表枚举了本帧所有同族单调映射；“最小最大偏差”是任何映射能达到的最好四指标上界，当前采用的完整 CDF 最优解不一定最小化这个上界。', '',
-                  '| 帧 | 灰发像素 | 枚举映射 | 四项达标映射 | 最小最大偏差 |', '|---|---:|---:|---:|---:|']
+        lines += ['', '## Unattainable gray-hair targets and remaining suboptimal frames', '',
+                  'When one color dominates a small sample, matching the idle shadows, midtones and sparse highlights simultaneously is impossible. The table enumerates every monotone within-family mapping for each frame. "Minimum maximum deviation" is the best achievable worst error across the four metrics. The selected full-CDF optimum need not minimize that bound.', '',
+                  '| Frame | Gray-hair pixels | Mappings enumerated | Mappings meeting four targets | Minimum maximum deviation |', '|---|---:|---:|---:|---:|']
         for fid, row in frames.items():
             g = row['gray_search']
             lines.append(f"| {fid} | {row['after'][HAIR[7]]['n']} | {g['mappings_checked']} | {g['feasible_mappings']} | {g['minimum_possible_max_error']:.3f} |")
-        lines += ['', '## 原五类最大偏差', '', '| 材质 | P10 | 中位数 |', '|---|---:|---:|']
+        lines += ['', '## Maximum deviations of the original five materials', '', '| Material | P10 | Median |', '|---|---:|---:|']
         for name, row in maxima.items():
             lines.append(f"| {name} | {row['p10']:.3f} | {row['median']:.3f} |")
-        lines += ['', '## 相对上一版的像素改动', '', '| 帧 | 头发 | 重算棕色衣物 | 其他 |', '|---|---:|---:|---:|']
+        lines += ['', '## Pixel changes since the previous version', '', '| Frame | Hair | Recalculated brown clothing | Other |', '|---|---:|---:|---:|']
         for fid, row in frames.items():
             lines.append(f"| {fid} | {row['changed_hair_pixels']} | {row['changed_cloth_pixels']} | 0 |")
-        lines += ['', '## 已提交攻击与弹开：只读统计', '',
-                  '工具覆盖先由现有渲染/采样坐标排除；被工具遮住的部分不计。a2 的头部部分遮挡，采用既有 ROI；t4、弹开 d2 的工具支持也与头部相交，统计属于保守的可见样本。未修改这些图像。每个片段保留重复收尾帧。', '',
-                  '| 帧 | 组 | 像素 | P10 / 中位数 / P90 / 均值 | 相对 idle0 |', '|---|---|---:|---|---|']
+        lines += ['', '## Committed attacks and deflect: read-only statistics', '',
+                  'Tool coverage is excluded using existing render/sampling coordinates. Tool-occluded areas are not counted. a2 has partial head occlusion and uses the existing ROI. Tool footprints in t4 and deflect d2 also intersect the head, so the statistics conservatively sample visible areas. These images were not modified. Repeated tail frames are retained for each clip.', '',
+                  '| Frame | Group | Pixels | P10 / median / P90 / mean | Relative to idle0 |', '|---|---|---:|---|---|']
         for fid, row in ref_stats.items():
             if fid.startswith('idle_'):
                 continue
             for name in HAIR.values():
                 delta = {k: row[name][k] - target[name][k] for k in keys}
                 lines.append(f"| {fid} | {name} | {row[name]['n']} | {fmt(row[name])} | {fmt(delta)} |")
-        lines += ['', '## 复现与验证', '',
-                  '依次运行 `compose_move.py`、`detail_compare.py --final`、`make_move_previews.py`、`tone_correct.py --hair-report`。使用仓库的 `output/tools/sprite-gen/.venv/Scripts/python.exe -B`，全程离线。',
-                  '`tone_correct.py --hair-check` 复验已保存像素、两类头发、原五类、全部六个 GIF 解码与时序、基线哈希和输出报告；`tone_correct.py --check-before` 保留原始五类负例检查。', '',
-                  '旧校色基线中的 compaction-log 哈希在本任务开始前已过期；只将这一项更新为本任务开始时冻结的快照，原哈希保留在 `tone-before/baseline.json` 的 `hair_task_baseline_refresh` 中。未改动该日志或任何范围外文件。', '',
-                  '以下为同一轮重新计算的原五类完整报告；头发由上文独立统计，已从这些样本移出。', '', '---', '']
+        lines += ['', '## Reproduction and verification', '',
+                  'Run `compose_move.py`, `detail_compare.py --final`, `make_move_previews.py` and `tone_correct.py --hair-report` in order, fully offline with repository `output/tools/sprite-gen/.venv/Scripts/python.exe -B`.',
+                  '`tone_correct.py --hair-check` verifies saved pixels, both hair types, the original five materials, decoding and timing of six GIFs, baseline hashes and the output report. `tone_correct.py --check-before` retains the original five-material negative check.', '',
+                  'The compaction-log hash in the old correction baseline had already expired before this task. Only that entry was refreshed to the frozen task-start snapshot, retaining the original hash in `hair_task_baseline_refresh` of `tone-before/baseline.json`. That log and all out-of-scope files are unchanged.', '',
+                  'The complete original five-material report follows, recalculated in the same pass. Hair is measured separately above and excluded from those samples.', '', '---', '']
         path = HERE / 'tone-report.md'
-        path.write_text('\n'.join(lines) + path.read_text(encoding='utf-8'), encoding='utf-8')
+        path.write_text(english_material_names('\n'.join(lines)) + path.read_text(encoding='utf-8'), encoding='utf-8')
     print(json.dumps(dict(warm_pass=15, gray_pass=15 - len(exceptions), gray_exceptions=exceptions,
                           material_max_error=max(max(v.values()) for v in maxima.values()),
                           changed_other_pixels=0, clothing_only_target_change_requirement_met=not cloth_changes,
@@ -859,23 +876,23 @@ def polish_move(check=False):
 def write_polish_report(data):
     frames, ref = data['new_frames'], data['reference']
     max_error = lambda rows: max(abs(v) for row in rows for values in row.values() for v in values.values())
-    lines = ['# 动作帧最终打磨第三版 — 2026-11-04', '',
-             '本报告对应当前离线预览，未接入 game。数字修前为本任务开始时磁盘上的第二版输出，逐帧指标及像素哈希冻结在 v3_baseline，重复运行不会覆盖。对比图中的 before/legacy baseline 仍为原三分位校色基线。', '',
-             '## 方法与验收边界', '',
-             '- 深色衣裤、围巾按当前调色板亮度、3×3 邻域平均亮度、y、x 排序；邻域只计不透明、非描边、非青色像素。目标为 idle0 同材质全部像素按亮度排序，第 i 名取 floor(i×目标数/像素数)。允许同色拆分，不用随机数或抖动。',
-             '- 只对深色衣裤在精确匹配后加上限：s 为校色前亮度、n 为匹配后亮度，若 n > s−6，则换成 NEUTRAL 中最接近 s−12 的颜色。深衣标准差须 ≤16.5，不再要求其逐色占比匹配 idle。',
-             '- 围巾映射完全保留，逐色占比差须 ≤0.01、蓝减红均值差须 ≤1.5；棕色、靴子、皮肤和两类头发映射保持原算法。脸部保护优先，统计仍用原固定掩膜；五类 P10/中位数及暖棕头发四项须 ≤4。',
-             '- 孤立点恢复原审计口径：中心与四邻均不透明，且四个亮度差均严格大于30；统计全图，包括受保护区域。只统计，不执行去点处理；每帧不得高于本任务开始前实测值。',
-             '- 身体形状/alpha、描边、青色、头发、皮肤和脸部保护区逐像素不变；保持原脸部与武器排除规则。',
-             '- j1 武器左上角保持 (101,70)，全部15帧完整 alpha 与武器保护像素不变。原背武器的连通、重叠、下半部重叠、切口隐藏等断言全部执行。',
-             '- `back_track.json` 不写入；当前身体哈希和背武器验收写入 `tone-validation.json`。`--polish-check` 重建并调用原背武器断言函数。', '',
-             '## 移动帧结果', '',
-             f'- 五类 P10/中位数最大绝对偏差 {max_error(r["errors"] for r in frames.values()):.3f}；暖棕头发四项最大偏差 {max_error({HAIR[6]: r["hair_errors"][HAIR[6]]} for r in frames.values()):.3f}。',
-             f'- 深衣标准差最大 {max(r["polish"]["after"]["dark"]["std"] for r in frames.values()):.3f}；孤立点合计 {sum(r["previous_polish"]["isolated"] for r in frames.values())} → {sum(r["polish"]["after"]["isolated"] for r in frames.values())}。',
-             f'- 任务引用 st2 上一版孤立点157；按旧脚本统计定义，对本任务开始时文件实测为 {frames["st2"]["previous_polish"]["isolated"]}，本版 {frames["st2"]["polish"]["after"]["isolated"]}。以冻结实测值验收，未将引用值冒充当前基线。',
-             f'- idle0 深衣标准差 {ref["dark"]["std"]:.3f}、蓝减红 {ref["dark"]["blue_red"]:.3f}；围巾标准差 {ref["scarf"]["std"]:.3f}、蓝减红 {ref["scarf"]["blue_red"]:.3f}。',
-             '- 全部分位数、暖发四项、直方图、映射及灰发偏差保存在 `tone-validation.json`。', '',
-             '| 帧 | 深衣标准差 前→后 (后−idle) | 深衣蓝−红 前→后 (后−idle) | 围巾标准差 前→后 (后−idle) | 围巾蓝−红 前→后 (后−idle) | 围巾逐色占比最大差 前→后 | 孤立点 前→后 |',
+    lines = ['# Final movement frame polish, version three — 2026-11-04', '',
+             'This report covers the current offline preview without game integration. Before values are the version-two outputs on disk at the start of this task, with per-frame metrics and pixel hashes frozen in v3_baseline and protected against reruns. Before/legacy baseline in the comparison images still means the original three-quantile correction baseline.', '',
+             '## Method and acceptance limits', '',
+             '- Sort dark clothing and scarf pixels by current palette luminance, mean 3×3 neighborhood luminance, y and x. Include only opaque, non-outline, non-cyan neighbors. Sort all pixels of the corresponding idle0 material by luminance. For rank i use floor(i×target count/pixel count). A single color may split. No randomness or dithering.',
+             '- Only dark clothing gets a cap after exact matching: with s as pre-correction luminance and n as matched luminance, if n > s−6 replace with the NEUTRAL color nearest s−12. Dark clothing standard deviation must be ≤16.5. Its per-color proportions no longer need to match idle.',
+             '- Scarf mapping is fully retained: per-color proportion difference ≤0.01 and mean blue-minus-red difference ≤1.5. Brown, boots, skin and both hair categories keep the original algorithm. Face protection takes priority and statistics use the original fixed masks. The five material P10/median deviations and four warm-brown hair measures must be ≤4.',
+             '- Isolated pixels return to the original audit definition: center and four neighbors opaque, all four luminance differences strictly greater than 30. Count over the entire image including protected areas. Count only, without despiking. No frame may exceed its measured starting count.',
+             '- Body shape/alpha, outlines, cyan, hair, skin and protected face regions remain pixel-identical. Original face/weapon exclusion rules stay in force.',
+             '- j1 weapon top left remains (101,70). All 15 frames preserve full alpha and protected weapon pixels. Ran all original back weapon assertions for connectivity, overlap, lower overlap and hidden cut end.',
+             '- `back_track.json` is not written. Current body hashes and back weapon checks go into `tone-validation.json`. `--polish-check` rebuilds and invokes the original back weapon assertions.', '',
+             '## Movement frame results', '',
+             f'- Maximum absolute deviation across five material P10/medians {max_error(r["errors"] for r in frames.values()):.3f}; maximum deviation across four warm-hair measures {max_error({HAIR[6]: r["hair_errors"][HAIR[6]]} for r in frames.values()):.3f}.',
+             f'- Maximum dark clothing standard deviation {max(r["polish"]["after"]["dark"]["std"] for r in frames.values()):.3f}. Isolated pixels total {sum(r["previous_polish"]["isolated"] for r in frames.values())} → {sum(r["polish"]["after"]["isolated"] for r in frames.values())}.',
+             f'- The task cites 157 isolated pixels for previous st2. Under the old script definition the actual starting file measured {frames["st2"]["previous_polish"]["isolated"]} and this version {frames["st2"]["polish"]["after"]["isolated"]}. Acceptance uses the frozen measured baseline, keeping the cited value distinct.',
+             f'- idle0 dark clothing standard deviation {ref["dark"]["std"]:.3f}, blue minus red {ref["dark"]["blue_red"]:.3f}; scarf standard deviation {ref["scarf"]["std"]:.3f}, blue minus red {ref["scarf"]["blue_red"]:.3f}.',
+             '- All quantiles, four warm-hair measures, histograms, mappings and gray-hair deviations are in `tone-validation.json`.', '',
+             '| Frame | Dark clothing standard deviation before → after (after − idle) | Dark clothing blue − red before → after (after − idle) | Scarf standard deviation before → after (after − idle) | Scarf blue − red before → after (after − idle) | Maximum per-color scarf proportion difference before → after | Isolated pixels before → after |',
              '|---|---|---|---|---|---:|---:|']
     for fid, record in frames.items():
         before, after = record['previous_polish'], record['polish']['after']
@@ -884,21 +901,21 @@ def write_polish_report(data):
         hist = [record[k][NAMES[4]]['palette_max']
                 for k in ('previous_distribution_errors', 'distribution_errors')]
         lines.append(f'| {fid} | ' + ' | '.join(cells) + f' | {hist[0]:.5f} → {hist[1]:.5f} | {before["isolated"]} → {after["isolated"]} |')
-    lines += ['', '## 未达标与仍不理想之处', '',
-              '- 强制验收未达标：' + (str(data['mandatory_failures']) if data['mandatory_failures'] else '无') + '。',
-              '- 灰发沿用旧结果，仍有小样本离散色阶偏差。脸部保护像素保持原色，故围巾最终直方图不要求绝对相等，按逐色差0.01验收。', '',
-              '## 输出与复验', '',
-              '- 已重建15帧、detail/hair/back-tool 对比、jump-backtool 条图、move-sheet 和六个移动 GIF；GIF 逐tick解码核对 RGB、累计时间及4倍慢速。',
-              '- 全部非深衣像素相对冻结第二版输出的哈希断言通过，围巾、皮带、口袋等非深衣区域不因本轮上限改变。保留原形状、alpha、描边、青色、脸部、武器和背后武器全部断言。',
-              '- 本轮仅做静态图像与 GIF 解码/时序检查，不据此宣称实时播放无闪烁。',
-              '- `python -B tone_correct.py --polish` 重建移动输出；`python -B tone_attacks.py` 重建攻击及衔接输出；`python -B tone_correct.py --polish-check` 只读复验移动输出。使用仓库 `output/tools/sprite-gen/.venv/Scripts/python.exe`，脚本均在本目录。',
-              '- 不提交、不推送、不切分支；不联网，不使用图像生成服务。', '']
+    lines += ['', '## Unmet targets and remaining limitations', '',
+              '- Mandatory acceptance failures:' + (str(data['mandatory_failures']) if data['mandatory_failures'] else 'None') + '.',
+              '- Gray hair retains prior results, including discrete palette-level deviations in small samples. Protected face pixels retain original colors, so the final scarf histogram is checked against the 0.01 per-color tolerance rather than requiring an exact match.', '',
+              '## Outputs and recheck', '',
+              '- Rebuilt 15 frames, detail/hair/back-tool comparisons, jump-backtool strip, move-sheet and six movement GIFs. Decoded GIFs tick by tick to check RGB, cumulative time and 4× slow motion.',
+              '- All non-dark-clothing pixels passed hash checks against frozen version-two output. The new cap does not affect scarf, belt, pockets or other non-dark-clothing regions. Shape, alpha, outline, cyan, face, weapon and back weapon assertions remain.',
+              '- This pass used static images and GIF decoding/timing checks. It does not establish flicker-free real-time playback.',
+              '- `python -B tone_correct.py --polish` rebuilds movement outputs. `python -B tone_attacks.py` rebuilds attacks and transitions. `python -B tone_correct.py --polish-check` performs a read-only movement recheck. Use repository `output/tools/sprite-gen/.venv/Scripts/python.exe`; scripts are in this directory.',
+              '- No commit, push, branch switch, network or image generation service.', '']
     path = HERE / 'tone-report.md'
     previous = path.read_text(encoding='utf-8')
     marker = '<!-- attack-polish-report:start -->'
     if marker in previous:
         lines.append(marker + previous.split(marker, 1)[1])
-    path.write_text('\n'.join(lines), encoding='utf-8')
+    path.write_text(english_material_names('\n'.join(lines)), encoding='utf-8')
 
 
 if __name__ == '__main__':

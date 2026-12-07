@@ -1,266 +1,266 @@
-# Quick Design Spec：垂直切片审查修正
+# Quick Design Spec: Vertical slice review fixes
 
 **Type**: Tweak
-**System**: 外层实验区垂直切片（R1–R8）：双层状态、顿帧、碰撞、Elias 动作手感、谜题表达与场景美术
-**GDD Reference**: `design/levels/vertical-slice-outer-core.md`；`production/qa/known-issues-2026-11-02.md`；任务书 `CODEX_TASK_slice-review-2026-11-03.md`
+**System**: Outer lab vertical slice (R1–R8): layer state, hitstop, collision, Elias's movement feel, puzzle communication, scene structure and art
+**GDD Reference**: `design/levels/vertical-slice-outer-core.md`, `production/qa/known-issues-2026-11-02.md` and task brief `CODEX_TASK_slice-review-2026-11-03.md`
 **Date**: 2026-11-03
-**Status**: D1–D8 已由主程于 2026-11-03 确认按默认值执行；阶段 0 整理
+**Status**: Lead confirmed D1–D8 defaults on 2026-11-03. Compiled in phase 0.
 
 ## Change Summary
 
-按阶段修正垂直切片的稳定性、动作手感、谜题表达、场景结构与美术逻辑，并处理已知问题清单里的其余项。R7 改为电源、分流开关（桥 / 门）、桥梁锁销三机关；各阶段保留测试、截图及回归要求，每次运行只执行指定阶段，做完就停。
+Fix slice stability, movement feel, puzzle communication, scene structure and art logic in phases, then address the remaining known issues. R7 becomes a three-machine puzzle with power, a bridge/gate diverter and a bridge locking pin. Each phase retains its tests, screenshots and regressions. Execute only the assigned phase per run and stop on completion.
 
 ## Motivation
 
-> **来源：** 主程 2026-11-02、11-03 在 Codex 对话里的反馈，以及当时 Codex 的审查报告。Claude 已在 `demo`（77e83c6）上逐项对照代码核实，下文的"根因"都标了文件和行号。行号以 77e83c6 为准，改动后会漂移，请按函数名查找。
+> **Source:** Lead feedback in the 2026-11-02 and 11-03 Codex conversation and the corresponding Codex review. Claude verified each item against `demo` (77e83c6). Root causes below cite files and line numbers from 77e83c6. Search by function name after edits shift the lines.
 
 ## Design Delta
 
-### 决定（主程 2026-11-03 已确认：全部按默认值）
+### Decisions (lead confirmed all defaults on 2026-11-03)
 
-| # | 问题 | 默认值 |
+| # | Question | Default |
 |---|---|---|
-| D1 | 顶点滞空增加多少 | 约 4 tick（≈66 ms）：上升速度接近 0 时重力减半，跳高不变 |
-| D2 | 滑铲距离 | 从约 136 px 收到约 105 px；R1 电缆必须仍能一次滑过 |
-| D3 | R7 机关 | 采用主程提出的三件：**电源、分流开关（桥 / 门）、桥梁锁销**，删掉阀门 A/B |
-| D4 | R7 楼梯是否两层都能走 | **保留至少一段只在记忆层可走的楼梯**，保证这一关仍需要切层（不采用 11-03 审查里"两层都开"的建议） |
-| D5 | R7 电弧犬位置 | 挪到机关全部完成后的平台，第一次理解机关时没有战斗 |
-| D6 | R8 结束画面 | 加"重玩"和"退出"两个入口 |
-| D7 | 贴图重叠 7–20 px（已知问题 #3） | 加宽敌人的 `body_ratio`，Elias 的不动 |
-| D8 | "被打倒、可穿过"包括哪些状态 | **本轮不动**，保持现状，等主程决定 |
+| D1 | Extra apex hang time | About 4 ticks (≈66 ms): halve gravity as upward speed approaches 0, retaining jump height |
+| D2 | Slide distance | Reduce from about 136 px to about 105 px. The R1 cable must still be passable in one slide |
+| D3 | R7 machinery | Use the lead's three devices: **power, bridge/gate diverter and bridge locking pin**. Remove valves A/B |
+| D4 | Should R7 stairs work in both layers? | **Keep at least one staircase walkable only in Memory**, preserving the switch requirement. Decline the 11-03 review suggestion to open both layers |
+| D5 | R7 arc hound position | Move to platform reached after completing all machinery, so first-time puzzle learning has no combat |
+| D6 | R8 end screen | Add "Replay" and "Quit" |
+| D7 | 7–20 px texture overlap (known issue #3) | Widen enemy `body_ratio`. Keep Elias's unchanged |
+| D8 | Which states count as "knocked down and passable"? | **Defer this round**. Keep current behavior until the lead decides |
 
 ## New Rules / Values
 
-### 阶段 1：稳定性（最高优先级）
+### Phase 1: Stability (highest priority)
 
-#### 1-A 双层显隐与机关状态混用（R5 拉杆乱跳的根因）
+#### 1-A Layer visibility mixed with machine state (root cause of R5 lever jumping)
 
-**现象（主程 11-03）：** R5 现实层拉杆在没有操作时自己切换；按 Q 以后，现实层主拉杆不保留之前的状态。
+**Symptom (lead, 11-03):** The R5 Present lever changes without input. Pressing Q loses the Present main lever's previous state.
 
-**根因（已核实）：**
+**Verified causes:**
 
-- `game/slice/slice_world.gd` 的 `apply_layer()` 在每次切层时，把 `present_only` 组里的**所有**节点设为 `visible = true`。
-- `game/slice/rooms/r5_staff.gd` 的拉杆和断路器，"拉起 / 压下"两张图都在 `present_only` 组里，并且直接用 `visible` 表示开关状态（`_operate()`、`_reset_panel_art()`）。切一次层，两张图同时显示。
-- 记忆层的职员循环通过 `_memory_action()` 改的是 `memory_only` 组里的图。这一步会把 `visible` 直接设成 `true`，主角在现实层时也一样，所以记忆层的开关图会出现在现实层。这就是"没操作也自己切换"。
-- 同样的写法还出现在 `game/slice/rooms/r2_corridor.gd`：通风口 `vent_intact` / `vent_burst` 都是 `PRESENT` 组，第 63–64 行用 `visible` 表示状态。
-- `SliceBuilder.BOTH` 生成的外层 holder 不在组里，所以 R1 治疗舱、R3 工作台这类不受影响，但也要复核。
+- `apply_layer()` in `game/slice/slice_world.gd` sets **all** nodes in `present_only` to `visible = true` when switching into the layer.
+- Both raised/lowered images of R5 levers and breakers in `game/slice/rooms/r5_staff.gd` are in `present_only`. `_operate()` and `_reset_panel_art()` use `visible` directly for switch state. Switching shows both images.
+- The Memory staff loop modifies `memory_only` images in `_memory_action()`, setting `visible` directly to `true` even with the player in Present. Memory switch art thus appears in Present, explaining "it switches by itself without input".
+- `game/slice/rooms/r2_corridor.gd` uses the same pattern: both vent images `vent_intact` / `vent_burst` belong to the `PRESENT` group, and lines 63–64 use `visible` for state.
+- The outer holder created by `SliceBuilder.BOTH` is outside the group, so the R1 pod and R3 bench should be unaffected, but still need review.
 
-**修法（通用，不要只给 R5 打补丁）：**
+**General fix (avoid an R5-only patch):**
 
-- 把"属于哪一层"和"处于什么状态"拆开。推荐做法：层分组只挂在一个父节点上；状态图作为它的子节点，由状态决定哪一张可见。也可以给 SliceBuilder 加一个"状态图"帮助函数，用 `frame` / 贴图切换代替 `visible`。
-- 全仓库检查：凡是层分组节点被代码改 `visible` 的，一律改掉。至少包括 R2 通风口、R5 断路器 / 拉杆 / 记忆层面板、R6 盖板（`hatch_trap.gd` 的开 / 关图，请核实它的分组）、R7 闸门图。
-- 逻辑状态、贴图、指示灯、门的碰撞和交互提示，全部从同一份机关状态生成，不各自维护。
+- Separate layer membership from object state. Prefer placing the layer group only on a parent and letting child state images control their own visibility. Alternatively add a "state art" helper to SliceBuilder that changes `frame` / texture instead of `visible`.
+- Audit the repository and replace all code changing `visible` on layer-grouped nodes. Include at least the R2 vent, R5 breakers/levers/Memory panel, R6 cover (open/closed art in `hatch_trap.gd`, verify group) and R7 gate.
+- Derive logic, art, indicator lights, door collision and interaction prompts from one machine state.
 
-**验收：**
+**Acceptance:**
 
-- 新测试 `layer_state_checks.gd`：R5 在每个解谜阶段（0、A、A+C、通电后）连续切层 20 次，每次检查以下四项都与逻辑状态一致：
-  - 每个机关只有一张状态图可见；
-  - 现实层看不到任何记忆层的图；
-  - 门的碰撞层正确；
-  - 交互提示文字正确。
-- R2 通风口同样检查。
-- 截图：R5 通电前后、切层前后各一张。
+- New `layer_state_checks.gd` switches 20 times at each R5 stage (0, A, A+C, powered). After every switch check all four against logic:
+  - Exactly one state image is visible for each mechanism.
+  - No Memory art is visible in Present.
+  - Door collision layer is correct.
+  - Interaction prompt text is correct.
+- Run the same checks on the R2 vent.
+- Screenshots: R5 before/after power and before/after switching.
 
-#### 1-B 顿帧时站在移动平台上出现 NaN、瞬移（已知问题 #1）
+#### 1-B NaN and teleportation during hitstop on a moving platform (known issue #1)
 
-**根因：** `game/core/feel/feel_fx.gd` 的 `_apply_time_scale()` 在顿帧期间把 `Engine.time_scale` 设为 `0.0`。物理步长随之变成 0。R7 的桥是 `AnimatableBody2D`（`sync_to_physics = true`），站在上面的角色由平台速度换算位移，除以 0 得到 NaN。
+**Root cause:** `_apply_time_scale()` in `game/core/feel/feel_fx.gd` sets `Engine.time_scale` to `0.0` during hitstop, producing a zero physics step. The R7 bridge is an `AnimatableBody2D` (`sync_to_physics = true`). Character movement derived from platform velocity divides by zero and produces NaN.
 
-**修法：**
+**Fix:**
 
-- 先写回归测试复现：让 Elias 站在 R7 正在移动的桥上，触发顿帧，断言他的坐标是有限值，且不跳变。
-- 首选：顿帧不再把全局 `time_scale` 设为 0，改成让玩法节点冻结（SliceWorld 维护一个冻结标志，Elias、敌人、移动机关在冻结期间跳过本帧），FX、镜头和 HUD 继续运行。注意不要和 Esc 暂停、`paused_by_card` 冲突。
-- 这样做代价太大时，退而把 `time_scale` 的下限设为 0.001，并在代码注释里写明原因。
+- First reproduce in a regression: place Elias on the moving R7 bridge, trigger hitstop and assert finite coordinates without jumps.
+- Preferred: avoid zero global `time_scale`. Freeze gameplay nodes through a SliceWorld flag. Elias, enemies and moving mechanisms skip the frame while frozen, but FX, camera and HUD keep running. Avoid conflicts with Esc pause and `paused_by_card`.
+- If that is too costly, clamp `time_scale` to 0.001 and document the reason in code.
 
-**验收：** 回归测试通过；在移动桥上连续打 20 次，坐标不出现 NaN，不发生瞬移；手感截图或录屏对比，确认顿帧仍然看得出来。
+**Acceptance:** Regression passes. Trigger 20 hits in succession on the moving bridge with no NaN or teleportation. Use comparison captures or footage to confirm hitstop remains perceptible.
 
-#### 1-C 碰撞和画面不一致
+#### 1-C Collision and visuals disagree
 
-1. **R7 楼梯：** `game/slice/rooms/r7_hydraulics.gd` 的 `_stairs()` 中，碰撞坡道宽 435 px、高 300 px（`WEST_STAIRS` / `EAST_STAIRS`），记忆层却画了 3 段 `stairs_concrete_a.png`（每段 174×144，水平间隔 174、垂直间隔 120），合起来约宽 522 px、高 360 px，末段压过了上一层平台。改成美术和碰撞一一对应：调整段数或间距，或者让坡道跟随美术。
-2. **记忆层闸门看不见的碰撞：** `game/slice/slice_builder.gd` 的 `memory_barrier()` 只按底边画一张 304 px 高的闸门，碰撞却按传入的整个矩形生成。
-   - R7 桥中间的屏障（约第 107 行）：碰撞从屋顶一直到 F1，约 1032 px 高；
-   - R4 的 4 道屏障（第 54–66 行）：碰撞是整间房高 432 px，比画面高 128 px。
-   - 修法：碰撞高度跟随画面。如果确实需要挡住更高的地方，就把美术补上（门框、上方隔墙），让玩家看得见挡住他的东西。
-3. **全房间检查：** 写一个调试开关，或者截图脚本叠加碰撞框，逐房间（R1–R8、两层）截图，找出所有"看起来能走 / 能站，实际不能"和反过来的地方，列进汇报。
+1. **R7 stairs:** `_stairs()` in `game/slice/rooms/r7_hydraulics.gd` uses a 435 px wide, 300 px high collision ramp (`WEST_STAIRS` / `EAST_STAIRS`). Memory draws three `stairs_concrete_a.png` sections (174×144 each, horizontal spacing 174, vertical spacing 120), totaling about 522 px wide by 360 px high, with the last section overlapping the upper platform. Match art to collision by adjusting segment count or spacing, or fit the ramp to the art.
+2. **Invisible Memory gate collision:** `memory_barrier()` in `game/slice/slice_builder.gd` draws a bottom-aligned 304 px gate but creates collision for the full rectangle supplied.
+   - R7 mid-bridge barrier (about line 107): roof to F1, roughly 1032 px high.
+   - Four R4 barriers (lines 54–66): full 432 px room height, 128 px taller than their art.
+   - Fix: match collision height to art. Where a taller barrier is essential, draw the additional doorframe or upper partition so players see the obstruction.
+3. **All rooms:** Add a debug toggle or overlay collision boxes in a capture script. Capture R1–R8 in both layers and report every apparent passage/foothold that does not work and every inverse case.
 
-#### 1-D 文字和状态遗留
+#### 1-D Stale text and state
 
-- R2 提示（`r2_corridor.gd` 第 88 行）`"Shift  slide through the pounce"` 与实体规则冲突，改成"后滑或跳开，等它扑空"一类的意思（英文，进本地化表），先教躲，被压住时再提示 K。
-- R7 死亡重生后泵停止，需要回底层重启。改用新三机关以后，这条随 3-B 一起重定：断电不影响已锁住的桥；重生后电源保持原状态，或者在提示里写清楚。
+- R2 hint (`r2_corridor.gd` line 88) `"Shift  slide through the pounce"` conflicts with solid bodies. Use localized English meaning "slide back or jump clear, then wait for it to miss". Teach evasion first and show K only when pinned.
+- Death/respawn in R7 stops the pump and requires returning to the bottom. Redefine with the three mechanisms in 3-B: losing power must preserve a locked bridge, and respawn should preserve power or clearly explain its state.
 
-**阶段 1 交付：** 新增测试（全部通过）、截图、碰撞检查清单，以及一段中文汇报：改了什么，还剩什么。
+**Phase 1 delivery:** New passing tests, screenshots, collision audit checklist and a short Chinese report describing changes and remaining work.
 
 ---
 
-### 阶段 2：动作手感
+### Phase 2: Movement feel
 
-**目标（主程 11-03 原话）：** "响应快、位移克制、保留适度重量感，跳跃时滞空时间略微增加一点点。"参考《死亡细胞》的输入容错和自由转向，以及 Celeste 的顶点减重。
+**Goal (lead, 11-03):** "Responsive input, restrained displacement and some weight, with just a little more airtime on jumps." Reference Dead Cells for input forgiveness and free turning, and Celeste for reduced gravity at the apex.
 
-**已核实的问题（`game/player/elias_visual.gd`）：**
+**Verified issues (`game/player/elias_visual.gd`):**
 
-| 动作 | 现状（代码位置） | 改法 |
+| Action | Current behavior (code location) | Change |
 |---|---|---|
-| 起跑 | 第 142 行：`run_start` 的播放速率按当前速度缩放（最低 0.35），速度本来就在上升，等于拖慢两次 | `run_start` 按固定节奏播放，只有 `run` 循环才跟随速度 |
-| 转身 | 第 209–213 行：转身开始时把目标朝向锁进 `_turn_to`，转身期间再反向输入会被忽略（`if _turn_to != 0: return`），画面还在追旧方向；`turn` 共 8 tick 且不可取消 | 朝向立刻跟随最新输入；转身缩到 4–6 tick 的过渡，中途反向就重新开始；攻击方向始终跟随实际朝向 |
-| 刹停 | `run_stop` 共 14 tick，第 6 tick 起可取消；Codex 估算松键后还会滑 30–36 px | 收敛到约 5–6 tick、10–16 px；起步和刹车分开调 |
-| 普通落地 | 第 201–206 行：落地时只要有移动输入，就直接播 `run`，`jump_land` 被跳过 | 统一落地衔接规则：移动中落地播 2–3 tick 的轻落地再接跑，不移动播完整落地 |
-| 重落地 | 第 214–215 行：`heavy_land` 在可取消之前会挡住跑动画，但身体已经在移动，于是"贴图停住、人在滑" | 静止时保留 6–8 tick 承重姿态；一有移动输入，就在第一个可取消帧接回跑动 |
-| 跳跃 | `game/player/player.gd` 只有一个重力值（第 415 行），没有顶点处理 | 加顶点减重：`\|velocity.y\|` 小于阈值时重力乘以系数（默认 0.5，导出变量），默认目标见 D1 |
-| 滑铲 | manifest 的 `slide` 位移约 136 px | 按 D2 收短；先改游戏侧的倍率，确认手感后再决定要不要回美术管线重导出 |
+| Run start | Line 142: `run_start` speed scales with current velocity (minimum 0.35). Velocity is already increasing, slowing startup twice | Play `run_start` at a fixed pace. Only the `run` loop follows velocity |
+| Turning | Lines 209–213: initial turn locks target in `_turn_to`. Reversed input mid-turn is ignored (`if _turn_to != 0: return`) and the art chases the old direction. `turn` lasts 8 ticks and cannot cancel | Facing follows latest input immediately. Shorten transition to 4–6 ticks, restarting if reversed mid-turn. Attack always follows actual facing |
+| Braking | `run_stop` lasts 14 ticks and can cancel from tick 6. Codex estimated another 30–36 px after release | Target about 5–6 ticks and 10–16 px. Tune starting and braking separately |
+| Normal landing | Lines 201–206: any movement input immediately plays `run`, skipping `jump_land` | Unify transitions: when moving, play 2–3 ticks of light landing then run. While stationary, play full landing |
+| Heavy landing | Lines 214–215: `heavy_land` blocks running animation until cancelable while the body already moves, so "the sprite stops and the character slides" | Hold a weight-bearing pose for 6–8 ticks while stationary. When input arrives, resume running on the first cancelable frame |
+| Jump | `game/player/player.gd` has one gravity value (line 415) and no apex treatment | Reduce apex gravity: when `\|velocity.y\|` is under a threshold, multiply gravity by an exported factor (default 0.5). See D1 for default target |
+| Slide | Manifest `slide` travels about 136 px | Shorten per D2, first through a game-side multiplier. Evaluate the feel before deciding whether to re-export art |
 
-**注意：**
+**Notes:**
 
-- 滞空增加，空中的横向距离也会增加。R4 断层、平台边缘和二段跳路线必须一起复核，**不能让玩家直接跳过原本必须切层才能过的地方**。
-- 写一个"可达性"测试：在 R4、R7 的关键缺口，用新的跳跃参数验证"一段跳过不去、切层能过"仍然成立。
+- Extra airtime increases horizontal reach. Recheck the R4 gap, platform edges and double-jump routes. **Players must not jump across a route that originally required switching layers.**
+- Add a reachability test at key R4/R7 gaps. Verify that with new parameters "one jump cannot cross, a layer switch allows passage".
 
-**验收：**
+**Acceptance:**
 
-- 连续左右反打时，贴图朝向、移动方向和攻击方向始终一致（写测试逐 tick 检查）；
-- 落地后没有姿态滞留；
-- 起跑、刹停、转身、轻落地、重落地、跳跃各录一段对比 GIF（旧 | 新），放进证据目录给主程看；
-- 主程确认手感后才算完成。
+- Under repeated alternating left/right input, sprite, movement and attack directions always agree (test tick by tick).
+- No lingering landing pose.
+- Record one comparison GIF (old | new) for each of run start, braking, turning, light landing, heavy landing and jumping. Put them in evidence for the lead.
+- Completion requires lead confirmation of feel.
 
 ---
 
-### 阶段 3：谜题表达
+### Phase 3: Puzzle communication
 
-#### 3-A R5 交接班
+#### 3-A R5 shift handover
 
-阶段 1 修好状态以后，再做反馈链：
+After fixing state in phase 1, implement the feedback sequence:
 
-- **演示时机：** 现在职员循环从整张地图加载时就开始跑，玩家进 R5 时可能看到半截。改成 Elias 进入 R5 时从头播放一次（`BehaviorModel.restart()` 已有），之后正常循环。面板旁边提供"再看一遍"的入口（例如记忆层的工位终端）。
-- **操作反馈：** 按 E 立即响应，拉杆动作、接点闭合声、电流沿线路传播依次衔接。A、C 两个接点依次亮起，电流走到主拉杆，然后灯亮、门开（R6 亮灯本来就接在 `powered` 信号上）。
-- **按错时：** 显示是哪个接点跳闸，复位过程看得见。
+- **Demonstration timing:** The staff loop starts when the whole map loads, so players may arrive halfway through. Restart from the beginning when Elias enters R5 (existing `BehaviorModel.restart()`), then loop normally. Add a "watch again" control next to the panel, such as the Memory workstation terminal.
+- **Operation feedback:** E responds immediately. Sequence the lever motion, contact-closing sound and current along the line. Contacts A then C light up, current reaches the main lever, lights come on and door opens (R6 lights already listen to `powered`).
+- **Wrong input:** Identify the tripped contact and show the reset process.
 
-#### 3-B R7 改成三个机关（D3）
+#### 3-B Three R7 mechanisms (D3)
 
-**新流程：** 开电源 → 分流到"桥"，桥升起 → 插锁销固定 → 分流到"门"，门开 → 通过。
+**New sequence:** Power on → divert to "bridge", raising it → insert locking pin → divert to "gate", opening it → pass through.
 
-| 机关 | 作用 | 必须有的反馈 |
+| Mechanism | Purpose | Required feedback |
 |---|---|---|
-| 电源 | 给整套设备供能 | 电机启动声、指示灯常亮、电流沿线路走一遍 |
-| 分流开关 | 在"升桥 / 开门"之间二选一 | 手柄指向对应图标，选中的那条线路亮起，另一条熄灭 |
-| 桥梁锁销 | 把升起的桥固定住，之后动力可以切走 | 销钉真的插进桥架，桥轻微下沉一下，有明显的机械锁定声 |
+| Power | Supplies all equipment | Motor startup sound, steady indicator, one current pulse along the line |
+| Diverter | Selects "raise bridge / open gate" | Handle points to selected icon. Selected circuit lights and the other goes dark |
+| Bridge locking pin | Holds the raised bridge so power can be diverted | Pin visibly enters bridge frame. Bridge settles slightly with a distinct mechanical locking sound |
 
-**规则：**
+**Rules:**
 
-- 桥没锁住时，把分流拨到"门"会被机械联锁挡住，并提示"先固定桥"，桥不会掉下来压人；
-- 断电后，锁住的桥保持不动，门失去动力会关上，恢复供电后继续；
-- 死亡重生不清空已完成的步骤。
+- Before pinning, a mechanical interlock blocks switching to "gate" and prompts "secure the bridge first". The bridge cannot fall and crush the player.
+- On power loss, a locked bridge stays put and the unpowered gate closes. Restore power to continue.
+- Death/respawn preserves completed steps.
 
-**布局：**
+**Layout:**
 
-- 锁销放在桥头，分流开关就在旁边，去掉现在上下楼、来回过桥的重复路线；
-- 用连续的电缆、管路、活塞或钢索，把控制器和它控制的东西连起来；
-- 操作时被控对象不在画面内的，给一个短暂的镜头提示，然后交还控制；
-- 楼梯按 D4；电弧犬按 D5；
-- 记忆层的工程师演示改成"操作 → 传动 → 结果"能看全的版本，演示开始时机同 3-A。
+- Put pin and diverter together at bridgehead, removing repeated stair climbs and crossings.
+- Connect each control to its machine with continuous cables, pipes, pistons or wire rope.
+- If the controlled object is offscreen, briefly point the camera at it and then return control.
+- Stairs follow D4 and arc hound follows D5.
+- Rework the Memory engineer demo so the complete "operation → transmission → result" is visible. Start timing per 3-A.
 
-**同步更新：** 关卡文档 P4 一节、`game/README.md`，以及覆盖 R7 旧规则的切片测试：`vertical_slice_checks.gd`、`slice_route_playthrough.gd` 和相关截图脚本。旧规则测试要改成新规则，不能删掉了事。`pressure_checks.gd` 测的是 v0.28 开场的压力桥（`opening/pressure_bridge.gd`），如果没改开场就不要动它。
+**Update together:** Level document P4, `game/README.md` and slice tests covering old R7 rules: `vertical_slice_checks.gd`, `slice_route_playthrough.gd` and related capture scripts. Adapt assertions to new rules without dropping coverage. `pressure_checks.gd` checks the v0.28 opening pressure bridge (`opening/pressure_bridge.gd`). Leave it alone if the opening does not change.
 
-**验收：**
+**Acceptance:**
 
-- 新规则的无头测试覆盖：正常顺序、未锁先开门、锁后断电、重生后的状态；
-- 每个状态各截一张图；
-- 建议之后找 5 名首次玩家试玩，至少 4 人能说清三个机关各管什么（记进 `production/qa/`，这一项可以留给主程安排）。
+- Headless tests cover normal sequence, opening before pinning, power loss after pinning and state after respawn.
+- Capture each state.
+- Later recruit 5 first-time testers. At least 4 should explain all three mechanisms. Record in `production/qa/`. The lead may arrange this later.
 
 ---
 
-### 阶段 4：场景结构与美术逻辑
+### Phase 4: Scene structure and art logic
 
-#### 4-A 坑洞要有"破坏原因"（主程 11-03）
+#### 4-A Give pits a visible cause of damage (lead, 11-03)
 
-**现象：** R4 等处的坑像平地上切出来的整齐断层。按场景逻辑，它应该是天花板塌下来砸出的深坑。
+**Symptom:** Pits in R4 and elsewhere look like neat slices cut out of a flat floor. The scene calls for a deep hole punched by a collapsing ceiling.
 
-**根因：** `game/slice/rooms/r4_transfer.gd` 先铺完整的地面（`floor_run`），再挖掉矩形一段，边缘贴破损图，所以主体仍是整齐的竖井。
+**Root cause:** `game/slice/rooms/r4_transfer.gd` lays a complete floor (`floor_run`), cuts out a rectangle and adds broken edge art. The underlying form still reads as a regular shaft.
 
-**改法：**
+**Changes:**
 
-- 建立一条看得见的因果链：上方天花板 / 断梁缺一块 → 掉下来的大块楼板 → 被砸裂、错位的地面 → 裸露的钢筋和坑底的堆积。
-- 天花板上开对应的缺口，断裂方向和掉下来的板对得上。
-- 坑口左右不对称；楼板有厚度、裂纹、翘起和断面。
-- 坑底用一两块大板建立重量感，再补少量碎块。
-- 活动坍塌（R4 转运平台）塌完后留下残骸和尘土。
-- **最后一块能站的边缘必须清楚**，破损主要放在断面、侧壁和坑下，保证玩家判断得了落点。
-- R6 检修盖板、R7 机械槽是人造设施，边框可以规整，但要有铰链、螺栓、轨道之类的结构依据。
-- 优先用 `assets/environment/kit_v1` 里现有的断梁、钢筋、碎板重新组合；确实需要新素材的，先列清单给主程，不要自己生成。
+- Show the sequence: missing ceiling slab/broken beam above → heavy fallen floor slab → cracked and displaced ground → exposed rebar and rubble at bottom.
+- Make a corresponding ceiling gap, with fracture direction matching the fallen slab.
+- Use asymmetric pit rims and slabs with thickness, cracks, raised edges and exposed breaks.
+- Establish weight with one or two large slabs at the bottom, then add a little rubble.
+- A dynamic collapse (R4 transfer platform) leaves debris and dust.
+- **The last standable edge must stay clear.** Concentrate damage on broken faces, sidewalls and below so players can judge landings.
+- R6 service hatch and R7 mechanical trench are built facilities. Regular edges are valid if supported by hinges, bolts or rails.
+- Prefer recombining existing broken beams, rebar and slab fragments from `assets/environment/kit_v1`. List genuinely needed new assets for the lead before generating any.
 
-#### 4-B 逐房间整理
+#### 4-B Room-by-room revisions
 
-| 房间 | 要改的 |
+| Room | Change |
 |---|---|
-| R1 | 让裸露电线和普通装饰拉开差别（琥珀色加斜纹表示危险）；提示写准确："滑铲通过"；医疗区加床位、轨道、隔断，让它更像医疗区 |
-| R2 | 先教"看预警 → 躲开 → 等它扑空再反击"，被压住时再提示 K；猎犬过载自爆的预告要稳定、看得清 |
-| R3 | 切层被拒时，阻挡轮廓、失败音效和"往空地走几步"的引导连成一套；拿到 Anchor 后给一处安全的地方试切 |
-| R4 | 按 4-A 重做坍塌结构；去掉没有设施依据的阻挡；让两层同一坐标的结构对照更清楚 |
-| R5 | 见 3-A |
-| R6 | 带电水洼画出漏电来源、水面范围和放电效果（现在像地上一条细线）；炮犬和重装犬分开出场；绕后、陷阱这些解法要明确被认可 |
-| R7 | 见 3-B；用大型液压设备撑起这间房的辨识度 |
-| R8 | 现在只有三扇小窗，改成宽幅的观景开口，展示城市纵深和聚集地灯光，给前面一路室内探索一个释放；结束画面按 D6 |
+| R1 | Distinguish exposed wires from decoration (amber and hazard stripes). Use an accurate "slide through" prompt. Add beds, rails and partitions so the medical area reads clearly |
+| R2 | Teach "read the tell → evade → counter on whiff" first, then prompt K when pinned. Give the hound's overload explosion a stable, readable warning |
+| R3 | Connect obstruction outline, failure sound and "move a few steps into clear space" guidance when switching is refused. Provide safe space to try switching after Anchor pickup |
+| R4 | Rebuild collapse per 4-A, remove obstructions without a facility rationale and clarify corresponding structures at shared coordinates |
+| R5 | See 3-A |
+| R6 | Show the energized puddle's leak source, water extent and discharge (currently resembles a thin floor line). Introduce gun hound and bulwark separately. Recognize flanking and trap solutions explicitly |
+| R7 | See 3-B. Establish the room's identity through large hydraulic equipment |
+| R8 | Replace the three small windows with a broad overlook revealing city depth and settlement lights, giving relief after the indoor route. End screen per D6 |
 
-**全切片统一三套视觉语言：** 哪里能站（亮边）、什么能操作（机关灯）、哪里危险（火花 / 斜纹），每种只表示一种意思；提示文字和实际规则同步。
+**Unify three visual conventions across the slice:** Where to stand (bright edge), what to operate (machine light), where danger lies (sparks/stripes). Each has one meaning. Match prompt text to actual rules.
 
-**验收：** 每个房间两层各截一张改后图，和 `production/qa/evidence/slice-seam-sweep/` 里的旧图并排对比。
+**Acceptance:** Capture each revised room in both layers and compare side by side with old images under `production/qa/evidence/slice-seam-sweep/`.
 
 ---
 
-### 阶段 5：已知问题清单里的其余项（11-02）
+### Phase 5: Remaining known issues (11-02)
 
-| # | 问题 | 处理 |
+| # | Issue | Handling |
 |---|---|---|
-| 3 | 贴图重叠 7–20 px | 按 D7 加宽敌人 `body_ratio`，重拍 `enemy-body-blocking` 证据 |
-| 4 | 炮弹受击缺截图 | 运行 `tests/capture_shot_reaction.gd`，补齐 `production/qa/evidence/elias-shot-reaction/` |
-| 5 | 素材总览图还是旧舱盖 | 重新生成 `assets/environment/kit_v1/previews/` 的两张总览 |
-| 6、7 | v0.28 开场两套测试失败 / 卡住 | 只排查原因并写进汇报；如果是旧开场原型已不再维护，建议主程决定是否隔离这两套测试，**不要擅自删除或跳过** |
+| 3 | Texture overlap 7–20 px | Widen enemy `body_ratio` per D7 and recapture `enemy-body-blocking` evidence |
+| 4 | Missing shell reaction screenshots | Run `tests/capture_shot_reaction.gd` and complete `production/qa/evidence/elias-shot-reaction/` |
+| 5 | Asset overviews still show old pod cover | Regenerate both overviews in `assets/environment/kit_v1/previews/` |
+| 6, 7 | Two v0.28 opening suites fail/hang | Diagnose and report only. If the opening prototype is unmaintained, ask the lead whether to isolate the suites. **Never delete or skip them unilaterally** |
 
-完成后更新 `production/qa/known-issues-2026-11-02.md`（或新建一份 11-0X 版本），写清楚每一项的状态。
+Afterward update `production/qa/known-issues-2026-11-02.md` (or create an 11-0X version) with explicit status for each item.
 
 ## Affected Systems
 
-| 系统 | 影响 | 需要做的 |
+| System | Impact | Work required |
 |---|---|---|
-| `game/slice/slice_world.gd`、`slice_builder.gd` 与相关房间机关 | 层显隐与状态混用、碰撞与画面不一致 | 阶段 1 通用修正并检查 R1–R8 两层 |
-| `game/core/feel/feel_fx.gd`、SliceWorld、Elias、敌人与移动机关 | 顿帧时移动平台出现 NaN、瞬移 | 阶段 1 先复现，再按 1-B 修正 |
-| `game/player/` 与 Elias 美术导出管线 | 起跑、转身、刹停、落地、跳跃、滑铲 | 阶段 2 调整；帧时长按管线重导出，不手改 manifest |
-| R5、R7 与记忆层行为模型 | 交接班反馈、三机关流程、演示时机 | 阶段 3 修正表达、布局及状态规则 |
-| R1–R8 与 `assets/environment/kit_v1` | 场景结构、设施依据、三套视觉语言、R8 结束入口 | 阶段 4 逐房整理，优先重组现有素材 |
-| 敌人 `body_ratio`、受击证据与素材总览 | 贴图重叠、缺失截图、旧总览图 | 阶段 5 按 D7 与已知问题清单处理 |
-| `game/tests/`、`game/README.md`、关卡文档 P4、已知问题清单与 QA 证据 | 旧规则测试与通关说明、问题状态、截图和 GIF | 按各阶段同步；v0.28 两套已知失败 / 卡住测试只排查报告，不擅自删除或跳过 |
+| `game/slice/slice_world.gd`, `slice_builder.gd` and room machines | Layer visibility mixed with state, collision/visual mismatch | General phase 1 fix and check both layers in R1–R8 |
+| `game/core/feel/feel_fx.gd`, SliceWorld, Elias, enemies and moving machines | NaN and teleportation on moving platforms during hitstop | Reproduce in phase 1, then fix per 1-B |
+| `game/player/` and Elias art export pipeline | Start, turn, brake, land, jump and slide | Tune in phase 2. Re-export frame durations through pipeline without hand-editing manifest |
+| R5, R7 and Memory behavior models | Handover feedback, three-machine sequence and demo timing | Phase 3 revises communication, layout and state rules |
+| R1–R8 and `assets/environment/kit_v1` | Scene structure, facility rationale, three visual cues and R8 ending actions | Revise each room in phase 4, preferring reuse of existing assets |
+| Enemy `body_ratio`, hurt evidence and asset overviews | Texture overlap, missing captures, old overview | Phase 5 per D7 and known issues |
+| `game/tests/`, `game/README.md`, level document P4, known issues and QA evidence | Old rule tests, walkthrough, status, screenshots and GIFs | Update at each phase. Only diagnose/report the two known v0.28 failures/hangs, without deleting or skipping |
 
 ## Acceptance Criteria
 
-- [ ] 全部无头套件：不比基线差（27/29，另两套维持原样或已修好）；新增测试全部通过。
-- [ ] R5 任一阶段连续切层 20 次，机关状态、画面、门的碰撞始终一致。
-- [ ] 移动桥上反复触发顿帧，不瞬移、坐标无 NaN。
-- [ ] 连续反向输入时，贴图、移动、攻击方向一致；落地后没有姿态滞留。
-- [ ] 新跳跃参数不破坏 R4、R7 的切层要求。
-- [ ] 主要的"看起来能站 / 能挡"的结构，和碰撞轮廓一致。
-- [ ] 证据目录里每个阶段的截图和 GIF 齐全。
-- [ ] `game/README.md` 的通关说明、关卡文档 P4、已知问题清单同步更新。
-- [ ] 测量并记录帧耗时、输入到动作的延迟，确认剩下的"卡顿"属于哪一类（掉帧、输入延迟、动画节奏），再决定下一轮优化。
+- [ ] All headless suites at least match baseline (27/29, with the other two unchanged or fixed). All new tests pass.
+- [ ] After 20 consecutive switches at any R5 stage, machine state, art and door collision remain consistent.
+- [ ] Repeated hitstop on moving bridge causes no teleportation or NaN coordinates.
+- [ ] Under repeated reversals sprite, movement and attack directions agree. No lingering landing pose.
+- [ ] New jump parameters preserve R4 and R7 switch requirements.
+- [ ] Main structures that look standable or blocking match their collision outlines.
+- [ ] Evidence directory contains every phase's screenshots and GIFs.
+- [ ] Walkthrough in `game/README.md`, level document P4 and known issues stay in sync.
+- [ ] Measure frame times and input-to-action latency. Determine whether remaining "stutter" is frame drops, input lag or animation timing before selecting another optimization.
 
 ## Non-Goals
 
-- 不改剧情、角色、敌人数值和 GDD 规则（D8 除外，D8 本轮也不动）。
-- 不新增动作，不重画 Elias 的帧（时长调整走管线重导出可以）。
-- 不提交、不推送、不合并、不删除测试。
+- Keep plot, character, enemy stats and GDD rules unchanged (D8 excepted, but also deferred this round).
+- No new moves or redrawn Elias frames. Duration changes may be re-exported through the pipeline.
+- No commits, pushes, merges or test deletions.
 
 ## GDD Update Required?
 
-否。本轮不改 GDD 规则，D8 本轮也不动。关卡文档 P4、`game/README.md` 和已知问题清单按上述阶段同步更新。
+No. This pass changes no GDD rules and defers D8. Update level document P4, `game/README.md` and known issues by phase as above.
 
-## 工作约定（必须遵守）
+## Working agreement (mandatory)
 
-> **给 Codex：** 这是你要执行的任务书。先通读全文，但**每次运行只做 Claude 指定的那一个阶段**（`codex exec` 调用里会写明"执行阶段 N"）。做完就停，最后用中文写一段汇报：改了哪些文件、测试结果、截图位置、没做完的部分。Claude 审查、主程确认后，下一次运行再做下一阶段。
+> **For Codex:** This is your task brief. Read the whole document first, but **run only the single phase Claude specifies each time** (the `codex exec` invocation specifies "execute phase N"). Stop after completing it and report in Chinese: files changed, tests, screenshot locations and unfinished work. Claude reviews and the lead confirms before another run starts the next phase.
 
-1. **分支：** 在 Claude 已经切好的功能分支 `fix/slice-review-2026-11-03`（基于 `demo`）上工作。**Codex 不提交、不推送、不切分支**，只改工作区。提交由 Claude 在主程确认后完成，提交信息用 Conventional Commits，正文写 `Spec: design/quick-specs/slice-review-2026-11-03.md`。
-2. **先读这些：** `CLAUDE.md`、`.claude/docs/coding-standards.md`、`docs/engine-reference/godot/VERSION.md`（Godot 4.7.2，4.4 以后的 API 变化以这里为准）、`game/README.md`、`production/qa/known-issues-2026-11-02.md`、`design/levels/vertical-slice-outer-core.md`。
-3. **游戏工程在 `game/`。** 根目录的 `project.godot` 是模板外壳，不要改它。
-4. **数值放进导出变量或数据文件**，不要写死。Elias 的动作时长来自精灵 manifest：
-   - 要改帧时长，走美术管线：`assets/characters/elias_final/source/actions_final.py` → `export_godot.py`，重新导出，**不要手改** `game/assets/characters/elias/manifest.json`；
-   - 只改游戏逻辑（加速、重力、取消窗口、状态切换）的，在 `game/player/` 里改。
-5. **先写测试，再修。** 每个逻辑缺陷先写一个在旧代码上失败的无头测试，修好后变绿。测试放在 `game/tests/`，沿用现有 `*_checks.gd` 写法，用 `godot --headless --path game -s res://tests/<name>.gd` 运行。
-6. **看得见的改动必须截图留证**，存到 `production/qa/evidence/slice-review-2026-11-03/<阶段>/`，参考现有 `tests/capture_*.gd`。只通过解析检查不算完成。
-7. **回归：** 每个阶段结束都要跑完全部无头套件。基线是 27/29 通过，另外两套 `foreground_freight_checks` 和 `foreground_motion_checks` 本来就失败，不得变得更差。
-8. **D1–D8 的决定已由主程确认按默认值执行**，不用再问；本方案没写到的设计问题再停下来问主程。
-9. 阶段 0（第一次运行）：只把本方案整理成 `design/quick-specs/slice-review-2026-11-03.md`，不改代码。
-10. 不要使用绕过沙箱或跳过审批的参数，只在 `workspace-write` 范围内工作。
+1. **Branch:** Work on the `fix/slice-review-2026-11-03` feature branch already selected by Claude (based on `demo`). **Codex must not commit, push or switch branches** and edits only the worktree. Claude commits after lead confirmation, using Conventional Commits and `Spec: design/quick-specs/slice-review-2026-11-03.md` in the body.
+2. **Read first:** `CLAUDE.md`, `.claude/docs/coding-standards.md`, `docs/engine-reference/godot/VERSION.md` (Godot 4.7.2, authoritative for API changes after 4.4), `game/README.md`, `production/qa/known-issues-2026-11-02.md` and `design/levels/vertical-slice-outer-core.md`.
+3. **The game project is in `game/`.** Root `project.godot` is a template shell. Leave it alone.
+4. **Store values in exported variables or data files** without hard-coding. Elias action timings come from the sprite manifest:
+   - For frame timing, use the art pipeline `assets/characters/elias_final/source/actions_final.py` → `export_godot.py` and re-export. **Never hand-edit** `game/assets/characters/elias/manifest.json`.
+   - Make logic-only changes (acceleration, gravity, cancel windows, state changes) in `game/player/`.
+5. **Test before fixing.** Write a failing headless test on the old code for each logic defect and make it pass. Put tests under `game/tests/` using the existing `*_checks.gd` style. Run `godot --headless --path game -s res://tests/<name>.gd`.
+6. **Capture visible changes**, saving evidence to `production/qa/evidence/slice-review-2026-11-03/<phase>/`. See existing `tests/capture_*.gd`. A parse-only pass is insufficient.
+7. **Regression:** Run all headless suites at the end of every phase. Baseline is 27/29 passing. `foreground_freight_checks` and `foreground_motion_checks` already fail. Results must not worsen.
+8. **The lead confirmed default decisions D1–D8.** No need to ask again. Stop and ask about design questions outside this spec.
+9. Phase 0 (first run): only organize this plan into `design/quick-specs/slice-review-2026-11-03.md`, with no code changes.
+10. Never use options that bypass sandbox or approval. Work only within `workspace-write`.

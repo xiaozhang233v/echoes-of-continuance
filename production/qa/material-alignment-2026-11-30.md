@@ -1,39 +1,39 @@
-# 材质、物件对齐与通风口修整 · 2026-11-30
+# Materials, object alignment and vent corrections · 2026-11-30
 
-本轮基线为开始修改时的桌面源码快照，包含 11 月 29 日的修正；没有使用旧 Git HEAD 作为对照。入口仍是 game/project.godot。
+Baseline: desktop source snapshot at the start of the pass, including November 29 fixes. The old Git HEAD was not used as a comparison. The entry point remains game/project.godot.
 
-## 对应截图的处理
+## Actions for the screenshots
 
-| 用户反馈 | 已完成处理 |
+| User feedback | Completed change |
 | --- | --- |
-| 图1：顶棚长排线难看 | 移除贯穿房间的双横线及密集重复横梁，改为原生纹理的单层结构梁与间隔安装的管件。 |
-| 图2：障碍物和装饰难区分 | 可穿过的柜子、推床等后移 7 像素并降低对比；实体障碍保留较亮表面、轮廓接触阴影与少量旧漆痕。没有重新加矩形边框，碰撞未改变。 |
-| 图3、9：路面和高台色块 | 将原始裂纹和颗粒压缩投影成浅顶面，压低原贴图粗黑分缝与亮边；正面地基仍用原始细节与固定随机分段。 |
-| 图4–7：柱子、吊架、柜子切换位移 | 审查 90 对实际放置物件；38 对固定主体在两层共用相同轮廓和落点，用锈蚀与污渍材质区分世界。其余成对贴图统一水平中心及相应接地锚点；有意倒塌或缺失的设施仍保持时间差异。 |
-| 图8：废土水桶 | 移除服务通道剩余桶体，两个世界都不再出现。 |
-| 图9：地面光缆 | 删除服务通道地上的废弃线束，两层一起移除。 |
-| 图10：主开关右侧无用盒体 | 删除 R7 主开关右侧只作装饰的接线盒两组状态图，保留主开关和已接入谜题的局部状态灯。 |
-| 图11：插销是纯色条 | 改成原生钢材纹理的推杆，增加圆柱明暗、车削沟槽、端部倒角；原有 52 像素行程、锁定状态与供电联锁保留。 |
-| 图12–13：升降区域背景太突兀 | 井壁与桥槽改用相邻房间的原生墙面及纹理底层；升降设施共用固定结构，避免另外叠深蓝或深黑整块背景。记忆层完整楼梯、废土破损楼梯的玩法区别保留。 |
-| 图14：狗出现后有两个盖子 | 不再使用自带悬挂盖子的破损通风口图片，改为相同位置的空框；只生成一块独立盖板，0.6 秒落地。重复触发不会再生成一块，切换世界时仍按层隐藏。 |
+| Image 1: long ceiling lines look wrong | Removed two horizontal lines stretching across the room and densely repeated crossbeams. Replaced them with a single tier of original-texture structural beams and spaced pipe fittings. |
+| Image 2: obstacles and decorations hard to distinguish | Moved pass-through lockers, gurneys and similar objects back 7 pixels and reduced contrast. Solid obstacles retain brighter surfaces, contact shadows at the outline and a few old paint marks. No rectangular borders were added and collision is unchanged. |
+| Images 3, 9: blocks of color on roads and platforms | Compressed original cracks and grain into a shallow projected top surface, attenuating thick dark seams and bright edges. The foundation front retains original detail and fixed randomized segmentation. |
+| Images 4–7: columns, hangers and cabinets shift on switching | Audited 90 actual object pairs. 38 fixed body pairs share identical silhouettes and bases in both layers, distinguished by rust and stain materials. Other paired textures share a horizontal center and corresponding ground anchors. Intentionally collapsed or missing fixtures retain their differences between eras. |
+| Image 8: wasteland bucket | Removed the remaining service corridor bucket so neither world shows it. |
+| Image 9: floor cables | Removed abandoned floor wiring in the service corridor from both layers. |
+| Image 10: unused box right of main switch | Removed two decorative junction-box state images right of the R7 main switch. The main switch and local indicators connected to the puzzle remain. |
+| Image 11: locking pin is a flat strip | Used original steel texture on a pushrod with cylindrical shading, machined grooves and chamfered ends. Retained the 52-pixel travel, locked state and power interlock. |
+| Images 12–13: lift area background stands out | Shaft walls and bridge slots now use native wall art and textured bases from adjacent rooms. The lift shares a fixed structure instead of overlaying an entire dark blue/black background block. Memory's intact stairs and the wasteland's broken stairs remain different for gameplay. |
+| Image 14: two covers after the hound appears | Replaced the damaged vent image with built-in dangling lid with an empty frame in the same spot. Only one independent lid spawns and lands after 0.6 seconds. Repeat triggers do not add another, and switching still hides it by layer. |
 
-## 修复纯色块的原因
+## Cause of the flat colors
 
-部分自绘对象只在绘制函数内临时加载纹理，函数结束后没有对象持续保留资源，绘图指令就可能只剩填充色。井壁改为实际 Sprite2D 持有纹理，顶棚与插销也持续保留各自绘图纹理。回归检查包含临时加载引用到期之后纹理仍然有效，实机截图在连续运行后再次核对。
+Some custom-drawn objects loaded textures only temporarily during draw, retaining no reference afterward and potentially leaving only fill colors in draw commands. Actual Sprite2D nodes now hold the shaft textures. Ceiling and locking pin also retain their respective drawing textures. Regression ensures textures remain valid after temporary references expire. Actual screenshots were checked again after continuous running.
 
-## 拉杆范围
+## Lever scope
 
-本轮将“右侧无用拉杆”按图10的 R7 冗余盒体处理。图9的 R6 墙边拉杆实际控制检修口陷阱，保留其功能和外观。已给出可选澄清；没有把有效解谜入口直接删除。
+This pass interpreted the "unused lever on the right" as the redundant R7 box in image 10. The R6 wall lever in image 9 actually controls the access-hatch trap, so its functionality and appearance were retained. Optional clarification was offered without deleting a working puzzle control.
 
-## 验证
+## Verification
 
-- 17 套相关回归通过，日志见下表。完整 R1→R8 路线通过 52 项；战斗阶段设置无敌，验证路线可解而非玩家难度。
-- 90 对物件位置及 38 对固定主体轮廓通过审查。固定物件使用两层相同主体，并非仅仅对齐画布边缘。
-- 65 项登记地形/碰撞快照与本轮修改前完全一致。人物移动、跳跃和切换输入未改。
-- 21 组原生 Godot 窗口前后截图；截图时固定人物、关闭伤害和敌人行为，另按真实入口触发盖板坠落与插销动作。
-- 上轮已记录压力桥震停恢复位置的偶发问题，本轮没有改时停逻辑，也没有将该遗留问题声明为已修复。退出时旧资源清理提示保留在日志；最终导入和截图未发现脚本或着色器编译错误。
+- 17 related regression suites passed. Logs are in the table below. The full R1→R8 route passed 52 checks with invincibility during combat to verify solvability independently of difficulty.
+- Audited 90 object-position pairs and the silhouettes of 38 fixed body pairs. Each fixed object shares its actual body across both layers, beyond simply aligning canvas edges.
+- All 65 registered terrain/collision snapshot entries match before and after. Player movement, jumps and switching input are unchanged.
+- 21 before/after pairs from native Godot windows. Captures used fixed player positions with damage and enemy behavior disabled. Falling cover and locking pin actions were also triggered through actual entry points.
+- The previous pass already documented intermittent displacement during pressure-bridge hitstop recovery. This pass left hitstop unchanged and did not declare that issue fixed. Logs retain old exit cleanup diagnostics. No script or shader compilation errors appeared in final import or captures.
 
-| 回归套件 | 结果 |
+| Regression suite | Result |
 | --- | --- |
 | material_registration_checks | REGISTRATION AUDIT pairs=90 shared_chassis=38; MATERIAL REGISTRATION CHECKS PASSED (1508), failures=0 |
 | r1_natural_prop_checks | R1 NATURAL PROP CHECKS PASSED (49), failures=0 |
@@ -53,4 +53,4 @@
 | enemy_body_checks | ENEMY BODY CHECKS PASSED (47) |
 | room_return_visibility_checks | ROOM RETURN VISIBILITY CHECKS PASSED (10084), failures=0 |
 
-查看 [前后对照和两世界叠加检查](material-alignment-2026-11-30.html)、[机器可读结果](evidence/material-alignment-2026-11-30/results.json)。本轮工作保存在本地；按哈希校验备份并同步到桌面 Demo，没有执行 Git 提交或推送。
+See [before/after and world overlay checks](material-alignment-2026-11-30.html) and [machine-readable results](evidence/material-alignment-2026-11-30/results.json). Work was saved locally, backed up by hash and synchronized to the desktop demo without a Git commit or push.

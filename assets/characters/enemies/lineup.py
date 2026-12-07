@@ -33,9 +33,9 @@ def figures():
     out.append(('Elias', im, m['character_canvas']['pivot'], m['art_height_px']))
     hg = os.path.join(HERE, 'hound', 'godot'); hm = manifest(hg)
     im, _ = first_frame(hg, hm['clips']['idle']['strip'], hm['frame_size'])
-    out.append(('巡犬', im, hm['pivot'], hm['art_height_px']))
-    names = {'scout': '侦查犬', 'bulwark': '重装犬', 'arc': '电弧犬', 'gun': '炮犬',
-             'handler': '领犬员', 'lineman': '线路工', 'orderly': '隔离护理员'}
+    out.append(('Hound', im, hm['pivot'], hm['art_height_px']))
+    names = {'scout': 'Scout Hound', 'bulwark': 'Bulwark Hound', 'arc': 'Arc Hound', 'gun': 'Gun Hound',
+             'handler': 'Handler', 'lineman': 'Lineman', 'orderly': 'Isolation Orderly'}
     for fam, key in (('hound_variants', 'variants'), ('elites', 'elites')):
         g = os.path.join(HERE, fam, 'godot'); fm = manifest(g)
         for n, e in fm[key].items():
@@ -61,7 +61,7 @@ if __name__ == '__main__':
         d.text((x + c.width / 2 - d.textlength(label, font=font) / 2, GROUND + 14), label, font=font, fill=TEXT)
         x += c.width + gap
     m = manifest(ELIAS)
-    d.text((16, 16), f"1280×720 世界画布，1 美术像素 = 1 画布像素；Elias {m['art_height_px']} px，数字是各自的美术身高",
+    d.text((16, 16), f"1280×720 world canvas, 1 art pixel = 1 canvas pixel; Elias {m['art_height_px']} px, numbers give individual art heights",
            font=font, fill=TEXT)
     out = os.path.join(HERE, 'design', 'previews')
     os.makedirs(out, exist_ok=True)

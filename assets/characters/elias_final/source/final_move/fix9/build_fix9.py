@@ -660,74 +660,74 @@ def write_report(timing):
     jump, attack = timing['double_jump'], timing['attack']
     a_ticks = [t for t in jump['clips']['A timing'] if 'double_age_tick' in t]
     attack_geometry, flip_geometry = timing['attack_geometry'], timing['flip_geometry']
-    attack_table = ['| 帧 | 后脚x / 目标 | 脚底y / 目标 | 头中心(x,y) | 头偏离区间(x,y) | 胯x | 头≤2px |',
+    attack_table = ['| Frame | Rear-foot x / target | Sole y / target | Head center (x,y) | Head offset from range (x,y) | Hip x | Head ≤2px |',
                     '|---|---|---|---|---|---:|---|']
     for fid in ('m1', 'm2', 'm3'):
         row = attack_geometry[fid]
         point = lambda values: ', '.join(f'{v:.3f}' for v in values)
-        attack_table.append(f"| {fid} | {row['rear_toe_x']} / {row['reference_rear_toe_x']} | {row['sole_y']} / {row['reference_sole_y']} | {point(row['head_center'])} | {point(row['head_interval_error_px'])} | {row['hip'][0]:.3f} | {'通过' if row['head_within_2px'] else '未通过'} |")
-    attack_table += ['', '| 相邻帧 | 胯x变化 | ≤6px |', '|---|---:|---|']
+        attack_table.append(f"| {fid} | {row['rear_toe_x']} / {row['reference_rear_toe_x']} | {row['sole_y']} / {row['reference_sole_y']} | {point(row['head_center'])} | {point(row['head_interval_error_px'])} | {row['hip'][0]:.3f} | {'Passed' if row['head_within_2px'] else 'Failed'} |")
+    attack_table += ['', '| Adjacent frames | Hip x change | ≤6px |', '|---|---:|---|']
     for row in attack_geometry['hip_transitions']:
-        attack_table.append(f"| {row['previous']}→{row['current']} | {row['hip_dx_px']:.3f} | {'通过' if row['passed'] else '未通过'} |")
-    flip_table = ['| 帧 | 头比例误差 | 身体质心(x,y) | 顺时针角 | 武器微调(dx,dy) | 截断端外露像素 | 贴合 |',
+        attack_table.append(f"| {row['previous']}→{row['current']} | {row['hip_dx_px']:.3f} | {'Passed' if row['passed'] else 'Failed'} |")
+    flip_table = ['| Frame | Head proportion error | Body centroid (x,y) | Clockwise angle | Weapon adjustment (dx,dy) | Exposed cut-end pixels | Attachment |',
                   '|---|---:|---|---:|---|---:|---|']
     for fid, row in flip_geometry['frames'].items():
-        flip_table.append(f"| {fid} | {row['head_error_pct']:+.3f}% | {point(row['body_centroid_px'])} | {row['clockwise_angle_degrees']}° | {point(row['local_adjustment_px'])} | {row['weapon_cut_exposed_pixels']} | {'未通过' if row['attachment_problems'] else '通过'} |")
-    lines = ['# 二段跳与第一击离线预览 — fix9', '',
-             '本轮只生成预览，没有接入游戏。全部结果来自任务指定的两张原图；没有联网、调用图像生成、使用浏览器或 computer-use。没有提交、推送、切换分支。', '',
-             '## 时序与物理', '',
-             '- 三列共用 fix8 已保存的 91 tick 物理轨迹，包含起跳、首个顶点后二跳、落地与前后待机；原地版只关闭水平位移。重力、速度、触发点、接地 tick 均相同。',
-             '- NOW：D1×2、D2×3、D3×3、D4×2、D5×2，共12 tick，然后 D5 保持9 tick。',
-             '- A：D1×1、D3×1、D2×5、D3×5、D4×3、D5×1，共16 tick，然后 D5 保持5 tick。',
-             '- B：R1–R6 各2 tick、R7/R8各3 tick，共18 tick，然后 D5 保持3 tick。',
-             '- 三列二跳第22 tick达到 vy≥100，接 L4×6、L5直至落地，j6×5。A的16 tick内头脚均只升不降；之后视觉偏移每tick减1px至零。',
-             '- 原型只复用帧序与 max 公式。物理沿用 fix8，包括首跳首tick跳过重力；物理胯高采用 height + 158 − 90.40323237942081，避免原型硬编码58造成整体错位。', '',
-             '## 云团', '',
-             '- 直接读取 fix8/vfx/ 当前5格条图，持续15 tick；旧timing内嵌的7格元数据已过期，不使用。',
-             '- 二跳第2 tick（完整片第35 tick）在脚底世界位置出生。A使用自己的D3脚底；B使用NOW同tick的D1脚底。位置固定，跑动版不会随角色漂移。', '',
-             '## A逐tick高度', '',
-             '单位 art px，向上为正；头脚取完整不透明范围与 pose-origin 胯点。连续值在光栅显示时统一取整。', '',
-             '| 二跳tick | 帧 | 物理胯高p | 显示胯高s | 头高 | 脚高 | s−p |',
+        flip_table.append(f"| {fid} | {row['head_error_pct']:+.3f}% | {point(row['body_centroid_px'])} | {row['clockwise_angle_degrees']}° | {point(row['local_adjustment_px'])} | {row['weapon_cut_exposed_pixels']} | {'Failed' if row['attachment_problems'] else 'Passed'} |")
+    lines = ['# Double-jump and first-hit offline previews — fix9', '',
+             'This pass generated previews only, without game integration. All results derive from the two source images specified in the task. No network, image generation, browser, computer-use, commit, push or branch switch.', '',
+             '## Timing and physics', '',
+             '- All three columns use the saved fix8 91-tick physics trajectory, including takeoff, double jump after the first apex, landing and idle at both ends. The standing version only disables horizontal motion. Gravity, velocity, trigger point and ground contact tick match.',
+             '- NOW: D1×2, D2×3, D3×3, D4×2, D5×2 for 12 ticks, then hold D5 for 9 ticks.',
+             '- A: D1×1, D3×1, D2×5, D3×5, D4×3, D5×1 for 16 ticks, then hold D5 for 5 ticks.',
+             '- B: R1–R6 at 2 ticks each, R7/R8 at 3 each for 18 ticks, then hold D5 for 3 ticks.',
+             '- All three reach vy≥100 on double-jump tick 22, then play L4×6, L5 until landing and j6×5. In A both head and feet only rise during the 16 ticks. The visual offset then decays by 1px per tick to zero.',
+             '- Only frame order and the max formula come from the prototype. Physics follows fix8, including skipping gravity on the first tick of the initial jump. Physics hip height uses height + 158 − 90.40323237942081 to avoid the overall offset from the prototype\'s hardcoded 58.', '',
+             '## Cloud', '',
+             '- Read the current five-cell fix8/vfx/ strip directly for 15 ticks. The obsolete embedded seven-cell metadata in old timing is unused.',
+             '- Spawns at the world sole position on double-jump tick 2 (full clip tick 35). A uses its own D3 sole and B uses NOW\'s D1 sole at the same tick. The position is fixed and does not drift with the running character.', '',
+             '## A height per tick', '',
+             'Units are art px, up positive. Head and foot heights use full opaque extents and the pose-origin hip point. Continuous values are rounded uniformly for raster display.', '',
+             '| Double-jump tick | Frame | Physics hip height p | Displayed hip height s | Head height | Foot height | s−p |',
              '|---:|---|---:|---:|---:|---:|---:|']
     for t in a_ticks:
         lines.append(f"| {t['double_age_tick']} | {t['id']} | {t['physical_hip_height']:.3f} | {t['visual_hip_height']:.3f} | {t['head_height']:.3f} | {t['foot_height']:.3f} | {t['visual_offset_px']:.3f} |")
-    lines += ['', '## 第一击与电弧', '',
-              '- 新序列：a1×2、a2×2、m1×2、m2×1、a3×2、a4×2、m3×2、a5×3、a6×3、h1a×7、c6×5；共31 tick。',
-              '- hit事件仍为零基tick9、持续4 tick。a4与m3构成active，各2 tick。a2/m1/m2/a3的7 tick每tick前进12/7 art px，总量12。',
-              '- 电弧只重新生成第一击，运行时SWINGS={m1,m2,a3,a4,m3,a5}。复用vfx_combo的segment、weapon_arcs、随机种子、颜色、线宽、分叉、衰减和遮头规则。',
-              '- 第一击VFX保存为31个逐tick格；保留按姿势计龄，只用当前tick真实前冲位置评估原函数，避免尾迹随root平移。第2、3击条图未写入。',
-              '- 武器方向 a2→m1→m2→a3→a4→m3→a5 依次 -140、-85、-20、37、38、100、168°，从身后经头顶到身前，再经身下到身后。',
-              '- 相邻挥击角变化：' + ', '.join(f'{v:.1f}°' for v in attack['swing_angle_deltas']) + '。轨迹图同时标出全部新旧姿势刀尖（含准备与收招）。', '',
-              '## 新帧几何与武器微调', '',
-              '完整原图标注、缩放、脚/头/胯检查与失败项写入 `tool_track_m.json`、`build-state.json`；不是以通过标记替代测量。', '',
-              '### 第一击检查数据', '', '\n'.join(attack_table), '',
-              '后脚x采用后侧靴尖；脚底线采用全帧脚底y148。现有a3后侧靴底本身在y144，前侧靴底在y148；不能把两种脚底定义混为一谈。头部参考a3原有body_calibration目标，避免当前idle_armed变化造成头部放大。', '',
-              '### 翻滚检查数据', '', '\n'.join(flip_table), '',
-              '质心只统计身体不含围巾，目标(100,90.403232)，整数像素放置引入每轴不足0.5px误差。7类材质全部调用tone_correct完整算法；倒置姿势的头发、靴子、围巾采用原图人工掩膜，完整映射与统计在flip-audit.json。',
-              '背武器从tool_master.png同一高清段截取，先转为直立段，再绕头发质心将偏移(-21,-8)和武器一起旋转45–360°，之后才采样；未旋转back_tool_pixel.png。', '',
-              '## 逐帧审阅与仍不理想处', '',
-              '- 已逐格审阅原地二跳第1–91 tick、第一击第1–31 tick，以及全部11张新帧；review/保存分帧审阅图。',
-              '- m1来源的站姿与a3支撑脚/头/胯相对关系不同。锁定指定脚点后，无法只靠统一缩放平移同时保证全部头胯阈值；具体失败数值见上文。没有擅自换图或新造身体变形。',
-              '- m1→m2的头和躯干前跳在实际预览中可见，“人物不左右闪现”这一项未通过。m2头部x超限0.669px。m1/m2/m3的手与武器保持连接。',
-              '- R1原图接近直立，而武器规定转45°；固定旋转与±3px平移未必能同时遮住截断端。翻滚未通过的贴合项逐帧列出，不作为已通过交付。',
-              '- R1武器偏到头顶，R3贴在后脑右侧，R4大部分被身体遮住；三列跳跃中未见整体水平闪现。',
-              '- R8接D5仍有抱膝到展开的轮廓跳变；身体质心的物理轨迹平稳不等同于轮廓连续。',
-              '- A完全使用物理胯点，L5时与NOW/B保留的旧lift上限有约1px的垂直差异；接地与落地收尾仍同步。',
-              '- NOW仍保留现有D2背武器问题；其他旧帧保持原始字节。',
-              '- 本报告仅描述离线逐帧画面、轨迹和文件校验，未运行游戏，未确认实际手感。', '',
-              '## 文件与完整性', '',
-              f"- game/ 共{checks['game_files']}个文件，文件集合与每个SHA-256均与本轮开始一致。包括原有未提交改动。",
-              f"- 全部受保护源文件共{checks['protected_files']}个，哈希不变。只新增fix9内预览与构建材料。",
-              '- 所有GIF为2倍最近邻、深灰背景、英文顶部标签。保存时逐帧解码核对RGB及累计时长，正常速采用60Hz的GIF百分秒累计舍入。', '',
-              '| GIF | 逻辑tick | GIF时长ms | 倍率 |', '|---|---:|---:|---:|']
+    lines += ['', '## First hit and electrical arcs', '',
+              '- New sequence: a1×2, a2×2, m1×2, m2×1, a3×2, a4×2, m3×2, a5×3, a6×3, h1a×7, c6×5; 31 ticks total.',
+              '- Hit event stays at zero-based tick 9 for 4 ticks. a4 and m3 are active for 2 ticks each. The 7 ticks of a2/m1/m2/a3 advance by 12/7 art px per tick, 12 total.',
+              '- Regenerated arcs only for hit one, with runtime SWINGS={m1,m2,a3,a4,m3,a5}. Reused vfx_combo segment, weapon_arcs, random seeds, colors, line widths, branches, decay and head masking.',
+              '- First-hit VFX are saved as 31 per-tick cells. Age still advances by pose. The original function uses the actual lunge position of each current tick to prevent the trail moving with the root. Hit 2 and 3 strips were not written.',
+              '- Weapon angles a2→m1→m2→a3→a4→m3→a5 are -140, -85, -20, 37, 38, 100 and 168° respectively, from behind the body over the head to the front, then beneath the body and back behind.',
+              '- Angle changes between adjacent swings:' + ', '.join(f'{v:.1f}°' for v in attack['swing_angle_deltas']) + '. The trajectory plot labels blade tips for every old and new pose, including preparation and recovery.', '',
+              '## New frame geometry and weapon adjustments', '',
+              'Full source landmarks, scaling, foot/head/hip checks and failed items are in `tool_track_m.json` and `build-state.json`, with actual measurements alongside pass flags.', '',
+              '### First-hit check data', '', '\n'.join(attack_table), '',
+              'Rear-foot x uses the rear boot toe. Sole line uses whole-frame sole y148. The existing a3 rear sole is at y144 and front sole at y148. These foot definitions must remain distinct. The head reference uses a3\'s original body_calibration target to avoid enlarging it due to changes in current idle_armed.', '',
+              '### Roll check data', '', '\n'.join(flip_table), '',
+              'The centroid covers the body excluding scarf, targeting (100,90.403232). Integer pixel placement introduces under 0.5px per-axis error. All 7 material classes use the complete tone_correct algorithm. Inverted poses use manual source masks for hair, boots and scarf. Full mapping and statistics: flip-audit.json.',
+              'The back weapon is cut from the same high-resolution part of tool_master.png, made upright, then both offset (-21,-8) and weapon are rotated 45–360° around the hair centroid before sampling. back_tool_pixel.png was not rotated.', '',
+              '## Frame review and outstanding issues', '',
+              '- Reviewed standing double-jump ticks 1–91, first-hit ticks 1–31 and all 11 new frames individually. review/ stores the per-frame sheets.',
+              '- The source m1 stance differs from a3 in the relative placement of supporting foot, head and hips. With the specified foot point locked, uniform scaling and translation alone cannot satisfy every head/hip threshold. Failures are quantified above. No substitute images or new body deformation were introduced.',
+              '- The head and torso visibly jump forward from m1→m2 in the actual preview, failing the "no sideways character jumps" criterion. m2 head x exceeds its limit by 0.669px. Hands stay connected to the weapon in m1/m2/m3.',
+              '- R1 source is nearly upright while the required weapon rotation is 45°. Fixed rotation and ±3px translation cannot always hide the cut end together. Failed roll attachment checks are listed per frame and remain failures.',
+              '- R1\'s weapon shifts toward the top of the head, R3 sits against the right rear of the head and R4 is mostly hidden by the body. No whole-body horizontal jumps were seen in the three jump columns.',
+              '- R8→D5 still changes silhouette abruptly from tucked to extended. A smooth physical body centroid trajectory does not guarantee silhouette continuity.',
+              '- A uses the physical hip point throughout. At L5 it differs vertically by about 1px from NOW/B\'s retained old lift cap. Ground contact and landing recovery are still synchronized.',
+              '- NOW retains the existing D2 back weapon issue. Other old frames retain their original bytes.',
+              '- This report covers only offline frames, trajectories and file checks. The game was not run and actual control feel remains unconfirmed.', '',
+              '## Files and integrity', '',
+              f"- All {checks['game_files']} files in game/, including existing uncommitted changes, match their starting inventory and individual SHA-256 hashes.",
+              f"- Hashes for all {checks['protected_files']} protected source files are unchanged. Added only preview and build materials under fix9.",
+              '- All GIFs use 2× nearest-neighbor enlargement, dark gray backgrounds and English top labels. At save time, each frame was decoded to check RGB and cumulative duration. Normal speed uses cumulative centisecond rounding at 60Hz.', '',
+              '| GIF | Logical ticks | GIF duration ms | Speed multiplier |', '|---|---:|---:|---:|']
     for f in jump['files'] + attack['files']:
         lines.append(f"| {f['file']} | {f['tick_count']} | {f['duration_ms']} | {f['speed_divisor']} |")
-    lines += ['', '## 复现', '',
-              '在仓库根运行：', '',
+    lines += ['', '## Reproduction', '',
+              'From the repository root run:', '',
               '```powershell',
               '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix9/build_fix9.py',
               '```', '',
-              '`--previews` 复用本轮保存的新帧和几何信息重建预览；`--check` 只检查已有输出与受保护文件。所有文件留在fix9。', '']
+              '`--previews` rebuilds previews from the saved new frames and geometry. `--check` only inspects existing outputs and protected files. All files stay under fix9.', '']
     (OUT / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
 
 

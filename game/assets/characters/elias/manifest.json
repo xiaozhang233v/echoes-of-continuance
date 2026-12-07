@@ -197,7 +197,7 @@
    "ticks": 144,
    "loop": true,
    "next": null,
-   "note": "待机（收刀），12 张呼吸循环",
+   "note": "Idle with blade sheathed, 12-drawing breathing loop",
    "hold_last": false,
    "events": [],
    "cancel_from": 0
@@ -345,7 +345,7 @@
    "ticks": 144,
    "loop": true,
    "next": "stow",
-   "note": "持武待机；攻击后最多停 90 tick 再收刀",
+   "note": "Armed idle. Sheathe the blade after at most 90 ticks following an attack",
    "hold_last": false,
    "events": [],
    "pivot": [
@@ -398,7 +398,7 @@
    "ticks": 9,
    "loop": false,
    "next": "run",
-   "note": "起跑",
+   "note": "Start running",
    "hold_last": false,
    "events": [],
    "cancel_from": 0,
@@ -947,7 +947,7 @@
    "ticks": 48,
    "loop": true,
    "next": null,
-   "note": "奔跑循环 48 张（每张 1 tick），vx 736.36（画布 368.2 px/s）",
+   "note": "Run cycle, 48 drawings (1 tick each), vx 736.36 (368.2 px/s on canvas)",
    "hold_last": false,
    "events": [
     {
@@ -1068,7 +1068,7 @@
    "ticks": 8,
    "loop": false,
    "next": "idle",
-   "note": "刹停",
+   "note": "Braking to a stop",
    "hold_last": false,
    "events": [],
    "vfx": {
@@ -1158,7 +1158,7 @@
    "ticks": 8,
    "loop": false,
    "next": "run",
-   "note": "转身：播完后把角色翻转朝向，再播 run",
+   "note": "Turn: flip the character's facing direction at the end, then play run",
    "hold_last": false,
    "events": [],
    "vfx": {
@@ -1242,7 +1242,7 @@
    "ticks": 7,
    "loop": false,
    "next": "crouch",
-   "note": "下蹲",
+   "note": "Crouch",
    "hold_last": false,
    "events": [],
    "cancel_from": 0
@@ -1269,7 +1269,7 @@
    "ticks": 36,
    "loop": true,
    "next": null,
-   "note": "蹲住",
+   "note": "Hold crouch",
    "hold_last": false,
    "events": [],
    "cancel_from": 0
@@ -1329,7 +1329,7 @@
    "ticks": 7,
    "loop": false,
    "next": "idle",
-   "note": "起身",
+   "note": "Stand up",
    "hold_last": false,
    "events": [],
    "cancel_from": 4
@@ -1488,7 +1488,7 @@
    "ticks": 33,
    "loop": false,
    "next": "idle",
-   "note": "滑铲（闪避），active 段无敌",
+   "note": "Slide (dodge), invulnerable during the active phase",
    "hold_last": false,
    "events": [
     {
@@ -1577,7 +1577,7 @@
    "ticks": 5,
    "loop": false,
    "next": "jump_rise",
-   "note": "起跳",
+   "note": "Jump takeoff",
    "hold_last": false,
    "events": [],
    "vfx": {
@@ -1655,7 +1655,7 @@
    "ticks": 9,
    "loop": false,
    "next": null,
-   "note": "上升（物理决定时长）",
+   "note": "Ascent (duration set by physics)",
    "hold_last": true,
    "events": [],
    "cancel_from": 0,
@@ -1687,7 +1687,7 @@
    "ticks": 9,
    "loop": true,
    "next": null,
-   "note": "顶点",
+   "note": "Apex",
    "hold_last": false,
    "events": [],
    "cancel_from": 0,
@@ -1799,7 +1799,7 @@
    "ticks": 14,
    "loop": false,
    "next": null,
-   "note": "下落（物理决定时长）",
+   "note": "Descent (duration set by physics)",
    "hold_last": true,
    "events": [],
    "cancel_from": 0,
@@ -1853,7 +1853,7 @@
    "ticks": 6,
    "loop": false,
    "next": "idle",
-   "note": "落地",
+   "note": "Landing",
    "hold_last": false,
    "events": [],
    "vfx": {
@@ -1984,7 +1984,7 @@
    "ticks": 18,
    "loop": false,
    "next": "double_jump_rise",
-   "note": "二段跳蹬空（骨白气锥）",
+   "note": "Double-jump kick off the air (bone-white air cone)",
    "hold_last": false,
    "events": [],
    "vfx": {
@@ -2041,7 +2041,7 @@
    "ticks": 6,
    "loop": true,
    "next": null,
-   "note": "二段跳上升",
+   "note": "Double-jump ascent",
    "hold_last": false,
    "events": [],
    "cancel_from": 0,
@@ -2073,7 +2073,7 @@
    "ticks": 6,
    "loop": true,
    "next": null,
-   "note": "二段跳顶点",
+   "note": "Double-jump apex",
    "hold_last": false,
    "events": [],
    "cancel_from": 0,
@@ -2215,7 +2215,7 @@
    "ticks": 23,
    "loop": false,
    "next": "idle",
-   "note": "重落地（下落 ≥ 3 身高）",
+   "note": "Heavy landing (drop of at least 3 body heights)",
    "hold_last": false,
    "events": [
     {
@@ -2410,7 +2410,7 @@
    "ticks": 45,
    "loop": false,
    "next": "idle_armed",
-   "note": "第 1 击：右上到左下斜砍",
+   "note": "Hit 1: diagonal slash from upper right to lower left",
    "hold_last": false,
    "events": [
     {
@@ -2613,7 +2613,7 @@
    "ticks": 38,
    "loop": false,
    "next": "idle_armed",
-   "note": "第 2 击：胸前横砍",
+   "note": "Hit 2: horizontal slash across the chest",
    "hold_last": false,
    "events": [
     {
@@ -2798,7 +2798,7 @@
    "ticks": 41,
    "loop": false,
    "next": "idle_armed",
-   "note": "第 3 击：高举后竖劈",
+   "note": "Hit 3: raise the blade high, then cleave vertically",
    "hold_last": false,
    "events": [
     {
@@ -3024,7 +3024,7 @@
    "ticks": 26,
    "loop": false,
    "next": "idle",
-   "note": "收刀",
+   "note": "Sheathe the blade",
    "hold_last": false,
    "events": [],
    "pivot": [
@@ -3110,7 +3110,7 @@
    "ticks": 22,
    "loop": false,
    "next": "jump_fall",
-   "note": "空中斩",
+   "note": "Air slash",
    "hold_last": false,
    "events": [
     {
@@ -3168,7 +3168,7 @@
    "ticks": 8,
    "loop": false,
    "next": "plunge_fall",
-   "note": "下砸起势",
+   "note": "Plunge startup",
    "hold_last": false,
    "events": [],
    "cancel_from": null
@@ -3195,7 +3195,7 @@
    "ticks": 2,
    "loop": true,
    "next": null,
-   "note": "下砸直落，vx 2045.45（画布 1022.7 px/s）",
+   "note": "Straight plunge, vx 2045.45 (1022.7 px/s on canvas)",
    "hold_last": false,
    "events": [],
    "vfx": {
@@ -3315,7 +3315,7 @@
    "ticks": 26,
    "loop": false,
    "next": "idle",
-   "note": "下砸冲击与起身",
+   "note": "Plunge impact and recovery to standing",
    "hold_last": false,
    "events": [
     {
@@ -3506,7 +3506,7 @@
    "ticks": 23,
    "loop": false,
    "next": "idle",
-   "note": "护腕推",
+   "note": "Bracer shove",
    "hold_last": false,
    "events": [
     {
@@ -3714,7 +3714,7 @@
    "ticks": 25,
    "loop": false,
    "next": "idle",
-   "note": "护腕脉冲；fire 事件生成光弹",
+   "note": "Bracer pulse. The fire event spawns a bolt",
    "hold_last": false,
    "events": [
     {
@@ -3880,7 +3880,7 @@
    "ticks": 14,
    "loop": false,
    "next": "idle",
-   "note": "受击（首帧闪白）",
+   "note": "Hit reaction (white flash on the first frame)",
    "hold_last": false,
    "events": [
     {
@@ -4090,7 +4090,7 @@
    "ticks": 137,
    "loop": false,
    "next": null,
-   "note": "死亡，最后一帧停住",
+   "note": "Death, holding the last frame",
    "hold_last": true,
    "events": [
     {
@@ -4199,7 +4199,7 @@
    "ticks": 10,
    "loop": false,
    "next": "interact",
-   "note": "抬起护腕",
+   "note": "Raise the bracer",
    "hold_last": false,
    "events": [],
    "cancel_from": 0
@@ -4281,7 +4281,7 @@
    "ticks": 40,
    "loop": true,
    "next": null,
-   "note": "读取终端循环",
+   "note": "Terminal reading loop",
    "hold_last": false,
    "events": [],
    "cancel_from": 0
@@ -4352,7 +4352,7 @@
    "ticks": 10,
    "loop": false,
    "next": "idle",
-   "note": "放下护腕",
+   "note": "Lower the bracer",
    "hold_last": false,
    "events": [],
    "cancel_from": 4
@@ -4390,7 +4390,7 @@
    "ticks": 24,
    "loop": true,
    "next": null,
-   "note": "被巡犬扑倒压住（循环）；按 K 接 pin_break",
+   "note": "Pinned by a pouncing patrol hound (loop). Press K to transition to pin_break",
    "hold_last": false,
    "events": [],
    "cancel_from": null
@@ -4483,7 +4483,7 @@
    "ticks": 20,
    "loop": false,
    "next": "idle",
-   "note": "护腕把压在身上的敌人推开，然后起身",
+   "note": "Push the pinning enemy away with the bracer, then get up",
    "hold_last": false,
    "events": [
     {
@@ -4630,7 +4630,7 @@
    "ticks": 26,
    "loop": false,
    "next": "idle_armed",
-   "note": "砍在重装犬的盾上被弹开：五张新姿势，不掉血、不闪白",
+   "note": "Recoil when a slash hits the Bulwark shield: five new poses, no health loss or white flash",
    "hold_last": false,
    "events": [],
    "pivot": [
@@ -4805,7 +4805,7 @@
    "ticks": 48,
    "loop": false,
    "next": "idle",
-   "note": "被重装犬盾撞飞：闪白、后退、跪地、起身，全程无敌",
+   "note": "Thrown back by the Bulwark shield bash: white flash, recoil, drop to knees, stand up. Invulnerable throughout",
    "hold_last": false,
    "events": [
     {
@@ -4876,7 +4876,7 @@
    "ticks": 22,
    "loop": false,
    "next": "idle",
-   "note": "炮犬子弹打中（地面）：闪白、上身后折、踉跄、稳住；击退来自根运动",
+   "note": "Gun hound projectile hit (ground): white flash, upper body bends back, stagger, regain balance. Knockback comes from root motion",
    "hold_last": false,
    "events": [
     {
@@ -4942,7 +4942,7 @@
    "ticks": 20,
    "loop": false,
    "next": "jump_fall",
-   "note": "炮犬子弹打中（空中）：闪白、后仰、回正；击退由物理给出",
+   "note": "Gun hound projectile hit (air): white flash, lean back, straighten. Physics supplies the knockback",
    "hold_last": false,
    "events": [
     {
@@ -5129,7 +5129,7 @@
    "ticks": 42,
    "loop": false,
    "next": "idle",
-   "note": "电弧犬放电或电弧区麻痹：闪白、触电一挺、僵直颤抖、松开；cancel_from 前不能操作",
+   "note": "Arc hound discharge or arc-field paralysis: white flash, jolt, rigid trembling, release. Controls are locked until cancel_from",
    "hold_last": false,
    "events": [
     {
@@ -5149,7 +5149,7 @@
    "ticks": 6,
    "loop": false,
    "next": null,
-   "note": "长距离下落（离开顶点后下落超过 1.5 个身高）",
+   "note": "Long fall (more than 1.5 body heights below the apex)",
    "hold_last": true,
    "events": [],
    "frames": [

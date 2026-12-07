@@ -218,8 +218,8 @@ def plot(result, out=OUT):
     old_rows = result.get('NOW', {}).get('rows', [])
     canvas = Image.new('RGB', (1500, 950), bg)
     draw = ImageDraw.Draw(canvas)
-    draw.text((45, 18), '膝盖护垫轨迹：NOW / NEW（同一画布坐标）', font=font(25), fill=fg)
-    draw.text((45, 62), '实线 NEW：R1–R16 / 每帧3tick；浅线 NOW：48×1tick；断线为遮挡或无法量测。', font=font(17), fill=fg)
+    draw.text((45, 18), 'Knee-pad paths: NOW / NEW (common canvas coordinates)', font=font(25), fill=fg)
+    draw.text((45, 62), 'Solid NEW: R1–R16 / 3 ticks each. Light NOW: 48×1 tick. Gaps denote occlusion or unmeasurable points.', font=font(17), fill=fg)
     for slot in range(2):
         for axis in range(2):
             left, top = 90 + axis * 740, 135 + slot * 370
@@ -228,7 +228,7 @@ def plot(result, out=OUT):
                       if (p := r['knees'][slot])['point'] is not None]
             lo = math.floor(min(points, default=70) / 5) * 5 - 5
             hi = math.ceil(max(points, default=110) / 5) * 5 + 5
-            draw.text((left, top - 36), f"护垫 {slot + 1} · {'x' if axis == 0 else 'y'} / art px", font=font(20), fill=colors[slot])
+            draw.text((left, top - 36), f"Pad {slot + 1} · {'x' if axis == 0 else 'y'} / art px", font=font(20), fill=colors[slot])
             xmap = lambda tick: left + tick / 48 * (right - left)
             ymap = lambda v: bottom - (v - lo) / (hi - lo) * (bottom - top)
             for v in range(lo, hi + 1, 5):
@@ -254,13 +254,13 @@ def plot(result, out=OUT):
                     if width > 1:
                         draw.ellipse((point[0]-3, point[1]-3, point[0]+3, point[1]+3), fill=color)
                     previous = point
-    draw.text((45, 900), '坐标来自实际护垫连通块质心；标注只负责选择连通块。肢体身份与未能量测的帧见报告。', font=font(17), fill=fg)
+    draw.text((45, 900), 'Coordinates come from actual pad component centroids. Annotations only select components. See the report for limb identity and unmeasurable frames.', font=font(17), fill=fg)
     canvas.save(out / 'knee-track.png')
 
     canvas = Image.new('RGB', (1500, 860), bg)
     draw = ImageDraw.Draw(canvas)
-    draw.text((45, 18), '头部轨迹：NOW / NEW / 连续目标', font=font(26), fill=fg)
-    draw.text((45, 62), 'NEW按3tick保持显示；y误差逐tick检查，包含每个姿势保持期间的偏差。', font=font(18), fill=fg)
+    draw.text((45, 18), 'Head path: NOW / NEW / continuous target', font=font(26), fill=fg)
+    draw.text((45, 62), 'NEW holds each drawing for 3 ticks. y error is checked each tick, including deviations throughout each held pose.', font=font(18), fill=fg)
     h = result['head']
     for axis, top in [('y', 145), ('x', 490)]:
         left, right, bottom = 100, 1440, top + 250
@@ -289,7 +289,7 @@ def plot(result, out=OUT):
                     points.append((xmap(i), ymap(vals[(i-1) % len(vals)])))
                 points.append((xmap(i), ymap(v)))
             draw.line(points, fill=color, width=3 if step else 2)
-    draw.text((100, 800), f"灰 NOW | 绿 NEW | 橙目标    y最大误差 {h['y_target_max']:.4f} px    x范围 {h['x_range']:.4f} px", font=font(19), fill=fg)
+    draw.text((100, 800), f"Gray NOW | Green NEW | Orange target    max y error {h['y_target_max']:.4f} px    x range {h['x_range']:.4f} px", font=font(19), fill=fg)
     canvas.save(out / 'run-head-path.png')
 
 

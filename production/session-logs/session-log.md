@@ -1,7 +1,7 @@
 ## Session End: 20261002_123825
 ### Uncommitted Changes
 docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.md
-docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.zh-CN.md
+docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.md
 ---
 
 ## Archived Session State: 20261003_120951
@@ -159,7 +159,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 <!-- /CHECKPOINT -->
@@ -198,7 +198,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -242,7 +242,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -293,7 +293,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -350,7 +350,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -413,7 +413,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -482,7 +482,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -557,7 +557,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -600,8 +600,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ---
 
@@ -638,7 +638,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -681,8 +681,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -725,7 +725,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -768,8 +768,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -817,7 +817,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -860,8 +860,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -913,7 +913,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -956,8 +956,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1013,7 +1013,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1056,8 +1056,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1114,7 +1114,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1157,8 +1157,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1220,7 +1220,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1263,8 +1263,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1332,7 +1332,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1375,8 +1375,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1456,7 +1456,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1499,8 +1499,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1586,7 +1586,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1629,8 +1629,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1721,7 +1721,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1764,8 +1764,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -1866,7 +1866,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -1909,8 +1909,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -2016,7 +2016,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -2059,8 +2059,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -2133,14 +2133,14 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
@@ -2179,7 +2179,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -2222,8 +2222,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -2296,19 +2296,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -2347,7 +2347,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -2390,8 +2390,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -2464,19 +2464,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -2520,7 +2520,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -2563,8 +2563,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -2637,19 +2637,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -2665,11 +2665,11 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## Session End: 20261014_142207
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_jump_fall.png
 assets/characters/elias_final/godot/sprites/char_elias_jump_rise.png
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 production/session-logs/.session-end.hash
 production/session-logs/session-log.md
 production/session-state/active.md
@@ -2678,11 +2678,11 @@ production/session-state/active.md
 ## Session End: 20261014_204727
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_jump_fall.png
 assets/characters/elias_final/godot/sprites/char_elias_jump_rise.png
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 production/session-logs/.active-state.hash
 production/session-logs/.session-end.hash
 production/session-logs/session-log.md
@@ -2722,7 +2722,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -2765,8 +2765,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -2839,19 +2839,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -2866,7 +2866,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 ---
 
@@ -2903,7 +2903,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -2946,8 +2946,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -3020,19 +3020,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -3047,7 +3047,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 ---
@@ -3085,7 +3085,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -3128,8 +3128,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -3202,19 +3202,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -3229,7 +3229,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -3268,7 +3268,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -3311,8 +3311,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -3385,19 +3385,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -3412,7 +3412,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -3452,7 +3452,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -3495,8 +3495,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -3569,19 +3569,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -3596,7 +3596,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -3637,7 +3637,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -3680,8 +3680,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -3754,19 +3754,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -3781,7 +3781,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -3823,7 +3823,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -3866,8 +3866,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -3940,19 +3940,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -3967,7 +3967,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -4010,7 +4010,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -4053,8 +4053,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -4127,19 +4127,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -4154,7 +4154,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -4203,7 +4203,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -4246,8 +4246,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -4320,19 +4320,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -4347,7 +4347,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -4397,7 +4397,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -4440,8 +4440,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -4514,19 +4514,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -4541,7 +4541,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -4564,11 +4564,11 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 0501483 feat: add enemy roster art - patrol hound set, hound variants, humanoid elites
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_jump_fall.png
 assets/characters/elias_final/godot/sprites/char_elias_jump_rise.png
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 production/session-logs/.active-state.hash
 production/session-logs/.session-end.hash
 production/session-logs/session-log.md
@@ -4608,7 +4608,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -4651,8 +4651,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -4725,19 +4725,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -4752,7 +4752,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -4773,11 +4773,11 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## Session End: 20261017_162647
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_jump_fall.png
 assets/characters/elias_final/godot/sprites/char_elias_jump_rise.png
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 production/session-logs/.active-state.hash
 production/session-logs/.session-end.hash
 production/session-logs/session-log.md
@@ -4787,14 +4787,14 @@ production/session-state/active.md
 ## Session End: 20261026_142245
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_jump_fall.png
 assets/characters/elias_final/godot/sprites/char_elias_jump_rise.png
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
 assets/characters/elias_final/source/pix_rows.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 game/README.md
 game/data/text.csv
@@ -4832,7 +4832,7 @@ production/session-state/active.md
 ## Session End: 20261026_143724
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_air_slash.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_1.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_2.png
@@ -4886,12 +4886,12 @@ assets/characters/elias_final/godot/vfx/vfx_elias_run_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_run_stop_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_slide_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_turn_back.png
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
 assets/characters/elias_final/source/pix_rows.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/enemies/elites/source/build_elites.py
 assets/characters/enemies/elites/source/process_elite.py
@@ -4939,7 +4939,7 @@ production/session-state/active.md
 ## Session End: 20261026_144718
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_air_slash.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_1.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_2.png
@@ -4993,12 +4993,12 @@ assets/characters/elias_final/godot/vfx/vfx_elias_run_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_run_stop_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_slide_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_turn_back.png
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
 assets/characters/elias_final/source/pix_rows.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/enemies/elites/design/previews/elites_idle_x4.png
 assets/characters/enemies/elites/design/previews/elites_lineup_vs_elias.png
@@ -5082,7 +5082,7 @@ production/session-state/active.md
 ## Session End: 20261026_202745
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_air_slash.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_1.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_2.png
@@ -5136,12 +5136,12 @@ assets/characters/elias_final/godot/vfx/vfx_elias_run_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_run_stop_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_slide_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_turn_back.png
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
 assets/characters/elias_final/source/pix_rows.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/enemies/elites/design/previews/elites_idle_x4.png
 assets/characters/enemies/elites/design/previews/elites_lineup_vs_elias.png
@@ -5150,10 +5150,10 @@ assets/characters/enemies/elites/godot/manifest.json
 assets/characters/enemies/elites/godot/sprites/enemy_handler_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_lineman_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_orderly_idle.png
-assets/characters/enemies/elites/readme_zh_cn.md
+assets/characters/enemies/elites/readme.md
 assets/characters/enemies/elites/source/build_elites.py
 assets/characters/enemies/elites/source/process_elite.py
-assets/characters/enemies/elites/source/readme_zh_cn.md
+assets/characters/enemies/elites/source/readme.md
 assets/characters/enemies/hound/design/previews/hound_all_drawings_x4.png
 assets/characters/enemies/hound/design/previews/hound_attack_sequence.gif
 assets/characters/enemies/hound/design/previews/hound_death.gif
@@ -5166,7 +5166,7 @@ assets/characters/enemies/hound/design/previews/hound_run.gif
 assets/characters/enemies/hound/design/previews/hound_whiff.gif
 assets/characters/enemies/hound/design/previews/hound_windup.gif
 assets/characters/enemies/hound/godot/manifest.json
-assets/characters/enemies/hound/godot/readme_zh_cn.md
+assets/characters/enemies/hound/godot/readme.md
 assets/characters/enemies/hound/godot/sprites/enemy_hound_death.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_hurt.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_idle.png
@@ -5179,7 +5179,7 @@ assets/characters/enemies/hound/godot/vfx/vfx_hound_explode.png
 assets/characters/enemies/hound/source/build_clips.py
 assets/characters/enemies/hound/source/process_keys.py
 assets/characters/enemies/hound/source/process_rows.py
-assets/characters/enemies/hound/source/readme_zh_cn.md
+assets/characters/enemies/hound/source/readme.md
 assets/characters/enemies/hound/source/rebuild_all.sh
 assets/characters/enemies/hound_variants/design/previews/variants_idle_x4.png
 assets/characters/enemies/hound_variants/design/previews/variants_lineup_vs_elias.png
@@ -5189,11 +5189,11 @@ assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_arc_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_bulwark_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_gun_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_scout_idle.png
-assets/characters/enemies/hound_variants/readme_zh_cn.md
+assets/characters/enemies/hound_variants/readme.md
 assets/characters/enemies/hound_variants/source/build_variants.py
 assets/characters/enemies/hound_variants/source/process_variant.py
-assets/characters/enemies/hound_variants/source/readme_zh_cn.md
-assets/characters/enemies/readme_zh_cn.md
+assets/characters/enemies/hound_variants/source/readme.md
+assets/characters/enemies/readme.md
 game/README.md
 game/data/text.csv
 game/data/text.en.translation
@@ -5232,7 +5232,7 @@ production/session-state/active.md
 ## Session End: 20261027_160352
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_air_slash.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_1.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_2.png
@@ -5286,12 +5286,12 @@ assets/characters/elias_final/godot/vfx/vfx_elias_run_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_run_stop_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_slide_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_turn_back.png
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
 assets/characters/elias_final/source/pix_rows.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/enemies/elites/design/previews/elites_idle_x4.png
 assets/characters/enemies/elites/design/previews/elites_lineup_vs_elias.png
@@ -5300,10 +5300,10 @@ assets/characters/enemies/elites/godot/manifest.json
 assets/characters/enemies/elites/godot/sprites/enemy_handler_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_lineman_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_orderly_idle.png
-assets/characters/enemies/elites/readme_zh_cn.md
+assets/characters/enemies/elites/readme.md
 assets/characters/enemies/elites/source/build_elites.py
 assets/characters/enemies/elites/source/process_elite.py
-assets/characters/enemies/elites/source/readme_zh_cn.md
+assets/characters/enemies/elites/source/readme.md
 assets/characters/enemies/hound/design/previews/hound_all_drawings_x4.png
 assets/characters/enemies/hound/design/previews/hound_attack_sequence.gif
 assets/characters/enemies/hound/design/previews/hound_death.gif
@@ -5316,7 +5316,7 @@ assets/characters/enemies/hound/design/previews/hound_run.gif
 assets/characters/enemies/hound/design/previews/hound_whiff.gif
 assets/characters/enemies/hound/design/previews/hound_windup.gif
 assets/characters/enemies/hound/godot/manifest.json
-assets/characters/enemies/hound/godot/readme_zh_cn.md
+assets/characters/enemies/hound/godot/readme.md
 assets/characters/enemies/hound/godot/sprites/enemy_hound_death.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_hurt.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_idle.png
@@ -5329,7 +5329,7 @@ assets/characters/enemies/hound/godot/vfx/vfx_hound_explode.png
 assets/characters/enemies/hound/source/build_clips.py
 assets/characters/enemies/hound/source/process_keys.py
 assets/characters/enemies/hound/source/process_rows.py
-assets/characters/enemies/hound/source/readme_zh_cn.md
+assets/characters/enemies/hound/source/readme.md
 assets/characters/enemies/hound/source/rebuild_all.sh
 assets/characters/enemies/hound_variants/design/previews/variants_idle_x4.png
 assets/characters/enemies/hound_variants/design/previews/variants_lineup_vs_elias.png
@@ -5339,11 +5339,11 @@ assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_arc_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_bulwark_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_gun_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_scout_idle.png
-assets/characters/enemies/hound_variants/readme_zh_cn.md
+assets/characters/enemies/hound_variants/readme.md
 assets/characters/enemies/hound_variants/source/build_variants.py
 assets/characters/enemies/hound_variants/source/process_variant.py
-assets/characters/enemies/hound_variants/source/readme_zh_cn.md
-assets/characters/enemies/readme_zh_cn.md
+assets/characters/enemies/hound_variants/source/readme.md
+assets/characters/enemies/readme.md
 game/README.md
 game/data/text.csv
 game/data/text.en.translation
@@ -5383,7 +5383,7 @@ production/session-state/active.md
 ## Session End: 20261027_201457
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_air_slash.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_1.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_2.png
@@ -5437,12 +5437,12 @@ assets/characters/elias_final/godot/vfx/vfx_elias_run_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_run_stop_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_slide_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_turn_back.png
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
 assets/characters/elias_final/source/pix_rows.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/elias_final/source/scale_final_v3.json
 assets/characters/enemies/elites/design/previews/elites_idle_x4.png
@@ -5452,10 +5452,10 @@ assets/characters/enemies/elites/godot/manifest.json
 assets/characters/enemies/elites/godot/sprites/enemy_handler_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_lineman_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_orderly_idle.png
-assets/characters/enemies/elites/readme_zh_cn.md
+assets/characters/enemies/elites/readme.md
 assets/characters/enemies/elites/source/build_elites.py
 assets/characters/enemies/elites/source/process_elite.py
-assets/characters/enemies/elites/source/readme_zh_cn.md
+assets/characters/enemies/elites/source/readme.md
 assets/characters/enemies/hound/design/previews/hound_all_drawings_x4.png
 assets/characters/enemies/hound/design/previews/hound_attack_sequence.gif
 assets/characters/enemies/hound/design/previews/hound_death.gif
@@ -5468,7 +5468,7 @@ assets/characters/enemies/hound/design/previews/hound_run.gif
 assets/characters/enemies/hound/design/previews/hound_whiff.gif
 assets/characters/enemies/hound/design/previews/hound_windup.gif
 assets/characters/enemies/hound/godot/manifest.json
-assets/characters/enemies/hound/godot/readme_zh_cn.md
+assets/characters/enemies/hound/godot/readme.md
 assets/characters/enemies/hound/godot/sprites/enemy_hound_death.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_hurt.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_idle.png
@@ -5481,7 +5481,7 @@ assets/characters/enemies/hound/godot/vfx/vfx_hound_explode.png
 assets/characters/enemies/hound/source/build_clips.py
 assets/characters/enemies/hound/source/process_keys.py
 assets/characters/enemies/hound/source/process_rows.py
-assets/characters/enemies/hound/source/readme_zh_cn.md
+assets/characters/enemies/hound/source/readme.md
 assets/characters/enemies/hound/source/rebuild_all.sh
 assets/characters/enemies/hound_variants/design/previews/variants_idle_x4.png
 assets/characters/enemies/hound_variants/design/previews/variants_lineup_vs_elias.png
@@ -5491,11 +5491,11 @@ assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_arc_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_bulwark_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_gun_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_scout_idle.png
-assets/characters/enemies/hound_variants/readme_zh_cn.md
+assets/characters/enemies/hound_variants/readme.md
 assets/characters/enemies/hound_variants/source/build_variants.py
 assets/characters/enemies/hound_variants/source/process_variant.py
-assets/characters/enemies/hound_variants/source/readme_zh_cn.md
-assets/characters/enemies/readme_zh_cn.md
+assets/characters/enemies/hound_variants/source/readme.md
+assets/characters/enemies/readme.md
 game/README.md
 game/data/text.csv
 game/data/text.en.translation
@@ -5535,7 +5535,7 @@ production/session-state/active.md
 ## Session End: 20261027_202303
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
 assets/characters/elias_final/godot/sprites/char_elias_air_slash.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_1.png
 assets/characters/elias_final/godot/sprites/char_elias_attack_2.png
@@ -5589,12 +5589,12 @@ assets/characters/elias_final/godot/vfx/vfx_elias_run_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_run_stop_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_slide_back.png
 assets/characters/elias_final/godot/vfx/vfx_elias_turn_back.png
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
 assets/characters/elias_final/source/pix_rows.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/elias_final/source/scale_final_v3.json
 assets/characters/enemies/elites/design/previews/elites_idle_x4.png
@@ -5604,10 +5604,10 @@ assets/characters/enemies/elites/godot/manifest.json
 assets/characters/enemies/elites/godot/sprites/enemy_handler_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_lineman_idle.png
 assets/characters/enemies/elites/godot/sprites/enemy_orderly_idle.png
-assets/characters/enemies/elites/readme_zh_cn.md
+assets/characters/enemies/elites/readme.md
 assets/characters/enemies/elites/source/build_elites.py
 assets/characters/enemies/elites/source/process_elite.py
-assets/characters/enemies/elites/source/readme_zh_cn.md
+assets/characters/enemies/elites/source/readme.md
 assets/characters/enemies/hound/design/previews/hound_all_drawings_x4.png
 assets/characters/enemies/hound/design/previews/hound_attack_sequence.gif
 assets/characters/enemies/hound/design/previews/hound_death.gif
@@ -5620,7 +5620,7 @@ assets/characters/enemies/hound/design/previews/hound_run.gif
 assets/characters/enemies/hound/design/previews/hound_whiff.gif
 assets/characters/enemies/hound/design/previews/hound_windup.gif
 assets/characters/enemies/hound/godot/manifest.json
-assets/characters/enemies/hound/godot/readme_zh_cn.md
+assets/characters/enemies/hound/godot/readme.md
 assets/characters/enemies/hound/godot/sprites/enemy_hound_death.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_hurt.png
 assets/characters/enemies/hound/godot/sprites/enemy_hound_idle.png
@@ -5634,7 +5634,7 @@ assets/characters/enemies/hound/source/.gitignore
 assets/characters/enemies/hound/source/build_clips.py
 assets/characters/enemies/hound/source/process_keys.py
 assets/characters/enemies/hound/source/process_rows.py
-assets/characters/enemies/hound/source/readme_zh_cn.md
+assets/characters/enemies/hound/source/readme.md
 assets/characters/enemies/hound/source/rebuild_all.sh
 assets/characters/enemies/hound_variants/design/previews/variants_idle_x4.png
 assets/characters/enemies/hound_variants/design/previews/variants_lineup_vs_elias.png
@@ -5644,11 +5644,11 @@ assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_arc_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_bulwark_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_gun_idle.png
 assets/characters/enemies/hound_variants/godot/sprites/enemy_hound_scout_idle.png
-assets/characters/enemies/hound_variants/readme_zh_cn.md
+assets/characters/enemies/hound_variants/readme.md
 assets/characters/enemies/hound_variants/source/build_variants.py
 assets/characters/enemies/hound_variants/source/process_variant.py
-assets/characters/enemies/hound_variants/source/readme_zh_cn.md
-assets/characters/enemies/readme_zh_cn.md
+assets/characters/enemies/hound_variants/source/readme.md
+assets/characters/enemies/readme.md
 game/README.md
 game/data/text.csv
 game/data/text.en.translation
@@ -5783,7 +5783,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -5826,8 +5826,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -5900,19 +5900,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -5927,7 +5927,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -5949,7 +5949,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   - seam-sweep and enemy-body-block run now;
   - shot-reaction does its spec and art first;
   - shot-reaction edits `player.gd` / `HoundVariant.Slug` only after enemy-body-block is done.
-- **seam-sweep** (`local_7ec79f07-d284-49d3-ab3e-6200990347a7`, "背景衔接全面清洗"):
+- **seam-sweep** (`local_7ec79f07-d284-49d3-ab3e-6200990347a7`, "comprehensive cleanup of background seams"):
   - The audit is headless, in `game/tests/background_seam_checks.gd`. It covers 8 rooms x Present/Memory and reports:
     - alpha-edge gaps;
     - sub-pixel positions;
@@ -5962,12 +5962,12 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   - Fix order: layout code, then PNG edge cleanup. Regenerate only with the lead's OK.
   - Evidence goes to `production/qa/evidence/slice-seam-sweep/`.
   - Owns `slice_builder.gd`, `props/kit_*.gd`, `sky_backdrop.gd`, `flicker_sprite.gd`, the room scripts' art lines, and the kit assets.
-- **enemy-body-block** (`local_4160044a-be53-4878-a862-ad045c8086b3`, "敌人实体碰撞 + 房间内持续追击"):
+- **enemy-body-block** (`local_4160044a-be53-4878-a862-ad045c8086b3`, "solid enemy collision and continuous pursuit within rooms"):
   - Process: `/quick-design`, then a proposed edit to `design/gdd/enemies.md` core rules, then implementation.
   - Tests go in `game/tests/enemy_body_checks.gd`; the route playthrough may need encounter tuning.
   - Evidence goes to `production/qa/evidence/enemy-body-blocking/`.
   - Owns `game/enemies/**`, the body/collision parts of `player.gd`, and `slice_world.gd`.
-- **shot-reaction** (`local_3246092f-dc1d-43b7-911d-235f72dd6596`, "炮弹受击动画与交互"):
+- **shot-reaction** (`local_3246092f-dc1d-43b7-911d-235f72dd6596`, "cannon-shot hit animation and interactions"):
   - Process: `/quick-design`, a sprite-gen sample shown to the lead, the look locked, then export and sync, then integration.
   - Tests go in `game/tests/shot_reaction_checks.gd`; evidence goes to `production/qa/evidence/elias-shot-reaction/`.
   - Owns `assets/characters/elias_final/**`, `game/assets/characters/elias/**`, `elias_visual.gd` and `core/feel/**`.
@@ -6179,8 +6179,8 @@ production/session-state/active.md
 ## Session End: 20261028_123734
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
@@ -6224,12 +6224,12 @@ production/session-state/active.md
 ## Session End: 20261028_123747
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/elias_final/source/retime_final.py
 assets/characters/elias_final/source/scale_final_v3.json
@@ -6270,12 +6270,12 @@ production/session-state/active.md
 ## Session End: 20261028_171020
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/elias_final/source/retime_final.py
 assets/characters/elias_final/source/scale_final_v3.json
@@ -6347,7 +6347,7 @@ art-director (run/attack language from Dead Cells), technical-artist (pixel pipe
 ## Lead's standing preferences
 Reply in Chinese; show visuals early; fit motion to the reference the lead gives; no high back kick; commit only on instruction.
 ## 2026-10-04 evening — draw/combo rebuilt, run via sprite-gen video route
-- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("可以，按这个思路继续").
+- Lead: run "too mechanical"; draw incoherent, tool deformed, wrong grip hand. Lead approved the rebuilt draw ("Yes, keep going in this direction").
 - Draw + combo prototype (scratchpad sg/draw/: lab.py, s1patch.py, draw.py, combo.py, pix_combo.py): rigid key-A tool + key-A gripping fist, near-arm IK to the grip; stowed tool fitted to S1 = mirrored face, angle 144, grip (493,559) in chest space; S1 gives the empty hand and clean thigh/pelvis pixels. Combo: hit1 draw-slash (contact 8) → hit2 down-cut (contact 24) → hit3 two-handed ground slam (contact 58, impact 62) → armed idle → stow 104-116. Hit 2 changed from a horizontal sweep (needs a foreshortened tool) to a high-to-front down-cut — tell the lead. NOT yet in the project (needs approval: puppet.py tool_flip/hand_empty/S1 patch, rig.json tool_back, puppet_clips.py).
 - Run: sprite-gen video route. canvas from S7a (video-canvas, green key) + sprint prompt (video-prompt --motion) sent to the lead; lead generates a 3 s clip in Grok web and sends the mp4. ffmpeg 9.0.2 essentials (gyan.dev, sha256 checked) in ~/.claude/skills/sprite-gen/.tools/bin — prefix PATH with it for video-frames/video-loop. video-frames smoke test passed.
 ## 2026-10-04 night — attack redesign via sprite-gen (codex)
@@ -6390,8 +6390,8 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-05 — Godot-ready export + cleanup (lead: export, don't build Godot yet, delete old designs)
 - Lead's choices: delete old character art + src/characters/elias + tests/integration/elias_sprite (to the Recycle Bin; rm is permission-blocked); keep output/meshy, prototypes/combat_review (main scene), tools/asset-pipeline, design docs; VFX exported as overlays.
 - art/character_2d/elias/: design/ (identity S1 + key A, keys, concepts, run pose guide, palette, size lineup, motion board offline, 34 clip preview GIFs), source/ (sprite-gen rows v2_stowed/v2_armed/v3_armed/v4_draw/v6_run/run_attacks + pipeline scripts, paths repointed; rebuild verified: same masks/anchors as scratchpad, palette re-quantised after dropping run_b). New READMEs.
-- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme_zh_cn.md. Verified by recomposing from the files (preview_export.py).
-- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.zh-CN.md updated.
+- assets/characters/elias/: export_godot.py -> 34 clips (sprites/char_elias_<clip>.png, canvas 154x99, pivot 77,97 = body centre line), vfx/vfx_elias_<clip>_back|front.png (node-relative, tail frames), vfx_elias_pulse_bolt.png, manifest.json (ticks, vx/dx, y_ref, phases, events hit/fire/iframes/footstep/land_impact/camera_shake/flash_white, next/loop), readme.md. Verified by recomposing from the files (preview_export.py).
+- Cleanup record art/cleanup/2026-10-05-elias-old-designs.json (810 files, 302 MB recycled). art/README.md updated.
 - Left: source/out/ holds 6.7 MB of regenerable previews (delete was blocked). Godot integration, design-doc update, cancel windows, and handedness when facing left are still open.
 ## 2026-10-05 — v7 smoothing round (lead: run still choppy/jittery; fix every action with the same issue; keep old versions until compared)
 - Cause (measured): v6 run tweens sat ~1.3 px behind / 1-2 px off the keys at the head (back-and-forth jitter) and 3-tick drawings moved limbs far per frame; other actions jumped between poses (idle in/out, jump arc, death, recoveries).
@@ -6464,19 +6464,19 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   actions_v13 insertion, export spans).
 
 ## 2026-10-08 night — FINAL: v13 packaged as `assets/characters/elias_final` (lead: v13 = final; delete the rest)
-- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme_zh_cn.md),
+- Folder (lead chose layout + keep source): `godot/` (34 strips, 19 vfx, manifest set "final", readme.md),
   `design/` (+ `previews/`: clips GIFs, v6-vs-final videos, strips; .gdignore), `source/` (rows, final_run/, final_tweens/,
-  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme_zh_cn.md (naming hook).
+  scripts renamed *_final.py, readme; .gdignore, .gitignore out*/ export*/). Readmes under assets/ use readme.md (naming hook).
 - Rebuild from source (ELIAS_SET=final build_all --pixel, register, export_godot ../godot): 54/54 files byte-identical.
   Godot 4.7.2 headless import in a scratch copy: 34 clips, 290 frames, every sheet size correct, no import errors.
   The real project has no default_texture_filter set (Linear) -> set Nearest when wiring Elias in.
 - Recycle Bin (record art/cleanup/2026-10-08-elias-final-cleanup.json): v7-v12 versions, old exports/previews, assets/characters/elias,
-  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.zh-CN.md points to elias_final.
+  then art/character_2d (old README + empty dirs), export_check, _rebuild.log. art/README.md points to elias_final.
 - Stale docs NOT touched (describe the deleted puppet route): design/art/art-bible.md, design/assets/specs/elias-assets.md,
   design/art/elias-motion-design.md, tools/asset-pipeline/elias_sprites.py + elias_puppet/. Ask before updating.
 - Nothing committed. Next: lead decides on commit/push; then wiring Elias into Godot.
 - 2026-10-08 repo tidy-up (lead: delete everything old and unused; move the concept sheet; no .gitignore change; keep .agents,
-  Meshy, .git as is): recycled 启动试玩.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
+  Meshy, .git as is): recycled play-demo.cmd, prototypes/combat_review, output/tools/godot-4.5, output/*.log, tools/asset-pipeline,
   production/animation-review, production/qa/evidence (337 files, 173 MB; record art/cleanup/2026-10-08-repo-cleanup.json).
   Concept sheet -> elias_final/design/concepts/elias_original_concept_sheet.jpg. project.godot has NO main scene now.
   Also recycled output/meshy (lead, 2026-10-08). Not done (lead said no): output/tools/ in .gitignore -> the 181 MB Godot exe blocks a GitHub push of the whole repo.
@@ -6491,7 +6491,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## 2026-10-15 — Enemies (separate track from Elias)
 - Direction set by the lead: minor mobs = robot hounds (base + Scout/Bulwark/Arc/Gun), elites = faceless humanoid robots (Handler/Lineman/Orderly). Amber-only glow, one visor slit, pre-breach only, push (K) breaks a pounce pin.
 - Concepts (GPT Image via sprite-gen codex), chosen a2/b2/c2: `assets/characters/enemies/design/concepts/`, prompts in `design/prompts/`.
-- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme_zh_cn.md).
+- Patrol Hound 4 key poses (idle/windup/pounce/whiff) at 48 art px, 31 colours, shared canvas 107x50 pivot (48,49): `assets/characters/enemies/hound/godot/`. Source + byte-identical rebuild: `hound/source/` (readme.md).
 - Not done: hound animation timing/in-betweens, whiff visor should be dim, variants and elites pixel pass, Godot wiring, GDD for enemies. Nothing committed.
 - 2026-10-15 later: hound pounce animation built. Clips idle(64t loop) / windup(28t, tell) / pounce(3t + hold until landed, hit) / whiff(40t, weak_point 36t) / recover(12t) in `hound/godot/` (strips 110x50, pivot (46,49), 31 colours). Palette fixed (olive paint, charcoal frame, stripe moved off magenta h335 → orchid), whiff visor dimmed. 5 GPT in-betweens + 3 procedural variants. `hound/source/rebuild_all.sh` rebuilds byte-identically. Timing is a proposal pending playtest.
 - 2026-10-15 later still: lead LOCKED the attack timing. Added hound run (6-frame rotary gallop, take b1 guided by gallop_guide.py stick figures), hurt (2), death (192 ticks: collapse, 3 s overload flicker, explode + despawn) and vfx/vfx_hound_explode.png (5 frames). Run/hurt/death timing = proposal; explosion damage radius left to combat design. rebuild_all.sh byte-identical.
@@ -6513,7 +6513,7 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   - seam-sweep and enemy-body-block run now;
   - shot-reaction does its spec and art first;
   - shot-reaction edits `player.gd` / `HoundVariant.Slug` only after enemy-body-block is done.
-- **seam-sweep** (`local_7ec79f07-d284-49d3-ab3e-6200990347a7`, "背景衔接全面清洗"):
+- **seam-sweep** (`local_7ec79f07-d284-49d3-ab3e-6200990347a7`, "comprehensive cleanup of background seams"):
   - The audit is headless, in `game/tests/background_seam_checks.gd`. It covers 8 rooms x Present/Memory and reports:
     - alpha-edge gaps;
     - sub-pixel positions;
@@ -6526,12 +6526,12 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
   - Fix order: layout code, then PNG edge cleanup. Regenerate only with the lead's OK.
   - Evidence goes to `production/qa/evidence/slice-seam-sweep/`.
   - Owns `slice_builder.gd`, `props/kit_*.gd`, `sky_backdrop.gd`, `flicker_sprite.gd`, the room scripts' art lines, and the kit assets.
-- **enemy-body-block** (`local_4160044a-be53-4878-a862-ad045c8086b3`, "敌人实体碰撞 + 房间内持续追击"):
+- **enemy-body-block** (`local_4160044a-be53-4878-a862-ad045c8086b3`, "solid enemy collision and continuous pursuit within rooms"):
   - Process: `/quick-design`, then a proposed edit to `design/gdd/enemies.md` core rules, then implementation.
   - Tests go in `game/tests/enemy_body_checks.gd`; the route playthrough may need encounter tuning.
   - Evidence goes to `production/qa/evidence/enemy-body-blocking/`.
   - Owns `game/enemies/**`, the body/collision parts of `player.gd`, and `slice_world.gd`.
-- **shot-reaction** (`local_3246092f-dc1d-43b7-911d-235f72dd6596`, "炮弹受击动画与交互"):
+- **shot-reaction** (`local_3246092f-dc1d-43b7-911d-235f72dd6596`, "cannon-shot hit animation and interactions"):
   - Process: `/quick-design`, a sprite-gen sample shown to the lead, the look locked, then export and sync, then integration.
   - Tests go in `game/tests/shot_reaction_checks.gd`; evidence goes to `production/qa/evidence/elias-shot-reaction/`.
   - Owns `assets/characters/elias_final/**`, `game/assets/characters/elias/**`, `elias_visual.gd` and `core/feel/**`.
@@ -6569,12 +6569,12 @@ Reply in Chinese; show visuals early; fit motion to the reference the lead gives
 ## Session End: 20261028_211102
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/elias_final/source/retime_final.py
 assets/characters/elias_final/source/scale_final_v3.json
@@ -6586,7 +6586,7 @@ assets/environment/kit_v1/source/scripts/build_kit.py
 assets/environment/kit_v1/source/scripts/kitlib.py
 design/gdd/enemies.md
 game/assets/characters/elias/manifest.json
-game/assets/characters/elias/readme_zh_cn.md
+game/assets/characters/elias/readme.md
 game/assets/environment/kit_v1/memory/env_outerlab_mem_floor_hatch_closed_a.png
 game/assets/environment/kit_v1/present/env_outerlab_pre_floor_hatch_closed_a.png
 game/core/feel/feel_fx.gd
@@ -6618,12 +6618,12 @@ production/session-state/active.md
 ## Session End: 20261028_215100
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/elias_final/source/retime_final.py
 assets/characters/elias_final/source/scale_final_v3.json
@@ -6635,7 +6635,7 @@ assets/environment/kit_v1/source/scripts/build_kit.py
 assets/environment/kit_v1/source/scripts/kitlib.py
 design/gdd/enemies.md
 game/assets/characters/elias/manifest.json
-game/assets/characters/elias/readme_zh_cn.md
+game/assets/characters/elias/readme.md
 game/assets/environment/kit_v1/memory/env_outerlab_mem_floor_hatch_closed_a.png
 game/assets/environment/kit_v1/present/env_outerlab_pre_floor_hatch_closed_a.png
 game/core/feel/feel_fx.gd
@@ -6668,12 +6668,12 @@ production/session-state/active.md
 ## Session End: 20261028_215112
 ### Uncommitted Changes
 assets/characters/elias_final/godot/manifest.json
-assets/characters/elias_final/godot/readme_zh_cn.md
-assets/characters/elias_final/readme_zh_cn.md
+assets/characters/elias_final/godot/readme.md
+assets/characters/elias_final/readme.md
 assets/characters/elias_final/source/actions.py
 assets/characters/elias_final/source/build_all.py
 assets/characters/elias_final/source/export_godot.py
-assets/characters/elias_final/source/readme_zh_cn.md
+assets/characters/elias_final/source/readme.md
 assets/characters/elias_final/source/register.py
 assets/characters/elias_final/source/retime_final.py
 assets/characters/elias_final/source/scale_final_v3.json
@@ -6685,7 +6685,7 @@ assets/environment/kit_v1/source/scripts/build_kit.py
 assets/environment/kit_v1/source/scripts/kitlib.py
 design/gdd/enemies.md
 game/assets/characters/elias/manifest.json
-game/assets/characters/elias/readme_zh_cn.md
+game/assets/characters/elias/readme.md
 game/assets/environment/kit_v1/memory/env_outerlab_mem_floor_hatch_closed_a.png
 game/assets/environment/kit_v1/present/env_outerlab_pre_floor_hatch_closed_a.png
 game/core/feel/feel_fx.gd

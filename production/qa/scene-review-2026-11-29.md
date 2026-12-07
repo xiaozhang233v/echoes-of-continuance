@@ -1,51 +1,51 @@
-# 场景修整与解谜反馈说明
+# Scene corrections and puzzle feedback notes
 
-日期：2026-11-29。对照基线：`9df58380c55e2b6aa8aba243ebd8272eeba3d1e0`。
+Date: 2026-11-29. Comparison baseline: `9df58380c55e2b6aa8aba243ebd8272eeba3d1e0`.
 
-## 按图片落实的修改
+## Changes by screenshot
 
-| 图片 | 处理 |
+| Image | Change |
 |---|---|
-| 1、2 | 将上方纯色填充补成连续的混凝土顶棚、梁架和管线；两层采用对应的原素材。路面增加 32 px 的可见顶面、前沿暗部和斜向透视接缝，形成 2.5D 厚度，人物仍在原来的横向平面运动 |
-| 3 | 保留 R3 的切层教学堵路，增加常亮检修灯和坍塌警示，顶层表现为封闭设备夹层；没有新增一条会绕过教学的上层通路 |
-| 4 | 补齐断裂屋顶两侧的结构，保留中央真正露天的破口；移除四处黄色／高亮落脚条，给裂缝和大断层四个实际岸边增加参差断面、暴露骨料与弯折钢筋 |
-| 5、6 | 按现实层为较晚废土、记忆层为早期完整设施处理。移除吊架后方中间墙柱的主体，只保留顶部安装板和落地底座；记忆层保留完整柱体，吊架位置和其他地标保持对应 |
-| 7 与最后一张面板图 | R5 的三段可见光缆全部隐藏，改为断路器及主拉杆下方的实体状态灯；灰暗表示未接通、半亮琥珀表示接通过程、青色表示接通、橙色表示跳闸复位。没有预先点亮正确操作顺序 |
+| 1, 2 | Replaced the flat upper fill with a continuous concrete ceiling, beams and pipes using corresponding original assets in both layers. The roadway gains a 32 px visible top, dark front edge and oblique perspective joints for 2.5D thickness. The character still moves on the original horizontal plane |
+| 3 | Retained the R3 blockage that teaches switching. Added an always-on service light and collapse warning. The upper level reads as an enclosed service void without adding a route that bypasses the tutorial |
+| 4 | Completed structures on both sides of the broken roof while keeping the central opening truly outdoors. Removed four yellow/highlighted landing strips. Added jagged cross sections, exposed aggregate and bent rebar to the four actual banks of the crack and large break |
+| 5, 6 | Treated Present as the later wasteland and Memory as the earlier intact facility. Removed the main central wall column behind the gantry, retaining the top mounting plate and foot. Memory keeps the intact column. The gantry and other landmarks still line up |
+| 7 and the last panel image | Hid all three visible R5 power cables and replaced them with physical status lamps below breakers and the main lever. Dark gray means disconnected, dim amber connecting, cyan connected and orange trip/reset. Correct operation order is not pre-lit |
 
-第 8 张与第 6 张内容重复，拉杆反馈按第 7 张及最后一张所示的 R5 两层面板理解。本轮仅修改 R5 的线路显示；R7 压力桥仍使用原线路反馈。
+Image 8 duplicates image 6. Lever feedback follows the R5 panels in image 7 and the final image for both layers. This pass changes only R5 wiring visuals; the R7 pressure bridge retains its wiring feedback.
 
-R5 仍需观察记忆层人员操作后在现实层执行 A → C → 主拉杆；原通电延迟、错误复位、门的碰撞状态和检查点保留。内部通电完成／取消计时保留，因此去掉可见光缆不会令门提前开启或卡住。
+R5 still requires watching staff operate the controls in Memory and reproducing A → C → main lever in Present. Original power-up delay, wrong-order reset, door collision and checkpoint remain. Internal completion/cancel timers are retained, so hiding cables cannot open the door early or leave it stuck.
 
-## 第三张堵路：可执行建议
+## Third image blockage: actionable suggestions
 
-1. 保留“现实层被埋、记忆层可通行”的空间关系；玩家在进入废料前切层，通过后到现实层已清空的位置再切回。
-2. 用局部检修灯照亮废料和门框，增加坍塌标识，让不可通过看起来是环境结果。此次已落实这两项。
-3. 上方封闭设备夹层以梁、管线和封板表现，避免画出类似可站立平台的亮边。如果未来决定让上层可走，应作为路线改版单独调整碰撞、跳跃距离和教学，不能仅添加一盏灯。
+1. Keep Present buried and Memory passable. Players switch before entering the rubble and switch back beyond it where Present is clear.
+2. Light the rubble and doorframe locally with a service lamp and add a collapse sign to explain the blockage visually. Both changes are in place.
+3. Show the sealed upper service void with beams, pipes and panels. Avoid bright edges resembling platforms. A future walkable upper level would require a separate route change for collision, jump distances and teaching beyond simply adding a light.
 
-## 两个时间层如何融合
+## Integrating the two time layers
 
-- 用相同的吊架、窗口边框、安装孔和柱脚作为视觉参照；较晚世界的缺失部分在原位置留下断头与连接痕迹。此次中柱采用此方式。
-- 瓦砾应从破坏源向下堆积，保留原有受力方向；后续补美术时，优先画“同一设施的损坏版本”，避免换成位置不同的新设施。
-- 两层保持相同光照大方向和材质色系，用积灰、锈蚀、掉漆、断电与环境明暗区分年代，减少整块素材像被贴上去的感觉。
-- 继续使用脚边接触阴影和前后遮挡统一前景、吊架与背景；人物的行走平面不改变。
+- Use shared gantries, window frames, mounting holes and column feet as visual references. Missing parts in the later world leave stubs and attachment marks at their original positions. This pass's middle column uses that approach.
+- Rubble should collect below the destruction source, respecting the original load direction. For future art, prioritize damaged versions of the same fixtures over new fixtures at different positions.
+- Retain the same major lighting direction and material palette across layers. Dust, rust, peeling paint, power loss and ambient brightness distinguish eras and reduce a pasted-on appearance.
+- Use contact shadows and depth occlusion to integrate foreground, gantry and background. The player's walking plane stays unchanged.
 
-## 实际运行对照
+## Actual runtime comparison
 
-[打开可切换图层的对照页](scene-review-2026-11-29.html)。共 19 对同位置实际 Godot 窗口采集，不是概念图；记忆层接通图直接调用原有演示操作，未改写玩家的解谜状态。
+[Open the layer-switchable comparison](scene-review-2026-11-29.html). The 19 pairs are actual Godot window captures at identical positions. Memory power-on images call the existing demo controls directly without altering the player's puzzle state.
 
-| 位置 | 修改前 | 修改后 |
+| Position | Before | After |
 |---|---|---|
-| 开场与路面 | ![前](evidence/scene-review-2026-11-29/before/r1-present.png) | ![后](evidence/scene-review-2026-11-29/after/r1-present.png) |
-| 记忆层顶棚 | ![前](evidence/scene-review-2026-11-29/before/r3-memory.png) | ![后](evidence/scene-review-2026-11-29/after/r3-memory.png) |
-| 断层 | ![前](evidence/scene-review-2026-11-29/before/r4-fault-present.png) | ![后](evidence/scene-review-2026-11-29/after/r4-fault-present.png) |
-| 废土中柱 | ![前](evidence/scene-review-2026-11-29/before/r4-platform-present.png) | ![后](evidence/scene-review-2026-11-29/after/r4-platform-present.png) |
-| 拉杆接通 | ![前](evidence/scene-review-2026-11-29/before/r5-powered.png) | ![后](evidence/scene-review-2026-11-29/after/r5-powered.png) |
+| Opening and roadway | ![Before](evidence/scene-review-2026-11-29/before/r1-present.png) | ![After](evidence/scene-review-2026-11-29/after/r1-present.png) |
+| Memory ceiling | ![Before](evidence/scene-review-2026-11-29/before/r3-memory.png) | ![After](evidence/scene-review-2026-11-29/after/r3-memory.png) |
+| Fracture | ![Before](evidence/scene-review-2026-11-29/before/r4-fault-present.png) | ![After](evidence/scene-review-2026-11-29/after/r4-fault-present.png) |
+| Wasteland middle column | ![Before](evidence/scene-review-2026-11-29/before/r4-platform-present.png) | ![After](evidence/scene-review-2026-11-29/after/r4-platform-present.png) |
+| Lever powered | ![Before](evidence/scene-review-2026-11-29/before/r5-powered.png) | ![After](evidence/scene-review-2026-11-29/after/r5-powered.png) |
 
-## 验证
+## Verification
 
-11 套最终检查通过：
+11 final suites passed:
 
-| 套件 | 实际输出 |
+| Suite | Actual output |
 |---|---|
 | `scene_revision_checks` | SCENE REVISION CHECKS PASSED (52), failures=0 |
 | `puzzle_feedback_checks` | PUZZLE FEEDBACK CHECKS PASSED (78) |
@@ -59,10 +59,10 @@ R5 仍需观察记忆层人员操作后在现实层执行 A → C → 主拉杆�
 | `room_readability_checks` | ROOM READABILITY CHECKS PASSED (75) |
 | `background_seam_checks` | BACKGROUND SEAM AUDIT: 0 observations {  }, 11 accepted |
 
-- 修改前后 65 个静态碰撞体的矩形及碰撞层快照逐项一致；玩家、敌人、镜头、动画和项目配置未修改。
-- 接缝审计最初准确报告了移除中柱造成的两处时间层差异。本轮根据用户明确要求，只为 x=8736 的这一处墙柱增加精确范围的 bays／footprint 例外及原因；其余检查保留。最终为 0 个新观察、11 个已说明的例外，原始输出均保留。
-- 实际窗口采集未发现脚本或着色器编译错误；已有 shader-cache 用户目录提示与部分退出资源清理诊断保留在日志中。
-- 性能记录是同一台 Iris Xe 上 R1、R4、R7 各 120 帧的短样本，仅供同环境比较，不代表稳定 60 FPS 验收。
-- 既有移动桥时序敏感检查的问题见 11 月 27 日上传报告；本轮没有修改其实现或断言，也不把本轮相关检查当作全项目测试通过。
+- All 65 static collider rectangle and layer snapshots matched individually before/after. Player, enemies, camera, animation and project configuration did not change.
+- The seam audit initially reported two era differences correctly after the middle column was removed. At the user's explicit request, only this x=8736 column gained narrowly bounded bays/footprint exceptions with reasons. Other checks remain. Final result: 0 new observations and 11 documented exceptions. Raw outputs are retained.
+- Actual window captures had no script or shader compilation errors. Existing shader-cache user-directory diagnostics and some exit cleanup messages remain in logs.
+- Performance records contain short 120-frame samples for R1, R4 and R7 on the same Iris Xe. They support comparisons in that environment without establishing stable 60 FPS.
+- See the November 27 upload report for the existing timing-sensitive moving-bridge check. This pass changed neither its implementation nor assertions. Passing related suites does not imply full-project regression passed.
 
-[结果与证据](evidence/scene-review-2026-11-29/)包含前后图、原始日志、几何快照与测试结果。
+[Results and evidence](evidence/scene-review-2026-11-29/) include before/after images, raw logs, geometry snapshots and test results.

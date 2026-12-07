@@ -254,32 +254,32 @@ def main():
     write_readme(a.out)
 
 
-PLANE_ZH = {'background': '背景', 'playable': '可走/可碰撞/可交互', 'decal': '地面贴花', 'light': '光（加法）',
-            'foreground': '前景剪影'}
+PLANE_LABELS = {'background': 'background', 'playable': 'walkable/collidable/interactive', 'decal': 'floor decal', 'light': 'light (additive)',
+            'foreground': 'foreground silhouette'}
 
 
 def write_readme(out_dir):
-    """readme_zh_cn.md = the template with one piece table per layer, generated from the manifests."""
+    """readme.md = the template with one piece table per layer, generated from the manifests."""
     tables = []
-    for layer, title in (('present', '现实层 `present/`'), ('memory', '记忆层 `memory/`')):
+    for layer, title in (('present', 'Present `present/`'), ('memory', 'Memory `memory/`')):
         mp = os.path.join(out_dir, layer, 'manifest.json')
         if not os.path.exists(mp):
             continue
         man = json.load(open(mp, encoding='utf-8'))
-        rows = [f'### {title}（{len(man["pieces"])} 个文件）', '', '| 文件 | 尺寸 | 平面 | 用途 |', '|---|---|---|---|']
+        rows = [f'### {title} ({len(man["pieces"])} files)', '', '| File | Size | Plane | Use |', '|---|---|---|---|']
         for e in man['pieces']:
-            plane = PLANE_ZH.get(e.get('plane', ''), e.get('plane', ''))
+            plane = PLANE_LABELS.get(e.get('plane', ''), e.get('plane', ''))
             if e.get('repeat'):
-                plane += '，横向重复' if e['repeat'] == 'x' else '，横竖重复'
+                plane += ', tiles horizontally' if e['repeat'] == 'x' else ', tiles on both axes'
             if e.get('opening'):
-                plane += '，有透明开口'
+                plane += ', transparent opening'
             if e.get('states'):
-                plane += '，带 `_off` / `_emit` 闪烁状态'
+                plane += ', with `_off` / `_emit` flicker states'
             role = e.get('role') or ''
             rows.append(f"| `{e['file']}` | {e['size'][0]}×{e['size'][1]} | {plane} | {role} |")
         tables.append('\n'.join(rows))
-    tpl = open(os.path.join(SRC, 'readme_template_zh_cn.md'), encoding='utf-8').read()
-    with open(os.path.join(out_dir, 'readme_zh_cn.md'), 'w', encoding='utf-8', newline='\n') as fh:
+    tpl = open(os.path.join(SRC, 'readme_template.md'), encoding='utf-8').read()
+    with open(os.path.join(out_dir, 'readme.md'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(tpl.replace('{{TABLES}}', '\n\n'.join(tables)))
 
 

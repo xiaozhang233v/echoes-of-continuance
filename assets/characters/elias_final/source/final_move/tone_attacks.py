@@ -331,28 +331,28 @@ def write_report(data):
     isolated_misses = [(fid, row['polish']['after']['isolated'] - row['v4_previous']['polish']['after']['isolated'])
                        for fid, row in transitions.items()
                        if row['polish']['after']['isolated'] > row['v4_previous']['polish']['after']['isolated']]
-    lines = ['<!-- attack-polish-report:start -->', '## 攻击、持武器待机与收起：第四版局部修正', '',
-        f"- 复验 {len(rows)} 张；本轮只更新12张 idle_armed、stow 前5张和3张受影响对比图。26张攻击/弹开及15张移动新帧的文件 SHA-256 与本轮运行前相同，stow 后7张未处理。",
-        '- 17张衔接的深色衣裤完全跳过精确匹配和亮度上限，保留 game 原像素；围巾精确匹配、棕色、靴子、皮肤和头发映射不变。其他41张仍沿用第三版深衣处理。',
-        '- 本轮前后对照使用第三版 validation.json 的实测值；后面的全43张指标表继续保留第二版 v3_baseline 对照。对比图沿用原校色基线。所有数值使用原图固定材质掩膜。',
-        '- 17 张衔接继续锁定脸部出现的皮肤调色板颜色，并保持全帧同类同色像素；26 张攻击/弹开脸部保持原校色基线结果。两张指定 stow 衔接的皮肤超差仅在修前已有且全部皮肤像素不变时列为只报告项。',
-        f"- 尺寸、alpha、描边、青色灯带、武器保护区、未分类区、脸部及保存后像素回读断言均通过；17张全部非深衣像素与运行前输出逐像素相同。±4 验收未达标 {len(data['failures'])} 项，另有既存皮肤超差 {len(data['skin_report_only'])} 项沿用只报告规则；围巾验收未达标 {len(data['goal_misses'])} 项；按第二版基准的深衣标准差/孤立点未达标 {len(data['cap_misses'])} 项。",
-        f"- 深衣标准差最大 {max(r['polish']['after']['dark']['std'] for r in rows.values()):.3f}；孤立点合计 {sum(r['previous_polish']['isolated'] for r in rows.values())} → {sum(r['polish']['after']['isolated'] for r in rows.values())}。",
-        f"- 本轮17张深衣共 {sum(r['v4_dark_source_pixels'] for r in transitions.values())} 个像素与 game 原图逐像素相同，中位数偏差全部从 -9.886 回到 0；深衣标准差最大 {max(r['polish']['after']['dark']['std'] for r in transitions.values()):.3f}。",
-        f"- 对照第三版，本轮孤立点有 {len(isolated_misses)} 帧增加（见下表），未满足不增加要求；恢复原深衣像素后保留这些实测结果，不额外去点。",
-        f"- 运行前冻结并断言 {len(data['source_sha256'])} 个受保护文件 SHA-256 不变，覆盖其余 final_move 输出及完整 game/、out_final_bh120/、final_combo/；文件清单不增不减。",
-        '- `tone-attacks/validation.json` 按范围要求保持第三版原字节，是历史记录，不代表第四版17张帧的当前指标/哈希。第四版实测与当前输出哈希在本报告；灰发仍只报告。', '',
-        '### 本轮17张：第三版 → 第四版', '',
-        '| drawing | 与 game 相同的深衣像素数 | 深衣 P10 偏差 | 深衣中位数偏差 | 深衣 σ | 孤立点 |',
+    lines = ['<!-- attack-polish-report:start -->', '## Attacks, armed idle and stow: version-four scoped correction', '',
+        f"- Rechecked {len(rows)} frames. This pass updated only 12 idle_armed frames, the first 5 stow frames and 3 affected comparison images. The 26 new attack/deflect and 15 movement frame files retain their pre-run SHA-256 hashes. The final 7 stow frames were left unprocessed.",
+        '- Dark clothing in 17 transitions skips exact matching and luminance capping entirely to preserve original game pixels. Exact scarf matching and brown, boot, skin and hair mappings are unchanged. The other 41 frames retain version-three dark clothing processing.',
+        '- This pass compares measured version-three validation.json values before and after. The later metrics table for all 43 frames retains its version-two v3_baseline comparison. Comparison images use the original color-correction baseline. All measurements use fixed source material masks.',
+        '- The 17 transitions still lock the skin palette colors visible on the face and preserve same-category, same-color pixels throughout each frame. Faces in 26 attacks/deflects retain their original color-correction baseline. Skin deviations in two specified stow transitions are report-only if already present before correction with every skin pixel unchanged.',
+        f"- Dimensions, alpha, outline, cyan light strips, protected weapon area, unclassified regions, face and saved-pixel readback assertions passed. All non-dark-clothing pixels of the 17 frames match pre-run output pixel for pixel. There are {len(data['failures'])} failures against ±4 plus {len(data['skin_report_only'])} pre-existing report-only skin deviations; {len(data['goal_misses'])} scarf acceptance failures; {len(data['cap_misses'])} dark clothing standard deviation/isolated-pixel failures against version two.",
+        f"- Maximum dark clothing standard deviation {max(r['polish']['after']['dark']['std'] for r in rows.values()):.3f}. Isolated pixels total {sum(r['previous_polish']['isolated'] for r in rows.values())} → {sum(r['polish']['after']['isolated'] for r in rows.values())}.",
+        f"- Across the 17 frames all {sum(r['v4_dark_source_pixels'] for r in transitions.values())} dark clothing pixels match original game art pixel for pixel. Every median deviation returned from -9.886 to 0. Maximum dark clothing standard deviation is {max(r['polish']['after']['dark']['std'] for r in transitions.values()):.3f}.",
+        f"- Against version three, isolated pixel counts increased in {len(isolated_misses)} frames (below), missing the no-increase requirement. Restoring original dark clothing pixels preserves these measurements without additional despiking.",
+        f"- Froze and checked SHA-256 for {len(data['source_sha256'])} protected files, covering remaining final_move outputs and all of game/, out_final_bh120/ and final_combo/. The inventory is unchanged.",
+        '- `tone-attacks/validation.json` retains its original version-three bytes as scoped. It is a historical record and does not reflect current metrics/hashes for the 17 version-four frames. This report records version-four measurements and output hashes. Gray hair remains report-only.', '',
+        '### 17 frames this pass: version three → version four', '',
+        '| drawing | Dark clothing pixels matching the game | Dark clothing P10 deviation | Dark clothing median deviation | Dark clothing σ | Isolated pixels |',
         '|---|---:|---:|---:|---:|---:|']
     for fid, row in transitions.items():
         prior = row['v4_previous']
         before, after = prior['deviations'][tone.NAMES[1]]['after'], row['deviations'][tone.NAMES[1]]['after']
         lines.append(f"| {fid} | {row['v4_dark_source_pixels']} | {before['p10']:+.3f} → {after['p10']:+.3f} | {before['median']:+.3f} → {after['median']:+.3f} | {prior['polish']['after']['dark']['std']:.3f} → {row['polish']['after']['dark']['std']:.3f} | {prior['polish']['after']['isolated']} → {row['polish']['after']['isolated']} |")
-    lines += ['', '本轮孤立点增加：' + '；'.join(f'{fid} +{increase}' for fid, increase in isolated_misses) + '。', '',
-        '### 逐帧指标', '',
-        '每格为第二版实测 → 本版（本版减 idle0）；σ 为亮度标准差，B−R 为蓝减红均值。深衣 σ ≤16.5；仅围巾逐色占比最大绝对差须 ≤0.01、B−R 绝对差须 ≤1.5。深衣逐色差仅展示。孤立点按全图不透明四邻、各亮度差 >30 统计，每帧不得增加。', '',
-        '| drawing | 深衣 σ | 深衣 B−R | 围巾 σ | 围巾 B−R | 深衣逐色最大差（报告） | 围巾逐色最大差 | 孤立点 前→后 |',
+    lines += ['', 'Isolated pixel increases this pass:' + '; '.join(f'{fid} +{increase}' for fid, increase in isolated_misses) + '.', '',
+        '### Per-frame metrics', '',
+        'Each cell shows measured version two → current (current minus idle0). σ is luminance standard deviation, B−R is mean blue minus red. Dark clothing σ ≤16.5. Only scarf has required maximum absolute per-color proportion difference ≤0.01 and absolute B−R difference ≤1.5. Dark clothing per-color differences are informational. Count isolated pixels over the full image with four opaque neighbors and each luminance difference >30. No frame may increase.', '',
+        '| drawing | Dark clothing σ | Dark clothing B−R | Scarf σ | Scarf B−R | Maximum per-color dark clothing difference (report) | Maximum per-color scarf difference | Isolated pixels before → after |',
         '|---|---:|---:|---:|---:|---:|---:|---:|']
     for fid, row in rows.items():
         p = row['polish']
@@ -361,64 +361,65 @@ def write_report(data):
         cells += [f"{row['distribution_errors'][tone.NAMES[key]]['palette_max']:.6f}" for key in (1, 4)]
         cells += [f"{row['previous_polish']['isolated']} → {p['after']['isolated']}"]
         lines.append(f"| {fid} | " + ' | '.join(cells) + ' |')
-    lines += ['', '### 分位数及暖发验收', '',
-              '| drawing | 五类 P10/中位数最大偏差（含只报告皮肤） | 暖发四项最大偏差 | 灰发四项最大偏差（报告） |',
+    lines += ['', '### Quantile and warm-hair acceptance', '',
+              '| drawing | Maximum five-category P10/median deviation (including report-only skin) | Maximum deviation of four warm-hair metrics | Maximum deviation of four gray-hair metrics (report) |',
               '|---|---:|---:|---:|']
     for fid, row in rows.items():
         lines.append(f"| {fid} | {maximum(row, tone.NAMES.values()):.3f} | {maximum(row, [tone.HAIR[6]]):.3f} | {maximum(row, [tone.HAIR[7]]):.3f} |")
-    lines += ['', '强制验收未达标：' + ('无。' if not data['failures'] else ''), '']
-    lines += [f"- {fid}：{name} {key} 相对 idle0 {value:+.3f}。" for fid, name, key, value in data['failures']]
-    lines += ['', '深衣标准差/孤立点未达标：' + ('无。' if not data['cap_misses'] else ''), '']
-    lines += [f'- {fid}：{name} {metric} = {value:+.6f}。' for fid, name, metric, value in data['cap_misses']]
-    lines += ['', '上述孤立点列表沿用第二版基准，包含冻结攻击帧的既存超差；本轮第三版到第四版的变化以17张表为准。未增加去点步骤、调整掩膜或放宽验收。']
-    lines += ['', '既存皮肤只报告项：' + ('无。' if not data['skin_report_only'] else ''), '']
-    lines += [f"- {row['drawing']}：皮肤 {row['metric']} 相对 idle0 {row['before']:+.3f} → {row['after']:+.3f}；全部 {row['pixels']} 个皮肤像素逐像素不变。"
+    lines += ['', 'Mandatory acceptance failures:' + ('None.' if not data['failures'] else ''), '']
+    lines += [f"- {fid}: {name} {key} relative to idle0 {value:+.3f}." for fid, name, key, value in data['failures']]
+    lines += ['', 'Dark clothing standard deviation/isolated-pixel failures:' + ('None.' if not data['cap_misses'] else ''), '']
+    lines += [f'- {fid}: {name} {metric} = {value:+.6f}.' for fid, name, metric, value in data['cap_misses']]
+    lines += ['', 'The isolated-pixel list above uses the version-two baseline and includes existing deviations in frozen attack frames. For version three to four, use the 17-frame table. No despiking step, mask adjustment or relaxed acceptance.']
+    lines += ['', 'Existing report-only skin items:' + ('None.' if not data['skin_report_only'] else ''), '']
+    lines += [f"- {row['drawing']}: skin {row['metric']} relative to idle0 {row['before']:+.3f} → {row['after']:+.3f}. All {row['pixels']} skin pixels are pixel-identical."
               for row in data['skin_report_only']]
-    lines += ['', '围巾逐色占比 ≤0.01、蓝减红差 ≤1.5 未达标：' + ('无。' if not data['goal_misses'] else ''), '']
-    lines += [f'- {fid}：{name} {metric} = {value:+.6f}。' for fid, name, metric, value in data['goal_misses']]
+    lines += ['', 'Failures against scarf per-color proportion ≤0.01 and blue-minus-red difference ≤1.5:' + ('None.' if not data['goal_misses'] else ''), '']
+    lines += [f'- {fid}: {name} {metric} = {value:+.6f}.' for fid, name, metric, value in data['goal_misses']]
     for fid, name, metric, _ in data['goal_misses']:
         if metric != 'palette_max':
             continue
-        sample, target = rows[fid]['after'][name], data['target'][name]
-        lines.append(f'- {fid} 的{name}有 {sample["n"]} 个像素，目标有 {target["n"]} 个像素；严格按规定 floor 取样，未调整分配或放宽阈值。超差颜色：')
+        scarf_key = tone.NAMES[4]
+        sample, target = rows[fid]['after'][scarf_key], data['target'][scarf_key]
+        lines.append(f'- {fid} has {sample["n"]} pixels in {name} against {target["n"]} target pixels. Used the specified floor sampling without adjusting allocation or loosening thresholds. Out-of-tolerance colors:')
         for color in sorted(sample['palette'].keys() | target['palette'].keys(), key=int):
             actual, expected = sample['palette'].get(color, 0), target['palette'].get(color, 0)
             delta = actual / sample['n'] - expected / target['n']
             if abs(delta) > .01 + 1e-9:
-                lines.append(f'  - #{color}：{actual}/{sample["n"]} 对 {expected}/{target["n"]}，占比差 {delta:+.6f}。')
-    lines += ['', '### stow 后 7 张：未处理的亮度差', '',
-        '比较对象为修正后 stow 前 5 张同材质的合并像素均值；表格数值为后 7 张原图均值减该基准。后 7 张没有武器轨迹，沿用原有保守头背排除区，尤其头发/皮肤样本存在遮挡不确定性；空样本写为 —。', '',
-        '| drawing | 深色衣裤 | 棕色 | 靴子 | 围巾 | 皮肤 |', '|---|---:|---:|---:|---:|---:|']
+                lines.append(f'  - #{color}: {actual}/{sample["n"]} versus {expected}/{target["n"]}, proportion difference {delta:+.6f}.')
+    lines += ['', '### Last 7 stow frames: untreated luminance differences', '',
+        'For each material, the reference is the combined mean of all pixels in the first 5 corrected stow frames. Table values subtract this from the original means of the final 7. Those 7 have no weapon tracking and retain the original conservative head/back exclusion region. Occlusion makes hair/skin samples especially uncertain. Empty samples are shown as —.', '',
+        '| drawing | Dark clothing | Brown | Boots | Scarf | Skin |', '|---|---:|---:|---:|---:|---:|']
     for fid, row in data['transitions'].items():
         if row['process']:
             continue
         cells = [f"{row['stats'][name]['delta_corrected_first5_mean']:+.3f}" if row['stats'][name]['n'] else '—'
                  for name in tone.NAMES.values()]
         lines.append(f"| {fid} | " + ' | '.join(cells) + ' |')
-    lines += ['', '前 5 张合并亮度基准：' + '；'.join(f"{name} {values['mean']:.3f}" for name, values in data['stow_first5'].items()) + '。', '',
-        '### 输出与检查', '',
-        '- `attack-tone-compare.png`：六片段各首/中/尾；stow 只取已修正前 5 张。`hand-tone-review.png`：手部及邻近细节前后对照。',
-        '- `attack_1-review.png`、`attack_2-review.png`、`attack_3-review.png`、`deflect-review.png` 与 `transition-review-0.png`、`transition-review-1.png` 保留 manifest 的全部帧顺序。每格上方是原始帧，下方是当前预览；stow 后 7 张上下均为原图并标注未处理。',
-        '- 三个攻击 GIF 保持原文件字节，逐帧解码校验颜色和累计时长；四张攻击/弹开 review、手部对比图、移动对比图和六个移动 GIF 均保持原字节。',
-        '- 本轮仅更新 attack-tone-compare.png、transition-review-0.png、transition-review-1.png；保持原布局及未修正区域。静态检查不代表实时播放无闪烁。',
-        '- 灰发离散色阶偏差、两项既存皮肤偏差及未处理 stow 后 7 张的亮度落差仍保留，未扩大本轮修改范围。',
-        '- 复验/重建：使用仓库 Python 执行 `-B tone_attacks.py`，只写上述17帧、3张对比图和本报告，并断言其余文件哈希不变；继承的孤立点/围巾验收仍会如实以非零退出报告。`-B tone_correct.py --polish-check` 只读复验15张移动帧、6个GIF和原背武器断言。', '',
-        '### 第四版17张输出 SHA-256', '', '| drawing | SHA-256 |', '|---|---|']
+    lines += ['', 'Combined luminance baseline for first 5:' + '; '.join(f"{name} {values['mean']:.3f}" for name, values in data['stow_first5'].items()) + '.', '',
+        '### Outputs and checks', '',
+        '- `attack-tone-compare.png`: first/middle/last of six clips; stow uses only its first 5 corrected frames. `hand-tone-review.png`: before/after hands and adjacent details.',
+        '- `attack_1-review.png`, `attack_2-review.png`, `attack_3-review.png`, `deflect-review.png`, `transition-review-0.png` and `transition-review-1.png` retain full manifest frame order. Each cell shows the original frame above and current preview below. The last 7 stow frames show the source in both positions and are marked untreated.',
+        '- Three attack GIFs retain original file bytes. Decoding checked colors and cumulative duration per frame. Four attack/deflect review sheets, hand comparisons, movement comparisons and six movement GIFs retain original bytes.',
+        '- Only attack-tone-compare.png, transition-review-0.png and transition-review-1.png were updated this pass, retaining original layouts and untreated areas. Static inspection does not establish flicker-free real-time playback.',
+        '- Discrete gray-hair palette deviations, two existing skin deviations and luminance differences in the last 7 untreated stow frames remain outside this pass\'s scope.',
+        '- Recheck/rebuild: run `-B tone_attacks.py` with repository Python to write only the 17 specified frames, 3 comparison sheets and this report, asserting other file hashes unchanged. Inherited isolated-pixel/scarf failures still report a nonzero exit. `-B tone_correct.py --polish-check` performs read-only verification of 15 movement frames, 6 GIFs and original back weapon assertions.', '',
+        '### Version-four SHA-256 hashes for 17 output frames', '', '| drawing | SHA-256 |', '|---|---|']
     lines += [f"| {fid} | {row['output_sha256']} |" for fid, row in transitions.items()]
     lines += ['<!-- attack-polish-report:end -->', '']
     path = HERE / 'tone-report.md'
     previous = path.read_text(encoding='utf-8')
     start, end = '<!-- attack-polish-report:start -->', '<!-- attack-polish-report:end -->'
-    block = '\n'.join(lines)
+    block = tone.english_material_names('\n'.join(lines))
     if start in previous:
         prefix, rest = previous.split(start, 1)
         _, suffix = rest.split(end, 1)
         content = prefix + block + suffix.lstrip('\n')
     else:
         content = previous.rstrip() + '\n\n' + block
-    content = content.replace('# 动作帧最终打磨第三版 — 2026-11-04', '# 动作帧最终打磨第四版 — 2026-11-04', 1)
-    content = content.replace('本报告对应当前离线预览，未接入 game。数字修前为本任务开始时磁盘上的第二版输出，逐帧指标及像素哈希冻结在 v3_baseline，重复运行不会覆盖。对比图中的 before/legacy baseline 仍为原三分位校色基线。',
-        '本报告对应当前离线预览，未接入 game。第四版仅修正17张持武待机/收刀帧的深色衣裤，结果见后半部分。以下移动帧章节保留第三版方法及第二版→第三版数值，15张移动帧和相关输出逐字节不变；v3_baseline 为第二版历史基准。', 1)
+    content = content.replace('# Final movement frame polish, version three — 2026-11-04', '# Final movement frame polish, version four — 2026-11-04', 1)
+    content = content.replace('This report covers the current offline preview without game integration. Before values are the version-two outputs on disk at the start of this task, with per-frame metrics and pixel hashes frozen in v3_baseline and protected against reruns. Before/legacy baseline in the comparison images still means the original three-quantile correction baseline.',
+        'This report covers the current offline preview without game integration. Version four changes only dark clothing in 17 armed idle/stow frames; results are in the latter half. Movement sections retain version three\'s method and version two→three values. The 15 movement frames and related outputs are byte-identical. v3_baseline is the historical version-two baseline.', 1)
     path.write_text(content, encoding='utf-8')
 
 
@@ -552,13 +553,13 @@ def main():
                     skin_report_only.append(dict(drawing=fid, metric=key, before=before, after=value,
                                                  pixels=values['n']))
                 else:
-                    failures.append((fid, name, key, float(value)))
+                    failures.append((fid, tone.MATERIAL_LABELS[name], key, float(value)))
         for name, errors in row['distribution_errors'].items():
             if name != tone.NAMES[4]:
                 continue
             for key, limit in (('palette_max', .01), ('blue_red', 1.5)):
                 if abs(errors[key]) > limit + 1e-9:
-                    goal_misses.append((fid, name, key, errors[key]))
+                    goal_misses.append((fid, tone.MATERIAL_LABELS[name], key, errors[key]))
     data = dict(task='move-polish-v4-2026-11-04', target=target, idle_metrics=idle_metrics, drawings=records, timing=timing,
                 source_sha256=hashes, transitions=transitions, stow_first5=stow_reference,
                 distinct_drawings=len(records), failures=failures, goal_misses=goal_misses, cap_misses=cap_misses,

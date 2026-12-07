@@ -1,347 +1,347 @@
-# 关卡：垂直切片 · 核心外层研究设施废墟
+# Level: Vertical slice · Ruined outer-core research facility
 
-> 2026-10-26 主程已确认：8 个房间、约 40 分钟；敌人只有巡犬和重装犬；重装犬两种解法都给。
-> 依据：
-> - 设计书 `docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.zh-CN.md` §5.1、§7.1、§7.2、§10、§11、§15、§19.7；
-> - 美术圣经 `design/art/art-bible.md` §1–§4；
-> - 敌人规则 `assets/characters/enemies/readme_zh_cn.md`、`design/gdd/enemies.md`；
-> - 现有 v0.28 的房间和压力桥（main 分支 `game/opening/facility_layout.gd`）；
-> - 视觉目标 `assets/environment/lookdev_v1/frames/target_frame_present_a.png`。
+> Lead confirmation, 2026-10-26: 8 rooms, about 40 minutes. Only patrol hounds and bulwarks. Provide both bulwark solutions.
+> Sources:
+> - Design `docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.md` §§5.1, 7.1, 7.2, 10, 11, 15 and 19.7.
+> - Art bible `design/art/art-bible.md` §§1–4.
+> - Enemy rules `assets/characters/enemies/readme.md` and `design/gdd/enemies.md`.
+> - Existing v0.28 rooms and pressure bridge (main branch `game/opening/facility_layout.gd`).
+> - Visual target `assets/environment/lookdev_v1/frames/target_frame_present_a.png`.
 
-## 速查
+## Quick reference
 
-- **区域：** 核心外层，原 Continuance 研究设施，现已成为废墟，离当代人类聚集地不远。
-- **类型：** 混合：演出、教学、战斗、解谜。
-- **盲玩时长：** 约 42 分钟，设计书目标是 30–45 分钟。
-- **难度：** 3/10。这是开场切片，失败只回到当前房间或当前一段。
-- **前置条件：** 无，新游戏从这里开始。
-- **状态：** 布局（纸面设计）。灰盒和美术分别由引擎线和美术线去做。
+- **Area:** Outer core, a ruined former Continuance research facility near a present-day human settlement.
+- **Type:** Mixed staging, tutorial, combat and puzzles.
+- **Blind playtime:** Budget about 42 minutes. The design target is 30–45 minutes.
+- **Difficulty:** 3/10. This is the opening slice. Failure returns only to the current room or section.
+- **Prerequisites:** None. New games start here.
+- **Status:** Layout (paper design). Engine and art teams own graybox and art respectively.
 
-## 尺度约定（按 Elias 120 px）
+## Scale conventions (120 px Elias)
 
-所有尺寸以 Elias 身高为单位，记作 **EH，1 EH = 120 像素**。世界画布 1280×720，一个美术像素对应一个画布像素。
+Measure all dimensions in Elias heights: **EH, 1 EH = 120 pixels**. World canvas is 1280×720, one art pixel per canvas pixel.
 
-| 量 | 数值 | 说明 |
+| Measure | Value | Notes |
 |---|---|---|
-| 一屏 | 10.7 EH 宽 × 6 EH 高 | 1280×720 |
-| 一段跳高度 | 约 0.9 EH | 从 Elias manifest 的 88 px 数值按 120/88 换算 |
-| 二段跳高度 | 约 1.5 EH | |
-| 跳跃能过的空隙 | 一段跳不超过 1.5 EH，二段跳不超过 2.2 EH | 留出余量，保证不是极限跳 |
-| 门洞、通道高度 | 1.5 EH；通道净高不低于 2.5 EH | |
-| 可踩的台面 | 顶边是直线，边缘比面亮一档，带硬描边 | 美术圣经 §3.3 |
-| 巡犬 / 重装犬 | 约 0.55 EH / 约 0.75 EH 高 | 按同样比例从原画重新导出 |
+| Screen | 10.7 EH wide × 6 EH high | 1280×720 |
+| Single jump height | About 0.9 EH | Convert the 88 px value in the Elias manifest by 120/88 |
+| Double jump height | About 1.5 EH | |
+| Jumpable gap | Single jump at most 1.5 EH, double jump at most 2.2 EH | Allow margin for non-pixel-perfect jumps |
+| Doorway and passage height | 1.5 EH doorway, minimum passage clearance 2.5 EH | |
+| Standable surface | Straight top, edge one shade brighter than face, hard outline | Art bible §3.3 |
+| Patrol hound / bulwark | About 0.55 EH / 0.75 EH tall | Re-export source art at the same scale |
 
-v0.28 的场景是按约 45 px 的临时小人摆的。换成 120 px 的 Elias 后，每个房间都要按上表重新摆，不能直接把旧坐标放大。
+v0.28 used a temporary character about 45 px tall. Rebuild each room for the 120 px Elias using the table, rather than directly scaling old coordinates.
 
-## 叙事背景
+## Narrative context
 
-- **剧情位置：** 序章。Elias 在长期治疗舱里醒来，完全失忆，第一次接触记忆层，离开核心外层。
-- **叙事目的：** 让玩家理解四件事：
-  - 他的身体是活的、真实的；
-  - 记忆层不是过去，而是同一个地方的另一种运行状态；
-  - 这里多年没人来过；
-  - 让人想继续调查。
-- **情绪目标：** 先是"小心地闯进一个被丢下的地方"，再是"第一次跨层时的震撼"，接着"被逼到角落时的身手"，最后"看到失去之大"。
-- **发现的世界观：**
-  - 治疗舱的医疗标签：只写症状，不讲世界观；
-  - 被遗弃的 Echo Anchor 原型机：它的设计文档里本不该有完整的跨层功能；
-  - 员工区留下的交接班记录；
-  - 观景台：看见废城和聚集地的灯光。
-- **不出现：** Mara 的声音或任何指引（她只通过历史署名出现，见设计书 §4、§18），聚集地的名字（还没定，见 §19.3），ARGUS 的敌意（序章里它只观察，见 §12.4 OBSERVING）。
+- **Story position:** Prologue. Elias awakens in long-term treatment with total amnesia, encounters Memory for the first time and leaves the outer core.
+- **Narrative purpose:** Establish four things for the player:
+  - His body is alive and real.
+  - Memory is another operational state of the same place, distinct from the historical past.
+  - Nobody has come here for years.
+  - Give the player a reason to keep investigating.
+- **Emotional progression:** Start with "carefully entering a place left behind", then "the shock of the first switch", then "agility when cornered" and finally "seeing the scale of what was lost".
+- **Worldbuilding discoveries:**
+  - Medical pod label: symptoms only, no world lore.
+  - Abandoned Echo Anchor prototype: full switching capabilities were never part of its documented design.
+  - Shift handover records in the staff area.
+  - Overlook: ruined city and lights in a settlement.
+- **Exclude:** Mara's voice or guidance (historical attribution only, design §§4, 18), the settlement's name (undecided, §19.3) and ARGUS hostility (it only observes in the prologue, §12.4 OBSERVING).
 
-## 布局
+## Layout
 
-### 总览（侧视，从左到右）
+### Overview (side view, left to right)
 
 ```
- R1 治疗区      R2 研究长廊      R3 原型实验室     R4 坍塌转运区          R5 员工区         R6 维修通道             R7 液压区（三层）     R8 观景台
-[S]!舱 ──= C1 ──= !Anchor P1 ──= P2 ~~塌陷~~ ──= P3 交接班 ──= C2 亮灯 ─ C3 盾墙 ──= P4 压力桥 ↑↑ ──= ! 废城 [E]
-  1.3 屏          1.8 屏           1.4 屏            2.4 屏                 2 屏              2.4 屏                   2.4 屏（向上）         1 屏
+ R1 Ward          R2 Research corridor    R3 Prototype lab    R4 Collapsed transfer    R5 Staff area       R6 Service passage           R7 Hydraulics (3 levels)     R8 Overlook
+[S]!Pod ──= C1 ──= !Anchor P1 ──= P2 ~~collapse~~ ──= P3 handover ──= C2 lights ─ C3 shield wall ──= P4 pressure bridge ↑↑ ──= ! ruined city [E]
+  1.3 screens     1.8 screens             1.4 screens         2.4 screens              2 screens           2.4 screens                  2.4 screens (upward)         1 screen
 ```
 
-### 主线流程
+### Main route
 
-1. **[S] R1 苏醒：** 断电，灯一盏盏熄灭。治疗舱泄压打开，Elias 虚弱地爬出来，学移动、跳、蹲，读医疗标签。
-2. **R2：** 巡犬从通风口扑下来（C1），学会整套战斗语汇。
-3. **R3：** 出口塌了。在工作台上找到 Echo Anchor 原型并启动，第一次跨层（P1），学会被拒绝的退出是什么样。
-4. **R4：** 断层通路（P2），在半空切层并保留动量。结尾现实层地板整段塌陷，切到记忆层落地。
-5. **R5：** 到记忆层看职员交接班（P3），回现实层照着顺序接电。
-6. **R6：** 通电后亮灯，两只巡犬醒来（C2）。随后重装犬堵路（C3），用切层或陷阱解决。
-7. **R7：** 液压压力桥（P4）。记忆层的工程师先演示一遍，再回现实层照做，一路往上走。
-8. **[E] R8：** 观景台上看到废城、聚集地的灯，以及只有 Elias 一个人的脚印。ARGUS 摄像头转过来看他，然后切到 Demo 结束画面。
+1. **[S] R1 awakening:** Power fails and lights go out one by one. The pod vents and opens. Elias weakly climbs out, learns movement/jump/crouch and reads the medical label.
+2. **R2:** A patrol hound drops from a vent (C1). Learn the full combat vocabulary.
+3. **R3:** Exit collapsed. Find and activate the Echo Anchor prototype at the bench, switch for the first time (P1) and learn what a refused exit looks like.
+4. **R4:** Fractured route (P2). Switch in midair while preserving momentum. At the end a whole Present floor section collapses. Switch to land in Memory.
+5. **R5:** Observe a staff handover in Memory (P3), then reproduce the power sequence in Present.
+6. **R6:** Lights come on with power, waking two patrol hounds (C2). A bulwark then blocks the way (C3). Use switching or a trap.
+7. **R7:** Hydraulic pressure bridge (P4). Watch the Memory engineer demonstrate it, then reproduce the procedure in Present while climbing.
+8. **[E] R8:** See the ruined city, settlement lights and only Elias's own footprints from the overlook. An ARGUS camera turns to watch him, then cut to the demo end screen.
 
-### 选择性路线
+### Optional routes
 
-| 路线 | 进入条件 | 奖励 | 提示 |
+| Route | Entry condition | Reward | Cue |
 |---|---|---|---|
-| R1 侧间的病历柜 | 蹲着钻过电缆 | 一份病历碎片：只有症状 | 柜门半开，透出一点琥珀光 |
-| R5 员工储物间 | 跟着某个职员的固定路线进去 | 交接班记录全文 | 那个职员每次循环都会走进去 |
-| R7 顶层侧台 | 二段跳加切层 | 远处城市的另一个视角 | 只在记忆层能看到的平台 |
+| R1 side-room medical cabinet | Crouch under cable | Medical record fragment containing only symptoms | Cabinet door ajar, faint amber light inside |
+| R5 staff locker room | Follow a staff member's fixed route inside | Full shift handover record | That worker enters every cycle |
+| R7 top side platform | Double jump and switch | Alternate view of distant city | Platform visible only in Memory |
 
-切片里没有收集品和成长奖励，奖励就是知道更多（设计书 §9）。
+The slice has no collectibles or progression rewards. New understanding is the reward (design §9).
 
-## 房间详情
+## Room details
 
-### R1 治疗区 · 苏醒（约 4 分钟，1.3 屏）
+### R1 Ward · Awakening (about 4 minutes, 1.3 screens)
 
-- **对应要求：** §19.7 第 1 项，从治疗舱苏醒和现实层基础教学。
-- **只在现实层**，这时还没有 Echo Anchor。
-- **演出（开场约 40 秒，可跳过）：**
-  1. 黑屏里只有治疗舱指示灯的冷白光，加上青色指示点；
-  2. 电力跌破阈值，走廊的琥珀灯一盏盏熄灭；
-  3. 治疗舱泄压、舱盖打开；
-  4. Elias 撑着舱沿站起来，开头几步是虚弱的慢走，美术圣经 §5 允许序章用慢一点的节奏。
-- **教学（每样都先在安全的地方出现一次）：**
-  - **移动：** 一段平地；
-  - **跳：** 跳过倒下的柜子，0.6 EH 高；
-  - **蹲：** 钻过垂下来冒火花的电缆束，碰到只会弹开，不扣血。这里教会"琥珀色加斜纹 = 危险"。
-  - **互动：** 读治疗舱的医疗标签。
-- **检查点：** 进房间时，以及读完标签后。
-- **素材：** 治疗舱、医疗柜、电缆束、坏掉的灯、墙段。
+- **Requirement:** §19.7 item 1, waking in the pod and basic Present tutorial.
+- **Present only**. Elias has no Echo Anchor yet.
+- **Opening sequence (about 40 seconds, skippable):**
+  1. Black screen lit only by cold white pod indicators and a cyan point.
+  2. Power drops below threshold. Amber corridor lights go out one by one.
+  3. Pod depressurizes and its lid opens.
+  4. Elias braces on the rim and stands, taking a few weak, slow steps. Art bible §5 allows a slower prologue rhythm.
+- **Tutorial (introduce each action once in safety):**
+  - **Move:** A flat stretch.
+  - **Jump:** Clear a fallen cabinet 0.6 EH high.
+  - **Crouch:** Pass beneath a dangling sparking cable bundle. Contact only repels without damage. Teach "amber plus diagonal stripes = danger".
+  - **Interact:** Read the pod's medical label.
+- **Checkpoints:** Room entry and after reading the label.
+- **Assets:** Treatment pod, medical cabinet, cable bundle, failed lights, wall segments.
 
-### R2 研究长廊 · 通风口伏击（约 5 分钟，1.8 屏）
+### R2 Research corridor · Vent ambush (about 5 minutes, 1.8 screens)
 
-- **对应要求：** §7.1 第 6 项，用受损的威胁教固定的战斗语汇。
-- **只在现实层。**
-- **C1 详细设计**见下面"战斗设计"。
-- **出口：** 通往原型实验室的门是好的，但实验室另一头的出口是塌的。
+- **Requirement:** §7.1 item 6, a damaged threat teaches the fixed combat vocabulary.
+- **Present only.**
+- For **C1 details** see "Combat design" below.
+- **Exit:** The door into the prototype lab is intact. The far lab exit is collapsed.
 
-### R3 原型实验室 · 第一次跨层（约 5 分钟，1.4 屏）
+### R3 Prototype lab · First switch (about 5 minutes, 1.4 screens)
 
-- **对应要求：** §19.7 第 2、3 项，发现原型机，揭示它没写进文档的功能，第一次完整身体切换，有效出口谜题。
-- **P1 详细设计**见"解谜设计"。
-- **演出：** 第一次切换时，接缝从 Elias 身上向外扫开（美术圣经 §2.4）。废墟变回完好的实验室：钢蓝色均匀光、青色只出现在能操作的设备上。研究员按固定循环工作，看不见 Elias。音乐编曲同时切换，但不从头开始（§14）。
-- **之后：** 两层之间可以自由切换，冷却 1 秒。
+- **Requirement:** §19.7 items 2 and 3, discover prototype, reveal undocumented function, first full-body switch, valid-exit puzzle.
+- For **P1 details** see "Puzzle design".
+- **Sequence:** On the first switch a seam sweeps outward from Elias (art bible §2.4). Ruins become an intact lab with even steel-blue light and cyan only on operable equipment. Researchers work in fixed loops, unaware of Elias. The music changes arrangement without restarting (§14).
+- **Afterward:** Switch freely between layers with a 1-second cooldown.
 
-### R4 坍塌转运区 · 断层（约 6 分钟，2.4 屏）
+### R4 Collapsed transfer · Fracture (about 6 minutes, 2.4 screens)
 
-- **对应要求：** §19.7 第 3 项，保留动量的移动。
-- **P2 详细设计**见"解谜设计"。
-- **结尾演出与出口：** 现实层的转运平台踩上后约 2 秒整段塌落，玩家及时切到记忆层的完整地板。塌陷会落下平台贴图、扬尘并留下坑内残骸；现实层东端埋堵通顶，需在记忆层越过埋堵，再在末端记忆闸门前切回现实层离开。重生复原平台并隐藏残骸。减少动态效果时不震镜头，塌陷声音尚未实现。
+- **Requirement:** §19.7 item 3, movement with preserved momentum.
+- For **P2 details** see "Puzzle design".
+- **Final sequence and exit:** About 2 seconds after stepping onto the Present transfer platform, the whole section collapses. Switch in time to reach the intact Memory floor. The platform art falls, kicking up dust and leaving debris in the pit. Rubble at the east end of Present reaches the ceiling. Cross in Memory and return before the last Memory gate to leave. Respawning restores the platform and hides debris. Reduced motion disables camera shake. Collapse audio is still unimplemented.
 
-### R5 员工区 · 交接班（约 6 分钟，2 屏）
+### R5 Staff area · Shift handover (about 6 minutes, 2 screens)
 
-- **对应要求：** §19.7 第 4 项，观察记忆行为模型。
-- **P3 详细设计**见"解谜设计"。
-- **奖励：** 维修通道通电。灯沿着走廊依次亮起，这一幕同时就是 C2 的开场。
+- **Requirement:** §19.7 item 4, observe a Memory behavior model.
+- For **P3 details** see "Puzzle design".
+- **Reward:** The service passage receives power. Lights come on down the corridor in sequence, opening C2.
 
-### R6 维修通道 · 亮灯 / 盾墙（约 7 分钟，2.4 屏）
+### R6 Service passage · Lights / shield wall (about 7 minutes, 2.4 screens)
 
-- **对应要求：** §19.7 第 5 项（一场固定数值的战斗，体现伤害跨层继承），以及 8 周计划里的"跨层敌人"。
-- **C2、C3 详细设计**见"战斗设计"。
-- **伤害跨层继承：** C3 里玩家一定会切层。在血量 HUD 上看得出来，切过去伤势还在。
+- **Requirement:** §19.7 item 5 (a fixed-stat fight showing persistent damage across layers) and "cross-layer enemy" from the eight-week plan.
+- For **C2 and C3 details** see "Combat design".
+- **Damage persists across layers:** The player will switch during C3. The health HUD shows the injury remains after switching.
 
-### R7 液压区 · 压力桥（约 6 分钟，2.4 屏，向上三层）
+### R7 Hydraulics · Pressure bridge (about 6 minutes, 2.4 screens, three levels up)
 
-- **阶段 3 布局（2026-11-04，2026-11-15 西段调整）：** F1 电源 `x=15780`、演示终端 `x=15600`；西楼梯 `x=15900..16335`；F2 西分流开关 `x=16410`、桥头锁销 `x=16525`，两者交互半径 60；F2 东 Arc 仍在 `F2_EAST.x + 220`；F3 只有出口闸门，不再放销钉。
-- **单向路线：** F1 开电源 → 记忆层西楼梯 → F2 西升桥、插销、分流到门 → 过桥 → Arc → 记忆层东楼梯 → F3 现实层过门。两段楼梯仍只在记忆层可走。
-- **桥槽：** F2 西端 `x=16560` 到东端 `x=17130`，净宽 570 px（2026-11-15 从 510 px 加宽，近端及西楼梯、F2 西平台和配套点位西移 60 px；东端、电源、终端、入口及房间范围 `x=15104..18176` 不变）；桥升到 F2 后连接两侧，现实层的断板与断梁只作不可行走的废墟表现。
-- **重试：** F2 西首次到达设置检查点；死亡保留三项机关状态，未清除的 Arc 回到休眠，供门且到达 F2 东才唤醒并进入 C4。
-- **P4 详细设计**见"解谜设计"。
+- **Phase 3 layout (2026-11-04, west section revised 2026-11-15):** F1 power `x=15780`, demo terminal `x=15600`, west stairs `x=15900..16335`, F2 west diverter `x=16410`, bridgehead pin `x=16525` (both interaction radii 60). F2 east Arc remains at `F2_EAST.x + 220`. F3 holds only the exit gate, with no pin.
+- **One-way route:** F1 power on → Memory west stairs → F2 west raise bridge, pin it, divert to gate → cross bridge → Arc → Memory east stairs → pass F3 gate in Present. Both staircases are walkable only in Memory.
+- **Bridge trench:** F2 west edge `x=16560` to east edge `x=17130`, clear width 570 px (widened from 510 px on 2026-11-15 by moving the near edge, west stairs, F2 west platform and associated positions 60 px west. East edge, power, terminal, entry and room bounds `x=15104..18176` stayed fixed). Raised to F2, the bridge connects both banks. Broken slabs and beams in Present are unwalkable ruins.
+- **Retry:** First arrival at F2 west sets a checkpoint. Death preserves all three machine states. An uncleared Arc goes dormant and wakes into C4 only when the gate is powered and Elias reaches F2 east.
+- For **P4 details** see "Puzzle design".
 
-### R8 外层观景台 · 无人的废城（约 3 分钟，1 屏）
+### R8 Outer overlook · Empty ruined city (about 3 minutes, 1 screen)
 
-- **对应要求：** §19.7 第 6、7 项，看见更大的废城和聚集地的迹象，核心外层的废墟无人进入过，清楚地离开。
-- **画面：**
-  - **观景开口：** 两层共用一条 960 px 框架跨度、两柱之间净宽 900 px 的连续开口，没有中间窗梃；地面连续，外侧仍有封闭碰撞；
-  - **废城：** 一层层雾里的废城，天色苍白阴冷，没有太阳（美术圣经 §2.2）；
-  - **聚集地：** 使用现有城市塔与聚集地素材，远处有几点暖色的灯；暖灯在全景中仍偏弱，后续美术补件待主程；
-  - **脚印：** 前景灰尘上只有 Elias 走过的一行脚印。
-- **结尾：** 墙上的 ARGUS 摄像头慢慢转向 Elias。镜头是暗的，没有洋红，因为这时 ARGUS 只是在看，不是敌意。Elias 沿观景台走到右侧 `x=19330` 的结束触发区后停止移动，约 0.5 秒淡出完成才显示 Demo 结束画面和可操作按钮。`Replay`（重玩）默认聚焦，可用上下键、回车或鼠标选择重玩／退出；重玩重新载入切片，退出关闭游戏。
+- **Requirement:** §19.7 items 6 and 7, see the larger ruined city and signs of a settlement, establish that nobody entered the outer-core ruins, then clearly leave.
+- **Visuals:**
+  - **Opening:** Both layers share a continuous 960 px frame with 900 px clear between columns, without central mullions. Floor is continuous and collision still closes off the exterior.
+  - **Ruined city:** Layers of city ruins in fog under a pale, cold, sunless sky (art bible §2.2).
+  - **Settlement:** Use existing city tower and settlement assets. A few warm lights glow in the distance. They are still faint in the panorama. Further art awaits the lead.
+  - **Footprints:** Foreground dust shows only the single trail left by Elias.
+- **Ending:** A wall-mounted ARGUS camera slowly turns toward Elias. Its lens is dark, without magenta, since ARGUS is observing without hostility. At the right-side end trigger `x=19330`, Elias stops. Only after a roughly 0.5-second fade does the demo end screen show actionable buttons. `Replay` has default focus. Choose Replay/Quit with up/down, Enter or mouse. Replay reloads the slice and Quit closes the game.
 
-## 战斗设计
+## Combat design
 
-敌人数值和时长全部用已锁定的值，见 `assets/characters/enemies/hound/godot/manifest.json`：
+Use locked stats and timings from `assets/characters/enemies/hound/godot/manifest.json`:
 
-- 蓄力预警 28 tick；
-- 飞扑从离地到落地都有判定，扑中会把人扑倒，按 K 甩开；
-- 落空后有 52 tick 弱点窗口；连击放慢后延长窗口，保证前两击命中时窗口打开、巡犬不进入 hurt 且不被击退；第三击在窗口外以 2 点伤害击杀。炮犬装填窗口同理；
-- 死亡时过载 3 秒，然后爆炸。
+- Windup tell lasts 28 ticks.
+- Pounce is active from takeoff through landing. A hit pins Elias, K throws the dog off.
+- Whiff opens a 52-tick weakness window, extended with the slower combo to let the first two hits land without hurt or knockback. The third hit kills outside the window for 2 damage. Gun hound reload follows the same rule.
+- Death starts a 3-second overload, then an explosion.
 
-**同屏规则：** 每次只能有一只狗在蓄力或飞扑，其他狗绕圈、低吼、等着。这样多只狗也读得清，也符合"没有领犬员就没有配合"的设定。
+**Onscreen rule:** Only one dog may wind up or pounce at a time. Others circle, growl and wait. This keeps groups readable and supports the premise "without a handler there is no coordination".
 
-| ID | 位置 | 敌人 | 难度 | 场地 |
+| ID | Location | Enemy | Difficulty | Arena |
 |---|---|---|---|---|
-| C1 | R2 中段 | 1 只巡犬 | 2/10 | 平地，左右各 4 EH 的空间；头顶有通风口；没有掉落风险 |
-| C2 | R6 前半 | 2 只巡犬 | 4/10 | 走廊 2 屏长；中间有一滩冒电的积水；一端是高 1 EH 的平台 |
-| C3 | R6 后半 | 1 只重装犬 | 4/10 | 通道一端是检修盖板 H-01，墙上有拉闸；记忆层同一段通道是完好的 |
+| C1 | Mid-R2 | 1 patrol hound | 2/10 | Flat ground, 4 EH of room on either side, overhead vent, no fall risk |
+| C2 | First half of R6 | 2 patrol hounds | 4/10 | Two-screen corridor, electrified puddle in middle, 1 EH high platform at one end |
+| C3 | Second half of R6 | 1 bulwark | 4/10 | H-01 service hatch at one end and wall lever. Corresponding Memory passage is intact |
 
-### C1 · 通风口伏击
+### C1 · Vent ambush
 
-1. Elias 走到长廊中段。头顶通风口格栅掉下来，带着火花，巡犬落地。镜头轻微震动，这时 Elias 还不能动。
-2. 巡犬照常蓄力：面罩和电池亮起，第 18 tick 闪一下。第一次蓄力时屏幕上给一个很短的按键提示，显示闪避键；第二次起就不再提示。
-3. 飞扑落空后，侧腹的电池露出来，就是弱点窗口。第一次在窗口里打中时，有 0.25 秒的慢镜头和停顿，告诉玩家"就是这里"。
-4. 如果被扑倒，提示按 K 甩开，这条规则和巡犬一致。
-5. 巡犬被打倒后过载自爆。第一次会提示"离远一点"，靠近会受伤。
+1. Elias reaches the middle of the corridor. The vent grate falls from overhead with sparks and a patrol hound lands. Camera shakes lightly. Elias cannot move yet.
+2. Normal hound windup: faceplate and battery light up, flashing at tick 18. On the first windup, briefly show the dodge key. No prompt from the second windup onward.
+3. A missed pounce exposes the flank battery: the weakness window. The first successful hit in it produces 0.25 seconds of slow motion and a pause signaling "right here".
+4. If pinned, prompt K to escape, following the patrol hound rule.
+5. A defeated hound overloads and explodes. On the first one prompt "keep your distance". Staying close causes damage.
 
-### C2 · 亮灯
+### C2 · Lights on
 
-1. P3 完成后通电。走廊里的灯从近到远依次亮起，每盏间隔 0.3 秒。
-2. 亮到一半时，两只巡犬的面罩一盏接一盏亮起，然后起身。
-3. 按同屏规则，两只狗轮流出手。
-4. **环境用法：** 把巡犬推进那滩冒电的积水，它会触电，硬直 1.5 秒，并且把弱点露出来。这是给推击的奖励。Elias 自己站进积水也会被电到，但伤害低。
-5. 后面一只狗在平台上的时候，会从平台跳下来扑，从高处扑下来同样有完整的预警。
+1. Completing P3 supplies power. Corridor lights turn on from near to far, 0.3 seconds apart.
+2. Halfway through the lighting sequence, the faceplates of two patrol hounds light up one after another and they rise.
+3. Under the onscreen rule, the dogs take turns attacking.
+4. **Environmental use:** Shoving a hound into the electrified puddle shocks it, staggering it for 1.5 seconds and exposing its weakness. This rewards shoving. Elias is also shocked if he stands in the puddle, for low damage.
+5. When the rear dog is on the platform it pounces down from it, with a full tell even from elevation.
 
-### C3 · 盾墙
+### C3 · Shield wall
 
-重装犬只存在于现实层。**从正面打它完全无效**，近战、推击、脉冲都一样，推击也推不动它。它只能从背后打屁股上的散热箱。它的攻击是带击退的盾撞，转身很慢。
+The bulwark exists only in Present. **All frontal attacks are ineffective**: melee, shove and pulse fail and shove cannot displace it. Only the rear cooling box takes damage. It attacks with a knockback shield bash and turns slowly.
 
-1. C2 结束后，通道尽头传来很重的脚步声，重装犬出现，把通道整个挡住。
-2. **解法 A，切层绕后：**
-   1. 切到记忆层，同一段通道是完好的，没有它；
-   2. 走过它所在的位置；
-   3. 在它背后的有效坐标切回现实层；
-   4. 趁它慢慢转身，攻击散热箱。
+1. After C2 heavy footsteps sound at the end of the passage and the bulwark appears, blocking it completely.
+2. **Solution A: switch layers to flank.**
+   1. Switch to Memory, where the same passage is intact and the bulwark absent.
+   2. Walk past its position.
+   3. Switch back to Present at valid coordinates behind it.
+   4. Attack the cooling box as it slowly turns.
 
-   打满固定次数后，它过载爆炸。具体次数写在敌人 GDD 里。
-3. **解法 B，关卡陷阱：** 引它走上检修盖板 H-01，拉墙上的闸，盖板打开，它掉进下层管道，然后过载爆炸，火光从地洞里冒上来。
-4. **提示：**
-   - 记忆层那一段通道墙上有一块原本的标牌"检修盖板 · 承重 400 kg"，这是人写的文字，美术圣经允许；
-   - 第一次正面打它被弹开时，散热箱会闪一下，提示弱点在后面。
-5. **失败：** 只回到 C3 开头，C2 的进度保留。
+   After a fixed number of hits it overloads and explodes. The enemy GDD specifies the count.
+3. **Solution B: level trap.** Lure it onto service cover H-01 and pull the wall lever. The cover opens and it falls into the lower pipework, overloads and explodes. Flames rise from the opening.
+4. **Clues:**
+   - A human-written sign on the Memory passage wall reads "Maintenance hatch · 400 kg load capacity", allowed by the art bible.
+   - On the first deflected frontal hit, the cooler flashes to hint at a rear weakness.
+5. **Failure:** Return only to the start of C3, retaining C2 progress.
 
-### 战斗手感（引擎线负责）
+### Combat feel (engine team)
 
-- **命中：** 白热闪光加停顿，普通攻击停 3–4 帧，第三击和弱点命中停更长一点。
-- **反馈：** 镜头轻微震动；机器被打出琥珀色火花和金属碎片。
-- **死亡：** 过载闪烁一次比一次快，爆炸时镜头震动，再加一波短暂的光。
-- **不用的东西：** 红色伤害数字，也不做血条膨胀（美术圣经 §4 规定不用红色）。
+- **Impact:** White-hot flash and pause. Normal attacks stop for 3–4 frames, longer on third hits and weak hits.
+- **Feedback:** Light camera shake, amber sparks and metal fragments from the machine.
+- **Death:** Accelerating overload flashes, camera shake on explosion and a short wave of light.
+- **Exclude:** Red damage numbers and inflated health bars (art bible §4 rules out red).
 
-## 解谜设计
+## Puzzle design
 
-每种新玩法都按同一个顺序教：**安全介绍 → 正常应用 → 压力下应用**（设计书 §10）。
+Teach each mechanic in the same order: **safe introduction → normal application → application under pressure** (design §10).
 
-| ID | 位置 | 类型 | 要做什么 | 提示 |
+| ID | Location | Type | Task | Cue |
 |---|---|---|---|---|
-| P1 | R3 | 第一次跨层 + 有效出口 | 绕过坍塌的出口 | 记忆层完好的门洞、拒绝退出时的琥珀虚线轮廓 |
-| P2 | R4 | 空间对照 + 动量 | 用两层的地面组合出一条路 | 两层共用的地标柱子、半空切换 |
-| P3 | R5 | 流程观察 | 按记忆层职员的顺序给现实层接电 | 职员的动作、面板上人写的编号 |
-| P4 | R7 | 流程观察 + 三层机关 | 电源 → 升桥 → 固定桥 → 分流到门 | 工程师动作、线路亮点、分流标牌和桥头销杆 |
+| P1 | R3 | First switch + valid exit | Bypass collapsed exit | Intact Memory doorway, dashed amber outline on refused exit |
+| P2 | R4 | Spatial comparison + momentum | Combine floors in both layers to build a route | Shared landmark columns, midair switch |
+| P3 | R5 | Procedure observation | Power Present in the order demonstrated by Memory staff | Staff actions and handwritten numbers on panel |
+| P4 | R7 | Procedure observation + three-level machinery | Power → raise bridge → secure bridge → divert to gate | Engineer actions, moving circuit lights, diverter signs and bridgehead pin |
 
-### P1 · 第一次跨层
+### P1 · First switch
 
-1. **安全介绍：** 实验室另一头的出口被坍塌的天花板堵死。工作台上的 Echo Anchor 发着微弱的青光，这是它可以操作的信号。拿起来时出提示，第一次切换由玩家自己按键。
-2. **切过去之后：** 记忆层里同一个门洞是完好的，走过去。
-3. **拒绝退出：** 门后的走廊在现实层里塞满了坍塌板。玩家站在板子的位置想切回去，会被拒绝：出现琥珀虚线轮廓和两声闷响，不扣血，也不移动位置。再往前走两步，到空着的地方就能切回去。
-4. **完成：** 回到现实层，出现在坍塌另一侧。
+1. **Safe introduction:** A collapsed ceiling fully blocks the far lab exit. The Echo Anchor on the bench glows faint cyan to signal interaction. Show a hint on pickup. The player presses the first switch manually.
+2. **After switching:** The same doorway is intact in Memory. Walk through.
+3. **Refused exit:** Fallen slabs fill the Present corridor beyond the door. Trying to return while standing inside their footprint is refused. Show a dashed amber outline and two muted thuds without damage or displacement. A few more steps reach a clear return point.
+4. **Completion:** Return to Present beyond the collapse.
 
-### P2 · 断层
+### P2 · Fracture
 
-1. **安全介绍：** 现实层地板断开一道 1.2 EH 宽的缝，下面是浅坑，掉下去只回到这一段开头。记忆层这里的地板是完整的，切过去就能直接走过去。
-2. **正常应用：** 一道 4.75 EH（570 px，`x=7400..7970`）宽的断层，比包含 coyote 的助跑二段跳还远。2026-11-15 从 510 px 加宽，断层远端至末端闸门（`FAR_GATE_X=9360`）东移 60 px；近端与以西、房间范围 `x=6400..9472` 不动。记忆层这里有一道关着的安保闸，这是被动边界，不追人；断层对岸到闸门保留约 190 px 的切回窗口。路线是：在现实层起跳 → 到半空切到记忆层，动量保留，落在记忆层的地板上 → 在闸前切回现实层，落到断层对面的台子上。
-3. **压力应用：** 进入现实层转运平台后开始 2 秒预警，随后整段塌掉；切到记忆层的同高完整平台接住，再越过现实层东侧埋堵（`x=8960–9040`），于记忆层末端闸门（`x=9360`）前切回现实层。平台前的记忆层入口闸门要求先从现实层进入，不能全程留在记忆层绕过。失足重生复原塌陷和预警。
-4. **可读性：** 每个关键位置在两层都有同一根结构柱当地标（美术圣经 §3.3）。切换冷却显示在 HUD 上。
+1. **Safe introduction:** A 1.2 EH gap in the Present floor opens over a shallow pit. Falling resets only this segment. Memory has intact floor for a direct crossing.
+2. **Normal application:** A 4.75 EH (570 px, `x=7400..7970`) gap exceeds even a running double jump with coyote time. Widened from 510 px on 2026-11-15, moving the far edge through the final gate (`FAR_GATE_X=9360`) 60 px east. Near edge, points west and room bounds `x=6400..9472` stay fixed. Memory has a closed security gate here, a passive boundary without pursuit. About 190 px beyond the far bank remains for switching back before the gate. Jump in Present → switch midair to Memory with momentum intact and land on its floor → return before the gate to reach the opposite Present platform.
+3. **Under pressure:** Entry onto the Present transfer platform starts a 2-second warning, then it fully collapses. Switch to the intact Memory platform at the same height, cross the east Present obstruction (`x=8960–9040`), then switch back before the final Memory gate (`x=9360`). A Memory gate before the platform requires entering from Present, preventing a Memory-only bypass. Respawning after a fall restores the collapse and warning.
+4. **Readability:** Each key position has the same structural column as a landmark in both worlds (art bible §3.3). HUD shows switch cooldown.
 
-### P3 · 交接班
+### P3 · Shift handover
 
-1. **记忆层：** 三个职员（行为模型）按 20 秒一轮循环做交接班：刷卡 → 断路器 A → 断路器 C → 拉杆。他们看不见 Elias，也不会被打断。
-2. **现实层：** 同一块配电面板坏了一半，断路器上手写的编号还看得清，这是人写的标签。照着看到的顺序接电，用的是 v0.28 现有的本地电路玩法。
-3. **顺序错了：** 冒火花，面板重置，不扣血。
-4. **可以来回看：** 玩家随时可以切回记忆层再看一遍，冷却 1 秒。
-5. **不靠颜色：** 每个断路器有自己的形状记号，加上职员手的位置。
+1. **Memory:** Three staff behavior models repeat a 20-second handover: swipe card → breaker A → breaker C → lever. They do not see Elias and cannot be interrupted.
+2. **Present:** The same power panel is half broken, but handwritten breaker numbers remain legible as human labels. Apply power in the observed sequence using v0.28's local-circuit mechanic.
+3. **Wrong order:** Sparks and panel reset without damage.
+4. **Watch again:** Switch to Memory whenever needed, with 1-second cooldown.
+5. **Color-independent:** Each breaker has a distinct shape mark, reinforced by the worker's hand position.
 
-### P4 · 压力桥
+### P4 · Pressure bridge
 
-1. **三项状态：** 电源、分流方向（桥／门）、不可拔出的锁销；取消阀门 A/B。分流初始朝门，未插销时门线路联锁。
-2. **顺序与保护：** 电源打开后，在 F2 西拨向桥；桥到上止点才能插销。未插销就拨回门会被拒绝，状态及桥位置不变。插销后拨向门，桥保持、闸门打开。
-3. **断电与重生：** 未锁的桥断电回落，现实层 Elias 在下一步桥面范围内时暂停下降，离开后继续。已锁的桥断电保持；门失去供电时关闭并保留防夹，恢复供电后重开。死亡不清空任何机关步骤。
-4. **可见反馈：** 电源拉杆与常亮灯、沿墙面布置的青色线路和亮点；分流拉杆上为桥、下为门，只有有效供电支线亮。销杆用 0.2 秒滑入，桥贴图轻沉后回弹，不改变碰撞。首次开门给 1.4 秒镜头提示，减少动态效果或测试模式跳过。
-5. **记忆演示：** 工程师约 20 秒循环：F1 开电源 → 西楼梯 → F2 西升桥 → 插销 → 分流到门 → 返回 F1 复原。无碰撞演示桥、线路、销杆同步。进入房间和房内首次切记忆层从头开始，F1 终端可随时重播；演示不改变现实状态及记忆闸门碰撞。
-6. **战斗与验收：** Arc 在机关完成前休眠，供门且 Elias 到达 F2 东才进入 C4；重生后未清除则重新休眠。声音本阶段不新增，以线路、火花、轻微震屏反馈；首次玩家可读性和手感留给主程试玩确认。
+1. **Three states:** Power, routing (bridge/gate), non-removable locking pin. Remove valves A/B. Diverter initially points to the gate, whose circuit is interlocked until pinning.
+2. **Sequence and protection:** With power on, route to bridge at F2 west. Insert pin only at upper stop. Attempting gate routing before pinning is refused with bridge position and state preserved. Divert to gate after pinning: bridge holds, gate opens.
+3. **Power loss and respawn:** An unlocked bridge descends without power. Pause descent if Present Elias occupies the bridge's next-step area and resume once clear. A locked bridge holds without power. An unpowered gate closes with anti-crush protection and reopens when power returns. Death preserves all machine progress.
+4. **Visible feedback:** Power lever with steady light, cyan wall circuits with traveling lights. Diverter up for bridge, down for gate. Light only the effectively powered branch. Pin slides in over 0.2 seconds. Bridge art settles then rebounds without collision changes. First gate opening cues camera for 1.4 seconds, skipped in reduced motion or testing mode.
+5. **Memory demonstration:** Engineer loops in about 20 seconds: power on at F1 → west stairs → raise bridge at F2 west → insert pin → divert to gate → return to F1 and reset. A non-colliding demonstration bridge, circuit and pin move together. Restart on room entry and first switch to Memory in the room. Replay anytime from the F1 terminal. Demo does not change Present state or Memory gate collision.
+6. **Combat and acceptance:** Arc remains dormant until machinery completion. Enter C4 only with gate power and Elias at F2 east. An uncleared hound returns to dormancy after respawn. This phase adds no sound. Use circuit lights, sparks and small screen shake. The lead's playtest will judge first-time readability and feel.
 
-## 节奏图
+## Pacing chart
 
 ```
-强度
+Intensity
 10 |                                          ●C3
- 8 |                     ●塌陷          ●C2    ●     ●P4
- 6 |         ●C1   ●P1首切                                ●
+ 8 |                     ●Collapse      ●C2    ●     ●P4
+ 6 |         ●C1   ●P1 first switch                       ●
  4 |     ●         ●       ●P2        ●P3
- 2 | ●舱              ●            ●                           ●R8
+ 2 | ●Pod             ●            ●                           ●R8
  0 |S----R1----R2----R3----R4-----R5------R6-------R7--------R8-E
 ```
 
-几个高点之间都有安静段：R3 进入记忆层后、R5 看流程的时候、R8 最后。这样高点更突出，也给玩家时间理解两层世界。
+Quiet intervals separate the peaks: after entering Memory in R3, while watching the procedure in R5 and at the end in R8. This emphasizes the peaks and gives players time to understand both worlds.
 
-## 时长预算
+## Time budget
 
-| 房间 | 预算 | 内容 |
+| Room | Budget | Content |
 |---|---|---|
-| R1 | 4 分钟 | 苏醒、教学 |
-| R2 | 5 分钟 | C1 |
-| R3 | 5 分钟 | P1 |
-| R4 | 6 分钟 | P2 + 塌陷 |
-| R5 | 6 分钟 | P3 |
-| R6 | 7 分钟 | C2 + C3 |
-| R7 | 6 分钟 | P4 |
-| R8 | 3 分钟 | 观景台、结尾 |
-| **合计** | **约 42 分钟** | 盲测后再修 |
+| R1 | 4 minutes | Awakening, tutorial |
+| R2 | 5 minutes | C1 |
+| R3 | 5 minutes | P1 |
+| R4 | 6 minutes | P2 + collapse |
+| R5 | 6 minutes | P3 |
+| R6 | 7 minutes | C2 + C3 |
+| R7 | 6 minutes | P4 |
+| R8 | 3 minutes | Overlook, ending |
+| **Total** | **About 42 minutes** | Revise after blind playtests |
 
-## 音频方向（简要；声音设计以后单独做）
+## Audio direction (brief, detailed sound design to follow)
 
-| 段落 | 音乐 | 环境音 | 关键音效 |
+| Section | Music | Ambience | Key effects |
 |---|---|---|---|
-| R1 苏醒 | 无，只有低频嗡声 | 滴水声、坏灯的电流声 | 治疗舱泄压声 |
-| 第一次跨层 | 同一个主题，换成记忆层的编曲 | 记忆层：均匀的空调声和人声底噪 | 接缝扫开时短促、有方位感的声音 |
-| 战斗 | 在探索音乐上叠一层打击乐 | 环境音压低 | 伺服电机的嗡鸣，就是蓄力预警；液压咬合声；金属"铛"声 |
-| R8 | 安静、开阔 | 风声、远处的城市 | 摄像头转动的机械声 |
+| R1 awakening | None, only low-frequency hum | Drips and electrical noise from failed lights | Pod depressurization |
+| First switch | Same theme, Memory arrangement | Memory: steady air conditioning and low human chatter | Short directional sound as seam sweeps outward |
+| Combat | Percussion layer over exploration music | Lower ambience | Servo whine as windup tell, hydraulic bite, metallic clang |
+| R8 | Quiet, expansive | Wind and distant city | Camera motor turning |
 
-## 视觉方向
+## Visual direction
 
-- **现实层：** 按目标画面 a 做：
-  - **光源：** 失效的琥珀应急灯，加上从裂口漏进来的冷灰天光；
-  - **陈设：** 植物侵占、积水、锈迹、下垂的结构；
-  - **前景：** 有虚化的黑色剪影，用来拉出景深。
-- **记忆层：** 同一个地标，完好、干净：
-  - **光色：** 钢蓝色均匀光；
-  - **青色：** 只在能操作的设备上；
-  - **品牌：** 低饱和兰紫色的 Continuance 标识；
-  - **光线：** 没有琥珀色，也不闪烁。
-  - 记忆层的目标画面由美术线先出，等主程确认。
-- **地标：** 每个房间一个，两层都在：
-  - **R1：** 治疗舱；
-  - **R3：** 原型工作台；
-  - **R4：** 转运吊架；
-  - **R5：** 配电面板；
-  - **R6：** 检修盖板；
-  - **R7：** 压力桥塔；
-  - **R8：** 观景窗。
-- **视线：**
-  - **R3：** 从门口一进去就能看到工作台上的青光；
-  - **R8：** 一进来，废城就占满半个屏幕。
+- **Present:** Follow target frame a:
+  - **Lighting:** Failing amber emergency lights plus cold gray daylight from breaches.
+  - **Set dressing:** Encroaching vegetation, standing water, rust and sagging structures.
+  - **Foreground:** Softly blurred black silhouettes give depth.
+- **Memory:** Same landmarks, intact and clean:
+  - **Light color:** Even steel-blue light.
+  - **Cyan:** Only on operable equipment.
+  - **Branding:** Muted orchid-purple Continuance marks.
+  - **Lighting:** No amber and no flicker.
+  - Art team produces the Memory target frame first for lead confirmation.
+- **Landmarks:** One per room, present in both layers:
+  - **R1:** Treatment pod.
+  - **R3:** Prototype bench.
+  - **R4:** Transfer hoist.
+  - **R5:** Power panel.
+  - **R6:** Service hatch.
+  - **R7:** Pressure bridge tower.
+  - **R8:** Observation window.
+- **Sight lines:**
+  - **R3:** The bench's cyan light is visible from the doorway.
+  - **R8:** The ruined city fills half the screen on entry.
 
-## 各条线要准备的东西
+## Deliverables by team
 
-| 线 | 内容 |
+| Team | Content |
 |---|---|
-| 美术线（素材套件） | 两层的墙段、地面和台面、天花板、楼梯；道具：治疗舱、Echo Anchor、配电面板、检修盖板、拉闸、电缆束、积水、坏灯、柜子、推车、植物；远景和中景；R7 压力桥塔的新美术；R8 观景窗和 ARGUS 摄像头。每一件都要有记忆层的版本 |
-| 角色线（120 px） | Elias 全部动作；巡犬全部片段 |
-| **还没有人负责** | 重装犬动画：走、慢转身、盾撞、正面弹开、背面受击、死亡，目前只有待机帧。记忆层的职员和工程师（行为模型）：3–4 种身体模板，每种需要固定循环的动作 |
-| 引擎线 | 灰盒按"尺度约定"重新摆房间；切换系统；同屏只有一只狗出手的规则；积水触电；检修盖板陷阱；演出（灯依次熄灭和亮起、塌陷、接缝）；镜头；命中停顿；光影和粒子；检查点 |
+| Art (asset kit) | Wall sections, floors, platforms, ceilings and stairs in both layers. Props: treatment pod, Echo Anchor, power panel, service cover, wall lever, cable bundle, puddle, broken lamps, cabinet, cart, plants. Far and middle scenery, new R7 pressure bridge tower art, R8 observation window and ARGUS camera. Every asset needs a Memory version |
+| Character (120 px) | All Elias actions and all patrol hound clips |
+| **Unassigned** | Bulwark animations for walk, slow turn, shield bash, frontal deflection, rear hurt and death. Currently only idle frames exist. Memory staff and engineer behavior models: 3–4 body templates with fixed animation loops for each |
+| Engine | Rescale graybox room layouts per "Scale conventions". Switching, one dog attacking at a time, puddle shock, service hatch trap, sequences (lights fading/coming on in order, collapse, seam), camera, hitstop, lighting, particles and checkpoints |
 
-## 验收标准
+## Acceptance criteria
 
-- 从头到尾连续可玩，Windows 包解压即玩，没有阻断、卡死或存档坏掉。
-- 至少 5 名没参与开发的人盲玩，中位时长在 30–45 分钟。
-- 至少 4 人不用口头提示，就能说清两层世界的关系：同一个地方，两种状态，不是回到过去。
-- 至少 4 人自己读懂了巡犬的蓄力预警，并在落空窗口里打中过一次。
-- 至少 4 人自己找到了重装犬的一种解法。
-- 去掉颜色（灰度截图）后，P1–P4 每个关键提示仍然看得出来。
-- 每个房间都有截图留在 `production/qa/evidence/`，说明 `.claude/docs/run-and-observe.md`。
+- Play continuously from start to finish. Extract-and-play Windows package without blockers, hangs or corrupt saves.
+- At least 5 people outside development play blind. Median duration 30–45 minutes.
+- At least 4 explain the two worlds without oral hints: one place, two states, without travel into the past.
+- At least 4 independently read the patrol hound windup and score at least one hit in the whiff window.
+- At least 4 independently find one bulwark solution.
+- Every key P1–P4 clue remains legible with colors removed (grayscale capture).
+- Save a screenshot of each room under `production/qa/evidence/`. Instructions in `.claude/docs/run-and-observe.md`.
 
-## 技术备注
+## Technical notes
 
-- **关卡分段：**
-  - 每个房间一个场景或一段区域，进出房间时存检查点；
-  - 检查点按房间入口和解谜阶段划分，规则见设计书 §15。
-- **两层：** 用同一套坐标，可以在同一个场景里放两套图层，也可以放两个子场景，由引擎线定。
-- **性能注意：**
-  - R7 的三层机关加两层美术；
-  - R6 的灯光数量，2D 点光源不超过 12 个。
+- **Level segmentation:**
+  - Each room is a scene or region. Save a checkpoint on entering/leaving.
+  - Divide checkpoints by room entry and puzzle stage, per design §15.
+- **Layers:** Use one coordinate system. Engine team may place two sets of layers in one scene or use two child scenes.
+- **Performance considerations:**
+  - R7's three floors of mechanisms plus two layers of art.
+  - R6 lighting: no more than 12 2D point lights.
 
-## 还没定的
+## Open items
 
-1. 重装犬的动画和记忆层职员的美术，现在没有分给任何一条线。
-2. 打几下弱点死、积水触电的伤害这些数值，交给 `design/gdd/enemies.md`。
-3. 声音设计：没有开始，也没有分给任何一条线。
-4. 8 周计划里写的 "Mara 叫出 Elias 的名字"和 "Haven Junction"，和设计书矛盾，这份切片不做。8 周计划要不要改，由主程决定。
+1. Bulwark animation and Memory staff art have no assigned team.
+2. Values such as weak hits to kill and electrified puddle damage belong to `design/gdd/enemies.md`.
+3. Sound design has neither started nor been assigned.
+4. "Mara calls Elias by name" and "Haven Junction" in the eight-week plan conflict with the design and are omitted from this slice. The lead decides whether to revise that plan.

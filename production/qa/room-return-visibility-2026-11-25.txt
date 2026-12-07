@@ -1,64 +1,64 @@
-Demo 第一阶段：房间往返导致人物离开画面的修复
-日期：2026-11-25
+Demo stage one: fix for character leaving the screen on room return
+Date: 2026-11-25
 
-已确认的原因
-房间进入区域原先使用整个人物碰撞框与房间矩形相交来触发。
-人物碰撞框跨在相邻房间边界时，两间房的 inside 可以同时为 true。
-此时折返，原房间没有新的进入事件，current_room 和 camera.bounds
-会停留在另一间房。人物节点、贴图和坐标仍有效，但人物走出了镜头。
+Confirmed cause
+Room entry used to trigger when any part of the player collider intersected the room rectangle.
+While the collider straddled adjacent room bounds, both rooms could report inside=true.
+On reversing there was no new enter event for the original room, leaving current_room and camera.bounds
+in the other room. The player node, texture and coordinates remained valid but the player walked off camera.
 
-R5/R6 实际移动输入复现：角色中心从边界左侧接近，使碰撞框右缘
-探入 R6，随后向左返回 R5。旧代码将房间保留为 r6；角色的屏幕
-x 为 -815.77，镜头中心 x 为 12672。新代码保持 r5，角色回到视口
-内，镜头继续跟随。修复前后截图来自真实 Godot 窗口视口。
+Reproduction using actual R5/R6 movement input: approach from the left until the collider's right edge
+enters R6, then move left back into R5. Old code retained r6 with the player's screen
+x at -815.77 and camera center x at 12672. New code retains r5, keeps the player in view
+and continues following. Before/after screenshots came from an actual Godot window viewport.
 
-实现
+Implementation
 1. game/slice/props/slice_trigger.gd
-   新增默认关闭的 use_body_center；开启后使用人物碰撞框中心判断
-   是否进入区域。普通机关、危险区域、检查点等继续按原碰撞框重叠触发。
+   Added use_body_center, disabled by default. When enabled the center of the player collider determines
+   entry. Normal mechanisms, hazards, checkpoints and other triggers still use collider overlap.
 2. game/slice/rooms/slice_room.gd
-   仅为 enter_<room> 房间所属触发器开启 use_body_center。
+   Only enter_<room> room ownership triggers enable use_body_center.
 
-Rect2 的右端不包含在区域内，因此中心恰好位于共享边界时只属于右房间。
-没有修改玩家运动、动画、战斗、房间布局、碰撞形状或美术资源。
+Rect2 excludes its right endpoint, so a center exactly on the shared boundary belongs only to the right room.
+No player movement, animation, combat, layout, collision shape or art asset changes.
 
-新增回归
-- room_return_visibility_checks.gd：全部七处相邻房间边界，两种世界图层，
-  每处每层重复 20 次。覆盖只探入就折返、正常跨越、身体仍跨界时反向
-  跨越和中心恰在边界；另验证普通触发器保留重叠、图层及重新武装行为。
-- room_return_input_checks.gd：R5/R6 实际 Input 动作驱动的 20 次往返，
-  真实受伤后的移动、切层、空中切层、死亡和重生。该复现为可控条件：
-  打开 R5 服务门、停用敌人 AI 并在需要时给予无敌；不作为真人战斗验收。
+New regression checks
+- room_return_visibility_checks.gd: all seven adjacent room boundaries, both world layers,
+  20 repetitions per boundary per layer. Covers partial entry then reversal, normal crossing, reversal with the body
+  still straddling the boundary and center exactly at the boundary. Also checks ordinary triggers retain overlap, layer and rearming behavior.
+- room_return_input_checks.gd: 20 round trips driven by actual Input actions at R5/R6,
+  movement after actual damage, layer switching, airborne switching, death and respawn under controlled conditions:
+  the R5 service door is opened, enemy AI is disabled and invincibility granted when needed. This does not assess human combat.
 
-运行方式
-使用 Godot 4.7.2，以 game 为 --path：
+How to run
+Use Godot 4.7.2 with game as --path:
   --headless --fixed-fps 60 -s res://tests/room_return_visibility_checks.gd
   --headless --fixed-fps 60 -s res://tests/room_return_input_checks.gd
-窗口采集可使用后一脚本，并在 -- 之后传入 --capture=<绝对输出目录>。
-默认测试不写报告；可用 --report=<绝对文件路径> 保存输入观察结果。
+For window capture use the latter script and pass --capture=<absolute-output-directory> after --.
+By default the test writes no report. Use --report=<absolute-file-path> to save input observations.
 
-验证与证据
-最终测试汇总见同名 evidence 目录中的 final-results.json。
-修复前的边界回归出现 2544 项失败；修复后边界回归 10084 项通过。
-窗口采集修复前有 5 项失败，修复后 36 项通过。
-原有回归包括完整 R1→R8 路线、关卡机制、房间可读性、机关反馈、
-两层状态、动作手感数值和移动桥顿帧。
+Verification and evidence
+Final test summary: final-results.json in the evidence directory of the same name.
+The boundary regression had 2544 failures before the fix and 10084 passing checks after it.
+Window capture had 5 failures before the fix and 36 passing checks afterward.
+Existing regression coverage includes the full R1→R8 route, level mechanisms, room readability, mechanism feedback,
+both layers' states, movement feel measurements and moving-bridge hitstop.
 
-移动桥顿帧测试的运行注意
-该测试同时使用真实时间的顿帧截止时间与场景 delta 驱动的特效渐变。
-首次用 --fixed-fps 60 加速运行时，特效会在真实顿帧期限结束前完成并释放，
-导致“impact FX continue”断言失败。保持测试及运行时代码不变，改用
---headless --max-fps 60 后通过全部 20 次冲击检查；检查总数随实际采样
-时序变化。首次失败日志保留在独立测试副本中，没有修改断言。
+Moving-bridge hitstop test timing notes
+This test combines real-time hitstop deadlines with effect fades driven by scene delta.
+In the first accelerated --fixed-fps 60 run, effects finished and were freed before the real-time hitstop deadline,
+causing the "impact FX continue" assertion to fail. With unchanged test and runtime code, switching to
+--headless --max-fps 60 passed all 20 impacts. Total check count depends on actual sample
+timing. The first failure log remains in the separate test copy. No assertion changed.
 
-范围与限制
-此修复解决已复现的房间归属/镜头锁在邻房间的问题。不是对所有可能
-人物消失原因的保证；若后续出现不同复现步骤，需要单独定位。
-窗口渲染有已有的 user:// 着色器缓存写入警告，截图和断言均正常完成。
-未开始视觉改造阶段，未提交或推送 GitHub。
+Scope and limitations
+This fix addresses the reproduced room ownership/camera lock in the adjacent room. Other potential
+causes of disappearance with different reproduction steps require separate diagnosis.
+Actual window rendering retained existing user:// shader-cache write warnings. Captures and assertions completed normally.
+Visual redesign had not started. No commit or GitHub push.
 
-备份
-本轮原始两个运行时脚本及 1622 个游戏文件的修改前 SHA-256 清单，
-保存在 outputs/echoes-stage1-20261125/backup 与 original-baseline.json。
-所有测试在独立 game 副本中运行；仅将验收后的两个运行时脚本、
-两个新测试和 QA 证据写回桌面 Demo 工程。
+Backups
+The two original runtime scripts and the pre-change SHA-256 inventory of 1622 game files
+are saved in outputs/echoes-stage1-20261125/backup and original-baseline.json.
+All tests ran in an independent game copy. Only the two accepted runtime scripts,
+two new tests and QA evidence were copied back to the desktop demo project.

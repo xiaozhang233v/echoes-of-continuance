@@ -265,7 +265,7 @@ def main():
     check_pose_sheet(track, drawings)
     check_gifs(timing, drawings, airflow)
     assert (OUT / 'pose-sheet.png').is_file() and track['pose_sheet']['scale'] == 3
-    assert any('\u4e00' <= c <= '\u9fff' for c in (OUT / 'report.md').read_text(encoding='utf-8'))
+    assert any('a' <= c <= 'z' for c in (OUT / 'report.md').read_text(encoding='utf-8')), 'English report missing'
     print('Integrity/timing checks passed. Weapon design acceptance:', 'FAILED' if failures else 'PASS')
     for failure in failures:
         print(json.dumps(failure))

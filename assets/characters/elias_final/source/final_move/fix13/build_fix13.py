@@ -258,17 +258,17 @@ def arm_zoom(drawings, arms):
 
 def report(timing):
     integrity = timing['integrity']; arms = read(OUT / 'arm-audit.json')
-    lines = ['# 下落手臂定稿预览 — fix13', '',
-             '本轮只生成离线预览，未接入或运行游戏，未确认游戏手感。未联网、生成新原画、使用浏览器或 computer-use；未提交、推送或切换分支。', '',
-             '## 来源与范围', '',
-             '仅采用指定的 `v29g/raw/fall17_body_c2.png`：左姿势为 F1，右姿势为 F2。通过临时适配来源、原生坐标标注与状态读取，直接执行 `fix12.build_mids()`；未另写切分、缩放、采样、修色或武器合成管线。临时适配在 finally 中恢复。',
-             '保留 fix12 的完整 track、alignment、bm1 与其余 mids；54 张 frames/ 中只替换 F1/F2，另外 52 张 PNG 字节不变。VFX 直接复制并按字节检查。时序、物理高度/速度、前冲、云团、事件和所有 clip 参数完全沿用 fix12。',
-             'jump_fall 仍为 F1×6 后 F2 保持，jump_fall_long 为 F2；二段跳沿用原跑跳、R1–R8 翻滚及 D5，再接 F1/F2。NOW 从本轮开始时的当前 game/ sprites 读取。', '',
-             '## 头部、武器与上移量', '',
-             '使用原 120 px 密度、area_sharp 采样和完整 tone_correct。头部对齐 L3；画布 200×175，pivot (100,158)，脚底像素 y=157。检查采样前的高分辨率画布及采样后画布均未裁掉身体像素。',
-             '武器以修色后头发质心 +(-21,-8) 四舍五入定位，保留原连接、遮挡、切口及身体像素不变断言；仅断言失败时按原顺序搜索每轴 ±3 px。',
-             'raw_lift=(局部胯点×校准缩放+放置偏移).y/DENSITY−90.40323237942081。F1 使用 raw_lift；F2 使用 min(raw_lift,12)，并在 pose-origin.json 记录 landing_cap_applied。', '',
-             '| 帧 | 头部比例误差 | 头发质心 | 武器左上角 | 武器微调 | raw lift / px | 最终 lift / px | 应用上限 |',
+    lines = ['# Final falling arm pose preview — fix13', '',
+             'Offline previews only. No game integration, execution or confirmation of feel. No network, new original art, browser, computer-use, commits, pushes or branch switches.', '',
+             '## Sources and scope', '',
+             'Use only the specified `v29g/raw/fall17_body_c2.png`: left pose F1, right pose F2. Temporarily adapt source, native-coordinate annotations and state loading to call `fix12.build_mids()` directly. Reuse the splitting, scaling, sampling, color correction and weapon composition pipeline. The finally block restores the temporary adapters.',
+             'Keep the full fix12 track, alignment, bm1 and other mids. Of 54 frames/ PNG files only F1/F2 change; the other 52 retain their bytes. Copy VFX directly and check byte identity. Timing, physical height/speed, lunges, cloud, events and all clip parameters follow fix12.',
+             'jump_fall still plays F1×6 then holds F2; jump_fall_long uses F2. Double jump retains the running jump, R1–R8 roll and D5 before F1/F2. NOW reads the game/ sprites at the start of this pass.', '',
+             '## Head, weapon and lift', '',
+             'Use the original 120 px density, area_sharp and full tone_correct. Match head to L3; canvas 200×175, pivot (100,158), sole pixels y=157. Check that the high-resolution pre-sampling canvas and sampled canvas preserve all body pixels.',
+             'Round the corrected hair centroid +(-21,-8) for weapon placement. Retain assertions on connection, occlusion, cut end and unchanged body pixels. Search ±3 px per axis in the original order only if assertions fail.',
+             'raw_lift=(local hip × calibrated scale + placement offset).y/DENSITY−90.40323237942081. F1 uses raw_lift. F2 uses min(raw_lift,12). pose-origin.json records landing_cap_applied.', '',
+             '| Frame | Head scale error | Hair centroid | Weapon top left | Weapon adjustment | Raw lift / px | Final lift / px | Cap applied |',
              '|---|---:|---|---|---|---:|---:|---|']
     for fid in MARKS:
         row = timing['mids'][fid]; r = row['record']
@@ -276,44 +276,44 @@ def report(timing):
         lines.append(f"| {fid} | {row['head_error_pct']:+.3f}% | {centroid} | {r['back_tool_top_left']} | {r['anchor_adjustment_px']} | {r['raw_lift_px']:.6f} | {r['lift_px']:.6f} | {r['landing_cap_applied']} |")
     for fid in MARKS:
         v = timing['mids'][fid]['record']['visibility']
-        lines += ['', f"{fid}：武器总重叠 {v['overlap_pixels']} px，下半部重叠 {v['lower_half_overlap_pixels']} px，可见 {v['visible_pixels']} px；人物与武器合成连通分量 {v['output_components']}，连接断言失败项 {v['failures']}。"]
-    lines += ['', '## 120 px 采样后的手臂', '',
-              '“左手”统一指画面左侧较大的拳头，不推断角色解剖左右。像素数是在原图人工标注的拳头/裸露小臂多边形，经同一缩放、位移及采样原点换算后，与已修色身体 alpha 相交得到；不包含武器、背景或上臂。边界栅格化可能有约 1 px 位置误差，完整多边形和计数见 arm-audit.json。', '',
-              '| 帧 | 左拳可见像素 | 左拳包围框（右下不含） | 右拳可见像素 | 左小臂可见像素 |',
+        lines += ['', f"{fid}: total weapon overlap {v['overlap_pixels']} px, lower-half overlap {v['lower_half_overlap_pixels']} px, visible {v['visible_pixels']} px. Character/weapon composite has {v['output_components']} connected components; failed connection assertions: {v['failures']}."]
+    lines += ['', '## Arms after 120 px sampling', '',
+              '"Left hand" means the larger fist on the left of the image, without inferring anatomical handedness. Pixel counts intersect the manually marked fist/exposed forearm polygons with the corrected body alpha after applying identical scaling, placement and sampling origin. Weapon, background and upper arm are excluded. Raster boundaries may differ by about 1 px. Full polygons and counts are in arm-audit.json.', '',
+              '| Frame | Visible left fist pixels | Left fist bbox (exclusive lower right) | Visible right fist pixels | Visible left forearm pixels |',
               '|---|---:|---|---:|---:|']
     for fid in MARKS:
         a = arms[fid]
         lines.append(f"| {fid} | {a['screen_left_fist']['visible_pixels']} | {a['screen_left_fist']['bbox']} | {a['screen_right_fist']['visible_pixels']} | {a['screen_left_forearm']['visible_pixels']} |")
-    lines += ['', '## 单跳与二段跳落地脚底下跳量', '',
-              '测量最后 F2 tick 到首个 j6 tick：世界脚底 y=330−158−round(render_height_px)+局部脚底 y。单位为 art px；2 倍 GIF 上的位移为其 2 倍。此值包含固定物理轨迹的逐 tick 下落量，不能全归因于姿势。', '',
-              '| 动作 | tick（1 起算） | fix12 / px | fix13 / px | 减少 / px |',
+    lines += ['', '## Sole drop at single- and double-jump landing', '',
+              'From the last F2 tick to the first j6 tick: world sole y=330−158−round(render_height_px)+local sole y. Values in art px double at 2× GIF scale. The fixed physical trajectory contributes its per-tick descent, so the pose alone does not explain the change.', '',
+              '| Action | Tick (1-based) | fix12 / px | fix13 / px | Reduction / px |',
               '|---|---|---:|---:|---:|']
-    for name, label in (('NEW', '单跳'), ('double_jump', '二段跳')):
+    for name, label in (('NEW', 'Single jump'), ('double_jump', 'Double jump')):
         r = timing['landing'][name]; a, b = r['fix12'], r['fix13']
         lines.append(f"| {label} | {b['ticks'][0]} → {b['ticks'][1]} | {a['downward_step_px']} | {b['downward_step_px']} | {r['reduction_px']} |")
-    lines += ['', '## 完整修色与限制', '',
-              '身体五类材质均执行原修正并检查 P10/中位数相对 idle 的 ±4 阈值；围巾调色板分布与蓝红比检查沿用 fix12。头发两类均执行完整 CDF 修正；有无法达到四项 ±4 的灰发小样本时保留原算法的枚举证明，不伪称全部达标。']
+    lines += ['', '## Full color correction and limitations', '',
+              'Apply the original correction to all five body materials and check P10/median against idle within ±4. Retain the fix12 scarf palette distribution and blue/red checks. Both hair types receive full CDF correction. For gray hair samples where four ±4 limits cannot be met, retain the original enumeration proof and record the exception.']
     if not timing['tone_exceptions']:
-        lines += ['', '本轮 F1/F2 身体五类及两类头发均通过相应阈值，无灰发例外。']
+        lines += ['', 'All five body materials and both hair types on F1/F2 meet their thresholds this pass, without gray-hair exceptions.']
     for e in timing['tone_exceptions']:
         proof, errors = e['proof'], e['errors']
-        lines += ['', f"{e['id']} 的{e['material']}有 {e['n']} 个像素；四项误差（P10/中位数/P90/均值）为 " +
+        lines += ['', f"{e['id']} material {e['material']} has {e['n']} pixels; its four errors (P10/median/P90/mean) are " +
                   ' / '.join(f"{errors[k]:+.3f}" for k in ('p10', 'median', 'p90', 'mean')) +
-                  f"。枚举 {proof['mappings_checked']} 种同族单调映射，满足四项 ±4 的解有 {proof['feasible_mappings']} 个，理论最小最大误差 {proof['minimum_possible_max_error']:.3f}；保留原 CDF 最优结果和掩膜，未拆分同色像素。"]
-    lines += ['', '## 逐帧视觉审阅', '']
+                  f". Of {proof['mappings_checked']} same-family monotone mappings, {proof['feasible_mappings']} meet all four ±4 limits. The theoretical minimum maximum error is {proof['minimum_possible_max_error']:.3f}. The original CDF optimum and mask are retained without splitting equal-color pixels."]
+    lines += ['', '## Frame-by-frame visual review', '']
     visual = OUT / 'visual-review.md'
-    lines.append(visual.read_text(encoding='utf-8') if visual.exists() else '尚待打开逐帧审阅，不声称视觉验收完成。')
-    lines += ['', '## 完整性与复现', '',
-              f"本轮基线覆盖 {integrity['protected_files']} 个受保护文件，其中 game/ {integrity['game_files']} 个（含隐藏目录及未跟踪文件）。集合及 SHA-256 均不变，fix12/ 的全部 128 个文件也包含在内。分支与 HEAD 和 initial-branch.txt / initial-head.txt 相同，保留仓库原有未提交修改。", '',
-              'GIF 为 2 倍最近邻、深灰背景和英文标签。逐帧解码核对时长及 RGB：除 F1/F2 所在 tick 外，与 fix12 完全相同；NOW 列全部 tick 相同。slow4 与正常版逐帧 RGB 一致，每帧时长严格为 4 倍。fall-sheet 为 L3、F1、F2、j6 的 3 倍并排图；fall-arms-zoom 为两帧上半身 6 倍图。', '',
-              '| GIF | tick 数 | 时长 / ms |', '|---|---:|---:|']
+    lines.append(visual.read_text(encoding='utf-8') if visual.exists() else 'Frame-by-frame review is pending. Visual acceptance remains open.')
+    lines += ['', '## Integrity and reproduction', '',
+              f"The baseline covers {integrity['protected_files']} protected files including {integrity['game_files']} in game/ (hidden directories and untracked files included). File set and SHA-256 hashes are unchanged, including all 128 files in fix12/. Branch and HEAD match initial-branch.txt / initial-head.txt. Existing uncommitted work was preserved.", '',
+              'GIFs use 2× nearest-neighbor, dark gray backgrounds and English labels. Per-frame decoded timing and RGB match fix12 except on ticks containing F1/F2. The entire NOW column matches. slow4 matches normal RGB frame by frame at exactly 4× the duration per frame. fall-sheet shows L3, F1, F2 and j6 side by side at 3×. fall-arms-zoom shows both upper bodies at 6×.', '',
+              '| GIF | Ticks | Duration / ms |', '|---|---:|---:|']
     for f in timing['files']:
         lines.append(f"| {f['file']} | {f['tick_count']} | {f['duration_ms']} |")
-    lines += ['', '在仓库根目录运行：', '', '```powershell',
+    lines += ['', 'Run from the repository root:', '', '```powershell',
               '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix13/build_fix13.py',
               '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix13/build_fix13.py --check', '```', '',
-              '`--previews` 使用已保存帧重建预览；`--report` 只更新报告。所有输出仅写入 fix13/，baseline.json 保留本轮开始时的哈希，不自动重置。', '']
-    (OUT / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
+              '`--previews` rebuilds previews from saved frames. `--report` updates the report only. All outputs stay in fix13/. baseline.json preserves the starting hashes without automatic reset.', '']
+    (OUT / 'report.md').write_text(tone.english_material_names('\n'.join(lines)), encoding='utf-8')
 
 
 def main():

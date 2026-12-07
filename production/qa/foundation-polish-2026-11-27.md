@@ -1,31 +1,31 @@
-# 地基回修与开场左侧黑色遮挡修补
+# Foundation correction and repair of the black obstruction at the opening's left edge
 
-日期：2026-11-27。
+Date: 2026-11-27.
 
-试玩反馈指出：前一版程序绘制的地块丢失了原图细节，开场左侧还有一块像黑洞的遮挡。
+Playtest feedback reported that the previous procedurally drawn blocks lost the original texture detail and the opening had a black-hole-like obstruction on the left.
 
-## 修正
+## Corrections
 
-- 黑色形状来自 R1 的 `fg_heap_a.png` 前景废料剪影，锚点误放在 `ground + 120`、z=30。它覆盖在地基正面，不是地板碰撞缺失。移除这一处装饰，其他前景与所有碰撞体保留。
-- `FoundationFace` 改为读取原来的现实／记忆 `floor_slab_a.png`，在原像素比例下裁取贴图，保留裂缝、剥落、污渍和颗粒，不重新生成或覆盖原 PNG。
-- 使用稳定的世界坐标种子，变化包括不等宽取样、错缝、水平镜像和 0.94–1.05 的轻微明暗差；表面着色只叠加约 ±1.2% 的低强度变化。
-- 地面顶沿继续使用原图。地基底层保持不透明，防止源贴图透明碎点露出背景空洞。
-- 相邻 slab/fill 裁剪前使用同一块布局，接缝处取样连续；两层共享布局，材质分别取自各自原图。
+- The black shape was R1's `fg_heap_a.png` foreground scrap silhouette, incorrectly anchored at `ground + 120`, z=30. It covered the front of the foundation. Floor collision was present. Removed this decoration while retaining all other foreground elements and colliders.
+- `FoundationFace` now reads the original Present/Memory `floor_slab_a.png` and crops textures at native pixel scale, preserving cracks, flaking, stains and grain without regenerating or overwriting the source PNG.
+- Stable world-coordinate seeds vary sample width, staggered joints, horizontal mirroring and slight brightness from 0.94–1.05. Surface shading adds only about ±1.2% low-intensity variation.
+- The floor's top edge still uses original art. The foundation base stays opaque to prevent transparent texture specks revealing holes in the background.
+- Adjacent slab/fill sections share a layout before clipping, with continuous samples across seams. Both layers share the layout and sample their respective source materials.
 
-## 实际窗口对照
+## Actual window comparison
 
-修改前取自 11 月 25 日障碍物润色后的隔离工程；修改后取自待上传工程。镜头、角色位置与裁剪区域相同。
+Before images come from the isolated project after the November 25 obstacle polish. After images come from the upload project. Camera, character position and crop are the same.
 
-| 修改前 | 修改后 |
+| Before | After |
 |---|---|
-| ![简化地基与左侧黑色剪影](evidence/foundation-polish-2026-11-27/before/present-floor.png) | ![保留原图细节并修补遮挡](evidence/foundation-polish-2026-11-27/after/present-floor.png) |
+| ![Simplified foundation and left-side black silhouette](evidence/foundation-polish-2026-11-27/before/present-floor.png) | ![Original detail retained and obstruction repaired](evidence/foundation-polish-2026-11-27/after/present-floor.png) |
 
-完整画面：[现实层](evidence/foundation-polish-2026-11-27/after/present.png)、[记忆层](evidence/foundation-polish-2026-11-27/after/memory.png)。
+Full frames: [Present](evidence/foundation-polish-2026-11-27/after/present.png), [Memory](evidence/foundation-polish-2026-11-27/after/memory.png).
 
-## 验证
+## Verification
 
-新增 `foundation_texture_checks.gd` 检查原图取样范围、像素比例、覆盖面积、面板不重叠、两层注册、slab/fill 接缝连续与 R1 错误前景遮挡，共 2298 项。
+New `foundation_texture_checks.gd` covers original sampling bounds, pixel scale, coverage area, nonoverlapping panels, layer registration, slab/fill seam continuity and the erroneous R1 foreground obstruction, totaling 2298 checks.
 
-最终回归结果见 [结果 JSON](evidence/foundation-polish-2026-11-27/final-results.json)，上传副本总体验证与原版对照的已知问题见 [上传验证报告](demo-upload-2026-11-27.md)。
+See the [results JSON](evidence/foundation-polish-2026-11-27/final-results.json) for final regression and the [upload verification report](demo-upload-2026-11-27.md) for overall upload verification and the known baseline comparison issue.
 
-本次修改限于地基绘制、表面着色、R1 前景装饰和验证脚本；玩家移动、跳跃、滑铲、敌人和关卡碰撞参数保留。
+This change covers foundation rendering, surface shading, R1 foreground decorations and verification scripts. Player movement, jumps, slide, enemies and level collision parameters are retained.

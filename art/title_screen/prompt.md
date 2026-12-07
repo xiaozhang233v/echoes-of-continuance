@@ -1,10 +1,10 @@
-# 开始界面静态背景
+# Static start-screen background
 
-生成工具：内置 imagegen。日期：2026-10-02。
+Generated with the built-in imagegen tool on 2026-10-02.
 
-文件：`echoes-start-background.png`。静态背景，不含标题、菜单文字或按钮；右下预留界面空间。
+File: `echoes-start-background.png`. The static background contains no title, menu text or buttons. Leave space for the interface in the lower right.
 
-## 最终提示词
+## Final prompt
 
 Use case: stylized-concept.
 Create ONE finished static main-menu background illustration for the original 2D action puzzle game Echoes of Continuance. Wide cinematic 16:9 landscape, high resolution. This is the actual background artwork, no interface, no writing, no logos, no watermark, no mockup border.

@@ -1,36 +1,110 @@
-# Echoes of Continuance · new-demo
+# Echoes of Continuance
 
-Godot 4.7.2 / GDScript 横向动作解谜试玩，包含外层实验区 R1–R8、现实与记忆两层。
+Echoes of Continuance is a side-scrolling action puzzle built in Godot 4.7.2 with GDScript.
+The playable vertical slice follows Elias from a treatment pod to the observation deck of a ruined research facility.
+The Echo Anchor lets him move between the physical **Present** and **Memory**, a reconstruction of the same facility before its collapse.
+Both layers occupy the same coordinates. A floor that has fallen away in one can still support him in the other.
 
-本分支在 `demo` 的 `66a29c501c49fde4e9ac2c4fb842fce2596320e3` 上继续开发，集中更新场景美术并修复房间往返时人物离开画面的错误。
+## Run the demo
 
-## 2026-12-03 成品清理
+1. Install Git LFS and run `git lfs install`.
+2. Clone the repository and run `git lfs pull` in the checkout.
+3. In Godot **4.7.2**, import [game/project.godot](game/project.godot).
+4. Wait for the first asset import to finish, then press **F5**. The main scene is `res://slice/vertical_slice.tscn`.
 
-- 清理重合的墙面/地板底图，办公室原有的 190px 隐藏背板缩为必要的 4px 顶部接缝条。
-- 三个办公区域共用同一套 3D 楼层、相机及走廊墙板材质；楼板与下层上沿贴合，保留线缆、灯具及边框。
-- 保留最新的边缘柔化、断崖原背景和左侧坑底柏油移除，修复远景外墙被误压黑及 R2 黑色垂线遮挡。
-- 19 套定向检查通过，完成两个世界的 59 张场景/交界采集；接缝审计为 0 个未处理观察，保留 11 项已有设计差异。
+On Windows, double-click `play-demo.cmd` to play from the opening.
+To start at a room and skip the introduction, supply its ID (`r1` through `r8`):
 
-详见[最终修改说明](docs/demo-update-2026-11-30.md#final-cleanup-2026-12-03)及[验证结果](production/qa/evidence/demo-final-2026-12-03/results.json)。
+```bat
+play-demo.cmd r5
+```
 
-## 启动
+The launcher looks for the executable named by `GODOT`, then the portable build in `output/tools/godot-4.7.2/`, then `godot` on PATH.
+The [play guide](game/README.md) gives the portable executable name and installation steps.
 
-1. 用 Git / GitHub Desktop 克隆本分支，安装并启用 Git LFS，让素材下载完整。
-2. 用 Godot 4.7.2 导入 **`game/project.godot`**，按 **F5** 运行。
-3. A/D 移动、空格跳跃、J 攻击、L 脉冲、Shift 滑铲、K 推开、Q 切层、E 交互、Esc 暂停。
+## Playable route
 
-完整操作、机关流程和启动器使用方法见 [试玩说明](game/README.md)。
+| Room | What to do |
+|---|---|
+| R1 · Treatment pod | Wake up, learn to move and jump, clear the fallen locker and slide under the hanging cable. |
+| R2 · Research corridor | A vent ambush introduces the patrol hound and Scout. Read the pounce, punish a miss and use K to break a pin. |
+| R3 · Anchor workshop | Pick up the Echo Anchor, pass the collapsed slabs in Memory, then find enough clearance to switch back before the shutter. |
+| R4 · Transfer hall | Read the two versions of the broken floor. Jump in Present, switch in midair and use the intact Memory floor when the final platform gives way. |
+| R5 · Shift change | Watch the staff demonstration in Memory, then operate breaker A, breaker C and the main lever in Present to power the service door. |
+| R6 · Service passage | Fight the powered-up hounds, including Gun. Get behind Bulwark to hit its rear vent or lure it into the open refuse hatch. |
+| R7 · Pressure bridge | Read the guide and use the stairs in Memory. In Present, power the bridge, raise it, lock it with the pin and divert power to the exit. Arc guards the east landing. |
+| R8 · Observation deck | Walk to the far end of the overlook for the ending. Choose Replay to restart the slice or Quit to leave. |
 
-## 相比原版有什么变化
+## Controls
 
-- 修复相邻房间往返时房间归属与镜头范围不同步、人物看起来消失的问题。
-- 地基保留原贴图的裂缝、剥落和污渍，通过稳定的分段取样、错缝、镜像和轻微色差减少重复；修补开场左侧错误的黑色遮挡。
-- 城市背景增加远近层次与水平视差；窗户和破洞能看到随镜头变化的外景。
-- 提升环境明暗层次，R5/R7 的供电反馈改为设备附近的状态灯，保留解谜联锁。
-- 开场柜体与悬垂线缆采用贴图轮廓内的光影，不再外加矩形描边。
+| Key | Action |
+|---|---|
+| A / D or Left / Right | Move |
+| Space | Jump. Press again in the air to double-jump. |
+| J | Ground strike. Press again to chain up to three hits. |
+| K | Push an enemy away or break a hound's pin. |
+| L | Fire an auto-aimed pulse. The three charges replenish over time. |
+| Shift | Slide with a brief invulnerability window. Solid enemies stop the slide. |
+| Q | Switch between Present and Memory once the Anchor is acquired. |
+| E | Use the highlighted machine, pick up an item or read a display. |
+| Esc | Pause or close a reading card. |
+| F9 | Toggle pixel display mode. |
 
-逐项前后对照、涉及文件、验证结果与已知限制见 **[更新记录](docs/demo-update-2026-11-30.md)**。
+## How the slice works
 
-![当前办公室楼层、墙面材质与下层交接](production/qa/evidence/demo-final-2026-12-03/office-memory.png)
+- **Layer switching.** The Anchor checks the same coordinates in the destination layer. It carries Elias's motion across, allows a floor step-up of up to 30 px and cancels downward speed on that lift. If it cannot find clearance, the switch is refused.
+- **Combat.** Hounds share targets and attack slots. Jump over a body or move around it in the other layer. A missed pounce exposes the patrol hound's flank battery.
+- **Puzzle feedback.** R5 shows which breaker tripped and resets the sequence. R7 keeps the exit supply interlocked until the raised bridge is pinned. The Memory bridge and gate stay stationary.
+- **Hints and interaction.** Tutorial text follows Elias's head and clears when its condition is met. In range, the focused machine highlights and an E prompt appears directly above it.
+- **Room depth.** The eight rooms use shallow floor and ceiling surfaces, rear walls and partitions. Background fittings sit behind solid obstacles, and the city scrolls in parallax through windows and breaches. Movement stays on the side-scrolling plane.
+- **Ceilings.** Both layers share a sequence of varied ceiling panels. In Present, edge-matched Wang tiles carry cracks across panel boundaries. Tube lights are placed separately.
+- **Transitions.** Crossing a room boundary briefly covers the scene while the room and camera change together. Solving R5 or R7 gives the camera time to show the exit opening before control returns.
 
-人物仍在原来的横向平面移动。基线已有的跑步动画、镜头像素对齐、战斗数值和机关流程继续保留。
+## Run the checks
+
+Use the Godot 4.7.2 executable in place of `godot` if it is outside PATH.
+From the repository root, run the logic and layout suites headlessly:
+
+```sh
+godot --headless --path game -s res://tests/head_hint_checks.gd
+godot --headless --path game -s res://tests/vertical_slice_checks.gd
+godot --headless --path game -s res://tests/background_seam_checks.gd
+godot --headless --path game -s res://tests/puzzle_feedback_checks.gd
+```
+
+To check a script's syntax without running the suite:
+
+```sh
+godot --headless --path game --check-only -s res://tests/vertical_slice_checks.gd
+```
+
+Use `--fixed-fps 60` for `reachability_checks.gd` and the legacy `foreground_freight_checks.gd`.
+The legacy `foreground_motion_checks.gd` waits for a rendered frame and needs a window, as do screenshot captures.
+
+## Known issues and verification limits
+
+- Some non-idle enemy poses still overlap Elias's sprite at contact. The [enemy-body report](production/qa/slice-review-2026-11-03-stage5.md) records measurements and the idle tolerance.
+- A headless seam audit checks geometry and backing coverage. Lighting, readability in motion and the feel of hit-stop still need a windowed playtest.
+- The [known-issues register](production/qa/known-issues-2026-11-04.md) records outstanding playtest decisions and the conditions for running the older suites.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [game/](game/) | Godot project, runtime assets and the play guide |
+| [game/slice/](game/slice/) | Current eight-room slice, room scripts, props and HUD |
+| [game/opening/](game/opening/) | Earlier v0.28 opening prototype |
+| [game/tests/](game/tests/) | Logic, geometry, rendering and capture scripts |
+| [assets/](assets/) and [art/](art/) | Source artwork, prompts, manifests and art production notes |
+| [design/](design/) | Level design, combat rules and art direction |
+| [docs/](docs/) | Design specifications, project notes and dated updates |
+| [production/qa/](production/qa/) | Test reports, comparisons and captured evidence |
+
+## Further reading
+
+- [Play guide and puzzle walkthroughs](game/README.md)
+- [Outer facility room design](design/levels/vertical-slice-outer-core.md)
+- [Demo changes and December 3 cleanup](docs/demo-update-2026-11-30.md#final-cleanup-2026-12-03)
+- [Room depth design](docs/superpowers/specs/2026-12-03-r1-depth-design.md)
+- [Wang-tile ceilings](docs/superpowers/specs/2026-12-06-ceiling-wang-tiles-design.md)
+- [Head hints and machine prompts](docs/superpowers/specs/2026-12-06-head-hints-design.md)

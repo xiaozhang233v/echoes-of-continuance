@@ -288,69 +288,69 @@ def check_outputs(state,timing):
 def report(state,timing,result):
     measurements=result['measurements'];support=measurements['support_motion']
     def point(p):
-        return f"({p['point'][0]:.3f}, {p['point'][1]:.3f})" if p['point'] is not None else ('遮挡' if p['state']=='occluded' else '无法量测')
-    lines=['# fix20 新跑步循环合成预览 — 2026-11-15','',
-        '**预览已完成；未通过全部数值验收，不应作为已验收版本集成。**','',
-        '本轮只输出离线预览；未修改 game/，未联网、调用生成式出图、使用浏览器或 computer-use，未提交、推送或切换分支。未进行互动试玩，不能确认手感。','',
-        '## 实现与保留范围','',
-        '- 唯一新跑步来源为 v32/raw/runK1_body_c1.png、runK2_body_c1.png，原生尺寸均2172×724；依次取R1–R16，不更换、不重排。使用原有compose_move.split_rows拆分。',
-        '- build_fix20.py导入fix18，经fix19仅复用标签/背武器辅助函数；源图头部模板匹配、resize_uniform、compose_combo.affine、head_path.warp_body、fix18.sample_run及tone_correct.correct均为原有处理。measure_preview.py和preview_outputs.py只负责量测、绘图和预览。',
-        f"- 画布228×135，pivot沿用当前run的[114,133]，最低鞋底行132；密度{D:.12f}源px/art px。16张头部按当前run的8个均匀相位模板尺度中位数{state['target_head_scale']:.9f}对齐，最大尺度偏差{result['head_scale_error_max']:.6f}%，限值±2%。参考尺度与匹配置信度完整保存在build-state.json。",
-        '- 胯点由原图目检标定，约±4原图px的不确定度写在landmarks.json；复用affine以亚源像素精度把标定胯点注册到x=114。先将fix18.move_run的水平变形带放在肩线→胯线，使头部刚性平移、胯部以下x保持；再用warp_body在胯→踝之间吸收头部y变化。没有在最终像素图上移动或补画关节。',
-        '- 全部衣裤候选标签先归深色衣裤；只将目检皮带、肩带、手套皮革、绑腿窄条区域归棕色皮革，保护皮肤、护垫、围巾、靴子和头发。标签在tone_correct之前冻结。参照为fix18跑步0/6/12/18/24/30/36/42的同材质合并样本；排除背武器区域。tone_correct采用既有默认参数与深衣亮度上限。',
-        '- 武器位置为冻结头发标签质心+(-21,-8)，只允许±3px候选；保留原单连通、可见连通、身体连接、重叠和截断端隐藏断言。仅在必要时采用原有“删除外露末两行”兜底，实际裁端量见表。',
-        f"- fix18/frames全部{len(result['unchanged_fix18_frames'])}张原PNG作为继承材料保留，字节完全相同；新增16张R帧供新run使用。jump_fall.png字节不变。所有非run clip对象完全相同，run_start/run_stop无修改。",'',
-        '## 时序与脚步事件','',
-        '- R1–R16各3tick，共48tick循环。每帧vx沿用[736.36,736.36]，dx为原3tick之和18.42，dx_per_tick仍[6.14,6.14,6.14]；展开后的48tick速度/位移逐项相等。跑步尘土vfx对象及对应game文件完全不变。',
-        '- footstep由原0/24调整为24/45，即R9/R16的起始tick。R16已呈现与下一轮R1相近的前脚支撑姿势，因此将原tick0事件前移3tick；R15重叠姿势存在身份歧义，此处是第一张明确支撑姿势的预览判定，不声称精准物理接触。模型与原图不完全一致，详见逐帧记录。',
-        '- timing.json保留fix18既有old_clips、历史jump/dj时间线和files字段作为继承记录；本轮可播放run定义在new_clips.run，本轮GIF元数据在fix20.files，fix20.transitions保存衔接量测。历史files字段不表示本目录新生成了旧jump/dj GIF。','',
-        '## 头部、胯部、亮度与背武器','',
-        f"目标y(t)=27+cos(4π(t−10)/48)，A=1px；每步一次，最低点tick10/34位于支撑腿中段附近。逐tick检查包含每个姿势保持的3tick，最大误差{result['head_y_error_max']:.6f}px（限≤0.5）。头部x范围{result['head_x_range']:.6f}px（限≤1），标定胯部x范围{result['hip_x_range']:.9f}px。",
-        '头顶y为第一个不透明行；x为该行起16行全部不透明像素质心，沿用fix18定义，包含该区域的可见武器。头部比例用源分辨率模板匹配，不能把模板分数当作解剖尺寸真值。',
-        f"全帧亮度Y=0.299R+0.587G+0.114B，统计alpha>0的全部像素，含武器。最大−最小={result['brightness_range']:.6f}（要求≤4），{'通过' if result['brightness_range']<=4 else '失败'}；没有以材质面积差异豁免，也没有为压低差值改标签或另加整体提亮。",'',
-        '| 帧 / 起始tick | 头尺度误差% | 头顶y / x | 胯(x,y) | 平均Y | 武器微调(x,y) | 裁端像素 |',
+        return f"({p['point'][0]:.3f}, {p['point'][1]:.3f})" if p['point'] is not None else ('Occluded' if p['state']=='occluded' else 'Unmeasurable')
+    lines=['# fix20 new run loop composite preview — 2026-11-15','',
+        '**Preview complete. Some numerical checks failed. Do not integrate it as accepted.**','',
+        'Offline preview only. No changes to game/, network, generative imaging, browser, computer-use, commits, pushes or branch switches. No interactive playtest or confirmation of feel.','',
+        '## Implementation and preserved data','',
+        '- New run sources are exclusively v32/raw/runK1_body_c1.png and runK2_body_c1.png, both natively 2172×724. Take R1–R16 in order without substitution or reordering. Split with existing compose_move.split_rows.',
+        '- build_fix20.py imports fix18. From fix19 reuse only label and back-weapon helpers. Source head matching, resize_uniform, compose_combo.affine, head_path.warp_body, fix18.sample_run and tone_correct.correct all use existing processing. measure_preview.py and preview_outputs.py handle only measurements, plotting and previews.',
+        f"- Canvas 228×135, existing run pivot [114,133], lowest sole row 132. Density {D:.12f} source px/art px. Align all 16 heads to the median template scale {state['target_head_scale']:.9f} from 8 evenly spaced current run phases. Maximum deviation {result['head_scale_error_max']:.6f}%, limit ±2%. build-state.json records all reference scales and match confidence.",
+        '- Hips are marked visually on originals with uncertainty about ±4 source px in landmarks.json. Reuse affine to register marked hips at x=114 with sub-source-pixel precision. Place the fix18.move_run horizontal warp band between shoulder and hip lines so the head translates rigidly and x below the hip stays fixed. Then warp_body absorbs head y changes between hip and ankle. No joints are moved or repainted on finished pixel art.',
+        '- Assign candidate clothing labels to dark clothing first. Only visually identified leather belts, shoulder straps, gloves and narrow leg wraps become brown leather. Protect skin, pads, scarf, boots and hair. Freeze labels before tone_correct. Pool same-material reference pixels from fix18 run frames 0/6/12/18/24/30/36/42 after excluding the back weapon. Use existing tone_correct defaults and the dark clothing cap.',
+        '- Place the weapon at the frozen hair-label centroid+(-21,-8) and allow only ±3px candidates. Keep assertions for one original and visible component, body connection, overlap and hidden cut end. Use the existing "delete exposed pixels in the last two rows" fallback only when necessary. Actual trimming is in the table.',
+        f"- Keep all {len(result['unchanged_fix18_frames'])} original fix18/frames PNGs as byte-identical inherited assets. Add 16 R frames for the new run. jump_fall.png retains its bytes, all non-run clip objects match, and run_start/run_stop are unchanged.",'',
+        '## Timing and footstep events','',
+        '- R1–R16 run for 3 ticks each in a 48-tick loop. Each frame retains vx [736.36,736.36] and dx 18.42 (sum of the old 3 ticks). dx_per_tick stays [6.14,6.14,6.14]. All 48 expanded speeds/displacements match individually. The run dust VFX object and game files are identical.',
+        '- Footsteps move from 0/24 to 24/45, the starting ticks of R9/R16. R16 already shows forefoot support resembling R1 in the next cycle, moving the original tick0 event 3 ticks earlier. R15 overlap makes foot identity uncertain. This preview uses the first clear support pose without claiming exact physical contact. The model and original images differ; see per-frame notes.',
+        '- timing.json retains fix18 old_clips, historical jump/dj timelines and files. This preview plays new_clips.run, with GIF metadata in fix20.files and transition measurements in fix20.transitions. The historical files field does not indicate that older jump/dj GIFs were generated here.','',
+        '## Head, hips, brightness and rear weapon','',
+        f"Target y(t)=27+cos(4π(t−10)/48), A=1px, once per step. Lowest positions at ticks 10/34 lie near mid-stance. Checks include all three ticks held per pose. Maximum error {result['head_y_error_max']:.6f}px (limit ≤0.5). Head x range {result['head_x_range']:.6f}px (limit ≤1), marked hip x range {result['hip_x_range']:.9f}px.",
+        'Crown y is the first opaque row. x is the centroid of all opaque pixels in the first 16 rows starting there, including visible weapon pixels, as in fix18. Head scale uses source-resolution template matching. Match score cannot establish true anatomical dimensions.',
+        f"Whole-frame brightness averages Y=0.299R+0.587G+0.114B for all alpha>0 pixels including the weapon. Maximum−minimum={result['brightness_range']:.6f} (limit ≤4), {'Pass' if result['brightness_range']<=4 else 'Fail'}. No exemptions for material proportions, relabeling or global brightening to narrow the range.",'',
+        '| Frame / start tick | Head scale error % | Crown y / x | Hip (x,y) | Mean Y | Weapon adjustment (x,y) | Trimmed pixels |',
         '|---|---:|---|---|---:|---|---:|']
     for i,fid in enumerate(IDS):
         r=state['frames'][fid];w=r['weapon'];h=r['head'];hip=r['landmarks_art']['hip']
         lines.append(f"| {fid} / {i*3} | {result['final_source_head_matches'][fid]['error_pct']:+.4f} | {h['y']} / {h['x']:.4f} | ({hip[0]:.4f},{hip[1]:.4f}) | {result['brightness'][i]:.4f} | {w['anchor_adjustment_px']} | {w['trimmed_pixels']} |")
     if (OUT/'tone-options-experiment.json').exists():
-        lines+=['','原有tone_correct参数诊断（不改最终默认输出）：polish=False极差5.479614，skip_dark=True为6.389331，两者同时6.531604，均未达≤4；结果保存在tone-options-experiment.json。16帧各抽查裤料内部3×3，144个像素均为深衣类1。']
-    lines+=['','## 膝盖与拳头逐帧量测','',
-        '护垫采用亮度Y>145、RGB极差<75、下半身y73–108的四连通块质心，目检源坐标仅用于选择实际连通块，不能作为最终量测坐标。拳头使用目检窗口内9×9手套色像素质心，是可见手套局部采样，不是完整拳头轮廓分割。',
-        '近/远身份按模型和可见肢体连接推断；生成图在重叠时混合层次，身份有不确定度。R12/R13远侧有深色可见护垫残片，固定亮色阈值无法解析，列为“无法量测”，没有伪装成遮挡。两者近侧亮护垫仍正常量测。遮挡护垫不计相邻位移；拳头遮挡意味着该项覆盖不完整，不能宣布全通过。',
-        f"膝盖最大相邻位移{measurements['maxima']['knees']:.6f}px（限8）；拳头最大{measurements['maxima']['hands']:.6f}px（限10）。膝盖无法量测{measurements['unknown_by_kind']['knees']}次，遮挡{measurements['occluded_by_kind']['knees']}次；拳头无法量测{measurements['unknown_by_kind']['hands']}次，遮挡{measurements['occluded_by_kind']['hands']}次。含R16→R1循环边界。",'',
-        '| 帧 | 近侧护垫(x,y) | 远侧护垫(x,y) | 近侧拳头(x,y) | 远侧拳头(x,y) |',
+        lines+=['','Diagnostics with existing tone_correct options left the final defaults intact. Ranges: polish=False 5.479614, skip_dark=True 6.389331, both 6.531604. None met ≤4. See tone-options-experiment.json. A 3×3 sample inside trousers on each of the 16 frames classified all 144 pixels as dark clothing class 1.']
+    lines+=['','## Per-frame knee and fist measurements','',
+        'Pad coordinates are centroids of four-connected blocks in lower-body rows y73–108 with Y>145 and RGB range<75. Source landmarks select actual components and supply no final positions. Fists use the glove-color centroid in 9×9 visually selected windows: local visible glove samples rather than full hand segmentation.',
+        'Near/far identity is inferred from the model and visible connections. Generated art blends layers where limbs overlap, leaving some ambiguity. R12/R13 have visible dark far-pad fragments outside the fixed bright threshold; these are unmeasurable, not occluded. Their brighter near pads remain measurable. Exclude occluded pads from adjacent displacement. Occluded fists leave incomplete coverage.',
+        f"Maximum adjacent knee displacement {measurements['maxima']['knees']:.6f}px (limit 8), fist displacement {measurements['maxima']['hands']:.6f}px (limit 10). Knees unmeasurable {measurements['unknown_by_kind']['knees']} times, occluded {measurements['occluded_by_kind']['knees']} times; fists unmeasurable {measurements['unknown_by_kind']['hands']} times, occluded {measurements['occluded_by_kind']['hands']} times. Includes the R16→R1 loop seam.",'',
+        '| Frame | Near pad (x,y) | Far pad (x,y) | Near fist (x,y) | Far fist (x,y) |',
         '|---|---|---|---|---|']
     for r in measurements['rows']:
         lines.append(f"| {r['id']} | "+' | '.join(point(p) for kind in ('knees','hands') for p in r[kind])+' |')
-    lines+=['','超限明细：','','| 类型 | 身份 | 帧 | 位移px | 上限 |','|---|---|---|---:|---:|']
+    lines+=['','Over-limit measurements:','','| Type | Identity | Frames | Displacement px | Limit |','|---|---|---|---:|---:|']
     for r in measurements['distances']:
         if not r['passed']:
-            lines.append(f"| {'护垫' if r['kind']=='knees' else '拳头'} | {'近侧' if r['track']==0 else '远侧'} | R{r['from_frame']}→R{r['to_frame']} | {r['distance']:.6f} | {r['limit']:g} |")
+            lines.append(f"| {'Pad' if r['kind']=='knees' else 'Fist'} | {'Near' if r['track']==0 else 'Far'} | R{r['from_frame']}→R{r['to_frame']} | {r['distance']:.6f} | {r['limit']:g} |")
     old=measurements['NOW']
-    lines+=['',f"旧run按相同3tick间隔采样的最大护垫位移{old['three_tick_maxima']['knees']:.6f}px、拳头位移{old['three_tick_maxima']['hands']:.6f}px。旧轨迹沿用fix19的画面分支标签，未声称旧新分支在遮挡后有完全一致的解剖身份。旧48帧坐标与新16帧完整相邻距离均保存在tracks.json。",'',
-        '## 支撑脚滑动（仅报告）','',
-        f"速度对应每3tick位移18.42art px（存储dx）；根据vx×0.5/60×3计算为18.409，0.011差别来自既有dx取整，未修改它。实际清晰支撑区间R1–R7、R9–R14共有{len(support['rows'])}组量测，平均向后移动{support['mean_backward_art_px']:.6f}px。使用最低两行鞋底像素x质心；R15/R16身份歧义不纳入连续链。负值表示脚向前移动。全局最低行132来自地面注册，不能证明每帧真实接地。",'',
-        '| 帧 | 实际后移px | 目标后移px | 实际−目标 |','|---|---:|---:|---:|']
+    lines+=['',f"Sampling the old run at the same 3-tick interval gives maximum pad displacement {old['three_tick_maxima']['knees']:.6f}px and fist displacement {old['three_tick_maxima']['hands']:.6f}px. Old tracks use fix19 screen-branch labels. Anatomical identity after occlusions cannot be assumed identical between versions. tracks.json stores all 48 old coordinates and all adjacent distances for 16 new frames.",'',
+        '## Support foot sliding (reported only)','',
+        f"Stored dx implies 18.42 art px per 3 ticks. vx×0.5/60×3 gives 18.409; the 0.011 difference comes from existing dx rounding, which was retained. The clear support intervals R1–R7 and R9–R14 provide {len(support['rows'])} measurements averaging {support['mean_backward_art_px']:.6f}px backward. Use sole pixel x centroid in the lowest two rows. Exclude ambiguous R15/R16 from continuous chains. Negative means forward motion. Ground registration produces a global lowest row of 132, without proving actual contact in every frame.",'',
+        '| Frames | Actual backward px | Target backward px | Actual−target |','|---|---:|---:|---:|']
     for r in support['rows']:
         lines.append(f"| {r['from_frame']}→{r['to_frame']} | {r['backward_art_px']:.6f} | {r['expected_art_px']:.2f} | {r['difference_art_px']:+.6f} |")
-    lines+=['','## 起步与急停衔接','',
-        '按各clip的pivot对齐后比较局部姿势，根位移另按继承dx回放。最低鞋底可能换脚，不能当作同一只脚的解剖轨迹。',
-        '', '| 衔接 | 头Δ(x,y)px / 距离 | 最低鞋底Δ(x,y)px / 距离 | 判定 |', '|---|---|---|---|']
+    lines+=['','## Run start and stop transitions','',
+        'Compare local poses after aligning each clip by its pivot. Replay root motion separately using inherited dx. The lowest sole can alternate feet and cannot identify one anatomical foot path.',
+        '', '| Transition | Head Δ(x,y) px / distance | Lowest sole Δ(x,y) px / distance | Result |', '|---|---|---|---|']
     for r in timing['fix20']['transitions']:
-        lines.append(f"| {r['before']['clip']}→{r['after']['clip']} | {r['head_delta']} / {r['head_distance']:.4f} | {r['lowest_sole_delta']} / {r['lowest_sole_distance']:.4f} | 存在姿势跳变 |")
-    lines+=['','run_start/run_stop按任务保留。新run的头/上身、收腿姿势与既有端点仍不完全一致，急停衔接尤其不能因头部曲线达标而视作无跳变。','',
-        '## 输出与验证','',
-        '- run_compare.gif、run_compare_slow4.gif：NOW当前游戏与NEW两列，原地两循环、96tick，头顶固定参考线。run_start_stop.gif：继承起步9tick、新run96tick、继承急停8tick，共113tick，位移依据存储dx。',
-        '- 常速每2tick取一帧，30/40ms交替，最后帧增加500ms后回到首帧；slow4全部延时×4。这个指定35ms平均采样节奏不等于严格60Hz回放。所有GIF重新解码，核对每帧RGB哈希、时长和循环标志。',
-        '- run-sheet.png：16张完整画布最近邻3倍放大，分别在下方配原有对应模型；knee-track.png、run-head-path.png：新旧轨迹；review/：16张独立审查图及起停衔接图。',
-        '- frames/：继承素材+R1–R16；source/：原切分、源图变形、冻结材质标签和校色前后、实际背武器；timing.json、build-state.json、tracks.json、verification.json保存可复验数值。',
-        f"- 开始/结束清单与SHA256：game/{result['game_files']}个文件完全不变；game+source共{result['protected_files']}个既有文件完全不变。分支和HEAD不变。原先工作区的未提交内容未被回退。",'',
-        '复验命令（仓库根目录；失败验收应返回1，结构/哈希问题会触发断言）：','',
+        lines.append(f"| {r['before']['clip']}→{r['after']['clip']} | {r['head_delta']} / {r['head_distance']:.4f} | {r['lowest_sole_delta']} / {r['lowest_sole_distance']:.4f} | Pose discontinuity |")
+    lines+=['','Retain run_start/run_stop as specified. The new run head/upper body and tucked legs still differ from existing endpoints. In particular, the braking transition cannot be considered seamless merely because the head curve meets its target.','',
+        '## Output and validation','',
+        '- run_compare.gif and run_compare_slow4.gif show current-game NOW and NEW in two columns, in place over two cycles/96 ticks with a fixed crown line. run_start_stop.gif uses inherited start 9 ticks + new run 96 + inherited stop 8 = 113 ticks, with displacement from stored dx.',
+        '- Normal samples every 2 ticks, alternating 30/40ms with an extra 500ms on the final frame before looping. slow4 multiplies all delays by 4. This specified 35ms average cadence differs from exact 60Hz playback. All GIFs were decoded to verify frame RGB hashes, timing and loop flags.',
+        '- run-sheet.png shows 16 complete canvases at 3× nearest-neighbor above their corresponding reference models. knee-track.png and run-head-path.png compare old/new tracks. review/ contains 16 independent review images plus start/stop transitions.',
+        '- frames/: inherited material plus R1–R16. source/: original splits, warped sources, frozen material labels, before/after color correction and actual rear weapon. timing.json, build-state.json, tracks.json and verification.json hold reproducible measurements.',
+        f"- Starting/ending inventories and SHA256: all {result['game_files']} game/ files unchanged, and all {result['protected_files']} existing game+source files unchanged. Branch and HEAD remained fixed and existing uncommitted work was preserved.",'',
+        'Recheck from repository root (failed acceptance should return 1; structural/hash issues trigger assertions):','',
         '```powershell', '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix20/build_fix20.py --check', '```','',
-        '## 逐帧目检与仍不理想的帧','',
-        (OUT/'visual-review.md').read_text(encoding='utf-8') if (OUT/'visual-review.md').exists() else '逐张审查记录待合入。','',
-        '结论：完成指定固定来源的离线预览和实测记录；未通过的亮度、护垫/拳头跳变及量测覆盖均如实保留。未确认游戏手感。','']
+        '## Frame inspection and remaining problem poses','',
+        (OUT/'visual-review.md').read_text(encoding='utf-8') if (OUT/'visual-review.md').exists() else 'Individual visual reviews pending inclusion.','',
+        'Result: completed offline previews and measurements using the required fixed sources. Brightness failures, pad/fist jumps and measurement gaps are retained. Game feel remains unconfirmed.','']
     (OUT/'report.md').write_text('\n'.join(lines),encoding='utf-8')
 
 

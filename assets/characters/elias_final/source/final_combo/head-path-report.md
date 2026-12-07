@@ -1,40 +1,40 @@
-# 三连击头部轨迹修正
+# Three-hit combo head path correction
 
-- 修前反转 **11 次**，修后 **5 次**；零差值不计，不计循环边界。
-- 最大相邻变化：**14.765 → 9.927 美术 px**。
-- 21 帧、86 tick；命中标记为 a4 / b4 / c4（累计 tick 9 / 31 / 63，按画面命中姿势标记）。
-- 每帧由原始身体重新合成，保留既有缩放和横移；上身/手/武器只作同一整数高清像素竖直平移，靴子像素完全不变。
-- head_path.json 的 target_center_y_art_px 可手调：画布 y 向下增大，地面 y=158；高度=158-y。仅腿段作竖直拉伸/压缩。
-- dy 上限为 ±5 美术 px；再量化到整数高清像素，边界向内取整，不超过上限。
-- 被截断的帧：无。
-- a2 遮挡头部：使用同一模板实测中心，但可信度较低；未将相邻帧插值冒充测量。
+- Direction reversals fell from **11** to **5**, ignoring zero differences and the loop boundary.
+- Maximum adjacent change: **14.765 → 9.927 art px**.
+- 21 frames, 86 ticks. The visible contact poses a4 / b4 / c4 mark hits at cumulative ticks 9 / 31 / 63.
+- Recompose each frame from its original body with the existing scale and horizontal offset. Move the upper body, hand and weapon vertically by the same whole number of high-resolution pixels. Boot pixels are identical.
+- Adjust target_center_y_art_px manually in head_path.json. Canvas y increases downward, the ground is y=158 and height=158-y. Only leg segments stretch or compress vertically.
+- Limit dy to ±5 art px, then quantize to whole high-resolution pixels, rounding inward at the limit.
+- Clipped frames: none.
+- The hand obscures the a2 head. Its center was measured with the same template at lower confidence, without substituting interpolation from adjacent frames.
 
-| 帧 | tick 起点 | 修前中心 y | 修后中心 y | 目标 dy | 实际 dy | 修前相邻差 | 修后相邻差 | 腿段纵向倍率 | 截断 |
+| Frame | Start tick | Center y before | Center y after | Target dy | Applied dy | Previous-frame delta before | Previous-frame delta after | Vertical leg scale | Clipped |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| a1 | 0 | 53.637 | 58.475 | +4.763 | +4.838 | — | — | 0.865 | 否 |
-| a2 | 4 | 53.721 | 58.559 | +4.779 | +4.838 | +0.083 | +0.083 | 0.839 | 否 |
-| a3 | 6 | 60.644 | 61.478 | +0.856 | +0.834 | +6.924 | +2.920 | 0.973 | 否 |
-| a4 | 9 | 67.317 | 63.981 | -3.317 | -3.337 | +6.673 | +2.503 | 1.143 | 否 |
-| a5 | 13 | 60.060 | 64.398 | +4.340 | +4.338 | -7.257 | +0.417 | 0.863 | 否 |
-| a6 | 16 | 62.312 | 64.815 | +2.488 | +2.503 | +2.252 | +0.417 | 0.919 | 否 |
-| h1a | 19 | 70.237 | 65.399 | -4.837 | -4.838 | +7.925 | +0.584 | 1.187 | 否 |
-| b2 | 26 | 61.895 | 63.731 | +1.905 | +1.835 | -8.342 | -1.668 | 0.904 | 否 |
-| b3 | 29 | 62.479 | 63.981 | +1.521 | +1.502 | +0.584 | +0.250 | 0.949 | 否 |
-| b4 | 31 | 67.317 | 64.481 | -2.917 | -2.836 | +4.838 | +0.501 | 1.110 | 否 |
-| b5 | 33 | 61.645 | 64.648 | +2.955 | +3.003 | -5.672 | +0.167 | 0.903 | 否 |
-| b6 | 35 | 60.144 | 64.815 | +4.656 | +4.671 | -1.502 | +0.167 | 0.856 | 否 |
-| h2a | 38 | 61.395 | 64.064 | +2.605 | +2.669 | +1.251 | -0.751 | 0.914 | 否 |
-| t2 | 45 | 61.729 | 62.563 | +0.771 | +0.834 | +0.334 | -1.502 | 0.971 | 否 |
-| t3 | 48 | 60.144 | 60.144 | +0.056 | +0.000 | -1.585 | -2.419 | 1.000 | 否 |
-| t4 | 51 | 61.645 | 58.142 | -3.445 | -3.504 | +1.502 | -2.002 | 1.233 | 否 |
-| c2 | 57 | 59.393 | 61.061 | +1.607 | +1.668 | -2.252 | +2.920 | 0.933 | 否 |
-| c3 | 61 | 63.313 | 67.985 | +4.687 | +4.671 | +3.921 | +6.924 | 0.835 | 否 |
-| c4 | 63 | 77.077 | 77.077 | +0.000 | +0.000 | +13.764 | +9.092 | 1.000 | 否 |
-| c5 | 69 | 73.657 | 73.657 | +0.000 | +0.000 | -3.420 | -3.420 | 1.000 | 否 |
-| c6 | 77 | 58.892 | 63.731 | +4.808 | +4.838 | -14.765 | -9.927 | 0.855 | 否 |
+| a1 | 0 | 53.637 | 58.475 | +4.763 | +4.838 | — | — | 0.865 | No |
+| a2 | 4 | 53.721 | 58.559 | +4.779 | +4.838 | +0.083 | +0.083 | 0.839 | No |
+| a3 | 6 | 60.644 | 61.478 | +0.856 | +0.834 | +6.924 | +2.920 | 0.973 | No |
+| a4 | 9 | 67.317 | 63.981 | -3.317 | -3.337 | +6.673 | +2.503 | 1.143 | No |
+| a5 | 13 | 60.060 | 64.398 | +4.340 | +4.338 | -7.257 | +0.417 | 0.863 | No |
+| a6 | 16 | 62.312 | 64.815 | +2.488 | +2.503 | +2.252 | +0.417 | 0.919 | No |
+| h1a | 19 | 70.237 | 65.399 | -4.837 | -4.838 | +7.925 | +0.584 | 1.187 | No |
+| b2 | 26 | 61.895 | 63.731 | +1.905 | +1.835 | -8.342 | -1.668 | 0.904 | No |
+| b3 | 29 | 62.479 | 63.981 | +1.521 | +1.502 | +0.584 | +0.250 | 0.949 | No |
+| b4 | 31 | 67.317 | 64.481 | -2.917 | -2.836 | +4.838 | +0.501 | 1.110 | No |
+| b5 | 33 | 61.645 | 64.648 | +2.955 | +3.003 | -5.672 | +0.167 | 0.903 | No |
+| b6 | 35 | 60.144 | 64.815 | +4.656 | +4.671 | -1.502 | +0.167 | 0.856 | No |
+| h2a | 38 | 61.395 | 64.064 | +2.605 | +2.669 | +1.251 | -0.751 | 0.914 | No |
+| t2 | 45 | 61.729 | 62.563 | +0.771 | +0.834 | +0.334 | -1.502 | 0.971 | No |
+| t3 | 48 | 60.144 | 60.144 | +0.056 | +0.000 | -1.585 | -2.419 | 1.000 | No |
+| t4 | 51 | 61.645 | 58.142 | -3.445 | -3.504 | +1.502 | -2.002 | 1.233 | No |
+| c2 | 57 | 59.393 | 61.061 | +1.607 | +1.668 | -2.252 | +2.920 | 0.933 | No |
+| c3 | 61 | 63.313 | 67.985 | +4.687 | +4.671 | +3.921 | +6.924 | 0.835 | No |
+| c4 | 63 | 77.077 | 77.077 | +0.000 | +0.000 | +13.764 | +9.092 | 1.000 | No |
+| c5 | 69 | 73.657 | 73.657 | +0.000 | +0.000 | -3.420 | -3.420 | 1.000 | No |
+| c6 | 77 | 58.892 | 63.731 | +4.808 | +4.838 | -14.765 | -9.927 | 0.855 | No |
 
-验证：除替换的 c2 外，20 帧原始基线及最终 RGBA 像素一致；所有帧头部校正前后靴子 RGBA 像素不变；上半身不变形；武器矩阵不变；18 个非透视帧武器总长 46 px 断言通过，3 个透视帧保留原透视。两个 GIF 的其余 20 帧解码像素、帧数及 86 tick 时长重读校验通过。
+Validation: excluding the replaced c2, original baselines and final RGBA pixels match for 20 frames. Boot RGBA pixels stayed fixed throughout head correction in every frame, upper bodies kept their shape and weapon matrices stayed unchanged. The 18 non-perspective frames passed the 46 px weapon length assertion, while 3 perspective frames retained their projection. For both GIFs, readback confirmed pixels in the other 20 frames, total frame count and 86-tick duration.
 
-视觉核对结论见 visual_review 字段（核对 head-path-leg-check.png、composed-sheet.png 后填写）。
+See visual_review for the visual findings, entered after inspecting head-path-leg-check.png and composed-sheet.png.
 
 ???????????????????????????????????????? t4 ???????????? 1.233????????????c4/c5 ?? dy=0??????????????????????c5 ?????????????????

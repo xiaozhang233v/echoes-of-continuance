@@ -215,41 +215,41 @@ def check_outputs():
 
 def report(timing, result):
     prior = read(BASE / 'timing.json')['acceptance']['frames']
-    lines = ['# fix17 补帧预览修正 — 2026-11-15', '',
-             '仅输出离线预览；未修改 game/ 或 fix16/，未联网、出图、使用浏览器或 computer-use，未提交、推送或切换分支。', '',
-             '## 结果', '',
-             '总体验收：' + ('通过。' if result['accepted'] else '**未全部通过。** 武器连接已通过；六帧亮度仍超出 ±4，详见下表。'), '',
-             '以 fix16/build_fix16.py 为基础导入其预览、时序和量测函数；直接复用保存的调色输入、材质掩膜及姿势数据。只有 jr1/jr2/ja1/rsA/rsB/stA 的参照与 stA/stB 的武器位置改变。', '',
-             '## 亮度', '',
-             '每帧参照为指定两邻帧同材质像素的合并分布，按像素数合并，不把两个均值当成分布。L1/L2/L3 使用 fix6 冻结标签，F1 使用 fix15 冻结标签；跑步/急停邻帧使用原 tone-before/body 输入和原分类函数。只采样最终仍存在的身体像素，排除武器及透明像素。新六帧的材质标签、输入图和 head_box 与 fix16 保持不变。', '',
-             '完整调用原 tone_correct.correct 默认算法，包含原深衣亮度上限、脸部保护、色板映射和头发处理；只替换 idle_reference 返回的参照。未添加整体提亮、修改算法参数或重新分类新帧。', '',
-             '平均亮度口径沿用 fix16：alpha>0 的全部可见像素（含武器），Y=0.299R+0.587G+0.114B；目标是前后两帧各自平均亮度的平均值。', '',
-             '| 帧 | 参照 | fix16 亮度 | fix17 亮度 | 邻帧均值目标 | 差值 | ±4 |',
+    lines = ['# fix17 in-between preview corrections — 2026-11-15', '',
+             'Offline preview only. No changes to game/ or fix16/, network, image generation, browser, computer-use, commits, pushes or branch switches.', '',
+             '## Results', '',
+             'Overall acceptance:' + ('Passed.' if result['accepted'] else '**Some checks failed.** Weapon connections passed. Six frames still exceed the ±4 brightness tolerance, as shown below.'), '',
+             'Import preview, timing and measurement functions from fix16/build_fix16.py and reuse saved color inputs, material masks and pose data. Change only the references for jr1/jr2/ja1/rsA/rsB/stA and the weapon positions for stA/stB.', '',
+             '## Brightness', '',
+             'Each reference pools pixels of the same material from the two specified neighbors, weighted by pixel counts rather than treating two means as distributions. Use frozen fix6 labels for L1/L2/L3 and fix15 labels for F1. Run/stop neighbors use the original tone-before/body inputs and classifier. Sample only surviving body pixels, excluding weapons and transparency. The six new frames retain fix16 labels, inputs and head_box.', '',
+             'Run the full original tone_correct.correct defaults, including the dark clothing brightness cap, face protection, palette mapping and hair treatment. Only the reference returned by idle_reference changes. No global brightening, parameter changes or reclassification.', '',
+             'Use fix16 mean brightness: all visible alpha>0 pixels including the weapon, Y=0.299R+0.587G+0.114B. The target is the average of the two neighboring frame means.', '',
+             '| Frame | Reference | fix16 brightness | fix17 brightness | Neighbor mean target | Difference | ±4 |',
              '|---|---|---:|---:|---:|---:|---|']
     for fid in TONED:
         row = result['acceptance']['frames'][fid]
-        lines.append(f"| {fid} | {' + '.join(base.MARKS[fid]['adj'])} | {prior[fid]['mean_luma']:.4f} | {row['mean_luma']:.4f} | {row['target_luma']:.4f} | {row['luma_error']:+.4f} | {'通过' if abs(row['luma_error']) <= 4 else '未通过'} |")
-    lines += ['', '只换材质参照并不保证整帧均值匹配：六组相邻帧深衣参照均值为53.93–55.09，原idle为55.14，皮革参照也全部比idle暗。相邻帧整帧更亮，不代表同材质更亮。原深衣上限仍将过亮映射回源亮度减12的近似色阶，六帧分别有732、452、458、726、629、887个像素触发；新旧帧的各材质像素比例也不同。本轮遵守“只换参照，不换算法，不改材质掩膜”的范围，保留未通过的真实结果。tone-reference.json 保存合并分布，build-state.json 保存映射和触发上限的像素数。', '',
-              '## 急停武器', '',
-              '沿用 fix16 的距离排序，搜索范围仅对 stA/stB 扩大到 ±6 px；找到通过原连接断言的位置后停止，两帧均无需进入 fix10 裁切回退。位置以 200×175 画布左上角为原点，单位为像素。', '',
-              '| 帧 | 最终左上角 | 相对原锚点 | 重叠/下半重叠 | 外露截断端像素 | 裁掉像素 | 结果 |',
+        lines.append(f"| {fid} | {' + '.join(base.MARKS[fid]['adj'])} | {prior[fid]['mean_luma']:.4f} | {row['mean_luma']:.4f} | {row['target_luma']:.4f} | {row['luma_error']:+.4f} | {'Pass' if abs(row['luma_error']) <= 4 else 'Fail'} |")
+    lines += ['', 'Changing the material reference alone cannot guarantee a whole-frame mean match. Across six neighbor groups the dark clothing reference means are 53.93–55.09, versus 55.14 for original idle; all leather references are also darker than idle. A brighter whole frame need not have brighter individual materials. The original dark clothing cap still maps overly bright pixels to a shade near source brightness minus 12, affecting 732, 452, 458, 726, 629 and 887 pixels respectively. Material proportions differ as well. Following "change only the reference, leave the algorithm and material masks alone", the failures remain recorded. tone-reference.json stores pooled distributions; build-state.json stores mappings and capped pixel counts.', '',
+              '## Braking weapon', '',
+              'Use the fix16 distance ordering, widening search to ±6 px only for stA/stB. Stop at the first position passing original connection assertions. Neither frame needed the fix10 trimming fallback. Positions are pixels from the top-left of the 200×175 canvas.', '',
+              '| Frame | Final top left | Offset from original anchor | Overlap/lower overlap | Exposed cut-end pixels | Trimmed pixels | Result |',
               '|---|---|---|---|---:|---:|---|']
     for fid in STOP:
         row = timing['mids'][fid]['record']; v = row['visibility']
-        lines.append(f"| {fid} | {row['back_tool_top_left']} | {row['anchor_adjustment_px']} | {v['overlap_pixels']}/{v['lower_half_overlap_pixels']} | {v['exposed_cut_end_pixels']} | {row['trimmed_pixels']} | 通过 |")
-    lines += ['', '原武器、露出部分、武器与身体合成后的轮廓均为单连通域；身体像素逐像素保持原校色结果。', '',
-              '## 输出、验证与范围', '',
-              '- jump_compare、run_compare、deflect_compare 各有常速及 _slow4 GIF；常速每2 tick取一帧，30/40 ms交替，末帧额外停500 ms，慢速全部时长乘4。逐帧解码校验 RGB SHA256、帧数及时间。',
-              '- new-frames.png：前邻/新帧/后邻，10行，最近邻放大3倍；frames/ 保存10帧；review/ 保存全部 tick 的离线画面页。',
-              '- jl2、dm1b、dm2b 的 PNG 字节与 fix16 完全相同；两份 deflect GIF 也字节相同。全部调色输入、材质掩膜、姿势参数及所有时序/轨迹不变。',
-              f"- SHA256 复验：game/ {result['integrity']['game_files']} 个文件、game/ 与 final_move/ 既有文件共 {result['integrity']['protected_files']} 个，内容和文件清单均不变；包含 fix16 全部文件。分支和 HEAD 不变。基线是本轮开始时实际文件，不回退原有未提交改动。",
-              '- 结构、范围、时序、GIF 及武器连接检查通过；六帧亮度验收未通过，因此 --check 返回1。verification.json 不将失败标为成功。', '',
-              '复验命令（仓库根目录）：', '', '```powershell',
+        lines.append(f"| {fid} | {row['back_tool_top_left']} | {row['anchor_adjustment_px']} | {v['overlap_pixels']}/{v['lower_half_overlap_pixels']} | {v['exposed_cut_end_pixels']} | {row['trimmed_pixels']} | Pass |")
+    lines += ['', 'The original weapon, visible weapon and character/weapon silhouette each form a single component. Body pixels retain the original color-corrected values pixel for pixel.', '',
+              '## Output, validation and scope', '',
+              '- jump_compare, run_compare and deflect_compare each have normal and _slow4 GIFs. Normal samples every 2 ticks at alternating 30/40 ms with a 500 ms final pause. Slow multiplies all durations by 4. Verify decoded RGB SHA256, frame count and timing frame by frame.',
+              '- new-frames.png places previous/new/next on 10 rows at 3× nearest-neighbor. frames/ holds 10 frames. review/ contains offline pages for all ticks.',
+              '- PNG bytes for jl2, dm1b and dm2b match fix16 exactly, as do both deflect GIFs. Color inputs, masks, pose parameters, timings and paths are unchanged.',
+              f"- SHA256 recheck: {result['integrity']['game_files']} game/ files and {result['integrity']['protected_files']} existing files in game/ plus final_move/, including all of fix16, retain identical contents and inventories. Branch and HEAD are unchanged. The baseline uses the actual starting files, preserving existing uncommitted changes.",
+              '- Structure, scope, timing, GIF and weapon attachment checks passed. Six brightness checks failed, so --check returns 1. verification.json records these failures.', '',
+              'Recheck from repository root:', '', '```powershell',
               '& output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix17/build_fix17.py --check', '```', '',
-              '## 逐帧目检', '']
+              '## Frame inspection', '']
     visual = OUT / 'visual-review.md'
-    lines.append(visual.read_text(encoding='utf-8') if visual.exists() else '预览已输出，逐帧目检待完成。')
-    lines += ['', '仅完成静态帧、离线预览和数值检查，未确认游戏手感。', '']
+    lines.append(visual.read_text(encoding='utf-8') if visual.exists() else 'Previews generated. Frame inspection pending.')
+    lines += ['', 'Only static frames, offline previews and numerical checks are complete. Game feel remains unconfirmed.', '']
     (OUT / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
 
 

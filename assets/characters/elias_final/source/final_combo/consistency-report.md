@@ -1,86 +1,86 @@
-# 三段攻击尺寸与形状一致性检查
+# Three-hit attack size and shape consistency check
 
-本次只切分、测量、整帧等比缩放。未重画原图，未单独缩放武器，未写入 `game/`。
+This pass only split, measured and uniformly scaled whole frames. No drawings were redrawn, weapons scaled independently or files written to `game/`.
 
-**最终核对（2026-11-04）：** 已打开最终 `consistency-sheet.png`（2240×1710）和 `consistency-weapon.png`（2240×1190）。19帧及idle对照齐全，未见串帧、裁脚或明显品红背景残块；可见武器按轮毂对齐，手部遮挡处保留缺口，a5/a6/c3的O*定位只作示意。19个输出PNG、统一标量仿射、几何距离、透视排除规则和10个输入文件SHA256检查均通过。头模板最大残差1.57%，a2缩放仍为低可信度暂定；所有帧仍有名义尺寸超差，不能作为最终美术验收通过。
+**Final review (2026-11-04):** Inspected the final `consistency-sheet.png` (2240×1710) and `consistency-weapon.png` (2240×1190). All 19 frames and the idle comparison are present, with no frame bleed, cropped feet or obvious magenta background remnants. Visible weapons align at the hub, gaps remain where hands occlude the weapon, and O* is approximate in a5/a6/c3. All 19 output PNGs, uniform scalar transformations, geometric distances, perspective exclusions and SHA256 checks for 10 inputs passed. Maximum head-template residual was 1.57%. The a2 scale remains provisional due to low confidence. Every frame still exceeds a nominal size tolerance and has yet to pass final art acceptance.
 
-## 口径与复现
+## Measurement method and reproduction
 
 `output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_combo/normalize_combo.py`
 
-- 19 帧：a1–a6、b2–b6、t2–t4、c2–c6；均为指定 c2 原画。sprite-gen 连通域切分，按中心从左到右排序，保留小连通域；未等宽切。
-- 品红按红蓝相对绿色的差值去除；青色灯带去背前后逐像素核对，不丢失。
-- 复用 pix_rows 的 key-A `[103:282,400:640]` 头模板、五个旋转角与 fixscale_final 的 0.0025 细搜思路；仅搜索人工核对的头部 ROI。已有 Pillow/NumPy + sprite-gen 足够，无联网/安装。
-- `K=11.136434109` key-A 高清像素/美术像素；`scale_final_v3.json` 的 stow=0.538231885，因此统一审图密度 D=5.993983926 高清像素/美术像素。校正前也按同一 D 换算，只表示尚未归一的尺寸，不能理解为已经导入游戏的大小。
-- 以游戏 idle_armed 第0帧的头模板匹配尺度为目标。原画因各行动作姿势不同，绝不以外接框高度强行拉成120px。每帧只使用一个标量；双三次仿射重采样，宽高不分别拟合。
-- 头模板尺度控制整体校正；头高/宽另量人工限定头 ROI 内的 alpha 外接范围（发顶至下巴、后脑至鼻尖，包含发梢），用多边形排除后下方围巾/颈部。模板本身是匹配窗口，不把179×240当成真实头部尺寸。a2后脑被手挡住，头宽只作可见下限，不判差，整个缩放结果标为暂定。
-- 肩胯=可见近侧肩关节至估计髋关节的直线投影；靴长=较清晰靴子的后跟到鞋尖，沿鞋底方向，不量靴筒高。躯干扭转也会改变二维投影，因此超差是复核信号，不是三维骨长变化的证明。
-- 武器总长=端盖中心至最远刀头端点；轮毂=外侧圆环可见最大直径；刀头厚度=所标刀刃实体带的内外缘距离（不是整件武器包围盒、不是不可见的三维板厚）；握柄=端盖至接收部含被手覆盖的直线跨度，仅两端都可见时量。
-- b2–b5 为透视帧：总长和握柄仅记录投影，**不判总长误差**，武器只比较轮毂和可见刀刃厚度。a2–a6、b5端盖/接收部有遮挡；a5/a6/c3轮毂遮挡；无法确认的对应项记 N/A，不补造长度。c3总长两端可见，仍测总长。
-- 身体/武器端点为人工可审查标注（脚本 LANDMARKS 与 JSON 中保留坐标），一般约±2预览像素/端点，肩胯位置约±4，圆弧刀头远端约±2–4；薄刃和小轮毂的误差可能超过容差。游戏头框±1美术px就约5%，报告的百分比是名义值，边界项须人工复核，不能当成亚像素真值。脚本仅适用于本批固定原画，换图须重新审查标注。
-- 校正后重新加载输出 PNG、重新做头部模板匹配和头轮廓扫描；其余端点经同一仿射映射后重新计算距离。这是几何复测，不声称自动重新识别了关节或武器。
+- 19 frames: a1–a6, b2–b6, t2–t4 and c2–c6, all from the specified c2 original artwork. sprite-gen split connected components, sorted by center from left to right and retained small components. Uniform-width slicing was avoided.
+- Magenta was removed using the difference between red/blue and green. Pixel comparison before and after keying found no loss of cyan light-strip pixels.
+- Reused the key-A `[103:282,400:640]` head template from pix_rows, five rotation angles and the 0.0025 fine search from fixscale_final. Search was restricted to manually checked head ROIs. Existing Pillow/NumPy and sprite-gen were sufficient, without downloads or installation.
+- `K=11.136434109` key-A high-resolution pixels/art pixel. In `scale_final_v3.json` stow=0.538231885, giving a common review density D=5.993983926 high-resolution pixels/art pixel. Uncorrected measurements also use D and describe sizes before normalization, not in-game sizes.
+- The target is the head-template match scale in game idle_armed frame 0. Pose differences preclude forcing every bounding box to 120px tall. Each frame uses one scalar and bicubic affine resampling, without independent width and height fitting.
+- Head-template scale drives the overall correction. Head height and width are measured separately from the alpha bounds of the manual head ROI, crown to chin and rear skull to nose, including hair tips. A polygon excludes the scarf/neck below and behind. The 179×240 template is a matching window, not a head-size measurement. The hand obscures the back of the head in a2, so its width is only a visible lower bound, excluded from deviation checks. Its entire scale is provisional.
+- Shoulder-to-hip length is the projected straight-line distance from the visible near shoulder joint to the estimated hip joint. Boot length runs from heel to toe on the clearer boot along its sole, excluding shaft height. Torso rotation changes 2D projection, so excessive deviation flags a review rather than proving a change in 3D bone length.
+- Weapon length runs from the center of the end cap to the farthest cutter tip. Hub size is the largest visible diameter of the outer ring. Blade thickness is the distance between the marked inner and outer edges of the solid blade band, excluding the whole-weapon bounds and unobservable 3D plate thickness. Grip length spans the cap to the receiver, including the portion under the hand, and is measured only when both ends are visible.
+- b2–b5 show perspective: total length and grip are recorded as projections, with **no total-length deviation judgment**. Compare only the hub and visible blade thickness. The cap/receiver is obscured in a2–a6 and b5, and the hub in a5/a6/c3. Uncertain measurements are N/A. Both ends remain visible in c3, allowing total length to be measured.
+- Body and weapon endpoints are manually annotated and available in LANDMARKS and the JSON. Typical endpoint uncertainty is about ±2 preview pixels, shoulder/hip about ±4, and the curved cutter tip about ±2–4. For thin blades and small hubs the uncertainty can exceed tolerance. A ±1 art-pixel head box error is about 5%. Percentages are nominal and borderline items need visual review. The script assumes this fixed set of originals; new art needs its annotations rechecked.
+- After correction, reopen each output PNG, repeat head-template matching and scan the silhouette again. Recalculate the remaining distances after mapping the endpoints through the same transform. This remeasures geometry with the existing joint and weapon annotations.
 
-## 基准
+## Baseline
 
-| 项目 | idle/key-A 主基准（美术 px） | 容差 |
+| Item | Primary idle/key-A baseline (art px) | Tolerance |
 |---|---:|---:|
-| 头高 | 19.000 | ±3% |
-| 头宽 | 20.000 | ±3% |
-| 肩胯 | 29.560 | ±6% |
-| 靴长 | 19.667 | ±6% |
-| 武器总长 | 39.693 | ±5% |
-| 轮毂 | 6.465 | ±5% |
-| 刀头厚度 | 4.504 | ±8% |
-| 握柄 | 13.489 | 任务未规定，仅记录 |
+| Head height | 19.000 | ±3% |
+| Head width | 20.000 | ±3% |
+| Shoulder to hip | 29.560 | ±6% |
+| Boot length | 19.667 | ±6% |
+| Weapon length | 39.693 | ±5% |
+| Hub | 6.465 | ±5% |
+| Blade thickness | 4.504 | ±8% |
+| Grip | 13.489 | Unspecified in task; recorded only |
 
-游戏 idle_armed 单帧228×135；头模板匹配相关系数 0.772；模板目标尺度 0.574839。
-主基准身体/武器使用 key-A 清晰端点 / K；游戏像素化轮廓有1px描边与量化，另表列出实测 idle/stow，避免把像素量化差异误认为精确形变。
+Game idle_armed frame: 228×135. Head-template correlation: 0.772. Target template scale: 0.574839.
+The primary body and weapon baselines use clear key-A endpoints divided by K. Game pixel outlines have a 1px stroke and quantization. Separate idle/stow measurements show the quantization differences without treating them as precise deformations.
 
-### 游戏像素基准复核
+### Game pixel baseline check
 
-| 素材 | 头高 | 头宽 | 肩胯 | 靴长 | 武器总长 | 轮毂 | 刀头厚度 | 握柄 |
+| Asset | Head height | Head width | Shoulder to hip | Boot length | Weapon length | Hub | Blade thickness | Grip |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| idle_armed | 19.00 | 20.00 | 32.25 | 20.00 | 38.68 | 7.00 | 4.92 | 遮挡 |
-| stow_0 | 17.00 | 20.00 | 29.43 | 21.00 | 40.87 | 8.00 | 4.92 | 遮挡 |
+| idle_armed | 19.00 | 20.00 | 32.25 | 20.00 | 38.68 | 7.00 | 4.92 | Occluded |
+| stow_0 | 17.00 | 20.00 | 29.43 | 21.00 | 40.87 | 8.00 | 4.92 | Occluded |
 
-单位美术px。头部为独立轮廓扫描，其余为放大游戏帧的人工端点；头/靴/武器端点约±1px、关节约±2px。stow第2帧（0起算）才是stow_0，前两帧为过渡。7–8px的轮毂不足以分辨5%的误差，因此不以像素边缘作为高清图的精确轮毂阈值。
+Units are art px. The head uses an independent silhouette scan. Other measurements use manual endpoints on enlarged game frames, with roughly ±1px uncertainty for head/boot/weapon endpoints and ±2px for joints. Frame 2 of stow (zero-based) is stow_0; the first two are transitions. A 7–8px hub cannot resolve a 5% error, so pixel edges provide no precise hub threshold for the high-resolution art.
 
-### S2 的设计形状差异
+### S2 design shape differences
 
-S2 单独武器图没有人物比例尺；按外圆环184px → key-A 72px匹配轮毂。S2 总长约1300px → 45.68美术px，key-A约39.69（S2约+15.1%）；S2刀刃上支约90.4px → 3.18美术px，key-A约4.50（约−29.5%）。这说明现有基准本身不完全同形，不能混合选各自尺寸制造一个不存在的标准。本报告以实际游戏来源key-A为主；S2只作设计复核。
+The separate S2 weapon art has no character scale. Match its 184px outer ring to the 72px key-A hub. S2 length is about 1300px → 45.68 art px, compared with about 39.69 for key-A (S2 about +15.1%). The upper S2 blade branch is about 90.4px → 3.18 art px, versus about 4.50 for key-A (about −29.5%). These reference shapes differ. Combining individual dimensions would create a nonexistent standard. The report uses key-A, the actual game source, as its primary reference and S2 as a design cross-check.
 
-## 归一结果
+## Normalization results
 
-| 帧 | 系数 | 模板相关系数 前→后 | 校正后模板尺度误差 | 状态 |
+| Frame | Factor | Template correlation before → after | Corrected template scale error | Status |
 |---|---:|---:|---:|---|
-| a1 | 1.538772 | 0.674 → 0.671 | +0.70% | 侧视/斜侧视 |
-| a2 | 1.383380 | 0.532 → 0.533 | -0.17% | 遮挡 头部低可信度，暂定 |
-| a3 | 1.535129 | 0.682 → 0.686 | +0.70% | 遮挡  |
-| a4 | 1.522775 | 0.779 → 0.786 | +0.70% | 遮挡  |
-| a5 | 1.594418 | 0.741 → 0.741 | +0.70% | 遮挡  |
-| a6 | 1.514634 | 0.738 → 0.739 | -1.04% | 遮挡  |
-| b2 | 1.750526 | 0.781 → 0.770 | -0.17% | 透视  |
-| b3 | 1.673257 | 0.754 → 0.743 | -0.17% | 透视  |
-| b4 | 1.724761 | 0.764 → 0.766 | -0.17% | 透视  |
-| b5 | 1.788970 | 0.720 → 0.710 | +1.57% | 透视 遮挡  |
-| b6 | 1.788443 | 0.769 → 0.765 | +1.57% | 侧视/斜侧视 |
-| t2 | 1.168630 | 0.895 → 0.903 | -1.04% | 侧视/斜侧视 |
-| t3 | 1.200685 | 0.780 → 0.791 | +0.70% | 侧视/斜侧视 |
-| t4 | 1.182166 | 0.751 → 0.760 | -0.17% | 侧视/斜侧视 |
-| c2 | 1.581507 | 0.639 → 0.633 | -0.17% | 侧视/斜侧视 |
-| c3 | 1.622181 | 0.750 → 0.745 | -0.17% | 遮挡  |
-| c4 | 1.607967 | 0.740 → 0.736 | -1.04% | 侧视/斜侧视 |
-| c5 | 1.557774 | 0.807 → 0.804 | +0.70% | 侧视/斜侧视 |
-| c6 | 1.551388 | 0.848 → 0.857 | +0.70% | 侧视/斜侧视 |
+| a1 | 1.538772 | 0.674 → 0.671 | +0.70% | Side / oblique view |
+| a2 | 1.383380 | 0.532 → 0.533 | -0.17% | Occluded head, low confidence, provisional |
+| a3 | 1.535129 | 0.682 → 0.686 | +0.70% | Occluded  |
+| a4 | 1.522775 | 0.779 → 0.786 | +0.70% | Occluded  |
+| a5 | 1.594418 | 0.741 → 0.741 | +0.70% | Occluded  |
+| a6 | 1.514634 | 0.738 → 0.739 | -1.04% | Occluded  |
+| b2 | 1.750526 | 0.781 → 0.770 | -0.17% | Perspective  |
+| b3 | 1.673257 | 0.754 → 0.743 | -0.17% | Perspective  |
+| b4 | 1.724761 | 0.764 → 0.766 | -0.17% | Perspective  |
+| b5 | 1.788970 | 0.720 → 0.710 | +1.57% | Perspective and occlusion  |
+| b6 | 1.788443 | 0.769 → 0.765 | +1.57% | Side / oblique view |
+| t2 | 1.168630 | 0.895 → 0.903 | -1.04% | Side / oblique view |
+| t3 | 1.200685 | 0.780 → 0.791 | +0.70% | Side / oblique view |
+| t4 | 1.182166 | 0.751 → 0.760 | -0.17% | Side / oblique view |
+| c2 | 1.581507 | 0.639 → 0.633 | -0.17% | Side / oblique view |
+| c3 | 1.622181 | 0.750 → 0.745 | -0.17% | Occluded  |
+| c4 | 1.607967 | 0.740 → 0.736 | -1.04% | Side / oblique view |
+| c5 | 1.557774 | 0.807 → 0.804 | +0.70% | Side / oblique view |
+| c6 | 1.551388 | 0.848 → 0.857 | +0.70% | Side / oblique view |
 
-以下每格：**校正前 高清px / 美术px (偏差) → 校正后 高清px / 美术px (偏差)**。红色🔴代表超过名义容差；握柄没有任务阈值。
+Each cell gives **before: high-res px / art px (deviation) → after: high-res px / art px (deviation)**. Red 🔴 indicates nominal tolerance exceeded. There is no task threshold for grip length.
 
-## 头部与身体
+## Head and body
 
-| 帧 | 头高 | 头宽 | 肩胯 | 靴长 |
+| Frame | Head height | Head width | Shoulder to hip | Boot length |
 |---|---|---|---|---|
 | a1 | <span style="color:#d1242f">🔴 86.0 / 14.35 (-24.5%)</span> → <span style="color:#d1242f">🔴 132.0 / 22.02 (+15.9%)</span> | <span style="color:#d1242f">🔴 82.0 / 13.68 (-31.6%)</span> → <span style="color:#d1242f">🔴 127.0 / 21.19 (+5.9%)</span> | <span style="color:#d1242f">🔴 140.6 / 23.46 (-20.6%)</span> → <span style="color:#d1242f">🔴 216.4 / 36.10 (+22.1%)</span> | <span style="color:#d1242f">🔴 74.3 / 12.40 (-37.0%)</span> → 114.3 / 19.08 (-3.0%) |
-| a2 | <span style="color:#d1242f">🔴 81.0 / 13.51 (-28.9%)</span> → 111.0 / 18.52 (-2.5%) | 76.0 / 12.68（遮挡，可见下限） → 106.0 / 17.68（遮挡，可见下限） | <span style="color:#d1242f">🔴 139.3 / 23.25 (-21.4%)</span> → <span style="color:#d1242f">🔴 192.8 / 32.16 (+8.8%)</span> | <span style="color:#d1242f">🔴 69.0 / 11.51 (-41.5%)</span> → <span style="color:#d1242f">🔴 95.4 / 15.92 (-19.1%)</span> |
+| a2 | <span style="color:#d1242f">🔴 81.0 / 13.51 (-28.9%)</span> → 111.0 / 18.52 (-2.5%) | 76.0 / 12.68 (occluded, visible lower bound) → 106.0 / 17.68 (occluded, visible lower bound) | <span style="color:#d1242f">🔴 139.3 / 23.25 (-21.4%)</span> → <span style="color:#d1242f">🔴 192.8 / 32.16 (+8.8%)</span> | <span style="color:#d1242f">🔴 69.0 / 11.51 (-41.5%)</span> → <span style="color:#d1242f">🔴 95.4 / 15.92 (-19.1%)</span> |
 | a3 | <span style="color:#d1242f">🔴 79.0 / 13.18 (-30.6%)</span> → <span style="color:#d1242f">🔴 121.0 / 20.19 (+6.2%)</span> | <span style="color:#d1242f">🔴 87.0 / 14.51 (-27.4%)</span> → <span style="color:#d1242f">🔴 134.0 / 22.36 (+11.8%)</span> | <span style="color:#d1242f">🔴 135.8 / 22.65 (-23.4%)</span> → <span style="color:#d1242f">🔴 208.4 / 34.77 (+17.6%)</span> | <span style="color:#d1242f">🔴 85.9 / 14.33 (-27.1%)</span> → <span style="color:#d1242f">🔴 131.9 / 22.00 (+11.9%)</span> |
 | a4 | <span style="color:#d1242f">🔴 80.0 / 13.35 (-29.8%)</span> → <span style="color:#d1242f">🔴 122.0 / 20.35 (+7.1%)</span> | <span style="color:#d1242f">🔴 87.0 / 14.51 (-27.4%)</span> → <span style="color:#d1242f">🔴 133.0 / 22.19 (+10.9%)</span> | <span style="color:#d1242f">🔴 138.3 / 23.07 (-22.0%)</span> → <span style="color:#d1242f">🔴 210.6 / 35.13 (+18.8%)</span> | <span style="color:#d1242f">🔴 82.7 / 13.81 (-29.8%)</span> → <span style="color:#d1242f">🔴 126.0 / 21.02 (+6.9%)</span> |
 | a5 | <span style="color:#d1242f">🔴 82.0 / 13.68 (-28.0%)</span> → <span style="color:#d1242f">🔴 130.0 / 21.69 (+14.1%)</span> | <span style="color:#d1242f">🔴 89.0 / 14.85 (-25.8%)</span> → <span style="color:#d1242f">🔴 142.0 / 23.69 (+18.5%)</span> | <span style="color:#d1242f">🔴 151.0 / 25.18 (-14.8%)</span> → <span style="color:#d1242f">🔴 240.7 / 40.15 (+35.8%)</span> | <span style="color:#d1242f">🔴 81.7 / 13.63 (-30.7%)</span> → <span style="color:#d1242f">🔴 130.2 / 21.72 (+10.5%)</span> |
@@ -99,91 +99,91 @@ S2 单独武器图没有人物比例尺；按外圆环184px → key-A 72px匹配
 | c5 | <span style="color:#d1242f">🔴 74.0 / 12.35 (-35.0%)</span> → 115.0 / 19.19 (+1.0%) | <span style="color:#d1242f">🔴 83.0 / 13.85 (-30.8%)</span> → <span style="color:#d1242f">🔴 129.0 / 21.52 (+7.6%)</span> | <span style="color:#d1242f">🔴 117.4 / 19.59 (-33.7%)</span> → 182.9 / 30.51 (+3.2%) | <span style="color:#d1242f">🔴 78.5 / 13.09 (-33.4%)</span> → 122.3 / 20.40 (+3.7%) |
 | c6 | <span style="color:#d1242f">🔴 81.0 / 13.51 (-28.9%)</span> → <span style="color:#d1242f">🔴 126.0 / 21.02 (+10.6%)</span> | <span style="color:#d1242f">🔴 80.0 / 13.35 (-33.3%)</span> → <span style="color:#d1242f">🔴 124.0 / 20.69 (+3.4%)</span> | <span style="color:#d1242f">🔴 129.5 / 21.60 (-26.9%)</span> → <span style="color:#d1242f">🔴 200.8 / 33.51 (+13.4%)</span> | <span style="color:#d1242f">🔴 79.6 / 13.27 (-32.5%)</span> → 123.4 / 20.59 (+4.7%) |
 
-## 武器
+## Weapon
 
-| 帧 | 武器总长 | 轮毂 | 刀头厚度 | 握柄 |
+| Frame | Weapon length | Hub | Blade thickness | Grip |
 |---|---|---|---|---|
 | a1 | <span style="color:#d1242f">🔴 173.4 / 28.92 (-27.1%)</span> → <span style="color:#d1242f">🔴 266.8 / 44.51 (+12.1%)</span> | <span style="color:#d1242f">🔴 28.9 / 4.83 (-25.3%)</span> → <span style="color:#d1242f">🔴 44.5 / 7.43 (+14.9%)</span> | <span style="color:#d1242f">🔴 21.9 / 3.65 (-19.0%)</span> → <span style="color:#d1242f">🔴 33.6 / 5.61 (+24.6%)</span> | 82.1 / 13.70 (+1.6%) → 126.3 / 21.08 (+56.3%) |
-| a2 | N/A（遮挡） → N/A（遮挡） | <span style="color:#d1242f">🔴 21.2 / 3.54 (-45.2%)</span> → <span style="color:#d1242f">🔴 29.4 / 4.90 (-24.2%)</span> | <span style="color:#d1242f">🔴 18.2 / 3.04 (-32.4%)</span> → 25.2 / 4.21 (-6.5%) | N/A（遮挡） → N/A（遮挡） |
-| a3 | N/A（遮挡） → N/A（遮挡） | <span style="color:#d1242f">🔴 28.6 / 4.78 (-26.1%)</span> → <span style="color:#d1242f">🔴 44.0 / 7.33 (+13.4%)</span> | <span style="color:#d1242f">🔴 19.5 / 3.25 (-27.9%)</span> → <span style="color:#d1242f">🔴 29.9 / 4.99 (+10.7%)</span> | N/A（遮挡） → N/A（遮挡） |
-| a4 | N/A（遮挡） → N/A（遮挡） | <span style="color:#d1242f">🔴 28.6 / 4.78 (-26.1%)</span> → <span style="color:#d1242f">🔴 43.6 / 7.27 (+12.5%)</span> | <span style="color:#d1242f">🔴 21.5 / 3.58 (-20.5%)</span> → <span style="color:#d1242f">🔴 32.7 / 5.46 (+21.1%)</span> | N/A（遮挡） → N/A（遮挡） |
-| a5 | N/A（遮挡） → N/A（遮挡） | N/A（遮挡） → N/A（遮挡） | <span style="color:#d1242f">🔴 17.8 / 2.97 (-34.1%)</span> → 28.3 / 4.73 (+5.0%) | N/A（遮挡） → N/A（遮挡） |
-| a6 | N/A（遮挡） → N/A（遮挡） | N/A（遮挡） → N/A（遮挡） | 25.5 / 4.25 (-5.7%) → <span style="color:#d1242f">🔴 38.6 / 6.43 (+42.8%)</span> | N/A（遮挡） → N/A（遮挡） |
-| b2 | 147.0 / 24.52（透视，不判差） → 257.3 / 42.93（透视，不判差） | <span style="color:#d1242f">🔴 24.4 / 4.07 (-37.1%)</span> → <span style="color:#d1242f">🔴 42.7 / 7.12 (+10.2%)</span> | <span style="color:#d1242f">🔴 19.5 / 3.25 (-27.8%)</span> → <span style="color:#d1242f">🔴 34.1 / 5.69 (+26.4%)</span> | 50.0 / 8.34（透视，不判差） → 87.5 / 14.60（透视，不判差） |
-| b3 | 161.0 / 26.86（透视，不判差） → 269.4 / 44.95（透视，不判差） | <span style="color:#d1242f">🔴 25.5 / 4.25 (-34.2%)</span> → <span style="color:#d1242f">🔴 42.7 / 7.12 (+10.1%)</span> | <span style="color:#d1242f">🔴 14.1 / 2.36 (-47.6%)</span> → <span style="color:#d1242f">🔴 23.7 / 3.95 (-12.3%)</span> | 53.6 / 8.95（透视，不判差） → 89.7 / 14.97（透视，不判差） |
-| b4 | 163.4 / 27.26（透视，不判差） → 281.8 / 47.02（透视，不判差） | <span style="color:#d1242f">🔴 23.3 / 3.89 (-39.8%)</span> → 40.2 / 6.71 (+3.8%) | <span style="color:#d1242f">🔴 19.1 / 3.18 (-29.3%)</span> → <span style="color:#d1242f">🔴 32.9 / 5.49 (+22.0%)</span> | 44.6 / 7.43（透视，不判差） → 76.8 / 12.82（透视，不判差） |
-| b5 | N/A（遮挡） → N/A（遮挡） | <span style="color:#d1242f">🔴 28.0 / 4.67 (-27.7%)</span> → <span style="color:#d1242f">🔴 50.1 / 8.36 (+29.3%)</span> | <span style="color:#d1242f">🔴 14.8 / 2.48 (-45.0%)</span> → 26.6 / 4.43 (-1.6%) | N/A（遮挡） → N/A（遮挡） |
+| a2 | N/A (occluded) → N/A (occluded) | <span style="color:#d1242f">🔴 21.2 / 3.54 (-45.2%)</span> → <span style="color:#d1242f">🔴 29.4 / 4.90 (-24.2%)</span> | <span style="color:#d1242f">🔴 18.2 / 3.04 (-32.4%)</span> → 25.2 / 4.21 (-6.5%) | N/A (occluded) → N/A (occluded) |
+| a3 | N/A (occluded) → N/A (occluded) | <span style="color:#d1242f">🔴 28.6 / 4.78 (-26.1%)</span> → <span style="color:#d1242f">🔴 44.0 / 7.33 (+13.4%)</span> | <span style="color:#d1242f">🔴 19.5 / 3.25 (-27.9%)</span> → <span style="color:#d1242f">🔴 29.9 / 4.99 (+10.7%)</span> | N/A (occluded) → N/A (occluded) |
+| a4 | N/A (occluded) → N/A (occluded) | <span style="color:#d1242f">🔴 28.6 / 4.78 (-26.1%)</span> → <span style="color:#d1242f">🔴 43.6 / 7.27 (+12.5%)</span> | <span style="color:#d1242f">🔴 21.5 / 3.58 (-20.5%)</span> → <span style="color:#d1242f">🔴 32.7 / 5.46 (+21.1%)</span> | N/A (occluded) → N/A (occluded) |
+| a5 | N/A (occluded) → N/A (occluded) | N/A (occluded) → N/A (occluded) | <span style="color:#d1242f">🔴 17.8 / 2.97 (-34.1%)</span> → 28.3 / 4.73 (+5.0%) | N/A (occluded) → N/A (occluded) |
+| a6 | N/A (occluded) → N/A (occluded) | N/A (occluded) → N/A (occluded) | 25.5 / 4.25 (-5.7%) → <span style="color:#d1242f">🔴 38.6 / 6.43 (+42.8%)</span> | N/A (occluded) → N/A (occluded) |
+| b2 | 147.0 / 24.52 (perspective, deviation excluded) → 257.3 / 42.93 (perspective, deviation excluded) | <span style="color:#d1242f">🔴 24.4 / 4.07 (-37.1%)</span> → <span style="color:#d1242f">🔴 42.7 / 7.12 (+10.2%)</span> | <span style="color:#d1242f">🔴 19.5 / 3.25 (-27.8%)</span> → <span style="color:#d1242f">🔴 34.1 / 5.69 (+26.4%)</span> | 50.0 / 8.34 (perspective, deviation excluded) → 87.5 / 14.60 (perspective, deviation excluded) |
+| b3 | 161.0 / 26.86 (perspective, deviation excluded) → 269.4 / 44.95 (perspective, deviation excluded) | <span style="color:#d1242f">🔴 25.5 / 4.25 (-34.2%)</span> → <span style="color:#d1242f">🔴 42.7 / 7.12 (+10.1%)</span> | <span style="color:#d1242f">🔴 14.1 / 2.36 (-47.6%)</span> → <span style="color:#d1242f">🔴 23.7 / 3.95 (-12.3%)</span> | 53.6 / 8.95 (perspective, deviation excluded) → 89.7 / 14.97 (perspective, deviation excluded) |
+| b4 | 163.4 / 27.26 (perspective, deviation excluded) → 281.8 / 47.02 (perspective, deviation excluded) | <span style="color:#d1242f">🔴 23.3 / 3.89 (-39.8%)</span> → 40.2 / 6.71 (+3.8%) | <span style="color:#d1242f">🔴 19.1 / 3.18 (-29.3%)</span> → <span style="color:#d1242f">🔴 32.9 / 5.49 (+22.0%)</span> | 44.6 / 7.43 (perspective, deviation excluded) → 76.8 / 12.82 (perspective, deviation excluded) |
+| b5 | N/A (occluded) → N/A (occluded) | <span style="color:#d1242f">🔴 28.0 / 4.67 (-27.7%)</span> → <span style="color:#d1242f">🔴 50.1 / 8.36 (+29.3%)</span> | <span style="color:#d1242f">🔴 14.8 / 2.48 (-45.0%)</span> → 26.6 / 4.43 (-1.6%) | N/A (occluded) → N/A (occluded) |
 | b6 | <span style="color:#d1242f">🔴 131.7 / 21.97 (-44.7%)</span> → 235.5 / 39.28 (-1.0%) | <span style="color:#d1242f">🔴 21.2 / 3.54 (-45.3%)</span> → 37.9 / 6.33 (-2.1%) | <span style="color:#d1242f">🔴 17.3 / 2.88 (-36.1%)</span> → <span style="color:#d1242f">🔴 30.9 / 5.15 (+14.4%)</span> | 40.4 / 6.74 (-50.0%) → 72.3 / 12.06 (-10.6%) |
 | t2 | <span style="color:#d1242f">🔴 181.7 / 30.31 (-23.6%)</span> → <span style="color:#d1242f">🔴 212.3 / 35.42 (-10.8%)</span> | <span style="color:#d1242f">🔴 28.6 / 4.78 (-26.1%)</span> → <span style="color:#d1242f">🔴 33.5 / 5.58 (-13.6%)</span> | <span style="color:#d1242f">🔴 24.0 / 4.01 (-10.9%)</span> → 28.1 / 4.69 (+4.1%) | 56.0 / 9.35 (-30.7%) → 65.5 / 10.93 (-19.0%) |
 | t3 | <span style="color:#d1242f">🔴 253.8 / 42.34 (+6.7%)</span> → <span style="color:#d1242f">🔴 304.7 / 50.83 (+28.1%)</span> | <span style="color:#d1242f">🔴 29.7 / 4.95 (-23.4%)</span> → <span style="color:#d1242f">🔴 35.7 / 5.95 (-8.0%)</span> | <span style="color:#d1242f">🔴 22.9 / 3.82 (-15.2%)</span> → 27.5 / 4.59 (+1.8%) | 100.9 / 16.83 (+24.8%) → 121.1 / 20.21 (+49.8%) |
 | t4 | <span style="color:#d1242f">🔴 260.8 / 43.51 (+9.6%)</span> → <span style="color:#d1242f">🔴 308.3 / 51.44 (+29.6%)</span> | <span style="color:#d1242f">🔴 29.7 / 4.95 (-23.4%)</span> → <span style="color:#d1242f">🔴 35.1 / 5.86 (-9.4%)</span> | 26.2 / 4.37 (-3.0%) → <span style="color:#d1242f">🔴 31.0 / 5.17 (+14.7%)</span> | 103.8 / 17.32 (+28.4%) → 122.7 / 20.47 (+51.8%) |
 | c2 | <span style="color:#d1242f">🔴 173.0 / 28.86 (-27.3%)</span> → <span style="color:#d1242f">🔴 273.5 / 45.63 (+15.0%)</span> | <span style="color:#d1242f">🔴 28.6 / 4.78 (-26.1%)</span> → <span style="color:#d1242f">🔴 45.3 / 7.56 (+16.9%)</span> | <span style="color:#d1242f">🔴 20.4 / 3.40 (-24.4%)</span> → <span style="color:#d1242f">🔴 32.3 / 5.38 (+19.5%)</span> | 70.9 / 11.83 (-12.3%) → 112.1 / 18.71 (+38.7%) |
-| c3 | <span style="color:#d1242f">🔴 196.5 / 32.79 (-17.4%)</span> → <span style="color:#d1242f">🔴 318.8 / 53.19 (+34.0%)</span> | N/A（遮挡） → N/A（遮挡） | <span style="color:#d1242f">🔴 21.1 / 3.53 (-21.7%)</span> → <span style="color:#d1242f">🔴 34.3 / 5.72 (+27.0%)</span> | N/A（遮挡） → N/A（遮挡） |
+| c3 | <span style="color:#d1242f">🔴 196.5 / 32.79 (-17.4%)</span> → <span style="color:#d1242f">🔴 318.8 / 53.19 (+34.0%)</span> | N/A (occluded) → N/A (occluded) | <span style="color:#d1242f">🔴 21.1 / 3.53 (-21.7%)</span> → <span style="color:#d1242f">🔴 34.3 / 5.72 (+27.0%)</span> | N/A (occluded) → N/A (occluded) |
 | c4 | <span style="color:#d1242f">🔴 202.8 / 33.84 (-14.8%)</span> → <span style="color:#d1242f">🔴 326.1 / 54.41 (+37.1%)</span> | <span style="color:#d1242f">🔴 29.7 / 4.95 (-23.4%)</span> → <span style="color:#d1242f">🔴 47.7 / 7.97 (+23.2%)</span> | <span style="color:#d1242f">🔴 21.5 / 3.58 (-20.5%)</span> → <span style="color:#d1242f">🔴 34.5 / 5.76 (+27.9%)</span> | 70.8 / 11.81 (-12.4%) → 113.8 / 18.99 (+40.8%) |
 | c5 | <span style="color:#d1242f">🔴 209.8 / 35.00 (-11.8%)</span> → <span style="color:#d1242f">🔴 326.8 / 54.52 (+37.4%)</span> | <span style="color:#d1242f">🔴 29.7 / 4.95 (-23.4%)</span> → <span style="color:#d1242f">🔴 46.3 / 7.72 (+19.4%)</span> | <span style="color:#d1242f">🔴 23.8 / 3.98 (-11.7%)</span> → <span style="color:#d1242f">🔴 37.1 / 6.19 (+37.5%)</span> | 75.5 / 12.59 (-6.6%) → 117.6 / 19.62 (+45.4%) |
 | c6 | <span style="color:#d1242f">🔴 187.8 / 31.33 (-21.1%)</span> → <span style="color:#d1242f">🔴 291.4 / 48.61 (+22.5%)</span> | <span style="color:#d1242f">🔴 28.6 / 4.78 (-26.1%)</span> → <span style="color:#d1242f">🔴 44.4 / 7.41 (+14.6%)</span> | <span style="color:#d1242f">🔴 22.8 / 3.81 (-15.4%)</span> → <span style="color:#d1242f">🔴 35.4 / 5.91 (+31.3%)</span> | 59.1 / 9.86 (-26.9%) → 91.7 / 15.29 (+13.4%) |
 
-## 校正后仍超差的帧与建议
+## Frames still outside tolerance and suggested follow-up
 
-排序按最大「绝对偏差 / 该项容差」；不是审美评分。薄刃受标注误差与观察面影响明显。
+Ranked by the maximum "absolute deviation / tolerance for that metric". This measures deviation and carries no aesthetic score. Thin-blade results are particularly sensitive to annotation error and viewing angle.
 
-| 帧 | 仍超差项目 | 建议 |
+| Frame | Metrics still outside tolerance | Recommendation |
 |---|---|---|
-| c5 | 头宽 +7.6%；武器总长 +37.4%；轮毂 +19.4%；刀头厚度 +37.5% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| c4 | 头高 +10.6%；头宽 +13.4%；武器总长 +37.1%；轮毂 +23.2%；刀头厚度 +27.9% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| c3 | 头高 +7.1%；头宽 +17.6%；肩胯 -7.9%；武器总长 +34.0%；刀头厚度 +27.0% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| c2 | 头高 +8.9%；头宽 +20.1%；肩胯 +33.5%；靴长 -7.4%；武器总长 +15.0%；轮毂 +16.9%；刀头厚度 +19.5% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| a5 | 头高 +14.1%；头宽 +18.5%；肩胯 +35.8%；靴长 +10.5% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| t4 | 肩胯 +21.1%；武器总长 +29.6%；轮毂 -9.4%；刀头厚度 +14.7% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| b5 | 头高 +7.1%；肩胯 +12.4%；靴长 +12.7%；轮毂 +29.3% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| t3 | 头宽 +5.9%；肩胯 +7.3%；武器总长 +28.1%；轮毂 -8.0% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| a6 | 头高 +9.8%；头宽 +16.8%；肩胯 +21.8%；靴长 +9.0%；刀头厚度 +42.8% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| a1 | 头高 +15.9%；头宽 +5.9%；肩胯 +22.1%；武器总长 +12.1%；轮毂 +14.9%；刀头厚度 +24.6% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| a2 | 肩胯 +8.8%；靴长 -19.1%；轮毂 -24.2% | 头部受手遮挡，缩放仅暂定；先用无遮挡头部/相邻姿势复核，再判断人物与武器是否需重出。 |
-| c6 | 头高 +10.6%；头宽 +3.4%；肩胯 +13.4%；武器总长 +22.5%；轮毂 +14.6%；刀头厚度 +31.3% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| t2 | 肩胯 +9.1%；靴长 +24.1%；武器总长 -10.8%；轮毂 -13.6% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| a3 | 头高 +6.2%；头宽 +11.8%；肩胯 +17.6%；靴长 +11.9%；轮毂 +13.4%；刀头厚度 +10.7% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| a4 | 头高 +7.1%；头宽 +10.9%；肩胯 +18.8%；靴长 +6.9%；轮毂 +12.5%；刀头厚度 +21.1% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| b2 | 头高 +10.6%；肩胯 +15.5%；靴长 +18.2%；轮毂 +10.2%；刀头厚度 +26.4% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| b6 | 头高 +9.8%；头宽 +5.9%；肩胯 +16.3%；靴长 +11.0%；刀头厚度 +14.4% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| b4 | 肩胯 +12.7%；靴长 +14.8%；刀头厚度 +22.0% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
-| b3 | 靴长 +8.6%；轮毂 +10.1%；刀头厚度 -12.3% | 人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。 |
+| c5 | Head width +7.6%; Weapon length +37.4%; Hub +19.4%; Blade thickness +37.5% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| c4 | Head height +10.6%; Head width +13.4%; Weapon length +37.1%; Hub +23.2%; Blade thickness +27.9% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| c3 | Head height +7.1%; Head width +17.6%; Shoulder to hip -7.9%; Weapon length +34.0%; Blade thickness +27.0% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| c2 | Head height +8.9%; Head width +20.1%; Shoulder to hip +33.5%; Boot length -7.4%; Weapon length +15.0%; Hub +16.9%; Blade thickness +19.5% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| a5 | Head height +14.1%; Head width +18.5%; Shoulder to hip +35.8%; Boot length +10.5% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| t4 | Shoulder to hip +21.1%; Weapon length +29.6%; Hub -9.4%; Blade thickness +14.7% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| b5 | Head height +7.1%; Shoulder to hip +12.4%; Boot length +12.7%; Hub +29.3% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| t3 | Head width +5.9%; Shoulder to hip +7.3%; Weapon length +28.1%; Hub -8.0% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| a6 | Head height +9.8%; Head width +16.8%; Shoulder to hip +21.8%; Boot length +9.0%; Blade thickness +42.8% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| a1 | Head height +15.9%; Head width +5.9%; Shoulder to hip +22.1%; Weapon length +12.1%; Hub +14.9%; Blade thickness +24.6% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| a2 | Shoulder to hip +8.8%; Boot length -19.1%; Hub -24.2% | The hand obscures the head and the scale is provisional. Check against an unobscured head or adjacent pose before deciding whether to regenerate the character and weapon. |
+| c6 | Head height +10.6%; Head width +3.4%; Shoulder to hip +13.4%; Weapon length +22.5%; Hub +14.6%; Blade thickness +31.3% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| t2 | Shoulder to hip +9.1%; Boot length +24.1%; Weapon length -10.8%; Hub -13.6% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| a3 | Head height +6.2%; Head width +11.8%; Shoulder to hip +17.6%; Boot length +11.9%; Hub +13.4%; Blade thickness +10.7% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| a4 | Head height +7.1%; Head width +10.9%; Shoulder to hip +18.8%; Boot length +6.9%; Hub +12.5%; Blade thickness +21.1% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| b2 | Head height +10.6%; Shoulder to hip +15.5%; Boot length +18.2%; Hub +10.2%; Blade thickness +26.4% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| b6 | Head height +9.8%; Head width +5.9%; Shoulder to hip +16.3%; Boot length +11.0%; Blade thickness +14.4% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| b4 | Shoulder to hip +12.7%; Boot length +14.8%; Blade thickness +22.0% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
+| b3 | Boot length +8.6%; Hub +10.1%; Blade thickness -12.3% | The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them. |
 
-## 最差的5帧
+## Five worst frames
 
-- **c5**：头宽 +7.6%；武器总长 +37.4%；轮毂 +19.4%；刀头厚度 +37.5%。人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。
-- **c4**：头高 +10.6%；头宽 +13.4%；武器总长 +37.1%；轮毂 +23.2%；刀头厚度 +27.9%。人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。
-- **c3**：头高 +7.1%；头宽 +17.6%；肩胯 -7.9%；武器总长 +34.0%；刀头厚度 +27.0%。人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。
-- **c2**：头高 +8.9%；头宽 +20.1%；肩胯 +33.5%；靴长 -7.4%；武器总长 +15.0%；轮毂 +16.9%；刀头厚度 +19.5%。人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。
-- **a5**：头高 +14.1%；头宽 +18.5%；肩胯 +35.8%；靴长 +10.5%。人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。
+- **c5**: Head width +7.6%; Weapon length +37.4%; Hub +19.4%; Blade thickness +37.5%. The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them.
+- **c4**: Head height +10.6%; Head width +13.4%; Weapon length +37.1%; Hub +23.2%; Blade thickness +27.9%. The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them.
+- **c3**: Head height +7.1%; Head width +17.6%; Shoulder to hip -7.9%; Weapon length +34.0%; Blade thickness +27.0%. The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them.
+- **c2**: Head height +8.9%; Head width +20.1%; Shoulder to hip +33.5%; Boot length -7.4%; Weapon length +15.0%; Hub +16.9%; Blade thickness +19.5%. The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them.
+- **a5**: Head height +14.1%; Head width +18.5%; Shoulder to hip +35.8%; Boot length +10.5%. The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them.
 
-## 总体结论与验证
+## Overall results and validation
 
-- 共19帧，头模板尺度归一后最大残差 1.57%；模板数值目标±2%：达到。a2受遮挡仅暂定，模板自洽不能证明其隐藏头部达标。独立头高/头宽仍有差异，不能宣称全部真实头部大小已在±2%。
-- 19/19帧仍有已测项超差。整帧等比缩放只能消除整体大小差异，无法消除身体/武器内部比例差异。没有对武器执行任何单独修形。
-- 自检：NCC已知位置、x范围重叠的连通域、19帧选择、青色保留、单标量仿射、输出重新加载；输入SHA256前后核对不变。
-- `consistency-sheet.png`：按动作分四行，第一列均为idle对照；所有帧同一120px密度，叠加120px站立线、头顶线、脚底线和模板框。
-- `consistency-weapon.png`：人工掩膜只提取可见武器并排除手部；不旋转、不补绘。可见轮毂按中心对齐；a5/a6/c3只能按可见接收部近似定位，标O*，不能用于精确中心比较。诊断掩膜不用于正常帧导出。
-- 图像视觉核对：需生成后打开两张PNG；本报告末尾可附当次核对记录，重跑会覆盖该记录。
+- Across 19 frames, maximum residual after head-template normalization was 1.57%, meeting the ±2% numerical target. Occlusion makes a2 provisional. Template agreement does not verify its hidden head. Independent head height and width still differ, so actual head sizes are not all confirmed within ±2%.
+- 19/19 frames still exceed at least one measured tolerance. Uniform whole-frame scaling corrects overall size, leaving internal body and weapon proportions unchanged. The weapon received no independent reshaping.
+- Self-checks covered NCC at a known position, connected components with overlapping x ranges, selection of 19 frames, cyan retention, single-scalar affine transforms and reopened output. Input SHA256 hashes matched before and after.
+- `consistency-sheet.png` groups actions in four rows, with idle first in each row. All frames use the same 120px density. Overlays mark the 120px standing line, crown, soles and template box.
+- `consistency-weapon.png` uses manual masks to isolate visible weapons and exclude hands, without rotating or filling the art. Visible hubs align by center. For a5/a6/c3, O* marks approximate receiver-based positions unsuitable for precise center comparisons. Normal exports omit these diagnostic masks.
+- Visual check: open both PNGs after generating them. Append review notes to the end of this report if needed. Rerunning overwrites the notes.
 
-### 切分记录
+### Component extraction
 
-| 行 | 主连通域 | 保留的青色像素 | 去背丢失青色 |
+| Row | Main components | Cyan pixels kept | Cyan pixels lost to keying |
 |---|---:|---:|---:|
 | a | 6 | 1931 | 0 |
 | b | 6 | 1399 | 0 |
 | t | 4 | 2109 | 0 |
 | c | 6 | 2477 | 0 |
 
-### 输入校验
+### Input verification
 
-- `assets/characters/elias_final/source/final_combo/rows/raw/combo_a_c2.png`：`48d70944b6cf750229a80379bf8807d13e6cf829369138c120e90492ebaa6cf6`
-- `assets/characters/elias_final/source/final_combo/rows/raw/combo_b_c2.png`：`d48e8c43109a7277a60b9d1d9b85de15946ce7ebb5a05ef1356f85d88efcbabd`
-- `assets/characters/elias_final/source/final_combo/rows/raw/combo_t_c2.png`：`a3bd7e260224ccff1d6a12f127893bd14bfebf39f36262a81b8b29888fc89ab7`
-- `assets/characters/elias_final/source/final_combo/rows/raw/combo_c_c2.png`：`15792091ac25e9239b93c6480baab8f6cc7b7967d9196659f244e8ca6cb85bc9`
-- `assets/characters/elias_final/design/identity/key_A_cut.png`：`6a335db1de72024a737b09ab67b5fdded41c94b3bb7a3d320301509444993f0e`
-- `assets/characters/elias_final/design/keys/S2_arc_cutter.png`：`71840d0bb7d4b53441a04a2bb711a008ed868b96de45d4b842dc9edc3df1c9eb`
-- `assets/characters/elias_final/source/scale_final_v3.json`：`bae50b0ea133f5af3c11ce18b723b80997094fdb76c6913b18cc6834ec46010c`
-- `game/assets/characters/elias/manifest.json`：`26837a19086a14c78092f367961d0f673ad5a707c5a1efc935bcfb1e337621dd`
-- `game/assets/characters/elias/sprites/char_elias_idle_armed.png`：`d5d457e0ed39b909607f06874b8911225364146ca302946b411d8e6a7a4a1550`
-- `game/assets/characters/elias/sprites/char_elias_stow.png`：`aa97f1b7542ec45a72667bdedd1574c82e27c7c21423d7041857060530d97f9b`
+- `assets/characters/elias_final/source/final_combo/rows/raw/combo_a_c2.png`: `48d70944b6cf750229a80379bf8807d13e6cf829369138c120e90492ebaa6cf6`
+- `assets/characters/elias_final/source/final_combo/rows/raw/combo_b_c2.png`: `d48e8c43109a7277a60b9d1d9b85de15946ce7ebb5a05ef1356f85d88efcbabd`
+- `assets/characters/elias_final/source/final_combo/rows/raw/combo_t_c2.png`: `a3bd7e260224ccff1d6a12f127893bd14bfebf39f36262a81b8b29888fc89ab7`
+- `assets/characters/elias_final/source/final_combo/rows/raw/combo_c_c2.png`: `15792091ac25e9239b93c6480baab8f6cc7b7967d9196659f244e8ca6cb85bc9`
+- `assets/characters/elias_final/design/identity/key_A_cut.png`: `6a335db1de72024a737b09ab67b5fdded41c94b3bb7a3d320301509444993f0e`
+- `assets/characters/elias_final/design/keys/S2_arc_cutter.png`: `71840d0bb7d4b53441a04a2bb711a008ed868b96de45d4b842dc9edc3df1c9eb`
+- `assets/characters/elias_final/source/scale_final_v3.json`: `bae50b0ea133f5af3c11ce18b723b80997094fdb76c6913b18cc6834ec46010c`
+- `game/assets/characters/elias/manifest.json`: `26837a19086a14c78092f367961d0f673ad5a707c5a1efc935bcfb1e337621dd`
+- `game/assets/characters/elias/sprites/char_elias_idle_armed.png`: `d5d457e0ed39b909607f06874b8911225364146ca302946b411d8e6a7a4a1550`
+- `game/assets/characters/elias/sprites/char_elias_stow.png`: `aa97f1b7542ec45a72667bdedd1574c82e27c7c21423d7041857060530d97f9b`

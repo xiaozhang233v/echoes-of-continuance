@@ -1,177 +1,177 @@
-# Quick Design Spec：Elias 中弹反应（炮犬导弹）
+# Quick Design Spec: Elias's reaction to gun hound missiles
 
 **Type**: Addition
-**System**: Elias 受击 / 炮犬射击
-**GDD Reference**: `design/gdd/enemies.md` C2 炮犬；`design/quick-specs/elias-motion-feel-tweak-2026-10-14.md`（hurt 14 tick、`cancel_from` 11）
+**System**: Elias hit reactions / gun hound fire
+**GDD Reference**: `design/gdd/enemies.md` C2 gun hound. `design/quick-specs/elias-motion-feel-tweak-2026-10-14.md` (hurt lasts 14 ticks, `cancel_from` 11).
 **Date**: 2026-10-28
-**状态**:
-- 主程 2026-10-28 批准。
-- 同日修订：同一轮的导弹连续命中、每发扣血，两轮射击之间留 2.5 s 空当（取代最初的"擦弹穿过"）。
-- 正面/背面：先转身，只做正面中弹。
-- 画面：地面选候选 2，空中选候选 2。
+**Status**:
+- Approved by the lead programmer on 2026-10-28.
+- Revised the same day: missiles in a volley hit consecutively and each deals damage. Leave 2.5 s between volleys (replaces the initial "graze and pass through").
+- Front/back: turn first and always show a frontal impact.
+- Art: ground candidate 2, air candidate 2.
 
 ## Change Summary
 
-炮犬的导弹（子弹）打中 Elias 时，不再播通用 hurt，改播专门的中弹动作（地面、空中各一套），配冲击爆点、顿帧、远离导弹方向的击退和震屏。同一轮后面的导弹不会穿过他，会连续命中，每发扣血。为了给玩家反应时间，两轮射击之间至少隔 2.5 s。
+When a gun hound's missile (bullet) hits Elias, replace generic hurt with a dedicated ground or air reaction, an impact burst, hitstop, knockback away from the incoming projectile and screen shake. Later missiles in the volley hit in succession and each deals damage instead of passing through. Allow at least 2.5 s between volleys for player reaction.
 
 ## Motivation
 
-现在子弹命中时，只有 14 tick 的通用 hurt 和闪白，子弹直接消失；无敌期间的后续子弹也悄悄消失。玩家看不清自己被什么、从哪边打中。
+Currently a bullet hit plays only 14 ticks of generic hurt and a white flash before the bullet vanishes. Further bullets during invulnerability also disappear silently. Players cannot tell what hit them or from where.
 
-主程的要求：导弹打中之后，后面的导弹不能穿过去，要连续命中；作为代价，两轮之间给出几秒射击空当，但不能太长。（MDA：Sensation、Challenge）
+The lead's requirement: once a missile hits, subsequent missiles must also make contact. In exchange, leave a few seconds between volleys, but keep the gap reasonably short. (MDA: Sensation, Challenge)
 
-通用 hurt 不改，其他伤害来源照旧。
+Keep generic hurt and all other damage sources as they are.
 
 ## Design Delta
 
-现行规则（`design/gdd/enemies.md` C2 炮犬，"射击"）：
+Current rule (`design/gdd/enemies.md`, C2 gun hound, "Firing"):
 
-> 先站定，站定就是预警；然后背上的发射器连射一轮看得见的实体弹。墙能挡子弹，闪避的无敌时间能穿过去，也能跳起来躲。
+> It stands still first as its warning, then fires a visible volley of physical rounds from its back launcher. Walls block them. Dodge invulnerability lets the player pass through them, or the player can jump to evade them.
 
-在末尾加上：
+Append:
 
-> 打中 Elias 时，他做中弹反应（`design/quick-specs/elias-shot-reaction-2026-10-28.md`）；同一轮后面的导弹也会连续命中，每发扣血；两轮射击之间至少隔 2.5 s。
+> On hitting Elias, play his shot reaction (`design/quick-specs/elias-shot-reaction-2026-10-28.md`). Later missiles in the same volley also hit consecutively and each deals damage. Leave at least 2.5 s between volleys.
 
 ## New Rules / Values
 
-### 1 命中时依次判断
+### 1. Resolve hits in this order
 
-导弹进入 Elias 的受击框时，按下面的顺序判断：
+When a missile enters Elias's hurtbox, check in sequence:
 
-1. **穿过：** 处在滑铲的无敌窗内（slide tick 4–15）。没有任何效果，和现在一样。滑铲是唯一能穿过导弹的办法。
-2. **挡下：** 正受到**其他来源**的无敌保护，包括 knockdown 全程、复活无敌、被巡犬或电弧等打中后的 0.8 s。
-   - 导弹在他身上炸开：小火花，强度 0.35，配一个 0.05 s 的小琥珀光。
-   - 不扣血、不播动作、不顿帧、不震屏、不闪白。
-3. **压住时中弹：** 正被巡犬压住。见第 6 节。
-4. **中弹：** 以上都不是。扣 1 血（炮犬的 `damage`），进入中弹反应。
-   - 打掉最后一滴血时直接播死亡动作，爆点、顿帧和震屏照常。
-- 第 2 条之外，导弹碰到 Elias 一律在接触点停下并炸开，不会穿过去。
+1. **Pass through:** Inside slide invulnerability (slide ticks 4–15). No effect, as before. Sliding is the only way to pass through a missile.
+2. **Block:** Protected by invulnerability from **another source**, including the entire knockdown, respawn protection or the 0.8 s after a patrol hound, arc or similar attack.
+   - The missile bursts on contact with a small spark of intensity 0.35 and a small amber light for 0.05 s.
+   - No damage, animation, hitstop, shake or white flash.
+3. **Hit while pinned:** A patrol hound is pinning Elias. See section 6.
+4. **Hit:** None of the above. Lose 1 health (the gun hound's `damage`) and enter the shot reaction.
+   - If this removes the last health point, play death directly, retaining impact burst, hitstop and shake.
+- Apart from rule 2, missiles that make contact with Elias always stop and explode at contact without passing through.
 
-### 2 地面和空中共用的部分
+### 2. Shared ground and air behavior
 
-| 项目 | 值 | 理由 |
+| Item | Value | Reason |
 |---|---|---|
-| 顿帧 | 一轮的第 1 发命中 6 tick（0.10 s），之后每发 3 tick | 自己的三连击是 3/4/7 tick，击杀 8 tick。挨打要比自己出手重一点；后续几发减半，三发连冻不会拖到 0.3 s |
-| 震屏 | 每发 trauma 0.45，可以累加，上限 1 | 第 1 发起始约 1.8×1.2 px，和自己的第 3 击相同 |
-| 闪白 | 片段第 0–1 tick 的 `flash_white` 事件 | 不画进精灵 |
-| 无敌 | 0.8 s（48 tick），从命中算起；**只挡其他敌人，不挡导弹** | 导弹要能连续命中 |
-| 朝向 | 先转身面向导弹飞来的方向 | 画的是正面中弹，见第 5 节 |
-| 击退方向 | 导弹飞行速度水平分量的方向，不用两点位置差 | 从平台上斜着往下打也不会推反。水平分量为 0 时，往当前朝向的反方向退 |
-| 爆点 | 接触点，见第 8 节 | — |
+| Hitstop | First hit of a volley: 6 ticks (0.10 s). Later hits: 3 ticks each | Elias's own combo uses 3/4/7 ticks and 8 on a kill. Being hit should feel slightly heavier than attacking. Halve subsequent stops so three hits do not freeze play for 0.3 s |
+| Screen shake | Trauma 0.45 per hit, accumulates up to 1 | Initial displacement about 1.8×1.2 px on hit 1, matching Elias's third combo hit |
+| White flash | `flash_white` event at clip ticks 0–1 | Keep it out of the sprite drawings |
+| Invulnerability | 0.8 s (48 ticks) from impact. **Blocks other enemies only, never missiles** | Missiles must be able to hit consecutively |
+| Facing | Turn to face the incoming missile | Frontal impact art, see section 5 |
+| Knockback direction | Use the horizontal component of missile velocity rather than the difference between two positions | Firing diagonally down from a platform cannot reverse the push. If the horizontal component is 0, move opposite the current facing |
+| Burst | At contact point, see section 8 | — |
 
-### 3 地面片段 `shot_hit`：3 张新画（候选 2）
+### 3. Ground clip `shot_hit`: 3 new drawings (candidate 2)
 
-| 帧 | 画 | tick | 根运动（画布 px/s） |
+| Frame | Drawing | Ticks | Root motion (canvas px/s) |
 |---|---|---|---|
-| S0 冲击 | 胸口中弹，上身猛地后折，头往后甩，双臂甩开，膝盖一软，围巾往前甩 | 6（0–5） | 300 → 200 |
-| S1 踉跄 | 后退半步，弓背，护腕手护住胸口，另一只手低垂 | 8（6–13） | 200 → 0 |
-| S2 稳住 | 半蹲稳住，护腕手仍在胸前，抬头盯着射手 | 8（14–21） | 0 |
+| S0 impact | Shot in the chest. Torso snaps back, head whips back, arms fling apart, knees buckle, scarf flicks forward | 6 (0–5) | 300 → 200 |
+| S1 stagger | Half step backward, back hunched, bracer hand guards chest, other hand hangs low | 8 (6–13) | 200 → 0 |
+| S2 steady | Regains balance in half crouch, bracer hand at chest, head raised to watch shooter | 8 (14–21) | 0 |
 
-- 共 22 tick（0.37 s），`cancel_from` 为 16（锁定 0.27 s），播完接 idle。
-- 一发的击退约 38 px（S0 25 px + S1 13 px），比一个身宽稍多；现在的 hurt 只有约 15 px。
-- 对照：hurt 14 tick、锁 11 tick；knockdown 48 tick、锁 40 tick。
+- 22 ticks total (0.37 s), `cancel_from` 16 (0.27 s lock). Finish into idle.
+- Knockback per hit about 38 px (S0 25 px + S1 13 px), a little over one body width. Existing hurt moves about 15 px.
+- Comparison: hurt 14 ticks, locked 11. Knockdown 48 ticks, locked 40.
 
-### 4 空中片段 `shot_hit_air`：3 张新画（候选 2）
+### 4. Air clip `shot_hit_air`: 3 new drawings (candidate 2)
 
-| 帧 | 画 | tick |
+| Frame | Drawing | Ticks |
 |---|---|---|
-| A0 冲击 | 在空中被打得上身后仰，腿往前甩，手臂张开，围巾往前甩 | 6 |
-| A1 后翻 | 身体后倾，收膝，护腕手护住头胸 | 8 |
-| A2 回正 | 恢复直立的下落姿势，双臂张开保持平衡，看向射手 | 6 |
+| A0 impact | Torso bends back in midair, legs swing forward, arms spread, scarf snaps forward | 6 |
+| A1 backward tumble | Lean back, tuck knees, protect head and chest with bracer hand | 8 |
+| A2 straighten | Return to upright falling posture, arms spread for balance, looking at shooter | 6 |
 
-- 共 20 tick，`cancel_from` 为 14，播完接 jump_fall。
-- **判定为空中：** 命中那一刻 `is_on_floor()` 为假。
-- **水平击退：** 速度为远离方向 × 260 px/s，按现有空中反应规则每秒衰减 900，大约退 37 px。
-- **竖直速度：** 取 min(vy, −160)，被轻轻往上顶一下，之后照常受重力。
-- 二段跳次数不变。
-- **落地：**
-  - 锁定期内（前 14 tick）落地：接地面 `shot_hit` 的第 6 tick（S1 踉跄）继续播，锁定到地面片段的第 16 tick 为止。
-  - 锁定期过后落地：正常落地动作。
+- 20 ticks total, `cancel_from` 14. Finish into jump_fall.
+- **Airborne condition:** `is_on_floor()` is false at the moment of impact.
+- **Horizontal knockback:** Velocity is the away direction × 260 px/s, decaying at 900 per second under existing aerial reaction rules, for about 37 px of displacement.
+- **Vertical velocity:** Use min(vy, −160) for a small upward bump, then apply normal gravity.
+- Double-jump count stays unchanged.
+- **Landing:**
+  - During lock (first 14 ticks): continue at tick 6 of ground `shot_hit` (S1 stagger) and remain locked until ground clip tick 16.
+  - After lock: normal landing animation.
 
-### 5 正面和背面
+### 5. Front and back
 
-一律先转身面向射手，只做正面中弹。这和 slice 里现有的 hurt、knockdown 一致（`face_attacker_on_hurt` 已开）。
+Always turn toward the shooter first and use a frontal reaction. This matches existing slice hurt and knockdown (`face_attacker_on_hurt` is enabled).
 
-### 6 中弹打断其他动作
+### 6. Shot interrupts
 
-| 中弹时正在 | 结果 |
+| Action when hit | Result |
 |---|---|
-| 三连击 | 中弹优先：连击取消，缓冲的下一击作废 |
-| 滑铲，在无敌窗内（tick 4–15） | 导弹穿过，无效果 |
-| 滑铲，在无敌窗外（tick 0–3、16 以后） | 滑铲取消，播 `shot_hit`；头顶有障碍、站不起来时保持低身，和现在的 hurt 一样 |
-| 被巡犬压住 | 扣血、闪白、爆点、顿帧、震屏，但**不播中弹动作、不击退**，继续 pinned；压住期间的扣血节奏不变 |
-| pin_break、deflect、推（K） | 被中弹反应取代 |
-| 中弹反应进行中（同一轮的下一发） | 从 S0 重新播，重新击退，见第 7 节 |
-| knockdown 或其他来源的无敌 | 挡下（第 1 节第 2 条） |
+| Three-hit combo | Shot takes priority. Cancel combo and discard buffered next hit |
+| Sliding inside invulnerability (ticks 4–15) | Missile passes through with no effect |
+| Sliding outside invulnerability (ticks 0–3, 16 onward) | Cancel slide and play `shot_hit`. Stay low under an obstruction that prevents standing, as in existing hurt |
+| Pinned by patrol hound | Damage, flash, burst, hitstop and shake, **without shot animation or knockback**. Remain pinned. Keep the pin damage cadence |
+| pin_break, deflect, shove (K) | Replace with shot reaction |
+| Already in a shot reaction (next missile in volley) | Restart at S0 and reapply knockback, section 7 |
+| Knockdown or other-source invulnerability | Block (section 1, rule 2) |
 
-### 7 同一轮后面的导弹（连续命中）
+### 7. Later missiles in the same volley (consecutive hits)
 
-- 炮犬一轮 3 发，间隔 8 tick，弹速 520 px/s，前后相距约 70 px。第 1 发命中后，第 2、3 发大约在 +10、+20 tick 到达。
-- **每发都命中，每发扣 1 血。** 一轮全中扣 3 血（Elias 共 5 血）。
-- 每发都从 S0 重新播中弹动作，并重新施加击退。一轮全中大约退 110 px。
-- 顿帧按第 2 节：第 1 发 6 tick，之后每发 3 tick。震屏每发累加。
-- 在空中时，每发都重新往上顶一下（vy 取 min(vy, −160)）。
-- 导弹到底时只停在接触点炸开，不会穿过 Elias。
+- The gun hound fires 3 missiles per volley, 8 ticks apart at 520 px/s, separated by about 70 px. After hit 1, hits 2 and 3 arrive at about +10 and +20 ticks.
+- **Each missile hits and removes 1 health.** A full volley costs 3 health (Elias has 5).
+- Each restarts the reaction at S0 and reapplies knockback. A full volley pushes about 110 px.
+- Hitstop per section 2: 6 ticks on the first, then 3 ticks each. Shake accumulates per missile.
+- In midair, every missile bumps Elias up again (vy becomes min(vy, −160)).
+- At impact the missile stops and explodes at contact. It cannot pass through Elias.
 
-### 8 冲击爆点（命中时）
+### 8. Impact burst (on hit)
 
-- **特效条：** 程序生成的像素特效条，6 帧共 12 tick，`assets/characters/elias_final/source/shot_fx.py`。主程 2026-10-28 确认外观。
-  - `shot_impact` 不受光：白热的不规则星芒，尖角长短不一，不画圆也不画圆环；然后带琥珀边碎成几片，最后剩锈色余烬。
-  - `shot_impact_smoke` 受场景光：炭灰烟团（密度场，沿抛出方向拉长），朝导弹来的方向散开，抖动着消失。
-  - 只水平翻转，不旋转。从第 2 帧开始播，这样顿帧期间定格的是完整的星芒。
-- **同时触发：** FeelFx 火花（强度 1.0，朝导弹来的方向偏上）、碎屑（强度 0.5）、白热点光。
-- **颜色：** #fff3d0、#e8a23a、#8a5638、#36373d，以及 Scout 的烟灰色。没有红色。
-- 白闪只通过 `flash_white` 事件实现，不画进任何精灵。
+- **Effect strips:** Procedural pixel effects, 6 frames over 12 ticks, `assets/characters/elias_final/source/shot_fx.py`. The lead confirmed the appearance on 2026-10-28.
+  - Unlit `shot_impact`: irregular white-hot star with uneven spikes. No disk or ring. It fractures into amber-edged fragments, ending as rust-colored embers.
+  - Scene-lit `shot_impact_smoke`: charcoal smoke puffs (density field stretched along ejection), scattering toward the incoming missile and jittering as they fade.
+  - Flip horizontally only, without rotation. Start on frame 2 so hitstop freezes a complete starburst.
+- **Simultaneously trigger:** FeelFx sparks (intensity 1.0, angled upward toward incoming fire), debris (intensity 0.5) and a white-hot point light.
+- **Colors:** #fff3d0, #e8a23a, #8a5638, #36373d and Scout smoke gray. No red.
+- White flash is entirely the `flash_white` event. Never paint it into a sprite.
 
-### 9 两轮射击之间的空当（新增）
+### 9. Gap between volleys (new)
 
-- 从上一轮最后一发到下一轮第一发，至少隔 2.5 s；现在约 1.2 s（装填 0.67 s + 站定预警 0.4 s）。
-- 装填完后，炮犬在射程内原地瞄准等待，然后站定预警 0.4 s 再开火。保持距离、后退的规则不变。
-- 第一轮不受影响，发现 Elias 后照常立刻站定。
-- 装填的弱点窗口不变。等待期间打它，照常进 hurt。
+- At least 2.5 s from the last missile of one volley to the first of the next. Currently about 1.2 s (reload 0.67 s + stationary warning 0.4 s).
+- After reloading, the gun hound waits and aims in place within range, then gives its 0.4 s stationary warning and fires. Keep spacing and retreat rules.
+- The first volley is unaffected. On detecting Elias, the dog immediately stands still as usual.
+- The reload vulnerability window stays unchanged. A hit while waiting enters hurt as usual.
 
 ## Tuning Knobs
 
-| 参数 | 默认 | 范围 | 位置 |
+| Parameter | Default | Range | Location |
 |---|---|---|---|
-| `shell_hit_stop_ticks` | 6 | 4–10 | `HoundVariant` Tuning（一轮的第 1 发） |
-| `shell_follow_hit_stop_ticks` | 3 | 0–6 | `HoundVariant` Tuning（同一轮之后的每发） |
+| `shell_hit_stop_ticks` | 6 | 4–10 | `HoundVariant` Tuning (first hit in volley) |
+| `shell_follow_hit_stop_ticks` | 3 | 0–6 | `HoundVariant` Tuning (each subsequent hit in same volley) |
 | `shell_trauma` | 0.45 | 0.3–0.6 | `HoundVariant` Tuning |
-| `shell_blocked_spark` | 0.35 | 0.2–0.5 | `HoundVariant` Tuning（挡下时的火花） |
+| `shell_blocked_spark` | 0.35 | 0.2–0.5 | `HoundVariant` Tuning (sparks on block) |
 | `gun_volley_gap` | 2.5 s | 2.0–3.0 | `HoundVariant` Tuning |
 | `shot_air_knockback` | 260 px/s | 180–340 | `EchoPlayer` export |
 | `shot_air_lift` | 160 px/s | 0–240 | `EchoPlayer` export |
-| 帧时长、地面击退、`cancel_from` | 见第 3、4 节 | — | Elias manifest（`retime_final.py`） |
+| Frame timing, ground knockback, `cancel_from` | See sections 3 and 4 | — | Elias manifest (`retime_final.py`) |
 
 ## Affected Systems
 
-| 系统 | 影响 | 处理 |
+| System | Impact | Handling |
 |---|---|---|
-| `game/player/player.gd` | 新增 `shot_hit()`（返回命中、挡下或穿过）；导弹专用的无敌判定；同一轮重播；空中中弹落地接地面片段 | 等"敌人实体化"会话改完再动，只做针对性修改 |
-| `game/enemies/variants/hound_variant.gd` | Slug 改为调用 `shot_hit()`、按结果放特效、记一轮的第几发；炮犬加 `gun_volley_gap` | 同上 |
-| `game/player/elias_visual.gd` | 映射 `shot_hit`、`shot_hit_air`；同一状态再次命中时重播；空中接地面 | 本次修改 |
-| `game/core/feel/feel_fx.gd` | `shot_burst()`、`StripFx` | 本次修改 |
-| Elias 导出（`assets/characters/elias_final/`） | 新增 2 个片段和 2 条特效条，只加在 120 版；88 版逐字节不变 | 本次修改 |
-| `design/gdd/enemies.md` | C2 炮犬"射击"末尾加一句 | 主程已批准 |
+| `game/player/player.gd` | Add `shot_hit()` returning hit, blocked or passed through. Missile-specific invulnerability, replay within volleys, air-to-ground shot landing | Wait for the "solid enemies" session to finish, then make targeted changes only |
+| `game/enemies/variants/hound_variant.gd` | Slug calls `shot_hit()`, dispatches effects by result, tracks volley shot index. Add `gun_volley_gap` to gun hound | As above |
+| `game/player/elias_visual.gd` | Map `shot_hit` and `shot_hit_air`, replay on another hit in the same state, support air-to-ground | Change in this pass |
+| `game/core/feel/feel_fx.gd` | `shot_burst()`, `StripFx` | Change in this pass |
+| Elias export (`assets/characters/elias_final/`) | Add 2 clips and 2 effect strips only to the 120 version. Preserve the 88 version byte for byte | Change in this pass |
+| `design/gdd/enemies.md` | Append one sentence to C2 gun hound "Firing" | Lead approved |
 
 ## Acceptance Criteria
 
-- [ ] 地面中弹播 `shot_hit`，空中中弹播 `shot_hit_air`（无头测试）
-- [ ] 击退方向就是导弹飞行方向，从平台上斜射也一样（无头测试）
-- [ ] 同一轮的第 2 发在中弹后的无敌期内照样命中，扣血，重新播 S0（无头测试）
-- [ ] knockdown 无敌期内导弹炸开，不扣血（无头测试）
-- [ ] 滑铲无敌窗内导弹照样穿过：不扣血，不炸开（无头测试）
-- [ ] 被压住时中弹：扣血，但不击退、不打断 pinned（无头测试）
-- [ ] 两轮射击的间隔 ≥ 2.5 s（无头测试）
-- [ ] 顿帧第 1 发 6 tick、之后 3 tick，震屏每发 0.45；截图存到 `production/qa/evidence/elias-shot-reaction/`
-- [ ] 不回归：其他伤害来源仍走 hurt 或 knockdown；88 版重建逐字节不变；现有测试套件全部通过
+- [ ] Ground hit plays `shot_hit`, airborne hit plays `shot_hit_air` (headless test)
+- [ ] Knockback follows the missile's direction even when fired diagonally from a platform (headless test)
+- [ ] Second missile of a volley hits during shot invulnerability, deals damage and restarts S0 (headless test)
+- [ ] Missile explodes during knockdown invulnerability without damage (headless test)
+- [ ] Missile still passes through inside the slide invulnerability window, with no damage or explosion (headless test)
+- [ ] Shot while pinned: damage without knockback or interruption of pinned (headless test)
+- [ ] Gap between volleys ≥ 2.5 s (headless test)
+- [ ] Hitstop 6 ticks for the first and 3 thereafter, shake 0.45 per hit. Save screenshots to `production/qa/evidence/elias-shot-reaction/`
+- [ ] No regressions: other damage still uses hurt or knockdown, rebuilt 88 version byte-identical, all existing test suites pass
 
-## 出图（codex，消耗主程的 ChatGPT 额度）
+## Art generation (codex, using the lead's ChatGPT quota)
 
-- 地面一行 2 次、空中一行 2 次，共 4 次，都已生成。两行都选了候选 2。
-- 原画行：`assets/characters/elias_final/source/final_shot/`。
-- 样张：`final_shot/sample/`。
+- Ground row twice and air row twice, 4 generations in total, all complete. Candidate 2 selected for both rows.
+- Source rows: `assets/characters/elias_final/source/final_shot/`.
+- Samples: `final_shot/sample/`.
 
 ## GDD Update Required?
 
-需要，已获批准：在 `design/gdd/enemies.md` C2 炮犬"射击"一条末尾加上 Design Delta 里的那句话。
+Required and approved: append the sentence from Design Delta to "Firing" for the C2 gun hound in `design/gdd/enemies.md`.

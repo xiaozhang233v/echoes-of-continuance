@@ -1,152 +1,152 @@
-# 固定头跑步接入记录（2026-11-22）
+# Fixed-head run integration record (2026-11-22)
 
-按 `CODEX_TASK_run-head-integration-2026-11-22.md` 完成四点补洞及 `run` 接入。五套指定测试全部 exit 0，共 **752 项断言通过、0 项失败**；81 格源像素检查通过。真实窗口采集双向起跑、各 120 tick（2 秒）持续跑步、急停，输出四个 GIF。**没有确认游戏手感。**
+Completed the four hole repairs and `run` integration under `CODEX_TASK_run-head-integration-2026-11-22.md`. All five required suites exited 0 with **752 assertions passed, 0 failed**. Source pixel checks passed for 81 cells. An actual window captured startup, 120 ticks (2 seconds) of sustained running and braking in both directions, producing four GIFs. **Game feel was not confirmed.**
 
-分支仍为 `fix/slice-review-2026-11-03`，HEAD 仍为 `7819e43f4fe02e2911e18dc2962a7ecbb6feb0ff`。未提交、推送、切分支、联网、生成美术、使用 computer-use 或浏览器。原有未提交修改保留。
+Branch remained `fix/slice-review-2026-11-03` at HEAD `7819e43f4fe02e2911e18dc2962a7ecbb6feb0ff`. No commit, push, branch switch, network access, art generation, computer-use or browser use. Existing uncommitted changes were retained.
 
-## 起因与已完成的镜头修复
+## Cause and completed camera fix
 
-跑步头部抖动有两部分来源：镜头与角色的位置分别取整，导致屏幕相对偏移变化；旧跑步帧逐帧重画头部，导致轮廓和特征摆动。
+Two factors caused running head jitter: camera and character positions were rounded separately, varying their relative screen offset, and individually redrawn heads in the old frames made the silhouette and features oscillate.
 
-主程已完成并审查 `game/core/feel/game_camera.gd` 和 `game/tests/camera_pixel_checks.gd`。镜头保留原浮点 `_focus` 平滑状态；跟随未被房间边界夹紧时，用 `target.x + roundf(_focus.x - target.x)` 输出，使镜头和角色保留相同的小数部分；夹紧时仍使用原 `_focus.x`。y、震动及其他行为保持原逻辑。
+The lead completed and reviewed `game/core/feel/game_camera.gd` and `game/tests/camera_pixel_checks.gd`. The camera retains its floating-point `_focus` smoothing state. When room bounds do not clamp tracking it outputs `target.x + roundf(_focus.x - target.x)` so the camera and character share the same fractional part. When clamped it still uses `_focus.x`. Vertical movement, shake and other behavior retain the original logic.
 
-本轮没有修改这两个文件，已与开始时的实际工作区逐字节比较；只重新运行镜头测试。`fix22/report.md` 的 Stage A 表格保留历史结果，本轮重新测试结果以下表为准。
+Neither file changed in this pass, verified byte for byte against the actual starting worktree. Only camera tests were repeated. The Stage A table in `fix22/report.md` retains historical results. Current retest results are below.
 
-## 四个补点
+## Four repaired pixels
 
-以下帧号采用文件名的零基编号，坐标为 228×135 原画布像素。
+Frame numbers below use zero-based filename indices. Coordinates refer to the 228×135 source canvas.
 
-| 帧 | 补点 | 扣除偏移后的参考31坐标 | 实际取色的右邻头块像素 | RGBA |
+| Frame | Repaired point | Reference-31 coordinate after subtracting offset | Right-neighbor head pixel actually sampled | RGBA |
 |---|---|---|---|---|
 | 4 | [129,48] | [129,47] | [130,48] | [24,22,21,255] |
 | 7 | [129,47] | [129,47] | [130,47] | [24,22,21,255] |
 | 11 | [129,46] | [129,47] | [130,46] | [24,22,21,255] |
 | 40 | [129,47] | [129,47] | [130,47] | [24,22,21,255] |
 
-参考31对应位置透明，因此按授权规则回退到四邻域头块的不透明轮廓色。四个右邻点均属于头块、不是围巾或手臂前景；第40帧上邻点属于围巾，未采用它。
+The corresponding reference-31 positions are transparent. Following the authorized fallback rule, the repair samples an opaque outline color from the four-connected head neighborhood. All four right neighbors belong to the head, outside the scarf/arm foreground. In frame 40 the upper neighbor belongs to the scarf and was not used.
 
-`fix22/edits.json` 仅增加四条 `pixel_fills`，原分类数据不变。现有 `build_fix22.py` 原先不读取直接补点数据，本轮在合成末尾增加最小读取逻辑，断言目标透明、参考透明、取色点四邻接且属于非前景头块，再写入指定 RGBA。未新增管线。
+`fix22/edits.json` adds only four `pixel_fills` entries. Original classification data is unchanged. The existing `build_fix22.py` did not read direct repair data. Minimal logic at the end of compositing asserts that target and reference pixels are transparent and that the sample is a four-connected non-foreground head pixel, then writes the specified RGBA. No pipeline was added.
 
-48 帧与修补前 fix22 基线逐像素比较，差异**恰好只有上述四点**；其他44张 PNG 的文件字节也未改变。四邻域和八邻域均独立 flood fill，对比 fix21 的封闭透明坐标集合：新增均为0。结果见 `evidence/elias-move-2026-11-22/four-pixel-verification.json`。
+Pixel comparison of all 48 frames against the pre-repair fix22 baseline showed **exactly the four differences above**. File bytes of the other 44 PNGs are unchanged. Independent four- and eight-connected flood fills compared enclosed transparent coordinates against fix21, finding 0 new coordinates in either case. Results: `evidence/elias-move-2026-11-22/four-pixel-verification.json`.
 
-## 修改文件与导出范围
+## Changed files and export scope
 
-开始时记录的 10,808 个文件中，仅16个已有文件变化，无删除或范围外变化；完整清单见 `scope-verification.json`。
+Of 10,808 files recorded at the start, only 16 existing files changed. No deletion or out-of-scope change. Full list: `scope-verification.json`.
 
-- `assets/characters/elias_final/source/final_move/fix22/edits.json`、`build_fix22.py`：四点数据、读取及报告生成说明。
-- 同目录四张 `frames/run48_{4,7,11,40}.png`；三个 GIF、`contact.png`、`seam_check.png`、`verification.json`、`report.md`：现有生成器重新生成。
-- `assets/characters/elias_final/source/export_godot.py`：仅将局部 `run` 帧路径从 `fix21/frames` 换成 `fix22/frames`。
-- `assets/characters/elias_final/source/check_move_pixels.py`：跑步源路径更新；收紧为只有跑步条图可以变化，整个 manifest 及所有非 run 导出字节必须不变，仍保留原81格时序、像素、镜像及行为数据检查。
-- `game/assets/characters/elias/sprites/char_elias_run.png`：新的48格条图。
+- `assets/characters/elias_final/source/final_move/fix22/edits.json`, `build_fix22.py`: four-point data, reading and report-generation notes.
+- Four `frames/run48_{4,7,11,40}.png` images in the same directory, three GIFs, `contact.png`, `seam_check.png`, `verification.json` and `report.md`: regenerated by the existing generator.
+- `assets/characters/elias_final/source/export_godot.py`: Only the partial `run` frame path changed from `fix21/frames` to `fix22/frames`.
+- `assets/characters/elias_final/source/check_move_pixels.py`: Updated the run source path. Tightened checks to permit changes only to the run strip. The full manifest and every non-run export must remain byte-identical. The original 81-cell timing, pixel, mirroring and behavior-data checks remain.
+- `game/assets/characters/elias/sprites/char_elias_run.png`: new 48-cell strip.
 
-另新增本报告和 `production/qa/evidence/elias-move-2026-11-22/` 的证据。临时脚本和原始帧放在 `.scratch/`。
+Added this report and evidence in `production/qa/evidence/elias-move-2026-11-22/`. Temporary scripts and original frames are in `.scratch/`.
 
-沿用 `export_godot.py --clips run` 和已有 `retime_final.py` 管线，后者不需要修改。每格逐 RGBA 等于 fix22 源帧加原平移 `[0,0]`；画布228×135、pivot `[114,133]`、48帧各1tick完全不变。整个 manifest 与基线逐字节一致，包含 drawing 名、vx、dx、事件及尘土特效。
+Reused `export_godot.py --clips run` and the existing `retime_final.py` pipeline, which needed no changes. Each cell's RGBA matches its fix22 source plus original translation `[0,0]`. The 228×135 canvas, pivot `[114,133]` and 48 frames at 1 tick each are unchanged. The entire manifest is byte-identical to baseline, including drawing names, vx, dx, events and dust effects.
 
-134个导出目录文件中只有跑步 PNG 变化，另外65张 PNG 哈希全部不变。再次局部导出后134个文件逐字节一致。新 run 文件 SHA-256 为 `ba2ac4ada8083b4fadfc4584a5cea622ba06c946a2c4dae6d0e1868b950055f5`。
+Of 134 export files only the run PNG changed. The other 65 PNG hashes are intact. Repeating the partial export yielded 134 byte-identical files. The new run SHA-256 is `ba2ac4ada8083b4fadfc4584a5cea622ba06c946a2c4dae6d0e1868b950055f5`.
 
-没有修改任何游戏脚本、行为断言或物理参数。未发现需要替换的旧 run 像素哈希断言，五套测试也没有此类失败。更新像素检查后、导出前先观察到 `run/0: RGBA mismatch`，导出后通过；没有放宽行为条件。
+No game scripts, behavioral assertions or physics parameters changed. No old run pixel-hash assertion needed replacement and the five suites had no such failures. After updating the pixel check and before export, `run/0: RGBA mismatch` was observed as expected. It passed after export without relaxing behavior conditions.
 
-## 测试结果
+## Test results
 
-本地 Godot 实测 `4.7.2.stable.official.ed1daf0bf`。指定测试统一使用 `--headless --fixed-fps 60 --path game --log-file <工作区日志绝对路径> -s res://tests/<suite>.gd`，等待进程实际退出。
+Verified local Godot `4.7.2.stable.official.ed1daf0bf`. All required tests ran with `--headless --fixed-fps 60 --path game --log-file <absolute-workspace-log-path> -s res://tests/<suite>.gd` to process exit.
 
-| 套件 | 通过断言 | 退出码 |
+| Suite | Passing assertions | Exit code |
 |---|---:|---:|
 | motion_feel_checks | 575 | 0 |
 | camera_pixel_checks | 4 | 0 |
 | variant_and_feel_checks | 55 | 0 |
 | slice_foundation_checks | 44 | 0 |
 | vertical_slice_checks | 74 | 0 |
-| 合计 | 752 | 全部0 |
+| Total | 752 | All 0 |
 
-完整命令、时长、结果见 `test-results.json`，详细输出在 `logs/`。未执行清单外的全量回归；按任务由 Claude 在沙箱外运行。
+Full commands, timings and results: `test-results.json`. Detailed output: `logs/`. Full regression outside this list was assigned to Claude outside the sandbox.
 
-`build_fix22.py` 生成和 `--check` 均返回1，原因是下面明确接受的五项严格失败；不是补洞失败。48张PNG可重建、三个预览GIF及检查图的像素和时序核验均完成，四邻域和八邻域无新增封闭透明点检查均通过。详见 `logs/fix22-build.log`、`logs/fix22-check.log`。
+`build_fix22.py` generation and `--check` both returned 1 due to five explicitly accepted strict failures listed below, separate from hole repair. All 48 PNGs could be rebuilt and pixel/timing verification completed for three preview GIFs and check sheets. Four- and eight-connected checks for newly enclosed transparent pixels passed. Details: `logs/fix22-build.log`, `logs/fix22-check.log`.
 
-## 真实窗口证据与查看范围
+## Actual-window evidence and review scope
 
-证据目录为 `production/qa/evidence/elias-move-2026-11-22/`，最终总字节数、清单及SHA-256见 `evidence-inventory.json`，小于20,000,000字节。360张1280×720原始PNG只放在 `.scratch/run-head-capture/frames/`。
+Evidence directory: `production/qa/evidence/elias-move-2026-11-22/`. Total bytes, inventory and SHA-256: `evidence-inventory.json`. Total below 20,000,000 bytes. The 360 original 1280×720 PNGs are only in `.scratch/run-head-capture/frames/`.
 
-复用 `game/tests/capture_move.gd`；原文件与 `make_move_evidence.py` 均未改。原采集场景在frame78松键，持续跑步不足2秒，因此临时 `.scratch/capture_run_head.gd` 继承原脚本，沿用原采集方法，仅延后至frame135松键并追加屏幕坐标用于取景。左向起点移至x1100，保证两秒内不撞左墙。没有建立新采集系统。
+Reused `game/tests/capture_move.gd`. Neither its original file nor `make_move_evidence.py` changed. The original scene released movement at frame 78, short of 2 seconds' sustained running. Temporary `.scratch/capture_run_head.gd` inherits the original script and capture method, delaying release until frame 135 and adding screen coordinates for framing. The leftward run starts at x1100 to avoid the left wall within two seconds. No new capture system.
 
-实际使用非headless窗口、OpenGL Compatibility及RTX4070 Laptop GPU渲染。左右各180个连续物理帧，frame6起跑，frame15–134为120tick的run，frame135进入急停，最终回到静止idle；两向均覆盖全部48张跑姿。采集exit0、failures=[]、无跳帧。
+The actual non-headless window rendered using OpenGL Compatibility and an RTX4070 Laptop GPU. Each direction has 180 consecutive physics frames. Startup at frame 6, 120 run ticks at frames 15–134, braking at frame 135 and finally stationary idle. Both directions cover all 48 run poses. Capture exit 0, failures=[], no skipped frames.
 
-复用现有GIF函数，每2tick取一帧，每个GIF90帧。`run-stop-{right,left}-1x.gif` 严格交替30/40ms，总3150ms；对应 `4x-slow.gif` 交替120/160ms，总12600ms。四个GIF均打开解码，逐帧验证时长、帧数和调色后RGB一致；规定的35ms平均帧长比两物理tick的33.33ms约慢5%，未擅改要求。
+Reused the GIF function, sampling every 2 ticks for 90 frames per GIF. `run-stop-{right,left}-1x.gif` strictly alternates 30/40 ms, totaling 3150 ms. Corresponding `4x-slow.gif` alternates 120/160 ms, totaling 12600 ms. Decoded all four GIFs and verified frame durations, counts and quantized RGB frame by frame. The specified 35 ms average is about 5% slower than the 33.33 ms of two physics ticks and was kept as requested.
 
-人工查看已覆盖四个GIF的解码总览，以及双向24页实际窗口头部/围巾检查图（右72格、左71格），含每一张run姿势、全部起停tick及衔接。另逐页查看离线seam图的12行，覆盖48帧，并查看三个离线GIF的解码样帧。四个修补点不再出现独立背景漏点，头部/围巾未见裁切或脱离；已接受的开放凹口仍存在。
+Manual review covered decoded overviews of all four GIFs and 24 actual-window head/scarf sheets for both directions (72 cells right, 71 left), including every run pose, every startup/braking tick and transitions. Also reviewed all 12 rows of the offline seam sheet covering 48 frames and decoded samples of three offline GIFs. The four repaired points no longer leak isolated background pixels. No head/scarf clipping or separation was seen. Accepted open notches remain.
 
-这里的查看方式是本地图像工具查看解码帧和逐帧检查页，不是桌面播放器动态播放，也不声称手感确认。每2tick采样可能漏过单tick姿势，因此60Hz原帧及完整姿势检查页均保留。查看记录见 `visual-review.md`，采集数值见 `capture-verification.json`，逐tick数据见 `samples.csv`。
+Review used a local image tool for decoded frames and per-frame sheets, without dynamic desktop playback or a feel assessment. Sampling every 2 ticks may miss a single-tick pose, so original 60 Hz frames and complete pose sheets are retained. Review record: `visual-review.md`. Capture measurements: `capture-verification.json`. Per-tick data: `samples.csv`.
 
-## 保留问题与复现
+## Remaining issues and reproduction
 
-主程已看过预览并接受的五项严格失败均保留，没有继续改像素或放宽检查：
+Five strict failures previously previewed and accepted by the lead were retained, without further pixel changes or relaxing checks:
 
-| 严格检查 | 实际结果 |
+| Strict check | Actual result |
 |---|---|
-| non_front_identical | 补缝恢复原像素，去偏移后非前景RGBA仍存在跨帧差异 |
-| no_original_head_outside_new_head | 旧头残留；其中295点来自原2b补缝恢复 |
-| head_centroid_spread_at_most_0_5 | 0.508848px，约0.509px |
+| non_front_identical | Seam repair restores original pixels; non-foreground RGBA still differs across frames after offset removal |
+| no_original_head_outside_new_head | Old head remnants, including 295 points restored by the original 2b seam repair |
+| head_centroid_spread_at_most_0_5 | 0.508848px, about 0.509px |
 | top16_centroid_spread_at_most_0_5 | 0.583609px |
-| no_head_scarf_gap | 严格四邻接缺口91点、分布于46帧；开放凹口并未全部消失 |
+| no_head_scarf_gap | Strict four-connected gaps: 91 points across 46 frames; some open notches remain |
 
-四个新增封闭透明点已补完；不能把这一结果写成所有透明缺口都已消失。
+Four newly enclosed transparent pixels have been filled. This does not remove every transparent notch.
 
-本地旧全量图像流程缺少scipy/skimage。复用前轮临时离线入口的“调用即报错”占位方式，仅将参数收窄为 `--clips run`；局部导出未调用缺失功能，未联网安装依赖。Godot日志仍记录Windows根证书读取、shader缓存/编辑器设置保存及退出资源清理诊断；没有最终脚本错误或失败测试断言。Pillow另有既存 `getdata()` 弃用提示。
+The old local full-image workflow lacks scipy/skimage. Reused the prior temporary offline entry point with raise-on-call placeholders, narrowing arguments to `--clips run`. Partial export did not invoke missing functions and no dependencies were installed online. Godot logs retain Windows root-certificate read errors, shader-cache/editor-settings save issues and resource-cleanup diagnostics on exit. No final script errors or failed test assertions. Pillow also has an existing `getdata()` deprecation warning.
 
-独立只读复核确认四点、导出和镜头文件范围；发现的一处历史Stage A报告措辞已澄清。未发现像素、时序或行为回归。
+Independent read-only review confirmed the four pixels, export and camera file scope. One historical Stage A report phrase was clarified. No pixel, timing or behavioral regressions were found.
 
-复现命令（仓库根目录；Python输出使用UTF-8）：
+Reproduction commands (repository root; Python output in UTF-8):
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 $env:PYTHONUTF8='1'
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_move/fix22/build_fix22.py --check
-# 上条按已接受的严格失败返回1；四邻域和八邻域补洞检查应为true。
+# The preceding command returns 1 for the accepted strict failures. The four- and eight-connected hole checks should both be true.
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B .scratch/run_selected_export_head.py
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/check_move_pixels.py
 ```
 
-开始时的全部文件哈希及fix22原帧保存在 `.scratch/run-head-integration-baseline/`；初始导出快照在 `.scratch/run-head-export-baseline/`。最终像素检查默认基线为 `.scratch/run-head-export-final-baseline/`：游戏资源是初始导出快照的原样副本，源哈希在最终报告措辞修正后固定；初始快照未覆盖。真实窗口完整命令在 `capture-result.json`；打包入口为 `.scratch/package_run_head.py`。
+Starting file hashes and original fix22 frames are in `.scratch/run-head-integration-baseline/`. The initial export snapshot is in `.scratch/run-head-export-baseline/`. Default baseline for the final pixel check is `.scratch/run-head-export-final-baseline/`. Its game assets are an exact copy of the initial export snapshot and source hashes were fixed after the final report wording correction. The initial snapshot is intact. Full actual-window command: `capture-result.json`. Packaging entry point: `.scratch/package_run_head.py`.
 
-指定工作完成，到此停止。
+The specified work was completed and stopped here.
 
 
-## 起跑三帧时序调整（CODEX_TASK_run-start-retime-2026-11-22.md）
+## Three-frame startup retiming (CODEX_TASK_run-start-retime-2026-11-22.md)
 
-**起因与改动。** 原起跑使用 `rs1, rsA, rs2, rsB, rs3`（2/2/2/2/1 tick），两张中间帧头部比前后关键帧低，产生三段顿挫。按主程已选定的方案，`retime_final.py` 直接取 `final_move/fix17/timing.json` 的 `old_clips.run_start`：`move_rs1 → move_rs2 → move_rs3`，每张3 tick，总长仍为9 tick；dx 为4.35 / 10.97 / 16.82，vx 为174 / 438.8 / 672.8，phase 为 `startup`，y_ref 为0。`retime` 改为本任务文件名。`next: run`、`cancel_from: 0`、loop、hold_last、画布200×175及pivot `[100,158]` 均保持不变。
+**Cause and change.** The original startup used `rs1, rsA, rs2, rsB, rs3` (2/2/2/2/1 ticks). Heads in the two inbetweens were lower than on neighboring key frames, producing three distinct hitches. Following the lead's chosen option, `retime_final.py` takes `old_clips.run_start` directly from `final_move/fix17/timing.json`: `move_rs1 → move_rs2 → move_rs3`, 3 ticks each, still 9 total. dx is 4.35 / 10.97 / 16.82, vx is 174 / 438.8 / 672.8, phase is `startup` and y_ref is 0. `retime` becomes this task's filename. `next: run`, `cancel_from: 0`, loop, hold_last, 200×175 canvas and pivot `[100,158]` are unchanged.
 
-仅沿用 `export_godot.py --clips run_start` 局部导出。起跑条图改为600×175，三格RGBA逐字节等于导出前同名格及 `final_move/pixel/{rs1,rs2,rs3}.png`；没有修改源图像素、生成新美术或修改任何 `game/` 下的 `.gd`。`run_stop` 和 `run` 均未改动。当前环境沿用既有 `.scratch/run_selected_export_head.py` 的离线入口，仅在新临时副本中将选择参数改为 `run_start`；未调用缺失的scipy/skimage功能、未联网安装依赖，未新增生产管线。
+Reused only the `export_godot.py --clips run_start` partial export. The startup strip becomes 600×175. RGBA in its three cells matches the original same-named cells and `final_move/pixel/{rs1,rs2,rs3}.png` byte for byte. No source pixels changed, no art was generated and no `.gd` under `game/` was modified. `run_stop` and `run` are unchanged. Reused the existing `.scratch/run_selected_export_head.py` offline entry point with selection changed to `run_start` only in a new temporary copy. No missing scipy/skimage features were called, no dependencies installed online and no production pipeline added.
 
-**范围和断言。** `check_move_pixels.py` 的 `MOVE['run_start']` 改为三张各3 tick；manifest仅允许该片段的 `frames`、`retime` 字段变化，PNG仅允许起跑条图变化。新增逐帧与 `old_clips.run_start` 完全相等及源PNG的RGBA检查；既有位移、状态转换、事件、镜像、骨盆与特效断言保留。起跑位移检查的参考改为任务指定的三帧原值，急停仍使用原参考。未发现绑定旧起跑帧数/哈希的游戏测试断言。导出前验收先在旧五帧上得到预期的 `AssertionError: run_start`，导出后79格像素检查通过。
+**Scope and assertions.** `MOVE['run_start']` in `check_move_pixels.py` now uses three frames of 3 ticks. Only the clip's `frames` and `retime` manifest fields and the startup PNG may change. Added exact per-frame comparison against `old_clips.run_start` and source PNG RGBA checks. Existing displacement, transition, event, mirroring, pelvis and effect assertions remain. Startup displacement now uses the three original values specified in the task. Braking retains its old reference. No game test assertion depended on the previous startup frame count/hash. Before export the old five frames produced expected `AssertionError: run_start`. After export the 79-cell pixel check passed.
 
-134个导出目录文件中仅 `manifest.json` 和 `sprites/char_elias_run_start.png` 变化，其余132个文件逐字节一致；其他41个片段的manifest原文逐字节一致。另65张导出PNG哈希不变，run的SHA-256仍为 `ba2ac4ada8083b4fadfc4584a5cea622ba06c946a2c4dae6d0e1868b950055f5`。再次执行局部导出，134个文件的字节均与首次结果一致。详细比较见 `run-start-export-verification.json`、`run-start-pixel-checks.json` 和 `run-start-scope-verification.json`。
+Of 134 export files only `manifest.json` and `sprites/char_elias_run_start.png` changed. The remaining 132 are byte-identical. Raw manifest text for the other 41 clips is byte-identical, and the other 65 exported PNG hashes are unchanged. The run SHA-256 remains `ba2ac4ada8083b4fadfc4584a5cea622ba06c946a2c4dae6d0e1868b950055f5`. Repeating the partial export reproduced all 134 files byte for byte. Detailed comparisons: `run-start-export-verification.json`, `run-start-pixel-checks.json` and `run-start-scope-verification.json`.
 
-**本轮测试。** Godot实测 `4.7.2.stable.official.ed1daf0bf`。五套均使用既有 `--headless --fixed-fps 60 --path game --log-file <绝对路径> -s res://tests/<suite>.gd`，并等待进程退出。
+**Tests for this pass.** Verified Godot `4.7.2.stable.official.ed1daf0bf`. All five suites used the existing `--headless --fixed-fps 60 --path game --log-file <absolute-path> -s res://tests/<suite>.gd` and ran to process exit.
 
-| 套件 | 通过断言 | 退出码 |
+| Suite | Passing assertions | Exit code |
 |---|---:|---:|
 | motion_feel_checks | 575 | 0 |
 | variant_and_feel_checks | 55 | 0 |
 | slice_foundation_checks | 44 | 0 |
 | vertical_slice_checks | 74 | 0 |
 | camera_pixel_checks | 4 | 0 |
-| 合计 | 752 | 全部0 |
+| Total | 752 | All 0 |
 
-无失败断言或SCRIPT ERROR。证书读取和退出资源清理诊断与本目录旧测试记录一致；导入及窗口采集另有既存的设置/缓存保存诊断。完整新命令、耗时、计数和诊断见 `run-start-test-results.json`，日志使用 `logs/run-start-*` 前缀，旧证据未覆盖。未执行全量回归，按任务交由Claude在沙箱外运行。
+No failed assertions or SCRIPT ERROR. Certificate reads and exit cleanup diagnostics match previous tests in this directory. Import and window capture retain existing settings/cache save diagnostics. Full commands, times, counts and diagnostics: `run-start-test-results.json`. New logs use prefix `logs/run-start-*` and preserve old evidence. Claude was assigned full regression outside the sandbox.
 
-**证据。** 新的 `.scratch/capture_run_start_retime.gd` 仅覆写入口，继承并直接调用原 `capture_move("run-stop", 1, 120)`，未复制或改写采集逻辑。真实窗口以Compatibility/OpenGL渲染120帧，退出码0，`failures=[]`，物理帧号连续。frame6–14为9 tick起跑，三张图各连续3 tick；frame15–77为63 tick持续跑。原始1280×720帧和CSV保存在 `.scratch/run-start-retime-capture/`。
+**Evidence.** New `.scratch/capture_run_start_retime.gd` overrides only the entry point, inherits and directly calls original `capture_move("run-stop", 1, 120)` without copying or rewriting capture logic. An actual Compatibility/OpenGL window rendered 120 frames, exit 0, `failures=[]`, consecutive physics serials. Frames 6–14 show 9 startup ticks, each of three images displayed for 3 ticks. Frames 15–77 show 63 ticks of sustained running. Original 1280×720 frames and CSV: `.scratch/run-start-retime-capture/`.
 
-复用 `make_move_evidence.py` 的调色和GIF编码/解码核验函数；选取frame0–75，每2 tick一帧，共38帧，覆盖短暂静止、起跑和约1秒持续跑。为使同一证据目录总量保持20 MB以内，固定裁剪为 `[460,450,700,630]`（240×180，不缩放）。查看了覆盖全部38个采样帧的七页原图联系表，人物头、围巾和脚未被取景边界截断；两份GIF全部帧的调色后RGB、帧数和时长均通过重新解码核验。
+Reused palette and GIF encode/decode verification functions from `make_move_evidence.py`. Frames 0–75 sampled every 2 ticks give 38 frames covering a short idle, startup and about 1 second of sustained running. To keep total evidence in the same directory under 20 MB, used fixed crop `[460,450,700,630]` (240×180, no scaling). Seven source contact sheets cover all 38 sampled frames. Review confirmed head, scarf and feet were inside the frame. Re-decoding verified every frame's quantized RGB, count and duration in both GIFs.
 
-- `run-start-retime-right-1x.gif`：30/40 ms交替，总1330 ms。
-- `run-start-retime-right-4x-slow.gif`：120/160 ms交替，总5320 ms。
-- `run-start-samples.csv`、`run-start-capture-result.json`、`run-start-capture-verification.json`：逐tick数据、采集命令及GIF核验。
-- `run-start-evidence-inventory.json`：本轮完成后的证据目录总量、文件大小和哈希（小于20,000,000字节）。
+- `run-start-retime-right-1x.gif`: alternating 30/40 ms, total 1330 ms.
+- `run-start-retime-right-4x-slow.gif`: alternating 120/160 ms, total 5320 ms.
+- `run-start-samples.csv`, `run-start-capture-result.json`, `run-start-capture-verification.json`: per-tick data, capture command and GIF verification.
+- `run-start-evidence-inventory.json`: evidence-directory total after this pass, file sizes and hashes (below 20,000,000 bytes).
 
-全部新证据位于 `production/qa/evidence/elias-move-2026-11-22/`。GIF的35 ms平均帧长按任务要求保留，比60 Hz的两tick约慢5%。本轮查看为采集帧与GIF解码检查，**不声称手感已确认**。
+All new evidence is in `production/qa/evidence/elias-move-2026-11-22/`. As required, GIFs retain a 35 ms average frame time, about 5% slower than two ticks at 60 Hz. Review covered capture frames and GIF decoding. **Feel was not confirmed.**
 
-复现本轮局部导出与像素检查（仓库根目录）：
+Reproduce this pass's partial export and pixel checks (repository root):
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
@@ -155,50 +155,50 @@ $env:PYTHONUTF8='1'
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/check_move_pixels.py --baseline .scratch/run-start-export-baseline
 ```
 
-未提交、推送或切换分支。任务完成后停止。
+No commit, push or branch switch. Work stopped at completion.
 
 
-## 急停三帧时序调整（CODEX_TASK_run-stop-retime-2026-11-22.md）
+## Three-frame braking retiming (CODEX_TASK_run-stop-retime-2026-11-22.md)
 
-**起因与改动。** 原急停使用 `st1, stA, st2, st3, stB`（2/2/2/1/1 tick），中间帧stA、stB的头部比前后关键帧低，产生上下顿挫。按已选定方案，仅在 `retime_final.py` 中将 `run_stop` 改为 `move_st1 → move_st2 → move_st3`，时长为3/2/3 tick，总长仍为8 tick。其他字段保留现有来源，沿用现有参考位移重分配逻辑，参考仍是 `fix17/timing.json` 的 `old_clips.run_stop`（7 tick），多出的最后1 tick补0。
+**Cause and change.** The previous stop used `st1, stA, st2, st3, stB` (2/2/2/1/1 ticks). Heads in the stA and stB inbetweens were lower than neighboring key frames, causing vertical hitches. Following the selected option, only `run_stop` in `retime_final.py` changed to `move_st1 → move_st2 → move_st3`, lasting 3/2/3 ticks for the same total of 8. Other fields retain their existing sources and displacement still uses the existing redistribution logic based on `old_clips.run_stop` from `fix17/timing.json` (7 ticks), padding the extra final tick with 0.
 
-| drawing | ticks | 实际 dx | 实际 vx（起点/终点） |
+| drawing | ticks | Actual dx | Actual vx (start/end) |
 |---|---:|---:|---|
 | move_st1 | 3 | 10.22 | 408.8 / 408.8 |
 | move_st2 | 2 | 2.04 | 122.4 / 122.4 |
 | move_st3 | 3 | 0.0 | 0.0 / 0.0 |
 
-位移合计12.26；phase均为 `recovery`，y_ref均为0.0。`next: idle`、`cancel_from: 0`、loop、hold_last、events、VFX原有frame_ticks及14 tick总长、画布 `[200,175]`、pivot `[100,158]` 全部不变。manifest仅该片段的 `frames`、`retime` 改动，后者为本任务文件名。sheet改为600×175，三格RGBA分别逐字节等于导出前同名帧和 `final_move/pixel/{st1,st2,st3}.png`；没有修改源图像素。
+Total displacement 12.26. All phases are `recovery` and all y_ref values 0.0. `next: idle`, `cancel_from: 0`, loop, hold_last, events, original VFX frame_ticks and 14-tick total, canvas `[200,175]` and pivot `[100,158]` are unchanged. Only `frames` and `retime` in this manifest clip changed, with the latter set to this task's filename. The sheet is now 600×175. RGBA of each of the three cells matches its same-named pre-export frame and `final_move/pixel/{st1,st2,st3}.png` byte for byte. Source pixels are unchanged.
 
-**范围与检查。** 复用 `export_godot.py --clips run_stop`，没有新增生产管线。临时离线入口 `.scratch/run_selected_export_stop.py` 沿用上一轮入口，仅更换目标片段，缺失scipy/skimage功能仍为调用即报错，实际未调用。`check_move_pixels.py` 仅允许 `run_stop.frames/retime` 及急停PNG变化，保留上一轮run_start检查；位移参考改为任务指定的old_clips，另验证原始pixel目录哈希及三张源图RGBA。更新检查后，旧五帧数据先得到预期的 `AssertionError: run_stop`；导出后77格像素检查通过。未发现其他绑定旧急停帧数或哈希的当前游戏测试断言；8 tick与逐tick急停后进入idle的行为断言均未放宽。
+**Scope and checks.** Reused `export_godot.py --clips run_stop` without adding a pipeline. Temporary offline entry `.scratch/run_selected_export_stop.py` reuses the previous entry with only the target clip changed. Missing scipy/skimage functions still raise on call and were not used. `check_move_pixels.py` permits changes only to `run_stop.frames/retime` and the braking PNG, retains the previous run_start check, uses the specified old_clips displacement reference and separately checks original pixel-directory hashes and three source RGBA images. The old five-frame data produced expected `AssertionError: run_stop` before export and 77 cells passed afterward. No other current game test depended on the old frame count/hash. The 8-tick and per-tick brake-to-idle behavior assertions remain strict.
 
-134个导出文件只有 `manifest.json` 与 `sprites/char_elias_run_stop.png` 变化，其余132个文件逐字节一致；其余41个片段（含刚改好的run_start）的manifest原文逐字节一致，其他65张导出PNG哈希不变。所有169个 `game/` 下 `.gd` 均与本轮开始时相同，保留工作区已有修改。独立只读复核未发现具体问题。比较记录见 `run-stop-pixel-checks.json`、`run-stop-export-verification.json`、`run-stop-scope-verification.json`。
+Of 134 exports only `manifest.json` and `sprites/char_elias_run_stop.png` changed. The other 132 files are byte-identical. Raw manifest text for the other 41 clips, including the newly adjusted run_start, is byte-identical. Other 65 exported PNG hashes are unchanged. All 169 `.gd` under `game/` match the start of this pass, preserving existing worktree modifications. Independent read-only review found no specific issues. Comparisons: `run-stop-pixel-checks.json`, `run-stop-export-verification.json`, `run-stop-scope-verification.json`.
 
-**本轮测试。** 本机Godot版本实测为 `4.7.2.stable.official.ed1daf0bf`。先导入更新的资源，再使用 `--headless --fixed-fps 60 --path game -s res://tests/<suite>.gd` 跑以下五套，均等待退出：
+**Tests for this pass.** Verified local Godot `4.7.2.stable.official.ed1daf0bf`. Imported updated assets first, then ran the five suites with `--headless --fixed-fps 60 --path game -s res://tests/<suite>.gd` and waited for each to exit:
 
-| 套件 | 通过断言 | 退出码 |
+| Suite | Passing assertions | Exit code |
 |---|---:|---:|
 | motion_feel_checks | 575 | 0 |
 | variant_and_feel_checks | 55 | 0 |
 | slice_foundation_checks | 44 | 0 |
 | vertical_slice_checks | 74 | 0 |
 | hound_interaction_checks | 108 | 0 |
-| 合计 | 856 | 全部0 |
+| Total | 856 | All 0 |
 
-无失败断言或SCRIPT ERROR。日志仍有既存的Windows根证书读取、编辑器设置/着色器缓存保存及退出资源清理诊断；Pillow像素检查有既存getdata弃用提示。未改动这些范围外问题。命令、耗时、计数和诊断见 `run-stop-test-results.json`，完整进程输出保存在新文件 `logs/run-stop-*.stdout.log`，引擎原始日志另留 `.scratch/run-stop-validation/`。未执行全量回归，按任务交由Claude在沙箱外运行。
+No failed assertion or SCRIPT ERROR. Logs retain existing Windows root-certificate reads, editor-settings/shader-cache save and exit cleanup diagnostics. Pillow reports the existing getdata deprecation warning. These issues were outside scope. Commands, times, counts and diagnostics: `run-stop-test-results.json`. Full process output is in new `logs/run-stop-*.stdout.log` files, with raw engine logs also in `.scratch/run-stop-validation/`. Full regression was assigned to Claude outside the sandbox.
 
-**证据。** `.scratch/capture_run_stop_retime.gd` 仅覆写入口，继承并直接调用现有 `capture_move("run-stop", 1, 120)`。实际窗口以Compatibility/OpenGL渲染120帧，退出码0，`failures=[]`，物理帧号连续。frame15–77为63 tick右向持续跑；frame78–85为8 tick急停，st1持续3 tick、st2持续2 tick、st3持续3 tick；frame86进入idle。原始1280×720帧和CSV保存在 `.scratch/run-stop-retime-capture/`。
+**Evidence.** `.scratch/capture_run_stop_retime.gd` overrides only the entry point, inherits and directly calls existing `capture_move("run-stop", 1, 120)`. An actual Compatibility/OpenGL window rendered 120 frames, exit 0, `failures=[]`, consecutive physics serials. Frames 15–77 show 63 ticks of rightward running. Frames 78–85 show 8 braking ticks: st1 for 3, st2 for 2, st3 for 3. Idle starts at frame 86. Original 1280×720 frames and CSV: `.scratch/run-stop-retime-capture/`.
 
-复用 `make_move_evidence.py` 的调色、编码及解码核验函数，选frame18–94，每2 tick一帧，共39帧，覆盖60 tick持续跑、完整急停及进入idle后的画面。固定裁剪为 `[500,475,620,605]`（120×130，不缩放）。已查看覆盖全部采样帧及额外急停过渡帧的8页原尺寸联系表，人物未被取景边界截断；联系表只留 `.scratch/run-stop-evidence-compact/`。两份GIF的全部帧、调色后RGB及帧长均通过重新解码验证。
+Reused palette, encoding and decode verification from `make_move_evidence.py`. Frames 18–94 sampled every 2 ticks yield 39 frames showing 60 ticks of sustained running, all braking and the transition into idle. Fixed crop `[500,475,620,605]` (120×130, no scaling). Reviewed 8 full-size contact sheets covering every sample plus additional braking transition frames. The character stays inside the frame. Sheets are retained only in `.scratch/run-stop-evidence-compact/`. Re-decoding verified every frame, its quantized RGB and duration in both GIFs.
 
-- `run-stop-retime-right-1x.gif`：39帧，30/40 ms交替，总1360 ms，416,992字节。
-- `run-stop-retime-right-4x-slow.gif`：39帧，120/160 ms交替，总5440 ms，416,992字节。
-- `run-stop-samples.csv`、`run-stop-capture-result.json`、`run-stop-capture-verification.json`：逐tick数据、采集命令及GIF核验。
-- `run-stop-evidence-inventory.json`：最终目录大小、新增文件大小与哈希及旧证据保持情况。
+- `run-stop-retime-right-1x.gif`: 39 frames, alternating 30/40 ms, 1360 ms total, 416,992 bytes.
+- `run-stop-retime-right-4x-slow.gif`: 39 frames, alternating 120/160 ms, 5440 ms total, 416,992 bytes.
+- `run-stop-samples.csv`, `run-stop-capture-result.json`, `run-stop-capture-verification.json`: per-tick data, capture command and GIF verification.
+- `run-stop-evidence-inventory.json`: final directory size, new file sizes and hashes, and preservation of existing evidence.
 
-首版较宽GIF仅留 `.scratch/`；新增证据经容量检查后才加入 `production/qa/evidence/elias-move-2026-11-22/`，总量小于20,000,000字节。开始时已有的90个证据文件均保留且逐字节不变，没有删除或覆盖。30/40 ms帧长按任务要求保留，平均速度比60 Hz每两tick采样约慢5%。以上为自动化测试和采集证据，**不声称手感已确认**。
+Only `.scratch/` retains the wider initial GIF. New evidence entered `production/qa/evidence/elias-move-2026-11-22/` after the size check. Total is under 20,000,000 bytes. All 90 existing evidence files were retained byte-identically without deletion or overwrite. The requested 30/40 ms frame durations average about 5% slower than two ticks at 60 Hz. These are automated tests and capture evidence. **Feel was not confirmed.**
 
-复现局部导出与检查（仓库根目录；检查会写入固定结果文件，复查时应另选证据输出位置）：
+Reproduce the partial export and checks (repository root; checks write a fixed results file, so choose another evidence output location when repeating):
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
@@ -208,4 +208,4 @@ $env:PYTHONPATH=(Resolve-Path 'assets/characters/elias_final/source').Path
 & output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/check_move_pixels.py --baseline .scratch/run-stop-export-baseline
 ```
 
-未联网，未使用computer-use或浏览器，未提交、推送或切换分支。任务完成后停止。
+No network, computer-use, browser, commit, push or branch switch. Work stopped at completion.

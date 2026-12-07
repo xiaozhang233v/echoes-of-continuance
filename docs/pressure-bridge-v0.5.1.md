@@ -1,49 +1,49 @@
-# v0.5.1 机关运动与画面修复记录
+# v0.5.1 Mechanism motion and display fixes
 
-日期：2026-10-05。基线：1a63b36。运行环境：Godot 4.7.2，Windows，Compatibility。
+Date: 2026-10-05. Baseline: 1a63b36. Environment: Godot 4.7.2, Windows, Compatibility.
 
-## 本轮方法
+## Method
 
-按用户要求停止 Computer Use，改用引擎内实际物理、按帧输入、状态检查及原生渲染截图。上一轮的临时鼠标按键面板和按键日志均未进入正式源码或本版本。
+At the user's request, testing moved from Computer Use to real in-engine physics, frame-by-frame input, state checks and native render captures. The temporary on-screen mouse/key panel and key logs from the previous pass were excluded from the production source and this release.
 
-原玩家存档的 SHA256 与测试前备份一致，本轮测试继续使用 testing=true 或独立测试存档。工具注入的物理键码异常没有被当作游戏动作规则问题修改。
+The SHA256 of the original player save matches the pre-test backup. Tests continued to use testing=true or a separate test save. Anomalous physical keycodes injected by a tool did not warrant changes to game input rules.
 
-## 已修复问题
+## Fixes
 
-### 升桥时脚部陷入桥面
+### Feet sinking into a rising bridge
 
-重现：在分配阀 x3990 或最远可交互位置 x4060，将供压切向桥，再向右闪避，在桥尚未到达上止点时落到桥面。原版每帧显示的桥面位置领先角色实际碰撞位置，持续出现约 6.6 像素的脚部穿入；桥到顶后才对齐。
+Reproduction: at the diverter at x3990 or the farthest valid interaction point at x4060, route pressure to the bridge and dodge right. Land on the bridge before it reaches its upper stop. In the original version the visible deck led the actual collision position each frame. The feet penetrated about 6.6 pixels until the bridge reached the top and aligned.
 
-`test_rising_bridge_rider` 在两个起点均先失败。采样位于本帧节点更新之后，排除了在 physics_frame 信号发出、角色尚未更新时读到中间状态的误报。
+`test_rising_bridge_rider` initially failed from both starting positions. Sampling after the frame's node updates ruled out a false positive from reading an intermediate state when the physics_frame signal fired before the character updated.
 
-恢复 [AnimatableBody2D 的原生物理同步](https://docs.godotengine.org/en/stable/classes/class_animatablebody2d.html)，使运动中的显示和碰撞对齐。切层同时检查当前位置与已提交的下一步位置；恢复检查点时明确取消待执行位移，覆盖“画面还在原位，但已排队移动”的情况。机关规则、运动速度和角色能力保持既有设计。
+Restored [native physics synchronization for AnimatableBody2D](https://docs.godotengine.org/en/stable/classes/class_animatablebody2d.html) to align rendering and collision in motion. Layer switching checks both the current position and the committed next position. Restoring a checkpoint explicitly cancels pending movement, including a move queued while the image remains in its original position. Mechanism rules, speeds and character abilities retain their existing design.
 
-修复后两个重现均通过。原生渲染采样：角色脚底 y466.591、桥面 y466.666，处于正常接触裕量内。
+Both reproductions passed after the fix. A native render sample placed the sole at y466.591 and the bridge surface at y466.666, within the normal contact margin.
 
-### 锁销说明被闸门遮挡
+### Gate obscuring the locking-pin instructions
 
-运动中画面显示 LOAD SUPPORT / PIN 和 ALIGN AT UPPER STOP 的右端被关闭的闸门覆盖。两条说明向左移动 55 像素，重渲染后完整可见。
+During motion, the closed gate covered the right ends of LOAD SUPPORT / PIN and ALIGN AT UPPER STOP. Both instructions moved left 55 pixels and were fully visible on re-render.
 
-## 验证结果
+## Verification results
 
-| 项目 | 结果 |
+| Item | Result |
 |---|---|
-| 基础 / 恢复 | 88 项通过 |
-| 动作 | 38 项通过 |
-| 战斗 | 45 项通过 |
-| 防御 | 51 项通过 |
-| 谜题 / 存档 / 移动桥 | 136 项通过 |
-| 已提交测试合计 | 358 项通过，无 SCRIPT ERROR / ERROR: |
-| 额外运动探针 | 72 组升降、行走、跳跃、闪避与反向组合，帧末穿入 0 组 |
-| 自动通关 | 完整输入驱动路线通过，未传送或直接赋予进度 |
-| 画面 | 实际图形引擎渲染后检查桥面接触和说明文字 |
-| 独立复核 | 无可操作的问题；独立重跑 136 项谜题检查与 72 组探针通过 |
-| Windows v0.5.1 | 实际交付 EXE 完整通关，退出码 0，无脚本错误 |
+| Core / recovery | 88 passed |
+| Movement | 38 passed |
+| Combat | 45 passed |
+| Defense | 51 passed |
+| Puzzle / save / moving bridge | 136 passed |
+| Total committed checks | 358 passed, no SCRIPT ERROR / ERROR: |
+| Additional motion probes | 72 combinations of raising, lowering, walking, jumping, dodging and reversing. No frame-end penetration in any combination |
+| Automated playthrough | Full input-driven route passed without teleportation or directly granting progress |
+| Visuals | Checked bridge contact and instructions in the actual graphical engine render |
+| Independent review | No actionable problems. Independent reruns passed all 136 puzzle checks and 72 probe combinations |
+| Windows v0.5.1 | Full playthrough passed in the delivered EXE, exit code 0, no script errors |
 
-自动检查可按 game/README.md 运行。新增回归位于 game/tests/pressure_checks.gd 的 test_rising_bridge_rider；额外探针保留在本地 builds/pressure-motion-probe.gd。
+Run the automated checks as described in game/README.md. The new regression is test_rising_bridge_rider in game/tests/pressure_checks.gd. The additional probe remains local at builds/pressure-motion-probe.gd.
 
-本轮完成的是可复现故障修复及其验证，尚不代表真人首次游玩体验或所有输入序列均已覆盖。原有谜题范围未扩展。
+This pass fixed and verified reproducible faults. First-time human play and every possible input sequence have yet to be covered. The original puzzle scope was retained.
 
-交付：项目 builds/EchoesOfContinuance-v0.5.1/ 与同名 ZIP，旧版保留。
+Delivery: builds/EchoesOfContinuance-v0.5.1/ in the project and a ZIP of the same name. Earlier versions were retained.
 
-EXE SHA256：3C7D39A494E934AE3351A8717488575A75139492E84D9C4C920DF3B00B05A1FA。
+EXE SHA256: 3C7D39A494E934AE3351A8717488575A75139492E84D9C4C920DF3B00B05A1FA.

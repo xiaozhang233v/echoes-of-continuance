@@ -1,152 +1,151 @@
-# Echoes of Continuance — 垂直切片试玩
+# Echoes of Continuance — vertical slice play guide
 
-当前上传版的完整改动、正确项目入口和同学电脑上的运行方法见 [2026-11-30 Demo 更新](../docs/demo-update-2026-11-30.md)；[上传验证记录](../production/qa/demo-upload-2026-11-30.md)列出本次实际检查结果。开场壁挂电视现为两个世界各一台。
+The [2026-11-30 demo update](../docs/demo-update-2026-11-30.md) covers the changes in that upload, the project entry point and how to run it on a classmate's computer. The [upload verification record](../production/qa/demo-upload-2026-11-30.md) lists the checks that were run. There is now one wall-mounted TV in the opening in each world.
 
-## 2026-12-01 犬群站位与重叠恢复
+## 2026-12-01 Hound pack spacing and overlap recovery
 
-修复后狗反复翻越射击狗、落入已占用位置后挤动的问题：翻越需要有支撑且空闲的落点，每次只允许一只通过；跟随慢速同伴时按可用间距限制步速。已有同高度重叠会以受控速度横向分开，仅暂时忽略重叠同伴之间的碰撞，分开并完成物理同步后恢复；玩家、地面与墙体仍保持实体。移走挡路者后正常追击、扑击和攻击可继续。新增 18 项复现检查，含边界、重置、时代隔离与恢复攻击；见 [犬群修复与验证](../production/qa/pack-stability-2026-12-01.html)。
+Rear hounds were repeatedly vaulting over a shooting hound, landing in occupied space and shoving the pack. A vault now requires a supported, empty landing and only one hound can cross at a time. When following a slower packmate, each hound limits its speed to the available space. Hounds already overlapping at the same height separate horizontally at a controlled speed. Only the overlapping pair temporarily ignores mutual collisions, which resume after separation and physics synchronization. The player, floor and walls stay solid. Once the blocker moves, pursuit, pounces and attacks can resume. The 18 new reproduction checks cover boundaries, resets, layer isolation and the return to attack. See [hound pack fix and verification](../production/qa/pack-stability-2026-12-01.html).
 
-## 2026-12-01 同材质破碎断面
+## 2026-12-01 Fractures in the original surface material
 
-移除上轮断口的浅色肩部和大块混凝土覆盖贴图，恢复原路面与地基材质。参考电影视效中的大断块、小崩口和分叉裂缝组合，增强角状缺口、局部崩落、断面窄阴影及嵌入后向下弯折的少量钢筋；各断口保留独立稳定轮廓。GPU 检查扩展到 48 项，验证原色连续性、旧笔直顶边实际移除、轮廓差异及无悬空支撑。见 [最新破碎断面与电影参考](../production/qa/fracture-shapes-2026-12-01.html)。
+Removed the pale shoulders and large concrete overlays from the previous fracture pass, restoring the original road and foundation materials. Film effects combining large broken masses, small chips and branching cracks informed the angular notches, local collapses, narrow fracture shadows and occasional embedded reinforcing bar that bends downward. Each break retains its own stable profile. The GPU suite grew to 48 checks covering color continuity, removal of the old straight top edge, differences between silhouettes and support under the surface. See [fracture shapes and film references](../production/qa/fracture-shapes-2026-12-01.html).
 
-## 2026-12-01 差异化断面与移除边缘柏油层
+## 2026-12-01 Distinct fracture faces and asphalt removal at the edges
 
-进一步替换 R4 重复、镜像的整块断面贴图：每个断岸按世界坐标生成固定的独立破损轮廓、混凝土纹理取样、碎石和弯折钢筋。柏油层在到达断口前以撕裂边缘提前结束，末端露出有颗粒与裂纹的混凝土肩部；原贴图的笔直薄顶边也从裸露部分移除。GPU 检查扩展到 41 项，覆盖实际轮廓差异、返回时稳定、裸露端面与支撑关系；见 [最新断口对照](../production/qa/distinct-breaks-2026-12-01.html)。
+Replaced the repeated, mirrored full-face textures in R4. Each bank now uses world coordinates to select a fixed, distinct broken profile, concrete samples, debris and bent rebar. The asphalt ends in a torn edge before the break, exposing a grainy, cracked concrete shoulder. The straight thin top edge from the original texture has also been removed from this exposed section. The GPU suite grew to 41 checks for visible profile differences, stability on returning, exposed faces and their supports. See [fracture comparisons](../production/qa/distinct-breaks-2026-12-01.html).
 
-## 2026-12-01 断口路面收边
+## 2026-12-01 Trimming the road at fractures
 
-R4 四处废土断岸的路面、原有薄顶边和下层混凝土统一使用断裂轮廓裁切，去掉柏油路面在缺失底座上方及斜向后缘伸出的部分。完整路面保留原有透视与纹理。新增实际 GPU 透明度检查，验证断口一侧的所有路面像素均有近顶混凝土支撑；见 [断口修复对照](../production/qa/road-fracture-2026-12-01.html)。
+At all four broken banks in the Present version of R4, a shared fracture profile clips the road, its original thin upper edge and the underlying concrete. This removes asphalt projecting over missing support and past the angled back edge. Intact road sections retain their original perspective and texture. A new GPU alpha check verifies that all road pixels on the broken side have concrete support close beneath the top. See [road fracture comparison](../production/qa/road-fracture-2026-12-01.html).
 
-## 2026-11-30 开场柜子、结尾熄灯与指南面板
+## 2026-11-30 Opening cabinet, unlit ending lamps and guide display
 
-移除开场路边的竖向抽屉柜；R8 废土墙灯停用发光层，保留断电外壳。墙上电子面板改为横向凹入屏幕，直接复用放大指南的四步图文；补齐金属边沿、固定螺丝、通风槽和磨损，废土面板保持破损且不可放大。见 [修改前后对照](../production/qa/panel-polish-2026-11-30.html)。
+Removed the vertical drawer cabinet by the road in the opening. The R8 Present wall lamps keep their unpowered housings with emission disabled. The wall guide now has a recessed landscape screen displaying the same four illustrated steps as the enlarged guide. Metal edges, mounting screws, vents and wear complete the casing. The damaged Present display cannot be enlarged. See [before and after](../production/qa/panel-polish-2026-11-30.html).
 
-## 2026-11-30 移动桥命中震停修复
+## 2026-11-30 Moving bridge hit-stop fix
 
-修复命中发生在机关更新之后时，桥已排队的移动仍会在人物冻结后执行的问题：震停开始时同步保持移动桥和闸门的位置，再暂停游戏回调。检查改为逐物理帧采样，覆盖两个世界的升降、到站与阅读暂停，并使用真实计时测试不同渲染帧率。复现、对照与实际结果见 [移动桥修复验证](../production/qa/hitstop-fix-2026-11-30.md)。
+If a hit landed after the mechanism updated, a queued bridge movement could execute after the player froze. The bridge and gate positions are now held as soon as hit-stop begins, before gameplay callbacks pause. Checks sample every physics frame during ascent, descent, arrival and reading pauses in both worlds. Real-time tests cover different rendering frame rates. See [moving bridge reproductions, comparisons and results](../production/qa/hitstop-fix-2026-11-30.md).
 
-## 2026-11-30 办公区材质细节与插销对照图
+## 2026-11-30 Office surface details and locking pin diagram
 
-3D 家具与墙体加入按物理尺度绘制的金属拉丝、漆面颗粒、织物纹理、粗糙度变化、擦痕和废土污渍；椅背增加支撑肋、散热槽、固定件和铭牌，房间增加告示、护角及地面分缝。几何、侧视构图和楼板落点保留。LOCK 指南换成固定锁孔的上下两幅对照：上方为插销尚未进入、箭头指向锁孔，下方为插销穿入后打勾；移除原来难辨的小人推杆图，说明改为“在顶层将插销滑入锁孔”。详见 [本轮对照](../production/qa/office-surface-2026-11-30.html)。
+The 3D furniture and walls gained brushed metal, paint grain, fabric texture, roughness variation, scratches and wasteland grime drawn at physical scale. Chair backs gained ribs, ventilation slots, fasteners and nameplates. Notices, corner guards and floor joints were added to the rooms. Geometry, side-view composition and slab positions stayed in place. The LOCK guide now shows the same socket in two stacked views: the upper one shows the pin outside, with an arrow pointing to the socket, and the lower one shows the pin inserted with a check mark. This replaces the hard-to-read figure pushing a rod. The instruction now reads "Slide the pin into the socket at the top." See [surface comparisons](../production/qa/office-surface-2026-11-30.html).
 
-## 2026-11-30 侧视剖面房间、后排柜子与简化指南
+## 2026-11-30 Side-on cutaway rooms, rear lockers and simplified guide
 
-办公区按侧视剖面重新搭建：去掉独立斜角展示台，3D 相机保持水平正对房间，以轻微透视表现墙厚、顶棚、地板和家具厚度。三个房间共用楼板高度，补齐背墙分板、接缝、踢脚、紧固件、管线、通风口和嵌入顶棚的灯具；过去有室内照明，废土熄灭并保留磨损。模型仍可在 `assets/environment/cyber_offices/` 中编辑。R5 三个柜子统一放到路面后缘 22px 处并降低对比，保持装饰用途。放大操作指南去掉 MAIN POWER 流程小字、四处 E / INTERACT 及底部附注，保留标题、四步图示和动作说明；E / Esc 的关闭行为继续有效。见 [画面对照与验证](../production/qa/cutaway-offices-2026-11-30.html)。
+The offices were rebuilt as side-view cutaways. The separate angled display bases were removed. A level 3D camera faces the room straight on, with mild perspective conveying the thickness of the walls, ceiling, floor and furniture. The three rooms share a floor elevation and have rear wall panels, seams, baseboards, fasteners, pipes, vents and recessed ceiling lights. Memory has working indoor lights. Present is unlit and worn. The models remain editable in `assets/environment/cyber_offices/`. The three R5 lockers now stand 22 px from the rear road edge at lower contrast as background decoration. The enlarged guide drops the MAIN POWER flow fine print, four E / INTERACT labels and the footer. It retains its title, four diagrams and action descriptions. E / Esc still closes it. See [visual comparison and verification](../production/qa/cutaway-offices-2026-11-30.html).
 
-## 2026-11-30 重装犬陷阱追击与赛博朋克 3D 办公区
+## 2026-11-30 Bulwark trap pursuit and cyberpunk 3D offices
 
-R6 重装犬取消出生点 360px 的停步限制，改为在该走廊范围追击；盖板超时后会等待开口处的敌人通过，避免在狗脚下提前合上。实体测试覆盖盖板关闭时走过旧边界，以及打开时从左右两侧自然坠落。办公区换成实际 BoxMesh / CylinderMesh 构成的金属桌椅、显示器、文件柜与隔断，带正交投影、实体厚度、3D 光照和阴影；人物仍在原 2D 平面活动。三个空间及两个时代共 6 个可编辑模型场景位于 `assets/environment/cyber_offices/`，可在 Godot 3D 编辑器中打开；生成源码是 `slice/props/cyber_office_model.gd`，重新生成入口是 `tools/build_cyber_offices.gd`。静态家具视口只绘制一次，切换时代复用结果。截图中的白色“水渍”实为 R8 的旧灰尘贴花，本轮已定位并替换为干燥分叉裂缝；上一轮改过的 R6 带电裂缝保留。见 [复现与画面对照](../production/qa/cyber-office-2026-11-30.html)。
+Bulwark now pursues the player throughout the R6 corridor beyond its former 360 px limit from spawn. After the hatch timer expires, the cover waits for an enemy at the opening to pass before closing. Body tests cover crossing the old boundary with the cover shut and falling naturally from either side with it open. The offices now use actual BoxMesh / CylinderMesh desks, chairs, monitors, filing cabinets and partitions, with orthographic projection, physical thickness, 3D lighting and shadows. Characters still move on the original 2D plane. Six editable model scenes cover three spaces in both eras in `assets/environment/cyber_offices/` and can be opened in Godot's 3D editor. The generator source is `slice/props/cyber_office_model.gd` and the rebuild entry point is `tools/build_cyber_offices.gd`. Static furniture viewports render once and reuse their results across layer changes. The white "water stain" in the screenshot was traced to an old R8 dust decal and replaced with a dry branching crack. The electrified R6 crack from the previous pass remains. See [reproduction and visual comparison](../production/qa/cyber-office-2026-11-30.html).
 
-## 2026-11-30 场景融合与双世界垃圾井
+## 2026-11-30 Scene integration and refuse shafts in both worlds
 
-通风口边框增加积尘、漆面缺损与废土锈蚀；电子操作板下移 54px 并按两世界做旧。R5 三个柜子统一落地高度、深度与明度。上层办公家具直接布置到连续原生墙面与楼板上，移除三套独立外框、内嵌墙及与家具冲突的窗带。R6 陷阱换为黑黄警戒盖板：两世界均能由同位置开关独立打开；下方是始终保留的垃圾竖井、导轨、漏斗和收集箱，不再随盖板显隐整块砖墙。落入井中会扩展镜头下视范围，回到路面恢复原构图。积水贴花换成路面裂缝，原带电故障的伤害和击晕机制保留。见 [画面对照及验证](../production/qa/hatch-integration-2026-11-30.html)。
+Vent frames gained dust, chipped paint and Present rust. The electronic guide moved down 54 px and received wear appropriate to each world. The three R5 lockers now share floor height, depth and brightness. Upper office furniture sits directly on the continuous native walls and slab. Three separate surrounds, inset walls and window bands that intersected the furniture were removed. The R6 trap now has a black-and-yellow warning cover. Each world independently opens its cover with a switch at the same location. The refuse shaft, rails, hopper and collection bin below remain in place throughout, and operating the cover no longer toggles an entire brick wall. Falling into the shaft extends the camera's downward range. Returning to the road restores the original framing. A road crack replaced the puddle decal, with the electrical fault's damage and stun behavior preserved. See [visual comparison and verification](../production/qa/hatch-integration-2026-11-30.html).
 
-## 2026-11-30 敌人触发、办公空间与电子操作指南
+## 2026-11-30 Enemy triggers, offices and electronic instructions
 
-R6 重装犬在玩家进入走廊时苏醒，不再等待上一组敌人清完；R7 电弧犬在废土层东侧平台上接近玩家就会进攻，不再依赖该世界出口供电。重装犬的盾击也正确保留攻击占位。上层三间背景分别为双人工位、六座会议室与档案办公室，两世界保留对应的完好/损坏状态。操作指南改为主拉杆右侧墙上的 60×70 小型电子板，避开窗户、拉杆和楼梯；过去按 E 阅读，废土版本断电损坏。放大指南采用细金属边框、四幅带双臂/手部动作的原创示意图。见 [本轮复现和画面对照](../production/qa/encounter-office-2026-11-30.html)。
+Bulwark wakes when the player enters the R6 corridor, regardless of whether the previous enemies have been cleared. In R7, Arc attacks when the player comes near on the Present east platform, independently of exit power in that world. Bulwark's shield bash also holds its attack slot correctly. The three upper rooms depict a two-person workstation, six-seat conference room and records office. Each has intact and damaged versions. The guide moved to a 60×70 electronic display on the wall to the right of the main lever, clear of the window, lever and stairs. In Memory, press E to read it. The Present unit is broken and unpowered. The enlarged guide has a thin metal frame and four original illustrations showing both arms or hands performing each action. See [reproductions and visual comparisons](../production/qa/encounter-office-2026-11-30.html).
 
-## 2026-11-30 透视、追击与双世界独立机关
+## 2026-11-30 Perspective, pursuit and independent mechanisms
 
-道路改成有颗粒和裂纹的斜向平行四边形顶面，检修盖和机箱侧盖也按投影重做；右侧装饰柜进一步后移。通风口黑块改为管道内壁，废土远景窗灯熄灭，上层服务通道加入有文件隔层的办公室，废土版本保留破损桌面与散落纸张。R7 移除工程师演示与两层的回放电脑，改为主拉杆旁的告示板：仅过去世界可按 E 放大阅读，E / Esc 放下。两世界分别手动启动、抬升、插销和供给出口，状态独立，进入房间不再自动重置。过去楼梯改为可从下方返回的单向薄斜面，并同步修正世界切换的碰撞查询。巡犬共享已发现目标，能攀越小高台和越过驻守射击狗；奔跑动画随实际位移更新，失效攻击占位会释放。详见 [本轮修改、复现与对照](../production/qa/independent-worlds-2026-11-30.md)。
+The road gained an angled parallelogram top with grain and cracks. The maintenance cover and side panel of the equipment case follow the same projection. The decorative cabinet on the right moved farther back. The dark block in the vent was replaced by the duct interior, and distant window lights were extinguished in Present. An office with file compartments was added above the service passage. Its Present counterpart has a damaged desktop and scattered papers. The R7 engineer demonstration and replay computers in both layers were replaced by a board beside the main lever. It can be enlarged in Memory with E and put down with E / Esc. In this revision each world could independently start, raise and pin its bridge and power its exit by hand. Entering the room no longer automatically reset its state. Memory stairs became thin one-way slopes that can be reached from below, and the layer-switch collision query was updated accordingly. Patrol hounds share sightings, climb low platforms and vault over a stationary shooting hound. Run animation follows actual travel and invalid attack slots are released. See [changes, reproductions and comparisons](../production/qa/independent-worlds-2026-11-30.md).
 
-## 2026-11-30 材质、对齐与通风口修整
+## 2026-11-30 Materials, alignment and vents
 
-固定柱子、吊架、柜子、管道和升降设施共用主体轮廓，通过材质表现废土磨损，避免切换时移动。顶棚改为分段原生管件；道路与高台使用压缩投影的原始纹理；井壁沿用相邻墙面材质。修复绘图贴图引用提前释放造成的纯色块。背景家具后移并降低对比，实体障碍保留接地和体积提示。移除服务通道剩余水桶、落地光缆和 R7 主开关右侧的多余盒体，保留有实际功能的陷阱拉杆。插销改为有纹理与加工细节的钢制推杆。R2 伏击改成固定空通风口与唯一一块落地盖板。见 [本轮对照与验证](../production/qa/material-alignment-2026-11-30.md)。
+Fixed columns, hangers, lockers, pipes and lifts share their main silhouette across layers. Materials convey the wasteland wear so the fixtures stay aligned during switches. Segmented native pipes form the overhead runs. The road and platforms use the original textures in compressed projection, and the shaft walls use the adjacent wall material. Fixed solid-color blocks caused by releasing draw texture references too early. Background furniture moved back and lost contrast, while solid obstacles retain ground contact and volume cues. Removed the remaining service passage buckets, floor fiber cable and extra box to the right of the R7 main switch. The working trap lever remains. The locking pin is a textured steel rod with machining details. The R2 ambush now leaves a fixed empty vent and a single fallen grille. See [comparisons and verification](../production/qa/material-alignment-2026-11-30.md).
 
-## 2026-11-29 场景与拉杆反馈修整
+## 2026-11-29 Scenery and lever feedback
 
-两层顶棚已补齐；R4 断口去掉黄色亮条并增加破损，较晚现实层中柱只留连接板和底座。随后修正了路面背后的矮墙感，改为连续浅顶面；坑底补上内凹井壁。取消按碰撞包围盒绘制的大框，记忆层移除水桶和废土检修口贴图。尘土、爆炸、闪光、烟雾和附身电弧按来源世界隔离。R5、R7 两层均改为局部状态灯，原解谜顺序和机械联锁保留。详见 [本轮修正与验证](../production/qa/layer-depth-fix-2026-11-29.md) 和 [上一轮对照](../production/qa/scene-review-2026-11-29.md)。
+Both layers now have complete ceilings. The R4 breaks lost their yellow strips and gained damage, and the later Present center column retains only its connection plate and base. A continuous shallow top replaced the low-wall appearance behind the road. Recessed walls fill the pit bottom. Large outlines drawn around collision bounds were removed, along with the Memory buckets and Present maintenance-hatch textures in Memory. Dust, explosions, flashes, smoke and possession arcs are isolated to their source world. R5 and R7 use local status lamps in both layers and retain the puzzle sequence and mechanical interlocks. See [fixes and verification](../production/qa/layer-depth-fix-2026-11-29.md) and the [previous comparison](../production/qa/scene-review-2026-11-29.md).
 
-## 2026-11-25 场景视觉升级
+## 2026-11-25 Scene art upgrade
 
-11 月 27 日回修：地基改为保留原贴图细节的稳定分段变化，修补开场左侧前景剪影造成的“黑洞”。见 [前后对照与验证](../production/qa/foundation-polish-2026-11-27.md)。
+November 27 revision: the foundation now uses stable segment variation while preserving the original texture details. The foreground silhouette that produced a "black hole" at the left of the opening was fixed. See [before, after and verification](../production/qa/foundation-polish-2026-11-27.md).
 
-R1–R8 的现实层与记忆层已接入稳定的不规则地基、真实碰撞物边缘提示、
-窗户／破洞后的双层城市视差及有护套、卡扣和端子的供电光缆。
-人物仍按原横向平面操作；房间往返时镜头遗留在邻房间的问题修复保留。
-在 Godot 中停止当前试玩后重新按 F5；首次打开会导入新增城市素材。
-对照图、动态演示及验证说明见 `../production/qa/visual-upgrade-2026-11-25.html`。
-新素材和完整生成提示词保存在 `assets/environment/visual_v2/`。
+Both layers of R1–R8 now have stable irregular foundations, edge cues on actual collision objects, two depths of city parallax behind windows and breaches, and power cables with sheathing, clips and terminals.
+Characters still move on the original side-scrolling plane. The fix that keeps the camera from staying in the adjacent room when backtracking is still in place.
+Stop the running demo in Godot and press F5 again. The new city assets import on first open.
+Comparisons, motion demos and verification notes are in `../production/qa/visual-upgrade-2026-11-25.html`.
+The new assets and complete generation prompts are in `assets/environment/visual_v2/`.
 
-Godot 4.7.2 / GDScript。默认场景是外层实验区的 8 个房间垂直切片（`slice/vertical_slice.tscn`），关卡设计见 [vertical-slice-outer-core.md](../design/levels/vertical-slice-outer-core.md)。
+Godot 4.7.2 / GDScript. The default scene is the eight-room outer research facility slice (`slice/vertical_slice.tscn`). See the [level design](../design/levels/vertical-slice-outer-core.md).
 
-`new-demo` 相对原版的逐项变化、前后截图和验证结果见 [本次更新说明](../docs/demo-update-2026-11-26.md)。本分支继承 `demo` 的人物与镜头修正，新增场景纵深、窗景视差、实体电缆、障碍物润色和房间往返显示修复。
+The [update notes](../docs/demo-update-2026-11-26.md) list the changes in `new-demo` from the original version, with comparison screenshots and checks. This branch inherits the character and camera fixes from `demo` and adds scene depth, window parallax, physical cables, obstacle polish and the fix for visibility on room re-entry.
 
-## 怎么开始玩
+## Start playing
 
-- **最简单：** 双击仓库根目录的 `启动试玩.cmd`。
-- **从某个房间开始：** 在命令行运行 `启动试玩.cmd r3`。可选 `r1`～`r8`，会跳过开场。
-- **用编辑器：** 用 Godot 4.7.2 打开 `game/project.godot`，按 F5。
+- **From the opening:** double-click `play-demo.cmd` at the repository root.
+- **From a specific room:** run `play-demo.cmd r3` at a command prompt. Use `r1` through `r8` to skip the opening.
+- **In the editor:** open `game/project.godot` with Godot 4.7.2 and press F5.
 
-启动器按下面的顺序找 Godot：
+The launcher looks for Godot in this order:
 
-1. 环境变量 `GODOT`；
-2. 仓库里的便携版 `output/tools/godot-4.7.2/Godot_v4.7.2-stable_win64.exe`；
-3. 系统 PATH 里的 `godot`。
+1. The executable specified by the `GODOT` environment variable.
+2. The portable build at `output/tools/godot-4.7.2/Godot_v4.7.2-stable_win64.exe` in the checkout.
+3. `godot` on PATH.
 
-便携版不在 Git 里，刚克隆的仓库需要从 [Godot 4.7.2 发布页](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) 下载 `Godot_v4.7.2-stable_win64.exe.zip`，解压到 `output/tools/godot-4.7.2/`。第一次运行会先在后台导入素材，大约需要一两分钟。
+The portable build is distributed separately. On a fresh clone, download `Godot_v4.7.2-stable_win64.exe.zip` from the [Godot 4.7.2 release page](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) and extract it to `output/tools/godot-4.7.2/`. The first run imports assets in the background and takes about a minute or two.
 
-截图证据存在 Git LFS 里，克隆前请先装好 [Git LFS](https://git-lfs.com/)。
+The screenshot evidence is stored with Git LFS. Install [Git LFS](https://git-lfs.com/) before cloning.
 
-## 操作
+## Controls
 
-| 按键 | 动作 |
+| Key | Action |
 |---|---|
-| A / D 或 ← / → | 跑动 |
-| 空格 | 跳跃（空中再按一次是二段跳） |
-| J | 地面三段连击；空中按 J 或 ↓ / S + J 无动作，落地后不会补出攻击 |
-| L | 脉冲：自动瞄准，共 3 发，会慢慢回充 |
-| Shift | 滑铲（有无敌时间，但会停在敌人身前） |
-| K | 推开；被猎犬扑倒压住时按 K 挣脱 |
-| Q | 切换现实层 / 回忆层 |
-| E | 交互 |
-| Esc | 暂停 |
-| F9 | 切换像素显示模式 |
+| A / D or ← / → | Run |
+| Space | Jump. Press again in the air for a double jump. |
+| J | Three-hit ground combo. J and ↓ / S + J do nothing in the air, and the attack is not queued on landing. |
+| L | Auto-aimed pulse. Three shots recharge gradually. |
+| Shift | Slide with a window of invulnerability. The slide stops in front of an enemy. |
+| K | Push. Press K to escape when a hound has knocked Elias down and pinned him. |
+| Q | Switch between Present and Memory. |
+| E | Interact. |
+| Esc | Pause. |
+| F9 | Toggle pixel display mode. |
 
-## 房间
+## Rooms
 
-| 房间 | 内容 |
+| Room | Contents |
 |---|---|
-| R1 | 苏醒舱 |
-| R2 | 猎犬伏击（C1，含 Scout） |
-| R3 | 第一个切层开关 |
-| R4 | 坍塌转运区 |
-| R5 | 换班谜题 |
-| R6 | 来电后的战斗（C2，含 Gun）和 Bulwark（C3） |
-| R7 | 压力桥（含 Arc） |
-| R8 | 瞭望台 |
+| R1 | Waking pod |
+| R2 | Hound ambush (C1, including Scout) |
+| R3 | First layer switch |
+| R4 | Collapsed transfer area |
+| R5 | Shift-change puzzle |
+| R6 | Fight after power is restored (C2, including Gun), then Bulwark (C3) |
+| R7 | Pressure bridge, including Arc |
+| R8 | Observation deck |
 
-## 规则提示
+## Rules
 
-- 敌人都是实体：可以从头顶跳过去，但不能站在敌人头上；滑铲也穿不过去。
-- 没被打倒的敌人在本房间里会一直追击。Elias 切到回忆层后，敌人会守在他消失的位置。
-- Bulwark 正面免疫，只能打它背后的散热口。可以跳过它、用平台绕到它背后，或者切层绕过去。
+- Enemies have solid bodies. Jump over them to pass. Elias cannot stand on an enemy's head or slide through its body.
+- An undefeated enemy continues pursuing in its room. When Elias enters Memory, it guards the spot where he disappeared.
+- Bulwark is immune from the front. Aim for the rear vent by jumping over it, circling behind on platforms or using the other layer.
 
-## 谜题通关说明
+## Puzzle walkthroughs
 
-- **R4 断层：** 小裂缝可以切记忆层走过；后面的 510 px 断层要在现实层起跳，越过记忆层西侧隔断后于半空切层，落到完整地板上，再在东侧闸门前切回现实层。末段平台踩上后约 2 秒塌落，及时切记忆层接住；越过现实层的埋堵，再在记忆层末端闸门前切回现实层离开。失足重生会复原塌陷平台。
-- **R5 换班面板：** 进入记忆层观察职员依次操作 A、C、主拉杆；终端可重播。回现实层按 A → C → 主拉杆，等亮点沿线路走到服务门后通电。按错会标出跳闸的断路器，已闭合的开关逐个退回，复位期间等待即可。
-- **R7 压力桥：** 在 F1 现实层开电源，切记忆层走西楼梯上 F2 西，再切回现实层。把分流开关拨向桥，等桥升到顶，插入桥头锁销，再拨向门。过桥到 F2 东后才会唤醒 Arc；战斗后切记忆层走东楼梯上 F3，切回现实层过门，无需折返。
-- **R7 保护和重试：** 未插销不能把桥的供电切到门；已锁的桥断电仍保持，门断电关闭、恢复供电再打开。重生保留电源、分流和锁销进度，F2 西有检查点。记忆层 F1 终端可以重播工程师流程。
-- **R8 结束：** 沿观景台走到右侧，画面淡出后出现 `Replay`（重玩）和 `Quit`（退出）。默认选中重玩，可用上下键选择、回车确认，也可鼠标点击；重玩会重新载入切片。
+- **R4 fracture.** Cross the small crack in Memory. For the 510 px gap, jump in Present. Once past the west Memory divider, switch in midair, land on the intact floor and return to Present before the east gate. The final platform collapses about 2 seconds after you step onto it. Switch to Memory in time to catch yourself, continue in Memory past the blockage that fills the Present corridor, then switch back before the gate at the end of Memory. A full room respawn restores the collapsed platform. A shallow fall costs one health point and returns Elias to the near bank if he survives.
+- **R5 shift panel.** Enter Memory to watch the staff member operate A, C and the main lever in order. Use the terminal to replay. Return to Present and operate A → C → main lever. Wait for the power pulse to reach the service door. The earlier build showed a light traveling along the cable. In the current slice, local status lamps show the supply and the camera reveals the door opening. A wrong input identifies the tripped breaker and releases the closed switches one by one. Wait for the reset to finish.
+- **R7 pressure bridge.** Turn on the power on F1 in Present. Switch to Memory and take the west stairs to F2 west, then switch back. Divert power to the bridge, wait for it to reach the top, insert the bridgehead pin, then divert power to the gate. Arc wakes when you cross the bridge and reach F2 east. After the fight, take the east stairs to F3 in Memory and switch back to Present to leave. This route requires no backtracking.
+- **R7 interlocks and retries.** Insert the pin before diverting power from the bridge to the gate. A pinned bridge stays up without power. The gate closes when power is lost and opens when power returns. The earlier build preserved power, distributor and pin progress at the F2 west checkpoint. In the current slice, death returns Elias to the room entrance and resets the hydraulics. The original F1 Memory terminal replayed the engineer's sequence. The current Memory wall display shows the four steps, and the bridge and gate operate only in Present.
+- **R8 ending.** Walk right along the observation deck. After the fade, choose `Replay` or `Quit`. Replay is selected by default. Use Up / Down and Enter, or click with the mouse. Replay reloads the slice.
 
-## 已知问题
+## Known issues
 
-当前状态和后续事项见 [known-issues-2026-11-04.md](../production/qa/known-issues-2026-11-04.md)。
+The [known-issues register](../production/qa/known-issues-2026-11-04.md) lists current status and follow-up work.
 
-## 测试
+## Tests
 
-逻辑测试可以在后台跑，不会开窗口，例如：
+Logic suites can run in the background without a window. For example:
 
 ```bash
 godot --headless --path game -s res://tests/vertical_slice_checks.gd
 ```
 
-`reachability_checks` 必须加 `--fixed-fps 60`。旧开场的 `foreground_freight_checks` 也按固定 60 FPS 检查位移；`foreground_motion_checks` 等待渲染完成信号，必须在真实窗口运行，headless 会一直等待。阶段 5 仅排查了这两套旧测试，未修改测试或开场代码。
+`reachability_checks` requires `--fixed-fps 60`. The legacy opening's `foreground_freight_checks` also checks displacement at a fixed 60 FPS. `foreground_motion_checks` waits for a rendering completion signal and requires a real window. It waits indefinitely in headless mode. Stage 5 diagnosed both legacy suites and left the tests and opening code intact.
 
-截图脚本是 `tests/capture_*.gd`，运行时会开窗口，拍完自动关闭。截图存到 `production/qa/evidence/`。
+The `tests/capture_*.gd` screenshot scripts open a window and close it automatically after capture. Screenshots go to `production/qa/evidence/`.
 
-## 旧版本
+## Earlier version
 
-v0.28 的开场原型（治疗区、长廊、实验区、楼梯、压力桥）还在 `opening/` 里，它的测试是 `tests/` 里不带 `slice` 的那些套件。
+The v0.28 opening prototype (treatment area, corridor, laboratory, stairs and pressure bridge) remains in `opening/`. Its suites in `tests/` use names without `slice`.

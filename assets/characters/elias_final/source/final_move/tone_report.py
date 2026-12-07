@@ -149,7 +149,7 @@ def measure():
 
 
 def table(rows, distributions=True):
-    lines = ['| 帧/条图 | 材质取样 | 像素数 | P10 | 中位数 | P90 |' + (' 索引:像素数 |' if distributions else ''),
+    lines = ['| Frame/strip | Material sample | Pixel count | P10 | Median | P90 |' + (' Index:pixel count |' if distributions else ''),
              '|---|---|---:|---:|---:|---:|' + ('---|' if distributions else '')]
     for fid, values in rows:
         for name, s in values.items():
@@ -187,27 +187,27 @@ def mask_sheet():
 
 def write_report(data):
     validation = data['validation']
-    lines = ['# 新帧色调对齐 idle：量化与验证（2026-11-04）', '',
-             '## 结论', '',
-             f"15 个新帧、5 类材质的 P10 和中位数共 {validation['material_checks']} 项检查全部落在 idle0 ±4 的要求内；最大绝对偏差 {validation['maximum_p10_median_error']:.3f} 个 8 位亮度级。",
-             '修正只作用于身体像素的现有调色板映射，之后按原位置贴回原武器。未改形状、alpha、黑描边、青色灯带或任何武器像素。', '',
-             '## 口径与限制', '',
-             '- 直接读取原生 120 art-px 帧；120 是站姿人物高度，不是画布高度。没有对条图再次缩放。',
-             '- 亮度采用原管线的 Rec.601 编码值 Y = 0.299R + 0.587G + 0.114B，范围 0–255；P10/P50/P90 使用 numpy 默认线性分位数。',
-             '- 校正目标固定为已提交 idle 第 0 帧；统计另外覆盖 idle 全 12 帧、run 全 48 帧、attack_1/2/3 的 8/7/8 帧，以及 deflect 全 5 帧。条图合计按像素合并，不按播放时长加权，重复绘图按条图实际帧位保留。',
-             '- 五类是可复现的颜色/空间取样，不是逐像素语义分割。深色衣裤包含中性灰和低饱和灰褐色 #12；棕色组在发际以下、排除皮肤邻域和靴底取样；靴子取身体最下方 16 px 中的中性/棕色（抬高的另一只靴子不一定入样）；围巾浅布取上半身暖浅色，可能包含同色肩部布片；皮肤取桃色 #1 及两像素邻域内的暖色。详见 `tone_correct.materials` 和 `tone-mask-check.png`。',
-             '- 所有新帧的掩膜从修前、无武器身体计算，并冻结用于修前/修后统计，避免颜色改变导致重分类。非取样区（如头发、浅色护膝）保持原像素。',
-             '- idle 武器用已有 149 像素精确掩膜，并验证全部呼吸帧的平移像素一致；run 用最上方青色灯周围的保守矩形，可能一并排除邻近衣物；攻击/弹开用原武器变换和采样网格的任意 alpha 覆盖区，保守排除手部遮挡。因此攻击/弹开结果是剩余身体颜色样本，不将武器和遮挡区混入。',
-             '- 已提交来源是 `game/assets/characters/elias/manifest.json` 指向的条图；`assets/.../godot/` 的攻击/弹开副本是旧版本，未拿来替代。28 个攻击/弹开帧位均核对了现有采样产物的尺寸、alpha 和全部不透明 RGBA。', '',
-             '## 修正方法', '',
-             '在 `compose_move.py` 的身体下采样及调色板量化后、武器贴入前调用 `tone_correct.apply_body`。每帧按相同材质规则，将修前 P10/P50/P90 单调分段映射到 idle0 的对应分位数，再选择原调色板里该色族最近的亮度。量化色阶导致分位点重合时，优先满足中位数、其次 P10（例如 rs2 的修前 P50=P90）；P90 如实记录，不作为 ±4 验收项。靴子的灰色和皮革色族分别保留。无手绘、无抖动、无滤波、无新颜色。',
-             '修前源像素保存在 `tone-before/pixel/`；可重建的无武器身体保存在 `tone-before/body/`。报告和验证使用这份固定基线。', '',
-             '## st1 修前/修后与 idle0', '']
-    lines += table([('idle0 目标', data['target']), ('st1 修前', data['new_frames']['st1']['before']),
-                    ('st1 修后', data['new_frames']['st1']['after'])], False)
-    lines += ['', '## 攻击与弹开：只报告', '',
-              '以下为完整条图中各材质样本合并后的中位数/P10相对 idle0 的差值。正数表示更亮；超过 4 表示该统计量有同类偏亮/偏暗问题。所有条图及其源文件保持原样。', '',
-              '| 条图 | 深色衣裤 Δ中位数 / ΔP10 | 棕色 Δ中位数 / ΔP10 | 靴子 Δ中位数 / ΔP10 | 围巾浅布 Δ中位数 / ΔP10 | 皮肤 Δ中位数 / ΔP10 |',
+    lines = ['# Align new frame tones to idle: quantification and verification (2026-11-04)', '',
+             '## Results', '',
+             f"For 15 new frames and 5 materials, all {validation['material_checks']} P10 and median checks fall within the required idle0 ±4 range. Maximum absolute deviation is {validation['maximum_p10_median_error']:.3f} levels of 8-bit luminance.",
+             'Correction only remaps body pixels within the existing palette, then reattaches the original weapon at its original position. Shape, alpha, black outlines, cyan light strips and every weapon pixel are unchanged.', '',
+             '## Method and limitations', '',
+             '- Read native 120 art-px frames directly. 120 denotes standing character height, distinct from canvas height. Strips are not rescaled.',
+             '- Luminance uses original Rec.601 encoded values Y = 0.299R + 0.587G + 0.114B, range 0–255. P10/P50/P90 use numpy\'s default linear quantiles.',
+             '- The target is committed idle frame 0. Statistics additionally cover all 12 idle frames, all 48 run frames, 8/7/8 frames of attack_1/2/3 and all 5 deflect frames. Strip totals pool pixels without duration weighting. Repeated drawings are included at their actual strip positions.',
+             '- The five classes are reproducible color/spatial samples rather than per-pixel semantic segmentation. Dark clothing includes neutral grays and low-saturation gray-brown #12. Brown is sampled below the hairline, outside skin neighborhoods and boot soles. Boots sample neutral/brown pixels in the body\'s lowest 16 px, which may exclude a raised second boot. Light scarf fabric samples warm light upper-body colors and may include same-colored shoulder fabric. Skin samples peach #1 and warm colors within its two-pixel neighborhood. See `tone_correct.materials` and `tone-mask-check.png`.',
+             '- All new frame masks are computed from pre-correction, weaponless bodies and frozen for before/after statistics, preventing color changes from reclassifying pixels. Unsampled areas such as hair and light knee pads retain original pixels.',
+             '- Idle weapon uses the existing exact 149-pixel mask and verifies translated pixels are identical in all breathing frames. Run uses a conservative rectangle around the uppermost cyan light that can exclude nearby clothing. Attack/deflect uses any alpha coverage from the original weapon transform and sampling grid, conservatively excluding hand occlusions. Their remaining body color samples exclude the weapon and occluded areas.',
+             '- Committed sources are strips referenced by `game/assets/characters/elias/manifest.json`. The attack/deflect copies under `assets/.../godot/` are older and were not substituted. All 28 attack/deflect frame positions were checked against existing sampled outputs for dimensions, alpha and every opaque RGBA value.', '',
+             '## Correction method', '',
+             'In `compose_move.py`, call `tone_correct.apply_body` after body downsampling and palette quantization but before weapon compositing. For each frame, use the same material rules to map the original P10/P50/P90 piecewise monotonically to the corresponding idle0 quantiles, then choose the nearest luminance in that family\'s original palette. Where quantized levels merge quantiles, prioritize the median, then P10 (for example pre-correction rs2 P50=P90). Report P90 without treating it as a ±4 acceptance target. Preserve gray and leather boot color families independently. No hand drawing, dithering, filtering or new colors.',
+             'Pre-correction source pixels are in `tone-before/pixel/` and rebuildable weaponless bodies in `tone-before/body/`. Reporting and verification use this fixed baseline.', '',
+             '## st1 before/after and idle0', '']
+    lines += table([('idle0 target', data['target']), ('st1 before', data['new_frames']['st1']['before']),
+                    ('st1 after', data['new_frames']['st1']['after'])], False)
+    lines += ['', '## Attacks and deflect: report only', '',
+              'For each full strip, the table shows pooled material sample median/P10 differences from idle0. Positive is brighter. Absolute differences above 4 indicate a comparable brightness/darkness issue for that statistic. All strips and their sources remain unchanged.', '',
+              '| Strip | Dark clothing Δmedian / ΔP10 | Brown Δmedian / ΔP10 | Boots Δmedian / ΔP10 | Light scarf fabric Δmedian / ΔP10 | Skin Δmedian / ΔP10 |',
               '|---|---:|---:|---:|---:|---:|']
     for clip in references.CLIPS:
         values = data['reference_clips'][clip]
@@ -217,31 +217,31 @@ def write_report(data):
             d10 = values[name]['p10'] - data['target'][name]['p10']
             cells.append(f'{d50:+.3f} / {d10:+.3f}')
         lines.append('| ' + clip + ' | ' + ' | '.join(cells) + ' |')
-    lines += ['', '## 调色板索引', '',
-              '`pal_v6.png` 的真实索引是 0–28；下列 29/30 是报告专用别名：硬编码黑描边/青色灯。所有分布是像素计数；除以该行像素数即可得到占比。透明像素不计入。', '',
-              '| 索引 | RGB | Y |', '|---:|---|---:|']
+    lines += ['', '## Palette indices', '',
+              'Actual `pal_v6.png` indices are 0–28. The following 29/30 are report-only aliases for the hardcoded black outline/cyan light. All distributions are pixel counts. Divide by the row pixel count for proportions. Transparent pixels are excluded.', '',
+              '| Index | RGB | Y |', '|---:|---|---:|']
     for i, color in enumerate(list(tone.PALETTE) + [tone.OUTLINE, tone.CYAN]):
         lines.append(f'| {i} | {tuple(int(v) for v in color)} | {np.array(color) @ tone.LUMA:.3f} |')
-    lines += ['', '## 全部新帧：固定掩膜统计和索引分布', '']
+    lines += ['', '## All new frames: fixed-mask statistics and index distributions', '']
     lines += table([(fid + ' ' + stage, values[key]) for fid, values in data['new_frames'].items()
-                    for key, stage in [('before', '修前'), ('after', '修后')]])
-    lines += ['', '## 已提交条图合计：统计和索引分布', '']
+                    for key, stage in [('before', 'Before'), ('after', 'After')]])
+    lines += ['', '## Committed strip totals: statistics and index distributions', '']
     lines += table(data['reference_clips'].items())
-    lines += ['', '## 已提交条图逐帧：统计和索引分布', '', '<details>', '<summary>展开全部 88 个参考帧</summary>', '']
+    lines += ['', '## Committed strips by frame: statistics and index distributions', '', '<details>', '<summary>Expand all 88 reference frames</summary>', '']
     lines += table(data['reference_frames'].items())
-    lines += ['', '</details>', '', '## 验证与复现', '',
-              f"- 全部 15 帧从固定身体源和原武器位置逐像素重建一致；alpha、外描边、所有青色像素、可见武器像素均与修前完全相同。",
-              f"- `game/` 的 {validation['game_files_unchanged']} 个文件及 `final_move/` 之外的 {validation['tracked_files_outside_scope_unchanged']} 个已跟踪文件，SHA-256 与任务开始基线一致。",
-              f"- 分支 `{validation['branch']}`、HEAD `{validation['head']}` 保持不变；未提交、未推送、未切换分支。",
-              '- 六个 GIF 由 `make_move_previews.py` 重建；报告脚本再逐个解码，对合并存储的帧展开到每一 tick，逐一核对当前 PNG 渲染出的 RGB，验证累计时长及慢速版 4 倍时长。全部动作序列、轨迹和时序与修前一致。',
-              '- `detail-compare.png` 六列为 idle / st1 修后 / st1 修前 / run / rs2 / j3；`move-sheet.png` 覆盖全部新帧。', '',
-              '从仓库根目录按以下顺序执行（使用现有环境，不安装依赖、不联网）：', '', '```powershell',
+    lines += ['', '</details>', '', '## Verification and reproduction', '',
+              f"- All 15 frames reconstructed pixel-identically from fixed body sources and original weapon positions. Alpha, outer outlines, every cyan pixel and visible weapon pixels exactly match the pre-correction frames.",
+              f"- SHA-256 for all {validation['game_files_unchanged']} files under `game/` and {validation['tracked_files_outside_scope_unchanged']} tracked files outside `final_move/` matches the task-start baseline.",
+              f"- Branch `{validation['branch']}` and HEAD `{validation['head']}` unchanged. No commit, push or branch switch.",
+              '- `make_move_previews.py` rebuilds six GIFs. The report script decodes each, expands merged frames to individual ticks, compares each with RGB rendered from current PNGs and verifies cumulative timing plus 4× duration for slow motion. All action sequences, trajectories and timings match pre-correction.',
+              '- The six columns in `detail-compare.png` are idle / corrected st1 / original st1 / run / rs2 / j3. `move-sheet.png` covers all new frames.', '',
+              'Run from the repository root in the following order (use the existing environment without installing dependencies or network access):', '', '```powershell',
               "& 'output/tools/sprite-gen/.venv/Scripts/python.exe' -B 'assets/characters/elias_final/source/final_move/compose_move.py'",
               "& 'output/tools/sprite-gen/.venv/Scripts/python.exe' -B 'assets/characters/elias_final/source/final_move/detail_compare.py' --final",
               "& 'output/tools/sprite-gen/.venv/Scripts/python.exe' -B 'assets/characters/elias_final/source/final_move/make_move_previews.py'",
               "& 'output/tools/sprite-gen/.venv/Scripts/python.exe' -B 'assets/characters/elias_final/source/final_move/tone_report.py'",
-              '```', '', '`tone_report.py --check` 只验证，不写报告。`tone_correct.py --check-before` 应失败，展示原始偏差；不带参数校验修正曲线的预期数值。', '']
-    (HERE / 'tone-report.md').write_text('\n'.join(lines), encoding='utf-8')
+              '```', '', '`tone_report.py --check` verifies only, without writing a report. `tone_correct.py --check-before` should fail to demonstrate the original deviations. With no arguments it verifies expected correction curve values.', '']
+    (HERE / 'tone-report.md').write_text(tone.english_material_names('\n'.join(lines)), encoding='utf-8')
     (HERE / 'tone-validation.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     mask_sheet()
 

@@ -294,7 +294,7 @@ def add_fall_long(out, manifest, size, strip):
     sheet = 'sprites/char_elias_jump_fall_long.png'; strip(frames, size).save(out / sheet, optimize=True)
     f0 = ref['frames'][0]
     clip = dict(sheet=sheet, frame_size=list(size), ticks=6, loop=True, next=None,
-                note='长距离下落（离开顶点后下落超过 1.5 个身高）', hold_last=False, events=[],
+                note='Long fall (drop more than 1.5 body heights after the apex)', hold_last=False, events=[],
                 frames=[dict(ticks=3, phase='move', vx=[0.0, 0.0], dx=0.0, y_ref=f0['y_ref'], drawing=k) for k in FALL_LONG])
     apply('jump_fall_long', clip); clip['retime'] = SPEC
     manifest['clips']['jump_fall_long'] = clip

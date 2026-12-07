@@ -2,7 +2,7 @@
 
 > Derived 2026-10-02 from `docs/superpowers/specs/2026-09-21-echoes-of-continuance-design.md`
 > (rev. 2026-09-24, English authority). Elias's kit is from
-> `docs/superpowers/specs/2026-09-28-elias-2d-production-design.zh-CN.md` and
+> `docs/superpowers/specs/2026-09-28-elias-2d-production-design.md` and
 > `art/character_2d/elias/`. No new design decisions; where the spec is silent, the
 > field says so.
 

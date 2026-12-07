@@ -1,157 +1,157 @@
-# 头顶提示、机关提示与 R7 过去层静止 — 设计
+# Head hints, machine prompts and a static R7 past layer — Design
 
-日期：2026-12-06 · 分支：`feat/r1-depth`（工作区 `.scratch/new-demo`）· 状态：待审批
+Date: 2026-12-06 · Branch: `feat/r1-depth` (worktree `.scratch/new-demo`) · Status: awaiting approval
 
-## 1. 意图
+## 1. Intent
 
-玩家现在要在屏幕顶部（短消息）、底部（教程提示、`[E]` 交互提示）三处找提示，而且短消息几秒就消失，玩家不一定来得及看。
-负责人要求像常见游戏的新手教程那样：
+Players currently search three places for hints: short messages at the top, tutorial hints and `[E]` prompts at the bottom. Short messages disappear after a few seconds, sometimes before they can be read.
+The lead requested the following conventions familiar from game tutorials:
 
-- 教程和消息显示在**人物头顶**，跟着人物走；不按时间消失，**等玩家做了对应的动作才消失**。
-- 交互提示显示在**机关正上方**，靠近才出现；当前能按 E 触发的那个机关**高亮**。
-- 有解谜的房间（R4、R5、R7）一进来就在头顶提示"可以回到过去寻找答案"，**切到过去时消失**。
-- R7 的过去层去掉所有机关动画。原因：过去层可以独立升桥，会出现过去的桥升起来了、人却过不去的情况。
+- Show tutorials and messages **above the character's head**, following the player. **Wait until the player performs the corresponding action to dismiss them**, without a timeout.
+- Show interaction prompts **directly above the machine** only when nearby. **Highlight** the machine E would currently activate.
+- On entering puzzle rooms R4, R5 and R7, show a head hint that "the past may hold the answer". **Dismiss on switching to the past.**
+- Remove all machine animations in R7's past. Its bridge can currently rise independently, leading to a raised bridge the player cannot cross.
 
-## 2. 目标 / 非目标 / 反目标
+## 2. Goals, exclusions and failure cases
 
-**目标**
-- 一个头顶提示位：同一时间最多一条，新提示替换旧提示；每条有自己的消失条件（见 §4）。
-- 机关提示画在当前聚焦的机关上方，并且高亮这个机关。
-- 删除 §4.3 列出的 10 条提示。
-- R7 过去层静止（§5）。
+**Goals**
+- One head-hint slot. Display at most one at a time. A new hint replaces the old one. Each has its own dismissal condition (§4).
+- Draw the machine prompt above the focused machine and highlight it.
+- Delete the 10 hints listed in §4.3.
+- Make the R7 past static (§5).
 
-**非目标**
-- 不做提示队列、历史记录或设置开关。
-- 不改开场关卡（`game/opening/`、`game/ui/hud.gd`），主场景是 `slice/vertical_slice.tscn`。
-- 不改 R6 垃圾口（两个世界都能开，保持原样）。
-- 不新增本地化语言，文字仍然只有英文。
-- 不改阅读卡片（`open_card`）、死亡淡出和结尾画面。
+**Exclusions**
+- No queue, history or settings toggle.
+- Leave the opening level (`game/opening/`, `game/ui/hud.gd`) alone. The main scene is `slice/vertical_slice.tscn`.
+- Keep the R6 refuse hatch operable in both worlds.
+- Add no localization languages. Text remains English only.
+- Leave reading cards (`open_card`), death fade and ending screen unchanged.
 
-**反目标**（做成这样就算失败，哪怕技术上能用）
-- 提示到了时间就消失，玩家还没照做就看不到了。
-- 头顶提示被切层黑幕、过去/现在的显隐或世界滤镜挡住，或者跟着变色。
-- 高亮把机关原来的材质换掉，导致它不再像原来的道具。
-- 屏幕顶部或底部还残留旧的提示位。
+**Failure cases** (unacceptable even when technically functional)
+- Hints time out before the player acts.
+- Switch blackout, past/present visibility or world filters hide or tint head hints.
+- Highlighting replaces the original machine material, changing the prop's appearance.
+- Old prompt slots remain at the top or bottom.
 
-## 3. 做法
+## 3. Approach
 
-**选定的做法：画在 HUD 层，按世界坐标定位。**
-`SliceHud` 每帧用 `get_viewport().get_canvas_transform()` 把人物头顶和机关顶部的世界坐标换算成 HUD 画布坐标，再画出文字。头顶提示用 `Color(1, 1, 1, 0.6)`，机关提示用 `Color(1, 1, 1, 0.85)`。两者都沿用 HUD 现有字体，字号 16，没有底板。
-这样不受过去/现在分组显隐、切层黑幕和世界着色器的影响，像素也清晰。
+**Selected approach: draw on the HUD layer and position from world coordinates.**
+Each frame `SliceHud` uses `get_viewport().get_canvas_transform()` to convert the top of the character and machine from world to HUD canvas coordinates before drawing. Use `Color(1, 1, 1, 0.6)` for head hints and `Color(1, 1, 1, 0.85)` for machine prompts. Use the existing HUD font at size 16 for both, without a backing.
+This maintains crisp pixels regardless of past/present visibility groups, switch blackout and world shaders.
 
-**放弃的做法：在世界里挂 Label 节点。** 跟随人物最省事，但会被过去/现在的分组、`z_index` 和切层效果一起作用，必须逐个绕开，所以放弃。
+**Rejected: attach Label nodes in the world.** Following the player would be simple, but groups, `z_index` and switch effects would all require individual workarounds.
 
-**高亮（我的决定）**
-- 机关关联的 `Sprite2D`：在它上面叠一个子精灵，贴图相同，用一个只画描边的着色器。描边为 1 个美术像素宽的青色 `#3fe0f5`，透明度在 0.55–1.0 之间以约 1.2 Hz 脉动。原精灵的材质保持不动。
-- 不是 `Sprite2D` 的关联节点（R7 插销 `LockingPin`、告示板 `ChalkInstructionBoard`）：改用 `modulate` 在白色和浅青色 `Color(0.8, 1.15, 1.2)` 之间做同样频率的脉动。
-- 只高亮当前聚焦的机关（`SliceWorld._focus`）。机关关联两个世界的图时，只高亮当前可见的那一张。
+**Highlighting (author's decision)**
+- For an associated `Sprite2D`, overlay a child sprite with the same texture and an outline-only shader. Use a cyan `#3fe0f5` outline one art pixel wide, pulsing opacity between 0.55–1.0 at about 1.2 Hz. Keep the original sprite material.
+- For associated nodes other than `Sprite2D` (R7 `LockingPin` and `ChalkInstructionBoard`), pulse `modulate` between white and pale cyan `Color(0.8, 1.15, 1.2)` at the same frequency.
+- Highlight only the focused machine (`SliceWorld._focus`). When it has art in both worlds, highlight only currently visible art.
 
-## 4. 提示清单
+## 4. Hint inventory
 
-### 4.1 头顶提示
+### 4.1 Head hints
 
-人物头顶位置 = 人物 `global_position.y - body_size.y / 2` 再往上 36 px，水平居中。
-和机关提示重叠时不做任何避让，直接叠在一起画（负责人定）。
-出现和消失各做 0.15 s 的淡入淡出（我的决定），文字不放大也不移动。
+Center horizontally at the character's `global_position.y - body_size.y / 2` and another 36 px upward.
+If a head hint overlaps a machine prompt, draw both in place without avoidance (lead decision).
+Fade in and out over 0.15 s each (author's decision). Text does not scale or move during the fade.
 
-| ID | 房间 | 文字（英文，沿用现有） | 什么时候出现 | 什么时候消失 |
+| ID | Room | Text (existing English unless indicated) | When shown | When dismissed |
 |---|---|---|---|---|
-| `move` | R1 | `A / D  move     Space  jump` | 苏醒结束、可以操作时（现有位置） | 玩家在可操作状态下水平移动累计 ≥ 120 px **并且**跳过一次；或者被 `slide` 替换 |
-| `slide` | R1 | `R1_SLIDE_HINT` | 碰到电缆被弹回时（现有位置） | 玩家滑铲一次（`body_low` 为真），或者人物 x 越过电缆右缘 |
-| `pin` | R2 | `R2_PIN_HINT` | 猎犬进入 `pin` 状态（现有位置） | 猎犬离开 `pin` 状态 |
-| `switch` | R3 | `Q  switch layer` | 拿到回声锚时（现有位置） | 第一次切层成功（`layer_changed`） |
-| `creak` | R4 | `The platform shifts under him…` | 平台开始晃动（现有位置） | 平台塌落（`collapsed`），或者人物离开平台的 x 范围 `PLATFORM` |
-| `past` | R4、R5、R7 | 新键 `PAST_HINT`：`The past may hold the answer` | 进入房间且当时在现在层，并且这个房间还没完成过 | 在这个房间里切到过去层。之后这个房间标记为已完成，再进来也不显示；重玩切片（重新载入）时重置。如果进入房间时已经在过去层，直接标记为已完成 |
-| `r7_result` | R7 | 现在层操作电源、分流开关、插销后的结果文字（现有 `message` 逻辑） | 每次在现在层操作这三个机关 | 下一次操作时替换；或者人物离开显示时的位置超过 200 px；或者离开 R7 |
+| `move` | R1 | `A / D  move     Space  jump` | At end of wake-up when control becomes available (existing trigger) | Player moves a cumulative ≥ 120 px horizontally while controllable **and** jumps once, or `slide` replaces it |
+| `slide` | R1 | `R1_SLIDE_HINT` | Cable contact knocks player back (existing trigger) | Player slides once (`body_low` true) or player x passes the cable's right edge |
+| `pin` | R2 | `R2_PIN_HINT` | Hound enters `pin` (existing trigger) | Hound leaves `pin` |
+| `switch` | R3 | `Q  switch layer` | On acquiring Echo Anchor (existing trigger) | First successful switch (`layer_changed`) |
+| `creak` | R4 | `The platform shifts under him…` | Platform starts shaking (existing trigger) | Platform collapses (`collapsed`) or player leaves platform x range `PLATFORM` |
+| `past` | R4, R5, R7 | New key `PAST_HINT`: `The past may hold the answer` | Enter room in Present with this room's hint still incomplete | Switch to the past in the room. Mark complete so re-entry does not show it. Reset on restarting (reloading) the slice. Entering already in the past marks it complete immediately |
+| `r7_result` | R7 | Result of Present power, diverter and pin operations (existing `message` logic) | Each operation on these three mechanisms in Present | Next operation replaces it, or the player moves more than 200 px from its initial position, or leaves R7 |
 
-公共规则：
-- 离开房间时，清掉属于这个房间的头顶提示。`move` 和 `slide` 例外，它们在 R1 结束时本来就已经消失或被清掉。
-- 玩家死亡、重生时清空头顶提示。如果重生点所在房间的 `past` 还没完成，重新显示。
-- 打开阅读卡片期间不画头顶提示和机关提示，卡片关闭后继续显示。
+Shared rules:
+- Clear a room's head hint when leaving it, except `move` and `slide`, which are already gone or cleared by R1's end.
+- Clear head hints on player death and respawn. Show `past` again if it remains incomplete in the respawn room.
+- Hide head hints and machine prompts while a reading card is open. Resume display on closing.
 
-### 4.2 机关提示
+### 4.2 Machine prompts
 
-- 位置：聚焦机关的上方。关联了图的，取所有关联可见图的包围框顶边再往上 10 px；没有关联图的，取 `SliceInteractable.global_position` 往上 40 px。水平居中。
-- 文字和现在一样：`"[ E ]  " + prompt`。离开范围就消失（沿用 `_focus` 的规则）。
-- 屏幕底部原来的提示位删掉。
+- Position above the focused mechanism. For associated art, use 10 px above the bounding box of all visible linked pieces. Without art, use 40 px above `SliceInteractable.global_position`. Center horizontally.
+- Retain current text `"[ E ]  " + prompt`. It disappears out of range under existing `_focus` rules.
+- Remove the old bottom-of-screen slot.
 
-要关联图的机关（在 `SliceInteractable` 上加一个关联图列表，由房间建造时填进去）：
+Link the following art by adding a list to `SliceInteractable` and populating it during room construction:
 
-| 房间 | 机关 ID | 关联的图 |
+| Room | Machine ID | Associated art |
 |---|---|---|
-| R1 | `pod_label` | 医疗舱上的标签所在的舱体图（没有单独的标签图就不关联，用默认位置） |
-| R3 | `anchor` | 回声锚工作台 `bench` |
-| R5 | `breaker_a`…`breaker_d` | 现在层这个断路器的开/关两张图 |
-| R5 | `main_lever` | 现在层拉杆的上/下两张图 |
-| R5 | `replay` | 墙上终端 `prop_terminal_wall_b` |
-| R6 | `hatch_lever` | 拉杆 `prop_lever_up_a` |
-| R7 | `power`、`distributor` | 现在层 `controls` 里对应的两张图 |
-| R7 | `pin` | 现在层插销 `controls["pin"]` |
-| R7 | `instructions` | 过去层告示板 |
+| R1 | `pod_label` | Pod body art bearing the medical label (if there is no separate label art, leave unlinked and use the default position) |
+| R3 | `anchor` | Echo Anchor workbench `bench` |
+| R5 | `breaker_a`…`breaker_d` | Both on/off images for this Present breaker |
+| R5 | `main_lever` | Both up/down images for the Present lever |
+| R5 | `replay` | Wall terminal `prop_terminal_wall_b` |
+| R6 | `hatch_lever` | Lever `prop_lever_up_a` |
+| R7 | `power`, `distributor` | The two corresponding Present `controls` images |
+| R7 | `pin` | Present pin `controls["pin"]` |
+| R7 | `instructions` | Past instruction board |
 
-### 4.3 删除的提示
+### 4.3 Removed hints
 
-删除调用，同时从 `data/text.csv` 里删掉对应的键：
+Remove the calls and their corresponding keys from `data/text.csv`:
 
-1. R2 `R2_POUNCE_HINT`（看到预警就后撤或跳开…）
-2. R2 `R2_OVERLOAD_HINT`（它要过载了，快退开）
-3. R3 `R3_BLOCKED_HINT`（这里被挡住了，走几步到空地）
-4. R5 `R5_POWER_RESTORED`（服务通道已通电）
-5. R5 `R5_LEVER_TRIPPED`（主拉杆跳闸，面板复位中）
-6. R5 `R5_BREAKER_TRIPPED`（断路器 X 跳闸，面板复位中）
-7. R6 `R6_REAR_SUCCESS`（打中背部通风口）
-8. R6 `R6_TRAP_SUCCESS`（陷阱生效）
-9. R7 `R7_LANDING_SWITCH`（在这里操作这个世界的选择器和插销）
-10. R7 `R7_EXIT_SWITCH`（这个世界的门要等锁销插好）
+1. R2 `R2_POUNCE_HINT` (when it telegraphs, back away or jump clear…)
+2. R2 `R2_OVERLOAD_HINT` (it's overloading, back off)
+3. R3 `R3_BLOCKED_HINT` (blocked here, move a few steps to clear space)
+4. R5 `R5_POWER_RESTORED` (service passage powered)
+5. R5 `R5_LEVER_TRIPPED` (main lever tripped, panel resetting)
+6. R5 `R5_BREAKER_TRIPPED` (breaker X tripped, panel resetting)
+7. R6 `R6_REAR_SUCCESS` (rear vent hit)
+8. R6 `R6_TRAP_SUCCESS` (trap worked)
+9. R7 `R7_LANDING_SWITCH` (operate this world's selector and pin here)
+10. R7 `R7_EXIT_SWITCH` (this world's gate requires the locking pin)
 
-被删提示附带的火花、震屏、指示灯等反馈保留。只为显示这些提示而存在的触发区（R7 落脚台和出口的两个提示触发区）一起删掉。`r7_f2` 检查点触发区保留，只去掉其中的提示。
+Keep associated sparks, shake and status lights. Remove trigger areas whose sole purpose was these hints (the R7 landing and exit hint triggers). Retain the `r7_f2` checkpoint trigger, removing only its hint.
 
-## 5. R7 过去层静止
+## 5. Static R7 past
 
-- 过去层的电源、分流开关、插销只是摆设：这三个 `interactable` 的 `layers` 从 3 改为 1（只在现在层能用）。
-- 删除过去层的操作逻辑：`_operate_memory`、`memory_power_on` / `memory_to_bridge` / `memory_latched`、过去层插销动画、过去层电线脉冲。过去层的这些图固定在初始状态：电源拉杆在"关"，分流开关在"桥"，插销未插。过去层电线不亮。
-- 过去的桥固定在下面（`Vector2(BRIDGE.x, F1)`），不再移动，碰撞跟着停在这里。
-- 过去的出口闸门一直关着，不再移动。
-- 保留西楼梯、东楼梯（只在过去层有），以及只能在过去层阅读的告示板。
-- 现在层的整套机关和流程（电源 → 分流开关 → 升桥 → 插销 → 分流开关切到门）不变。
+- Past power, diverter and pin are scenery. Set the three `interactable` `layers` from 3 to 1 (usable only in Present).
+- Remove past operation logic: `_operate_memory`, `memory_power_on` / `memory_to_bridge` / `memory_latched`, past pin animation and past power-line pulses. Fix art at initial state: power lever "off", diverter "bridge", pin withdrawn. Past wires stay dark.
+- Fix the past bridge at the bottom (`Vector2(BRIDGE.x, F1)`), stationary with its collision.
+- Keep the past exit gate closed and stationary.
+- Keep west and east stairs (past only) and the board readable only in the past.
+- Keep the full Present mechanism sequence (power → diverter → raise bridge → pin → divert to gate).
 
-## 6. 接口（我的决定，供实现参考）
+## 6. Interfaces (author's decisions for implementation reference)
 
-- `SliceHud`：删除 `hint`、`message`、`message_time`、`show_message()` 和底部的 `prompt` 绘制。新增：
+- `SliceHud`: remove `hint`, `message`, `message_time`, `show_message()` and bottom `prompt` drawing. Add:
   - `show_head(id: StringName, text: String)`
-  - `clear_head(id: StringName = &"")`：不传 id 时全部清掉；传了 id，只在当前提示是这一条时才清。
-  - `head_id() -> StringName`、`head_text() -> String`：给测试读取当前提示。
-  - `focus_prompt`：机关提示文字。
-  - `focus_anchor: Vector2`：机关提示的世界坐标锚点。
-  - HUD 需要知道人物的位置，由 `SliceWorld` 每帧写入 `head_anchor: Vector2`。
-- `SliceInteractable`：新增 `highlight_art: Array[CanvasItem]` 和 `set_highlighted(on: bool)`。描边子精灵在第一次高亮时创建。
-- 消失条件由各房间自己判断，再调用 `clear_head`。房间之间不共享状态机。
-- 不新增全局单例、管理器或配置文件。新文件最多一个描边着色器（`game/core/shaders/interact_outline.gdshader`）。
+  - `clear_head(id: StringName = &"")`: without ID clear all. With ID, clear only if it matches the current hint.
+  - `head_id() -> StringName`, `head_text() -> String`: give tests access to the current hint.
+  - `focus_prompt`: machine prompt text.
+  - `focus_anchor: Vector2`: world anchor of the machine prompt.
+  - HUD needs the player position. `SliceWorld` writes `head_anchor: Vector2` every frame.
+- `SliceInteractable`: add `highlight_art: Array[CanvasItem]` and `set_highlighted(on: bool)`. Create outline sprites on first highlight.
+- Have each room check its own dismissal conditions and call `clear_head`. No shared state machine between rooms.
+- Add no singleton, manager or config. At most one new file: outline shader `game/core/shaders/interact_outline.gdshader`.
 
-## 7. 验收
+## 7. Acceptance
 
-**新检查 `game/tests/head_hint_checks.gd`（无窗口运行）**
-- §4.1 每一条：出现条件触发后 `head_id()` 等于对应 ID；没有满足消失条件之前，等待 10 秒以上仍然在；满足条件后消失。
-- `past` 在 R4、R5、R7 进入时出现，切到过去后消失；再次进入不出现；进入时已在过去层则不出现。
-- 头顶提示的画布位置在人物头顶上方（换算后的 y 小于人物顶边，水平偏差 ≤ 2 px），人物移动后跟着移动。
-- 机关提示锚点在聚焦机关的上方；聚焦切换时只有新聚焦的机关高亮，离开后不再高亮。
-- §4.3 的 10 个键不再出现在 `text.csv` 里，也没有代码引用。
-- R7 过去层：`power`、`distributor`、`pin` 三个机关在过去层不能用；过去的桥和闸门在任意操作、等待 10 秒后位置不变。现在层的完整流程仍能走通。
+**New check `game/tests/head_hint_checks.gd` (headless)**
+- For every entry in §4.1: after its trigger `head_id()` equals the expected ID. Wait over 10 seconds without meeting the dismissal condition and it remains. Meet the condition and it disappears.
+- Show `past` on entering R4, R5 and R7, clear on switching to the past and do not show on re-entry. Entering already in the past never shows it.
+- The head hint's canvas position is above the player (converted y less than the player's top, horizontal deviation ≤ 2 px) and follows movement.
+- The prompt anchor is above the focused machine. On focus change highlight only the new target. On leaving remove the highlight.
+- The 10 keys in §4.3 are absent from `text.csv` and have no code references.
+- R7 past: `power`, `distributor` and `pin` cannot be used. After arbitrary operations and 10 seconds of waiting, positions of past bridge and gate stay fixed. The complete Present route remains solvable.
 
-**更新已有检查**
-- 凡是引用 `hud.hint`、`hud.message`、`show_message`、已删的键或过去层 R7 操作的检查，都要更新。逐条列出改了哪条断言、为什么。
-- 主要涉及 `independent_world_checks`、`memory_machine_route`、`puzzle_feedback_checks`、`layer_state_checks`、`room_reset_checks`、`room_readability_checks`、`run_checks`、`moving_bridge_hitstop_checks`。
-- `memory_machine_route` 中测过去层机关路线的部分，改为断言过去层静止。
-- `capture_*` 和 `art_v02*_survey` 这类旧截图脚本只需要能通过解析。
+**Update existing checks**
+- Update every check referencing `hud.hint`, `hud.message`, `show_message`, deleted keys or R7 past operations. List every changed assertion and its reason.
+- Mainly `independent_world_checks`, `memory_machine_route`, `puzzle_feedback_checks`, `layer_state_checks`, `room_reset_checks`, `room_readability_checks`, `run_checks` and `moving_bridge_hitstop_checks`.
+- Replace the part of `memory_machine_route` testing past operations with assertions that the past is stationary.
+- Old screenshot scripts such as `capture_*` and `art_v02*_survey` only need to parse.
 
-**画面证据**（有窗口运行，保存到 `production/qa/evidence/head-hints-2026-12/`）
-- R1 移动提示
-- R3 切层提示
-- R5 进入时的 `past` 提示
-- R5 走近主拉杆时的机关提示和高亮
-- R7 现在层的操作结果
-- R7 过去层静止的桥
+**Visual evidence** (windowed run, save to `production/qa/evidence/head-hints-2026-12/`)
+- R1 movement hint
+- R3 switching hint
+- R5 `past` hint on entry
+- R5 machine prompt and highlight on approaching main lever
+- R7 Present operation result
+- R7 stationary past bridge
 
-## 8. 留给实现者决定的
+## 8. Implementer decisions
 
-描边着色器的写法，各个消失条件在房间代码里的具体检测位置。
+Outline shader implementation and exact room-code locations for checking each dismissal condition.

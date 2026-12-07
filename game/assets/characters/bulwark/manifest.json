@@ -468,7 +468,7 @@
       "note": "dropping through the floor hatch; physics decides how long"
     }
   },
-  "source": "assets/characters/enemies/bulwark/source (see readme_zh_cn.md)",
+  "source": "assets/characters/enemies/bulwark/source (see readme.md)",
   "palette_colours": 39,
   "vfx": {
     "explode": {

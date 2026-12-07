@@ -9,6 +9,6 @@
   "visual_review": "All 7 GIF files opened with image viewer (first frame only), every source/action pose and transitions reviewed in sheets; full GIF decoded pixels and timing verified. Native Edge launch rejected by automatic approval; live playback not verified.",
   "branch": "fix/slice-review-2026-11-03",
   "no_commit_push_branch_switch": true,
-  "alignment_acceptance_stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\张行健\\Documents\\ChatGPT\\CAO_Final\\assets\\characters\\elias_final\\source\\final_move\\build_fix3.py\", line 280, in <module>\n    assert result['passed'], ('Pelvis discontinuity exceeds 6px', result['maximum_after_px'])\nAssertionError: ('Pelvis discontinuity exceeds 6px', 8.968365806594093)\n",
+  "alignment_acceptance_stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\<user>\\Documents\\ChatGPT\\CAO_Final\\assets\\characters\\elias_final\\source\\final_move\\build_fix3.py\", line 280, in <module>\n    assert result['passed'], ('Pelvis discontinuity exceeds 6px', result['maximum_after_px'])\nAssertionError: ('Pelvis discontinuity exceeds 6px', 8.968365806594093)\n",
   "alignment_acceptance_stdout": "Protected input files unchanged: 3204\n"
 }

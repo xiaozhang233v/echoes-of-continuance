@@ -1,55 +1,55 @@
-# v0.5 源码复查与《余压桥》验证记录
+# v0.5 Source review and Residual Pressure Bridge verification
 
-日期：2026-10-05。基线提交：8f79ed3。环境：Godot 4.7.2 / Windows / Compatibility。
+Date: 2026-10-05. Baseline commit: 8f79ed3. Environment: Godot 4.7.2 / Windows / Compatibility.
 
-## 原有代码复查
+## Review of existing code
 
-逐份读取所有游戏、UI、存档、验证与测试 GDScript，以及场景、工程配置、导出配置和文本资源。检查输入优先级、短按/长按、暂停与焦点、伤害和动作取消、跨层碰撞、敌人行为、存档替换与恢复流程。
+Read every game, UI, save, verification and test GDScript, the scenes, project and export configuration, and text resources. Checked input priority, taps and holds, pause and focus, damage and action cancellation, cross-layer collision, enemy behavior, and save replacement and recovery.
 
-基线导入成功；88 项基础、38 项动作、45 项战斗、51 项防御检查全部通过，共 222 项；原有真实输入通关通过。独立审查未发现可复现的现有缺陷，并补查通过了 10 项真实菜单按键、暂停输入与拒绝切层场景。这不是绝对无 bug 的保证。
+Baseline import succeeded. All 88 core, 38 movement, 45 combat and 51 defense checks passed (222 total), along with the existing real-input playthrough. Independent review found no reproducible existing defects and passed 10 further cases involving actual menu keys, paused input and refused switches. These results cannot guarantee a bug-free game.
 
-## 谜题落实与发现的问题
+## Puzzle implementation and findings
 
-五个机关与规则沿用设计；通过已有 E 交互和两层地形组合完成。出口只检查真实供压，不以锁销任务标记卡关。角色动作、战斗能力、音乐和正式建模未扩展。
+The five mechanisms retain their designed rules. The solution uses existing E interactions and the terrain of both layers. The exit checks actual pressure, without requiring a pin quest flag. This pass did not expand player actions, combat abilities, music or final model production.
 
-1. 抽象状态图遗漏了实际可站立的井底低桥。初版实心西台导致桥底无法回到泵房，真实回程测试失败。改为薄平台并保留西侧下层通道后，同一测试通过；东侧实心岸壁仍防止绕解。
-2. 新增的存档版本号集合校验与 Godot JSON 数字类型不相容：读回的 2.0 不属于整数数组 [1,2]。最小引擎探针确认原因；改为数值比较后，v2 往返、旧版迁移和无效写入保留原存档测试通过。
-3. 现场画面检查修正了泵的运行/停止文字、记忆设备参考状态，以及分配方向和有效供压的区别。
-4. 抢跑用例将 E 和 Shift 分开触发，并确认闪避实际启动，避免同帧输入优先级让测试漏测。
-5. 最终独立审查发现版本号为布尔、字符串、数组或字典时，原有比较会产生脚本错误。错误写入仍保留好存档，但日志不应报错。新增 7 组异常版本读写检查，并将运行日志报错视为失败：修复前出现 10 条 SCRIPT ERROR，修复后 130 项谜题检查通过且无错误日志。
+1. The abstract state graph missed a place players could actually stand: the lowered bridge at the bottom of the shaft. The first solid west platform blocked the return from under the bridge to the pump room, failing the physical return test. Making the platform thin and retaining a lower west passage passed the same test. The solid east bank still prevents a bypass.
+2. New save-version membership validation was incompatible with Godot's JSON number type: the parsed 2.0 was absent from the integer array [1,2]. A minimal engine probe confirmed the cause. Numeric comparison passed the v2 round trip, old-version migration, and retention of the original save after an invalid write.
+3. On-site visual checks corrected the pump's running/stopped text, the Memory equipment reference state, and the distinction between diverter direction and effective pressure.
+4. The early-movement case triggers E and Shift separately and confirms the dodge actually started, preventing same-frame input priority from masking the case.
+5. Final independent review found the original comparison raised script errors on boolean, string, array and dictionary version values. Bad writes still preserved good saves, but should produce no errors in the log. Added 7 sets of malformed-version read/write checks and counted runtime log errors as failures. Before the fix there were 10 SCRIPT ERROR entries. Afterward all 130 puzzle checks passed with no error logs.
 
-## 当前验证
+## Current verification
 
-| 项目 | 结果 |
+| Item | Result |
 |---|---|
-| 基础/存档恢复 | 88 项通过 |
-| 角色动作 | 38 项通过 |
-| 战斗 | 45 项通过 |
-| 防御 | 51 项通过 |
-| 谜题 | 130 项通过，含 30 组未插销绕行尝试与异常版本号读写 |
-| 合计 | 352 项自动检查 |
-| 完整路线 | 真实输入从苏醒点完成整个新谜题并离开；不传送、不直接赋予谜题进度 |
-| 图形检查 | 实际渲染检查泵房、阀台、东梯、锁销和开门后的状态 |
-| 最终独立改动审查 | 已审查 8f79ed3..4ed0904；无 Critical/Important，1 项存档校验 Minor 已复现并修复 |
-| Windows 导出验证 | 最终 v0.5.0 可执行文件通过完整路线，退出码 0，日志无脚本错误 |
+| Core / save recovery | 88 passed |
+| Character actions | 38 passed |
+| Combat | 45 passed |
+| Defense | 51 passed |
+| Puzzles | 130 passed, including 30 bypass attempts without a pin and malformed-version reads/writes |
+| Total | 352 automated checks |
+| Full route | Actual input completed the whole new puzzle from the wake-up point and exited, without teleportation or directly granting puzzle progress |
+| Graphics | Rendered checks of the pump room, valve platform, east stairs, locking pin and open gate |
+| Final independent change review | Reviewed 8f79ed3..4ed0904. No Critical/Important findings. One Minor save-validation issue was reproduced and fixed |
+| Windows export | The final v0.5.0 executable passed the full route with exit code 0 and no script errors in the log |
 
-检测运行方式见 game/README.md。测试均使用 testing=true 或独立测试存档，不写入玩家的正式存档。
+See game/README.md for how to run checks. Tests use testing=true or a separate test save and do not write to the player's normal save.
 
-原生移动桥和门使用 [Godot AnimatableBody2D](https://docs.godotengine.org/en/stable/classes/class_animatablebody2d.html)；新增测试检查其具体运动和碰撞结果。
+The native moving bridge and gate use [Godot AnimatableBody2D](https://docs.godotengine.org/en/stable/classes/class_animatablebody2d.html). Added checks exercise their actual movement and collision.
 
-## 实现中的明确取舍
+## Implementation trade-offs
 
-- 完整的桥/闸门关系在 W1 展示，入口先给出口方向和本地故障；这适配现有 1280×720 镜头。代价是玩家稍晚看见完整闸门。
-- 旧版已通关存档迁移后从原出口检查点继续，保留早期进度并开放新谜题；代价是再次完成新增段落。
-- 几何与说明图为功能占位。尚未进行盲测，8–12 分钟仍是设计目标，不能据自动通关速度推断真人耗时。
-- 物理测试覆盖列出的组合，不构成所有输入序列的数学证明；真实系统焦点、不同设备手感、断电中断写盘仍属于后续实机/人工验证范围。
+- W1 shows the complete bridge/gate relationship. The entrance first gives the exit direction and local fault. This fits the existing 1280×720 camera, at the cost of showing the full gate a little later.
+- Migrated completed saves continue from the old exit checkpoint, preserving earlier progress and unlocking the new puzzle. Players must complete the newly added section.
+- Geometry and instructional graphics are functional placeholders. Blind testing remains outstanding. The target is still 8–12 minutes. Automated run time cannot establish human play time.
+- Physical tests cover the listed combinations. They cannot mathematically prove every input sequence. Real system focus, controls on different devices and power loss during a save still need hardware/manual validation.
 
-## 最终交付与审查结论
+## Final delivery and review
 
-独立审查另外执行了 127 个探针断言，包括从分配阀最远合法交互点出发的 32 次跳跃/闪避抢桥、运动中继续/新游戏、暂停前后 E 输入。未复现绕解、切层嵌入、桥底卡死或恢复状态丢失。异常版本号这一项已修复，没有主动延期的审查问题。
+Independent review ran 127 additional probe assertions, including 32 jump/dodge rushes onto the bridge from the farthest legal diverter interaction point, Continue/New Game during motion, and E before and after pause. No bypass, embedding on switch, stranding under the bridge or lost recovery state was reproduced. The malformed-version issue was fixed. No review issue was intentionally deferred.
 
-最终验证：工程导入成功；88 + 38 + 45 + 51 + 130 = 352；源码路线与实际交付的 EXE 路线均通过；六张实际渲染画面已检查。测试进程退出码为 0，另行检查了 SCRIPT ERROR / ERROR:，避免仅凭测试返回值漏掉引擎运行错误。
+Final verification: successful project import, 88 + 38 + 45 + 51 + 130 = 352. The full route passed both in source and in the delivered EXE. Six actual rendered views were inspected. The tests exited with code 0. Logs were also checked for SCRIPT ERROR / ERROR: to catch engine errors that test return values alone could miss.
 
-交付目录为项目 builds/EchoesOfContinuance-v0.5.0/，同时提供同名 ZIP，内含试玩说明、Godot 许可证与第三方声明。旧版试玩包保留。代码保留在 codex/opening-demo 工作树，未合并或推送。
+Delivery is in builds/EchoesOfContinuance-v0.5.0/ in the project, with a ZIP of the same name containing play instructions, the Godot license and third-party notices. Earlier demo packages were retained. The code remained in the codex/opening-demo worktree without a merge or push.
 
-最终 EXE 的 SHA256：DE08651D15F7BA96F7959265481C19C153192B57FF6B6905B5532EBAB10EAF3C。
+Final EXE SHA256: DE08651D15F7BA96F7959265481C19C153192B57FF6B6905B5532EBAB10EAF3C.

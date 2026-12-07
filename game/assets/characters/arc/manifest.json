@@ -250,7 +250,7 @@
       ]
     }
   },
-  "source": "assets/characters/enemies/arc/source (see readme_zh_cn.md)",
+  "source": "assets/characters/enemies/arc/source (see readme.md)",
   "palette_colours": 37,
   "vfx": {
     "discharge_ring": {

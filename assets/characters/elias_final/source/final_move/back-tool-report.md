@@ -1,57 +1,57 @@
-# 背后武器定位第二版 — 2026-11-04
+# Back-mounted weapon placement, second pass — 2026-11-04
 
-15/15 帧通过本轮全部强制验收。仅 st1、st2、st3 在任务表基础上微调，其余 12 帧保持指定坐标。武器全部使用 `back_tool_pixel.png` 原始 13×18 像素、149 个不透明像素，角度 0°、缩放 1，始终合成在身体后面。
+All 15/15 frames passed the required checks in this pass. Only st1, st2 and st3 needed small adjustments to the task table. The other 12 retain their specified coordinates. Every frame uses the original 13×18 `back_tool_pixel.png` with 149 opaque pixels, angle 0°, scale 1, behind the body.
 
-## 固定位置与微调
+## Fixed positions and adjustments
 
-位置表位于 `back_track.json` 顶级 `back_tool_positions`。坐标是 120 px 角色规格下 200×175 帧画布中的武器左上角。可以直接手改，重新生成时保留表值；没有定位公式或自动搜索。
+The top-level `back_tool_positions` in `back_track.json` gives top-left weapon coordinates on the 200×175 frame canvas at the 120 px character scale. Edit the table directly. Regeneration preserves it without a placement formula or search.
 
-| 帧 | 任务位置 | 最终位置 | 微调 Δ(x,y) | 身体重叠 | 下半部重叠 | 可见/149 | 可见比例 |
+| Frame | Requested position | Final position | Adjustment Δ(x,y) | Body overlap | Lower-half overlap | Visible/149 | Visible fraction |
 |---|---|---|---|---:|---:|---:|---:|
-| rs1 | (88,49) | (88,49) | 无 | 46 | 39 | 103/149 | 69.1% |
-| rs2 | (88,53) | (88,53) | 无 | 54 | 47 | 95/149 | 63.8% |
-| rs3 | (90,57) | (90,57) | 无 | 66 | 56 | 83/149 | 55.7% |
+| rs1 | (88,49) | (88,49) | None | 46 | 39 | 103/149 | 69.1% |
+| rs2 | (88,53) | (88,53) | None | 54 | 47 | 95/149 | 63.8% |
+| rs3 | (90,57) | (90,57) | None | 66 | 56 | 83/149 | 55.7% |
 | st1 | (76,58) | (78,58) | (+2,0) | 39 | 26 | 110/149 | 73.8% |
 | st2 | (79,54) | (80,55) | (+1,+1) | 37 | 30 | 112/149 | 75.2% |
 | st3 | (82,55) | (83,56) | (+1,+1) | 44 | 31 | 105/149 | 70.5% |
-| j1 | (101,69) | (101,69) | 无 | 37 | 37 | 112/149 | 75.2% |
-| j2 | (94,51) | (94,51) | 无 | 28 | 28 | 121/149 | 81.2% |
-| j3 | (94,63) | (94,63) | 无 | 38 | 37 | 111/149 | 74.5% |
-| j4 | (84,70) | (84,70) | 无 | 40 | 40 | 109/149 | 73.2% |
-| j5 | (86,56) | (86,56) | 无 | 49 | 40 | 100/149 | 67.1% |
-| j6 | (102,72) | (102,72) | 无 | 38 | 38 | 111/149 | 74.5% |
-| d1 | (98,80) | (98,80) | 无 | 128 | 58 | 21/149 | 14.1% |
-| d2 | (94,46) | (94,46) | 无 | 48 | 42 | 101/149 | 67.8% |
-| d3 | (94,63) | (94,63) | 无 | 37 | 35 | 112/149 | 75.2% |
+| j1 | (101,69) | (101,69) | None | 37 | 37 | 112/149 | 75.2% |
+| j2 | (94,51) | (94,51) | None | 28 | 28 | 121/149 | 81.2% |
+| j3 | (94,63) | (94,63) | None | 38 | 37 | 111/149 | 74.5% |
+| j4 | (84,70) | (84,70) | None | 40 | 40 | 109/149 | 73.2% |
+| j5 | (86,56) | (86,56) | None | 49 | 40 | 100/149 | 67.1% |
+| j6 | (102,72) | (102,72) | None | 38 | 38 | 111/149 | 74.5% |
+| d1 | (98,80) | (98,80) | None | 128 | 58 | 21/149 | 14.1% |
+| d2 | (94,46) | (94,46) | None | 48 | 42 | 101/149 | 67.8% |
+| d3 | (94,63) | (94,63) | None | 37 | 35 | 112/149 | 75.2% |
 
-原位置的 st1/st2/st3 截断端分别露出 3/2/2 px。只对这三帧检查每轴 ±2 px 内候选，采用满足保留断言的最小欧氏位移：st1 (+2,0)、st2 (+1,+1)、st3 (+1,+1)。三个最终位置的截断端露出均为 0；微调已直接写入固定位置表。
+At the original positions, st1/st2/st3 exposed 3/2/2 pixels of the cut end. Only these three frames were searched within ±2 px per axis. The shortest Euclidean displacements satisfying the retained assertions were st1 (+2,0), st2 (+1,+1) and st3 (+1,+1). Each final position exposes 0 cut-end pixels. The fixed table includes these adjustments.
 
-## 断言结果
+## Assertion results
 
-| 检查 | 结果 |
+| Check | Result |
 |---|---|
-| 原工具单连通、可见工具单连通、合成整体单连通 | 15/15 通过；每项均为 1 个八邻域连通块 |
-| 截断端被身体盖住 | 15/15 通过；原工具最后两行共 6 个端部像素均未露出 |
-| 身体重叠至少 6 px | 15/15 通过；最少 28 px |
-| 下半部重叠至少 6 px | 15/15 通过；最少 26 px |
-| 工具没有裁切、原像素不变 | 15/15 通过；每帧仍为同一份 149 像素原工具，露出部分 RGBA 完全一致 |
-| 身体像素、姿势、色调和 alpha 不变 | 15/15 身体 SHA256 与本轮修改前一致；身体像素不被工具覆盖 |
-| 原身体采样、头部校准、落地与空中姿势检查 | 正常生成全部通过 |
-| tone_correct.py 原验收 | 通过；15 帧五类材质 P10/median 偏差 >4 的项目为 0 |
-| 保存帧可复现 | --check-back 退出 0，15/15 PNG、位置元数据、可见性记录和身体哈希一致 |
-| 六 GIF 解码与时序 | 全部通过逐 tick RGB 核验；时序、轨迹及运动参数与修改前一致，慢速时长恰为 4 倍 |
+| Original tool, visible tool and whole composite each form one component | 15/15 passed. Each forms one 8-connected component |
+| Body covers cut end | 15/15 passed. The 6 end pixels in the last two source rows are hidden |
+| Body overlap at least 6 px | 15/15 passed. Minimum 28 px |
+| Lower-half overlap at least 6 px | 15/15 passed. Minimum 26 px |
+| Tool unclipped and original pixels unchanged | 15/15 passed. Every frame uses the same 149-pixel tool and all exposed RGBA pixels match |
+| Body pixels, pose, tone and alpha unchanged | 15/15 body SHA256 hashes match the start of this pass. The tool covers no body pixels |
+| Original body sampling, head calibration, landing and airborne pose checks | All passed during normal generation |
+| Original tone_correct.py acceptance checks | Passed. Across 15 frames and five material classes, 0 P10/median deviations >4 |
+| Saved frames reproducible | --check-back exited 0. All 15/15 PNGs, position metadata, visibility records and body hashes matched |
+| Six GIFs decoded and timed | All passed per-tick RGB checks. Timing, trajectories and motion parameters match the previous version. Slow playback lasts exactly 4 times as long |
 
-“至少一半可见”已按任务改为报告值，既不在失败列表，也不再触发断言。只有 d1 为 21/149（14.1%），被高举的围巾遮住较多；它的可见部分仍连通、截断端完全隐藏。j1 为 112/149（75.2%）。其余强制断言未放宽。
+As requested, "at least half visible" is now a reported measurement rather than a failure or assertion. Only d1 falls to 21/149 (14.1%) due to the raised scarf. Its visible pixels remain connected and its cut end fully hidden. j1 shows 112/149 (75.2%). All other mandatory assertions retain their thresholds.
 
-## 图像检查与输出
+## Image inspection and outputs
 
-已打开检查五张验收 PNG：`back-tool-compare.png`、`jump-backtool-strip.png`、`move-sheet.png`、`detail-compare.png`、`hair-compare.png`；总表包含全部 15 张新帧。前两张按现有头部窗口中心对齐，不再使用护肩对齐，也没有 FAIL 标记。
+Inspected the five acceptance PNGs: `back-tool-compare.png`, `jump-backtool-strip.png`, `move-sheet.png`, `detail-compare.png` and `hair-compare.png`. The overview includes all 15 new frames. The first two align by existing head-window centers, replacing shoulder-armor alignment. Neither shows a FAIL marker.
 
-目视检查：st1–3 的工具底端现已接入背部遮挡，原先明显的背景间隙消失；j2/d2 的底端也被身体盖住。j5 的可见形状保持单块。d1 只露出一小段工具，属于本轮明确允许的围巾遮挡。未观察到旋转重采样造成的轮廓变化。
+Visual check: the tool bottoms in st1–3 now disappear behind the back, closing the previous gap. The body also covers the lower ends in j2/d2. The visible part in j5 forms one piece. Only a short portion shows on d1, within the scarf occlusion explicitly allowed this pass. No silhouette change from rotated resampling was observed.
 
-六个 GIF 均已打开解码，并分别查看各 12 个采样帧拼图；另外以原有验证函数核对所有 tick 的像素与时长。该视觉检查是解码帧检查，未用静态图推断实时播放流畅度。
+Decoded all six GIFs and inspected a 12-sample contact sheet for each. The existing validation function checked pixels and duration on every tick. These are decoded-frame observations. Real-time playback smoothness was not assessed from stills.
 
-| GIF | 解码帧数 | 核验 ticks | 总时长 |
+| GIF | Decoded frames | Ticks checked | Total duration |
 |---|---:|---:|---:|
 | run_stop_preview.gif | 59 | 88 | 1470 ms |
 | run_stop_preview_slow4.gif | 59 | 88 | 5880 ms |
@@ -60,15 +60,15 @@
 | double_jump_preview.gif | 57 | 88 | 1470 ms |
 | double_jump_preview_slow4.gif | 57 | 88 | 5880 ms |
 
-全部 `pixel/*.png`（15 帧）和以上图片/GIF 已更新。原预览脚本同时更新四张辅助动作检查图及 `preview-timing.json`；原细节脚本同时更新 `v4/detail-final.json`。`hair_sheets()` 重建头发对照，头发掩膜检查图内容保持原样。
+Updated all `pixel/*.png` (15 frames) and the images/GIFs above. The original preview script also updated four auxiliary motion check images and `preview-timing.json`. The original detail script updated `v4/detail-final.json`. `hair_sheets()` rebuilt the hair comparison. The hair mask check image retained its content.
 
-## 实现范围与复核
+## Implementation scope and verification
 
-代码只修改 `compose_move.py`。已删除护肩质心定位、握点公式、武器旋转与 8 倍旋转采样、旧 `manual_override`、旧附件快照/派生握点字段，以及上一轮诊断输出旁路。保留原身体流程中的头部模板校准，不更改它的采样。未增加规则、框架或其他脚本。
+Only `compose_move.py` changed. Removed shoulder-armor centroid placement, the grip formula, weapon rotation and 8× rotation sampling, old `manual_override`, old attachment snapshot/derived grip fields, and the previous diagnostic output bypass. The original body pipeline still uses its head-template calibration and sampling. No new rules, framework or scripts.
 
-`tone_correct.py` 与其他色调脚本未修改；仅调用原标准色调验收和 `hair_sheets()`，保留原色调报告与验收数据。
+`tone_correct.py` and other tone scripts were unchanged. Only the existing standard tone check and `hair_sheets()` were called. The original tone report and acceptance data were preserved.
 
-复现生成及核心验收（仓库根目录）：
+Reproduce generation and core checks from the repository root:
 
 ```powershell
 $py = 'output/tools/sprite-gen/.venv/Scripts/python.exe'
@@ -82,6 +82,6 @@ $move = 'assets/characters/elias_final/source/final_move'
 & $py -B -c "import sys; sys.path.insert(0,'$move'); import tone_report; print(tone_report.verify_previews())"
 ```
 
-范围核验：启动时冻结 9,510 个文件的 SHA256，变更均限定在 `final_move/` 内本轮代码、配置和生成输出。`game/`、`out_final_bh120/`、`final_combo/`、`tone-attacks/` 的全部文件内容与文件集合均保持不变。
+Scope check: froze SHA256 for 9,510 files at startup. Changes were confined to code, configuration and generated outputs for this pass in `final_move/`. Both contents and file sets in `game/`, `out_final_bh120/`, `final_combo/` and `tone-attacks/` stayed fixed.
 
-分支仍为 `fix/slice-review-2026-11-03`，HEAD 仍为 `878bdf9c106611082a82567e1aa2b0bca1edb4b3`。未提交、未推送、未切换分支；全程离线，未调用出图服务。
+Branch remained `fix/slice-review-2026-11-03` at HEAD `878bdf9c106611082a82567e1aa2b0bca1edb4b3`. No commit, push or branch switch. All work was offline with no image generation service.

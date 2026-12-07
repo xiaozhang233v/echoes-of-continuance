@@ -2,7 +2,7 @@
  "layer": "memory",
  "prefix": "env_outerlab_mem_",
  "rule": "memory_b",
- "rule_note": "lead 2026-10-27: look B \"真实实验室（中性灰白）\" from the Memory concept frames; v2 picks kept in memory_v2.json",
+ "rule_note": "lead 2026-10-27: look B \"working laboratory (neutral gray and off-white)\" from the Memory concept frames; v2 picks kept in memory_v2.json",
  "mood": {
   "tint": [
    1.0,
@@ -20,21 +20,21 @@
    "raw": "memb_wall_bay_plain_a_1",
    "kind": "bay",
    "w": 208,
-   "role": "记忆层墙段：素墙（对应 pre 同名件）"
+   "role": "Memory: plain wall bay (matches the pre piece of the same name)"
   },
   {
    "name": "wall_bay_plain_b",
    "raw": "memb_wall_bay_plain_b_1",
    "kind": "bay",
    "w": 208,
-   "role": "记忆层墙段：素墙（变体）"
+   "role": "Memory: plain wall bay (variant)"
   },
   {
    "name": "wall_bay_window_a",
    "raw": "memb_wall_bay_window_a_1",
    "kind": "bay",
    "w": 304,
-   "role": "记忆层墙段：完好的观察窗，窗后是亮着的实验室"
+   "role": "Memory: wall bay with an intact observation window looking into a lit laboratory"
   },
   {
    "name": "wall_bay_door_a",
@@ -42,7 +42,7 @@
    "kind": "bay",
    "w": 256,
    "cyan": true,
-   "role": "记忆层墙段：完好的推拉门，门控面板有青色线"
+   "role": "Memory: wall bay with an intact sliding door and a cyan line on the door control panel"
   },
   {
    "name": "wall_bay_breach_a",
@@ -50,14 +50,14 @@
    "kind": "bay",
    "w": 272,
    "keep_holes": 400,
-   "role": "记忆层墙段：现实层破洞的位置是一扇同样大小的完好窗，窗格透明"
+   "role": "Memory: wall bay with an intact window the size of the Present breach, with transparent panes"
   },
   {
    "name": "wall_joint_a",
    "kind": "joint",
    "from": "wall_bay_plain_a",
    "edge": 19,
-   "role": "记忆层接缝壁柱"
+   "role": "Memory: seam pilaster"
   },
   {
    "name": "wall_upper_band_a",
@@ -66,7 +66,7 @@
    "w": 384,
    "h": 200,
    "anchor_y": "bottom",
-   "role": "记忆层上层墙带：干净的高窗，横向重复"
+   "role": "Memory: upper wall band with clean high windows, tiles horizontally"
   },
   {
    "name": "wall_upper_band_b",
@@ -75,7 +75,7 @@
    "w": 384,
    "h": 200,
    "anchor_y": "bottom",
-   "role": "记忆层上层墙带（变体）"
+   "role": "Memory: upper wall band (variant)"
   },
   {
    "name": "wall_upper_breach_a",
@@ -85,7 +85,7 @@
    "w": 400,
    "h": 200,
    "keep_holes": 400,
-   "role": "记忆层：现实层大破口的位置是一整面完好的大窗，窗格透明"
+   "role": "Memory: a full-sized intact window with transparent panes replaces the large Present breach"
   },
   {
    "name": "wall_upper_breach_b",
@@ -95,7 +95,7 @@
    "w": 432,
    "h": 200,
    "keep_holes": 400,
-   "role": "记忆层大窗（变体）"
+   "role": "Memory: large window (variant)"
   },
   {
    "name": "wall_column_a",
@@ -103,7 +103,7 @@
    "kind": "piece",
    "plane": "background",
    "twin_fit": true,
-   "role": "记忆层结构立柱（刷漆混凝土，带护角）"
+   "role": "Memory: structural column in painted concrete with corner guards"
   },
   {
    "name": "wall_column_upper_a",
@@ -114,7 +114,7 @@
     50,
     190
    ],
-   "role": "记忆层上层立柱"
+   "role": "Memory: upper column"
   },
   {
    "name": "ceiling_slab_a",
@@ -122,7 +122,7 @@
    "kind": "strip",
    "w": 240,
    "outline": "bottom",
-   "role": "记忆层天花板，嵌入式灯板，横向重复"
+   "role": "Memory: ceiling with recessed light panels, tiles horizontally"
   },
   {
    "name": "girder_sheet_a",
@@ -132,19 +132,19 @@
    "parts": [
     {
      "name": "girder_broken_a",
-     "role": "记忆层：现实层断梁的位置是一根完好的横梁"
+     "role": "Memory: intact crossbeam where the Present beam is broken"
     },
     {
      "name": "girder_beam_a",
-     "role": "记忆层工字钢横梁"
+     "role": "Memory: steel I-beam"
     },
     {
      "name": "girder_truss_a",
-     "role": "记忆层桁架"
+     "role": "Memory: truss"
     },
     {
      "name": "duct_a",
-     "role": "记忆层风管"
+     "role": "Memory: air duct"
     }
    ]
   },
@@ -153,7 +153,7 @@
    "raw": "memb_floor_slab_a_1",
    "kind": "strip",
    "w": 256,
-   "role": "记忆层地面：抛光深色地板，横向重复，站立面 y=0，与 pre 同高"
+   "role": "Memory: polished dark floor that tiles horizontally, with the standing surface at y=0, the same height as pre"
   },
   {
    "name": "floor_fill_a",
@@ -165,7 +165,7 @@
     25,
     28
    ],
-   "role": "记忆层地面以下填充色块"
+   "role": "Memory: underfloor fill tile"
   },
   {
    "name": "props_floor_sheet_a",
@@ -175,15 +175,15 @@
    "parts": [
     {
      "name": "prop_pod_open_a",
-     "role": "R1 地标（记忆层）：干净、能用的治疗舱，青色指示点"
+     "role": "R1 landmark (Memory): clean, working treatment pod with a cyan indicator"
     },
     {
      "name": "prop_console_a",
-     "role": "记忆层：工作中的控制台，屏幕有青色线（可操作）"
+     "role": "Memory: working console with a cyan line on the screen (interactive)"
     },
     {
      "name": "prop_locker_open_a",
-     "role": "记忆层：关好的干净储物柜",
+     "role": "Memory: clean, securely closed locker",
      "h": 124,
      "rows": [
       60,
@@ -192,7 +192,7 @@
     },
     {
      "name": "prop_anchor_bench_a",
-     "role": "R3 地标（记忆层）：整洁的工作台，测试架是空的（原型机在 Elias 身上）"
+     "role": "R3 landmark (Memory): tidy workbench with an empty test stand (Elias has the prototype)"
     }
    ]
   },
@@ -204,19 +204,19 @@
    "parts": [
     {
      "name": "prop_lamp_cage_a",
-     "role": "记忆层：完好的壁灯，不亮（记忆层没有应急灯光）"
+     "role": "Memory: intact, unlit wall lamp (no emergency lighting in Memory)"
     },
     {
      "name": "prop_junction_off_a",
-     "role": "记忆层：接线盒，青色指示线（可操作）"
+     "role": "Memory: junction box with a cyan indicator line (interactive)"
     },
     {
      "name": "prop_terminal_wall_a",
-     "role": "记忆层：工作中的壁挂终端，青色线"
+     "role": "Memory: working wall terminal with a cyan line"
     },
     {
      "name": "prop_lamp_hanging_a",
-     "role": "记忆层：完好的吊灯，不亮"
+     "role": "Memory: intact, unlit hanging lamp"
     }
    ]
   },
@@ -289,19 +289,19 @@
    "parts": [
     {
      "name": "far_overpass_a",
-     "role": "记忆层远景：完好的高架，上面有自动列车"
+     "role": "Memory: distant scenery: intact elevated railway with an automated train"
     },
     {
      "name": "far_settlement_a",
-     "role": "记忆层远景：现实层聚集地的位置是一栋整齐的矮楼"
+     "role": "Memory: distant scenery: a tidy low building where the Present has the settlement"
     },
     {
      "name": "far_crane_a",
-     "role": "记忆层远景：立着的塔吊"
+     "role": "Memory: distant scenery: upright tower crane"
     },
     {
      "name": "far_rubble_a",
-     "role": "记忆层远景：一排完好的矮楼"
+     "role": "Memory: distant scenery: row of intact low buildings"
     }
    ]
   },
@@ -314,15 +314,15 @@
    "parts": [
     {
      "name": "mid_block_a",
-     "role": "记忆层中景：完好的办公楼"
+     "role": "Memory: midground: intact office building"
     },
     {
      "name": "mid_works_a",
-     "role": "记忆层中景：完好的厂房"
+     "role": "Memory: midground: intact factory"
     },
     {
      "name": "mid_watertower_a",
-     "role": "记忆层中景：立着的水塔"
+     "role": "Memory: midground: upright water tower"
     }
    ]
   },
@@ -335,15 +335,15 @@
    "parts": [
     {
      "name": "mid_block_b",
-     "role": "记忆层中景办公楼（变体）"
+     "role": "Memory: midground office building (variant)"
     },
     {
      "name": "mid_works_b",
-     "role": "记忆层中景厂房（变体）"
+     "role": "Memory: midground factory (variant)"
     },
     {
      "name": "mid_watertower_b",
-     "role": "记忆层中景水塔（变体）"
+     "role": "Memory: midground water tower (variant)"
     }
    ]
   },
@@ -352,14 +352,14 @@
    "raw": "memb_bay_window_b_1",
    "kind": "bay",
    "w": 240,
-   "role": "记忆层墙段：完好观察窗（变体）"
+   "role": "Memory: wall bay with an intact observation window (variant)"
   },
   {
    "name": "wall_bay_door_b",
    "raw": "memb_bay_door_b_1",
    "kind": "bay",
    "w": 256,
-   "role": "记忆层墙段：完好推拉门（变体）",
+   "role": "Memory: wall bay with an intact sliding door (variant)",
    "cyan": true
   },
   {
@@ -367,7 +367,7 @@
    "raw": "memb_bay_breach_b_1",
    "kind": "bay",
    "w": 240,
-   "role": "记忆层墙段：现实层破洞位置的完好窗（变体）",
+   "role": "Memory: wall bay with an intact window where the Present has a breach (variant)",
    "keep_holes": 400
   },
   {
@@ -375,7 +375,7 @@
    "raw": "memb_bay_overlook_a_1",
    "kind": "bay",
    "w": 288,
-   "role": "R8 地标（记忆层）：完好的观景窗，窗格透明",
+   "role": "R8 landmark (Memory): intact observation window with transparent panes",
    "keep_holes": 400
   },
   {
@@ -383,7 +383,7 @@
    "raw": "memb_bay_overlook_b_1",
    "kind": "bay",
    "w": 304,
-   "role": "R8 观景窗（记忆层，变体）",
+   "role": "R8 observation window (Memory, variant)",
    "keep_holes": 400
   },
   {
@@ -392,7 +392,7 @@
    "kind": "piece",
    "plane": "background",
    "twin_fit": true,
-   "role": "记忆层立柱（细，变体）"
+   "role": "Memory: column (slender variant)"
   },
   {
    "name": "wall_column_broken_a",
@@ -400,7 +400,7 @@
    "from": "wall_column_a",
    "twin": false,
    "squeeze": false,
-   "role": "记忆层：现实层断柱的位置是完好的整根立柱（240 高，比断柱高）"
+   "role": "Memory: full-height intact column where the Present column is broken (240 tall, taller than the broken column)"
   },
   {
    "name": "wall_column_broken_b",
@@ -408,7 +408,7 @@
    "from": "wall_column_b",
    "twin": false,
    "squeeze": false,
-   "role": "记忆层：断柱位置的完好立柱（变体）"
+   "role": "Memory: intact column where the broken column stands (variant)"
   },
   {
    "name": "ceiling_slab_b",
@@ -416,7 +416,7 @@
    "kind": "strip",
    "w": 304,
    "outline": "bottom",
-   "role": "记忆层天花板（变体），横向重复"
+   "role": "Memory: ceiling (variant), tiles horizontally"
   },
   {
    "name": "girder_sheet_b",
@@ -426,23 +426,23 @@
    "parts": [
     {
      "name": "girder_broken_b",
-     "role": "记忆层：断梁位置的完好横梁"
+     "role": "Memory: intact crossbeam where the broken beam hangs"
     },
     {
      "name": "girder_truss_b",
-     "role": "记忆层桁架（变体）"
+     "role": "Memory: truss (variant)"
     },
     {
      "name": "duct_b",
-     "role": "记忆层风管（变体）"
+     "role": "Memory: air duct (variant)"
     },
     {
      "name": "fixture_amber_b",
-     "role": "记忆层：吊灯架，灯管亮着均匀的白光"
+     "role": "Memory: hanging fixture with a tube emitting even white light"
     },
     {
      "name": "fixture_dead_a",
-     "role": "记忆层：吊灯架，完好不亮"
+     "role": "Memory: intact, unlit hanging light fixture"
     }
    ]
   },
@@ -451,19 +451,19 @@
    "raw": "memb_floor_slab_b_1",
    "kind": "strip",
    "w": 256,
-   "role": "记忆层地面（薄板，变体），横向重复"
+   "role": "Memory: floor (thin slab variant), tiles horizontally"
   },
   {
    "name": "floor_end_a",
    "raw": "memb_floor_end_a_1",
    "kind": "piece",
-   "role": "记忆层：现实层地面断口的位置，地面是完整的（P2）"
+   "role": "Memory: intact floor at the break in the Present floor (P2)"
   },
   {
    "name": "floor_end_b",
    "raw": "memb_floor_end_b_1",
    "kind": "piece",
-   "role": "记忆层：完整地面（变体）"
+   "role": "Memory: intact floor (variant)"
   },
   {
    "name": "platform_sheet_a",
@@ -473,15 +473,15 @@
    "parts": [
     {
      "name": "platform_chain_a",
-     "role": "记忆层：钢索吊的预制混凝土平台"
+     "role": "Memory: precast concrete platform suspended on steel cables"
     },
     {
      "name": "platform_catwalk_a",
-     "role": "记忆层钢走道平台"
+     "role": "Memory: steel walkway platform"
     },
     {
      "name": "platform_ledge_a",
-     "role": "记忆层短台"
+     "role": "Memory: short ledge"
     }
    ]
   },
@@ -493,15 +493,15 @@
    "parts": [
     {
      "name": "platform_chain_b",
-     "role": "记忆层吊平台（变体）"
+     "role": "Memory: suspended platform (variant)"
     },
     {
      "name": "platform_catwalk_b",
-     "role": "记忆层钢走道（变体）"
+     "role": "Memory: steel walkway (variant)"
     },
     {
      "name": "platform_ledge_b",
-     "role": "记忆层短台（变体）"
+     "role": "Memory: short ledge (variant)"
     }
    ]
   },
@@ -513,11 +513,11 @@
    "parts": [
     {
      "name": "oneway_grating_a",
-     "role": "记忆层单向台：钢格栅"
+     "role": "Memory: one-way steel grating platform"
     },
     {
      "name": "oneway_scaffold_a",
-     "role": "记忆层单向台：铝制检修走道"
+     "role": "Memory: one-way aluminum maintenance walkway"
     }
    ]
   },
@@ -529,11 +529,11 @@
    "parts": [
     {
      "name": "oneway_grating_b",
-     "role": "记忆层单向台：钢格栅（变体）"
+     "role": "Memory: one-way steel grating platform (variant)"
     },
     {
      "name": "oneway_scaffold_b",
-     "role": "记忆层单向台：检修走道（变体）"
+     "role": "Memory: one-way maintenance walkway (variant)"
     }
    ]
   },
@@ -545,15 +545,15 @@
    "parts": [
     {
      "name": "stairs_concrete_a",
-     "role": "记忆层混凝土楼梯"
+     "role": "Memory: concrete stairs"
     },
     {
      "name": "stairs_steel_a",
-     "role": "记忆层钢检修梯"
+     "role": "Memory: steel maintenance stairs"
     },
     {
      "name": "ramp_slab_a",
-     "role": "记忆层：塌板斜坡位置是同坡度的完好坡道"
+     "role": "Memory: intact ramp with the same slope as the collapsed slab"
     }
    ]
   },
@@ -565,15 +565,15 @@
    "parts": [
     {
      "name": "stairs_concrete_b",
-     "role": "记忆层楼梯（变体）"
+     "role": "Memory: stairs (variant)"
     },
     {
      "name": "stairs_steel_b",
-     "role": "记忆层钢梯（变体）"
+     "role": "Memory: steel stairs (variant)"
     },
     {
      "name": "ramp_slab_b",
-     "role": "记忆层坡道（变体）"
+     "role": "Memory: ramp (variant)"
     }
    ]
   },
@@ -582,7 +582,7 @@
    "raw": "memb_pod_b_1",
    "kind": "piece",
    "cyan": true,
-   "role": "R1 地标（记忆层）：关着的治疗舱，干净，青色指示点"
+   "role": "R1 landmark (Memory): clean, closed treatment pod with a cyan indicator"
   },
   {
    "name": "anchor_sheet_a",
@@ -592,11 +592,11 @@
    "parts": [
     {
      "name": "prop_anchor_bench_empty_a",
-     "role": "记忆层：整洁的工作台，测试架空着"
+     "role": "Memory: tidy workbench with an empty test stand"
     },
     {
      "name": "prop_stool_a",
-     "role": "记忆层：立着的实验凳"
+     "role": "Memory: upright lab stool"
     }
    ]
   },
@@ -608,15 +608,15 @@
    "parts": [
     {
      "name": "prop_anchor_bench_b",
-     "role": "R3 地标（记忆层，变体）：工作台，测试架空着"
+     "role": "R3 landmark (Memory, variant): workbench with an empty test stand"
     },
     {
      "name": "prop_anchor_bench_empty_b",
-     "role": "记忆层工作台（变体）"
+     "role": "Memory: workbench (variant)"
     },
     {
      "name": "prop_stool_b",
-     "role": "记忆层实验凳（变体）"
+     "role": "Memory: lab stool (variant)"
     }
    ]
   },
@@ -628,11 +628,11 @@
    "parts": [
     {
      "name": "prop_junction_on_a",
-     "role": "记忆层接线盒，拉下，青色线"
+     "role": "Memory: junction box with lever down and a cyan line"
     },
     {
      "name": "prop_junction_broken_a",
-     "role": "记忆层：损坏接线盒位置的完好接线盒"
+     "role": "Memory: intact junction box where the damaged one stands"
     }
    ]
   },
@@ -644,23 +644,23 @@
    "parts": [
     {
      "name": "prop_console_b",
-     "role": "记忆层控制台（变体）"
+     "role": "Memory: console (variant)"
     },
     {
      "name": "prop_terminal_wall_b",
-     "role": "记忆层壁挂终端（变体）"
+     "role": "Memory: wall terminal (variant)"
     },
     {
      "name": "prop_junction_off_b",
-     "role": "记忆层接线盒（变体）"
+     "role": "Memory: junction box (variant)"
     },
     {
      "name": "prop_junction_on_b",
-     "role": "记忆层接线盒，拉下（变体）"
+     "role": "Memory: junction box with lever down (variant)"
     },
     {
      "name": "prop_junction_broken_b",
-     "role": "记忆层完好接线盒（变体）"
+     "role": "Memory: intact junction box (variant)"
     }
    ]
   },
@@ -671,15 +671,15 @@
    "parts": [
     {
      "name": "prop_lamp_broken_a",
-     "role": "记忆层：坏吊灯位置的完好吊灯，不亮"
+     "role": "Memory: intact, unlit pendant light where the broken one hangs"
     },
     {
      "name": "prop_beacon_a",
-     "role": "记忆层警示灯，不亮"
+     "role": "Memory: unlit warning light"
     },
     {
      "name": "prop_lamp_tube_a",
-     "role": "记忆层灯管架，均匀白光"
+     "role": "Memory: tube light fixture giving off even white light"
     }
    ]
   },
@@ -690,23 +690,23 @@
    "parts": [
     {
      "name": "prop_lamp_cage_b",
-     "role": "记忆层壁灯（变体）"
+     "role": "Memory: wall lamp (variant)"
     },
     {
      "name": "prop_lamp_hanging_b",
-     "role": "记忆层吊灯（变体）"
+     "role": "Memory: hanging lamp (variant)"
     },
     {
      "name": "prop_lamp_broken_b",
-     "role": "记忆层完好吊灯（变体）"
+     "role": "Memory: intact hanging lamp (variant)"
     },
     {
      "name": "prop_beacon_b",
-     "role": "记忆层警示灯（变体）"
+     "role": "Memory: warning light (variant)"
     },
     {
      "name": "prop_lamp_tube_b",
-     "role": "记忆层灯管架（变体）"
+     "role": "Memory: tube light fixture (variant)"
     }
    ]
   },
@@ -717,7 +717,7 @@
    "parts": [
     {
      "name": "prop_lockers_a",
-     "role": "记忆层两只储物柜",
+     "role": "Memory: pair of lockers",
      "h": 124,
      "rows": [
       62,
@@ -726,15 +726,15 @@
     },
     {
      "name": "prop_cart_a",
-     "role": "记忆层：翻倒推车位置的立着的推车"
+     "role": "Memory: upright cart where the overturned cart lies"
     },
     {
      "name": "prop_gurney_a",
-     "role": "记忆层病床推车，干净床单"
+     "role": "Memory: hospital gurney with clean sheets"
     },
     {
      "name": "prop_cabinet_a",
-     "role": "记忆层文件柜，抽屉都关着"
+     "role": "Memory: filing cabinet with all drawers closed"
     }
    ]
   },
@@ -745,7 +745,7 @@
    "parts": [
     {
      "name": "prop_locker_open_b",
-     "role": "记忆层储物柜，关着（变体）",
+     "role": "Memory: closed lockers (variant)",
      "h": 124,
      "rows": [
       56,
@@ -754,7 +754,7 @@
     },
     {
      "name": "prop_lockers_b",
-     "role": "记忆层储物柜（变体）",
+     "role": "Memory: lockers (variant)",
      "h": 124,
      "rows": [
       40,
@@ -763,15 +763,15 @@
     },
     {
      "name": "prop_cart_b",
-     "role": "记忆层推车（变体）"
+     "role": "Memory: cart (variant)"
     },
     {
      "name": "prop_gurney_b",
-     "role": "记忆层病床（变体）"
+     "role": "Memory: hospital bed (variant)"
     },
     {
      "name": "prop_cabinet_b",
-     "role": "记忆层文件柜（变体）"
+     "role": "Memory: filing cabinet (variant)"
     }
    ]
   },
@@ -782,19 +782,19 @@
    "parts": [
     {
      "name": "prop_pipe_vertical_a",
-     "role": "记忆层竖管"
+     "role": "Memory: vertical pipe"
     },
     {
      "name": "prop_pipe_horizontal_a",
-     "role": "记忆层横管"
+     "role": "Memory: horizontal pipe"
     },
     {
      "name": "prop_cables_floor_a",
-     "role": "记忆层：地上电缆位置的线槽盖板"
+     "role": "Memory: cable duct cover where cables lie on the floor"
     },
     {
      "name": "prop_drum_a",
-     "role": "记忆层铁桶"
+     "role": "Memory: metal drum"
     }
    ]
   },
@@ -805,19 +805,19 @@
    "parts": [
     {
      "name": "prop_pipe_vertical_b",
-     "role": "记忆层竖管（变体）"
+     "role": "Memory: vertical pipe (variant)"
     },
     {
      "name": "prop_pipe_horizontal_b",
-     "role": "记忆层横管（变体）"
+     "role": "Memory: horizontal pipe (variant)"
     },
     {
      "name": "prop_cables_floor_b",
-     "role": "记忆层线槽（变体）"
+     "role": "Memory: cable duct (variant)"
     },
     {
      "name": "prop_drum_b",
-     "role": "记忆层铁桶（变体）"
+     "role": "Memory: metal drum (variant)"
     }
    ]
   },
@@ -828,19 +828,19 @@
    "parts": [
     {
      "name": "prop_chair_a",
-     "role": "记忆层：立着的实验椅"
+     "role": "Memory: upright lab chair"
     },
     {
      "name": "prop_chair_b",
-     "role": "记忆层椅子（变体）"
+     "role": "Memory: chair (variant)"
     },
     {
      "name": "prop_locker_toppled_a",
-     "role": "记忆层：侧倒柜子位置的矮储物凳"
+     "role": "Memory: low storage bench where the locker lies on its side"
     },
     {
      "name": "prop_cabinet_toppled_a",
-     "role": "记忆层：仰倒医疗柜位置的矮推车"
+     "role": "Memory: low cart where the medical cabinet lies on its back"
     }
    ]
   },
@@ -853,15 +853,15 @@
    "parts": [
     {
      "name": "prop_blast_door_closed_a",
-     "role": "记忆层防爆门，关"
+     "role": "Memory: blast door, closed"
     },
     {
      "name": "prop_blast_door_open_a",
-     "role": "记忆层防爆门，开"
+     "role": "Memory: blast door, open"
     },
     {
      "name": "prop_door_panel_a",
-     "role": "记忆层门控面板，青色线"
+     "role": "Memory: door control panel with a cyan line"
     }
    ]
   },
@@ -874,15 +874,15 @@
    "parts": [
     {
      "name": "prop_blast_door_closed_b",
-     "role": "记忆层防爆门，关（变体）"
+     "role": "Memory: blast door, closed (variant)"
     },
     {
      "name": "prop_blast_door_open_b",
-     "role": "记忆层防爆门，开（变体）"
+     "role": "Memory: blast door, open (variant)"
     },
     {
      "name": "prop_door_panel_b",
-     "role": "记忆层门控面板（变体）"
+     "role": "Memory: door control panel (variant)"
     }
    ]
   },
@@ -895,11 +895,11 @@
    "parts": [
     {
      "name": "prop_blast_door_closed_c",
-     "role": "记忆层防爆门，关（第三款）"
+     "role": "Memory: blast door, closed (third version)"
     },
     {
      "name": "prop_blast_door_open_c",
-     "role": "记忆层防爆门，开（第三款）"
+     "role": "Memory: blast door, open (third version)"
     }
    ]
   },
@@ -911,23 +911,23 @@
    "parts": [
     {
      "name": "prop_power_panel_a",
-     "role": "R5 地标（记忆层）：完好的配电面板，四个断路器保留同样的形状记号"
+     "role": "R5 landmark (Memory): intact distribution panel with the same shape marks on all four breakers"
     },
     {
      "name": "prop_breaker_off_a",
-     "role": "记忆层断路器，断开"
+     "role": "Memory: breaker, off"
     },
     {
      "name": "prop_breaker_on_a",
-     "role": "记忆层断路器，接通"
+     "role": "Memory: breaker, on"
     },
     {
      "name": "prop_lever_up_a",
-     "role": "记忆层拉闸，未拉"
+     "role": "Memory: lever, unpulled"
     },
     {
      "name": "prop_lever_down_a",
-     "role": "记忆层拉闸，已拉下"
+     "role": "Memory: lever, pulled down"
     }
    ]
   },
@@ -939,23 +939,23 @@
    "parts": [
     {
      "name": "prop_power_panel_b",
-     "role": "记忆层配电面板（变体）"
+     "role": "Memory: distribution panel (variant)"
     },
     {
      "name": "prop_breaker_off_b",
-     "role": "记忆层断路器，断开（变体）"
+     "role": "Memory: breaker, off (variant)"
     },
     {
      "name": "prop_breaker_on_b",
-     "role": "记忆层断路器，接通（变体）"
+     "role": "Memory: breaker, on (variant)"
     },
     {
      "name": "prop_lever_up_b",
-     "role": "记忆层拉闸，未拉（变体）"
+     "role": "Memory: lever, unpulled (variant)"
     },
     {
      "name": "prop_lever_down_b",
-     "role": "记忆层拉闸，已拉下（变体）"
+     "role": "Memory: lever, pulled down (variant)"
     }
    ]
   },
@@ -970,13 +970,13 @@
      "outline": "top",
      "seal_top": true,
      "match_h": "floor_slab_a",
-     "role": "R6 地标（记忆层）：检修盖板，关；灰白安全斜纹"
+     "role": "R6 landmark (Memory): closed maintenance hatch with gray and white safety stripes"
     },
     {
      "name": "floor_hatch_open_a",
      "outline": "top",
      "match_h": "floor_slab_a",
-     "role": "记忆层检修盖板，开"
+     "role": "Memory: maintenance hatch, open"
     }
    ]
   },
@@ -990,13 +990,13 @@
      "name": "floor_hatch_closed_b",
      "outline": "top",
      "match_h": "floor_slab_a",
-     "role": "记忆层检修盖板，关（变体）"
+     "role": "Memory: maintenance hatch, closed (variant)"
     },
     {
      "name": "floor_hatch_open_b",
      "outline": "top",
      "match_h": "floor_slab_a",
-     "role": "记忆层检修盖板，开（变体）"
+     "role": "Memory: maintenance hatch, open (variant)"
     }
    ]
   },
@@ -1009,16 +1009,16 @@
     {
      "name": "gantry_frame_a",
      "plane": "background",
-     "role": "R4 地标（记忆层）：完好的转运吊架"
+     "role": "R4 landmark (Memory): intact transfer gantry"
     },
     {
      "name": "gantry_platform_a",
-     "role": "记忆层转运平台，完好（现实层结尾塌落，记忆层的地板是好的）"
+     "role": "Memory: intact transfer platform (the final Present section collapses, but the Memory floor stays intact)"
     },
     {
      "name": "landmark_column_a",
      "plane": "background",
-     "role": "R4 地标柱（记忆层），同一道色环"
+     "role": "R4 landmark column (Memory) with the same colored band"
     }
    ]
   },
@@ -1031,16 +1031,16 @@
     {
      "name": "gantry_frame_b",
      "plane": "background",
-     "role": "记忆层转运吊架（变体；左腿仍略弯，R4 主用 a 款）"
+     "role": "Memory: transfer gantry (variant, the left leg is still slightly bent. R4 primarily uses version a)"
     },
     {
      "name": "gantry_platform_b",
-     "role": "记忆层转运平台（变体）"
+     "role": "Memory: transfer platform (variant)"
     },
     {
      "name": "landmark_column_b",
      "plane": "background",
-     "role": "记忆层地标柱（变体）"
+     "role": "Memory: landmark column (variant)"
     }
    ]
   },
@@ -1054,20 +1054,20 @@
     {
      "name": "tower_floor_a",
      "plane": "background",
-     "role": "R7 地标（记忆层）：压力桥塔的一层，可叠三层"
+     "role": "R7 landmark (Memory): one pressure bridge tower level, stackable three high"
     },
     {
      "name": "bridge_deck_a",
-     "role": "记忆层液压桥面"
+     "role": "Memory: hydraulic bridge deck"
     },
     {
      "name": "tower_winch_a",
      "plane": "background",
-     "role": "记忆层塔顶绞盘"
+     "role": "Memory: tower-top winch"
     },
     {
      "name": "tower_pin_a",
-     "role": "记忆层销钉机构，青色状态线（工程师演示 P4）"
+     "role": "Memory: locking pin mechanism with a cyan status line (P4 engineer demonstration)"
     }
    ]
   },
@@ -1081,20 +1081,20 @@
     {
      "name": "tower_floor_b",
      "plane": "background",
-     "role": "记忆层压力桥塔一层（变体）"
+     "role": "Memory: one pressure bridge tower level (variant)"
     },
     {
      "name": "tower_winch_b",
      "plane": "background",
-     "role": "记忆层塔顶绞盘（变体）"
+     "role": "Memory: tower-top winch (variant)"
     },
     {
      "name": "bridge_deck_b",
-     "role": "记忆层液压桥面（变体）"
+     "role": "Memory: hydraulic bridge deck (variant)"
     },
     {
      "name": "tower_pin_b",
-     "role": "记忆层销钉机构（变体）"
+     "role": "Memory: locking pin mechanism (variant)"
     }
    ]
   },
@@ -1105,23 +1105,23 @@
    "parts": [
     {
      "name": "prop_argus_cam_side_a",
-     "role": "记忆层 ARGUS 摄像头，侧面，镜头不亮"
+     "role": "Memory ARGUS camera in profile, lens dark"
     },
     {
      "name": "prop_argus_cam_turned_a",
-     "role": "记忆层 ARGUS 摄像头，转向"
+     "role": "Memory ARGUS camera turning"
     },
     {
      "name": "prop_vent_a",
-     "role": "记忆层通风格栅"
+     "role": "Memory: vent grille"
     },
     {
      "name": "prop_vent_burst_a",
-     "role": "记忆层：被撞开通风口的位置是完好的通风口"
+     "role": "Memory: intact vent where the vent was broken open by impact"
     },
     {
      "name": "prop_vent_ceiling_a",
-     "role": "记忆层顶部通风口，关着"
+     "role": "Memory: closed overhead vent"
     }
    ]
   },
@@ -1132,23 +1132,23 @@
    "parts": [
     {
      "name": "prop_argus_cam_side_b",
-     "role": "记忆层摄像头，侧面（变体）"
+     "role": "Memory: camera in profile (variant)"
     },
     {
      "name": "prop_argus_cam_turned_b",
-     "role": "记忆层摄像头，转向（变体）"
+     "role": "Memory: camera turning (variant)"
     },
     {
      "name": "prop_vent_b",
-     "role": "记忆层通风格栅（变体）"
+     "role": "Memory: vent grille (variant)"
     },
     {
      "name": "prop_vent_burst_b",
-     "role": "记忆层完好通风口（变体）"
+     "role": "Memory: intact vent (variant)"
     },
     {
      "name": "prop_vent_ceiling_b",
-     "role": "记忆层顶部通风口（变体）"
+     "role": "Memory: overhead vent (variant)"
     }
    ]
   },
@@ -1163,19 +1163,19 @@
    "parts": [
     {
      "name": "far_overpass_b",
-     "role": "记忆层远景高架（变体）"
+     "role": "Memory: distant elevated railway (variant)"
     },
     {
      "name": "far_settlement_b",
-     "role": "记忆层：聚集地位置的普通矮楼（变体）"
+     "role": "Memory: ordinary low building at the settlement site (variant)"
     },
     {
      "name": "far_crane_b",
-     "role": "记忆层塔吊（变体）"
+     "role": "Memory: tower crane (variant)"
     },
     {
      "name": "far_rubble_b",
-     "role": "记忆层矮楼排（变体）"
+     "role": "Memory: row of low buildings (variant)"
     }
    ]
   },
@@ -1188,7 +1188,7 @@
    "parts": [
     {
      "name": "prop_security_gate_closed_a",
-     "role": "只在记忆层：R4 安保闸，关着，304 px 高能堵住走廊（被动边界）",
+     "role": "Memory only: closed R4 security gate, 304 px tall, blocks the corridor (passive boundary)",
      "h": 304,
      "rows": [
       20,
@@ -1198,7 +1198,7 @@
     },
     {
      "name": "prop_security_gate_open_a",
-     "role": "只在记忆层：安保闸，打开",
+     "role": "Memory only: open security gate",
      "h": 304,
      "rows": [
       20,
@@ -1216,11 +1216,11 @@
    "parts": [
     {
      "name": "platform_side_a",
-     "role": "只在记忆层：R7 顶层侧台（二段跳加切层才能上）"
+     "role": "Memory only: upper R7 side platform (requires a double jump and a layer switch)"
     },
     {
      "name": "platform_balcony_a",
-     "role": "只在记忆层：墙上的检修小平台"
+     "role": "Memory only: small wall-mounted maintenance platform"
     }
    ]
   },
@@ -1269,7 +1269,7 @@
      192
     ]
    ],
-   "role": "记忆层天空：平常的白天，清透的冷灰蓝天光，不加雾，横向重复（同一种子，云的位置和现实层对应）"
+   "role": "Memory: sky on an ordinary day with clear, cool gray-blue daylight and no fog, tiles horizontally (clouds match their Present positions through a shared seed)"
   },
   {
    "name": "far_strip_a",
@@ -1306,7 +1306,7 @@
     -30,
     10
    ],
-   "role": "记忆层远景条带：完好的城市，和现实层同样的排布"
+   "role": "Memory: distant skyline strip showing the intact city with the same layout as in the Present"
   },
   {
    "name": "mid_strip_a",
@@ -1335,7 +1335,7 @@
     30,
     140
    ],
-   "role": "记忆层中景条带，和现实层同样的排布"
+   "role": "Memory: midground strip with the same layout as in the Present"
   }
  ]
 }

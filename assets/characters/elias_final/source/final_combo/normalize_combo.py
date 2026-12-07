@@ -23,8 +23,8 @@ from sprite_gen.frames.extract import connected_components, component_group_imag
 
 K = 1306 / 86 * 88 / 120  # pix_rows.K, ELIAS_BH=120; never use 120 / crouched bbox.
 ROWS = {'a': range(1, 7), 'b': range(2, 7), 't': range(2, 5), 'c': range(2, 7)}
-NAMES = dict(head_h='头高', head_w='头宽', torso='肩胯', boot='靴长',
-             length='武器总长', hub='轮毂', blade='刀头厚度', grip='握柄')
+NAMES = dict(head_h='Head height', head_w='Head width', torso='Shoulder to hip', boot='Boot length',
+             length='Weapon length', hub='Hub', blade='Blade thickness', grip='Grip')
 TOL = dict(head_h=3, head_w=3, torso=6, boot=6, length=5, hub=5, blade=8)
 
 # head ROI, shoulder->hip, heel->toe, cap->tip, hub diameter, blade band,
@@ -253,19 +253,19 @@ def draw_sheets(records, idle, density):
     z, cw, ch = 2, 320, 410
     sheet = Image.new('RGB', (cw*7, ch*4+70), '#202c35')
     d = ImageDraw.Draw(sheet)
-    d.text((12,8), '120 px 美术密度 · 2×显示 · 绿线=站立120px · 黄线=本帧头顶 · 蓝线=脚底',font=font,fill='white')
-    d.text((12,32), '全图单一尺度；蹲伏不拉到120px。头框=模板匹配；青线=肩胯/靴长标注。',font=small,fill='#c4d2df')
+    d.text((12,8), '120 px art density · 2× display · green=120px standing line · yellow=current crown · blue=soles',font=font,fill='white')
+    d.text((12,32), 'Single scale across the image. Crouches retain their height. Head box=template match. Cyan=shoulder-to-hip/boot landmarks.',font=small,fill='#c4d2df')
     weapons = Image.new('RGB', (cw*7, 280*4+70), '#202c35')
     wd = ImageDraw.Draw(weapons)
-    wd.text((12,8),'武器可见部分 · 120 px 美术密度 / 2×显示 · 十字=轮毂中心 · 保留原朝向',font=font,fill='white')
-    wd.text((12,32),'P=透视：总长/握柄不判差；O=遮挡；O*轮毂不可见，按接收部近似定位，不参与中心比较。',font=small,fill='#c4d2df')
+    wd.text((12,8),'Visible weapon areas · 120 px art density / 2× display · cross=hub center · original orientation',font=font,fill='white')
+    wd.text((12,32),'P=perspective: length/grip excluded from deviation checks. O=occlusion. O*=hidden hub, approximated from the receiver and excluded from center comparisons.',font=small,fill='#c4d2df')
     for row_index, row in enumerate(ROWS):
         ground = 70+row_index*ch+ch-24
         # Manifest frames include generous transparent margins; crop for display.
         ibox = idle.getbbox()
         ref = idle.crop(ibox).resize(((ibox[2]-ibox[0])*z,(ibox[3]-ibox[1])*z),Image.Resampling.NEAREST)
         sheet.paste(ref, ((cw-ref.width)//2,ground-ref.height),ref)
-        d.text((10,70+row_index*ch+6),'idle_armed 基准',font=font,fill='white')
+        d.text((10,70+row_index*ch+6),'idle_armed baseline',font=font,fill='white')
         d.line((0,ground-120*z,cw,ground-120*z),fill='#65d998',width=2)
         d.line((0,ground,cw,ground),fill='#81b3e6',width=2)
         # Existing idle weapon only, clipped above the hip/hand by a reviewed polygon.
@@ -297,7 +297,7 @@ def draw_sheets(records, idle, density):
             flag = (' P' if r['perspective'] else '')+(' O' if r['occluded'] else '')
             label = f"{r['id']}{flag}  ×{r['factor']:.3f}"
             d.text((col*cw+10,70+row_index*ch+6),label,font=font,fill='white')
-            d.text((col*cw+10,70+row_index*ch+28),f"头模板误差 {r['head_error_pct']:+.2f}%",font=small,fill='#c4d2df')
+            d.text((col*cw+10,70+row_index*ch+28),f"Head template error {r['head_error_pct']:+.2f}%",font=small,fill='#c4d2df')
             orig, origin, ratio = r['_source']
             weapon = weapon_mask(r['id'],orig,origin,ratio)
             weapon = resize_uniform(weapon,r['factor']*z/density)
@@ -338,58 +338,58 @@ def violations(record, baseline, density):
 def recommendation(r):
     bad = r['violations']
     if r['id'] == 'a2':
-        return '头部受手遮挡，缩放仅暂定；先用无遮挡头部/相邻姿势复核，再判断人物与武器是否需重出。'
+        return 'The hand obscures the head and the scale is provisional. Check against an unobscured head or adjacent pose before deciding whether to regenerate the character and weapon.'
     if any(n in bad for n in ('head_h','head_w','torso','boot')):
-        return '人物投影/轮廓名义超差，先复核姿态和标点；确认比例失真后优先重出该帧，整体等比缩放不足以修正。'
+        return 'The projected body/silhouette exceeds nominal tolerance. Check the pose and landmarks first. If the proportions are distorted, regenerate this frame. Uniform whole-frame scaling cannot correct them.'
     if r['occluded']:
-        return '遮挡项不判合格；补轮毂/握柄可见的同姿势参考，再决定局部缩放或重出。'
+        return 'Occluded measurements cannot pass. Add a reference of the same pose with a visible hub/grip before deciding whether to rescale locally or regenerate.'
     weapon = [deviation(r['after'][n]/r['_density'],r['_baseline'][n]) for n in ('length','hub','blade')
               if r['after'][n] is not None and not(n == 'length' and r['perspective'])]
     if bad and weapon and max(weapon)-min(weapon) <= 8:
-        return '武器各尺寸偏差方向接近，可先试武器局部等比缩放，保持手握点，再复测。'
+        return 'Weapon dimensions deviate in similar directions. Try uniform local weapon scaling about the grip point, then remeasure.'
     if weapon:
-        return '武器比例不一致，局部等比缩放不足，建议按同一武器参考重出该帧。'
-    return '已测尺寸在容差内；透视/握柄遮挡部分仍需保持复核。'
+        return 'Weapon proportions differ internally. Uniform local scaling is insufficient. Regenerate this frame using the same weapon reference.'
+    return 'Measured dimensions are within tolerance. Recheck perspective and obscured grips.'
 
 
 def write_report(records, baseline, density, calibration, split_stats, source_hashes):
-    lines = ['# 三段攻击尺寸与形状一致性检查', '',
-             '本次只切分、测量、整帧等比缩放。未重画原图，未单独缩放武器，未写入 `game/`。', '',
-             '## 口径与复现', '',
+    lines = ['# Three-hit attack size and shape consistency check', '',
+             'This pass only split, measured and uniformly scaled whole frames. No drawings were redrawn, weapons scaled independently or files written to `game/`.', '',
+             '## Measurement method and reproduction', '',
              '`output/tools/sprite-gen/.venv/Scripts/python.exe -B assets/characters/elias_final/source/final_combo/normalize_combo.py`', '',
-             '- 19 帧：a1–a6、b2–b6、t2–t4、c2–c6；均为指定 c2 原画。sprite-gen 连通域切分，按中心从左到右排序，保留小连通域；未等宽切。',
-             '- 品红按红蓝相对绿色的差值去除；青色灯带去背前后逐像素核对，不丢失。',
-             f'- 复用 pix_rows 的 key-A `[103:282,400:640]` 头模板、五个旋转角与 fixscale_final 的 0.0025 细搜思路；仅搜索人工核对的头部 ROI。已有 Pillow/NumPy + sprite-gen 足够，无联网/安装。',
-             f'- `K={K:.9f}` key-A 高清像素/美术像素；`scale_final_v3.json` 的 stow={calibration["stow_scale"]:.9f}，因此统一审图密度 D={density:.9f} 高清像素/美术像素。校正前也按同一 D 换算，只表示尚未归一的尺寸，不能理解为已经导入游戏的大小。',
-             '- 以游戏 idle_armed 第0帧的头模板匹配尺度为目标。原画因各行动作姿势不同，绝不以外接框高度强行拉成120px。每帧只使用一个标量；双三次仿射重采样，宽高不分别拟合。',
-             '- 头模板尺度控制整体校正；头高/宽另量人工限定头 ROI 内的 alpha 外接范围（发顶至下巴、后脑至鼻尖，包含发梢），用多边形排除后下方围巾/颈部。模板本身是匹配窗口，不把179×240当成真实头部尺寸。a2后脑被手挡住，头宽只作可见下限，不判差，整个缩放结果标为暂定。',
-             '- 肩胯=可见近侧肩关节至估计髋关节的直线投影；靴长=较清晰靴子的后跟到鞋尖，沿鞋底方向，不量靴筒高。躯干扭转也会改变二维投影，因此超差是复核信号，不是三维骨长变化的证明。',
-             '- 武器总长=端盖中心至最远刀头端点；轮毂=外侧圆环可见最大直径；刀头厚度=所标刀刃实体带的内外缘距离（不是整件武器包围盒、不是不可见的三维板厚）；握柄=端盖至接收部含被手覆盖的直线跨度，仅两端都可见时量。',
-             '- b2–b5 为透视帧：总长和握柄仅记录投影，**不判总长误差**，武器只比较轮毂和可见刀刃厚度。a2–a6、b5端盖/接收部有遮挡；a5/a6/c3轮毂遮挡；无法确认的对应项记 N/A，不补造长度。c3总长两端可见，仍测总长。',
-             '- 身体/武器端点为人工可审查标注（脚本 LANDMARKS 与 JSON 中保留坐标），一般约±2预览像素/端点，肩胯位置约±4，圆弧刀头远端约±2–4；薄刃和小轮毂的误差可能超过容差。游戏头框±1美术px就约5%，报告的百分比是名义值，边界项须人工复核，不能当成亚像素真值。脚本仅适用于本批固定原画，换图须重新审查标注。',
-             '- 校正后重新加载输出 PNG、重新做头部模板匹配和头轮廓扫描；其余端点经同一仿射映射后重新计算距离。这是几何复测，不声称自动重新识别了关节或武器。', '',
-             '## 基准', '',
-             '| 项目 | idle/key-A 主基准（美术 px） | 容差 |', '|---|---:|---:|']
+             '- 19 frames: a1–a6, b2–b6, t2–t4 and c2–c6, all from the specified c2 original artwork. sprite-gen split connected components, sorted by center from left to right and retained small components. Uniform-width slicing was avoided.',
+             '- Magenta was removed using the difference between red/blue and green. Pixel comparison before and after keying found no loss of cyan light-strip pixels.',
+             f'- Reused the key-A `[103:282,400:640]` head template from pix_rows, five rotation angles and the 0.0025 fine search from fixscale_final. Search was restricted to manually checked head ROIs. Existing Pillow/NumPy and sprite-gen were sufficient, without downloads or installation.',
+             f'- `K={K:.9f}` key-A high-resolution pixels/art pixel. In `scale_final_v3.json` stow={calibration["stow_scale"]:.9f}, giving a common review density D={density:.9f} high-resolution pixels/art pixel. Uncorrected measurements also use D and describe sizes before normalization, not in-game sizes.',
+             '- The target is the head-template match scale in game idle_armed frame 0. Pose differences preclude forcing every bounding box to 120px tall. Each frame uses one scalar and bicubic affine resampling, without independent width and height fitting.',
+             '- Head-template scale drives the overall correction. Head height and width are measured separately from the alpha bounds of the manual head ROI, crown to chin and rear skull to nose, including hair tips. A polygon excludes the scarf/neck below and behind. The 179×240 template is a matching window, not a head-size measurement. The hand obscures the back of the head in a2, so its width is only a visible lower bound, excluded from deviation checks. Its entire scale is provisional.',
+             '- Shoulder-to-hip length is the projected straight-line distance from the visible near shoulder joint to the estimated hip joint. Boot length runs from heel to toe on the clearer boot along its sole, excluding shaft height. Torso rotation changes 2D projection, so excessive deviation flags a review rather than proving a change in 3D bone length.',
+             '- Weapon length runs from the center of the end cap to the farthest cutter tip. Hub size is the largest visible diameter of the outer ring. Blade thickness is the distance between the marked inner and outer edges of the solid blade band, excluding the whole-weapon bounds and unobservable 3D plate thickness. Grip length spans the cap to the receiver, including the portion under the hand, and is measured only when both ends are visible.',
+             '- b2–b5 show perspective: total length and grip are recorded as projections, with **no total-length deviation judgment**. Compare only the hub and visible blade thickness. The cap/receiver is obscured in a2–a6 and b5, and the hub in a5/a6/c3. Uncertain measurements are N/A. Both ends remain visible in c3, allowing total length to be measured.',
+             '- Body and weapon endpoints are manually annotated and available in LANDMARKS and the JSON. Typical endpoint uncertainty is about ±2 preview pixels, shoulder/hip about ±4, and the curved cutter tip about ±2–4. For thin blades and small hubs the uncertainty can exceed tolerance. A ±1 art-pixel head box error is about 5%. Percentages are nominal and borderline items need visual review. The script assumes this fixed set of originals; new art needs its annotations rechecked.',
+             '- After correction, reopen each output PNG, repeat head-template matching and scan the silhouette again. Recalculate the remaining distances after mapping the endpoints through the same transform. This remeasures geometry with the existing joint and weapon annotations.', '',
+             '## Baseline', '',
+             '| Item | Primary idle/key-A baseline (art px) | Tolerance |', '|---|---:|---:|']
     for n,v in baseline.items():
-        lines.append(f'| {NAMES[n]} | {v:.3f} | {"±"+str(TOL[n])+"%" if n in TOL else "任务未规定，仅记录"} |')
-    lines += ['', f'游戏 idle_armed 单帧228×135；头模板匹配相关系数 {calibration["idle_match"]["score"]:.3f}；模板目标尺度 {calibration["target_scale"]:.6f}。',
-              '主基准身体/武器使用 key-A 清晰端点 / K；游戏像素化轮廓有1px描边与量化，另表列出实测 idle/stow，避免把像素量化差异误认为精确形变。', '',
-              '### 游戏像素基准复核', '',
-              '| 素材 | 头高 | 头宽 | 肩胯 | 靴长 | 武器总长 | 轮毂 | 刀头厚度 | 握柄 |',
+        lines.append(f'| {NAMES[n]} | {v:.3f} | {"±"+str(TOL[n])+"%" if n in TOL else "Unspecified in task; recorded only"} |')
+    lines += ['', f'Game idle_armed frame: 228×135. Head-template correlation: {calibration["idle_match"]["score"]:.3f}. Target template scale: {calibration["target_scale"]:.6f}.',
+              'The primary body and weapon baselines use clear key-A endpoints divided by K. Game pixel outlines have a 1px stroke and quantization. Separate idle/stow measurements show the quantization differences without treating them as precise deformations.', '',
+              '### Game pixel baseline check', '',
+              '| Asset | Head height | Head width | Shoulder to hip | Boot length | Weapon length | Hub | Blade thickness | Grip |',
               '|---|---:|---:|---:|---:|---:|---:|---:|---|']
     for name, data in calibration['game_checks'].items():
-        lines.append('| '+name+' | '+' | '.join(f'{data[n]:.2f}' if data[n] is not None else '遮挡' for n in NAMES)+' |')
-    lines += ['', '单位美术px。头部为独立轮廓扫描，其余为放大游戏帧的人工端点；头/靴/武器端点约±1px、关节约±2px。stow第2帧（0起算）才是stow_0，前两帧为过渡。7–8px的轮毂不足以分辨5%的误差，因此不以像素边缘作为高清图的精确轮毂阈值。', '',
-              '### S2 的设计形状差异', '',
-              'S2 单独武器图没有人物比例尺；按外圆环184px → key-A 72px匹配轮毂。S2 总长约1300px → 45.68美术px，key-A约39.69（S2约+15.1%）；S2刀刃上支约90.4px → 3.18美术px，key-A约4.50（约−29.5%）。这说明现有基准本身不完全同形，不能混合选各自尺寸制造一个不存在的标准。本报告以实际游戏来源key-A为主；S2只作设计复核。', '',
-              '## 归一结果', '',
-              '| 帧 | 系数 | 模板相关系数 前→后 | 校正后模板尺度误差 | 状态 |', '|---|---:|---:|---:|---|']
+        lines.append('| '+name+' | '+' | '.join(f'{data[n]:.2f}' if data[n] is not None else 'Occluded' for n in NAMES)+' |')
+    lines += ['', 'Units are art px. The head uses an independent silhouette scan. Other measurements use manual endpoints on enlarged game frames, with roughly ±1px uncertainty for head/boot/weapon endpoints and ±2px for joints. Frame 2 of stow (zero-based) is stow_0; the first two are transitions. A 7–8px hub cannot resolve a 5% error, so pixel edges provide no precise hub threshold for the high-resolution art.', '',
+              '### S2 design shape differences', '',
+              'The separate S2 weapon art has no character scale. Match its 184px outer ring to the 72px key-A hub. S2 length is about 1300px → 45.68 art px, compared with about 39.69 for key-A (S2 about +15.1%). The upper S2 blade branch is about 90.4px → 3.18 art px, versus about 4.50 for key-A (about −29.5%). These reference shapes differ. Combining individual dimensions would create a nonexistent standard. The report uses key-A, the actual game source, as its primary reference and S2 as a design cross-check.', '',
+              '## Normalization results', '',
+              '| Frame | Factor | Template correlation before → after | Corrected template scale error | Status |', '|---|---:|---:|---:|---|']
     for r in records:
-        status=('透视 ' if r['perspective'] else '')+('遮挡 ' if r['occluded'] else '')+('头部低可信度，暂定' if r['id']=='a2' else '')
-        lines.append(f'| {r["id"]} | {r["factor"]:.6f} | {r["head_before"]["score"]:.3f} → {r["head_after"]["score"]:.3f} | {r["head_error_pct"]:+.2f}% | {status or "侧视/斜侧视"} |')
-    lines += ['', '以下每格：**校正前 高清px / 美术px (偏差) → 校正后 高清px / 美术px (偏差)**。红色🔴代表超过名义容差；握柄没有任务阈值。', '']
-    for title, cols in [('头部与身体',('head_h','head_w','torso','boot')),('武器',('length','hub','blade','grip'))]:
-        lines += [f'## {title}', '', '| 帧 | '+' | '.join(NAMES[n] for n in cols)+' |', '|---|'+'---|'*len(cols)]
+        status=('Perspective ' if r['perspective'] else '')+('Occluded ' if r['occluded'] else '')+('Head confidence low, provisional' if r['id']=='a2' else '')
+        lines.append(f'| {r["id"]} | {r["factor"]:.6f} | {r["head_before"]["score"]:.3f} → {r["head_after"]["score"]:.3f} | {r["head_error_pct"]:+.2f}% | {status or "Side / oblique view"} |')
+    lines += ['', 'Each cell gives **before: high-res px / art px (deviation) → after: high-res px / art px (deviation)**. Red 🔴 indicates nominal tolerance exceeded. There is no task threshold for grip length.', '']
+    for title, cols in [('Head and body',('head_h','head_w','torso','boot')),('Weapon',('length','hub','blade','grip'))]:
+        lines += [f'## {title}', '', '| Frame | '+' | '.join(NAMES[n] for n in cols)+' |', '|---|'+'---|'*len(cols)]
         for r in records:
             cells=[]
             for n in cols:
@@ -397,12 +397,12 @@ def write_report(records, baseline, density, calibration, split_stats, source_ha
                 for stage in ('before','after'):
                     value=r[stage][n]
                     if value is None:
-                        vals.append('N/A（遮挡）'); continue
+                        vals.append('N/A (Occluded)'); continue
                     art=value/density
                     if n in r['excluded_metrics']:
-                        vals.append(f'{value:.1f} / {art:.2f}（遮挡，可见下限）'); continue
+                        vals.append(f'{value:.1f} / {art:.2f} (occluded, visible lower bound)'); continue
                     if r['perspective'] and n in ('length','grip'):
-                        vals.append(f'{value:.1f} / {art:.2f}（透视，不判差）'); continue
+                        vals.append(f'{value:.1f} / {art:.2f} (perspective, deviation excluded)'); continue
                     delta=deviation(art,baseline[n])
                     label=f'{value:.1f} / {art:.2f} ({delta:+.1f}%)'
                     if n in TOL and abs(delta)>TOL[n]:
@@ -412,29 +412,29 @@ def write_report(records, baseline, density, calibration, split_stats, source_ha
             lines.append('| '+r['id']+' | '+' | '.join(cells)+' |')
         lines.append('')
     ranked=sorted(records,key=lambda r:max((abs(v)/TOL[n] for n,v in r['violations'].items()),default=0),reverse=True)
-    lines += ['## 校正后仍超差的帧与建议', '',
-              '排序按最大「绝对偏差 / 该项容差」；不是审美评分。薄刃受标注误差与观察面影响明显。', '',
-              '| 帧 | 仍超差项目 | 建议 |','|---|---|---|']
+    lines += ['## Frames still outside tolerance and suggested follow-up', '',
+              'Ranked by the maximum "absolute deviation / tolerance for that metric". This measures deviation and carries no aesthetic score. Thin-blade results are particularly sensitive to annotation error and viewing angle.', '',
+              '| Frame | Metrics still outside tolerance | Recommendation |','|---|---|---|']
     for r in ranked:
-        bad='；'.join(f'{NAMES[n]} {v:+.1f}%' for n,v in r['violations'].items()) or '无已测项超差'
+        bad='; '.join(f'{NAMES[n]} {v:+.1f}%' for n,v in r['violations'].items()) or 'No measured tolerance exceeded'
         lines.append(f'| {r["id"]} | {bad} | {recommendation(r)} |')
-    lines += ['', '## 最差的5帧', '']
+    lines += ['', '## Five worst frames', '']
     for r in ranked[:5]:
-        lines.append(f'- **{r["id"]}**：'+ '；'.join(f'{NAMES[n]} {v:+.1f}%' for n,v in r['violations'].items())+'。'+recommendation(r))
+        lines.append(f'- **{r["id"]}**: '+ '; '.join(f'{NAMES[n]} {v:+.1f}%' for n,v in r['violations'].items())+'.'+recommendation(r))
     max_error=max(abs(r['head_error_pct']) for r in records)
-    lines += ['', '## 总体结论与验证', '',
-              f'- 共19帧，头模板尺度归一后最大残差 {max_error:.2f}%；模板数值目标±2%：{"达到" if max_error <= 2 else "未全部达到，见归一结果"}。a2受遮挡仅暂定，模板自洽不能证明其隐藏头部达标。独立头高/头宽仍有差异，不能宣称全部真实头部大小已在±2%。',
-              f'- {sum(bool(r["violations"]) for r in records)}/19帧仍有已测项超差。整帧等比缩放只能消除整体大小差异，无法消除身体/武器内部比例差异。没有对武器执行任何单独修形。',
-              '- 自检：NCC已知位置、x范围重叠的连通域、19帧选择、青色保留、单标量仿射、输出重新加载；输入SHA256前后核对不变。',
-              '- `consistency-sheet.png`：按动作分四行，第一列均为idle对照；所有帧同一120px密度，叠加120px站立线、头顶线、脚底线和模板框。',
-              '- `consistency-weapon.png`：人工掩膜只提取可见武器并排除手部；不旋转、不补绘。可见轮毂按中心对齐；a5/a6/c3只能按可见接收部近似定位，标O*，不能用于精确中心比较。诊断掩膜不用于正常帧导出。',
-              '- 图像视觉核对：需生成后打开两张PNG；本报告末尾可附当次核对记录，重跑会覆盖该记录。', '',
-              '### 切分记录', '', '| 行 | 主连通域 | 保留的青色像素 | 去背丢失青色 |','|---|---:|---:|---:|']
+    lines += ['', '## Overall results and validation', '',
+              f'- Across 19 frames, maximum residual after head-template normalization was {max_error:.2f}%. Numerical target ±2%: {"met" if max_error <= 2 else "not met by all frames; see normalization results"}. Occlusion makes a2 provisional. Template agreement does not verify its hidden head. Independent head height and width still differ, so actual head sizes are not all confirmed within ±2%.',
+              f'- {sum(bool(r["violations"]) for r in records)}/19 frames still exceed at least one measured tolerance. Uniform whole-frame scaling corrects overall size, leaving internal body and weapon proportions unchanged. The weapon received no independent reshaping.',
+              '- Self-checks covered NCC at a known position, connected components with overlapping x ranges, selection of 19 frames, cyan retention, single-scalar affine transforms and reopened output. Input SHA256 hashes matched before and after.',
+              '- `consistency-sheet.png` groups actions in four rows, with idle first in each row. All frames use the same 120px density. Overlays mark the 120px standing line, crown, soles and template box.',
+              '- `consistency-weapon.png` uses manual masks to isolate visible weapons and exclude hands, without rotating or filling the art. Visible hubs align by center. For a5/a6/c3, O* marks approximate receiver-based positions unsuitable for precise center comparisons. Normal exports omit these diagnostic masks.',
+              '- Visual check: open both PNGs after generating them. Append review notes to the end of this report if needed. Rerunning overwrites the notes.', '',
+              '### Component extraction', '', '| Row | Main components | Cyan pixels kept | Cyan pixels lost to keying |','|---|---:|---:|---:|']
     for row,s in split_stats.items():
         lines.append(f'| {row} | {s["components"]} | {s["cyan_pixels"]} | {s["cyan_lost"]} |')
-    lines += ['', '### 输入校验', '']
+    lines += ['', '### Input verification', '']
     for p,h in source_hashes.items():
-        lines.append(f'- `{p}`：`{h}`')
+        lines.append(f'- `{p}`: `{h}`')
     (HERE/'consistency-report.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     return [r['id'] for r in ranked[:5]]
 

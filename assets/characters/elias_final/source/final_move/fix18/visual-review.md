@@ -1,8 +1,8 @@
-已通过本地 `view_image` 打开最终版本的全部37页离线画面，逐格检查，未使用浏览器或 computer-use。
+Opened and inspected every cell on all 37 final offline pages with local `view_image`. No browser or computer-use.
 
-- 跑步：主代理查看 `run-001、009、017、025、033、041、049、057、065、073、081、089.png`，覆盖96 tick、两循环。头顶围绕固定红线规则起伏；28→29的原突沉已消除。双腿、手套、肩/腰连接及背武器连续；最终17/19帧原统一保护框造成的裤腿暗缝已消除。脚部保持原接地点，数值验证另作逐像素比较。原图部分插值帧仍带有原有柔化细节，没有在本轮重新绘制。
-- 单跳：只读审查代理查看 `jump-001、009、017、025、033、041、049、057、065、073.png`，覆盖tick1–74。NEW在40–45使用ja1六tick过渡，46–56保持ja1；57进入j6，59–60为jl，61–62为jl2，63回idle。头发、围巾、背武器、手、膝、靴完整。ja1→j6和jl2→idle仍有离散姿势切换，未见新增断肢或分层错位。
-- 二段跳：另一只读审查代理查看 `dj-001、009、017、025、033、041、049、057、065、073、081、089、097、105、113.png`，覆盖tick1–119。跑跳后R1–R8为57–74，D5为75–78，NEW在79–101使用ja1，102–107落地，108起站立。翻转姿势头、围巾和手脚未裁切；未重新出现张臂F1/F2；未见新增拼接错误。
-- 主代理另外打开源图、关键下落/翻滚页及 `run-head-path.png`，核对图像比例和曲线标注。
+- Run: the primary reviewer checked `run-001, 009, 017, 025, 033, 041, 049, 057, 065, 073, 081, 089.png`, covering 96 ticks and two loops. Crown height oscillates regularly around the fixed red line; the abrupt 28→29 dip is gone. Legs, gloves, shoulder/waist attachment and rear weapon stay continuous. Dark trouser seams from the common protection rectangle on frames 17/19 are gone. Feet keep their original contact points, also verified pixel by pixel. Some original in-betweens retain softened details; none was redrawn.
+- Single jump: a read-only reviewer checked `jump-001, 009, 017, 025, 033, 041, 049, 057, 065, 073.png`, ticks 1–74. NEW uses the six-tick ja1 transition on 40–45 and holds ja1 on 46–56. j6 starts at 57, jl is 59–60, jl2 is 61–62 and idle returns at 63. Hair, scarf, back weapon, hands, knees and boots remain intact. ja1→j6 and jl2→idle still change poses discretely, with no new disconnected limbs or layer misalignment observed.
+- Double jump: a second read-only reviewer checked `dj-001, 009, 017, 025, 033, 041, 049, 057, 065, 073, 081, 089, 097, 105, 113.png`, ticks 1–119. After running takeoff R1–R8 occupy 57–74, D5 75–78 and NEW ja1 79–101. Landing is 102–107 and standing starts at 108. Rolling head, scarf, hands and feet stay unclipped. The arms-out F1/F2 did not return and no new stitching errors were seen.
+- The primary reviewer also opened source art, key fall/roll pages and `run-head-path.png` to verify image scale and curve labels.
 
-以上“未见”是离线逐帧目检结论，不代表游戏手感验证。单跳23px、二跳13px落地下跳仍存在，与fix17同轨迹比较相同，未称为消除。
+The observations above come from offline frame inspection. Game feel remains unverified. Landing sole drops are still 23px for single and 13px for double jump, matching fix17 on the same trajectories.

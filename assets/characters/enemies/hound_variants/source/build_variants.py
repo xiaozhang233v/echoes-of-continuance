@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HOUND = os.path.join(HERE, '..', '..', 'hound')
 sys.path.insert(0, os.path.join(HOUND, 'source'))
 import enemy_scale as ES  # noqa: E402  ELIAS_BH / ELIAS_GODOT: the scale and the Elias export to measure against
-NAMES = {'scout': '侦查犬', 'bulwark': '重装犬', 'arc': '电弧犬', 'gun': '炮犬'}
+NAMES = {'scout': 'Scout Hound', 'bulwark': 'Bulwark Hound', 'arc': 'Arc Hound', 'gun': 'Gun Hound'}
 
 
 def crop(im):
@@ -65,7 +65,7 @@ if __name__ == '__main__':
     el = crop(ES.elias_idle())
     W0, H0 = hm['frame_size']
     base = crop(Image.open(os.path.join(HOUND, 'godot', 'sprites', 'enemy_hound_idle.png')).convert('RGBA').crop((0, 0, W0, H0)))
-    row = [('Elias', el), ('巡犬', base)] + [(NAMES[v], sprites[v]) for v in picks]
+    row = [('Elias', el), ('Hound', base)] + [(NAMES[v], sprites[v]) for v in picks]
     gap, K = 14, 3
     W = gap + sum(i.width + gap for _, i in row)
     H = max(i.height for _, i in row) + 16

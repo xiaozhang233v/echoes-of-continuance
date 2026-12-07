@@ -1,7 +1,7 @@
-已通过本地图像工具逐页打开全部29张预览页，逐个检查NOW/NEW面板；另打开10张frames/单帧PNG及new-frames.png总览。未使用浏览器或computer-use。
+Opened all 29 preview pages with a local image tool and inspected each NOW/NEW panel, all 10 frames/ PNGs and the new-frames.png overview. No browser or computer-use.
 
-- 跳跃：jump-001至jump-073，共10页，覆盖tick 1–74。未见人物消失、画布截断或背武器脱离；jr1（tick 18–20）、jr2（26–29）、ja1（40–41）仍比相邻旧帧暗。ja1→F1的围巾、腿部姿势切换，以及jl2 tick 62→idle tick 63的起身台阶仍可见，沿用fix16。
-- 跑步：run-001至run-089，共12页，覆盖tick 1–89。所有人物保持完整；rsA/rsB仍偏暗，起步前后摆动和急停转idle的围巾、躯干轮廓变化仍保留。stA（tick 72–73）、stB（tick 77）背后武器与身体相接，未见截断端悬空；数值断言确认外露截断端为0。
-- 闪避：deflect-001至deflect-049，共7页，覆盖tick 1–50。dm1b在tick 17–18竖直举起武器，dm2b在tick 27–28向前防守；未见武器悬空、握点脱离或人物裁切。两张新帧及两份deflect GIF与fix16逐字节相同。
+- Jump: 10 pages from jump-001 to jump-073 cover ticks 1–74. No missing character, clipping or detached weapon. jr1 (ticks 18–20), jr2 (26–29) and ja1 (40–41) remain darker than neighboring original frames. The ja1→F1 scarf/leg change and jl2 tick 62→idle tick 63 rise remain visible as in fix16.
+- Run: 12 pages from run-001 to run-089 cover ticks 1–89. Characters remain intact. rsA/rsB are still dark. Startup sway and the scarf/torso change from stop to idle persist. stA (ticks 72–73) and stB (tick 77) back weapons connect to the body, without floating cut ends. Numerical assertions confirm 0 exposed cut-end pixels.
+- Dodge: 7 pages from deflect-001 to deflect-049 cover ticks 1–50. dm1b raises the weapon vertically on ticks 17–18; dm2b guards forward on ticks 27–28. No floating weapon, detached grip or character clipping. Both new frames and both deflect GIFs are byte-identical to fix16.
 
-本次目检确认的是静态构图与离线帧序列；不代表运行时输入响应、脚部无滑动或游戏手感已验证。
+The visual review covers static compositions and offline frame sequences only. Runtime input response, foot sliding and game feel remain unverified.

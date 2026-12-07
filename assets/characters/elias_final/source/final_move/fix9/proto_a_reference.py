@@ -1,7 +1,7 @@
 import json,sys
 import numpy as np
 from PIL import Image,ImageDraw
-B=r'C:/Users/张行健/Documents/ChatGPT/CAO_Final/assets/characters/elias_final/source/final_move/fix8/'
+B=r'C:/Users/<user>/Documents/ChatGPT/CAO_Final/assets/characters/elias_final/source/final_move/fix8/'
 G=2522.725;J=730.44;DJ=595.51;AS=.5;H=100.
 O=json.load(open(B+'pose-origin.json'))['frames']
 img={n:Image.open(B+f'frames/{n}.png').convert('RGBA') for n in 'j1 L1 L2 L3 L4 L5 D1 D2 D3 D4 D5 j6'.split()}
