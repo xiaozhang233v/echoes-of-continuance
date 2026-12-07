@@ -115,9 +115,8 @@ func run() -> void:
 		world.begin_at(id)
 		for layer in (1 if perf_only else 2):
 			await position_camera(id, shots[id], layer)
-			world.hud.hint = ""
-			world.hud.message_time = 0.0
-			world.hud.prompt = ""
+			world.hud.clear_head()
+			world.hud.focus_prompt = ""
 			if perf_only:
 				await performance_sample(id)
 			else:

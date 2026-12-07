@@ -33,6 +33,9 @@ var intro_done := false
 var _intro_skipped := false
 var _cable_bounce := 0.0
 var _cable_spark := 0.0
+var _move_distance := 0.0
+var _jumped := false
+var _was_in_control := false
 
 
 func build() -> void:
@@ -158,22 +161,31 @@ func _collect_lights(strip: KitStrip) -> void:
 	lights.sort_custom(func(a: FlickerSprite, c: FlickerSprite) -> bool: return a.global_position.x < c.global_position.x)
 
 
-func entered() -> void:
-	if not intro_done and intro_time == 0.0:
-		world.hud.hint = ""
-
-
 func _physics_process(delta: float) -> void:
 	if world == null:
 		return
 	_cable_bounce = maxf(0.0, _cable_bounce - delta)
+	if world.current_room == room_id:
+		var p := world.player
+		# The player moves after this room's callback. Its delta belongs to the last tick.
+		if _was_in_control and (not intro_done or world.hud.head_id() == &"move"):
+			_move_distance += absf(p.get_position_delta().x)
+			_jumped = _jumped or p.velocity.y < 0.0
+			if _move_distance >= 120.0 and _jumped:
+				world.hud.clear_head(&"move")
+		if p.body_low or p.global_position.x > CABLE_X + 56:
+			world.hud.clear_head(&"slide")
 	if world.current_room == room_id and world.current_layer == 0:
 		_cable_spark -= delta
 		if _cable_spark <= 0.0:
 			_cable_spark = CABLE_SPARK_SECONDS
 			world.fx.sparks(Vector2(CABLE_X + 28, ground - CABLE_GAP), Vector2(0.3, 0.5), 0.25)
-	if intro_done:
-		return
+	if not intro_done:
+		_advance_intro(delta)
+	_was_in_control = world.current_room == room_id and world.player.can_act()
+
+
+func _advance_intro(delta: float) -> void:
 	intro_time += delta
 	# Lights fail one after another, nearest the pod first; the last one
 	# keeps flickering.
@@ -192,7 +204,9 @@ func _physics_process(delta: float) -> void:
 	if intro_time >= 1.8 + WEAK_STEPS_SECONDS:
 		intro_done = true
 		world.player.move_speed_scale = 1.0
-		world.hud.hint = "A / D  move     Space  jump"
+		if world.current_room == room_id and world.player.health > 0 and world.hud.head_id() != &"slide":
+			if _move_distance < 120.0 or not _jumped:
+				world.hud.show_head(&"move", "A / D  move     Space  jump")
 
 
 func skip_intro() -> void:
@@ -209,13 +223,13 @@ func skip_intro() -> void:
 
 func _touch_cable(_zone: SliceTrigger) -> void:
 	var p := world.player
-	if p.body_low or _cable_bounce > 0.0:
+	if p.health <= 0 or p.body_low or _cable_bounce > 0.0:
 		return
 	# Teaching hazard: a spark and a push back, no damage.
 	_cable_bounce = 0.6
 	p.velocity.x = -signf(CABLE_X + 28 - p.global_position.x) * 260.0
 	world.fx.sparks(Vector2(CABLE_X + 28, ground - CABLE_GAP), Vector2(-p.facing, 0.2), 0.6)
-	world.hud.hint = tr("R1_SLIDE_HINT")
+	world.hud.show_head(&"slide", tr("R1_SLIDE_HINT"))
 
 
 func _read_label(_spot: SliceInteractable) -> void:
@@ -230,6 +244,9 @@ func reset_room() -> void:
 	label_read = false
 	_cable_bounce = 0.0
 	_cable_spark = 0.0
+	_move_distance = 0.0
+	_jumped = false
+	_was_in_control = false
 	if _intro_skipped:
 		# A skipped introduction leaves its original lighting in place.
 		world.player.controls_enabled = true

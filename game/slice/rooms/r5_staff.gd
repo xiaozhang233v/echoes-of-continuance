@@ -62,7 +62,8 @@ func build() -> void:
 		memory_breaker_art[id] = [b.state_piece("prop_breaker_off_a.png", at, "c", SliceBuilder.MEMORY, 0), b.state_piece("prop_breaker_on_a.png", at, "c", SliceBuilder.MEMORY, 0)]
 		breaker_indicators[id] = b.indicator(Vector2(at.x,ground - 15),SliceBuilder.PRESENT)
 		memory_breaker_indicators[id] = b.indicator(Vector2(at.x,ground - 15),SliceBuilder.MEMORY)
-		interactable(StringName("breaker_" + str(id)), at, "", _operate.bind(id), 1, 60)
+		var breaker := interactable(StringName("breaker_" + str(id)), at, "", _operate.bind(id), 1, 60)
+		breaker.highlight_art.assign(breaker_art[id])
 		b.sign(tr("R5_BREAKER_LABEL") % [str(id).to_upper(), tr("R5_SHAPE_" + str(id).to_upper())], at + Vector2(-26, 46), SliceBuilder.PRESENT, 10)
 	lever_up = b.state_piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
 	lever_down = b.state_piece("prop_lever_down_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.PRESENT, 0)
@@ -70,7 +71,8 @@ func build() -> void:
 	memory_lever_down = b.state_piece("prop_lever_down_a.png", Vector2(LEVER_X, ground - 60), "bc", SliceBuilder.MEMORY, 0)
 	lever_indicator = b.indicator(Vector2(LEVER_X,ground - 43),SliceBuilder.PRESENT)
 	memory_lever_indicator = b.indicator(Vector2(LEVER_X,ground - 43),SliceBuilder.MEMORY)
-	interactable(&"main_lever", Vector2(LEVER_X, ground - 100), "", _operate.bind(&"lever"), 1, 80)
+	var main_lever := interactable(&"main_lever", Vector2(LEVER_X, ground - 100), "", _operate.bind(&"lever"), 1, 80)
+	main_lever.highlight_art = [lever_up, lever_down]
 	var a := Vector2(PANEL_X + BREAKERS[&"a"][1], ground - 50)
 	var c := Vector2(PANEL_X + BREAKERS[&"c"][1], ground - 50)
 	var lever := Vector2(LEVER_X, ground - 100)
@@ -90,8 +92,9 @@ func build() -> void:
 		if powering:
 			_power_on())
 	b.piece("prop_junction_broken_a.png", Vector2(PANEL_X - 240, ground - 40), "bc", SliceBuilder.BOTH, -1)
-	b.piece("prop_terminal_wall_b.png", Vector2(PANEL_X - 380, ground - 70), "bc", SliceBuilder.BOTH, -1)
-	interactable(&"replay", Vector2(PANEL_X - 380, ground - 100), tr("PUZZLE_REPLAY"), _replay, 2, 80)
+	var terminal := b.piece("prop_terminal_wall_b.png", Vector2(PANEL_X - 380, ground - 70), "bc", SliceBuilder.BOTH, -1)
+	var replay := interactable(&"replay", Vector2(PANEL_X - 380, ground - 100), tr("PUZZLE_REPLAY"), _replay, 2, 80)
+	replay.highlight_art.assign(terminal.get_children())
 	_memory_action(&"reset")
 	# Memory staff: the procedure on a fixed 20 s loop, plus two others.
 	staff = BehaviorModel.new()
@@ -129,6 +132,7 @@ func build() -> void:
 	door_body = world.add_solid(Rect2(DOOR_X - 20, ground - SliceLayout.DOOR_HEIGHT, 40, SliceLayout.DOOR_HEIGHT), 3)
 	door_closed_art = b.piece("prop_blast_door_closed_a.png", Vector2(DOOR_X, ground), "bc", SliceBuilder.BOTH, 3)
 	door_open_art = b.piece("prop_blast_door_open_a.png", Vector2(DOOR_X, ground), "bc", SliceBuilder.BOTH, 3)
+	_set_door_open(false)
 	_refresh_panel()
 	world.layer_changed.connect(_on_layer_changed)
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r5_entry", Vector2(x0 + 140, ground - 60)), 3, true)
@@ -174,7 +178,6 @@ func _operate(_spot: SliceInteractable, id: StringName) -> void:
 		var at := Vector2(LEVER_X, ground - 100) if id == &"lever" else Vector2(PANEL_X + BREAKERS[id][1], ground - 50)
 		world.fx.sparks(at, Vector2.UP, 0.6)
 		world.shake(0.1)
-		world.hud.show_message(tr("R5_LEVER_TRIPPED") if id == &"lever" else tr("R5_BREAKER_TRIPPED") % str(id).to_upper(), 2.0)
 		_reset_panel()
 		return
 	progress.append(id)
@@ -214,9 +217,6 @@ func _refresh_panel() -> void:
 	power_line.set_lit(is_powered)
 	breaker_lines[0].set_lit(progress.has(&"a") or is_powered)
 	breaker_lines[1].set_lit(progress.has(&"c") or is_powered)
-	door_body.collision_layer = 0 if is_powered else 3
-	door_closed_art.visible = not is_powered
-	door_open_art.visible = is_powered
 	for spot in world.interactables:
 		if spot.get_parent() != self:
 			continue
@@ -232,16 +232,21 @@ func _refresh_panel() -> void:
 			spot.prompt = tr("R5_BREAKER_PROMPT") % [str(id).to_upper(), tr("R5_SHAPE_" + str(id).to_upper()), tr("R5_CLOSED") if closed else tr("R5_OPEN")]
 
 
+func _set_door_open(open: bool) -> void:
+	door_body.collision_layer = 0 if open else 3
+	door_closed_art.visible = not open
+	door_open_art.visible = open
+
+
 func _power_on() -> void:
 	_operation_version += 1
 	powering = false
 	resetting = false
 	is_powered = true
 	_refresh_panel()
-	world.hud.show_message(tr("R5_POWER_RESTORED"), 2.6)
 	world.set_checkpoint(&"r5_power", Vector2(LEVER_X + 120, ground - 60))
+	hint_camera(Vector2(DOOR_X, ground - SliceLayout.DOOR_HEIGHT / 2.0), 0.8, _set_door_open.bind(true))
 	powered.emit()
-	hint_camera(Vector2(DOOR_X, ground - SliceLayout.DOOR_HEIGHT / 2.0), 1.2)
 
 
 func reset_room() -> void:
@@ -250,6 +255,7 @@ func reset_room() -> void:
 	powering = false
 	resetting = false
 	is_powered = false
+	_set_door_open(false)
 	progress.clear()
 	power_line.cancel_pulse()
 	_memory_seen = false

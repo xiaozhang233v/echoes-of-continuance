@@ -127,12 +127,15 @@ func test_r2() -> void:
 		for change in 20:
 			layer(change % 2)
 			pair_art([r2.vent_intact, r2.vent_burst], state, world.current_layer == 0, "R2 vent %d change %d" % [state, change])
+	world.current_room = &"r2"
+	layer(0)
+	world.hud.clear_head()
 	r2.hound._start_tell(world.player)
 	r2._physics_process(0.0)
-	check(world.hud.message == "Watch the warning — dodge back or jump clear; strike after it misses", "R2 tell teaches avoidance, a whiff and counterattack, without premature K")
+	check(world.hud.head_id() == &"", "R2 tell leaves the head-hint slot empty")
 	r2.hound._set_state(PatrolHound.State.PIN)
 	r2._physics_process(0.0)
-	check(world.hud.message == "K  shake it off", "R2 pin teaches K only after being pinned")
+	check(world.hud.head_id() == &"pin" and world.hud.head_text() == "K  shake it off", "R2 pin teaches K only after being pinned")
 
 
 func test_existing_holders() -> void:

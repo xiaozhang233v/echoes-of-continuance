@@ -2,10 +2,8 @@ extends SliceRoom
 ## R7 Hydraulics: P4, power -> bridge -> pin -> gate, on three floors.
 ## F1 holds the power lever and a Memory-only readable wall display. West stairs
 ## lead to the distributor and permanent pin on F2 west. The pin interlocks
-## the gate supply and keeps the bridge up through power loss or death.
-## Arc wakes when Elias reaches F2 east, regardless of which world lifted him;
-## Memory-only east stairs lead to F3. Each world owns its manual power,
-## moving bridge, permanent load pin and gate; switching never replays them.
+## the gate supply and keeps the Present bridge up through power loss.
+## The Memory machine is idle. Its intact stairs reach F2 and F3.
 
 const F1 := 600.0
 const F2 := 300.0
@@ -25,7 +23,7 @@ const PIN := 16585.0 - WEST_SHIFT
 const GATE := Rect2(18136.0, F3 - 200.0, 30.0, 200.0)
 const BRIDGE_SPEED := 300.0
 const ARC := preload("res://enemies/variants/arc.tscn")
-const GATE_SPEED := 400.0
+const GATE_SPEED := 200.0
 const BUS_SECONDS := 0.8
 const PIN_SECONDS := 0.2
 const PIN_TRAVEL := 52.0
@@ -37,10 +35,7 @@ var bridge: AnimatableBody2D
 var gate: AnimatableBody2D
 var bridge_art: Node2D
 var gate_art: Sprite2D
-var memory_power_on := false
-var memory_to_bridge := false
-var memory_latched := false
-var memory_gate: AnimatableBody2D
+var memory_gate: StaticBody2D
 var memory_gate_art: Sprite2D
 ## Dormant until Elias arrives on F2 east in this enemy's world.
 var arc: HoundVariant
@@ -52,12 +47,12 @@ var gate_line: PowerLine
 var memory_bus_line: PowerLine
 var memory_bridge_line: PowerLine
 var memory_gate_line: PowerLine
-var memory_bridge: AnimatableBody2D
+var memory_bridge: StaticBody2D
 var _gate_hint_shown := false
+var _gate_waiting_for_camera := false
 var _bus_pulsing := false
-var _memory_bus_pulsing := false
 var _pin_tween: Tween
-var _memory_pin_tween: Tween
+var _result_origin := Vector2.ZERO
 
 
 func build() -> void:
@@ -97,8 +92,12 @@ func build() -> void:
 	# All three facilities share their state with art, lines and prompts.
 	controls = _build_controls(SliceBuilder.PRESENT)
 	memory_controls = _build_controls(SliceBuilder.MEMORY)
+	memory_controls.power[1].hide()
+	memory_controls.distributor[0].hide()
 	_build_lines()
-	interactable(&"power", Vector2(POWER, F1 - 60), "", _operate.bind(&"power"), 3, 90)
+	var power := interactable(&"power", Vector2(POWER, F1 - 60), "", _operate.bind(&"power"), 1, 90)
+	power.highlight_art.assign(controls.power)
+	var instructions := interactable(&"instructions", BOARD_AT + Vector2(0, 15), "Read the maintenance display", _read_board, 2, 70)
 	for layer in [SliceBuilder.PRESENT,SliceBuilder.MEMORY]:
 		var board := ChalkInstructionBoard.new()
 		board.position=BOARD_AT
@@ -106,13 +105,16 @@ func build() -> void:
 		board.add_to_group(layer)
 		board.z_index=-1
 		world.add_child(board)
-	interactable(&"instructions",BOARD_AT+Vector2(0,15),"Read the maintenance display",_read_board,2,70)
+		if layer == SliceBuilder.MEMORY:
+			instructions.highlight_art.append(board)
 	# West stairs: Memory only (broken in the Present).
 	_stairs(WEST_STAIRS, F1, F2, true)
 	b.block(Rect2(F2_WEST.x, F2, F2_WEST.y - F2_WEST.x, 40), 3)
-	interactable(&"distributor", Vector2(DISTRIBUTOR, F2 - 60), "", _operate.bind(&"distributor"), 3, 60)
+	var distributor := interactable(&"distributor", Vector2(DISTRIBUTOR, F2 - 60), "", _operate.bind(&"distributor"), 1, 60)
+	distributor.highlight_art.assign(controls.distributor)
 	b.piece("tower_pin_a.png", Vector2(PIN, F2), "bc", SliceBuilder.BOTH, -1)
-	interactable(&"pin", Vector2(PIN, F2 - 50), "", _operate.bind(&"pin"), 3, 60)
+	var pin := interactable(&"pin", Vector2(PIN, F2 - 50), "", _operate.bind(&"pin"), 1, 60)
+	pin.highlight_art.append(controls.pin)
 	# The bridge (Present mover) and the Memory barrier in the span.
 	bridge = AnimatableBody2D.new()
 	bridge.collision_layer = 1
@@ -131,21 +133,9 @@ func build() -> void:
 	bridge_art.add_to_group(SliceBuilder.PRESENT)
 	bridge.add_child(bridge_art)
 	_build_deck(bridge_art)
-	memory_bridge = AnimatableBody2D.new()
-	memory_bridge.collision_layer=2
-	memory_bridge.collision_mask=0
-	memory_bridge.sync_to_physics=true
-	var memory_shape := CollisionShape2D.new()
-	var memory_box := RectangleShape2D.new()
-	memory_box.size=Vector2(BRIDGE.y-BRIDGE.x,30)
-	memory_shape.shape=memory_box
-	memory_shape.position=memory_box.size/2
-	memory_bridge.add_child(memory_shape)
-	memory_bridge.position = Vector2(BRIDGE.x, F1)
+	memory_bridge = world.add_solid(Rect2(BRIDGE.x, F1, BRIDGE.y - BRIDGE.x, 30), 2)
 	memory_bridge.add_to_group(SliceBuilder.MEMORY)
-	world.add_child(memory_bridge)
 	_build_deck(memory_bridge, &"memory")
-	# Each world has its own physical moving deck; no invisible Memory partition.
 	b.block(Rect2(F2_EAST.x, F2, F2_EAST.y - F2_EAST.x, 40), 3)
 	arc = enemy(ARC, Vector2(F2_EAST.x + 220, F2 - 40), &"c4")
 	arc.sleep()
@@ -164,21 +154,8 @@ func build() -> void:
 	gate.position = GATE.position
 	world.add_child(gate)
 	gate_art = b.state_piece("prop_blast_door_closed_c.png", Vector2(GATE.get_center().x, F3), "bc", SliceBuilder.PRESENT, 3)
-	memory_gate=AnimatableBody2D.new()
-	memory_gate.collision_layer=2
-	memory_gate.collision_mask=0
-	var memory_gate_shape := CollisionShape2D.new()
-	var memory_gate_box := RectangleShape2D.new()
-	memory_gate_box.size=GATE.size
-	memory_gate_shape.shape=memory_gate_box
-	memory_gate_shape.position=GATE.size/2
-	memory_gate.add_child(memory_gate_shape)
-	memory_gate.position=GATE.position
-	world.add_child(memory_gate)
+	memory_gate = world.add_solid(GATE, 2)
 	memory_gate_art=b.state_piece("prop_blast_door_closed_c.png",Vector2(GATE.get_center().x,F3),"bc",SliceBuilder.MEMORY,3)
-	world.layer_changed.connect(func(_layer: int) -> void:
-		_refresh_facilities()
-		_refresh_memory())
 	for i in 3:
 		var lamp_x := x0 + 300 + i * 1100 - (WEST_SHIFT if i == 1 else 0.0)
 		b.lamp(Vector2(lamp_x, F1 - 230), SliceBuilder.PRESENT, true, 71 + i)
@@ -187,11 +164,8 @@ func build() -> void:
 	trigger(Rect2(x0 + 40, F1 - 300, 60, 300), func(_t: SliceTrigger) -> void:
 		world.set_checkpoint(&"r7_entry", Vector2(x0 + 120, F1 - 60)), 3, true)
 	var landing := trigger(Rect2(F2_WEST.x, F2 - 120, F2_WEST.y - F2_WEST.x, 120), func(_t: SliceTrigger) -> void:
-		world.set_checkpoint(&"r7_f2", Vector2(DISTRIBUTOR, F2 - 60))
-		if world.current_layer == 1: world.hud.show_message(tr("R7_LANDING_SWITCH"),4.0), 3, true)
+		world.set_checkpoint(&"r7_f2", Vector2(DISTRIBUTOR, F2 - 60)), 3, true)
 	landing.id = &"r7_f2"
-	trigger(Rect2(F3_SPAN.x,F3-120,F3_SPAN.y-F3_SPAN.x-45,120),func(_t: SliceTrigger) -> void:
-		if world.current_layer == 1: world.hud.show_message(tr("R7_EXIT_SWITCH"),4.0),2,false)
 	_refresh_facilities()
 
 
@@ -281,9 +255,6 @@ func _build_lines() -> void:
 	bus_line.pulse_finished.connect(func() -> void:
 		_bus_pulsing = false
 		_refresh_facilities())
-	memory_bus_line.pulse_finished.connect(func() -> void:
-		_memory_bus_pulsing = false
-		_refresh_memory())
 
 
 ## The fixed pin supports the bridge independently of electrical power.
@@ -297,8 +268,7 @@ func gate_supplied() -> bool:
 
 
 func _operate(_spot: SliceInteractable, id: StringName) -> void:
-	if world.current_layer==1:
-		_operate_memory(id)
+	if world.current_layer != 0:
 		return
 	var message := ""
 	match id:
@@ -323,7 +293,7 @@ func _operate(_spot: SliceInteractable, id: StringName) -> void:
 			else:
 				latched = true
 				message = tr("R7_PIN_INSERTED")
-				_animate_pin(false)
+				_animate_pin()
 	if message.is_empty():
 		if not power_on:
 			message = tr("R7_POWER_OFF_LOCKED" if latched else "R7_POWER_OFF")
@@ -331,22 +301,28 @@ func _operate(_spot: SliceInteractable, id: StringName) -> void:
 			message = tr("R7_SUPPLY_BRIDGE")
 		else:
 			message = tr("R7_SUPPLY_GATE" if latched else "R7_GATE_INTERLOCKED")
-	world.hud.show_message(message, 2.0)
+	_result_origin = world.player.global_position
+	world.hud.show_head(&"r7_result", message)
 	_refresh_facilities()
 
 
 func _refresh_facilities() -> void:
-	_refresh_control_art(controls, power_on, to_bridge, latched, _pin_tween)
+	controls.power_indicator.set_state(&"pending" if _bus_pulsing else (&"on" if power_on else &"off"))
+	controls.bridge_indicator.set_state(&"locked" if latched else (&"on" if power_on and to_bridge else &"off"))
+	controls.gate_indicator.set_state(&"on" if gate_supplied() else &"off")
+	controls.pin_indicator.set_state(&"locked" if latched else &"off")
+	controls.power[0].visible = not power_on
+	controls.power[1].visible = power_on
+	controls.distributor[0].visible = not to_bridge
+	controls.distributor[1].visible = to_bridge
 	bus_line.set_lit(power_on and not _bus_pulsing)
 	bridge_line.set_lit(power_on and to_bridge)
 	gate_line.set_lit(gate_supplied())
 	if not is_instance_valid(_pin_tween) or not _pin_tween.is_running():
+		controls.pin.position.x = PIN - 32 + (PIN_TRAVEL if latched else 0.0)
 		bridge_art.position.y = 2.0 if latched else 0.0
 	for spot in world.interactables:
 		if spot.get_parent() != self:
-			continue
-		if world.current_layer==1:
-			_memory_prompt(spot)
 			continue
 		match spot.id:
 			&"power": spot.prompt = tr("R7_POWER_STOP" if power_on else "R7_POWER_START")
@@ -359,83 +335,20 @@ func _refresh_facilities() -> void:
 				spot.prompt = tr("R7_PIN_LOCKED" if latched else ("R7_PIN_INSERT" if power_on and is_equal_approx(bridge.position.y, F2) else "R7_PIN_WAIT"))
 
 
-func _refresh_control_art(art: Dictionary, supplied: bool, bridge_selected: bool, pinned: bool, animation: Tween) -> void:
-	var waiting := _memory_bus_pulsing if art == memory_controls else _bus_pulsing
-	art.power_indicator.set_state(&"pending" if waiting else (&"on" if supplied else &"off"))
-	art.bridge_indicator.set_state(&"locked" if pinned else (&"on" if supplied and bridge_selected else &"off"))
-	art.gate_indicator.set_state(&"on" if supplied and not bridge_selected and pinned else &"off")
-	art.pin_indicator.set_state(&"locked" if pinned else &"off")
-	for id: String in ["power", "distributor"]:
-		var on := bridge_selected if id == "distributor" else supplied
-		art[id][0].visible = not on
-		art[id][1].visible = on
-	if not is_instance_valid(animation) or not animation.is_running():
-		art.pin.position.x = PIN - 32 + (PIN_TRAVEL if pinned else 0.0)
+func _animate_pin() -> void:
+	_pin_tween = create_tween()
+	_pin_tween.tween_property(controls.pin, "position:x", PIN - 32 + PIN_TRAVEL, PIN_SECONDS)
+	_pin_tween.tween_callback(func() -> void:
+		if world.current_layer == 0:
+			world.fx.sparks(Vector2(BRIDGE.x, F2 - 4), Vector2.RIGHT, 0.35)
+			world.shake(0.1))
+	_pin_tween.tween_property(bridge_art, "position:y", 5.0, 0.08)
+	_pin_tween.tween_property(bridge_art, "position:y", 2.0, 0.12)
 
-
-func _animate_pin(memory: bool) -> void:
-	var art := memory_controls if memory else controls
-	var animation := create_tween()
-	animation.tween_property(art.pin, "position:x", PIN - 32 + PIN_TRAVEL, PIN_SECONDS)
-	if memory:
-		_memory_pin_tween = animation
-	else:
-		_pin_tween = animation
-		animation.tween_callback(func() -> void:
-			if world.current_layer == 0:
-				world.fx.sparks(Vector2(BRIDGE.x, F2 - 4), Vector2.RIGHT, 0.35)
-				world.shake(0.1))
-		animation.tween_property(bridge_art, "position:y", 5.0, 0.08)
-		animation.tween_property(bridge_art, "position:y", 2.0, 0.12)
-
-
-## Instructions replace the automatic demonstrator. Entering never resets
-## either world's power, distribution, pin or platform position.
-func entered() -> void:
-	_refresh_facilities()
-	_refresh_memory()
 
 func _read_board(_spot: SliceInteractable) -> void:
 	if world.current_layer==1:
 		world.open_card("LIFT / LOCK / EXIT","__HYDRAULICS_BOARD__")
-
-func _operate_memory(id: StringName) -> void:
-	var message := ""
-	match id:
-		&"power":
-			memory_power_on=not memory_power_on
-			_memory_bus_pulsing=memory_power_on
-			if memory_power_on: memory_bus_line.run_pulse(BUS_SECONDS)
-			else: memory_bus_line.cancel_pulse()
-		&"distributor":
-			if memory_to_bridge and not memory_latched: message=tr("R7_FIX_BRIDGE_FIRST")
-			else: memory_to_bridge=not memory_to_bridge
-		&"pin":
-			if memory_latched: message=tr("R7_PIN_LOCKED")
-			elif not memory_power_on or not is_equal_approx(memory_bridge.position.y,F2): message=tr("R7_BRIDGE_NOT_RAISED")
-			else:
-				memory_latched=true
-				message=tr("R7_PIN_INSERTED")
-				_animate_pin(true)
-	if message.is_empty(): message=tr("R7_SUPPLY_BRIDGE" if memory_power_on and memory_to_bridge else ("R7_SUPPLY_GATE" if memory_gate_supplied() else "R7_POWER_OFF"))
-	world.hud.show_message(message,2.0)
-	_refresh_memory()
-	_refresh_facilities()
-
-func memory_gate_supplied() -> bool:
-	return memory_power_on and memory_latched and not memory_to_bridge
-
-func _memory_prompt(spot: SliceInteractable) -> void:
-	match spot.id:
-		&"power": spot.prompt=tr("R7_POWER_STOP" if memory_power_on else "R7_POWER_START")
-		&"distributor": spot.prompt=tr("R7_DISTRIBUTOR_TO_GATE" if memory_to_bridge and memory_latched else ("R7_DISTRIBUTOR_NEEDS_PIN" if memory_to_bridge else "R7_DISTRIBUTOR_TO_BRIDGE"))
-		&"pin": spot.prompt=tr("R7_PIN_LOCKED" if memory_latched else ("R7_PIN_INSERT" if memory_power_on and is_equal_approx(memory_bridge.position.y,F2) else "R7_PIN_WAIT"))
-
-func _refresh_memory() -> void:
-	_refresh_control_art(memory_controls,memory_power_on,memory_to_bridge,memory_latched,_memory_pin_tween)
-	memory_bus_line.set_lit(memory_power_on and not _memory_bus_pulsing)
-	memory_bridge_line.set_lit(memory_power_on and memory_to_bridge)
-	memory_gate_line.set_lit(memory_gate_supplied())
 
 func _advance_deck(body: AnimatableBody2D, goal: float, layer: int, delta: float) -> void:
 	var next_y := move_toward(body.position.y,goal,BRIDGE_SPEED*delta)
@@ -451,46 +364,39 @@ func _advance_gate(body: AnimatableBody2D, art: Sprite2D, supplied: bool, layer:
 
 func _physics_process(delta: float) -> void:
 	if world==null: return
+	if world.hud.head_id() == &"r7_result" and world.player.global_position.distance_to(_result_origin) > 200.0:
+		world.hud.clear_head(&"r7_result")
 	_advance_deck(bridge,F2 if bridge_supported() else F1,0,delta)
-	_advance_deck(memory_bridge,F2 if memory_latched or (memory_power_on and memory_to_bridge) else F1,1,delta)
-	_advance_gate(gate,gate_art,gate_supplied(),0,delta)
-	_advance_gate(memory_gate,memory_gate_art,memory_gate_supplied(),1,delta)
 	if gate_supplied() and world.current_layer==0 and not _gate_hint_shown:
 		_gate_hint_shown=true
-		hint_camera(GATE.get_center(),1.4)
+		_gate_waiting_for_camera = true
+		hint_camera(GATE.get_center(), 0.8, func() -> void: _gate_waiting_for_camera = false, _gate_still_opening)
+	_advance_gate(gate, gate_art, gate_supplied() and not _gate_waiting_for_camera, 0, delta)
 	var feet := world.player.global_position.y+world.player.body_size.y/2
 	if is_instance_valid(arc) and arc.action_state()==&"dormant" and world.current_layer==0 and world.player.global_position.x>=F2_EAST.x and world.player.global_position.x<=F2_EAST.y and absf(feet-F2)<40:
 		arc.wake()
 		world.enter_encounter(&"c4")
 	_refresh_facilities()
-	_refresh_memory()
+
+func _gate_still_opening() -> bool:
+	return gate_supplied() and gate.position.y > GATE.position.y - GATE.size.y
 
 func reset_room() -> void:
 	super()
 	power_on = false
 	to_bridge = false
 	latched = false
-	memory_power_on = false
-	memory_to_bridge = false
-	memory_latched = false
 	_gate_hint_shown = false
 	_bus_pulsing = false
-	_memory_bus_pulsing = false
 	bus_line.cancel_pulse()
-	memory_bus_line.cancel_pulse()
-	for animation in [_pin_tween, _memory_pin_tween]:
-		if is_instance_valid(animation):
-			animation.kill()
-	for deck in [bridge, memory_bridge]:
-		_reset_mover(deck, Vector2(BRIDGE.x, F1))
-		deck.set_meta("rect", Rect2(deck.position, Vector2(BRIDGE.y - BRIDGE.x, 30)))
-	for door in [gate, memory_gate]:
-		_reset_mover(door, GATE.position)
+	if is_instance_valid(_pin_tween):
+		_pin_tween.kill()
+	_reset_mover(bridge, Vector2(BRIDGE.x, F1))
+	bridge.set_meta("rect", Rect2(bridge.position, Vector2(BRIDGE.y - BRIDGE.x, 30)))
+	_reset_mover(gate, GATE.position)
 	gate_art.position.y = F3 - gate_art.texture.get_height()
-	memory_gate_art.position.y = F3 - memory_gate_art.texture.get_height()
 	arc.sleep()
 	_refresh_facilities()
-	_refresh_memory()
 
 
 ## A reset teleports the mover even while the physics callbacks are frozen.

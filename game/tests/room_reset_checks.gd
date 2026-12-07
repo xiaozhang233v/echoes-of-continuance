@@ -44,7 +44,7 @@ func fingerprint(w: VerticalSlice) -> Dictionary:
 		"triggers": triggers, "spots": spots, "enemies": enemies, "solids": solids,
 		"p1": w.rooms[&"r3"].p1_done, "panel": w.rooms[&"r5"].is_powered,
 		"service": w.rooms[&"r6"].powered, "backdrop_memory": w.backdrop.memory,
-		"hint": w.hud.hint}
+		"hint": w.hud.head_id()}
 
 
 func entry(id: StringName) -> Vector2:
@@ -101,7 +101,7 @@ func test_death_matches_begin_at(id: StringName) -> void:
 	await wait_for_respawn(id)
 	await frames(30)
 	check(fingerprint(slice) == baseline, "%s death restores fresh-entry fingerprint" % id)
-	check(world.hud.message_time <= 0.0 and not world.hud.is_card_open(),
+	check(world.hud.head_id() == (&"past" if id == &"r5" else &"") and not world.hud.is_card_open(),
 		"%s clears obsolete room feedback" % id)
 
 
@@ -261,28 +261,27 @@ func test_room_mechanisms() -> void:
 	var service = slice.rooms[&"r6"]
 	service.hatch.open()
 	service.memory_hatch.open()
-	service.trap_taught = true
-	service.rear_taught = true
 	world.respawn()
 	check(not service.hatch.is_open and not service.memory_hatch.is_open
-		and service.hatch.lid.collision_layer == 1 and service.memory_hatch.lid.collision_layer == 2
-		and not service.trap_taught and not service.rear_taught,
-		"R6 resets both hatches, collision and combat tutorials")
+		and service.hatch.lid.collision_layer == 1 and service.memory_hatch.lid.collision_layer == 2,
+		"R6 resets both hatches and their collision")
 	check(slice.rooms[&"r5"].is_powered and service.powered and service.puddle.powered,
 		"R6 retains the power supplied by R5")
 
 	slice.begin_at(&"r7")
 	var hydraulics = slice.rooms[&"r7"]
-	hydraulics._operate_memory(&"power")
-	hydraulics._operate_memory(&"distributor")
-	await until(func() -> bool: return is_equal_approx(hydraulics.memory_bridge.position.y, hydraulics.F2), 180)
-	hydraulics._operate_memory(&"pin")
-	hydraulics._operate_memory(&"distributor")
-	check(hydraulics.memory_gate_supplied(), "R7 Memory circuit and deck solved before reset")
+	hydraulics._operate(null, &"power")
+	hydraulics._operate(null, &"distributor")
+	await until(func() -> bool: return is_equal_approx(hydraulics.bridge.position.y, hydraulics.F2), 180)
+	hydraulics._operate(null, &"pin")
+	hydraulics._operate(null, &"distributor")
+	check(hydraulics.gate_supplied(), "R7 Present circuit and deck solved before reset")
 	world.respawn()
-	check(not hydraulics.memory_power_on and not hydraulics.memory_latched and not hydraulics.memory_to_bridge
-		and hydraulics.memory_bridge.position.y == hydraulics.F1 and hydraulics.memory_gate.position == hydraulics.GATE.position,
-		"R7 restores Memory controls, bridge and gate at the reset frame")
+	check(not hydraulics.power_on and not hydraulics.latched and not hydraulics.to_bridge
+		and hydraulics.bridge.position.y == hydraulics.F1 and hydraulics.gate.position == hydraulics.GATE.position
+		and hydraulics.memory_bridge.position == Vector2(hydraulics.BRIDGE.x, hydraulics.F1)
+		and hydraulics.memory_gate.position == hydraulics.GATE.position,
+		"R7 resets Present controls and restores the lowered bridge and closed gate in both layers")
 
 	slice.begin_at(&"r8")
 	var overlook = slice.rooms[&"r8"]

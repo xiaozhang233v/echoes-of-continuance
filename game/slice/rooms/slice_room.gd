@@ -17,9 +17,11 @@ var depth: RoomDepth
 var _entry_trigger: SliceTrigger
 var _staff: Array[BehaviorModel] = []
 var _hint_target: Node2D
+var _hint_on_arrive := Callable()
 var _hint_previous_target: Node2D
 var _hint_previous_bounds := Rect2()
 var _hint_move_scale := 1.0
+var _past_done := false
 
 
 func setup(owner_world: SliceWorld, builder: SliceBuilder, id: StringName) -> void:
@@ -77,6 +79,17 @@ func entered() -> void:
 	pass
 
 
+## Completion belongs to this room and survives its checkpoint resets.
+func update_past_hint() -> void:
+	if _past_done or room_id not in [&"r4", &"r5", &"r7"]:
+		return
+	if world.current_layer == 1:
+		_past_done = true
+		world.hud.clear_head(&"past")
+	else:
+		world.hud.show_head(&"past", tr("PAST_HINT"))
+
+
 ## Rewind only this room's triggers, actors and encounter progress.
 func reset_room() -> void:
 	_restore_hint_camera()
@@ -121,22 +134,27 @@ func _on_entered(_trigger: SliceTrigger) -> void:
 		if from == &"":
 			world.camera.snap_to_target()
 		entered()
+		update_past_hint()
 		return
 	var previous: SliceRoom = (world as VerticalSlice).rooms[from]
 	world.play_room_wipe(func() -> void:
 		previous._restore_hint_camera()
+		world.hud.clear_head()
 		world.camera.bounds = frame_rect
 		world.current_room = room_id
 		world.camera.snap_to_target()
 		world.camera.reset_physics_interpolation()
 		world.camera.force_update_scroll()
 		entered()
+		update_past_hint()
 		world.room_changed.emit(from, room_id))
 
 
 ## Briefly frames a remote mechanism, restoring the camera and movement after.
-func hint_camera(at: Vector2, seconds: float) -> void:
+func hint_camera(at: Vector2, seconds: float, on_arrive := Callable(), still_opening := Callable()) -> void:
 	if world.reduced_motion or world.testing or world.current_room != room_id:
+		if on_arrive.is_valid():
+			on_arrive.call()
 		return
 	_restore_hint_camera()
 	_hint_previous_target = world.camera.target
@@ -150,14 +168,34 @@ func hint_camera(at: Vector2, seconds: float) -> void:
 	# Doors sit at room edges; normal room framing would crop the hint.
 	world.camera.bounds = Rect2()
 	world.player.move_speed_scale = 0.0
+	if on_arrive.is_valid():
+		_hint_on_arrive = on_arrive
+		var timeout := get_tree().create_timer(0.8, false, true)
+		while timeout.time_left > 0.0 and world.camera.get_screen_center_position().distance_to(at) > 8.0:
+			await get_tree().physics_frame
+			if not is_instance_valid(focus) or _hint_target != focus:
+				return
+		_finish_hint_pan()
+	while still_opening.is_valid() and still_opening.call():
+		await get_tree().physics_frame
+		if not is_instance_valid(focus) or _hint_target != focus:
+			return
 	await get_tree().create_timer(seconds, false).timeout
 	if is_instance_valid(focus) and _hint_target == focus:
 		_restore_hint_camera()
 
 
+func _finish_hint_pan() -> void:
+	if _hint_on_arrive.is_valid():
+		_hint_on_arrive.call()
+		_hint_on_arrive = Callable()
+
+
 func _restore_hint_camera() -> void:
 	if not is_instance_valid(_hint_target):
 		return
+	# Leaving mid-pan must still release the powered door.
+	_finish_hint_pan()
 	world.camera.target = _hint_previous_target if is_instance_valid(_hint_previous_target) else world.player
 	world.camera.bounds = _hint_previous_bounds
 	world.player.move_speed_scale = _hint_move_scale

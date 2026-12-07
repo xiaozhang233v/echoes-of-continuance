@@ -86,7 +86,7 @@ func load_slice() -> void:
 	park()
 	# R6's lights come on one by one after the power: let them all settle.
 	await physics(240)
-	world.hud.hint = ""
+	world.hud.clear_head()
 
 
 func physics(count: int) -> void:

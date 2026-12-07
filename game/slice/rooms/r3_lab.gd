@@ -21,7 +21,6 @@ var bench_empty: Node2D
 var bench_light: PointLight2D
 var anchor_spot: SliceInteractable
 var p1_done := false
-var refusal_taught := false
 var trial_indicator: Label
 
 
@@ -54,6 +53,7 @@ func build() -> void:
 	bench_light.position = Vector2(BENCH_X, ground - 70)
 	world.add_child(bench_light)
 	anchor_spot = interactable(&"anchor", Vector2(BENCH_X, ground - 50), "Take the Echo Anchor", _take_anchor, 1, 120)
+	anchor_spot.highlight_art.assign(bench.get_children())
 	# Decorative cyan-screen devices are omitted: cyan only marks an operation.
 	for prop in [["prop_stool_a.png", 4380.0], ["prop_chair_a.png", 4960.0], ["prop_console_b.png", 5300.0], ["prop_panel_fallen_a.png", 5520.0]]:
 		var group := SliceBuilder.PRESENT if prop[0] == "prop_panel_fallen_a.png" else SliceBuilder.BOTH
@@ -88,7 +88,6 @@ func build() -> void:
 	b.sign("EXIT  →", Vector2(EXIT_X - 90, ground - 250), SliceBuilder.MEMORY, 14)
 	trigger(Rect2(x0 + 60, ground - 300, 60, 300), func(_t: SliceTrigger) -> void: world.set_checkpoint(&"r3_entry", Vector2(x0 + 140, ground - 60)), 3, true)
 	trigger(Rect2(CLEAR_X + 20, ground - 300, x1 - CLEAR_X - 20, 300), _p1_complete, 1, true)
-	world.switch_rejected.connect(_on_rejected)
 	trial_indicator = Label.new()
 	trial_indicator.text = "Q\n↓"
 	trial_indicator.position = Vector2(TRIAL_X - 8, ground - 62)
@@ -97,22 +96,20 @@ func build() -> void:
 	trial_indicator.z_index = 3
 	trial_indicator.visible = false
 	add_child(trial_indicator)
-	world.layer_changed.connect(func(_layer: int) -> void: trial_indicator.hide())
+	world.layer_changed.connect(func(_layer: int) -> void:
+		trial_indicator.hide()
+		world.hud.clear_head(&"switch"))
 
 
 func entered() -> void:
 	world.active_encounter = &""
-	if not world.anchor_acquired:
-		world.hud.hint = ""
 
 
 func reset_room() -> void:
 	super()
 	set_anchor_owned(false)
 	p1_done = false
-	refusal_taught = false
 	trial_indicator.hide()
-	world.hud.hint = ""
 
 
 func set_anchor_owned(owned: bool) -> void:
@@ -129,7 +126,7 @@ func _take_anchor(_spot: SliceInteractable) -> void:
 	set_anchor_owned(true)
 	trial_indicator.show()
 	world.open_card("Echo Anchor · prototype", "A wrist unit clamped to the test bench. Its build notes describe a sensor for recorded process data.\n\nThey do not describe what it does when it is worn.")
-	world.hud.hint = "Q  switch layer"
+	world.hud.show_head(&"switch", "Q  switch layer")
 	world.set_checkpoint(&"r3_anchor", Vector2(BENCH_X + 80, ground - 60))
 
 
@@ -137,12 +134,4 @@ func _p1_complete(_zone: SliceTrigger) -> void:
 	if p1_done:
 		return
 	p1_done = true
-	world.hud.hint = ""
 	world.set_checkpoint(&"r3_exit", Vector2(CLEAR_X + 120, ground - 60))
-
-
-func _on_rejected(reason: StringName) -> void:
-	if world.current_room != room_id or reason != &"DESTINATION_BLOCKED" or refusal_taught:
-		return
-	refusal_taught = true
-	world.hud.show_message(tr("R3_BLOCKED_HINT"), 2.4)

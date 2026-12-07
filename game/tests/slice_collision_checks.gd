@@ -36,7 +36,9 @@ func run() -> void:
 			var rect: Rect2 = body.get_meta("rect")
 			check(rect.position.y >= visible_rect.position.y and rect.size.y <= visible_rect.size.y,
 				"Memory gate at %.0f has no collision above its visible art" % rect.get_center().x)
-	check(gates == 8, "all eight Memory gates are inspected")
+	# R3 x1 and R4 x4 use this security-gate art. The R7 hydraulic gate
+	# uses its own art and is covered by independent_world_checks / memory_machine_route.
+	check(gates == 5, "all five static Memory gates are inspected (%d)" % gates)
 	var r7: Node = world.rooms[&"r7"]
 	stairs(r7.WEST_STAIRS, r7.F1, r7.F2)
 	stairs(r7.EAST_STAIRS, r7.F2, r7.F3)

@@ -148,19 +148,24 @@ func entered() -> void:
 func _fall_into_crack(_zone: SliceTrigger) -> void:
 	var bank := CRACK.x - 80 if world.player.velocity.x >= 0.0 else CRACK.y + 80
 	world.soft_respawn(Vector2(bank, ground - 60))
+	if world.player.health > 0:
+		world.hud.clear_head()
+		update_past_hint()
 
 
 func _start_creak(_zone: SliceTrigger) -> void:
-	if collapsed or creak >= 0.0:
+	if collapsed or creak >= 0.0 or world.player.health <= 0:
 		return
 	creak = CREAK_SECONDS
-	world.hud.show_message("The platform shifts under him…", 1.6)
+	world.hud.show_head(&"creak", "The platform shifts under him…")
 
 
 func _physics_process(delta: float) -> void:
 	if world == null or creak < 0.0 or collapsed:
 		return
 	creak -= delta
+	if world.player.global_position.x < PLATFORM.x or world.player.global_position.x > PLATFORM.y:
+		world.hud.clear_head(&"creak")
 	# Creak: tremors and dust from the frame while the timer runs.
 	if Engine.get_physics_frames() % 12 == 0:
 		world.shake(0.12,0)
@@ -173,6 +178,7 @@ func _physics_process(delta: float) -> void:
 
 func _collapse() -> void:
 	collapsed = true
+	world.hud.clear_head(&"creak")
 	creak = -1.0
 	platform_body.collision_layer = 0
 	platform_remains.visible = true

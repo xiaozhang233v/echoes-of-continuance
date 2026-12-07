@@ -31,9 +31,8 @@ func run() -> void:
 		world.camera.bounds = world.rooms[&"r1"].frame_rect
 		world.camera.snap_to_target()
 		await frames(12)
-		world.hud.message_time = 0
-		world.hud.prompt = ""
-		world.hud.hint = ""
+		world.hud.focus_prompt = ""
+		world.hud.clear_head()
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
 		var name := "present" if layer == 0 else "memory"

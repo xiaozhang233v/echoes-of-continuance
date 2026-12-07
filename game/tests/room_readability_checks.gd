@@ -139,8 +139,9 @@ func test_r3() -> void:
 	world.player.position = Vector2((room.SLAB_X + room.CLEAR_X) / 2.0, room.ground - world.player.body_size.y / 2.0)
 	await physics_frame
 	world.cooldown_remaining = 0.0
+	var prior_hint := world.hud.head_id()
 	check(not world.try_switch_layer(), "R3 slabs reject the real layer-switch attempt")
-	check(world.hud.message == "Blocked here — walk a few steps to open floor", "R3 denied switch explains how to reach open floor")
+	check(world.hud.head_id() == prior_hint, "R3 denied switch preserves the active hint")
 	check(world.hud.refusal_time > 0.0, "R3 denied switch pulses the Anchor HUD")
 	var constants: Dictionary = room.get_script().get_script_constant_map()
 	check(constants.has("TRIAL_X"), "R3 provides an authored safe trial location")
@@ -230,16 +231,14 @@ func test_r6() -> void:
 	bulwark.set_physics_process(false)
 	var front := bulwark.position + Vector2(bulwark.facing * 80, 0)
 	var rear := bulwark.position - Vector2(bulwark.facing * 80, 0)
-	world.hud.message = "front sentinel"
-	check(not bulwark.take_hit(1, front) and world.hud.message == "front sentinel", "R6 blocked front strike does not claim a rear-hit solution")
+	world.hud.clear_head()
+	check(not bulwark.take_hit(1, front) and world.hud.head_id() == &"", "R6 blocked front strike does not claim a rear-hit solution")
 	check(bulwark.take_hit(1, rear), "R6 rear strike hits the actual Bulwark vent")
-	check(world.hud.message == "Rear vent hit \u2014 that is its weak point", "R6 first rear hit explicitly acknowledges the solution")
-	world.hud.message = "rear sentinel"
+	check(world.hud.head_id() == &"", "R6 first rear hit leaves the head-hint slot empty")
 	bulwark.take_hit(1, rear)
-	check(world.hud.message == "rear sentinel", "R6 repeated rear hits do not repeat the solution hint")
-	world.hud.message = "empty hatch sentinel"
+	check(world.hud.head_id() == &"", "R6 repeated rear hits do not repeat the solution hint")
 	room.hatch.open()
-	check(world.hud.message == "empty hatch sentinel", "R6 opening an empty hatch does not claim a trap hit")
+	check(world.hud.head_id() == &"", "R6 opening an empty hatch does not claim a trap hit")
 	for attempt in 2:
 		bulwark.reset_enemy()
 		bulwark.set_physics_process(false)
@@ -248,16 +247,12 @@ func test_r6() -> void:
 		bulwark.room_span = Vector2(room.C3_X, room.x1)
 		world.player.position = Vector2(room.C3_X + 50, room.ground - 60)
 		room.hatch.open()
-		world.hud.message = "trap sentinel"
 		for tick in 90:
 			await physics_frame
 			bulwark._physics_process(1.0 / 60.0)
 			if bulwark.state == BulwarkHound.State.FALLING: break
 		check(bulwark.state == BulwarkHound.State.FALLING, "R6 real open hatch drops the Bulwark")
-		if attempt == 0:
-			check(world.hud.message == "Trap worked \u2014 the Bulwark is falling", "R6 first trap hit explicitly acknowledges the solution")
-		else:
-			check(world.hud.message == "trap sentinel", "R6 trap hint stays once-only after an enemy reset")
+		check(world.hud.head_id() == &"", "R6 trap leaves the head-hint slot empty on attempt %d" % (attempt + 1))
 
 
 func key(hud: SliceHud, code: Key) -> void:

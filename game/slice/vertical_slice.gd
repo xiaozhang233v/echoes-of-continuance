@@ -53,6 +53,9 @@ func build_room() -> void:
 		add_child(room)
 		room.setup(self, builder, id)
 		rooms[id] = room
+	layer_changed.connect(func(_layer: int) -> void:
+		if rooms.has(current_room):
+			rooms[current_room].update_past_hint())
 	rooms[&"r5"].powered.connect(rooms[&"r6"].power_on)
 	rooms[&"r5"].unpowered.connect(rooms[&"r6"].power_off)
 	# Below every floor: dark earth and shafts, never the sky backdrop.
@@ -125,8 +128,6 @@ func respawn() -> void:
 	if rooms.has(current_room):
 		var room: SliceRoom = rooms[current_room]
 		hud.close_card()
-		hud.hint = ""
-		hud.message_time = 0.0
 		hud.ending = false
 		hud.fade = 0.0
 		player.controls_enabled = true
@@ -136,5 +137,7 @@ func respawn() -> void:
 		set_checkpoint(StringName(str(current_room) + "_entry"), checkpoint_position)
 		camera.bounds = room.frame_rect
 	super.respawn()
+	if rooms.has(current_room):
+		rooms[current_room].update_past_hint()
 	camera.reset_physics_interpolation()
 	camera.force_update_scroll()

@@ -145,7 +145,9 @@ func _ready() -> void:
 	add_child(player)
 	player.collision_mask = body_mask(current_layer)
 	checkpoint_position = spawn_point
-	player.died.connect(func() -> void: death_timer = respawn_delay)
+	player.died.connect(func() -> void:
+		death_timer = respawn_delay
+		hud.clear_head())
 	player.animation_event.connect(_on_player_event)
 	player.landed.connect(_on_player_landed)
 	player.plunge_struck.connect(_on_plunge_struck)
@@ -286,7 +288,6 @@ func _physics_process(delta: float) -> void:
 	last_dodge = dodge_down
 	last_push = push_down
 	last_pulse = pulse_down
-	_focus = nearest_interactable()
 	# One discrete action per frame, same priority as the opening.
 	if interact_pressed and interact():
 		pass
@@ -1032,6 +1033,7 @@ func _place_player(at: Vector2) -> void:
 
 func respawn() -> void:
 	death_timer = -1.0
+	hud.clear_head()
 	var previous_layer := current_layer
 	current_layer = 0
 	player.current_layer = 0
@@ -1052,7 +1054,6 @@ func respawn() -> void:
 		layer_changed.emit(current_layer)
 	hud.health = player.health
 	hud.fade_target = 0.0
-	_focus = null
 	_update_hud()
 	camera.snap_to_target()
 	respawned.emit(checkpoint_id)
@@ -1105,7 +1106,18 @@ func _update_hud() -> void:
 	hud.pulse_charges = player.pulse_left
 	hud.pulse_max = player.pulse_charges
 	hud.pulse_progress = player.pulse_recharge_progress()
-	hud.prompt = ("[ E ]  " + _focus.prompt) if _focus else ""
+	var next_focus := nearest_interactable()
+	if _focus != next_focus and is_instance_valid(_focus):
+		_focus.set_highlighted(false)
+	_focus = next_focus
+
+
+func _process(_delta: float) -> void:
+	hud.head_anchor = player.global_position - Vector2(0, player.body_size.y / 2.0 + 36.0)
+	hud.focus_prompt = ("[ E ]  " + _focus.prompt) if _focus else ""
+	if _focus:
+		_focus.set_highlighted(true)
+		hud.focus_anchor = _focus.prompt_anchor()
 
 
 ## A manifest effect strip (frames left to right) played once on 60 Hz ticks.

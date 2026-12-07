@@ -2,8 +2,8 @@ class_name SliceHud
 extends CanvasLayer
 ## Slice HUD on the 1280x720 canvas (art bible section 7 palette: Charcoal
 ## panels, Bone text, cyan only for ready/active, amber for refused/blocked,
-## no red, no magenta). Health pips and the Echo Anchor ring top-left, a
-## context prompt and tutorial hint at the bottom, short messages at the top,
+## no red, no magenta). Health pips and the Echo Anchor ring top-left,
+## head and interaction hints at their world anchors,
 ## a Bone reading card for records, fades for death and the demo ending.
 
 signal card_closed
@@ -13,6 +13,8 @@ const BONE := Color("e4dccb")
 const CYAN := Color("3fe0f5")
 const AMBER := Color("e8a23a")
 const DIM := Color("36373d")
+const HINT_COLOR := Color(1, 1, 1, 0.85)
+const HEAD_FADE := 0.15
 
 var font: Font = ThemeDB.fallback_font
 var health := 5
@@ -20,10 +22,12 @@ var max_health := 5
 ## 0..1 readiness of the layer switch; 1 = ready.
 var switch_ready := 1.0
 var anchor_owned := true
-var prompt := ""
-var hint := ""
-var message := ""
-var message_time := 0.0
+var head_anchor := Vector2.ZERO
+var focus_prompt := ""
+var focus_anchor := Vector2.ZERO
+var _head_id: StringName = &""
+var _head_text := ""
+var _head_alpha := 0.0
 var refusal_time := 0.0
 ## Pulse charges as three arcs right of the anchor ring (quick spec
 ## plunge-and-pulse P2): cyan full, dim spent, the one coming back brightens.
@@ -73,7 +77,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	message_time = maxf(0.0, message_time - delta)
+	_head_alpha = move_toward(_head_alpha, 0.0 if _head_id == &"" else 1.0, delta / HEAD_FADE)
+	if _head_alpha == 0.0 and _head_id == &"":
+		_head_text = ""
 	refusal_time = maxf(0.0, refusal_time - delta)
 	pulse_empty_time = maxf(0.0, pulse_empty_time - delta)
 	fade = move_toward(fade, fade_target, delta / 0.5)
@@ -152,9 +158,25 @@ func _activate_ending(action: int) -> void:
 		get_tree().quit()
 
 
-func show_message(text: String, seconds: float = 2.6) -> void:
-	message = text
-	message_time = seconds
+func show_head(id: StringName, text: String) -> void:
+	if id == _head_id and text == _head_text:
+		return
+	_head_id = id
+	_head_text = text
+	_head_alpha = 0.0
+
+
+func clear_head(id: StringName = &"") -> void:
+	if id == &"" or id == _head_id:
+		_head_id = &""
+
+
+func head_id() -> StringName:
+	return _head_id
+
+
+func head_text() -> String:
+	return _head_text if _head_id != &"" else ""
 
 
 ## Two short dull pulses on the anchor ring (refused switch, art bible 2.4).
@@ -201,13 +223,12 @@ func _draw_hud() -> void:
 		_canvas.draw_string(font, centre + Vector2(-4, 5), "Q", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, BONE)
 	if pulse_shown and pulse_max > 0:
 		_draw_pulse_charges(Vector2(24 + max_health * 20 + 52, 27))
-	if message_time > 0.0 and not message.is_empty():
-		var alpha := clampf(message_time / 0.4, 0.0, 1.0)
-		_centered_text(message, Vector2(size.x / 2, 64), 18, Color(BONE, alpha), true)
-	if not hint.is_empty():
-		_centered_text(hint, Vector2(size.x / 2, size.y - 92), 16, Color(BONE, 0.92), true)
-	if not prompt.is_empty():
-		_centered_text(prompt, Vector2(size.x / 2, size.y - 56), 16, BONE, true)
+	if not is_card_open():
+		var canvas := get_viewport().get_canvas_transform()
+		if _head_alpha > 0.0:
+			_centered_text(_head_text, canvas * head_anchor, 16, Color(1, 1, 1, 0.6 * _head_alpha), false)
+		if not focus_prompt.is_empty():
+			_centered_text(focus_prompt, canvas * focus_anchor, 16, HINT_COLOR, false)
 	if not card_title.is_empty():
 		_draw_card(size)
 	if fade > 0.0:

@@ -3,10 +3,15 @@ extends Node2D
 ## Moving steel ram; the room still owns the original pin travel and interlock.
 var memory := false
 var _steel: Texture2D
+const SHAFT_RECT := Rect2(0,-1,52,10)
+
+func get_rect() -> Rect2:
+	return SHAFT_RECT
+
 func _ready() -> void:
 	_steel = KitCatalog.texture(KitCatalog.file("ceiling_slab_a.png",&"memory" if memory else &"present"))
 func _draw() -> void:
-	draw_texture_rect_region(_steel,Rect2(0,-1,52,10),Rect2(34,10,52,10))
+	draw_texture_rect_region(_steel,SHAFT_RECT,Rect2(34,10,52,10))
 	# Turned shaft: graduated light, machined grooves and an end bevel.
 	for y in 8:
 		var shade := 0.48-0.46*sin(float(y)/7.0*PI)

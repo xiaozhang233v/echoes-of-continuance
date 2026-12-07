@@ -81,9 +81,8 @@ func details() -> void:
 	r6.puddle.set_physics_process(true)
 	await framed("r8-overlook", world.rooms[&"r8"].frame_rect, 0)
 	world.hud.visible = true
-	world.hud.prompt = ""
-	world.hud.hint = ""
-	world.hud.message_time = 0.0
+	world.hud.focus_prompt = ""
+	world.hud.clear_head()
 	world.rooms[&"r8"]._end(null)
 	await create_timer(0.65).timeout
 	await save("ending-card", world.camera.global_position, 0)
@@ -106,9 +105,8 @@ func gameplay_view() -> void:
 	world.current_room = &"r4"
 	set_layer(0)
 	world.hud.visible = true
-	world.hud.prompt = ""
-	world.hud.hint = ""
-	world.hud.message_time = 0.0
+	world.hud.focus_prompt = ""
+	world.hud.clear_head()
 	world.player.visible = true
 	world.player.facing = 1
 	place(r4.FAULT.x - 50.0, r4.ground)

@@ -6,6 +6,9 @@ const WALL_RECT := Rect2(-50,-29,100,58)
 ## The physical screen and enlarged view use the same 1000 x 430 artwork.
 const SCREEN_RECT := Rect2(-44,-23,88,37.84)
 
+func get_rect() -> Rect2:
+	return WALL_RECT.expand(WALL_RECT.end + Vector2(2, 3))
+
 func _draw() -> void:
 	# A shallow cast-metal chassis sits against the wall, with a recessed
 	# gasket, bevelled rails and captive screws rather than a flat outline.

@@ -1,11 +1,7 @@
 keys,en
-R2_POUNCE_HINT,Watch the warning — dodge back or jump clear; strike after it misses
+PAST_HINT,The past may hold the answer
 R1_SLIDE_HINT,Shift  slide through
 R2_PIN_HINT,K  shake it off
-R2_OVERLOAD_HINT,It's overloading — back off
-R3_BLOCKED_HINT,Blocked here — walk a few steps to open floor
-R6_TRAP_SUCCESS,Trap worked — the Bulwark is falling
-R6_REAR_SUCCESS,Rear vent hit — that is its weak point
 SLICE_REPLAY,Replay
 SLICE_END,End of the vertical slice
 TITLE,Echoes of Continuance
@@ -157,13 +153,10 @@ R5_OPEN,open
 R5_SHIFT_LEAD,shift lead
 R5_NIGHT_SHIFT,night shift
 R5_ORDERLY,orderly
-R5_LEVER_TRIPPED,Main lever tripped — panel resetting
-R5_BREAKER_TRIPPED,Breaker %s tripped — panel resetting
 R5_LEVER_POWERED,Main lever · power restored
 R5_LEVER_PULL,Main lever · pull
 R5_LEVER_POWERING,Main lever · current travelling
 R5_LEVER_RESETTING,Main lever · panel resetting
-R5_POWER_RESTORED,Power restored to the service passage
 R7_REPLAY,Watch again
 R7_MEMORY_BARRIER,BRIDGE SERVICE · CLOSED
 R7_ENGINEER,engineer
@@ -185,5 +178,3 @@ R7_DISTRIBUTOR_NEEDS_PIN,Distributor · bridge — insert the pin before switchi
 R7_DISTRIBUTOR_TO_BRIDGE,Distributor · gate — switch to bridge
 R7_PIN_INSERT,Load pin · bridge raised — insert
 R7_PIN_WAIT,Load pin · waiting for the bridge to rise
-R7_LANDING_SWITCH,Operate this world's selector and pin here
-R7_EXIT_SWITCH,This world's gate opens only after its own load pin is locked

@@ -89,7 +89,7 @@ func load_slice(room: StringName) -> void:
 	if stage3:
 		world.testing = false
 		world.player.invulnerability = 999.0
-		world.hud.message_time = 0.0
+		world.hud.clear_head()
 
 
 func physics(count: int) -> void:
@@ -393,13 +393,9 @@ func shoot_stage3_r7() -> void:
 	await save("r7-power-off-bridge-held-gate-closed")
 	place(r.DISTRIBUTOR - 20, r.F2, 1, 1)
 	stage3_view(Vector2(r.PIN + 180, 210))
-	# Operate the independent Memory machine through its real controller.
-	if not r.memory_power_on: r._operate(null,&"power")
-	if not r.memory_to_bridge: r._operate(null,&"distributor")
-	assert(await until(func() -> bool: return is_equal_approx(r.memory_bridge.position.y,r.F2),200),"Memory bridge failed to reach its upper stop")
-	if not r.memory_latched: r._operate(null,&"pin")
 	await physics(24)
-	await save("r7-memory-manual-bridge")
+	assert(r.memory_bridge.position == Vector2(r.BRIDGE.x, r.F1), "Memory bridge must stay at F1")
+	await save("r7-memory-static-bridge")
 	stage3_view(Vector2(16870, 100), 0.48)
 	await physics(4)
 	await save("r7-memory-lines-overview")

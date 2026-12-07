@@ -25,9 +25,8 @@ func shot(label: String, room: StringName, at: Vector2, layer: int) -> void:
 			world.rooms[&"r5"]._memory_action(action)
 	await frames(8)
 	world.camera.snap_to_target()
-	world.hud.message_time = 0
-	world.hud.hint = ""
-	world.hud.prompt = ""
+	world.hud.clear_head()
+	world.hud.focus_prompt = ""
 	await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
 	image.save_png(out.path_join(label + ".png"))

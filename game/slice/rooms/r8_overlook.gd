@@ -65,7 +65,6 @@ func build() -> void:
 
 func entered() -> void:
 	world.active_encounter = &""
-	world.hud.hint = ""
 	if not world.player.animation_event.is_connected(_on_step):
 		world.player.animation_event.connect(_on_step)
 

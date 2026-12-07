@@ -1,8 +1,7 @@
 extends SliceRoom
 ## R2 Research corridor: C1 vent ambush (level doc C1). Mid-corridor the
 ## wall vent bursts, a Patrol Hound drops in with sparks and the camera
-## shakes while Elias briefly cannot move. First tell: dodge back or jump clear.
-## A pin shows "K"; the first kill warns to back off from the overload.
+## shakes while Elias briefly cannot move. A pin shows "K" until he is free.
 ## Flat floor, 4 EH clear on each side, no fall risk. Present only.
 
 const HOUND := preload("res://enemies/hound/hound.tscn")
@@ -22,9 +21,6 @@ var vent_burst: Node2D
 var vent_cover: Node2D
 var sprung := false
 var _lock := 0.0
-var _hinted_tell := false
-var _hinted_pin := false
-var _hinted_blast := false
 
 
 func build() -> void:
@@ -60,7 +56,6 @@ func build() -> void:
 
 func entered() -> void:
 	if sprung: world.enter_encounter(&"c1")
-	world.hud.hint = ""
 
 
 func _spring(_zone: SliceTrigger) -> void:
@@ -92,27 +87,18 @@ func _physics_process(delta: float) -> void:
 		_lock -= delta
 		if _lock <= 0.0:
 			world.player.controls_enabled = true
-	if not is_instance_valid(hound):
+	if world.current_room != room_id or world.player.health <= 0:
 		return
-	var state := hound.action_state()
-	if state == &"tell" and not _hinted_tell:
-		_hinted_tell = true
-		world.hud.show_message(tr("R2_POUNCE_HINT"), 1.6)
-	elif state == &"pin" and not _hinted_pin:
-		_hinted_pin = true
-		world.hud.show_message(tr("R2_PIN_HINT"), 2.0)
-	elif state == &"dead" and not _hinted_blast:
-		_hinted_blast = true
-		world.hud.show_message(tr("R2_OVERLOAD_HINT"), 2.4)
+	if is_instance_valid(hound) and hound.action_state() == &"pin":
+		world.hud.show_head(&"pin", tr("R2_PIN_HINT"))
+	else:
+		world.hud.clear_head(&"pin")
 
 
 func reset_room() -> void:
 	super()
 	sprung = false
 	_lock = 0.0
-	_hinted_tell = false
-	_hinted_pin = false
-	_hinted_blast = false
 	vent_intact.show()
 	vent_burst.hide()
 	if is_instance_valid(vent_cover):

@@ -137,6 +137,78 @@ func test_demo(room: SliceRoom, actor: BehaviorModel, id: StringName) -> void:
 	layer(0)
 
 
+func check_door_reveal(id: String, focus: Vector2, started: Callable, fully_open: Callable) -> void:
+	var rate := Engine.physics_ticks_per_second
+	var arrived := -1
+	var opening := -1
+	var opened := -1
+	var returned := -1
+	for frame in range(rate * 3):
+		await physics_frame
+		if arrived < 0 and world.camera.get_screen_center_position().distance_to(focus) <= 8.0:
+			arrived = frame
+		if opening < 0 and started.call():
+			opening = frame
+		if opened < 0 and fully_open.call():
+			opened = frame
+		if frame > 0 and world.camera.target == world.player:
+			returned = frame
+			break
+	var timeout := ceili(0.8 * rate)
+	var due := mini(arrived, timeout) if arrived >= 0 else timeout
+	# A physics observer can see the camera callback and a committed gate transform on adjacent ticks.
+	check(opening >= due - 1 and opening <= due + 2, id + " door starts at camera arrival or the 0.8 s timeout")
+	if id == "R5":
+		check(arrived >= 0 and arrived < timeout - 2, "R5 camera reaches the door before the timeout")
+		check(opened == opening and opening >= 0, "R5 swaps both door sprites and releases collision together")
+	else:
+		check(opening >= 0 and opened - opening >= ceili(0.95 * rate), "R7 gate takes at least 0.95 s to rise")
+	check(opened >= 0 and returned - opened >= ceili(0.8 * rate), id + " camera returns to Elias after holding the fully open door for 0.8 s")
+
+
+func test_machine_door_reveals() -> void:
+	await load_slice()
+	world.begin_at(&"r5")
+	var room = world.rooms[&"r5"]
+	world.testing = false
+	world.reduced_motion = false
+	world.player.position = Vector2(room.LEVER_X, room.ground - 60)
+	# Centre this pan on its target to exercise arrival before the timeout.
+	world.camera.look_ahead = 0.0
+	world.camera.frame_offset = Vector2.ZERO
+	world.camera.vertical_dead_zone = 0.0
+	world.camera.snap_to_target()
+	world.camera.set_physics_process(true)
+	use(room, &"a")
+	use(room, &"c")
+	use(room, &"lever")
+	await room.powered
+	check(room.is_powered and world.rooms[&"r6"].powered and world.checkpoint_id == &"r5_power", "R5 restores R6 power and the checkpoint on the powered signal")
+	check(room.door_closed_art.visible and not room.door_open_art.visible and room.door_body.collision_layer == 3, "R5 door is shut and solid on the powered signal")
+	var focus := Vector2(room.DOOR_X, room.ground - SliceLayout.DOOR_HEIGHT / 2.0)
+	await check_door_reveal("R5", focus,
+		func() -> bool: return not room.door_closed_art.visible or room.door_open_art.visible or room.door_body.collision_layer != 3,
+		func() -> bool: return not room.door_closed_art.visible and room.door_open_art.visible and room.door_body.collision_layer == 0)
+
+	await load_slice()
+	world.begin_at(&"r7")
+	room = world.rooms[&"r7"]
+	world.player.position = Vector2(room.DISTRIBUTOR, room.F2 - 60)
+	use(room, &"power")
+	use(room, &"distributor")
+	await tick_room(room, 65)
+	use(room, &"pin")
+	world.testing = false
+	world.reduced_motion = false
+	world.camera.snap_to_target()
+	world.camera.set_physics_process(true)
+	room.set_physics_process(true)
+	use(room, &"distributor")
+	await check_door_reveal("R7", room.GATE.get_center(),
+		func() -> bool: return room.gate.position.y < room.GATE.position.y,
+		func() -> bool: return is_equal_approx(room.gate.position.y, room.GATE.position.y - room.GATE.size.y))
+
+
 func test_r5() -> void:
 	await load_slice()
 	var room = world.rooms[&"r5"]
@@ -164,9 +236,10 @@ func test_r5() -> void:
 	room = world.rooms[&"r5"]
 	use(room, &"a")
 	use(room, &"c")
+	var prior_hint := world.hud.head_id()
 	use(room, &"b")
 	check(room.get("resetting") == true, "R5 wrong breaker begins a visible reset")
-	check(world.hud.message.contains("Breaker B"), "R5 wrong-breaker feedback names breaker B")
+	check(world.hud.head_id() == prior_hint, "R5 wrong-breaker feedback preserves the active hint")
 	check(sparks_at(Vector2(room.PANEL_X + room.BREAKERS[&"b"][1], room.ground - 50)), "R5 wrong-breaker sparks occur at B instead of panel center")
 	check(room.progress == [&"a", &"c"], "R5 closed breakers remain visible at reset start")
 	use(room, &"lever")
@@ -198,7 +271,7 @@ func test_r7() -> void:
 	await load_slice()
 	world.begin_at(&"r7")
 	var room = world.rooms[&"r7"]
-	check(not room.memory_power_on and not room.memory_latched,"R7 Memory waits for manual operation instead of an automatic demo")
+	check(room.memory_bridge.position == Vector2(room.BRIDGE.x, room.F1) and room.memory_gate.position == room.GATE.position, "R7 Memory starts with the bridge lowered and gate closed")
 	check(room.get("power_on") == false, "R7 exposes the new initially-off power state")
 	check(not room.to_bridge and not room.latched and not room.gate_supplied(), "R7 initial gate route is interlocked without pin")
 	var power_prompt := prompt(room, &"power")
@@ -233,7 +306,7 @@ func test_r7() -> void:
 	check(room.to_bridge and not room.latched, "R7 unlatched gate request leaves distributor state unchanged")
 	await tick_room(room, 20)
 	check(room.bridge.position == raised, "R7 rejected gate request keeps the bridge raised")
-	check(world.hud.message.to_lower().contains("bridge"), "R7 refusal explains that bridge needs securing")
+	check(world.hud.head_id() == &"r7_result" and world.hud.head_text().to_lower().contains("bridge"), "R7 refusal explains that bridge needs securing")
 	check(sparks_at(Vector2(room.DISTRIBUTOR, room.F2 - 60)), "R7 interlock sparks occur at the distributor")
 	use(room, &"pin")
 	check(room.latched, "R7 pin inserts at the upper stop")
@@ -261,7 +334,9 @@ func test_r7() -> void:
 	use(room, &"distributor")
 	await tick_room(room, 60)
 	use(room, &"power")
-	await tick_room(room, 60)
+	await tick_room(room, 30)
+	check(absf(room.gate.position.y - (room.GATE.position.y - 100.0)) < 0.1, "R7 gate closes 100 px in half a second")
+	await tick_room(room, 30)
 	check(room.bridge.position == raised and is_equal_approx(room.gate.position.y, room.GATE.position.y), "R7 locked power loss holds bridge and closes gate")
 	use(room, &"power")
 	await tick_room(room, 60)
@@ -309,6 +384,7 @@ func test_r7() -> void:
 func run() -> void:
 	TranslationServer.set_locale("en")
 	print("PUZZLE FEEDBACK: real-room interaction and timing checks")
+	await test_machine_door_reveals()
 	await test_r5()
 	await test_r7()
 	await test_camera_hint()

@@ -72,7 +72,7 @@ func load_slice() -> void:
 	world.camera.set_physics_process(false)
 	park()
 	await physics(60)
-	world.hud.hint = ""
+	world.hud.clear_head()
 
 
 ## Full gap views, fitted from the current room geometry rather than gap widths.
@@ -135,7 +135,7 @@ func bridge_hitstop() -> void:
 
 
 func hitstop_shot(moment: String) -> void:
-	world.hud.hint = "R7 bridge hit-stop: " + moment
+	world.hud.show_head(&"capture", "R7 bridge hit-stop: " + moment)
 	print("CAPTURE_HITSTOP %s %s usec=%d player=%s bridge=%s scale=%.3f" % [evidence_label, moment, Time.get_ticks_usec(), world.player.global_position, world.rooms[&"r7"].bridge.position, Engine.time_scale])
 	await save("hitstop-%s-%s" % [evidence_label, moment], world.camera.global_position, 0)
 

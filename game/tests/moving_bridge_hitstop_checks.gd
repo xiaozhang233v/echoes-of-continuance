@@ -6,7 +6,7 @@ const R7 = preload("res://slice/rooms/r7_hydraulics.gd")
 const HIT_TICKS := 4
 const HITS := 20
 const LATE_HITS := 10
-const TOTAL_HITS := HITS + 4 * (LATE_HITS + 1)
+const TOTAL_HITS := HITS + 2 * (LATE_HITS + 1)
 const POSITION_TOLERANCE := 0.1
 
 class BridgeWorld extends SliceWorld:
@@ -51,7 +51,7 @@ var late_samples:=0
 var injected:=false
 
 func animated_bodies() -> Array:
-	return [world.room.bridge,world.room.memory_bridge,world.room.gate,world.room.memory_gate]
+	return [world.room.bridge, world.room.gate]
 
 func reset_sampler() -> void:
 	previous_player=world.player.position
@@ -81,8 +81,8 @@ func sample_physics(delta: float) -> void:
 	for body: AnimatableBody2D in animated_bodies():
 		var movement:=body.global_position.distance_to(previous_bodies[body])
 		max_body_step=maxf(max_body_step,movement)
-		# Doors have a different authored speed. All four bodies freeze together.
-		var speed: float=R7.BRIDGE_SPEED if body==world.room.bridge or body==world.room.memory_bridge else R7.GATE_SPEED
+		# Bridge and gate have different authored speeds.
+		var speed: float=R7.BRIDGE_SPEED if body==world.room.bridge else R7.GATE_SPEED
 		check(body.global_position.is_finite() and movement<=speed*delta+0.1,"physics %d: animated body has no single-tick teleport (%.3f px)" % [Engine.get_physics_frames(),movement])
 		previous_bodies[body]=body.global_position
 	if world.gameplay_frozen:
@@ -175,7 +175,7 @@ func hit_on_bridge(hit: int) -> void:
 	var player_at := world.player.position
 	var bridge_at: Vector2 = world.room.bridge.position
 	var visual_tick: int = world.player.visual.tick
-	world.hud.show_message("hit-stop regression", 5.0)
+	world.hud.pulse_refusal()
 	world.camera.trauma = 0.5
 	world.fx.hit_stop(HIT_TICKS)
 	check(Engine.time_scale > 0.0, "impact %d keeps a positive physics timestep" % (hit + 1))
@@ -214,7 +214,7 @@ func hit_on_bridge(hit: int) -> void:
 				if Engine.get_process_frames()>start_render:
 					check(is_instance_valid(flash) and flash.energy < 1.0, "impact FX continue during the gameplay hold")
 	check(freeze_samples>samples_at_start, "impact %d has an observable physics hold" % (hit + 1))
-	check(world.hud.message_time < 5.0 and world.camera.trauma < 0.5, "impact %d lets HUD and camera advance" % (hit + 1))
+	check(world.hud.refusal_time < 0.5 and world.camera.trauma < 0.5, "impact %d lets HUD and camera advance" % (hit + 1))
 	if is_instance_valid(bolt):
 		bolt.queue_free()
 	await frames(2)
@@ -224,60 +224,51 @@ func hit_on_bridge(hit: int) -> void:
 
 func test_late_impacts() -> void:
 	# Reproduce an enemy hit AFTER the room queued this tick's platform move.
-	# Cover both worlds, ascent/descent, and arrival at either terminal stop.
-	for layer in 2:
-		for rising in [true,false]:
-			sample_enabled=false
-			late_bodies.clear()
-			world.room.set_physics_process(false)
-			world.player.set_physics_process(false)
-			world.current_layer=layer
-			world.player.current_layer=layer
-			world.player.collision_mask=world.body_mask(layer)
-			world.apply_layer()
-			world.layer_changed.emit(layer)
-			var body: AnimatableBody2D=world.room.bridge if layer==0 else world.room.memory_bridge
-			body.position.y=R7.F1 if rising else R7.F2
-			await frames(3)
-			world.player.position=Vector2((R7.BRIDGE.x+R7.BRIDGE.y)/2,body.position.y-world.player.body_size.y/2)
-			world.player.velocity=Vector2.ZERO
-			world.player.discard_platform_motion=true
-			world.player.set_physics_process(true)
-			await frames(4)
-			check(world.player.is_on_floor(),"late-hit fixture settles in world %d, rising=%s" % [layer,rising])
-			world.room.power_on=rising if layer==0 else false
-			world.room.to_bridge=rising if layer==0 else false
-			world.room.latched=false
-			world.room.memory_power_on=rising if layer==1 else false
-			world.room.memory_to_bridge=rising if layer==1 else false
-			world.room.memory_latched=false
-			world.room.set_physics_process(true)
-			reset_sampler()
-			sample_enabled=true
-			for impact in LATE_HITS:
-				late_impact.armed=true
-				await late_impact.fired
-				var initial_y:=body.position.y
-				while world.gameplay_frozen: await physics_frame
-				late_bodies.clear()
-				await frames(2)
-				var goal: float=R7.F2 if rising else R7.F1
-				var progressed:=body.position.y<initial_y if rising else body.position.y>initial_y
-				check(world.player.is_on_floor() and (progressed or is_equal_approx(body.position.y,goal)),"late hit %d resumes safely in world %d, rising=%s" % [impact,layer,rising])
-			var endpoint: float=R7.F2 if rising else R7.F1
-			var travel_steps:=0
-			while not is_equal_approx(body.position.y,endpoint) and travel_steps<100:
-				travel_steps+=1
-				await physics_frame
-			await frames(2)
-			check(is_equal_approx(body.position.y,endpoint) and world.player.is_on_floor(),"bridge reaches its terminal stop with the rider in world %d, rising=%s" % [layer,rising])
+	# The Present deck moves in both directions and stops at each endpoint.
+	for rising in [true,false]:
+		sample_enabled=false
+		late_bodies.clear()
+		world.room.set_physics_process(false)
+		world.player.set_physics_process(false)
+		var body: AnimatableBody2D=world.room.bridge
+		body.position.y=R7.F1 if rising else R7.F2
+		await frames(3)
+		world.player.position=Vector2((R7.BRIDGE.x+R7.BRIDGE.y)/2,body.position.y-world.player.body_size.y/2)
+		world.player.velocity=Vector2.ZERO
+		world.player.discard_platform_motion=true
+		world.player.set_physics_process(true)
+		await frames(4)
+		check(world.player.is_on_floor(),"late-hit fixture settles in Present, rising=%s" % rising)
+		world.room.power_on=rising
+		world.room.to_bridge=rising
+		world.room.latched=false
+		world.room.set_physics_process(true)
+		reset_sampler()
+		sample_enabled=true
+		for impact in LATE_HITS:
 			late_impact.armed=true
 			await late_impact.fired
+			var initial_y:=body.position.y
 			while world.gameplay_frozen: await physics_frame
 			late_bodies.clear()
 			await frames(2)
-			check(is_equal_approx(body.position.y,endpoint) and world.player.is_on_floor(),"impact at the terminal stop does not demand extra platform travel")
-			print("LATE IMPACT CASE world=",layer," rising=",rising," final_y=",body.position.y)
+			var goal: float=R7.F2 if rising else R7.F1
+			var progressed:=body.position.y<initial_y if rising else body.position.y>initial_y
+			check(world.player.is_on_floor() and (progressed or is_equal_approx(body.position.y,goal)),"late hit %d resumes safely in Present, rising=%s" % [impact,rising])
+		var endpoint: float=R7.F2 if rising else R7.F1
+		var travel_steps:=0
+		while not is_equal_approx(body.position.y,endpoint) and travel_steps<100:
+			travel_steps+=1
+			await physics_frame
+		await frames(2)
+		check(is_equal_approx(body.position.y,endpoint) and world.player.is_on_floor(),"bridge reaches its terminal stop with the rider in Present, rising=%s" % rising)
+		late_impact.armed=true
+		await late_impact.fired
+		while world.gameplay_frozen: await physics_frame
+		late_bodies.clear()
+		await frames(2)
+		check(is_equal_approx(body.position.y,endpoint) and world.player.is_on_floor(),"impact at the terminal stop does not demand extra platform travel")
+		print("LATE IMPACT CASE Present rising=",rising," final_y=",body.position.y)
 
 
 func test_card_overlap() -> void:

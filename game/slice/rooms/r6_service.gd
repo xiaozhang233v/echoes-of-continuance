@@ -36,8 +36,6 @@ var memory_hatch: HatchTrap
 var puddle: ShockPuddle
 var powered := false
 var _lights_time := -1.0
-var trap_taught := false
-var rear_taught := false
 var _c3_awake := false
 
 
@@ -126,14 +124,13 @@ func build() -> void:
 	memory_hatch.add_to_group(SliceBuilder.MEMORY)
 	world.add_child(memory_hatch)
 	memory_hatch.setup(world,Callable())
-	interactable(&"hatch_lever", Vector2(LEVER_X, ground - 70), "Open the refuse hatch", func(_s: SliceInteractable) -> void:
+	var hatch_lever := interactable(&"hatch_lever", Vector2(LEVER_X, ground - 70), "Open the refuse hatch", func(_s: SliceInteractable) -> void:
 		(memory_hatch if world.current_layer==1 else hatch).open(), 3, 80)
-	b.piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 30), "bc", SliceBuilder.BOTH, 0)
+	var lever_art := b.piece("prop_lever_up_a.png", Vector2(LEVER_X, ground - 30), "bc", SliceBuilder.BOTH, 0)
+	hatch_lever.highlight_art.assign(lever_art.get_children())
 	b.piece("prop_hazard_plate_b.png", Vector2(LEVER_X + 46, ground - 120), "c", SliceBuilder.PRESENT, 0)
 	b.sign("REFUSE CHUTE  H-01\nLOAD LIMIT 400 kg", Vector2(HATCH.x + 20, ground - 150), SliceBuilder.MEMORY, 12)
 	bulwark = enemy(BULWARK, Vector2(BULWARK_X, ground - 46), &"c3", {"dormant": true,"leash":0.0,"chase_span":Vector2(C3_X+20,x1-80)})
-	bulwark.rear_hit.connect(_rear_hit)
-	bulwark.trapped.connect(_trap_hit)
 	b.piece("prop_pipe_horizontal_a.png", Vector2(x0 + 700, ground - 140), "bl", SliceBuilder.BOTH, -3)
 	partition(x1, ground, low)
 	b.piece("prop_blast_door_open_b.png", Vector2(x1, ground), "bc", SliceBuilder.BOTH, 3)
@@ -203,8 +200,6 @@ func _physics_process(delta: float) -> void:
 
 func reset_room() -> void:
 	super()
-	trap_taught = false
-	rear_taught = false
 	_c3_awake = false
 	bulwark.dormant = true
 	hatch.close()
@@ -220,17 +215,3 @@ func _enter_c3() -> void:
 		return
 	world.set_checkpoint(&"r6_c3", Vector2(C3_X + 60, ground - 60))
 	world.enter_encounter(&"c3")
-
-
-func _rear_hit() -> void:
-	if rear_taught:
-		return
-	rear_taught = true
-	world.hud.show_message(tr("R6_REAR_SUCCESS"), 2.4)
-
-
-func _trap_hit() -> void:
-	if trap_taught:
-		return
-	trap_taught = true
-	world.hud.show_message(tr("R6_TRAP_SUCCESS"), 2.4)
