@@ -12,7 +12,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, r'C:/Users/jstzl/Desktop/echoes-of-continuance-main/assets/characters/enemies/hound/source')
+sys.path.insert(0, r'C:/Users/<user>/Desktop/echoes-of-continuance-main/assets/characters/enemies/hound/source')
 from sprite_gen.frames import extract as X  # noqa: E402
 from process_keys import regrid, kmeans  # noqa: E402
 

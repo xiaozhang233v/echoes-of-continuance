@@ -2,7 +2,7 @@
 # Generates the 3 humanoid elite idles (2 candidates each), each drawn next to a copy of Elias that
 # serves as the scale reference. Uses the codex user's ChatGPT quota. Run from this folder.
 set -u
-R="${SPRITE_GEN_ROOT:-C:/Users/jstzl/.claude/skills/sprite-gen}"
+R="${SPRITE_GEN_ROOT:-C:/Users/<user>/.claude/skills/sprite-gen}"
 SG="$R/.venv/Scripts/sprite-gen"; [ -x "$SG" ] || SG="$R/.venv/bin/sprite-gen"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 CONCEPT=../../design/concepts/concept_elites_c2.png

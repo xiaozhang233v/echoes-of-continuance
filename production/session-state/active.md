@@ -8,7 +8,7 @@ Elias (player character) motion set, playable in Godot 4.7.2. Direction changed 
 - Reference: Dead Cells GIF downloaded to scratchpad `deadcells/` (88 frames; `page_01..15.png`).
 
 ## 2026-10-04 late — motion board (sprite-gen)
-- sprite-gen skill installed user-level (C:/Users/jstzl/.claude/skills/sprite-gen, venv `.venv/Scripts`, set PYTHONIOENCODING=utf-8). Generation blocked: no codex CLI, no grok login.
+- sprite-gen skill installed user-level (C:/Users/<user>/.claude/skills/sprite-gen, venv `.venv/Scripts`, set PYTHONIOENCODING=utf-8). Generation blocked: no codex CLI, no grok login.
 - 9 ChatGPT keys (keys_v3/raw) cut with sprite-gen matte route (CORNER_MIN_BRIGHT 200 for #D3D3D3), enclosed pockets removed, split to 15 poses, scaled by key-A head template, pixelated → scratchpad sg/px/. Gate: all pass except S3 (0.76 BH, lower pelvis 8 art px) and S8b (tool ~80% → use S2 part). S12/S13 not received.
 - Motion board published (private): https://claude.ai/artifact/GUjkoDpuXJJdM9wHjbpvzW — timings per move (measured / decided / proposed). Awaiting lead's confirmation of the proposed numbers.
 

@@ -4,7 +4,7 @@
 # usage: scripts/check_rebuild.sh          (run from kit_v1/source)
 set -u
 cd "$(dirname "$0")/.."
-PY="${SPRITE_GEN_HOME:-C:/Users/jstzl/.claude/skills/sprite-gen}/.venv/Scripts/python"
+PY="${SPRITE_GEN_HOME:-C:/Users/<user>/.claude/skills/sprite-gen}/.venv/Scripts/python"
 TMP="$(mktemp -d)"
 unset KIT_SNAP_CACHE
 export PYTHONIOENCODING=utf-8

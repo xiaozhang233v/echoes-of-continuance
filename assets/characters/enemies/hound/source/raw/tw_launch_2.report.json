@@ -2,15 +2,15 @@
   "kind": "sprite-gen-image-report",
   "provider": "codex",
   "prompt": "Image 1 and image 2 are two key poses of our robot hound game sprite (about 47 px tall when standing), each shown enlarged 15x on grey.\nDraw the single in-between pose described below as one game sprite at exactly the same resolution and scale: every pixel is one 15x15 block, the same body size, head size, leg thickness, colours and design as images 1 and 2 (olive-gunmetal plates over a charcoal frame, one horizontal visor slit with no eyes, flank battery strip, cable tail with an amber tip, small muted purple neck stripe).\nRendering: a 1-pixel dark outline (#181615), only the colours of images 1 and 2, crisp square blocks, no anti-aliasing, no gradients, no motion blur, no speed lines, no shadow, no floor line, no text. One sprite, centred.\nIn-between from image 1 (crouched wind-up) to image 2 (mid-air pounce), the launch: the hind legs are extending hard and pushing off, hind paws still touching the ground; the body is rising at an upward angle; the front legs are lifting forward off the ground; the jaw is opening. Visor slit and battery strip bright amber.\n\nSeen from the exact side, facing left.\n\nThe subject must be facing left (toward the left edge of the image), regardless of the reference image's orientation. Preserve the subject's design.\n\nThe entire background is one perfectly flat, uniform pure green chroma-key fill (#00FF00) with no gradient, no texture, no shadow and no ground line.",
-  "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png",
-  "raw": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png.raw.png",
+  "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png",
+  "raw": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png.raw.png",
   "raw_bytes": 1314742,
   "elapsed_seconds": 94.677,
   "model": null,
   "session_id": "01a14094-773e-7e52-b26e-7a0764c153dc",
   "refs": [
-    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\refs\\ref_key_windup_x15.png",
-    "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\refs\\ref_key_pounce_x15.png"
+    "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\refs\\ref_key_windup_x15.png",
+    "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\refs\\ref_key_pounce_x15.png"
   ],
   "transparent": true,
   "alpha": {
@@ -27,7 +27,7 @@
       "alpha_zero_pct": 0.0,
       "border_alpha_zero_pct": 0.0
     },
-    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png",
+    "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png",
     "mode": "RGBA",
     "method": "ycbcr",
     "size": "1994x789",
@@ -39,7 +39,7 @@
     "stale_transparent_rgb_pixels": 0
   },
   "chroma": {
-    "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png",
+    "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\raw\\tw_launch_2.png",
     "mode": "RGBA",
     "method": "ycbcr",
     "size": "1994x789",

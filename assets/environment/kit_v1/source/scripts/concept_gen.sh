@@ -10,7 +10,7 @@
 # whole opaque scene. An existing concept/raw/<name>.png is never overwritten.
 set -u
 cd "$(dirname "$0")/.."
-R="${SPRITE_GEN_HOME:-C:/Users/jstzl/.claude/skills/sprite-gen}"; SG="$R/.venv/Scripts/sprite-gen"
+R="${SPRITE_GEN_HOME:-C:/Users/<user>/.claude/skills/sprite-gen}"; SG="$R/.venv/Scripts/sprite-gen"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 JOBS="$1"; PAR="${2:-3}"
 mkdir -p concept/raw concept/prompts/assembled

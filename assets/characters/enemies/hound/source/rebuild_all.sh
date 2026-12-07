@@ -7,7 +7,7 @@
 set -eu
 BH="${ELIAS_BH:-88}"
 TARGET=$(( (48 * BH + 44) / 88 )); FX=$(( (64 * BH + 44) / 88 ))     # rounded 48 x BH/88 and 64 x BH/88
-R="${SPRITE_GEN_ROOT:-C:/Users/jstzl/.claude/skills/sprite-gen}"
+R="${SPRITE_GEN_ROOT:-C:/Users/<user>/.claude/skills/sprite-gen}"
 PY="$R/.venv/Scripts/python"; [ -x "$PY" ] || PY="$R/.venv/bin/python"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1 PYTHONWARNINGS=ignore
 TARGET=$TARGET PALETTE_TARGET=48 "$PY" process_keys.py raw/k_idle_1.png raw/k_windup_1.png raw/k_pounce_1.png raw/k_whiff_1.png out

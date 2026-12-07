@@ -2,7 +2,7 @@
 # Batch 2 (2026-10-27): the scout hound's rows, 2 takes each, drawn at the Elias-120 scale.
 # Uses the ChatGPT quota of whoever is logged in to codex. Run from this folder: bash run_rows.sh
 set -u
-R="${SPRITE_GEN_ROOT:-C:/Users/jstzl/.claude/skills/sprite-gen}"
+R="${SPRITE_GEN_ROOT:-C:/Users/<user>/.claude/skills/sprite-gen}"
 SG="$R/.venv/Scripts/sprite-gen"; [ -x "$SG" ] || SG="$R/.venv/bin/sprite-gen"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 D=rows

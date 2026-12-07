@@ -1,6 +1,6 @@
 {
   "kind": "sprite-gen-gen-set-report",
-  "run_dir": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows",
+  "run_dir": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows",
   "states": [
     "run",
     "hurt",
@@ -12,11 +12,11 @@
   "items": [
     {
       "state": "run",
-      "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\raw\\run.png",
-      "report": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\reports\\gen-set\\run.json",
+      "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\raw\\run.png",
+      "report": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\reports\\gen-set\\run.json",
       "refs": [
-        "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\base-source.png",
-        "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\references\\layout-guides\\run.png"
+        "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\base-source.png",
+        "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\references\\layout-guides\\run.png"
       ],
       "provider": "codex",
       "provider_resolved_from": "explicit",
@@ -25,11 +25,11 @@
     },
     {
       "state": "hurt",
-      "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\raw\\hurt.png",
-      "report": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\reports\\gen-set\\hurt.json",
+      "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\raw\\hurt.png",
+      "report": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\reports\\gen-set\\hurt.json",
       "refs": [
-        "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\base-source.png",
-        "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\references\\layout-guides\\hurt.png"
+        "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\base-source.png",
+        "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\references\\layout-guides\\hurt.png"
       ],
       "provider": "codex",
       "provider_resolved_from": "explicit",
@@ -38,11 +38,11 @@
     },
     {
       "state": "death",
-      "out": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\raw\\death.png",
-      "report": "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\reports\\gen-set\\death.json",
+      "out": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\raw\\death.png",
+      "report": "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\reports\\gen-set\\death.json",
       "refs": [
-        "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\base-source.png",
-        "C:\\Users\\jstzl\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\references\\layout-guides\\death.png"
+        "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\base-source.png",
+        "C:\\Users\\<user>\\Desktop\\echoes-of-continuance-main\\assets\\characters\\enemies\\hound\\source\\rows\\references\\layout-guides\\death.png"
       ],
       "provider": "codex",
       "provider_resolved_from": "explicit",

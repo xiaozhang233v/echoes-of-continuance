@@ -9,7 +9,7 @@
 # An existing raw/<name>.png is never overwritten: delete it first to regenerate.
 set -u
 cd "$(dirname "$0")/.."
-R="${SPRITE_GEN_HOME:-C:/Users/jstzl/.claude/skills/sprite-gen}"; SG="$R/.venv/Scripts/sprite-gen"
+R="${SPRITE_GEN_HOME:-C:/Users/<user>/.claude/skills/sprite-gen}"; SG="$R/.venv/Scripts/sprite-gen"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 JOBS="$1"; PAR="${2:-6}"
 mkdir -p raw prompts/assembled

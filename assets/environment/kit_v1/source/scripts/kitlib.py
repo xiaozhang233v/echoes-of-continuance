@@ -5,7 +5,7 @@ regridded to Elias's 120 px pixel density (pitch = ruler height / 119), its colo
 small palette that obeys the layer's colour rules (art bible section 4), and it is cut into modules.
 
 Run with sprite-gen's interpreter (it provides sprite_gen.frames.extract):
-    C:/Users/jstzl/.claude/skills/sprite-gen/.venv/Scripts/python
+    C:/Users/<user>/.claude/skills/sprite-gen/.venv/Scripts/python
 """
 import colorsys
 
