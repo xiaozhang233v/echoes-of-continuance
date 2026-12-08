@@ -1,7 +1,0 @@
-# Present samples, batch A (2 candidates each)
-pre_wall_bay_plain_1|0_common_present.txt,pre_wall_bay_common.txt,pre_wall_bay_plain.txt|refs/style_pre_wall_lookdev.png
-pre_wall_bay_plain_2|0_common_present.txt,pre_wall_bay_common.txt,pre_wall_bay_plain.txt|refs/style_pre_wall_lookdev.png
-pre_wall_bay_window_1|0_common_present.txt,pre_wall_bay_common.txt,pre_wall_bay_window.txt|refs/style_pre_wall_lookdev.png
-pre_wall_bay_window_2|0_common_present.txt,pre_wall_bay_common.txt,pre_wall_bay_window.txt|refs/style_pre_wall_lookdev.png
-pre_floor_slab_1|0_common_present.txt,pre_floor_slab.txt|refs/style_pre_wall_lookdev.png
-pre_floor_slab_2|0_common_present.txt,pre_floor_slab.txt|refs/style_pre_wall_lookdev.png

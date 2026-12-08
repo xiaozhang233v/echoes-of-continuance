@@ -1,6 +1,0 @@
-# build outputs, rebuilt by build_all.py / export_godot.py
-out_*/
-export*/
-__pycache__/
-_rebuild.log
-out/

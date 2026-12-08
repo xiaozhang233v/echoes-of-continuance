@@ -1,2 +1,0 @@
-# Look B retries (second candidates) after the first-candidate review
-memb_doors_c_2|0_common_memory_b.txt,memb_doors.txt,memb_fix_no_round.txt|refs/twin_doors_c.png,refs/style_memb_board.png

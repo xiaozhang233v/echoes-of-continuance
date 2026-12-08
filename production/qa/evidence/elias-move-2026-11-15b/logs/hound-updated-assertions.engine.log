@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-ERROR: Failed to read the root certificate store.
-   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
-DEFLECT facing=1 frames=[-2.0, -2.0, -2.0, -2.59991455078125, -1.7999267578125, -0.5999755859375, 0.0, 0.0, 0.0] total=-10.999817
-DEFLECT facing=-1 frames=[-2.0, -2.0, -2.0, -2.59991455078125, -1.7999267578125, -0.5999755859375, 0.0, 0.0, 0.0] total=-10.999817
-WINDOW_COMBO whiff steps=[1, 2, 3] health=[3, 2, 0] window_ticks=[13, 43, -1] weak=[true, true, false] braced=[true, true]
-WINDOW_COMBO recover steps=[1, 2, 3] health=[2, 1, 0] window_ticks=[13, 43, -1] weak=[true, true, false] braced=[true, true]
-HOUND INTERACTION CHECKS PASSED (108)

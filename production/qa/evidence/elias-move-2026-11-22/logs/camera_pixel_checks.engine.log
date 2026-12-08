@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-ERROR: Failed to read the root certificate store.
-   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
-PASS: running right keeps an integer x offset for 180 ticks (max error 0.000061)
-PASS: running left keeps an integer x offset for 180 ticks (max error 0.000061)
-PASS: the right edge holds its world x without locking to the stopped target (edge 1140.000, camera 1139.999634)
-PASS: snap_to_target keeps an integer x offset without x clamping (error 0.000000)
-CAMERA PIXEL CHECKS PASSED (4)

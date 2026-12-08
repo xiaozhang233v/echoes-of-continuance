@@ -1,3 +1,0 @@
-- prowl: extra motion reference references/walk_guide_low.png (../walk_guide.py low: four-beat stalking walk, three paws down per frame), attached by run_rows_extra.sh, as the gallop guide was for the run.
-- prowl: take c2 picked (raw/prowl.png): clearer leg phases than c1.
-- pin: take c1 picked (raw/pin.png): press with the jaws open, bite with the head down, dormant sphinx pose with the visor dark. Front paws stay near the ground rather than a third up; align to Elias's pinned pose at assembly.

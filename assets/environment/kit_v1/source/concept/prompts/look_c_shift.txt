@@ -1,2 +1,0 @@
-
-PALETTE (look C, end of day shift): neutral grey and white surfaces like a real lab, lit from inside by slightly warm white tube lights (about 3500 K, soft cream, never orange or amber), while cool blue daylight comes in through the windows. Warm light inside and cool light outside meet on the walls, both subtle. Shadows are neutral dark grey. Small cyan indicator lights only on door controls, terminals and junction boxes.

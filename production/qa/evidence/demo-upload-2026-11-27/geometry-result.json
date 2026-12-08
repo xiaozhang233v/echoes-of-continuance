@@ -1,6 +1,0 @@
-{
-  "equal": true,
-  "static_body_count": 65,
-  "baseline": "66a29c501c49fde4e9ac2c4fb842fce2596320e3",
-  "compared": "Sorted static collision rectangles and collision-layer bits"
-}

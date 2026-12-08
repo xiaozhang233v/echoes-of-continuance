@@ -2,9 +2,9 @@
 
 The final player character assets are ready to use in Godot 4.7.2. Elias keeps his v6 design. In-betweens connect each change of pose, and the run now shows one drawing per tick.
 
-**As of 2026-10-26, this is the 120-pixel edition.** The lead programmer changed the character height from 88 to 120 art pixels on a 1280×720 world canvas, with one art pixel per canvas pixel. The drawings, clips and ticks per frame match the 88-pixel edition. The same high-resolution artwork was resampled at finer resolution, and all pixel distances, speeds and heights were multiplied by 120/88. The 88-pixel edition can still be rebuilt. See the [source guide](../../../../assets/characters/elias_final/source/readme.md).
+**As of 2026-10-26, this is the 120-pixel edition.** The lead programmer changed the character height from 88 to 120 art pixels on a 1280×720 world canvas, with one art pixel per canvas pixel. The drawings, clips and ticks per frame match the 88-pixel edition. The same high-resolution artwork was resampled at finer resolution, and all pixel distances, speeds and heights were multiplied by 120/88. The 88-pixel edition can still be rebuilt. See the source guide.
 
-The 2026-10-14 export follows the [motion feel spec](../../../../design/quick-specs/elias-motion-feel-tweak-2026-10-14.md). It shortens the run start, stop, three-hit combo, push, pulse, slide, hurt and heavy landing. Attacks gain forward motion and the clips have a new cancel timing field. The thrust blade flashes, airborne poses gain scarf animation, and there is a long-fall clip. All v6 originals are intact. Of the 34 strips from 10-08, 32 are byte-identical to the previous version, as are all 19 effects images. Only `jump_rise` and `jump_fall` gained a frame after their original frames.
+The 2026-10-14 export follows the motion feel spec. It shortens the run start, stop, three-hit combo, push, pulse, slide, hurt and heavy landing. Attacks gain forward motion and the clips have a new cancel timing field. The thrust blade flashes, airborne poses gain scarf animation, and there is a long-fall clip. All v6 originals are intact. Of the 34 strips from 10-08, 32 are byte-identical to the previous version, as are all 19 effects images. Only `jump_rise` and `jump_fall` gained a frame after their original frames.
 
 ## Files
 
@@ -62,9 +62,9 @@ The 2026-10-14 export follows the [motion feel spec](../../../../design/quick-sp
 
 The lead programmer confirmed the durations of the four enemy-interaction clips on 2026-10-27. During a pin, the Hound pivot sits 37 pixels in front of Elias's pivot (see `elias_offset_art_px` on the Hound manifest's `pin` clip). `deflect` and `knockdown` reuse existing drawings. The first drawing in `pinned` and `pin_break` is new (`../../../../assets/characters/elias_final/source/final_pin/`).
 
-The lead programmer approved the two shot reactions and impact visuals on 2026-10-28. See the [shot reaction spec](../../../../design/quick-specs/elias-shot-reaction-2026-10-28.md) and the new drawings in `../../../../assets/characters/elias_final/source/final_shot/`.
+The lead programmer approved the two shot reactions and impact visuals on 2026-10-28. See the shot reaction spec and the new drawings in `../../../../assets/characters/elias_final/source/final_shot/`.
 
-The lead programmer picked the `shocked` pose on 2026-10-28 (c1, redrawn as c3 on magenta). See G1 in the [Hound interaction spec](../../../../design/quick-specs/hound-interaction-pass-2026-10-28.md) and the drawings in `../../../../assets/characters/elias_final/source/final_shock/`. Both shudder drawings use identical legs (`final_shock/lock_legs.py`), so only the upper body shakes.
+The lead programmer picked the `shocked` pose on 2026-10-28 (c1, redrawn as c3 on magenta). See G1 in the Hound interaction spec and the drawings in `../../../../assets/characters/elias_final/source/final_shock/`. Both shudder drawings use identical legs (`final_shock/lock_legs.py`), so only the upper body shakes.
 
 The `jump_fall_long` pose is taller than the others. Soles may extend up to 2 pixels below the ground line. The pose occurs in the air, and landing switches clips.
 
@@ -72,4 +72,4 @@ Some clips begin with a `tw_` in-between. For example, `run_stop`, `turn` and `s
 
 ## Regeneration
 
-`../../../../assets/characters/elias_final/source/export_godot.py` generates these files (`ELIAS_SET=final ELIAS_BH=120`). See the [source guide](../../../../assets/characters/elias_final/source/readme.md) for rebuild instructions. Each clip's preview GIF in [design/previews/clips](../../../../assets/characters/elias_final/design/previews/clips) is still from the 88-pixel edition. Motion and timing are identical.
+`../../../../assets/characters/elias_final/source/export_godot.py` generates these files (`ELIAS_SET=final ELIAS_BH=120`). See the source guide for rebuild instructions. Each clip's preview GIF in design/previews/clips is still from the 88-pixel edition. Motion and timing are identical.

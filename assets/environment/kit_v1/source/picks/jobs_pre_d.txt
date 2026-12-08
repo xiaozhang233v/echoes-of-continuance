@@ -1,5 +1,0 @@
-# Present batch D: blast door at 1.5 EH clearance, toppled cabinets, corridor-filling collapses
-pre_props_exit_tall_1|0_common_present.txt,pre_props_exit_tall.txt|refs/style_pre_props_lookdev.png
-pre_collapse_tall_1|0_common_present.txt,pre_collapse_tall.txt|refs/style_pre_props_lookdev.png
-pre_props_exit_tall_2|0_common_present.txt,pre_props_exit_tall.txt|refs/style_pre_props_lookdev.png
-pre_collapse_tall_2|0_common_present.txt,pre_collapse_tall.txt|refs/style_pre_props_lookdev.png

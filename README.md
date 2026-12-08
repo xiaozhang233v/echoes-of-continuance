@@ -7,10 +7,9 @@ Both layers occupy the same coordinates. A floor that has fallen away in one can
 
 ## Run the demo
 
-1. Install Git LFS and run `git lfs install`.
-2. Clone the repository and run `git lfs pull` in the checkout.
-3. In Godot **4.7.2**, import [game/project.godot](game/project.godot).
-4. Wait for the first asset import to finish, then press **F5**. Choose **New Game** from the title screen or **Continue** if a checkpoint is available.
+1. Clone the repository.
+2. In Godot **4.7.2**, import [game/project.godot](game/project.godot).
+3. Wait for the first asset import to finish, then press **F5**. Choose **New Game** from the title screen or **Continue** if a checkpoint is available.
 
 On Windows, double-click `play-demo.cmd` to play from the opening.
 To start at a room and skip the introduction, supply its ID (`r1` through `r8`):
@@ -83,9 +82,8 @@ The legacy `foreground_motion_checks.gd` waits for a rendered frame and needs a 
 
 ## Known issues and verification limits
 
-- Some non-idle enemy poses still overlap Elias's sprite at contact. The [enemy-body report](production/qa/slice-review-2026-11-03-stage5.md) records measurements and the idle tolerance.
+- Some non-idle enemy poses still overlap Elias's sprite at contact.
 - A headless seam audit checks geometry and backing coverage. Lighting, readability in motion and the feel of hit-stop still need a windowed playtest.
-- The [known-issues register](production/qa/known-issues-2026-11-04.md) records outstanding playtest decisions and the conditions for running the older suites.
 
 ## Repository layout
 
@@ -95,16 +93,9 @@ The legacy `foreground_motion_checks.gd` waits for a rendered frame and needs a 
 | [game/slice/](game/slice/) | Current eight-room slice, room scripts, props and HUD |
 | [game/opening/](game/opening/) | Earlier v0.28 opening prototype |
 | [game/tests/](game/tests/) | Logic, geometry, rendering and capture scripts |
-| [assets/](assets/) and [art/](art/) | Source artwork, prompts, manifests and art production notes |
-| [design/](design/) | Level design, combat rules and art direction |
-| [docs/](docs/) | Design specifications, project notes and dated updates |
-| [production/qa/](production/qa/) | Test reports, comparisons and captured evidence |
+
+This branch holds only the game. Source artwork, design documents and test evidence are on the `demo` branch.
 
 ## Further reading
 
 - [Play guide and puzzle walkthroughs](game/README.md)
-- [Outer facility room design](design/levels/vertical-slice-outer-core.md)
-- [Demo changes and December 3 cleanup](docs/demo-update-2026-11-30.md#final-cleanup-2026-12-03)
-- [Room depth design](docs/superpowers/specs/2026-12-03-r1-depth-design.md)
-- [Wang-tile ceilings](docs/superpowers/specs/2026-12-06-ceiling-wang-tiles-design.md)
-- [Head hints and machine prompts](docs/superpowers/specs/2026-12-06-head-hints-design.md)

@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-OpenGL API 3.3.0 - Build 32.0.101.7092 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
-
-OBSERVATION {"body_visible":true,"camera":"(11392.0, 360.0)","camera_bounds":"[P: (9472.0, 0.0), S: (2560.0, 720.0)]","clip":"run_stop","health":5,"in_viewport":true,"label":"touch-before-turn","layer":0,"player":"(12024.06, 545.9948)","room":"r5","screen":"(1272.064, 545.9948)","texture":"res://assets/characters/elias/sprites/char_elias_run_stop.png"}
-OBSERVATION {"body_visible":true,"camera":"(11106.23, 360.0)","camera_bounds":"[P: (9472.0, 0.0), S: (2560.0, 720.0)]","clip":"idle","health":5,"in_viewport":true,"label":"return-0","layer":0,"player":"(11216.23, 545.9948)","room":"r5","screen":"(750.0, 545.9948)","texture":"res://assets/characters/elias/sprites/char_elias_idle.png"}
-OBSERVATION {"body_visible":true,"camera":"(11106.23, 360.0)","camera_bounds":"[P: (9472.0, 0.0), S: (2560.0, 720.0)]","clip":"idle","health":5,"in_viewport":true,"label":"layer-switch-0","layer":1,"player":"(11216.23, 545.9948)","room":"r5","screen":"(750.0, 545.9948)","texture":"res://assets/characters/elias/sprites/char_elias_idle.png"}
-OBSERVATION {"body_visible":true,"camera":"(11106.23, 360.0)","camera_bounds":"[P: (9472.0, 0.0), S: (2560.0, 720.0)]","clip":"jump_rise","health":5,"in_viewport":true,"label":"airborne-switch","layer":1,"player":"(11216.23, 456.4459)","room":"r5","screen":"(750.0, 456.4459)","texture":"res://assets/characters/elias/sprites/char_elias_jump_rise.png"}
-OBSERVATION {"body_visible":true,"camera":"(11122.0, 360.0)","camera_bounds":"[P: (9472.0, 0.0), S: (2560.0, 720.0)]","clip":"idle","health":5,"in_viewport":true,"label":"respawn","layer":0,"player":"(11232.0, 545.9688)","room":"r5","screen":"(750.0, 545.9688)","texture":"res://assets/characters/elias/sprites/char_elias_idle.png"}
-ROOM RETURN INPUT CHECKS PASSED (36), failures=0

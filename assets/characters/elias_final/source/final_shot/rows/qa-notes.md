@@ -1,6 +1,0 @@
-- shot_hit, shot_hit_air: extra state reference ../v2_stowed/raw/hurt.png (the existing hurt drawings) and identity reference ../../design/identity/key_A_cut.png, attached by ../run_shot.sh; shot_hit_air also gets ../v2_stowed/raw/jump.png (airborne body and legs).
-- shot_hit: take c2 picked by the lead on 2026-10-28 (raw/shot_hit.png): scarf flung forward on the impact, bracer arm over the chest in the stagger and the steady pose. Take c1 kept in raw/ (bigger lean back, ready pose at the end).
-- scale: same base and body heights as the hurt row (head match 0.64-0.70), so the hurt scale 0.68 is used (scale_final_v3.json['shot_hit']).
-- shot_hit_air: take c2 picked by the lead on 2026-10-28 (raw/shot_hit_air.png), the same drawing family as the ground take: scarf flung forward, then tipped back with the bracer over the head and chest, then upright with the arms out. The extractor warns that frame 0 touches its cell edge (26 px); nothing is cut off.
-- scale shot_hit_air: head match gives 0.605 (frames 0 and 2); the ground row's eye-picked 0.68 is 1.046 x its head match 0.65, so 0.63 here; checked next to the idle and the ground impact pose (heads the same size).
-- look sample (Python mock, not the game): ../sample/.

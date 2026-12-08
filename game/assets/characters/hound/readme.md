@@ -1,6 +1,6 @@
 # Hound · Godot assets
 
-**Since 2026-10-26 this edition matches the 120-pixel Elias.** The Hound is 65 pixels tall on a 1280×720 world canvas. One art pixel equals one canvas pixel at node scale 1. Drawings, colors and ticks per frame match the 48-pixel edition from 10-15. The same generated originals were resampled at finer resolution. The 48-pixel edition can still be rebuilt. See the [source guide](../../../../assets/characters/enemies/hound/source/readme.md).
+**Since 2026-10-26 this edition matches the 120-pixel Elias.** The Hound is 65 pixels tall on a 1280×720 world canvas. One art pixel equals one canvas pixel at node scale 1. Drawings, colors and ticks per frame match the 48-pixel edition from 10-15. The same generated originals were resampled at finer resolution. The 48-pixel edition can still be rebuilt. See the source guide.
 
 There are 14 animation clips and one explosion effect. Eight clips were locked on 2026-10-15 and six Elias interaction clips on 2026-10-27, recorded separately in `timing_status`. Durations use the same clock as Elias's `manifest.json`: one tick = 1/60 second.
 
